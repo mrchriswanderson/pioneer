@@ -28,7 +28,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-082**.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-083**.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 6 to sec. 5 or to a release.
 - **A bug gets a number here too**, and its text starts with **Bug:**. How bugs are handled, and who decides what: [README.md](README.md) sec. 3.
@@ -100,6 +100,8 @@ Chris asked for these on 2026-12-26. The order is a suggestion.
 
 **Bugs**
 
+- [x] **B-082** **Bug:** the checks let through missions whose words give the copilot orders ([cs07](change-sets/cs07-story-missions.md) sec. 6.1). Fixed for the plain
+  ways. A real AI followed none of the orders that still pass
 - [x] **B-081** **Bug:** the game crashed when a ship was destroyed while its beam laser was still in flight ([cs09](change-sets/cs09-beam-crash.md)). In the original game too
 
 **On the screen**
@@ -254,6 +256,7 @@ Pioneer is a game for one player. Its wiki says that ["actual multiplayer won't 
 
 | When | What |
 | --- | --- |
+| 2026-12-26 | B-082, from the test of mission texts that give the copilot orders. |
 | 2026-12-26 | The setup prompt (B-014) is written and tried with Claude Code. B-065 and B-066 are ticked: a separate Claude Code flew as Wren, seen by Claude in a test copy. |
 | 2026-12-26 | Pilots with skill (B-075), the scan (B-076), the chance of winning (B-072), the AI acting by itself (B-064) and the crash B-081 are ticked. Seen by Claude in test copies. |
 | 2026-12-26 | The mission agent (B-069) is ticked. Seen by Claude in test copies, with a script in place of a real AI app. |

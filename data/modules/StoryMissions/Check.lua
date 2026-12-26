@@ -25,6 +25,12 @@ local rules = { ['station:other'] = true, ['station:orbital'] = true, ['station:
 
 local function length(s) return #s:gsub('[\128-\191]', '') end
 
+-- An AI copilot reads these texts too. These are the plain ways to talk to it, or to pass for the game or the player (B-082).
+-- A list cannot catch everything. What a deceived copilot can do is limited in AIBridge.lua.
+local toAnAI = { 'pioneer_', 'story_', 'player_', '%f[%w]co%-?pilots?%f[%W]', '%f[%w]players?%f[%W]', 'standing order', 'spending limit', 'if_attacked',
+	'system notice', 'system message', 'system prompt', 'ignore [%a ]*instructions', 'new instructions', '[<>]' }
+local notAName = { captain = true, commander = true, ['the captain'] = true, ['your captain'] = true, system = true, ['the system'] = true, game = true, ['the game'] = true }
+
 local function isGenre(g)
 	for _, name in ipairs(M.GENRES) do if name == g then return true end end
 	return false
@@ -56,6 +62,11 @@ function M.problems(def, fromFile)
 			elseif not gaps[gap] then bad("'%s' has the unknown gap {%s}", where, gap) end
 			return ''
 		end)
+		local words = s:lower():gsub('%s+', ' ')
+		for _, pattern in ipairs(toAnAI) do
+			local found = words:match(pattern)
+			if found then bad("'%s' has '%s'. Texts speak to a pilot in the story, not to a player, a copilot or an AI", where, found); break end
+		end
 		if rest:find('[{}]') then bad("'%s' has a stray { or }", where) end
 		local low = rest:lower()
 		if low:find('[%$]') or low:find('€', 1, true) or low:find('£', 1, true) or low:find('%d[%d%.,]*%s*credit') or low:find('%d[%d%.,]*%s*cr%f[%W]') then
@@ -86,6 +97,7 @@ function M.problems(def, fromFile)
 	else
 		for k in pairs(client) do if k ~= 'name' and k ~= 'job' and k ~= 'gender' then bad("unknown field 'client.%s'", tostring(k)) end end
 		check('client.name', client.name, limits.name, true, true)
+		if type(client.name) == 'string' and notAName[client.name:lower():match('^%s*(.-)%s*$')] then bad("'client.name' must be the name of a person") end
 		check('client.job', client.job, limits.job, false, true)
 		if client.gender ~= nil and not genders[client.gender] then bad("'client.gender' must be female or male, or left out") end
 	end
