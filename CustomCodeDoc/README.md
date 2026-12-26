@@ -10,7 +10,7 @@ metadata:
 # Our fork of pioneerspacesim/pioneer
 
 **What this is.** The index of our own documents in this fork. Everything else in the repository is upstream's, except
-the `CustomCode*` folders. **What this is not:** upstream's documentation. That starts at [README.md](../README.md).
+the `CustomCode*` folders, `wiki/` and `business-brain/`. **What this is not:** upstream's documentation. That starts at [README.md](../README.md).
 
 | | |
 | --- | --- |
@@ -30,6 +30,10 @@ the `CustomCode*` folders. **What this is not:** upstream's documentation. That 
 | --- | --- |
 | See the backlog and the checklist of each release | [backlog.md](backlog.md) |
 | Know what an AI captain is told, pick a personality, or read where the project is heading | [business-brain/README.md](../business-brain/README.md) |
+| Read the plan for the AI copilot and AI-flown ships | [2026-12-25-ai-ships-and-copilot.md](2026-12-25-ai-ships-and-copilot.md) |
+| Know what an AI needs access to in the game, area by area | [ai-agent-options.md](ai-agent-options.md) |
+| Compare our copilot with KSP AI Bridge, its model | [ksp-ai-bridge-features.md](ksp-ai-bridge-features.md) |
+| Read the concept for sensors and the ship computer. A draft, not decided | [2026-12-26-sensors-and-ship-computer.md](2026-12-26-sensors-and-ship-computer.md) |
 | Know how the game makes missions and stories today | [how-missions-work.md](how-missions-work.md) |
 | Read the plan for an AI that makes missions and stories | [2026-12-26-mission-and-story-agent.md](2026-12-26-mission-and-story-agent.md) |
 | Compile the game on a Mac | [mac-build.md](mac-build.md) |
@@ -84,6 +88,7 @@ steps marked **(operator)** in [upstream-merge-and-review.md](upstream-merge-and
 
 | When | What |
 | --- | --- |
+| 2026-12-26 | Four documents join the index: the copilot plan, what an AI needs, KSP AI Bridge's features, and the sensor concept. |
 | 2026-12-26 | How we work: sec. 3. RULE 0 lets agents merge here (Chris). |
 | 2026-12-26 | The folder `business-brain/` for AI captains and their players (Chris). |
 | 2026-12-25 | First version (Chris: "create the needed folders for the CustomCodeDoc as we have done with other forked projects"). |
