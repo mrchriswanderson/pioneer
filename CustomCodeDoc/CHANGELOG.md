@@ -20,6 +20,15 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-26 -- The release script packs the AI copilot too
+
+**Work item:** none yet
+**Status:** `COMMITTED`
+
+- Asked by Chris: publish r1.
+- [package-mac-app.sh](../CustomCodeBuildScripts/package-mac-app.sh) `--release` names the downloads after the tag and also makes
+  the copilot's zip. The app's read-me says what the copilot window is.
+
 ## 2026-12-25 -- The unit tests no longer hang, and there is a test suite
 
 **Work item:** none yet
