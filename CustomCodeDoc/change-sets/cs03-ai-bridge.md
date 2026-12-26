@@ -133,6 +133,9 @@ switches it back. No enemy of the game fires missiles by itself, so the practice
   Take controls ended a fight, and a hull below the limit turned one into an escape. A small sample with weak pirates and one ship type.
   Not tried: several pirates, missiles and ECM, the police, a target scanner.
 - **r2, the limit for spending,** with a test client: with no limit, or while the player flies, it asked. Within the limit it bought fuel, a radar and goods and took a mission at once; above it, it asked. The limit was the same after saving and loading. Not tried in the game: an illegal purchase and a mission about killing.
+- **r2, a separate AI app** (Claude Code, 2026-12-26), which knew only what the server told it, with the captain `wren` and a limit of $250: it read the handbook
+  by itself, asked for a repair of $481, flew two errands to Deimos and back, took eleven deliveries, flew to Ganymede and was paid for four jobs, $425. It bought
+  fuel within the limit without a question, answered the player in character, and stopped when it was told to. 88 turns in 11 minutes. No error in the game's log.
 - **r2, practice,** with a test client and the order to fight until the hull is below 40%: the weak pirate was beaten with 89% of the hull left.
   The ship ran from the strong one with 19%, and from three with 23% after destroying one. It was lost to the missiles. Without any answer
   it was lost to the strong one after 135 s. One run each. The save files were the same before and after.

@@ -53,7 +53,8 @@ copilot that talks with the player and flies the ship.
 - [x] **B-011** A branch and a tag for r1
 - [ ] **B-012** The Mac app with the copilot built in, as a download that was opened from a fresh download
 - [x] **B-013** The copilot as a zip file of its own, with a short install
-- [ ] **B-014** A setup prompt to paste into Claude Code or Codex, tried from start to end in both
+- [ ] **B-014** A setup prompt to paste into Claude Code or Codex, tried from start to end in both. **Written** in [copilot/README.md](../copilot/README.md)
+  sec. 1. Claude Code followed it from the download to the connected server. Codex: only the connect command was tried
 - [x] **B-015** The release page
 
 ## 3. Release r2: missions, trade and combat
@@ -163,11 +164,11 @@ The language model comes from outside the game, so we do not control it. What we
 
 - [x] **B-064** **The AI acts by itself**, and asks the player first when something is concerning, such as money. The player sets how much it may
   spend at one stop. This changes B-019: lawful missions in this star system need no Yes any more. In r2
-- [ ] **B-065** **A knowledge base for AI captains**, public in this repository. Chris calls it a "Business Brain Wiki". An AI reads it before it
+- [x] **B-065** **A knowledge base for AI captains**, public in this repository. Chris calls it a "Business Brain Wiki". An AI reads it before it
   flies: the backstory, the history of the solar system, how the game works, and good habits, explained as to a new intern.
-  **Written** in [business-brain/](../business-brain/README.md), and the copilot reads it with a tool; no AI has flown with it yet
-- [ ] **B-066** **Personalities:** profiles that the player picks or writes for an AI captain. A careful one refuels at every landing, for example.
-  **Written:** [six and a blank one](../business-brain/personalities/README.md); not yet tried in a flight
+  **Written** in [business-brain/](../business-brain/README.md), and the copilot reads it with a tool. An AI has flown with it
+- [x] **B-066** **Personalities:** profiles that the player picks or writes for an AI captain. A careful one refuels at every landing, for example.
+  **Written:** [six and a blank one](../business-brain/personalities/README.md). Wren has flown, the others not yet
 - [ ] **B-067** **Steps to play and to set up your agent**, and a page about where this project is heading. **Written:**
   [the steps](../business-brain/guides/set-up-your-captain.md) and [the page](../business-brain/guides/where-we-are-heading.md); nobody has followed the steps from
   start to end yet
@@ -256,6 +257,7 @@ Pioneer is a game for one player. Its wiki says that ["actual multiplayer won't 
 | When | What |
 | --- | --- |
 | 2026-12-26 | B-082, from the test of mission texts that give the copilot orders. |
+| 2026-12-26 | The setup prompt (B-014) is written and tried with Claude Code. B-065 and B-066 are ticked: a separate Claude Code flew as Wren, seen by Claude in a test copy. |
 | 2026-12-26 | Pilots with skill (B-075), the scan (B-076), the chance of winning (B-072), the AI acting by itself (B-064) and the crash B-081 are ticked. Seen by Claude in test copies. |
 | 2026-12-26 | The mission agent (B-069) is ticked. Seen by Claude in test copies, with a script in place of a real AI app. |
 | 2026-12-26 | Ship care, the check before launch, the equipment shop and a whole mission from one prompt are ticked. Seen by Claude in test copies. |
