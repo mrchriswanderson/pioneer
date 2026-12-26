@@ -21,8 +21,8 @@ the `CustomCode*` folders. **What this is not:** upstream's documentation. That 
 | **Carried now** | `UPSTREAM_NOW` in [fork-settings.sh](../CustomCodeBuildScripts/fork-settings.sh) |
 | **Our changes to upstream's files** | [change-sets/README.md](change-sets/README.md) |
 
-> **RULE 0: only the operator commits, pushes, merges, switches branches or completes a pull request.**
-> Agents leave their work in the working tree, say what they touched, and stop.
+> **RULE 0 in this fork: agents may commit, push and merge into this repository** (Chris, 2026-12-26: "Going forward feel free to merge as
+> you like"). Each change goes through a pull request, and is merged after its checks pass. What stays with Chris is in sec. 3.
 
 ## 1. Which document to open
 
@@ -53,9 +53,37 @@ the `CustomCode*` folders. **What this is not:** upstream's documentation. That 
 - Upstream's `.gitignore` ignores `lib/`, `bin/`, `build/`, `Makefile`, `compile` and `*.sgm` anywhere. A file of ours with such
   a name would silently not be committed.
 
+## 3. How we work
+
+Chris is the project manager and designer. The agents (Claude) are the developer and coordinator, and also suggest new ideas (Chris, 2026-12-26).
+
+| Who | Decides or does |
+| --- | --- |
+| **Chris** | The timeline, what goes into each release, and the design |
+| **Agents** | The code, tests and documents, small choices on the way, and commits and merges into this repository |
+| **Together** | Which bugs and new features go into which release, from the [backlog](backlog.md) |
+
+**An agent still asks Chris first** before it publishes a release, contacts the upstream project, or does something that cannot be undone. The
+steps marked **(operator)** in [upstream-merge-and-review.md](upstream-merge-and-review.md) stay with Chris too.
+
+**Before a merge:**
+
+1. Run the checks that fit the change: `verify-fork.sh` always, and `test-mac.sh` when code or scripts of the game change.
+2. Look for anything that should not be public.
+3. Tick or add the items in the [backlog](backlog.md) in the same pull request.
+
+**Bugs, features and ideas** are logged in the backlog when they come up, also when nobody works on them yet.
+
+| Bug | What happens |
+| --- | --- |
+| **It stops the game or makes it unplayable** | Fixed as quickly as possible, in the current release |
+| **Simple** | The agent uses its own judgment, and tries to get the fix into the current release |
+| **Anything else** | Logged, and Chris and the agents choose the release together |
+
 ## History
 
 | When | What |
 | --- | --- |
+| 2026-12-26 | How we work: sec. 3. RULE 0 lets agents merge here (Chris). |
 | 2026-12-26 | The folder `business-brain/` for AI captains and their players (Chris). |
 | 2026-12-25 | First version (Chris: "create the needed folders for the CustomCodeDoc as we have done with other forked projects"). |
