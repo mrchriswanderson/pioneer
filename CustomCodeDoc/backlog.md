@@ -20,16 +20,17 @@ copilot that talks with the player and flies the ship.
 | [mac-20260907-1](https://github.com/mrchriswanderson/pioneer/releases/tag/mac-20260907-1) | The game on a Mac, without the copilot | Published 2026-12-26 |
 | [r1](https://github.com/mrchriswanderson/pioneer/releases/tag/r1) | The Mac game with the AI copilot: it flew to Los Angeles and docked | Published 2026-12-26. B-012 and B-014 are still open |
 | **r2** | The copilot at the station: prices, missions, jobs by prompt. Then combat | **Being built now** |
-| After r2 | Wanted or planned, no release chosen | Sec. 4 |
-| Around r10 | Multiplayer, if we do it (Chris, 2026-12-26) | Sec. 5.2 |
-| Ideas | Not decided | Sec. 5 |
+| **r3** | Jumps to other stars, and a ship computer that runs combat programs | Next, sec. 4 |
+| After r3 | Wanted or planned, no release chosen | Sec. 5 |
+| Around r10 | Multiplayer, if we do it (Chris, 2026-12-26) | Sec. 6.2 |
+| Ideas | Not decided | Sec. 6 |
 
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-061**.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-064**.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
-- An idea becomes work only when Chris says so. It then moves from sec. 5 to sec. 4 or to a release.
+- An idea becomes work only when Chris says so. It then moves from sec. 6 to sec. 5 or to a release.
 
 ## 2. Release r1: the first flight
 
@@ -64,10 +65,15 @@ Chris asked for these on 2026-12-26. The order is a suggestion.
 - [ ] **B-017** The AI reads the Bulletin Board
 - [ ] **B-018** The AI reads the details of a mission, such as destination, pay and deadline
 - [ ] **B-019** The AI suggests a mission, and the player says yes before it is accepted
+- [ ] **B-063** The AI reads the station's equipment shop: what is on sale, the price, and whether it fits the ship (Chris, 2026-12-26). It can
+  then suggest a purchase, such as a radar, without which the ship gives no warning of an attack
 
 **Everyday jobs by prompt**
 
-- [ ] **B-020** Refuel and repair
+- [ ] **B-020** **Ship care at docking** (Chris, 2026-12-26): one request while docked refuels the ship, repairs the hull, and takes care of the
+  hyperdrive's fuel and service and of unpaid fines. The player says yes before money is spent
+- [ ] **B-062** **A check before launch** (Chris, 2026-12-26): enough fuel for the trip, the hull, unpaid fines, the mission's cargo on board, and
+  whether the deadline can be met
 - [ ] **B-021** Buy and sell goods. The player says yes before money is spent
 - [ ] **B-022** Fly a mission from accepting it to being paid, from one prompt
 
@@ -77,20 +83,42 @@ Chris asked for these on 2026-12-26. The order is a suggestion.
 - [ ] **B-024** Escape
 - [ ] **B-025** Fight back. The AI asks before it attacks anyone first
 - [ ] **B-026** A test of how well that autopilot fights in the player's ship
+- [ ] **B-061** **Combat test flights:** practice fights that the player can start, and that we run in development too, also with a real AI
+  connected (Chris, 2026-12-26). Each starts the same way every time, so that results can be compared, and the player's saved games stay untouched
 
 **To publish it**
 
 - [ ] **B-027** All tests pass, and each feature above was seen working in the game
 - [ ] **B-028** A branch, a tag, the downloads and the release page
 
-## 4. After r2: wanted or planned
+## 4. Release r3: other stars, and a ship computer
+
+The release after r2. Chris wants the ship computer in it (2026-12-26), after the example of [kOS](https://github.com/KSP-KOS/KOS), a mod that
+puts programmable computers into Kerbal Space Program. How it works is not designed yet, so the details below are Claude's suggestions.
+
+**Other stars**
+
+- [ ] **B-031** **Jumps to other stars**, with the route, the range and the reason when a jump is not possible
+
+**The ship computer**
+
+- [ ] **B-043** **A computer in the ship**, with a CPU and a memory. The CPU sets how fast programs run, and the memory how large they may
+  be. Better computers can be bought
+- [ ] **B-040** **Combat programs to load:** the AI or the player writes rules, such as "below 30% shields, turn away and run", loads them
+  into the computer, and the ship follows them at the game's full speed
+
+**A first step (Claude's suggestion):** a small program language of our own that can only read the ship's data and give the ship orders. A
+program cannot reach files, the network or the rest of the game. The test flights of B-061 show whether a program fights well.
+
+**kOS is an example, not a source.** It is under GPL-3.0, like Pioneer. We describe the ideas in our own words and write our own code.
+
+## 5. After r3: wanted or planned
 
 These have no release yet.
 
 - [ ] **B-029** **Models on your own computer**, through Ollama or a similar program, as KSP AI Bridge does (Chris, 2026-12-26). Best after
   B-030, because small models do better with one checked plan than with many single steps
 - [ ] **B-030** **Flight plans:** the AI writes a list of steps, the game checks it and flies it alone, with a safe stop when a step fails
-- [ ] **B-031** **Jumps to other stars**, with the route, the range and the reason when a jump is not possible
 - [ ] **B-032** More about the ship: shields, cargo, equipment, jump range
 - [ ] **B-033** **Pause AI**, a button that refuses every new command
 - [ ] **B-034** The game can wait while the AI thinks
@@ -100,29 +128,28 @@ These have no release yet.
 - [ ] **B-038** The copilot on Windows. The game's side of the link is not written for it yet
 - [ ] **B-039** The renderer in the long term: [open-points.md](open-points.md) sec. 1
 
-## 5. Ideas
+## 6. Ideas
 
 > **Nothing here is decided.** "Chris" means that the idea is Chris's, and the details may be Claude's. "Claude" means that Claude
 > suggested it.
 
-### 5.1 How AIs fight, sense and remember
+### 6.1 How AIs fight, sense and remember
 
 The thought behind them: a language model needs seconds to think, which is too slow for a fight. So it writes programs before the
 fight, and they run in the game at full speed. What a program knows depends on the ship's sensors.
+The programs and the computer that runs them are planned for r3 (sec. 4). These ideas build on them.
 
 | # | Idea | From |
 | --- | --- | --- |
-| **B-040** | **Programs to upload:** the AI writes rules, such as "below 30% shields, turn away and run", and the ship follows them | Chris |
 | **B-041** | **Sensors as limits:** delay, range and accuracy decide what a program knows, and better sensors improve them | Chris |
 | **B-042** | The same sensor limits for the player's ship and the AI ships | Claude |
-| **B-043** | **Ship computers:** a better one holds bigger programs and reacts faster | Claude |
 | **B-044** | **Machine learning modules**, trained on simulated fights and installed like a program | Chris |
 | **B-045** | **Memory:** a ship's log, saved with the game, that a new session or another model can read | Chris |
 | **B-046** | **The context window as part of the game:** a gauge shows how full it is. The game can only estimate it, from what it sends and receives | Chris |
 | **B-047** | **Different models as captains**, with their results recorded: missions, money, fights | Chris |
 | **B-048** | **AI against AI**, with rankings | Chris |
 
-### 5.2 Several captains or players
+### 6.2 Several captains or players
 
 Pioneer is a game for one player. Its wiki says that ["actual multiplayer won't ever be in the game"](../wiki/network-features.md).
 
@@ -134,7 +161,7 @@ Pioneer is a game for one player. Its wiki says that ["actual multiplayer won't 
 | **B-055** | **Multiplayer**, most likely around r10. Time warp has to be worked out between the players, as LunaMultiplayer does for Kerbal Space Program | Chris |
 | **B-056** | **Warping distance in place of time:** ships cross a star system with a fast drive, so that nobody has to speed up the clock that all players share. This is Claude's reading of Chris's words "warp distance travel over time warp" | Chris |
 
-### 5.3 The copilot and the project
+### 6.3 The copilot and the project
 
 | # | Idea | From |
 | --- | --- | --- |
@@ -150,5 +177,6 @@ Pioneer is a game for one player. Its wiki says that ["actual multiplayer won't 
 
 | When | What |
 | --- | --- |
+| 2026-12-26 | The check before launch (B-062) and the equipment shop (B-063) are in r2 (Chris). B-020 is now all of the ship care at docking (Chris). Combat test flights in r2 (B-061). r3 is the next release: B-031, B-040 and B-043 move there (Chris). |
 | 2026-12-26 | r1 is published: B-010, B-011, B-013 and B-015 are done. |
 | 2026-12-26 | First version (Chris: "All of this is written up in the backlog and let us make a check list that we publish, and track for the different releases"). |
