@@ -3,7 +3,7 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/tests/game.sh
-# Version: 1.0.0
+# Version: 1.0.1
 # Changed: 2026-12-25 06:46:35 PM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
@@ -21,7 +21,8 @@ LOG="$HOME/game.txt"
 RUN_SECONDS=10
 
 cd "$ROOT"
-"$ROOT/build/pioneer" -sa=0,0,0,0,18 HiddenWindow=1 DisableSound=1 HeadtrackingPort=0 EnableJoystick=0 > "$LOG" 2>&1 &
+# VSync=0: with it on, the game waits for the screen's refresh, which does not come while the display sleeps.
+"$ROOT/build/pioneer" -sa=0,0,0,0,18 HiddenWindow=1 DisableSound=1 HeadtrackingPort=0 EnableJoystick=0 VSync=0 > "$LOG" 2>&1 &
 game=$!
 
 # Function fail - Show the end of the game's log and the reason, and stop the game
@@ -62,4 +63,5 @@ echo "The game ran for $RUN_SECONDS seconds at Cydonia and quit normally."
 # Change Log (oldest first; add new entries at the end)
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # 2026-12-25 - 1.0.0: First version (Chris: "we should have a test suite to run").
+# 2026-12-26 - 1.0.1: Runs while the display sleeps too: VSync=0.
 #-------------------------------------------------------------------------------------/
