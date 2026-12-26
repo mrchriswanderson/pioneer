@@ -3,8 +3,8 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/verify-fork.sh
-# Version: 1.1.0
-# Changed: 2026-12-25 06:47:21 PM PST
+# Version: 1.2.1
+# Changed: 2026-12-26 09:29:02 AM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   Is this fork still in order? Run it before every hand-off and during every upstream merge.
@@ -117,7 +117,7 @@ check_changes() {
     else
       report PASS "$file is in a change set"
     fi
-  done < <(git -c core.quotePath=false diff --name-only --no-renames "$UPSTREAM_NOW" -- . ':(exclude)CustomCode*' ':(exclude)wiki')
+  done < <(git -c core.quotePath=false diff --name-only --no-renames "$UPSTREAM_NOW" -- . ':(exclude)CustomCode*' ':(exclude)wiki' ':(exclude)business-brain')
   report INFO "upstream files we changed: $count"
 }
 
@@ -181,4 +181,5 @@ echo "Total: $FAILS FAIL, $WARNS WARN"
 # 2026-12-25 - 1.0.2: wiki/ is a folder of ours, so it needs no change set.
 # 2026-12-25 - 1.1.0: Guards for cs04 and cs05.
 # 2026-12-26 - 1.2.0: Guards for cs03.
+# 2026-12-26 - 1.2.1: business-brain/ is a folder of ours, so it needs no change set.
 #-------------------------------------------------------------------------------------/
