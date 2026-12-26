@@ -43,7 +43,8 @@ and all other pages are ours. No mission text or ship name ever goes in there.
 **Proposed:**
 
 - What the engine invents is **stored with the player's game**, never in these files. These pages are the same for everyone.
-- A check before a story goes into the game: no contradiction with the timeline, the place exists, and the mission is one that the game can carry out.
+- **Checks before a story goes into the game.** The game checks that the place exists and that it can carry out the mission. It cannot check a story against the
+  timeline: the agent does that itself, and a person reads the ready-made catalog.
 - **A captain does not get to see the engine's plans.** It learns of a story the way a pilot would: from the Bulletin Board, from messages and from people.
 - **The license travels.** Text taken from `world/` stays under CC BY-SA 3.0, with credit.
 
