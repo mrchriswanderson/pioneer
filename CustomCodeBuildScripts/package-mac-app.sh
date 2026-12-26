@@ -3,8 +3,8 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/package-mac-app.sh
-# Version: 1.1.0
-# Changed: 2026-12-25 06:50:59 PM PST
+# Version: 1.2.0
+# Changed: 2026-12-26 07:46:08 AM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   Packs the compiled game as out/Pioneer.app, which starts with a double-click.
@@ -18,8 +18,9 @@
 #   It has no Apple developer signature. On the Mac that built it, it opens as usual. On
 #   another Mac it opens only after the steps in mac-app/read-me-first.txt.
 #
-#   --release also makes the download for the Releases page, out/Pioneer-mac-*.zip. It
-#   stops unless everything is committed and the game was built from that commit,
+#   --release also makes the downloads for the Releases page: out/Pioneer-<tag>-mac-*.zip,
+#   and out/Pioneer-copilot-<tag>.zip if there is a copilot/ folder. <tag> is the tag of
+#   the commit, or its short number if it has none. It stops unless everything is committed and the game was built from that commit,
 #   because the license asks for the exact source of what we publish. It uploads nothing.
 #
 #   Usage:
@@ -222,10 +223,29 @@ sign_app() {
   codesign --verify --deep --strict "$WORK/Pioneer.app" || fail "the signature of the app is not valid."
 }
 
+# Function release_name - Print the tag of this commit, or its short number
+release_name() {
+  git -C "$ROOT" describe --tags --exact-match HEAD 2>/dev/null || git -C "$ROOT" rev-parse --short=9 HEAD
+}
+
+# Function make_checksum - Write the checksum of a download beside it
+make_checksum() { (cd "$ROOT/out" && shasum -a 256 "$1" | tee "$1.sha256"); }
+
+# Function make_copilot_zip - Pack the committed files of copilot/ with the license
+make_copilot_zip() {
+  local name
+  [ -d "$ROOT/copilot" ] || return 0
+  name="Pioneer-copilot-$(release_name)"
+  info "making $name.zip"
+  # git archive takes only committed files, so node_modules/ and local settings stay out.
+  git -C "$ROOT" archive --format=zip --prefix="$name/" --add-file=licenses/GPL-3.txt -o "$ROOT/out/$name.zip" HEAD:copilot
+  make_checksum "$name.zip"
+}
+
 # Function make_zip - Pack the app, the read-me and the licenses for download
 make_zip() {
   local name folder
-  name="Pioneer-mac-$(uname -m)-$(git -C "$ROOT" rev-parse --short=9 HEAD)"
+  name="Pioneer-$(release_name)-mac-$(uname -m)"
   folder="$WORK/$name"
   info "making $name.zip"
   mkdir "$folder"
@@ -235,7 +255,7 @@ make_zip() {
   rm -f "$ROOT/out/$name.zip"
   # No extra attributes: they hold details of this Mac, and other unzip programs turn them into files.
   ditto -c -k --norsrc --noextattr --noqtn --noacl --keepParent "$folder" "$ROOT/out/$name.zip"
-  (cd "$ROOT/out" && shasum -a 256 "$name.zip" | tee "$name.zip.sha256")
+  make_checksum "$name.zip"
 }
 
 check_start
@@ -252,7 +272,7 @@ sign_app
 "$CONTENTS/MacOS/start-pioneer" -v >/dev/null || fail "the packed game does not start."
 rm -rf "$APP"
 mv "$WORK/Pioneer.app" "$APP"
-if [ "$RELEASE" = true ]; then make_zip; fi
+if [ "$RELEASE" = true ]; then make_zip; make_copilot_zip; fi
 rm -rf "$WORK"
 info "done. Double-click $APP"
 
@@ -262,4 +282,6 @@ info "done. Double-click $APP"
 # 2026-12-25 - 1.0.0: First version (Chris: an app to click instead of the Terminal).
 # 2026-12-25 - 1.1.0: --release makes the download. The app has the license texts and a full
 #                      signature, and the launcher is compiled (Chris: a release for the Mac).
+# 2026-12-26 - 1.2.0: --release names the downloads after the tag, and packs the AI copilot
+#                      as a second download (Chris: publish r1).
 #-------------------------------------------------------------------------------------/
