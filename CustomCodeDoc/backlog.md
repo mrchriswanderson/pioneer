@@ -68,7 +68,8 @@ Chris asked for these on 2026-12-26. The order is a suggestion.
 
 **Everyday jobs by prompt**
 
-- [ ] **B-020** Refuel and repair
+- [ ] **B-020** **Ship care at docking** (Chris, 2026-12-26): one request while docked refuels the ship, repairs the hull, and takes care of the
+  hyperdrive's fuel and service and of unpaid fines. The player says yes before money is spent
 - [ ] **B-021** Buy and sell goods. The player says yes before money is spent
 - [ ] **B-022** Fly a mission from accepting it to being paid, from one prompt
 
@@ -172,6 +173,6 @@ Pioneer is a game for one player. Its wiki says that ["actual multiplayer won't 
 
 | When | What |
 | --- | --- |
-| 2026-12-26 | Combat test flights in r2 (B-061). r3 is the next release: B-031, B-040 and B-043 move there (Chris). |
+| 2026-12-26 | B-020 is now all of the ship care at docking (Chris). Combat test flights in r2 (B-061). r3 is the next release: B-031, B-040 and B-043 move there (Chris). |
 | 2026-12-26 | r1 is published: B-010, B-011, B-013 and B-015 are done. |
 | 2026-12-26 | First version (Chris: "All of this is written up in the backlog and let us make a check list that we publish, and track for the different releases"). |
