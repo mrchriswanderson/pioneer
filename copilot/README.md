@@ -75,7 +75,8 @@ Codex stops a tool after 60 seconds. So write `tool_timeout_sec = 1600` under `[
 5. Press **Take controls** when you want the ship back.
 6. At a station, write for instance: `Which mission here suits us best?` or `Find us work.`
 7. **AI spends** in the window sets how much the AI may spend without a question, for each stop at a station. At the start it asks you about
-   all money, with **Yes, do it** and **No**. It always asks about missions that are about killing or lead to another star, and about illegal goods.
+   all money, with **Yes, do it** and **No**. It always asks about missions that are about killing or lead to another star, about illegal goods, and before it sells cargo that
+   you brought. With five open missions it asks about the next one. Below the box you see what it has spent by itself, and a button to count anew.
 8. `Take care of the ship` is one request for fuel, hull, fine and hyperdrive, with one price. `Are we ready to fly to Earth?` checks the
    ship and your missions, and says about how long the trip takes and how much fuel it needs.
 
@@ -92,7 +93,7 @@ claude mcp add --env PIONEER_CAPTAIN=wren --scope user pioneer -- node <folder>/
 ### When you are attacked
 
 A fight can be over in half a minute, which is faster than an AI answers. So the ship acts by itself at the first hit, by a
-standing order that you or the AI choose before: run to the nearest station (the start setting), fight, or only tell the AI.
+standing order that you or the AI choose before: run to the nearest station (the start setting), fight, or only tell the AI. The AI asks you before it makes that order riskier.
 It does this only while the AI may fly. Say for instance: `If pirates attack us, fight, but run when the hull is below half.`
 
 - The game's own combat autopilot fights, the one that the pirates use. It fires the lasers, not the missiles.

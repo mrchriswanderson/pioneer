@@ -105,6 +105,13 @@ the price fits into what is left of it. It asks with Yes and No for the rest, an
 
 - a mission about killing or fighting, or one that leads to another star system, because the AI cannot jump yet
 - goods that are illegal there, and all trade while the limit is nothing
+- cargo that it did not buy by itself: it is the player's (B-083)
+- the next mission when five are open (B-086)
+- a price that would bring all it has spent by itself above ten times the limit. The window shows the sum, and **Count anew** sets it back to zero (B-084)
+
+`fight` asks before a standing order that is riskier than the one that the player has said Yes to: `escape` is the safest, then `report`, then `attack`, and
+`attack` with a lower limit for the hull. At the start the player's order is `escape`. An attack on an attacker with a lower limit asks too (B-085). In combat
+practice nothing is asked.
 
 Lawful missions that cost nothing are accepted without a question. The limit lies in the game and is saved with it. So neither the AI nor a text in an advert can raise it. It starts
 again at each docking.
@@ -148,12 +155,15 @@ switches it back. No enemy of the game fires missiles by itself, so the practice
   High, paid $225. The check said 1.57 days and 59% fuel for the way there; it took 1.67 days and 64%.
 - **r2, practice with a real AI, the other two fights:** the weak pirate was beaten in 79 s with 100% hull. From the pirate with missiles the ship ran
   at 47% hull and got away; it did not win.
-- **Not tested:** Linux, Codex. Windows has no bridge yet.
+- **r2, the tighter rules,** with a test client: it sold what it had bought and asked for the player's cargo, asked for each riskier order and for no safer one, and
+  asked at the sixth mission. The sum was kept in a saved game, and the button set it to zero. A ship that was hit fled and docked, and the log had the fight.
+- **Not tested:** the limit of ten stops when it is reached. Linux, Codex. Windows has no bridge yet.
 
 ## History
 
 | When | What |
 | --- | --- |
+| 2026-12-26 | r2: the AI asks before it sells the player's cargo, takes a sixth mission or gives a riskier order, and has a limit in all. |
 | 2026-12-26 | r2: the AI acts by itself up to a limit, `scan`, the captain's handbook, and a pilot of unknown skill in combat practice. |
 | 2026-12-26 | r2: combat practice. ECM also before a program flies. |
 | 2026-12-26 | r2: combat with `fight`, and an orbit beside a station counts as reached. |

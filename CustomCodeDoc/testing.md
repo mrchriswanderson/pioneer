@@ -27,6 +27,7 @@ name it: `CustomCodeBuildScripts/test-mac.sh --no-build renderer`.
 | `renderer` | Near objects cover far objects, drawn by the Mac's graphics driver | 30 s |
 | `game` | The game starts at Cydonia, runs ten seconds and quits, without an unknown error | 90 s |
 | `fork` | Our changes to upstream's files are all there: `verify-fork.sh` | 30 s |
+| `lua-names` | Our game scripts use no name that nothing defines. The game would close at that line | 60 s |
 
 - **A test that hangs is stopped at its limit and fails.** So is everything it started.
 - **Your own game is safe.** Each test has an empty home folder, so it never sees your settings or saved games. It does not close a
@@ -60,4 +61,5 @@ Tried on 2026-12-25 with stand-ins:
 
 | When | What |
 | --- | --- |
+| 2026-12-26 | `lua-names`. |
 | 2026-12-25 | First version. |
