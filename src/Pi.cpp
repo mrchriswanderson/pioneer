@@ -63,6 +63,8 @@
 #include "core/OS.h"
 
 #include "lua/Lua.h"
+#include "aibridge/AiBridge.h" // FORK: cs03
+#include "aibridge/LuaAiBridge.h"
 #include "lua/LuaConsole.h"
 #include "lua/LuaEvent.h"
 #include "lua/LuaTimer.h"
@@ -417,6 +419,12 @@ void Pi::App::OnStartup()
 	Pi::luaConsole.reset(new LuaConsole());
 	Pi::luaConsole->SetupBindings();
 
+	// FORK: cs03 -- CustomCodeDoc/change-sets/cs03-ai-bridge.md
+	// The local interface for an AI copilot. EnableAIBridge=0 in config.ini switches it off.
+	LuaAiBridge::Register();
+	if (!m_noGui && Pi::config->Int("EnableAIBridge", 1) != 0)
+		AiBridge::Start(FileSystem::JoinPath(FileSystem::GetUserDir(), "ai-bridge"));
+
 #ifdef REMOTE_LUA_REPL
 #ifndef REMOTE_LUA_REPL_PORT
 #define REMOTE_LUA_REPL_PORT 12345
@@ -439,6 +447,7 @@ void Pi::App::OnShutdown()
 {
 	PROFILE_SCOPED()
 	Output("Pi shutting down.\n");
+	AiBridge::Stop(); // FORK: cs03
 
 #ifdef REMOTE_LUA_REPL
 	Pi::luaConsole->CloseTCPDebugConnection();
