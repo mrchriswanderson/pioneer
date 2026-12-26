@@ -41,7 +41,7 @@ Expected: `claude mcp list` shows `pioneer`.
 
 ## 3. Give it the knowledge
 
-The download of r1 does not contain the Business Brain yet. Get it with these commands:
+From r2 on, the copilot has the knowledge inside, and you can skip this step. The download of r1 does not contain the Business Brain yet. Get it with these commands:
 
 ```bash
 git clone --depth 1 --filter=blob:none --sparse https://github.com/mrchriswanderson/pioneer.git pioneer-brain
