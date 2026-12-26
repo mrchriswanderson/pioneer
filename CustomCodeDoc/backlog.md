@@ -28,7 +28,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-072**.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-073**.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 6 to sec. 5 or to a release.
 
@@ -59,8 +59,8 @@ copilot that talks with the player and flies the ship.
 
 Chris asked for these on 2026-12-26. The order is a suggestion.
 
-**Under review for r2:** an agent that makes missions (B-069, sec. 5.3). Chris would like a first one in r2, and the work it takes is being
-looked at. It joins this list when Chris decides so.
+**Under review for r2:** an agent that makes missions (B-069, sec. 5.3), and the chance of winning a fight (B-072, sec. 5.1). The work they
+take is being looked at. They join this list when Chris decides so.
 
 **At the station**
 
@@ -132,6 +132,8 @@ These have no release yet.
 - [ ] **B-037** **An AI explorer** that travels from system to system by itself and keeps a logbook
 - [ ] **B-038** The copilot on Windows. The game's side of the link is not written for it yet
 - [ ] **B-039** The renderer in the long term: [open-points.md](open-points.md) sec. 1
+- [ ] **B-072** **The chance of winning a fight** (Chris, 2026-12-26): the AI estimates it and tells the player. It looks at the size and design
+  of each ship, the weapons that it can scan, how many enemies there are, and how good their pilots seem from earlier fights. **Under review for r2**
 
 ### 5.2 AI captains: what they know and who they are
 
@@ -206,6 +208,7 @@ Pioneer is a game for one player. Its wiki says that ["actual multiplayer won't 
 
 | When | What |
 | --- | --- |
+| 2026-12-26 | The chance of winning a fight: B-072 (Chris). |
 | 2026-12-26 | AI captains' knowledge and personalities, and the story engine: B-064 to B-071 (Chris). |
 | 2026-12-26 | The check before launch (B-062) and the equipment shop (B-063) are in r2 (Chris). B-020 is now all of the ship care at docking (Chris). Combat test flights in r2 (B-061). r3 is the next release: B-031, B-040 and B-043 move there (Chris). |
 | 2026-12-26 | r1 is published: B-010, B-011, B-013 and B-015 are done. |
