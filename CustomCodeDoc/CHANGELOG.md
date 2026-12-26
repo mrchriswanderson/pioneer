@@ -22,8 +22,8 @@ metadata:
 
 ## 2026-12-26 -- The Business Brain: what an AI knows before it flies
 
-**Work item:** none yet
-**Status:** `AWAITING REVIEW`
+**Work item:** B-065 to B-068 in the [backlog](backlog.md)
+**Status:** `COMMITTED`
 
 - Asked by Chris: "a Business Brain Wiki idea for the people who set up the AI", with personalities, documentation and training videos.
 - New folder [business-brain/](../business-brain/README.md): a one-page brief, pages on ship care, missions, law and history, six personalities and a blank one,

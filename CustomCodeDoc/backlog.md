@@ -143,10 +143,14 @@ The language model comes from outside the game, so we do not control it. What we
 - [ ] **B-064** **The AI acts by itself**, and asks the player first when something is concerning, such as money. This may change B-019, where
   the player confirms every mission
 - [ ] **B-065** **A knowledge base for AI captains**, public in this repository. Chris calls it a "Business Brain Wiki". An AI reads it before it
-  flies: the backstory, the history of the solar system, how the game works, and good habits, explained as to a new intern
-- [ ] **B-066** **Personalities:** profiles that the player picks or writes for an AI captain. A careful one refuels at every landing, for example
-- [ ] **B-067** **Steps to play and to set up your agent**, and a page about where this project is heading
-- [ ] **B-068** **Videos on how to play**, on YouTube
+  flies: the backstory, the history of the solar system, how the game works, and good habits, explained as to a new intern.
+  **Written** in [business-brain/](../business-brain/README.md); no AI has flown with it yet
+- [ ] **B-066** **Personalities:** profiles that the player picks or writes for an AI captain. A careful one refuels at every landing, for example.
+  **Written:** [six and a blank one](../business-brain/personalities/README.md); not yet tried in a flight
+- [ ] **B-067** **Steps to play and to set up your agent**, and a page about where this project is heading. **Written:**
+  [the steps](../business-brain/guides/set-up-your-captain.md) and [the page](../business-brain/guides/where-we-are-heading.md); nobody has followed the steps from
+  start to end yet
+- [ ] **B-068** **Videos on how to play**, on YouTube. **Planned:** [six videos, three with a script](../business-brain/guides/videos/README.md); none is recorded
 
 ### 5.3 The story engine: a second kind of agent
 
@@ -208,6 +212,7 @@ Pioneer is a game for one player. Its wiki says that ["actual multiplayer won't 
 
 | When | What |
 | --- | --- |
+| 2026-12-26 | B-065 to B-068: what is written, and what is still to be tried. |
 | 2026-12-26 | The chance of winning a fight: B-072 (Chris). |
 | 2026-12-26 | AI captains' knowledge and personalities, and the story engine: B-064 to B-071 (Chris). |
 | 2026-12-26 | The check before launch (B-062) and the equipment shop (B-063) are in r2 (Chris). B-020 is now all of the ship care at docking (Chris). Combat test flights in r2 (B-061). r3 is the next release: B-031, B-040 and B-043 move there (Chris). |
