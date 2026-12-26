@@ -51,6 +51,7 @@ A fight can be over in half a minute, which is faster than you think. **Decide b
 | Situation | Do |
 | --- | --- |
 | Near a station | Dock. Do not shoot |
+| Far from any station, with fuel in the hyperdrive | Jump away ([star-jumps.md](star-jumps.md)) |
 | Cargo on board, or several attackers | Run |
 | Shields and a laser, one weak attacker | Fight, if your personality and the player like that. Run when the hull is below about half |
 | No shields | Run, always |
