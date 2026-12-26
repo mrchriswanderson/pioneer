@@ -28,7 +28,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-062**.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-064**.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 6 to sec. 5 or to a release.
 
@@ -65,11 +65,15 @@ Chris asked for these on 2026-12-26. The order is a suggestion.
 - [ ] **B-017** The AI reads the Bulletin Board
 - [ ] **B-018** The AI reads the details of a mission, such as destination, pay and deadline
 - [ ] **B-019** The AI suggests a mission, and the player says yes before it is accepted
+- [ ] **B-063** The AI reads the station's equipment shop: what is on sale, the price, and whether it fits the ship (Chris, 2026-12-26). It can
+  then suggest a purchase, such as a radar, without which the ship gives no warning of an attack
 
 **Everyday jobs by prompt**
 
 - [ ] **B-020** **Ship care at docking** (Chris, 2026-12-26): one request while docked refuels the ship, repairs the hull, and takes care of the
   hyperdrive's fuel and service and of unpaid fines. The player says yes before money is spent
+- [ ] **B-062** **A check before launch** (Chris, 2026-12-26): enough fuel for the trip, the hull, unpaid fines, the mission's cargo on board, and
+  whether the deadline can be met
 - [ ] **B-021** Buy and sell goods. The player says yes before money is spent
 - [ ] **B-022** Fly a mission from accepting it to being paid, from one prompt
 
@@ -173,6 +177,6 @@ Pioneer is a game for one player. Its wiki says that ["actual multiplayer won't 
 
 | When | What |
 | --- | --- |
-| 2026-12-26 | B-020 is now all of the ship care at docking (Chris). Combat test flights in r2 (B-061). r3 is the next release: B-031, B-040 and B-043 move there (Chris). |
+| 2026-12-26 | The check before launch (B-062) and the equipment shop (B-063) are in r2 (Chris). B-020 is now all of the ship care at docking (Chris). Combat test flights in r2 (B-061). r3 is the next release: B-031, B-040 and B-043 move there (Chris). |
 | 2026-12-26 | r1 is published: B-010, B-011, B-013 and B-015 are done. |
 | 2026-12-26 | First version (Chris: "All of this is written up in the backlog and let us make a check list that we publish, and track for the different releases"). |
