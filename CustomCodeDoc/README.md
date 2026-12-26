@@ -28,6 +28,7 @@ the `CustomCode*` folders. **What this is not:** upstream's documentation. That 
 
 | To... | Open |
 | --- | --- |
+| See the backlog and the checklist of each release | [backlog.md](backlog.md) |
 | Compile the game on a Mac | [mac-build.md](mac-build.md) |
 | Run the tests, or add one | [testing.md](testing.md) |
 | Take a new upstream version, or see what upstream did | [upstream-merge-and-review.md](upstream-merge-and-review.md) |
