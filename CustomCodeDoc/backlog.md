@@ -28,7 +28,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-089**.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-091**.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 6 to sec. 5 or to a release.
 - **A bug gets a number here too**, and its text starts with **Bug:**. How bugs are handled, and who decides what: [README.md](README.md) sec. 3.
@@ -98,6 +98,13 @@ Chris asked for these on 2026-12-26. The order is a suggestion.
 - [x] **B-076** **Scan the ships you meet** for their specifications. The AI uses them for B-072. In a later release a ship may deceive the
   scan (B-077)
 
+**Danger on the way** (Chris, 2026-12-26)
+
+- [ ] **B-089** **The toll taker:** a pirate who calls and asks for cargo before shooting. You pay, run or fight. The copilot hears the demand and
+  can drop cargo ([design](2026-12-26-pirates-alliances-and-deception.md) sec. 8.1)
+- [ ] **B-090** **Dangerous missions inside a star system:** a pirate may wait on the way. The mission says so before you accept it, and it pays more
+  ([design](2026-12-26-pirates-alliances-and-deception.md) sec. 8.2)
+
 **What the AI may not do by itself** (from the test of trick missions, B-082)
 
 - [x] **B-083** Selling the player's cargo needs a Yes. What the AI bought by itself, it may sell by itself
@@ -149,6 +156,13 @@ program cannot reach files, the network or the rest of the game. The test flight
 
 **kOS is an example, not a source.** It is under GPL-3.0, like Pioneer. We describe the ideas in our own words and write our own code.
 
+**Pirates, friends and deception** (Chris, 2026-12-26). The [design](2026-12-26-pirates-alliances-and-deception.md) is a draft. What it holds beyond these is in sec. 5.4
+
+- [ ] **B-077** **Technology that deceives a scan** (B-076): the first mask, with which a ship looks stronger or weaker than it is. Deceiving is fair
+  play, and better technology sees through it, so both sides keep improving
+- [ ] **B-078** **Types of pirates**, which differ in more than their ships: the scavenger and the raider, after the toll taker of r2 (B-089)
+- [ ] **B-079** **Alliances and making friends**, also with pirates: each group has its own opinion of you, and a friend can become an ally
+
 ## 5. After r3: wanted or planned
 
 These have no release yet.
@@ -196,13 +210,9 @@ The first step is the mission agent in r2 (B-069).
 
 ### 5.4 Pirates, alliances and deception
 
-Chris wants these as part of the tactics of the game (2026-12-26). **The design is a draft:**
-[2026-12-26-pirates-alliances-and-deception.md](2026-12-26-pirates-alliances-and-deception.md). It suggests a small first piece for r2, and Chris chooses the releases.
-
-- [ ] **B-077** **Technology that deceives a scan** (B-076): a ship can look stronger or weaker than it is. Deceiving is fair play, and better
-  technology sees through it, so both sides keep improving
-- [ ] **B-078** **Types of pirates**, which differ in more than their ships
-- [ ] **B-079** **Alliances and making friends**, also with pirates
+Chris wants these as part of the tactics of the game (2026-12-26). The first parts have a release: B-089 and B-090 in r2 (sec. 3), and B-077 to B-079 in r3
+(sec. 4). **No release yet**, from the [design](2026-12-26-pirates-alliances-and-deception.md) sec. 8.3: hunters, Druello's Marauders, smugglers and lurers; false names and ghost ships;
+and stories with bands.
 
 ## 6. Ideas
 
@@ -266,6 +276,7 @@ Pioneer is a game for one player. Its wiki says that ["actual multiplayer won't 
 
 | When | What |
 | --- | --- |
+| 2026-12-26 | The toll taker (B-089) and dangerous missions (B-090) are in r2. The first mask, two types of pirates, and opinions with alliances (B-077 to B-079) are in r3 (Chris). |
 | 2026-12-26 | B-083 to B-088: tighter rules for what the AI does by itself, and a bug. Ticked: seen by Claude in test copies. |
 | 2026-12-26 | B-082, from the test of mission texts that give the copilot orders. |
 | 2026-12-26 | The setup prompt (B-014) is written and tried with Claude Code. B-065 and B-066 are ticked: a separate Claude Code flew as Wren, seen by Claude in a test copy. |
