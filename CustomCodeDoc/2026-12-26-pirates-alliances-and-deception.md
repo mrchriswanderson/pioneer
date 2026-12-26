@@ -2,7 +2,7 @@
 name: 2026-12-26-pirates-alliances-and-deception
 description: The design for types of pirates, for standing, friends and alliances, and for technology that fakes what a scan shows -- with what the game has today, a small first piece and the later steps. Read it before any work on B-077, B-078 or B-079, or on what a scan reports.
 metadata:
-  status: draft -- for Chris to review; nothing is built
+  status: draft -- the releases are decided by Chris (sec. 9), the details are for Chris to review
   owner: Chris
   written: 2026-12-26
 ---
@@ -10,7 +10,7 @@ metadata:
 # Pirates, alliances and deception
 
 **What this is.** A design for types of pirates (B-078), making friends (B-079) and faking a scan (B-077) in the [backlog](backlog.md). **What this is
-not:** code, or a decision about releases. Chris decides those. Every number here is **(Proposed)** by Claude, to be tuned in the practice fights (B-061).
+not:** code. Chris chose the releases on 2026-12-26 (sec. 9). Every number here is **(Proposed)** by Claude, to be tuned in the practice fights (B-061).
 
 > **The idea in one line: you never know for sure who is out there, and neither do they.** "It is all fair to Deceive, if possible, with
 > technology" (Chris, 2026-12-26).
@@ -22,7 +22,7 @@ not:** code, or a decision about releases. Chris decides those. Every number her
 | **How do you make friends?** | By what you do for a group. Each group has a standing with you, and an ally keeps a promise you can call on (sec. 3) |
 | **What can fake a scan?** | A mask, a false name, a decoy and four more, for you and for them (sec. 5) |
 | **How do you see through it?** | A better scanner, a closer or longer look, or a clever check of facts that cannot be faked (sec. 5.3) |
-| **What first?** | A pirate who asks for cargo before shooting. It is small enough for r2 (sec. 8) |
+| **What first?** | A pirate who asks for cargo before shooting. It is in r2, with dangerous missions (sec. 8) |
 
 ## 1. What the game has today
 
@@ -267,7 +267,7 @@ B-072 counts ships, weapons, shields and hull, and works from the report, not fr
 | Idea | Uses | Needs from the [mission agent](2026-12-26-mission-and-story-agent.md) |
 | --- | --- | --- |
 | **The messenger.** Carry an offer from a band to a station that does not trust them | Standing on both sides | Nothing new: it is an errand with two stops |
-| **The false flag.** Somebody robs traders in Druello's colors. Find out who | A mask, seen through by scan | Fights, after r2 |
+| **The false flag.** Somebody robs traders in Druello's colors. Find out who | A mask, seen through by scan | Fights with a story, after r2 |
 | **Bait.** Fly as a "lamb" until the raiders come. The police wait | A mask for the player | Fights |
 | **The amnesty.** A faction forgives a band, if someone brings the terms | A choice that changes two standings | Stories with choices (B-070) |
 | **Old debt.** A captain you let go last year now holds the station's only fuel | "Let a beaten one go", as a fact in the story | Characters that come back (B-070). A person in a story, not a pilot from the fights: sec. 2.3 |
@@ -292,8 +292,8 @@ fight. If you drop it, the ship leaves you alone, for good.
 | **The copilot** | It must see the demand, and get a command to drop cargo. It has neither today |
 | **A practice fight** | "A toll taker", so that we can test it again and again |
 
-**Where you meet it in r2.** The copilot cannot jump before r3 (B-031), and the Solar System has no pirates (sec. 1). So in r2 you meet a toll taker **in the practice fight, or
-after you jump yourself** to a less lawful system with cargo. That holds for all ordinary pirates, and so for the skill levels of B-075 too.
+**Where you meet it.** The Solar System has no pirates of its own (sec. 1). So you meet a toll taker in the practice fight, on a dangerous mission (sec. 8.2), or after
+a jump to a less lawful system with cargo. Chris moved the copilot's jumps to r2 (B-031), so the last one is open to the copilot too.
 
 **Done when** a real AI, called by a toll taker, tells the player the choices, and the ship leaves after the cargo is dropped.
 
@@ -302,19 +302,30 @@ change that turns a fight into a decision, it needs neither standing nor masks, 
 
 **One more thing in r2 costs almost nothing:** build the scan of B-076 as a report (sec. 4). No player sees it, and it saves the most work later.
 
-### 8.2 Afterwards
+### 8.2 Dangerous missions inside a star system
 
-| Step | What | Needs | Suggested |
+Decided by Chris for r2 (B-090): a pirate may wait on the way, the mission says so, and it pays more. **You choose the danger.** The details are **(Proposed)**:
+
+- **The mission brings its own pirate.** Otherwise nothing would happen in the Solar System, whose lawlessness is 0.
+- **"May wait" is meant.** The text gives the danger as low, middle or high, and the pirate does not always come.
+- **The game sets the danger, the pay and the pirate.** A mission agent may ask for a dangerous mission, and only writes its words.
+- **The pirate can be a toll taker.** If the mission's own cargo is dropped, the mission fails, so paying has a price here.
+- **The copilot names the danger**, and what it thinks of the chance to win (sec. 6), before the mission is accepted.
+
+### 8.3 Afterwards
+
+| Step | What | Needs | Release |
 | --- | --- | --- | --- |
-| **1** | The toll taker | Nothing | **r2** |
+| **1** | The toll taker (B-089) and dangerous missions (B-090) | Nothing | **r2** |
 | **2** | Scavenger and raider. Pirates that judge your strength, flee, and give up | Skill levels (B-075), step 1 | r3 |
 | **3** | The mask, "lion" and "lamb", for you and for pirates. The advanced scanner shows more. The truth after a fight | The scan as a report. Fits the sensors of r3 | r3 |
-| **4** | Standing for each group, its page on the screen, bands with a home | Jumps to other stars (r3), or there is only one system to be known in | The release after r3 |
-| **5** | Alliances, calls for help, hunters, Druello's Marauders | Step 4 | The release after r3 |
-| **6** | False names, ghost ships, lurers, smugglers | Steps 3 and 4 | Later |
-| **7** | Stories with bands, betrayal, a hidden base | The story engine (B-070) | Later |
+| **4** | Standing for each group, its page on the screen, bands with a home | Jumps to other stars, which come in r2 | r3 |
+| **5** | Alliances and calls for help | Step 4 | r3 |
+| **6** | Hunters and Druello's Marauders | Step 4 | Not chosen |
+| **7** | False names, ghost ships, lurers, smugglers | Steps 3 and 4 | Not chosen |
+| **8** | Stories with bands, betrayal, a hidden base | The story engine (B-070) | Not chosen |
 
-### 8.3 Risks and traps
+### 8.4 Risks and traps
 
 | Risk | What we do |
 | --- | --- |
@@ -330,16 +341,20 @@ change that turns a fight into a decision, it needs neither standing nor masks, 
 **Not known yet:** how pirates that flee change the difficulty; whether a pirate can pick up dropped cargo by itself, so at first it only counts as taken; and whether a real
 model finds the contradictions of sec. 5.3 without help.
 
-## 9. To decide
+## 9. Decided
 
-| # | Question | Options | Recommended |
-| --- | --- | --- | --- |
-| 1 | **Does the toll taker go into r2?** | A. Yes. B. No, r3 | **A.** It is small, and it shows the new direction in the first release with fights |
-| 2 | **Do the first mask and the next two types go into r3?** | A. Yes. B. A later release | **A.** The sensors of r3 are built at the same time, and both change what a scan reports |
-| 3 | **Do standing and alliances get the release after r3?** | A. Yes. B. Already in r3 | **A.** They need other star systems, which come in r3 |
+By Chris on 2026-12-26, form cloud-1226-26ed.
+
+| # | Question | Decision |
+| --- | --- | --- |
+| 1 | **Does the toll taker go into r2?** | **Yes** |
+| 2 | **Does r2 get dangerous missions inside a star system?** | **Yes** |
+| 3 | **Do the first mask, the scavenger and the raider go into r3?** | **Yes** |
+| 4 | **When do standing and alliances come?** | **In r3**, not in the release after it: "let us do jumps in r2" |
 
 ## History
 
 | When | What |
 | --- | --- |
+| 2026-12-26 | Sec. 9: the releases, decided by Chris. Sec. 8.2: dangerous missions in r2. |
 | 2026-12-26 | First version (Chris: "a whole subsystem of pirate types and alliances that we need to look at"). |
