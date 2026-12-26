@@ -13,7 +13,32 @@ supported by the Pioneer developers. License: [GPL-3.0](LICENSE), like the game.
 | **It cannot yet** | Jump to another star, buy ships, take equipment out of the ship, fire missiles, or wake up by itself when it has stopped listening |
 | **Your ship needs** | An autopilot. The ships of a new game have one |
 
-## 1. Install
+## 1. Let your AI set it up
+
+Paste this into **Claude Code** or **Codex**. It asks you before it changes anything. Or do it yourself with sec. 2.
+
+```text
+Set up the Pioneer copilot for me. Pioneer is a space game, and the copilot is an MCP server that lets you fly my ship in it.
+Work through these steps, tell me before you change something on my computer, and stop at the first step that fails.
+
+1. Check that I am on a Mac or on Linux, and that `node --version` says 24 or later. If not, tell me how to get it, and stop.
+2. Look at the newest release on https://github.com/mrchriswanderson/pioneer/releases and download Pioneer-copilot-<release>.zip and its .sha256 file.
+   Use no other source. Check the sum.
+3. Unpack it into a folder that stays, such as ~/Pioneer-copilot. If that folder exists, ask me first.
+4. In the unpacked folder, the one with package.json, run: npm ci --ignore-scripts
+5. If there is a folder business-brain/personalities, read its README.md, tell me in one line each who can be my captain, and let me choose.
+   The start setting is quill. If there is no such folder, leave out the --env part in step 6.
+6. Connect the server under the name pioneer, for all my projects. Use the full path of the unpacked folder for <folder>, and my choice for <captain>.
+   Claude Code: claude mcp add --env PIONEER_CAPTAIN=<captain> --scope user pioneer -- node "<folder>/src/server.ts"
+   Codex:       codex mcp add pioneer --env PIONEER_CAPTAIN=<captain> -- node "<folder>/src/server.ts"
+   For Codex, also set tool_timeout_sec = 1600 under [mcp_servers.pioneer] in its config.toml, or it stops listening to me after a minute.
+   If a server named pioneer is there already, show it to me and ask before you replace it.
+7. Check that the server is in the list: claude mcp list, or codex mcp list.
+8. Tell me what is left for me: start Pioneer and a game, then open a new session of this app, because it finds the new server only at its start, and say:
+   Be my copilot in Pioneer. Keep listening for me in the game.
+```
+
+## 2. Install it yourself
 
 In this folder:
 
@@ -23,7 +48,7 @@ npm ci --ignore-scripts
 
 The game's side is built into the game, so there is nothing to add to it.
 
-## 2. Connect an AI
+### Connect an AI
 
 **Claude Code**, with the full path of this folder in place of `<folder>`:
 
@@ -31,8 +56,15 @@ The game's side is built into the game, so there is nothing to add to it.
 claude mcp add --scope user pioneer -- node <folder>/src/server.ts
 ```
 
-**Another app:** add a local (stdio) MCP server with the command `node` and the full path of `src/server.ts`. Codex stops a tool
-after 60 seconds unless `tool_timeout_sec` in its settings says otherwise; `1600` is enough for this server. Codex is not tested.
+**Codex:**
+
+```bash
+codex mcp add pioneer -- node <folder>/src/server.ts
+```
+
+Codex stops a tool after 60 seconds. So write `tool_timeout_sec = 1600` under `[mcp_servers.pioneer]` in `~/.codex/config.toml`. The command was tried, a flight with Codex was not.
+
+**Another app:** add a local (stdio) MCP server with the command `node` and the full path of `src/server.ts`.
 
 ## 3. The first flight
 
@@ -54,7 +86,7 @@ folder `business-brain`. The handbook also has six personalities: `quill` (the s
 Choose one with the setting `PIONEER_CAPTAIN`, a name or the full path of a `.md` file of your own:
 
 ```bash
-claude mcp add --scope user pioneer --env PIONEER_CAPTAIN=wren -- node <folder>/src/server.ts
+claude mcp add --env PIONEER_CAPTAIN=wren --scope user pioneer -- node <folder>/src/server.ts
 ```
 
 ### When you are attacked

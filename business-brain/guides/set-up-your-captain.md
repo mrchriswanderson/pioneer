@@ -27,6 +27,8 @@ Expected: the main menu of Pioneer.
 
 ## 2. Connect your AI
 
+**The quick way:** paste the prompt in sec. 1 of the [copilot's guide](https://github.com/mrchriswanderson/pioneer/blob/master/copilot/README.md) into Claude Code or Codex, and it does this step for you. By hand:
+
 1. Download `Pioneer-copilot-r1.zip` from the same page and unpack it to a folder that stays.
 2. In a terminal, go into that folder and run:
    ```bash
