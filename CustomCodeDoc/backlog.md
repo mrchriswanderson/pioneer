@@ -28,9 +28,10 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-074**.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-075**.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 6 to sec. 5 or to a release.
+- **A bug gets a number here too**, and its text starts with **Bug:**. How bugs are handled, and who decides what: [README.md](README.md) sec. 3.
 
 ## 2. Release r1: the first flight
 
@@ -87,6 +88,10 @@ Chris asked for these on 2026-12-26. The order is a suggestion.
 - [ ] **B-026** A test of how well that autopilot fights in the player's ship
 - [ ] **B-061** **Combat test flights:** practice fights that the player can start, and that we run in development too, also with a real AI
   connected (Chris, 2026-12-26). Each starts the same way every time, so that results can be compared, and the player's saved games stay untouched
+
+**On the screen**
+
+- [ ] **B-074** The version of the running game is always visible on the screen, so that we know what we are running (Chris, 2026-12-26)
 
 **A first mission agent, the last item**
 
@@ -216,6 +221,7 @@ Pioneer is a game for one player. Its wiki says that ["actual multiplayer won't 
 
 | When | What |
 | --- | --- |
+| 2026-12-26 | The version on the screen (B-074) is in r2, and bugs are logged here (Chris). |
 | 2026-12-26 | The mission agent (B-069) is the last item of r2. Five ideas join the list: B-073 is new, and B-041, B-043, B-045 and B-056 say more (Chris). |
 | 2026-12-26 | B-065 to B-068: what is written, and what is still to be tried. |
 | 2026-12-26 | The chance of winning a fight: B-072 (Chris). |
