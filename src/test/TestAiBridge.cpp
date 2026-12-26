@@ -102,6 +102,26 @@ TEST_CASE("AI bridge")
 		CHECK_FALSE(AiBridge::Reply(call.id, "{}"));
 	}
 
+	SUBCASE("the AI that writes missions has a token of its own")
+	{
+		const std::string storyFile = std::string(folder) + "/missions.json";
+		struct stat s;
+		REQUIRE(stat(storyFile.c_str(), &s) == 0);
+		CHECK((s.st_mode & 0777) == 0600);
+		Json story;
+		std::ifstream(storyFile) >> story;
+		CHECK(story["token"] != token);
+		for (const bool isStory : { true, false }) {
+			std::thread client([&] { Post(order, isStory ? story["token"].get<std::string>() : token); });
+			AiBridge::Call call;
+			while (!AiBridge::Next(call))
+				std::this_thread::sleep_for(std::chrono::milliseconds(5));
+			CHECK(call.story == isStory);
+			AiBridge::Reply(call.id, "{}");
+			client.join();
+		}
+	}
+
 	SUBCASE("without a flight the AI is told so")
 	{
 		CHECK(Has(Post(order, token), "no flight is open"));
@@ -121,6 +141,7 @@ TEST_CASE("AI bridge")
 
 	AiBridge::Stop();
 	CHECK(access(file.c_str(), F_OK) != 0);
+	CHECK(access((std::string(folder) + "/missions.json").c_str(), F_OK) != 0);
 	rmdir(folder);
 }
 

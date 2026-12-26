@@ -83,19 +83,36 @@ The game cannot wake an AI. The AI hears you only while it waits on the game, an
 | AI is working | It gets your line with its next step |
 | AI idle | It has stopped. Your line is kept until you write to it in its own app |
 
-## 5. Safety
+## 5. An AI that writes missions
+
+A second AI can write new missions while you play. They appear on the bulletin boards, and you or your copilot find, accept and fly them like
+any other. It cannot fly your ship, and the copilot cannot write missions. Connect it in the same way, under a name of its own:
+
+```bash
+claude mcp add --scope user pioneer-missions -- node <folder>/src/missions.ts
+```
+
+Then open **another chat** and write: `Be the storyteller for my Pioneer game. Fill the boards, and go on until I say stop.`
+
+- **Story missions** in the AI copilot window picks the kind of story: mystery, intrigue, rescue, exploration, comedy, a surprise, or none.
+- The AI writes the words. The game works out the pay and the deadline, and refuses a mission that breaks its rules.
+- **Without an AI** the boards still get missions from the files in `data/missions/errands`. A mod can add its own files there.
+- For now each mission is an errand to 1 to 3 stations of one star system.
+
+## 6. Safety
 
 - The game listens on `127.0.0.1` only, which other computers cannot reach. It wants a token that is new at every start of the
   game and lies in a file that only your account can read. Requests from a web browser are refused.
 - Only the listed commands exist. The AI cannot run scripts in the game, and it cannot press the window's buttons. So nothing is bought, sold or accepted without you.
-- One AI at a time. A second one is refused until the first has gone.
+- One copilot and one storyteller at a time. Another one is refused until the first has gone. Each has a token of its own, and the game refuses
+  the storyteller's commands from the copilot, and the copilot's from the storyteller.
 - The AI app sees your ship, the star system and what you write in the window. This server sends nothing anywhere else.
 - `EnableAIBridge=0` in the game's `config.ini` switches the whole thing off.
 
-## 6. How it works
+## 7. How it works
 
 ```
-AI app -- MCP over stdio --> src/server.ts -- HTTP, 127.0.0.1 --> src/aibridge in the game --> data/modules/AIBridge --> autopilot
+AI app -- MCP over stdio --> src/server.ts or src/missions.ts -- HTTP, 127.0.0.1 --> src/aibridge in the game --> data/modules/AIBridge --> autopilot
 ```
 
 It speaks MCP 2026-07-28, and the older versions back to 2024-11-05 with an app that asks for them. The design follows

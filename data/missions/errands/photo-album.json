@@ -1,0 +1,26 @@
+{
+  "format": 1,
+  "id": "core/photo-album",
+  "author": "Pioneer AI fork",
+  "license": "GPL-3.0",
+  "genre": "mystery",
+  "title": "The people in the photograph",
+  "client": {
+    "name": "Grace Whitcombe",
+    "job": "Archivist",
+    "gender": "female"
+  },
+  "advert": "An old photograph, and a question. Two stops, {pay}.",
+  "request": "I am {client}. I have an old photograph of eleven people in front of an airlock, and nobody knows their names. A man at {stop1} may remember. Show it to him, then follow what he says, by {deadline}.",
+  "urgency": "low",
+  "stops": [
+    {
+      "place": "station:other",
+      "message": "He looks at it for a long time. 'I took this picture,' he says. 'There were ten of them.' He writes down the name of a woman who should still have the negative."
+    },
+    {
+      "place": "station:other",
+      "message": "On the negative there are ten people, and a bright spot where the eleventh stands. The archive will keep both. I will not hang them in the same room."
+    }
+  ]
+}

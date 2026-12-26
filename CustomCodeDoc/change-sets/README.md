@@ -12,7 +12,7 @@ metadata:
 **What this is.** Every change we carry in one of upstream's files. Check each upstream merge against it, because a merge
 can undo a change without any error.
 
-**The next number is cs06.** Numbers are never used twice.
+**The next number is cs08.** Numbers are never used twice.
 
 | # | Change set | Status | Document | Work item |
 | --- | --- | --- | --- | --- |
@@ -22,6 +22,7 @@ can undo a change without any error.
 | cs04 | A waiting thread is always woken | `COMMITTED` | [cs04-task-graph-waiting.md](cs04-task-graph-waiting.md) | none yet |
 | cs05 | The test suite | `COMMITTED` | [cs05-test-suite.md](cs05-test-suite.md) | none yet |
 | cs06 | The version on the screen | `COMMITTED` | [cs06-version-on-screen.md](cs06-version-on-screen.md) | B-074 |
+| cs07 | Missions with a story, and the agent that writes them | `LIVE-VERIFIED` | [cs07-story-missions.md](cs07-story-missions.md) | B-069 |
 
 ## 1. Adding a change
 
@@ -46,11 +47,13 @@ What an upstream merge could break, per change set.
   to save must still go through `SaveGameManager::SaveGame`, or combat practice can replace a save of the player.
 - **cs04:** upstream may fix the same in `TaskGraph`. The two tests in `src/test/TestTaskGraphWaiting.cpp` must pass; then drop ours.
 - **cs05:** upstream may change how `src/Pi.cpp` starts the renderer. `HiddenWindow` must keep working, or a test shows a window.
+- **cs07:** upstream may change `Mission`, `MissionUtils`, `Character` or the calls of a station's board. Then accept and finish one errand after a merge.
 
 ## History
 
 | When | What |
 | --- | --- |
+| 2026-12-26 | cs07. |
 | 2026-12-26 | cs06. cs03 with r2. |
 | 2026-12-26 | cs03. |
 | 2026-12-25 | cs04 and cs05. |

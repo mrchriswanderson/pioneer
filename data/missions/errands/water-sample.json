@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "core/water-sample",
+  "author": "Pioneer AI fork",
+  "license": "GPL-3.0",
+  "genre": "intrigue",
+  "title": "Three bottles of water",
+  "client": {
+    "name": "Priya Raman",
+    "job": "Inspector",
+    "gender": "female"
+  },
+  "advert": "Water samples from three places. No questions, {pay}.",
+  "request": "I am {client}, and I test water. Somebody warns the stations before I arrive, so this time I am not coming. Collect a sealed bottle at {stop1} first. I need all of them by {deadline}.",
+  "urgency": "normal",
+  "stops": [
+    {
+      "place": "station:other",
+      "message": "The clerk fills the bottle without looking up. The water is clear. So is the bill for it, which is three times too high."
+    },
+    {
+      "place": "station:other",
+      "message": "Here the bottle was ready before you asked. It has a label, a date, and a very friendly note. You were expected."
+    },
+    {
+      "place": "station:other",
+      "message": "The first is clean. The second is far too clean: that water has never been in a pipe. Now I know which station has something to hide. Thank you."
+    }
+  ]
+}

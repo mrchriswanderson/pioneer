@@ -68,6 +68,7 @@ namespace {
 
 	struct Pending {
 		std::string body;
+		bool story = false; // from the AI that writes missions
 		std::string reply;
 		bool taken = false; // the game has it
 		bool done = false;
@@ -93,6 +94,8 @@ namespace {
 	int s_port = 0;
 	std::string s_token;
 	std::string s_infoFile;
+	std::string s_storyToken; // FORK: cs07 -- for the AI that writes missions
+	std::string s_storyFile;
 
 	std::string ErrorBody(const std::string &message)
 	{
@@ -111,12 +114,12 @@ namespace {
 		return token;
 	}
 
-	bool TokenMatches(const std::string &given)
+	bool TokenMatches(const std::string &given, const std::string &token)
 	{
-		if (given.size() != s_token.size()) return false;
+		if (given.size() != token.size()) return false;
 		unsigned char diff = 0; // always look at every character, so that the time taken tells nothing
 		for (size_t i = 0; i < given.size(); i++)
-			diff |= static_cast<unsigned char>(given[i] ^ s_token[i]);
+			diff |= static_cast<unsigned char>(given[i] ^ token[i]);
 		return diff == 0;
 	}
 
@@ -254,10 +257,11 @@ namespace {
 	}
 
 	// Hands the request to the game and waits for its answer. An empty text means that the caller has gone.
-	std::string Submit(int fd, const std::string &body, double timeout)
+	std::string Submit(int fd, const std::string &body, bool story, double timeout)
 	{
 		const auto call = std::make_shared<Pending>();
 		call->body = body;
+		call->story = story;
 		const auto start = Clock::now();
 		const auto deadline = start + milliseconds(int64_t(timeout * 1000));
 
@@ -302,7 +306,9 @@ namespace {
 		if (request.verb == "GET" && request.path == "/health")
 			return Respond(fd, 200, Json({ { "ok", true }, { "name", "pioneer-ai-bridge" }, { "api", AiBridge::API_VERSION }, { "version", PIONEER_VERSION } }).dump());
 		if (request.verb != "POST" || request.path != "/rpc") return Respond(fd, 404, ErrorBody("There is only POST /rpc"));
-		if (!TokenMatches(request.headers["x-pioneer-token"])) return Respond(fd, 401, ErrorBody("The X-Pioneer-Token header is missing or wrong"));
+		const std::string &token = request.headers["x-pioneer-token"];
+		const bool story = TokenMatches(token, s_storyToken);
+		if (!story && !TokenMatches(token, s_token)) return Respond(fd, 401, ErrorBody("The X-Pioneer-Token header is missing or wrong"));
 
 		double timeout = 30;
 		try {
@@ -320,7 +326,7 @@ namespace {
 			return Respond(fd, 400, ErrorBody("The request is not valid JSON"));
 		}
 
-		const std::string reply = Submit(fd, request.body, timeout);
+		const std::string reply = Submit(fd, request.body, story, timeout);
 		if (!reply.empty()) Respond(fd, 200, reply);
 	}
 
@@ -398,29 +404,26 @@ namespace {
 		return -1;
 	}
 
-	// Writes the port and the token where only the user can read them. The file appears in one step.
-	bool WriteInfo(const std::string &folder)
+	// Writes the port and a token where only the user can read them. The file appears in one step.
+	bool WriteInfo(const std::string &file, const std::string &token)
 	{
-		mkdir(folder.c_str(), 0700);
-		chmod(folder.c_str(), 0700);
-		s_infoFile = folder + "/bridge.json";
-		const std::string temp = s_infoFile + "." + std::to_string(getpid()) + ".tmp";
+		const std::string temp = file + "." + std::to_string(getpid()) + ".tmp";
 		unlink(temp.c_str());
 		const int fd = open(temp.c_str(), O_WRONLY | O_CREAT | O_EXCL | O_CLOEXEC, 0600);
 		if (fd < 0) return false;
-		const std::string text = Json({ { "port", s_port }, { "token", s_token }, { "api", AiBridge::API_VERSION }, { "version", PIONEER_VERSION }, { "pid", int(getpid()) }, { "started", int64_t(time(nullptr)) } }).dump() + "\n";
+		const std::string text = Json({ { "port", s_port }, { "token", token }, { "api", AiBridge::API_VERSION }, { "version", PIONEER_VERSION }, { "pid", int(getpid()) }, { "started", int64_t(time(nullptr)) } }).dump() + "\n";
 		const bool written = write(fd, text.data(), text.size()) == ssize_t(text.size());
 		close(fd);
-		return written && rename(temp.c_str(), s_infoFile.c_str()) == 0;
+		return written && rename(temp.c_str(), file.c_str()) == 0;
 	}
 
 	// Another copy of the game may have written its own file since, and that one stays.
-	void RemoveInfo()
+	void RemoveInfo(const std::string &path, const std::string &token)
 	{
-		std::ifstream file(s_infoFile);
+		std::ifstream file(path);
 		std::stringstream text;
 		text << file.rdbuf();
-		if (text.str().find(s_token) != std::string::npos) unlink(s_infoFile.c_str());
+		if (text.str().find(token) != std::string::npos) unlink(path.c_str());
 	}
 } // namespace
 
@@ -438,7 +441,13 @@ namespace AiBridge {
 			return false;
 		}
 		s_token = NewToken();
-		if (!WriteInfo(folder)) {
+		s_storyToken = NewToken();
+		mkdir(folder.c_str(), 0700);
+		chmod(folder.c_str(), 0700);
+		s_infoFile = folder + "/bridge.json";
+		s_storyFile = folder + "/missions.json";
+		if (!WriteInfo(s_infoFile, s_token) || !WriteInfo(s_storyFile, s_storyToken)) {
+			RemoveInfo(s_infoFile, s_token);
 			Log::Warning("AI bridge: cannot write to {}\n", folder);
 			close(s_listener);
 			s_listener = -1;
@@ -455,7 +464,8 @@ namespace AiBridge {
 	void Stop()
 	{
 		if (!s_port) return;
-		RemoveInfo();
+		RemoveInfo(s_infoFile, s_token);
+		RemoveInfo(s_storyFile, s_storyToken);
 		{
 			std::lock_guard<std::mutex> lock(s_lock);
 			s_running = false;
@@ -489,6 +499,7 @@ namespace AiBridge {
 		const auto call = s_calls.at(out.id);
 		call->taken = true;
 		out.body = call->body;
+		out.story = call->story;
 		return true;
 	}
 

@@ -1,0 +1,26 @@
+{
+  "format": 1,
+  "id": "core/wrong-suitcase",
+  "author": "Pioneer AI fork",
+  "license": "GPL-3.0",
+  "genre": "comedy",
+  "title": "Somebody has my suitcase",
+  "client": {
+    "name": "Tomas Okafor",
+    "job": "Salesman",
+    "gender": "male"
+  },
+  "advert": "Swap two suitcases before anybody opens mine. {pay}.",
+  "request": "{client} here. I picked up the wrong suitcase, and its owner is at {stop1} with mine. Please take this one there and bring me mine at {stop2}. If you hear it squeak, that is normal.",
+  "urgency": "high",
+  "stops": [
+    {
+      "place": "station:other",
+      "message": "The owner takes the case with both hands and gives you the other one. It weighs almost nothing. 'Tell him I fed them,' they say, and walk away very fast."
+    },
+    {
+      "place": "station:other",
+      "message": "All forty mechanical mice, and somebody has wound every one of them up. You are a hero. Please close the door behind you."
+    }
+  ]
+}

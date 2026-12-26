@@ -1,0 +1,74 @@
+{
+  "AGREED": {
+    "description": "",
+    "message": "Thank you! Please go to {station} first."
+  },
+  "COULD_YOU_REPEAT_THE_REQUEST": {
+    "description": "",
+    "message": "Could you repeat the original request?"
+  },
+  "DEADLINE": {
+    "description": "Label on the mission screen",
+    "message": "Deadline:"
+  },
+  "DEADLINE_ANSWER": {
+    "description": "",
+    "message": "All of it must be done by {deadline}."
+  },
+  "ERRAND": {
+    "description": "Type of mission, in the mission list",
+    "message": "Errand"
+  },
+  "HOW_MANY_STOPS": {
+    "description": "",
+    "message": "How many stops are there?"
+  },
+  "HOW_SOON_MUST_IT_BE_DONE": {
+    "description": "",
+    "message": "How soon must it be done?"
+  },
+  "MISSION": {
+    "description": "Label on the mission screen",
+    "message": "Mission:"
+  },
+  "NEXT_STOP": {
+    "description": "Message after a stop",
+    "message": "Next stop: {station}."
+  },
+  "NEXT_STOP_LABEL": {
+    "description": "Label on the mission screen",
+    "message": "Next stop:"
+  },
+  "NO_DANGER": {
+    "description": "",
+    "message": "No. It is an errand between stations, nothing more."
+  },
+  "OK_AGREED": {
+    "description": "",
+    "message": "Ok, agreed."
+  },
+  "ONE_STOP": {
+    "description": "",
+    "message": "Only one."
+  },
+  "PAID": {
+    "description": "Message after the last stop",
+    "message": "You have been paid {cash}."
+  },
+  "SEVERAL_STOPS": {
+    "description": "",
+    "message": "There are {count}, one after the other. You will hear at each stop where to go next."
+  },
+  "STOPS_LEFT": {
+    "description": "Label on the mission screen",
+    "message": "Stops left:"
+  },
+  "TOO_LATE": {
+    "description": "Message when the player comes after the deadline",
+    "message": "You are too late. I have found somebody else."
+  },
+  "WILL_I_BE_IN_ANY_DANGER": {
+    "description": "",
+    "message": "Will I be in any danger?"
+  }
+}
