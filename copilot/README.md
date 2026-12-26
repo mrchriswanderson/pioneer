@@ -3,14 +3,14 @@
 An AI copilot for the space game Pioneer. You talk to it in a window on the game screen. It plans, and the game's own
 autopilot flies. You can take the controls back at any moment.
 
-**Status:** version 0.5.0, still a first version. A real AI has flown a ship to Los Angeles with it, and docked. An unofficial tool of this fork, written with AI. It is not made or
+**Status:** version 0.6.0, still a first version. A real AI has flown a ship to Los Angeles with it, and docked. An unofficial tool of this fork, written with AI. It is not made or
 supported by the Pioneer developers. License: [GPL-3.0](LICENSE), like the game.
 
 | | |
 | --- | --- |
 | **Needs** | Pioneer from this fork, Node 24 or later, an AI app that speaks MCP. Not on Windows yet |
-| **It can** | See the ship and the star system, set a target, fly to a place, orbit, dock, undock, change the time acceleration, chat. At a station: read the prices and the Bulletin Board, with each mission's details. Accept missions, refuel, repair, pay fines, buy and sell, each only after your Yes in the window |
-| **It cannot yet** | Jump to another star, buy ships or equipment, fire missiles, or wake up by itself when it has stopped listening |
+| **It can** | See the ship and the star system, set a target, fly to a place, orbit, dock, undock, change the time acceleration, chat. At a station: read the prices and the Bulletin Board, with each mission's details. Accept missions, refuel, repair, service the hyperdrive, pay fines, buy equipment and goods, each only after your Yes in the window. Check the ship before a launch |
+| **It cannot yet** | Jump to another star, buy ships, take equipment out of the ship, fire missiles, or wake up by itself when it has stopped listening |
 | **Your ship needs** | An autopilot. The ships of a new game have one |
 
 ## 1. Install
@@ -43,6 +43,8 @@ after 60 seconds unless `tool_timeout_sec` in its settings says otherwise; `1600
 5. Press **Take controls** when you want the ship back.
 6. At a station, write for instance: `Which mission here suits us best?` The AI then asks
    in the window, with **Yes, do it** and **No**. The same goes for everything that costs money.
+7. `Take care of the ship` is one question for fuel, hull, fine and hyperdrive, with one price. `Are we ready to fly to Earth?` checks the
+   ship and your missions, and says about how long the trip takes and how much fuel it needs.
 
 ### When you are attacked
 
