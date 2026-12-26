@@ -158,8 +158,10 @@ if (REMOTE_LUA_REPL)
 	set(REMOTE_LUA_REPL_PORT 12345 CACHE STRING "TCP port for remote LUA console")
 endif (REMOTE_LUA_REPL)
 
+# FORK: cs03 -- src/aibridge: CustomCodeDoc/change-sets/cs03-ai-bridge.md
 list(APPEND SRC_FOLDERS
 	src/
+	src/aibridge
 	src/collider
 	src/galaxy
 	src/graphics

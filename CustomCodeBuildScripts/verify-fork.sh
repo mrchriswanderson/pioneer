@@ -142,6 +142,9 @@ check_guards() {
   g "cs04 markers in TaskGraph.h" 2 'FORK: cs04' src/core/TaskGraph.h
   g "cs04 a finished set is read with acquire" 1 'm_dependants.load(std::memory_order_acquire) == 0' src/core/TaskGraph.h
   g "cs05 the hidden window" 1 'config->Int("HiddenWindow", 0) != 0' src/Pi.cpp
+  g "cs03 markers in Pi.cpp" 3 'FORK: cs03' src/Pi.cpp
+  g "cs03 the bridge starts and stops with the game" 2 'AiBridge::St[ao][rp]t*(' src/Pi.cpp
+  g "cs03 its folder is compiled" 1 '^	src/aibridge$' CMakeLists.txt
 }
 
 # Function check_ascii - Check that our own files are ASCII
@@ -177,4 +180,5 @@ echo "Total: $FAILS FAIL, $WARNS WARN"
 # 2026-12-25 - 1.0.1: For Pioneer: origin is on GitHub, our branch is master, guards for cs01 and cs02.
 # 2026-12-25 - 1.0.2: wiki/ is a folder of ours, so it needs no change set.
 # 2026-12-25 - 1.1.0: Guards for cs04 and cs05.
+# 2026-12-26 - 1.2.0: Guards for cs03.
 #-------------------------------------------------------------------------------------/

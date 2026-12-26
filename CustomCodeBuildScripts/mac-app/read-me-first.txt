@@ -29,10 +29,17 @@ HOW TO OPEN IT THE FIRST TIME
   Saved games and settings are in your Library folder, in Application Support/Pioneer.
 
 
+THE AI COPILOT
+
+  The game has a window named "AI copilot". It does nothing until you connect an AI app
+  to it, which needs a second download, Pioneer-copilot, from the same page. The read-me
+  in that download has the steps. You can play without it.
+
+
 WHAT IS DIFFERENT FROM THE ORIGINAL
 
   Changed in December 2026, so that the game compiles and runs on a Mac: the renderer
-  works with OpenGL 4.1. The list of changes is in the source code, in
+  works with OpenGL 4.1. The AI copilot is also new. The list of changes is in the source code, in
   CustomCodeDoc/CHANGELOG.md.
 
 

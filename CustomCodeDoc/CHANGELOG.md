@@ -20,6 +20,24 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-26 -- r1: an AI copilot can fly the player's ship
+
+**Work item:** none yet
+**Status:** `LIVE-VERIFIED`
+
+- Asked by Chris: a copilot through MCP, with the design of KSP AI Bridge and without files between the game and the server.
+- [cs03](change-sets/cs03-ai-bridge.md): a local web API in the game, a chat window, and the MCP server in `copilot/`.
+- Tests: 36 checks in `unit`, 4 of the server, a flight from Mars to Earth by a test client, and then Chris's first flight with a real AI, which docked at Los Angeles.
+
+## 2026-12-26 -- The release script packs the AI copilot too
+
+**Work item:** none yet
+**Status:** `COMMITTED`
+
+- Asked by Chris: publish r1.
+- [package-mac-app.sh](../CustomCodeBuildScripts/package-mac-app.sh) `--release` names the downloads after the tag and also makes
+  the copilot's zip. The app's read-me says what the copilot window is.
+
 ## 2026-12-25 -- The unit tests no longer hang, and there is a test suite
 
 **Work item:** none yet
