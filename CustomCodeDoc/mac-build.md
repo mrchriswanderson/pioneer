@@ -58,8 +58,34 @@ They stay in `out/`, so nothing of them is published with this repository.
 
 To start again from nothing, delete `out/` and `build/`.
 
+## 5. An app to double-click, and a release
+
+1. Pack the app. It takes about 10 seconds:
+
+   ```bash
+   CustomCodeBuildScripts/package-mac-app.sh
+   ```
+
+   Expected at the end: `[package-mac-app] Info: done.` The app is `out/Pioneer.app`. It has its own copy of the game, so
+   it can be moved, and it changes only when the script runs again.
+2. For a release, commit first. Then build, and pack from that commit:
+
+   ```bash
+   CustomCodeBuildScripts/build-mac.sh
+   CustomCodeBuildScripts/package-mac-app.sh --release
+   ```
+
+   Expected: `out/Pioneer-mac-arm64-<commit>.zip`, with its checksum beside it.
+3. On GitHub, tag that same commit and attach the zip file, the checksum and the source archive of libsigc++ from
+   `out/deps-src/`. The licenses ask for the exact source of what we publish.
+
+The app runs on Apple Silicon with macOS 26 or newer, because the libraries from Homebrew are built for the macOS of the
+Mac they are on. It has no Apple developer signature. [read-me-first.txt](../CustomCodeBuildScripts/mac-app/read-me-first.txt)
+tells players how to open it.
+
 ## History
 
 | When | What |
 | --- | --- |
+| 2026-12-25 | Sec. 5: the app and the release. |
 | 2026-12-25 | First version. |

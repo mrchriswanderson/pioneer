@@ -14,6 +14,7 @@ All of them run in bash 3.2 and newer, so also on a Mac. None of them commits, m
 | Script | What it does | When |
 | --- | --- | --- |
 | [build-mac.sh](build-mac.sh) | Compiles the game on a Mac, with the libraries it needs. Needs the network the first time | [mac-build.md](../CustomCodeDoc/mac-build.md) |
+| [package-mac-app.sh](package-mac-app.sh) | Packs the compiled game as an app to double-click, and with `--release` as a download. Its parts are in `mac-app/` | After `build-mac.sh`: [mac-build.md](../CustomCodeDoc/mac-build.md) sec. 5 |
 | [verify-fork.sh](verify-fork.sh) | Checks the remotes, the branch, the license files, our changes to upstream's files, and the guards. Offline | Before every hand-off, and during a merge |
 | [check-upstream.sh](check-upstream.sh) | Shows what is new upstream. With a version, it checks and previews that merge. Needs GitHub and git 2.38 | When we watch upstream, and before a merge |
 | [fork-settings.sh](fork-settings.sh) | The upstream address and the upstream commit we carry | Edited at every merge |
@@ -24,4 +25,5 @@ All of them run in bash 3.2 and newer, so also on a Mac. None of them commits, m
 
 | When | What |
 | --- | --- |
+| 2026-12-25 | `package-mac-app.sh`. |
 | 2026-12-25 | First version. |

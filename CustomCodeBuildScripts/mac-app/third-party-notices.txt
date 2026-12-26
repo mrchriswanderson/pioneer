@@ -1,0 +1,82 @@
+THIRD-PARTY NOTICES FOR THE MAC APP
+
+AUTHORS.txt, beside this file, has the credits of the Pioneer project. This file adds
+what is packed with the Mac app, and what AUTHORS.txt does not say. File names below
+are in this folder.
+
+
+1. LIBRARIES IN Pioneer.app/Contents/Frameworks
+
+  assimp 6.0.6               BSD 3-Clause                    library-assimp.txt
+  FreeType 2.15.0            FreeType License                library-freetype.txt
+  libogg                     BSD 3-Clause                    library-libogg.txt
+  libsigc++ 2.12.2           LGPL 2.1 or later               library-libsigcpp.txt
+  libvorbis, libvorbisfile   BSD 3-Clause                    library-libvorbis.txt
+  SDL2_image 2.8.12          zlib                            library-SDL2_image.txt
+  sdl2-compat                zlib                            library-sdl2-compat.txt
+  SDL3                       zlib                            library-SDL3.txt
+
+  Portions of this software are copyright (C) The FreeType Project
+  (https://www.freetype.org). All rights reserved.
+
+  They are unchanged, apart from the paths by which they find each other. libsigc++ is
+  a separate file that you may replace with your own version. Its source code is on the
+  same release page as the app.
+
+
+2. CODE INSIDE THE GAME, NOT NAMED IN AUTHORS.txt
+
+  Dear ImGui                 Copyright (c) 2014-2026 Omar Cornut, MIT License
+  stb_rect_pack, stb_textedit, stb_truetype
+                             Copyright (c) 2017 Sean Barrett, MIT License
+  Easing equations           Copyright (c) 2001 Robert Penner, BSD 3-Clause,
+                             adapted from the C++ version by Jesus Gollonet
+
+
+3. MUSIC UNDER ANOTHER VERSION OF THE LICENSE
+
+  AUTHORS.txt names CC BY-SA 3.0 for the music. The tags in these two files name
+  CC BY-SA 4.0 instead (https://creativecommons.org/licenses/by-sa/4.0/):
+
+  "Menu track", menu_master.ogg                   Francesco Corrado
+  "Lost Space Explorer", lost_space_explorer.ogg  Francesco Corrado
+
+
+4. THE MIT LICENSE
+
+  AUTHORS.txt names the license of these parts, and this is its text. It applies to:
+
+  Lua                        Copyright (C) 1994-2013 Lua.org, PUC-Rio
+  atomic_queue               Copyright (c) 2019 Maxim Egorushkin
+  vcacheopt                  Copyright 2009 Michael Georgoulpoulos
+  JSON for Modern C++        Copyright (c) 2013-2025 Niels Lohmann
+  Base64                     Copyright (C) 2013 Tomas Kislan, Adam Rudd
+  fmt                        Copyright (c) 2012 - present, Victor Zverovich
+                             and {fmt} contributors
+  nanosockets                Copyright (c) 2019 Stanislav Denisov
+  fast_float                 Copyright (c) 2021 The fast_float authors
+  High Performance C++ Profiler
+  Dear ImGui and the stb files of section 2
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy of this
+  software and associated documentation files (the "Software"), to deal in the Software
+  without restriction, including without limitation the rights to use, copy, modify,
+  merge, publish, distribute, sublicense, and/or sell copies of the Software, and to
+  permit persons to whom the Software is furnished to do so, subject to the following
+  conditions:
+
+  The above copyright notice and this permission notice shall be included in all copies
+  or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+  INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+  PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+  HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
+  CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE
+  OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+5. THE BSD 3-CLAUSE LICENSE
+
+  The text is in BSD-3-Clause.txt. It applies to argh, Copyright (C) 2016 Adi Shavit, and
+  to the easing equations of section 2.
