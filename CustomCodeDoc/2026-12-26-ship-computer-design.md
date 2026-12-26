@@ -189,7 +189,7 @@ Reacts after 0.7 s               Memory 70 of 128
 
 ### 5.4 Fast time
 
-An armed program watches at any speed of time. When an attack begins, the game goes back to 1x before the first rule fires, as the copilot does today with its programs.
+An armed program watches at any speed of time. When an attack begins, the game goes back to 1x before the first rule fires, as the copilot does today when it begins a fight or an escape.
 
 ## 6. What this draft changes in the concept
 
