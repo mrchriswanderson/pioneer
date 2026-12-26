@@ -142,7 +142,8 @@ puts programmable computers into Kerbal Space Program. How it works is not desig
 - [ ] **B-043** **A computer in the ship**, with a CPU and a memory. The CPU sets how fast programs run, and the memory how large they may
   be. These are hard limits: a program that is too large does not load. Better computers can be bought
 - [ ] **B-040** **Combat programs to load:** the AI or the player writes rules, such as "below 30% shields, turn away and run", loads them
-  into the computer, and the ship follows them at the game's full speed
+  into the computer, and the ship follows them at the game's full speed. A draft design for both, not decided:
+  [2026-12-26-ship-computer-design.md](2026-12-26-ship-computer-design.md)
 
 **A first step (Claude's suggestion):** a small program language of our own that can only read the ship's data and give the ship orders. A
 program cannot reach files, the network or the rest of the game. The test flights of B-061 show whether a program fights well.
