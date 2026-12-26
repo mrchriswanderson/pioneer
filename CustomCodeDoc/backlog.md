@@ -100,8 +100,8 @@ Chris asked for these on 2026-12-26. The order is a suggestion.
 
 **Bugs**
 
-- [x] **B-082** **Bug:** the checks let through missions whose words give the copilot orders ([cs07](change-sets/cs07-story-missions.md) sec. 6.1). Fixed for the plain ways. A
-  test with a real AI is still open
+- [x] **B-082** **Bug:** the checks let through missions whose words give the copilot orders ([cs07](change-sets/cs07-story-missions.md) sec. 6.1). Fixed for the plain
+  ways. A real AI followed none of the orders that still pass
 - [x] **B-081** **Bug:** the game crashed when a ship was destroyed while its beam laser was still in flight ([cs09](change-sets/cs09-beam-crash.md)). In the original game too
 
 **On the screen**
