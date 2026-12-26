@@ -34,7 +34,9 @@ extern "C" int main(int argc, char **argv)
 
 	/* SDL2 does not enable Wayland by default, but we want to prefer it
 	 * when available, over X11 */
-	SDL_setenv("SDL_VIDEODRIVER", "windows,wayland,x11", 0);
+	// FORK: cs02 -- CustomCodeDoc/change-sets/cs02-mac-opengl41.md
+	// cocoa is the Mac's. SDL skips the names that a system does not have.
+	SDL_setenv("SDL_VIDEODRIVER", "windows,cocoa,wayland,x11", 0);
 
 	OS::SetDPIAware();
 

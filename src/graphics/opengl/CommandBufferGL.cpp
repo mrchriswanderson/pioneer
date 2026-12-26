@@ -349,8 +349,10 @@ void CommandList::ExecuteDrawBuffersCmd(const DrawBuffersCmd &cmd)
 	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, idxBuffer ? idxBuffer->GetBuffer() : 0);
 
 	// Bind all vertex buffers with specified offsets
+	// FORK: cs02 -- CustomCodeDoc/change-sets/cs02-mac-opengl41.md
+	const Graphics::VertexFormatDesc &vtxFormat = stateCache->GetVertexFormatDescForVAO(cmd.vertexState);
 	for (size_t idx = 0; idx < vtxBuffers.size(); idx++) {
-		glBindVertexBuffer(idx, vtxBuffers[idx]->GetBuffer(), offsets[idx], vtxBuffers[idx]->GetStride());
+		BindVertexBufferToVAO(vtxFormat, idx, vtxBuffers[idx]->GetBuffer(), offsets[idx], vtxBuffers[idx]->GetStride());
 	}
 
 	if (idxBuffer) {

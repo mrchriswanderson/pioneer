@@ -1,0 +1,46 @@
+---
+name: change-sets
+description: The register of every change we carry in upstream's files, and the rules for adding one. Read it before you edit an upstream file and at every upstream merge.
+metadata:
+  status: draft -- for Chris to review
+  owner: Chris
+  written: 2026-12-25
+---
+
+# Change set register
+
+**What this is.** Every change we carry in one of upstream's files. Check each upstream merge against it, because a merge
+can undo a change without any error.
+
+**The next number is cs03.** Numbers are never used twice.
+
+| # | Change set | Status | Document | Work item |
+| --- | --- | --- | --- | --- |
+| cs01 | The code compiles on a Mac | `COMMITTED` | [cs01-mac-build.md](cs01-mac-build.md) | none yet |
+| cs02 | The game runs on a Mac's OpenGL 4.1 | `COMMITTED` | [cs02-mac-opengl41.md](cs02-mac-opengl41.md) | none yet |
+
+## 1. Adding a change
+
+1. Can a file of ours do the job? Then do that. Has upstream already fixed it in a later version? Then name that version
+   to the operator instead.
+2. Take the next number. Work on the branch `cs/<NN>-<slug>`.
+3. Write `csNN-<slug>.md` in this folder: a summary table (change set, work item, status, files touched, related), then why,
+   the design, the tests and the history. **Name each changed file with its full path.** `verify-fork.sh` looks for it.
+4. Mark each spot in the code: `// FORK: csNN -- CustomCodeDoc/change-sets/csNN-<slug>.md`.
+5. Add a guard for each spot in `CustomCodeBuildScripts/verify-fork.sh`, under `check_guards`.
+6. Add the row above, a collision note in sec. 2, and a CHANGELOG entry.
+
+## 2. Collision notes
+
+What an upstream merge could break, per change set.
+
+- **cs01:** upstream may add the same overloads, for instance by merging pioneerspacesim/pioneer#6286. The Mac build then
+  stops at a function that is defined twice. Drop ours and retire cs01.
+- **cs02:** a new `glBindVertexBuffer` or other call newer than OpenGL 4.1 in `src/graphics/opengl/` stops the Mac. A new shader
+  needs `#include "attributes.glsl"`, and must use `PI_FRAGMENT_Z` in place of `gl_FragCoord.z`.
+
+## History
+
+| When | What |
+| --- | --- |
+| 2026-12-25 | First version, with cs01 and cs02. |

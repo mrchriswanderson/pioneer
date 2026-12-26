@@ -27,6 +27,10 @@ namespace Graphics {
 			Program(Shader *shader, const ProgramDef &def);
 			~Program();
 
+			// FORK: cs02 -- CustomCodeDoc/change-sets/cs02-mac-opengl41.md
+			// For drivers without clip control: every fragment shader writes its depth. Set it before the first shader is loaded.
+			static void SetFragmentDepth(bool enabled);
+
 			void Reload(Shader *shader, const ProgramDef &def);
 			bool Loaded() const { return success; }
 

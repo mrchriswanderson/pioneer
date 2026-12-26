@@ -180,6 +180,17 @@ const Graphics::VertexFormatDesc &RenderStateCache::GetVertexFormatDesc(size_t h
 	return s_emptyVtxFormat;
 }
 
+// FORK: cs02 -- CustomCodeDoc/change-sets/cs02-mac-opengl41.md
+const Graphics::VertexFormatDesc &RenderStateCache::GetVertexFormatDescForVAO(GLuint vao)
+{
+	for (auto &pair : m_vtxDescObjectCache)
+		if (pair.second.vao == vao)
+			return pair.second.format;
+
+	Log::Warning("No vertex format is known for vertex array object {}!", vao);
+	return s_emptyVtxFormat;
+}
+
 void RenderStateCache::ResetFrame()
 {
 	// Textures might be deleted between frames while they're still referenced in cache

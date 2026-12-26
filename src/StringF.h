@@ -136,6 +136,14 @@ inline std::string to_string(uint8_t value, const FormatSpec &fmt) { return to_s
 inline std::string to_string(uint16_t value, const FormatSpec &fmt) { return to_string(uint64_t(value), fmt); }
 inline std::string to_string(uint32_t value, const FormatSpec &fmt) { return to_string(uint64_t(value), fmt); }
 
+// FORK: cs01 -- CustomCodeDoc/change-sets/cs01-mac-build.md
+// On a Mac, int64_t is long long, so long is a type of its own and the calls are ambiguous.
+// Only there: on Linux int64_t is long, and these would be defined twice.
+#if defined(__APPLE__)
+inline std::string to_string(long value, const FormatSpec &fmt) { return to_string(int64_t(value), fmt); }
+inline std::string to_string(unsigned long value, const FormatSpec &fmt) { return to_string(uint64_t(value), fmt); }
+#endif
+
 inline std::string to_string(float value, const FormatSpec &fmt) { return to_string(double(value), fmt); }
 
 inline std::string to_string(fixed value, const FormatSpec &fmt)

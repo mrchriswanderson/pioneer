@@ -21,7 +21,24 @@ namespace Graphics {
 		// #version 140 for OpenGL3.1
 		// #version 150 for OpenGL3.2
 		// #version 330 for OpenGL3.3
+		// FORK: cs02 -- CustomCodeDoc/change-sets/cs02-mac-opengl41.md
+		// Apple's compiler has inverse() only from 150 on. A Mac always has OpenGL 3.2, so 150 is there.
+#if defined(__APPLE__)
+		static const char *s_glslVersion = "#version 150\n";
+#else
 		static const char *s_glslVersion = "#version 140\n";
+#endif
+
+		// FORK: cs02 -- CustomCodeDoc/change-sets/cs02-mac-opengl41.md
+		static bool s_fragmentDepth = false;
+
+		void Program::SetFragmentDepth(bool enabled) { s_fragmentDepth = enabled; }
+
+		// Added to the end of each shader, whose own main() is renamed to pi_main() by a #define.
+		static const char *s_vertexDepthMain =
+			"\n#undef main\nvoid main(void)\n{\n\tpi_main();\n\tv_piClipZ = gl_Position.z;\n}\n";
+		static const char *s_fragmentDepthMain =
+			"\n#undef main\nvoid main(void)\n{\n\tpi_main();\n\tgl_FragDepth = PI_FRAGMENT_Z;\n}\n";
 
 		// Check and warn about compile & link errors
 		static bool check_glsl_errors(const char *filename, GLuint obj)
@@ -135,7 +152,16 @@ namespace Graphics {
 				} else {
 					AppendSource("#define FRAGMENT_SHADER\n");
 				}
+				// FORK: cs02 -- CustomCodeDoc/change-sets/cs02-mac-opengl41.md
+				// A shader that writes its own depth keeps its main() as it is.
+				const bool addDepth = s_fragmentDepth && (type == GL_VERTEX_SHADER || strCode.find("gl_FragDepth") == std::string::npos);
+				if (s_fragmentDepth)
+					AppendSource("#define PI_FRAGMENT_DEPTH\n");
+				if (addDepth)
+					AppendSource("#define main pi_main\n");
 				AppendSource(code.StripUTF8BOM());
+				if (addDepth)
+					AppendSource(type == GL_VERTEX_SHADER ? s_vertexDepthMain : s_fragmentDepthMain);
 #if 0
 		static bool s_bDumpShaderSource = true;
 		if (s_bDumpShaderSource) {

@@ -3,6 +3,20 @@
 
 #extension GL_ARB_explicit_attrib_location : enable
 
+// FORK: cs02 -- CustomCodeDoc/change-sets/cs02-mac-opengl41.md
+// Set by Program.cpp where the driver cannot use a depth range of 0 to 1 (OpenGL 4.1, so every Mac).
+// Each fragment then writes the depth it would have had: clip z / clip w. gl_FragCoord.w is 1 / clip w.
+#ifdef PI_FRAGMENT_DEPTH
+#ifdef VERTEX_SHADER
+out float v_piClipZ;
+#else
+in float v_piClipZ;
+#endif
+#define PI_FRAGMENT_Z (v_piClipZ * gl_FragCoord.w)
+#else
+#define PI_FRAGMENT_Z gl_FragCoord.z
+#endif
+
 //Light uniform parameters
 struct Light {
 	vec4 diffuse;

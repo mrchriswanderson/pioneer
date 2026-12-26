@@ -385,7 +385,8 @@ namespace Graphics {
 			m_vao = BuildVAOFromDesc(fmt);
 			glBindVertexArray(m_vao);
 
-			glBindVertexBuffer(0, m_vtxBuffer->GetBuffer(), 0, fmt.bindings[0].stride);
+			// FORK: cs02 -- CustomCodeDoc/change-sets/cs02-mac-opengl41.md
+			BindVertexBufferToVAO(fmt, 0, m_vtxBuffer->GetBuffer(), 0, fmt.bindings[0].stride);
 			if (m_idxBuffer)
 				glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, m_idxBuffer->GetBuffer());
 
@@ -405,6 +406,38 @@ namespace Graphics {
 		void MeshObject::Release()
 		{
 			glBindVertexArray(0);
+		}
+
+		// FORK: cs02 -- CustomCodeDoc/change-sets/cs02-mac-opengl41.md
+		// Apple's OpenGL stops at 4.1 and does not have this extension.
+		static bool HasVertexAttribBinding()
+		{
+			static const bool supported = glewIsSupported("GL_ARB_vertex_attrib_binding");
+			return supported;
+		}
+
+		void BindVertexBufferToVAO(const Graphics::VertexFormatDesc &desc, GLuint binding, GLuint buffer, size_t offset, GLsizei stride)
+		{
+			if (HasVertexAttribBinding()) {
+				glBindVertexBuffer(binding, buffer, offset, stride);
+				return;
+			}
+
+			// Without the extension, the format and the buffer can only be set together.
+			glBindBuffer(GL_ARRAY_BUFFER, buffer);
+			for (size_t i = 0; i < MAX_ATTRIBS && desc.attribs[i].format; i++) {
+				const VertexAttribDesc &attr = desc.attribs[i];
+				if (attr.binding != binding)
+					continue;
+
+				const size_t num_locations = get_num_locations(attr.format);
+				for (size_t l = 0; l < num_locations; l++) {
+					const size_t start = offset + attr.offset + get_component_size(attr.format) * l;
+					glVertexAttribPointer(attr.location + l, get_num_components(attr.format), get_component_type(attr.format),
+						is_attr_normalized(attr.format), stride, reinterpret_cast<const void *>(start));
+				}
+			}
+			glBindBuffer(GL_ARRAY_BUFFER, 0);
 		}
 
 		GLuint BuildVAOFromDesc(const Graphics::VertexFormatDesc desc)
@@ -427,6 +460,14 @@ namespace Graphics {
 
 					// Enable the attribute at that location
 					glEnableVertexAttribArray(loc);
+
+					// FORK: cs02 -- CustomCodeDoc/change-sets/cs02-mac-opengl41.md
+					if (!HasVertexAttribBinding()) {
+						// The rest is set when a buffer is attached: BindVertexBufferToVAO
+						glVertexAttribDivisor(loc, desc.bindings[attr.binding].rate == ATTRIB_RATE_INSTANCE ? 1 : 0);
+						continue;
+					}
+
 					// Tell OpenGL what the array contains
 					glVertexAttribFormat(loc, get_num_components(attr.format), get_component_type(attr.format), is_attr_normalized(attr.format), attr.offset + get_component_size(attr.format) * l);
 					// Point the attribute to the correct input buffer
@@ -439,6 +480,10 @@ namespace Graphics {
 			// Setup buffer binding divisors for instance buffers
 			// The list of bindings is null-terminated by the presence of an enabled==false binding
 			for (size_t i = 0; i < MAX_BINDINGS && desc.bindings[i].enabled; i++) {
+				// FORK: cs02 -- CustomCodeDoc/change-sets/cs02-mac-opengl41.md
+				if (!HasVertexAttribBinding())
+					break;
+
 				const VertexBindingDesc &binding = desc.bindings[i];
 
 				glVertexBindingDivisor(i, binding.rate == ATTRIB_RATE_INSTANCE ? 1 : 0);
