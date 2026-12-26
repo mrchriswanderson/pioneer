@@ -56,9 +56,9 @@ the part we look forward to most.
 | --- | --- |
 | The game on a Mac with Apple Silicon | Published |
 | An AI that talks with you, flies, orbits and docks | Published as [r1](https://github.com/mrchriswanderson/pioneer/releases/tag/r1). It flew to Los Angeles and docked |
-| Prices, missions, refueling and repairs, then fights | Being built for r2 |
+| Prices, missions, refueling and repairs, fights, and jumps to other stars | Being built for r2 |
 | This knowledge base and the personalities | First version. An AI has not flown with them yet |
-| Jumps to other stars, and a computer in the ship that runs programs | Planned for r3 |
+| A computer in the ship that runs programs | Planned for r3 |
 | Missions and stories made by an AI | Being planned |
 | Captains with ships of their own, an AI explorer | Wanted, no release chosen |
 | Other galaxies, and several players | Ideas |

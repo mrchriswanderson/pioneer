@@ -24,6 +24,7 @@ local ShipDef = require 'ShipDef'
 local ui = require 'pigui'
 local Practice = require 'modules.AIBridge.Practice'
 local Scan = require 'modules.AIBridge.Scan'
+local Stars = require 'modules.AIBridge.Stars' -- cs10
 local Serializer = require 'Serializer'
 local StoryBridge = require 'modules.StoryMissions.Bridge' -- FORK: cs07
 local StoryMissions = require 'modules.StoryMissions.StoryMissions'
@@ -146,7 +147,7 @@ end
 local function programInfo(p)
 	if not p then return nil end
 	return { action = p.action, orbit = p.orbit, target = p.targetInfo, state = p.state, reason = p.reason,
-		measured = p.measured or p.target:exists() and { distance_km = km(Game.player:DistanceTo(p.target)), relative_speed_m_s = round(Game.player:GetVelocityRelTo(p.target):length()) } or nil }
+		measured = p.measured or p.target and p.target:exists() and { distance_km = km(Game.player:DistanceTo(p.target)), relative_speed_m_s = round(Game.player:GetVelocityRelTo(p.target):length()) } or nil }
 end
 
 -- Facts about the ship's place that a result can be checked against
@@ -330,7 +331,7 @@ local function placeInfo(path)
 			end
 		elseif Game.system then
 			out.distance_light_years = round(Game.system:DistanceTo(path), 2)
-			out.note = 'another star system'
+			out.note, out.star = 'another star system', Stars.handle(path)
 		end
 		return out
 	end)
@@ -812,7 +813,15 @@ local function check(a)
 	if not hasRadar() then warn('no radar: no warning of ships that come near' .. (docked and '. pioneer_station shows the shop' or '')) end
 
 	local trip
-	if a.target then
+	if a.target and a.target:find('^star:') then
+		local ok, about, stranded = pcall(Stars.ready, Stars.path(a.target))
+		if not ok then stop(about) else
+			trip = { to = about.name, light_years = about.distance_light_years, days_in_hyperspace = about.days, hyperdrive_fuel_t = about.fuel_t }
+			if stranded then warn('there is no fuel at ' .. about.name .. ', and the ship could not get away again') end
+			if about.stations == 0 then warn('there is no station at ' .. about.name) end
+			if P.fuel < 80 then warn('stations are often far from where the ship arrives: a full main tank is better') end
+		end
+	elseif a.target then
 		local b = findBody(a.target)
 		trip = tripTo(b)
 		if not trip then stop('there is no fuel for a trip') else
@@ -844,7 +853,10 @@ local function check(a)
 				elseif left < both * 1.3 then warn('little time for the mission to ' .. where.name) end
 			end
 		elseif where and where.distance_light_years then
-			job.note = 'in another star system: the AI cannot fly there yet'
+			local ok, route = pcall(Stars.route, Stars.path(where.star))
+			job.jumps = ok and route and Stars.names(route) or nil
+			job.note = ok and route and 'in another star system: pioneer_stars shows the way, pioneer_jump flies it. Add some days for each flight inside a system'
+				or 'in another star system, and there is no safe route for this ship'
 		end
 		jobs[#jobs + 1] = job
 	end
@@ -861,7 +873,10 @@ local function concern(station, a, deal)
 	if a.action == 'accept_mission' then
 		local _, ad = openAdvert(station, a.ad)
 		if HARM[ad.icon] then return HARM[ad.icon] end
-		if ad.location and ad.location.IsSameSystem and not ad.location:IsSameSystem(Game.system.path) then return 'it is in another star system, and the AI cannot jump yet' end
+		if ad.location and ad.location.IsSameSystem and not ad.location:IsSameSystem(Game.system.path) then
+			local ok, route = pcall(Stars.route, ad.location:SystemOnly())
+			if not ok or not route then return 'it is in another star system, and the ship has no safe route there' end
+		end
 		local open = 0
 		for _ in pairs(Character.persistent.player.missions) do open = open + 1 end
 		if open >= OPEN_MISSIONS then return 'there are ' .. open .. ' open missions already' end
@@ -1033,11 +1048,45 @@ local function updateFight(p)
 	end
 end
 
+-- A jump: away from the station or the planet, charge the drive, hyperspace, arrival (cs10)
+local function updateJump(p)
+	local P = Game.player
+	local flight = P:GetFlightState()
+	if Game.InHyperspace() then p.state = 'in hyperspace'; return end
+	if Game.system.path:IsSameSystem(p.path) then
+		return finish('reached', 'arrived in ' .. Game.system.name .. '. The handles of places are new here')
+	end
+	if flight == 'JUMPING' or flight == 'HYPERSPACE' then return end
+	if p.state == 'charging' then
+		p.frames = p.frames + 1
+		if p.frames > 5 and P:GetHyperspaceCountdown() <= 0 then finish('stopped', 'the jump was broken off') end
+		return
+	end
+	if flight ~= 'FLYING' then return end
+	if P:GetWheelState() == 1 then P:ToggleWheelState() end
+	if p.state == 'leaving' then
+		p.state = 'getting away'
+		if p.accel then Game.SetTimeAcceleration(p.accel) end
+	end
+	if P:GetWheelState() ~= 0 then return end -- with the landing gear down the game breaks the jump off
+	if not Stars.farEnough() then
+		p.frames = p.frames + 1
+		if p.done and p.done ~= 'NONE' then return finish('failed', errors[p.done] or p.done) end
+		if p.frames > 5 and not P:GetCurrentAICommand() and not Game.paused then finish('stopped', 'the autopilot was switched off in the game') end
+		return
+	end
+	Game.SetTimeAcceleration('1x')
+	local result = P:HyperjumpTo(p.path)
+	if result ~= 'OK' then return finish('failed', Stars.why(result)) end
+	p.state, p.frames = 'charging', 0
+end
+
 local function updateProgram()
 	if S.react then local by = S.react; S.react = nil; react(by) end
 	if S.allowed then defend() end
 	local p, P = S.program, Game.player
 	if not p then return end
+	if p.action == 'jump' then return updateJump(p) end
 	if not p.target:exists() then
 		if p.action ~= 'attack' then return finish('failed', 'the target is gone') end
 		finish(p.destroyed and 'reached' or 'ended', p.destroyed and 'the other ship is destroyed' or 'the other ship is gone')
@@ -1071,6 +1120,7 @@ end
 
 local function stopProgram(reason)
 	if not S.program then return false end
+	if S.program.state == 'charging' then Game.player:AbortHyperjump() end
 	finish('stopped', reason)
 	local flight = Game.player:GetFlightState()
 	if flight == 'FLYING' or flight == 'UNDOCKING' then
@@ -1090,7 +1140,16 @@ local function mayFly()
 	if Game.InHyperspace() then error('the ship is in hyperspace. Nothing was done.', 0) end
 end
 
-local fly
+local fly, jump
+
+-- Away by a jump: the drive needs some seconds, a flight to a station can take hours (cs10)
+local function jumpAway()
+	local to = Stars.refuge()
+	if not to then error('no star with a station is in reach of the hyperdrive now. Nothing was done.', 0) end
+	local out = jump({ target = to })
+	event('the ship jumps away', 'the ship runs')
+	return out
+end
 
 -- Away from here, to the nearest station: that is where pirates give up
 function escape()
@@ -1130,7 +1189,7 @@ end
 -- The standing order: what the ship does by itself in the moment of the first hit. A fight can be over before an AI has answered.
 function react(by)
 	if not S.allowed or S.orders.if_attacked == 'report' or not by:exists() or Game.player:GetFlightState() ~= 'FLYING' then return end
-	if S.program and S.program.action == 'attack' then return end
+	if S.program and (S.program.action == 'attack' or S.program.action == 'jump') then return end
 	local P = Game.player
 	local armed = #P:GetComponent('EquipSet'):GetInstalledOfType('weapon') > 0
 	local ok, why = pcall(function()
@@ -1138,6 +1197,9 @@ function react(by)
 		if S.orders.if_attacked == 'attack' and armed and P:GetHullPercent() >= S.orders.run_below_hull and not needsYes(by) then
 			attack(by, S.orders.run_below_hull)
 			event('standing order: the ship fights ' .. by.label, 'the ship was attacked')
+		elseif S.orders.if_attacked == 'jump' then
+			-- no hyperdrive, no fuel for it, or no star in reach: then to a station
+			if not pcall(jumpAway) then escape() end
 		else
 			escape()
 		end
@@ -1145,7 +1207,7 @@ function react(by)
 	if not ok then event('the standing order could not be carried out: ' .. tostring(why), 'the ship was attacked') end
 end
 
-local RISK = { escape = 0, report = 1, attack = 2 }
+local RISK = { escape = 0, jump = 0, report = 1, attack = 2 }
 
 -- Is this order riskier than the one that the player knows? Nothing is at stake in a practice game
 local function riskier(order)
@@ -1164,11 +1226,11 @@ end
 local function fight(a)
 	mayFly()
 	if a.action == 'standing_order' then
-		if a.if_attacked ~= 'attack' and a.if_attacked ~= 'escape' and a.if_attacked ~= 'report' then
-			error("'if_attacked' must be attack, escape or report. Nothing was done.", 0)
+		if a.if_attacked ~= 'attack' and a.if_attacked ~= 'escape' and a.if_attacked ~= 'jump' and a.if_attacked ~= 'report' then
+			error("'if_attacked' must be attack, escape, jump or report. Nothing was done.", 0)
 		end
 		local order = { if_attacked = a.if_attacked, run_below_hull = math.max(0, math.min(a.run_below_hull or 40, 95)) }
-		local words = 'If we are attacked: ' .. ({ attack = 'fight, and run below ' .. order.run_below_hull .. '% hull', escape = 'run', report = 'do nothing, only tell the AI' })[a.if_attacked]
+		local words = 'If we are attacked: ' .. ({ attack = 'fight, and run below ' .. order.run_below_hull .. '% hull', escape = 'run', jump = 'jump to another star', report = 'do nothing, only tell the AI' })[a.if_attacked]
 		if riskier(order) then
 			local out = ask(words, function() mayFly(); S.orders, S.agreed = order, order end)
 			out.standing_order_until_then = S.orders
@@ -1181,7 +1243,8 @@ local function fight(a)
 	local P = Game.player
 	if (P["autopilot_cap"] or 0) < 1 then error('this ship has no autopilot. Nothing was done.', 0) end
 	if a.action == 'escape' then return escape() end
-	if a.action ~= 'attack' or not a.target then error("'attack' with a target, or 'escape'. Nothing was done.", 0) end
+	if a.action == 'jump_away' then return jumpAway() end
+	if a.action ~= 'attack' or not a.target then error("'attack' with a target, 'escape' or 'jump_away'. Nothing was done.", 0) end
 	local limit = a.run_below_hull or 40
 	if limit < 0 or limit > 95 then error("'run_below_hull' is from 0 to 95. Nothing was done.", 0) end
 	local target = findShip(a.target)
@@ -1296,6 +1359,68 @@ Serializer:Register('AIBridgeFightLog', function() return { fights = fightLog, s
 	purse.limit, purse.spent, purse.total, purse.bought = data.spend_limit or 0, data.spent or 0, data.spent_total or 0, data.bought or {}
 end)
 
+-- What is the same before every flight. Returns the ship's state, and the program that it ends
+local function readyToGo()
+	local P = Game.player
+	if (P["autopilot_cap"] or 0) < 1 then error('this ship has no autopilot. The player can buy one at a station, under equipment. Nothing was done.', 0) end
+	local state = P:GetFlightState()
+	if state ~= 'FLYING' and state ~= 'DOCKED' and state ~= 'LANDED' then
+		error('the ship is ' .. state .. '. Try again when that is over. Nothing was done.', 0)
+	end
+	if state == 'DOCKED' then
+		-- the same two checks as the launch button in the station
+		local _, fine = PlayerState.GetCrimeOutstanding()
+		if fine > 0 then error('the station does not let the ship go: there is a fine of ' .. money(fine) .. '. pioneer_deal can ask the player to pay it. Nothing was done.', 0) end
+		if not P:HasCorrectCrew() then error('the station does not let the ship go: it has too few or too many crew members. Nothing was done.', 0) end
+	end
+	if not S.saved and not Practice.active then
+		-- a way back, whatever the AI does. It replaces the last one of the same name
+		local ok = pcall(Game.SaveGame, '_before_ai')
+		S.saved = ok
+		chatLine('note', ok and "Game saved as '_before_ai'" or 'The game could not be saved before the flight')
+	end
+	local replaced = S.program and S.program.label
+	if S.program then stopProgram('replaced by a new program') end
+	return state, replaced
+end
+
+local function letGo(state)
+	local P, left = Game.player, true
+	Game.SetTimeAcceleration('1x')
+	if state == 'DOCKED' then left = P:Undock() else P:BlastOff() end
+	if not left then
+		P:SetFlightControlState('CONTROL_MANUAL')
+		error('the station did not let the ship go now. Try again in a minute. Nothing was done.', 0)
+	end
+end
+
+-- A jump to another star (cs10). The rules of the game stay: fuel, range, the distance from a station, the time in hyperspace.
+function jump(a)
+	mayFly()
+	if Practice.active then error('not in a practice game. Nothing was done.', 0) end
+	if not a.target then error('a target is needed. Nothing was done.', 0) end
+	local path = Stars.path(a.target)
+	local about, stranded = Stars.ready(path)
+	local function go()
+		mayFly()
+		Stars.ready(path)
+		local state, replaced = readyToGo()
+		local label = 'Jump to ' .. about.name
+		local p = { action = 'jump', path = path, targetInfo = { handle = about.handle, name = about.name, kind = 'star_system' }, label = label, state = 'leaving' }
+		Stars.show({ { path = path } })
+		local by = Stars.around()
+		if by then startAutopilot({ action = 'orbit', orbit = 'low', target = by }) end
+		p.frames = 0
+		if state ~= 'FLYING' then letGo(state) end
+		S.program = p
+		chatLine('note', label .. ' started')
+		return { started = programInfo(p), replaced = replaced, days_in_hyperspace = about.days, fuel_t = about.fuel_t, stations_there = about.stations,
+			next = 'use pioneer_wait. The ship gets away from the station first, then it charges the drive' }
+	end
+	if not stranded then return go() end
+	return ask('Jump to ' .. about.name .. ', where there is no fuel and no way back', function() go() end)
+end
+
 local accels = { paused = true, ['1x'] = true, ['10x'] = true, ['100x'] = true, ['1000x'] = true, ['10000x'] = true }
 
 local commands = {
@@ -1315,6 +1440,10 @@ local commands = {
 
 	check = { args = { target = 'string' }, run = check },
 
+	stars = { args = { target = 'string', name = 'string', limit = 'number', empty = 'boolean' }, run = function(a) return Stars.look(a, array) end },
+
+	jump = { args = { target = 'string' }, run = jump },
+
 	scan = { args = { target = 'string', log = 'boolean' }, run = scan },
 
 	load_cargo = { args = {}, run = function() mayFly(); return loadCargo() end },
@@ -1333,11 +1462,11 @@ local commands = {
 	fly = { args = { action = 'string', target = 'string', orbit = 'string' }, run = function(a)
 		local P = Game.player
 		if a.action == 'stop' then
+			if Game.InHyperspace() then error('the ship is in hyperspace. It cannot stop there. Nothing was done.', 0) end
 			local stopped = stopProgram('stopped by the AI')
 			return { stopped = stopped, note = stopped and 'the ship holds its speed' or 'no program of yours was running' }
 		end
 		mayFly()
-		if (P["autopilot_cap"] or 0) < 1 then error('this ship has no autopilot. The player can buy one at a station, under equipment. Nothing was done.', 0) end
 		if a.action ~= 'fly_to' and a.action ~= 'orbit' and a.action ~= 'dock' then error('unknown action. Nothing was done.', 0) end
 		if not a.target then error('a target is needed. Nothing was done.', 0) end
 		local b = findBody(a.target)
@@ -1346,24 +1475,7 @@ local commands = {
 		if a.action == 'dock' and not station then error(info.name .. ' is not a station. Nothing was done.', 0) end
 		if a.action == 'orbit' and station then error(info.name .. ' is a station: dock there, or orbit its planet. Nothing was done.', 0) end
 		if a.action == 'dock' and P:GetDockedWith() == b then error('the ship is already docked there. Nothing was done.', 0) end
-		local state = P:GetFlightState()
-		if state ~= 'FLYING' and state ~= 'DOCKED' and state ~= 'LANDED' then
-			error('the ship is ' .. state .. '. Try again when that is over. Nothing was done.', 0)
-		end
-		if state == 'DOCKED' then
-			-- the same two checks as the launch button in the station
-			local _, fine = PlayerState.GetCrimeOutstanding()
-			if fine > 0 then error('the station does not let the ship go: there is a fine of ' .. money(fine) .. '. pioneer_deal can ask the player to pay it. Nothing was done.', 0) end
-			if not P:HasCorrectCrew() then error('the station does not let the ship go: it has too few or too many crew members. Nothing was done.', 0) end
-		end
-		if not S.saved and not Practice.active then
-			-- a way back, whatever the AI does. It replaces the last one of the same name
-			local ok = pcall(Game.SaveGame, '_before_ai')
-			S.saved = ok
-			chatLine('note', ok and "Game saved as '_before_ai'" or 'The game could not be saved before the flight')
-		end
-		local replaced = S.program and S.program.label
-		if S.program then stopProgram('replaced by a new program') end
+		local state, replaced = readyToGo()
 		local orbit = a.action == 'orbit' and (a.orbit or 'low') or nil
 		local label = ({ fly_to = 'Flight to ', dock = 'Docking at ', orbit = 'Orbit around ' })[a.action] .. info.name
 		local p = { action = a.action, orbit = orbit, target = b, targetInfo = info, label = label, state = 'leaving' }
@@ -1371,17 +1483,7 @@ local commands = {
 		-- The autopilot comes before the undocking. Without a running program the game takes the pilot for a human,
 		-- and leaves the ship inside the station for them to fly out.
 		startAutopilot(p)
-		if state == 'FLYING' then
-			p.state = 'flying'
-		else
-			Game.SetTimeAcceleration('1x')
-			local left
-			if state == 'DOCKED' then left = P:Undock() else P:BlastOff(); left = true end
-			if not left then
-				P:SetFlightControlState('CONTROL_MANUAL')
-				error('the station did not let the ship go now. Try again in a minute. Nothing was done.', 0)
-			end
-		end
+		if state == 'FLYING' then p.state = 'flying' else letGo(state) end
 		S.program = p
 		chatLine('note', label .. ' started')
 		return { started = programInfo(p), replaced = replaced, next = 'use pioneer_wait; pioneer_time makes a long trip shorter' }
@@ -1634,8 +1736,11 @@ Event.Register('onShipHit', function(ship, by)
 	event('the ship was hit' .. (by and by.label and (' by ' .. by.label) or '') .. string.format(', hull %d%%', round(hull)), true)
 end)
 playerEvent('onShipCollided', function(o) return 'the ship bumped into ' .. (o and o.label or 'something') end, true)
-playerEvent('onEnterSystem', function() return 'arrived in ' .. Game.system.name end)
-playerEvent('onLeaveSystem', function() return 'left the system' end)
+playerEvent('onEnterSystem', function() Stars.forget(); return 'arrived in ' .. Game.system.name end)
+playerEvent('onLeaveSystem', function()
+	if S.offer then S.offer = nil; chatLine('note', 'The question is gone, because the ship has left the system') end
+	return 'left the system'
+end)
 
 Event.Register('onGameStart', function()
 	S = newState()
@@ -1661,7 +1766,7 @@ Practice.keep = function() return { allowed = S.allowed, orders = S.orders } end
 Practice.orders = function() return S.allowed and S.orders.if_attacked .. ' ' .. S.orders.run_below_hull or 'player flies' end
 
 -- The window's code runs in every frame, also while the game is paused, so the AI gets its answers then too.
-ui.registerModule('game', { id = 'ai-bridge', draw = function()
+ui.registerModule('game', { id = 'ai-bridge', showInHyperspace = true, draw = function()
 	if not S or not Game.player or not AIBridge.Port() then return end
 	updateProgram()
 	watchFight()

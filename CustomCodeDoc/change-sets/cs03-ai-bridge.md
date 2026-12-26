@@ -103,13 +103,13 @@ One script can register an event of the game only once. A second `Event.Register
 **AI spends** in the window is a limit for each stop at a station: nothing at the start, then $250, $1,000, $5,000 or $20,000. `deal` acts at once when the player has let the AI fly and
 the price fits into what is left of it. It asks with Yes and No for the rest, and always for:
 
-- a mission about killing or fighting, or one that leads to another star system, because the AI cannot jump yet
+- a mission about killing or fighting, or one in another star system to which there is no safe route ([cs10](cs10-star-jumps.md))
 - goods that are illegal there, and all trade while the limit is nothing
 - cargo that it did not buy by itself: it is the player's (B-083)
 - the next mission when five are open (B-086)
 - a price that would bring all it has spent by itself above ten times the limit. The window shows the sum, and **Count anew** sets it back to zero (B-084)
 
-`fight` asks before a standing order that is riskier than the one that the player has said Yes to: `escape` is the safest, then `report`, then `attack`, and
+`fight` asks before a standing order that is riskier than the one that the player has said Yes to: `escape` and `jump` are the safest, then `report`, then `attack`, and
 `attack` with a lower limit for the hull. At the start the player's order is `escape`. An attack on an attacker with a lower limit asks too (B-085). In combat
 practice nothing is asked.
 

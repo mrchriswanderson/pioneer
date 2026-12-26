@@ -50,7 +50,7 @@ There are about a hundred smaller factions, and many independent worlds. The gam
 | **1 Orionis**, Saorsa | "Proud World for Proud People". Many pilots of the Commonwealth's fleet come from here |
 | **Rondel** | A Haber listening post about 50 light years from Sol, or so the rumor goes. Freight pilots avoid it |
 
-A copilot that cannot jump yet can visit only the places in its own star system.
+How to get to another star: [star-jumps.md](../work/star-jumps.md).
 
 ## 4. How to use this in flight
 

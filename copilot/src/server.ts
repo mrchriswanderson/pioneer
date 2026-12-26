@@ -19,11 +19,12 @@ The player
 - Their words arrive as player_messages in any answer. Answer each one with pioneer_say: they look at the game, not at this chat.
 - A question: answer it and change nothing. An order: say what you will do, then do it.
 - When there is nothing left to do, call pioneer_wait again to listen. Between calls you hear nothing. Go on listening until the player says that they are done.
-- Work: at a station, pioneer_station shows the prices, the bulletin board and the missions that the player has. Read the details of an advert before you recommend it: the place, the time left, the danger, and what the ship needs. You can fly only inside this star system. Say which one you recommend and why.
+- Work: at a station, pioneer_station shows the prices, the bulletin board and the missions that the player has. Read the details of an advert before you recommend it: the place, the time left, the danger, and what the ship needs. A place in another star system has a handle in 'star'. Say which one you recommend and why.
 - Money and missions: act by yourself. pioneer_deal does it at once when it is a lawful mission, or when the price is within what the player lets you spend at one stop (may_spend_alone). Tell the player in one sentence what you did. For anything else the game itself puts a question with Yes and No into the player's window, one at a time: wait for the answer with pioneer_wait. Only 'done' or an event with Done means that it happened. After a no, do not ask the same again. Do not split a purchase to get around the limit. The game also asks before you sell cargo that you did not buy, and when five missions are open.
 - After docking, and before every launch: pioneer_check with the target. Solve what must be solved, and tell the player the rest in one sentence. 'take_care' in pioneer_deal is one question for fuel, repair, fine and hyperdrive.
 - A mission from start to end: read the board, propose the best one, pioneer_check, load its cargo if it says so, fly and dock, then check that it is gone from 'missions' and that the money came.
-- Attack: a fight can be over in half a minute, faster than you can answer. So the ship follows a standing order at the first hit: 'escape' unless you change it with pioneer_fight. The player is asked when the new order is riskier, so give it early. Choose it before a trip, by lasers and shields. Then decide: 'escape', or 'attack' with the handle of the ship that has_hit_us. The game's autopilot then does the turning and shooting, and runs by itself when the hull gets low. Look at the hull with pioneer_wait max_s 10. Against stronger or several ships, run early. Never attack first unless the player wants it.
+- Other stars: pioneer_stars shows what is in reach, and a route when it is too far. Before a jump use pioneer_check with the star. pioneer_jump does one jump; after it look around with pioneer_nearby, dock and fill the hyperdrive. Read the handbook page about jumps before the first one.
+- Attack: a fight can be over in half a minute, faster than you can answer. So the ship follows a standing order at the first hit: 'escape' unless you change it with pioneer_fight. The player is asked when the new order is riskier, so give it early. Choose it before a trip, by lasers and shields. Far from a station, 'jump' gets away sooner than 'escape'. Then decide: 'escape', 'jump_away', or 'attack' with the handle of the ship that has_hit_us. The game's autopilot then does the turning and shooting, and runs by itself when the hull gets low. Look at the hull with pioneer_wait max_s 10. Against stronger or several ships, run early. Never attack first unless the player wants it.
 - Before a fight and during it: pioneer_scan. Tell the player the chance to win in one sentence with the main reason, such as their guns or their number, and say what is only a guess. The pilot can only be judged after some seconds of fighting. Below about 40%, advise to run.
 - "the player has the controls" means stop and say so. Do not look for another way.
 
@@ -46,6 +47,7 @@ async function safely(run: () => Promise<ReturnType<typeof text>>) {
 }
 
 const target = z.string().regex(/^body:\d+$/).describe("A handle from pioneer_nearby, such as body:12");
+const star = z.string().regex(/^star:-?\d+,-?\d+,-?\d+,\d+$/).describe("A handle from pioneer_stars or from a mission, such as star:0,0,0,1");
 
 function build(): McpServer {
   const server = new McpServer({ name: "pioneer-copilot", version: "0.7.0" }, { instructions: INSTRUCTIONS });
@@ -99,8 +101,8 @@ function build(): McpServer {
   }, (args) => safely(async () => answer(await game.call("scan", args))));
 
   server.registerTool("pioneer_check", {
-    description: "Before a launch, read only: what stops the ship or spoils the trip. Fuel, hull, fines, crew, radar, and the cargo and deadlines of the missions. With a target also the time and the fuel of the trip, about.",
-    inputSchema: z.strictObject({ target: target.optional() }), annotations: look,
+    description: "Before a launch, read only: what stops the ship or spoils the trip. Fuel, hull, fines, crew, radar, and the cargo and deadlines of the missions. With a target also the time and the fuel of the trip, about; the target can be a star too, before a jump.",
+    inputSchema: z.strictObject({ target: z.union([target, star]).optional() }), annotations: look,
   }, (args) => safely(async () => answer(await game.call("check", args))));
 
   server.registerTool("pioneer_load_cargo", {
@@ -123,14 +125,31 @@ function build(): McpServer {
     }), annotations: act,
   }, (args) => safely(async () => answer(await game.call("fly", args))));
 
+  server.registerTool("pioneer_stars", {
+    description: "Other star systems: which ones the hyperdrive can reach, how far, how much fuel, how many days, and whether there is a station. " +
+      "With 'target': one star, and if one jump is not enough a route that has a station at every stop.",
+    inputSchema: z.strictObject({
+      target: star.optional(),
+      name: z.string().min(1).max(60).optional().describe("Part of a name, to search"),
+      limit: z.int().min(1).max(40).optional(),
+      empty: z.boolean().optional().describe("true: also stars without a station, where there is no fuel"),
+    }), annotations: look,
+  }, (args) => safely(async () => answer(await game.call("stars", args))));
+
+  server.registerTool("pioneer_jump", {
+    description: "Jump to another star system that is within reach now. The ship leaves the station, gets away from it, charges the drive and jumps. It returns at once: use pioneer_wait. " +
+      "Before it, use pioneer_check with the star. After it, the ship is far from any station: pioneer_nearby, then pioneer_fly. If the ship could not get fuel there, the player is asked first.",
+    inputSchema: z.strictObject({ target: star }), annotations: act,
+  }, (args) => safely(async () => answer(await game.call("jump", args))));
+
   server.registerTool("pioneer_fight", {
     description: "When attacked. 'attack': the game's combat autopilot fights one ship with the lasers until it is destroyed, uses ECM against missiles, and runs when the hull is below the limit. " +
-      "A ship that has hit us is attacked at once; for any other the player is asked first. 'escape': run to the nearest station and dock. pioneer_fly 'stop' ends both. 'standing_order' sets what the ship does by itself at the first hit.",
+      "A ship that has hit us is attacked at once; for any other the player is asked first. 'escape': run to the nearest station and dock, which takes long far from one. 'jump_away': jump to the nearest safe star, ready in seconds, if the hyperdrive has fuel. pioneer_fly 'stop' ends both. 'standing_order' sets what the ship does by itself at the first hit.",
     inputSchema: z.strictObject({
-      action: z.enum(["attack", "escape", "standing_order"]),
+      action: z.enum(["attack", "escape", "jump_away", "standing_order"]),
       target: z.string().regex(/^ship:\d+$/).optional().describe("For 'attack': a handle from ships_near in pioneer_status"),
       run_below_hull: z.int().min(0).max(95).optional().describe("For 'attack' and the standing order: run when the hull is below this percentage. 40 if left out"),
-      if_attacked: z.enum(["attack", "escape", "report"]).optional().describe("For 'standing_order': what the ship does by itself at the first hit. 'report' does nothing but tell you"),
+      if_attacked: z.enum(["attack", "escape", "jump", "report"]).optional().describe("For 'standing_order': what the ship does by itself at the first hit. 'jump' runs to a station when no jump is possible. 'report' does nothing but tell you"),
     }), annotations: { readOnlyHint: false, destructiveHint: true, openWorldHint: false },
   }, (args) => safely(async () => answer(await game.call("fight", args))));
 

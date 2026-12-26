@@ -9,8 +9,8 @@ supported by the Pioneer developers. License: [GPL-3.0](LICENSE), like the game.
 | | |
 | --- | --- |
 | **Needs** | Pioneer from this fork, Node 24 or later, an AI app that speaks MCP. Not on Windows yet |
-| **It can** | See the ship and the star system, set a target, fly to a place, orbit, dock, undock, change the time acceleration, chat. At a station: read the prices and the Bulletin Board, with each mission's details. Accept lawful missions in this star system. Refuel, repair, service the hyperdrive, pay fines, buy equipment and goods, up to the amount you allow, and above it only after your Yes in the window. Check the ship before a launch. Scan other ships, guess how good their pilots are, and estimate the chance of winning |
-| **It cannot yet** | Jump to another star, buy ships, take equipment out of the ship, fire missiles, or wake up by itself when it has stopped listening |
+| **It can** | See the ship and the star system, look up other stars and jump to them, set a target, fly to a place, orbit, dock, undock, change the time acceleration, chat. At a station: read the prices and the Bulletin Board, with each mission's details. Accept lawful missions in this star system. Refuel, repair, service the hyperdrive, pay fines, buy equipment and goods, up to the amount you allow, and above it only after your Yes in the window. Check the ship before a launch. Scan other ships, guess how good their pilots are, and estimate the chance of winning |
+| **It cannot yet** | Buy ships, take equipment out of the ship, fire missiles, or wake up by itself when it has stopped listening |
 | **Your ship needs** | An autopilot. The ships of a new game have one |
 
 ## 1. Let your AI set it up
@@ -75,7 +75,7 @@ Codex stops a tool after 60 seconds. So write `tool_timeout_sec = 1600` under `[
 5. Press **Take controls** when you want the ship back.
 6. At a station, write for instance: `Which mission here suits us best?` or `Find us work.`
 7. **AI spends** in the window sets how much the AI may spend without a question, for each stop at a station. At the start it asks you about
-   all money, with **Yes, do it** and **No**. It always asks about missions that are about killing or lead to another star, about illegal goods, and before it sells cargo that
+   all money, with **Yes, do it** and **No**. It always asks about missions that are about killing or lead to a star with no safe route, about illegal goods, and before it sells cargo that
    you brought. With five open missions it asks about the next one. Below the box you see what it has spent by itself, and a button to count anew.
 8. `Take care of the ship` is one request for fuel, hull, fine and hyperdrive, with one price. `Are we ready to fly to Earth?` checks the
    ship and your missions, and says about how long the trip takes and how much fuel it needs.
@@ -93,7 +93,7 @@ claude mcp add --env PIONEER_CAPTAIN=wren --scope user pioneer -- node <folder>/
 ### When you are attacked
 
 A fight can be over in half a minute, which is faster than an AI answers. So the ship acts by itself at the first hit, by a
-standing order that you or the AI choose before: run to the nearest station (the start setting), fight, or only tell the AI. The AI asks you before it makes that order riskier.
+standing order that you or the AI choose before: run to the nearest station (the start setting), jump to another star, fight, or only tell the AI. The AI asks you before it makes that order riskier.
 It does this only while the AI may fly. Say for instance: `If pirates attack us, fight, but run when the hull is below half.`
 
 - The game's own combat autopilot fights, the one that the pirates use. It fires the lasers, not the missiles.
