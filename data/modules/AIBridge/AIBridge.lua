@@ -1159,6 +1159,14 @@ local LOG_KEPT = 30
 
 local function percent(x) return round(math.max(0.02, math.min(x, 0.98)) * 100) end
 
+-- When a fight or a ship ends, the log keeps what the pilot seemed to be
+local function notePilot(ship)
+	local seen = S.shown[ship]
+	if not seen or not seen.entry then return end
+	local _, level, sure = Scan.pilot(seen)
+	seen.entry.pilot, seen.entry.sure_percent = level, percent(sure)
+end
+
 -- Every second: how well does each attacker hit?
 local lastWatch = 0
 local function watchFight()
@@ -1193,14 +1201,6 @@ local function noteAttacker(by)
 	local e = { name = by.label, type = look(by).type.value }
 	S.fight.enemies[#S.fight.enemies + 1] = e
 	S.shown[by].entry = e
-end
-
--- When a fight or a ship ends, the log keeps what the pilot seemed to be
-local function notePilot(ship)
-	local seen = S.shown[ship]
-	if not seen or not seen.entry then return end
-	local _, level, sure = Scan.pilot(seen)
-	seen.entry.pilot, seen.entry.sure_percent = level, percent(sure)
 end
 
 local function metBefore(name)
