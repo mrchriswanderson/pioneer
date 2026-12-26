@@ -359,7 +359,9 @@ void Pi::App::OnStartup()
 	Pi::detail.cities = config->Int("DetailCities");
 
 	Graphics::RendererOGL::RegisterRenderer();
-	Pi::renderer = StartupRenderer(Pi::config, false, config->Int("DebugWindowResize"));
+	// FORK: cs05 -- CustomCodeDoc/change-sets/cs05-test-suite.md
+	// HiddenWindow=1 on the command line: the tests start the game without showing a window.
+	Pi::renderer = StartupRenderer(Pi::config, config->Int("HiddenWindow", 0) != 0, config->Int("DebugWindowResize"));
 
 	Pi::rng.IncRefCount(); // so nothing tries to free it
 	Pi::rng.seed(time(0));

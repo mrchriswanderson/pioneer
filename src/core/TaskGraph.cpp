@@ -221,9 +221,14 @@ TaskSet::Handle TaskGraph::QueueTaskSetPinned(TaskSet *taskSet)
 {
 	taskSet->m_executing = true;
 	for (auto task : taskSet->m_tasks) {
-		// Check that the graph is still running to avoid a potential deadlock
-		// during shutdown.
-		while (!m_pinnedTasks->try_push(task) && m_isRunning.load(std::memory_order_relaxed)) {
+		while (true) {
+			// FORK: cs04 -- CustomCodeDoc/change-sets/cs04-task-graph-waiting.md
+			const uint32_t seen = m_finishedTasksSignal.GetCount();
+			// Check that the graph is still running to avoid a potential deadlock
+			// during shutdown.
+			if (m_pinnedTasks->try_push(task) || !m_isRunning.load(std::memory_order_relaxed))
+				break;
+
 			WakeForNewTasks();
 
 			// If we're the main thread, we deadlock if we wait on pinned tasks
@@ -233,7 +238,7 @@ TaskSet::Handle TaskGraph::QueueTaskSetPinned(TaskSet *taskSet)
 			if (GetThreadData()->threadNum == 0)
 				RunPinnedTasks();
 			else
-				WaitForFinishedTask();
+				m_finishedTasksSignal.Wait(seen);
 		}
 	}
 
@@ -260,12 +265,18 @@ void TaskGraph::WaitForTaskSet(TaskSet::Handle &setHandle)
 	// TaskSet has finished executing, this thread is implicitly free to assist
 	// in executing the TaskSet to minimize overall latency.
 	uint32_t spinCount = 0;
-	while (m_isRunning && !setHandle.IsComplete()) {
+	while (m_isRunning) {
+		// FORK: cs04 -- CustomCodeDoc/change-sets/cs04-task-graph-waiting.md
+		// Read before all checks, so that nothing that happens after them is missed.
+		const uint32_t seen = m_finishedTasksSignal.GetCount();
+		if (setHandle.IsComplete())
+			break;
+
 		// We don't want to run any background Jobs during this loop as they
 		// cannot contribute towards the goal of completing the TaskSet
 		if (!TryRunTask(m_threads[0], false)) {
 			if (++spinCount > MAX_SPIN_COUNT) {
-				WaitForFinishedTask();
+				m_finishedTasksSignal.Wait(seen);
 			} else {
 				atomic_queue::spin_loop_pause();
 			}
@@ -440,17 +451,11 @@ void TaskGraph::WakeForNewTasks()
 	m_newTasksSemaphore.signal(m_numAliveThreads.load(std::memory_order_relaxed));
 
 	// also wakeup threads waiting on finished tasks
-	// (currently only the main thread)
 	WakeForFinishedTasks();
 }
 
 void TaskGraph::WakeForFinishedTasks()
 {
-	m_finishedTasksSemaphore.signal();
-}
-
-// waits in the main thread for any task to be completed
-void TaskGraph::WaitForFinishedTask()
-{
-	m_finishedTasksSemaphore.wait();
+	// FORK: cs04 -- CustomCodeDoc/change-sets/cs04-task-graph-waiting.md
+	m_finishedTasksSignal.NotifyAll();
 }

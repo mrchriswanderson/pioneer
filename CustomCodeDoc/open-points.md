@@ -30,7 +30,6 @@ are written for OpenGL and would need a translation.
 | The renderer in the long term | Chris | Sec. 1 |
 | Licenses of what we add | Chris | `CustomCodeDoc/` may be public (Chris, 2026-12-25). What may not be published stays out of this repository |
 | A work item for this fork | Chris | None exists yet |
-| `build/unittest` sometimes hangs | Chris | On 2026-12-25, 4 of 100 runs on the Mac never ended; the other 96 passed. The one we looked at was stuck in "Wait on Other Threads" in `src/test/TestTaskGraph.cpp`: two threads waited in `TaskGraph::WaitForTaskSet`, and one wake-up reaches only one of them. This is upstream's code, which we have not changed. Stop the run and start it again |
 | The `oss` remote | Chris | [upstream-merge-and-review.md](upstream-merge-and-review.md) sec. 2 |
 
 An agent's own memory and resume notes are not kept here.
@@ -39,4 +38,5 @@ An agent's own memory and resume notes are not kept here.
 
 | When | What |
 | --- | --- |
+| 2026-12-25 | The hang in `build/unittest` is fixed: [cs04](change-sets/cs04-task-graph-waiting.md). |
 | 2026-12-25 | First version. |
