@@ -28,7 +28,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-064**.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-073**.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 6 to sec. 5 or to a release.
 
@@ -58,6 +58,9 @@ copilot that talks with the player and flies the ship.
 ## 3. Release r2: missions, trade and combat
 
 Chris asked for these on 2026-12-26. The order is a suggestion.
+
+**Under review for r2:** an agent that makes missions (B-069, sec. 5.3), and the chance of winning a fight (B-072, sec. 5.1). The work they
+take is being looked at. They join this list when Chris decides so.
 
 **At the station**
 
@@ -116,6 +119,8 @@ program cannot reach files, the network or the rest of the game. The test flight
 
 These have no release yet.
 
+### 5.1 The copilot and the game
+
 - [ ] **B-029** **Models on your own computer**, through Ollama or a similar program, as KSP AI Bridge does (Chris, 2026-12-26). Best after
   B-030, because small models do better with one checked plan than with many single steps
 - [ ] **B-030** **Flight plans:** the AI writes a list of steps, the game checks it and flies it alone, with a safe stop when a step fails
@@ -127,6 +132,32 @@ These have no release yet.
 - [ ] **B-037** **An AI explorer** that travels from system to system by itself and keeps a logbook
 - [ ] **B-038** The copilot on Windows. The game's side of the link is not written for it yet
 - [ ] **B-039** The renderer in the long term: [open-points.md](open-points.md) sec. 1
+- [ ] **B-072** **The chance of winning a fight** (Chris, 2026-12-26): the AI estimates it and tells the player. It looks at the size and design
+  of each ship, the weapons that it can scan, how many enemies there are, and how good their pilots seem from earlier fights. **Under review for r2**
+
+### 5.2 AI captains: what they know and who they are
+
+The language model comes from outside the game, so we do not control it. What we can give it is knowledge, habits and a character
+(Chris, 2026-12-26).
+
+- [ ] **B-064** **The AI acts by itself**, and asks the player first when something is concerning, such as money. This may change B-019, where
+  the player confirms every mission
+- [ ] **B-065** **A knowledge base for AI captains**, public in this repository. Chris calls it a "Business Brain Wiki". An AI reads it before it
+  flies: the backstory, the history of the solar system, how the game works, and good habits, explained as to a new intern
+- [ ] **B-066** **Personalities:** profiles that the player picks or writes for an AI captain. A careful one refuels at every landing, for example
+- [ ] **B-067** **Steps to play and to set up your agent**, and a page about where this project is heading
+- [ ] **B-068** **Videos on how to play**, on YouTube
+
+### 5.3 The story engine: a second kind of agent
+
+The copilot flies a ship. This agent fills the universe. It has an MCP connection of its own, and the player does not talk to it like to the
+copilot (Chris, 2026-12-26). How it works is not designed yet.
+
+- [ ] **B-069** **A mission agent, the first step:** it makes missions that the player and the copilot can find, choose and fly. **Under review
+  for r2**
+- [ ] **B-070** **A storybook agent:** it makes stories, backstories, characters and other beings for the open star systems. The player can pick
+  a genre. The agent checks what it makes against a knowledge base of its own before it goes into the game
+- [ ] **B-071** The engine agent can run in the cloud, where the player has no access to it
 
 ## 6. Ideas
 
@@ -177,6 +208,8 @@ Pioneer is a game for one player. Its wiki says that ["actual multiplayer won't 
 
 | When | What |
 | --- | --- |
+| 2026-12-26 | The chance of winning a fight: B-072 (Chris). |
+| 2026-12-26 | AI captains' knowledge and personalities, and the story engine: B-064 to B-071 (Chris). |
 | 2026-12-26 | The check before launch (B-062) and the equipment shop (B-063) are in r2 (Chris). B-020 is now all of the ship care at docking (Chris). Combat test flights in r2 (B-061). r3 is the next release: B-031, B-040 and B-043 move there (Chris). |
 | 2026-12-26 | r1 is published: B-010, B-011, B-013 and B-015 are done. |
 | 2026-12-26 | First version (Chris: "All of this is written up in the backlog and let us make a check list that we publish, and track for the different releases"). |
