@@ -22,7 +22,7 @@ can undo a change without any error.
 | cs04 | A waiting thread is always woken | `COMMITTED` | [cs04-task-graph-waiting.md](cs04-task-graph-waiting.md) | none yet |
 | cs05 | The test suite | `COMMITTED` | [cs05-test-suite.md](cs05-test-suite.md) | none yet |
 | cs06 | The version on the screen | `COMMITTED` | [cs06-version-on-screen.md](cs06-version-on-screen.md) | B-074 |
-| cs07 | Missions with a story, and the agent that writes them | `COMMITTED` | [cs07-story-missions.md](cs07-story-missions.md) | B-069 |
+| cs07 | Missions with a story, and the agent that writes them | `LIVE-VERIFIED` | [cs07-story-missions.md](cs07-story-missions.md) | B-069 |
 
 ## 1. Adding a change
 

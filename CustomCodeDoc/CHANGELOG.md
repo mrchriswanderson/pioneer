@@ -23,7 +23,7 @@ metadata:
 ## 2026-12-26 -- Missions with a story, and an AI that writes them
 
 **Work item:** B-069
-**Status:** `COMMITTED`
+**Status:** `LIVE-VERIFIED`
 
 - Asked by Chris: "at least have a mission agent as part of this engine for the release r2 to show where we're heading."
 - [cs07](change-sets/cs07-story-missions.md): a new kind of mission, the errand, with a message at each stop. Ten come with the game as JSON files, and a mod can add more.

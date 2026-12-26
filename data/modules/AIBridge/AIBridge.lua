@@ -1341,7 +1341,7 @@ local function draw()
 				ui.sameLine(); ui.text('You have the controls')
 			end
 			Practice.draw()
-			StoryBridge.draw() -- FORK: cs07
+			if not Practice.active then StoryBridge.draw() end -- FORK: cs07
 			if S.offer then
 				ui.separator()
 				ui.pushTextWrapPos(0.0)

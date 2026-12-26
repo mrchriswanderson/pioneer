@@ -103,7 +103,7 @@ Chris asked for these on 2026-12-26. The order is a suggestion.
 
 **A first mission agent, the last item**
 
-- [ ] **B-069** A small agent that makes missions, which the player and the copilot can find, choose and fly. It is the first step of the story
+- [x] **B-069** A small agent that makes missions, which the player and the copilot can find, choose and fly. It is the first step of the story
   engine (sec. 5.3). **r2 does not wait for it:** if it is late, r2 is published without it (Chris, 2026-12-26)
 
 **To publish it**
@@ -249,6 +249,7 @@ Pioneer is a game for one player. Its wiki says that ["actual multiplayer won't 
 
 | When | What |
 | --- | --- |
+| 2026-12-26 | The mission agent (B-069) is ticked. Seen by Claude in test copies, with a script in place of a real AI app. |
 | 2026-12-26 | Ship care, the check before launch, the equipment shop and a whole mission from one prompt are ticked. Seen by Claude in test copies. |
 | 2026-12-26 | B-077 to B-079 have a design, as a draft. No release is chosen yet. |
 | 2026-12-26 | The chance of winning (B-072), pilots with skill levels (B-075) and scanning ships (B-076) are in r2. Deception, pirate types and alliances (B-077 to B-079) are wanted, and a captain's memory (B-080) is an idea (Chris). |

@@ -13,7 +13,7 @@ metadata:
 | --- | --- |
 | **Change set** | cs07 |
 | **Work item** | B-069 |
-| **Status** | `COMMITTED` |
+| **Status** | `LIVE-VERIFIED` |
 | **Touches** | Only files of ours, sec. 5. None of upstream's |
 | **Related** | [The plan](../2026-12-26-mission-and-story-agent.md), [how missions work](../how-missions-work.md), [cs03](cs03-ai-bridge.md), [the storyteller's brief](../../business-brain/storyteller-brief.md) |
 
@@ -87,7 +87,22 @@ problem in the log, and leaves it out.
 
 ## 6. Tests
 
-Being filled in while the tests run.
+**Unit tests** (`test-mac.sh`): every mission file, 22 kinds of bad missions, the second token. **Server test** (`npm test` in `copilot/`): its token and commands.
+
+**In the running game, in a hidden window, on 2026-12-26.** A stand-in pressed the player's buttons, and a script sent the commands. The words of the missions were
+written by an AI.
+
+| Tried | Result |
+| --- | --- |
+| A three-stop errand, with a save and a load after the first stop | All three messages, 120 paid, reputation +0.5 |
+| Storyteller and copilot connected at once: one adds a mission, the other finds it on the board, asks, flies two stops | Both messages, 80 paid. The storyteller's wait ended with "finished in time" |
+| Arriving after the deadline | The client's `late` words, no pay, reputation -0.5 |
+| Wrong star system, a planet as a stop, the same station twice, another station's name, a sum of money, the police as the client, an unknown field | Refused, each with its reason |
+| The storyteller sends `fly` and `deal`, the copilot sends `offer`, a second storyteller connects | Refused |
+| A file added by a mod, a broken file, and one that breaks the rules | The mod's errand is on the board. The other two are named in the log and left out |
+| The **Story missions** line in the AI copilot window | Seen in a picture of the hidden game. The menu itself was not clicked |
+
+**Not tried:** a long session with a real AI app as the storyteller, and a jump to another star with missions in the stock.
 
 ## History
 

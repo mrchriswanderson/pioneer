@@ -177,8 +177,8 @@ end
 function M.draw()
 	local now, state = Stories.genre(), nil
 	if now == 'off' then state = 'none'
-	elseif #waits > 0 or client and Engine.nowTime - lastCall < QUIET_S then state = #Stories.stock() .. ' ready, AI writes'
-	else state = Stories.catalogSize .. ' built in' .. (#Stories.stock() > 0 and ', ' .. #Stories.stock() .. ' ready' or '') end
+	elseif #waits > 0 or client and Engine.nowTime - lastCall < QUIET_S then state = 'AI writes, ' .. #Stories.stock() .. ' waiting'
+	else state = Stories.catalogSize .. ' built in' .. (#Stories.stock() > 0 and ', ' .. #Stories.stock() .. ' waiting' or '') end
 	ui.text('Story missions: ' .. state)
 	ui.sameLine()
 	local at = 0
