@@ -21,7 +21,7 @@ metadata:
 | **Does a mission agent fit r2?** | **Yes, a small one:** one kind of mission, inside one star system (sec. 2 and 5). Chris put it last in r2, and r2 does not wait for it |
 | **Can missions be files?** | **Yes, JSON files in a folder**, like the game's industries. Not an SQL database (sec. 7) |
 | **Is there a project we can use?** | Not inside the game for r2. Several are good models, and some let an AI be a game master today (sec. 8) |
-| **Why only one star system?** | The copilot learns to jump to other stars in r3 (B-031). In r2 it could not fly a mission further away |
+| **Why only one star system?** | When this was designed, the copilot could not jump. It can since B-031, now in r2. Errands to other stars are still planned for r3 |
 | **What does it change in the game?** | One new script, and small additions to the copilot's link. None of upstream's files |
 | **What if no agent is connected?** | The game plays as today, and missions already made still work |
 | **Can its text give the copilot orders?** | It can try. The damage stays small, because the copilot has few commands and the game sets the facts (sec. 4) |

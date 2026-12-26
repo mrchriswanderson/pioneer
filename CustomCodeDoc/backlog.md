@@ -19,8 +19,8 @@ copilot that talks with the player and flies the ship.
 | --- | --- | --- |
 | [mac-20260907-1](https://github.com/mrchriswanderson/pioneer/releases/tag/mac-20260907-1) | The game on a Mac, without the copilot | Published 2026-12-26 |
 | [r1](https://github.com/mrchriswanderson/pioneer/releases/tag/r1) | The Mac game with the AI copilot: it flew to Los Angeles and docked | Published 2026-12-26. B-012 and B-014 are still open |
-| **r2** | The copilot at the station: prices, missions, jobs by prompt. Then combat | **Being built now** |
-| **r3** | Jumps to other stars, and a ship computer that runs combat programs | Next, sec. 4 |
+| **r2** | The copilot at the station: prices, missions, jobs by prompt. Then combat, and jumps to other stars | **Being built now** |
+| **r3** | A ship computer that runs combat programs | Next, sec. 4 |
 | After r3 | Wanted or planned, no release chosen | Sec. 5 |
 | Around r10 | Multiplayer, if we do it (Chris, 2026-12-26) | Sec. 6.2 |
 | Ideas | Not decided | Sec. 6 |
@@ -98,6 +98,11 @@ Chris asked for these on 2026-12-26. The order is a suggestion.
 - [x] **B-076** **Scan the ships you meet** for their specifications. The AI uses them for B-072. In a later release a ship may deceive the
   scan (B-077)
 
+**Other stars** (Chris, 2026-12-26: "Add jump to r2")
+
+- [x] **B-031** **Jumps to other stars**, with the route, the range and the reason when a jump is not possible, missions in other star systems, and a jump as an
+  escape from an attack ([cs10](change-sets/cs10-star-jumps.md))
+
 **What the AI may not do by itself** (from the test of trick missions, B-082)
 
 - [x] **B-083** Selling the player's cargo needs a Yes. What the AI bought by itself, it may sell by itself
@@ -127,15 +132,10 @@ Chris asked for these on 2026-12-26. The order is a suggestion.
 - [ ] **B-027** All tests pass, and each feature above was seen working in the game
 - [ ] **B-028** A branch, a tag, the downloads and the release page
 
-## 4. Release r3: other stars, and a ship computer
+## 4. Release r3: a ship computer
 
 The release after r2. Chris wants the ship computer in it (2026-12-26), after the example of [kOS](https://github.com/KSP-KOS/KOS), a mod that
 puts programmable computers into Kerbal Space Program. How it works is not designed yet, so the details below are Claude's suggestions.
-
-**Other stars**
-
-- [ ] **B-031** **Jumps to other stars**, with the route, the range and the reason when a jump is not possible. **Written and tried** ([cs10](change-sets/cs10-star-jumps.md)), on a
-  branch of its own until r2 is published
 
 **The ship computer**
 
@@ -267,6 +267,7 @@ Pioneer is a game for one player. Its wiki says that ["actual multiplayer won't 
 
 | When | What |
 | --- | --- |
+| 2026-12-26 | B-031, jumps to other stars, moved from r3 to r2 (Chris). Ticked: seen by Claude in test copies. |
 | 2026-12-26 | B-083 to B-088: tighter rules for what the AI does by itself, and a bug. Ticked: seen by Claude in test copies. |
 | 2026-12-26 | B-082, from the test of mission texts that give the copilot orders. |
 | 2026-12-26 | The setup prompt (B-014) is written and tried with Claude Code. B-065 and B-066 are ticked: a separate Claude Code flew as Wren, seen by Claude in a test copy. |

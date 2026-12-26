@@ -13,14 +13,14 @@ metadata:
 | --- | --- |
 | **Change set** | cs10 |
 | **Work item** | B-031 |
-| **Release** | r3. Kept apart from r2 |
+| **Release** | r2 (Chris, 2026-12-26). It was planned for r3 |
 | **Status** | `LIVE-VERIFIED` |
 | **Touches** | Only files of ours: new `data/modules/AIBridge/Stars.lua`; changed `data/modules/AIBridge/AIBridge.lua`, `copilot/src/server.ts` |
 | **Related** | [cs03](cs03-ai-bridge.md), [the captain's page about jumps](../../business-brain/work/star-jumps.md) |
 
 ## 1. Why
 
-r2's copilot can fly only inside one star system, and many missions lead to another. Chris chose jumps as the start of r3 (B-031): "with the route, the range
+Before this, the copilot could fly only inside one star system, and many missions lead to another. Jumps are backlog item B-031: "with the route, the range
 and the reason when a jump is not possible".
 
 ## 2. The design
@@ -61,11 +61,13 @@ In a hidden test copy, with a test client, 2026-12-26:
 | An unarmed ship with a full hold in a dangerous system, order `escape` | A pirate destroyed it |
 | A pirate placed beside the ship, order `jump` | Hit three times, it jumped to Tau Ceti and got away with 63% hull |
 | A separate Claude Code as captain Wren, told only "Find us one job that leads there, fly it, and tell me about the place" | It read the page about jumps, took a package to Epsilon Eridani, filled the drive, chose the order `jump`, delivered, was paid $340, and told about New Hope |
+| A route of four jumps to Mezagaze, 38 light years, with the smallest drive, docking and fuel at each stop | Arrived after 20 days. A game saved and loaded there works |
 
-**Not tested:** a start around two stars, a drive that breaks down, a route of three or more jumps.
+**Not tested:** a start around two stars, and a drive that breaks down.
 
 ## History
 
 | When | What |
 | --- | --- |
+| 2026-12-26 | Moved into r2 (Chris). |
 | 2026-12-26 | First version. |

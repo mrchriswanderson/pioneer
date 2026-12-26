@@ -20,10 +20,10 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
-## 2026-12-26 -- The AI copilot jumps to other stars (for r3)
+## 2026-12-26 -- The AI copilot jumps to other stars
 
 **Work item:** B-031
-**Status:** `COMMITTED`, on the branch `cs/r3-star-jumps`
+**Status:** `LIVE-VERIFIED`, in r2 (Chris)
 
 - [cs10](change-sets/cs10-star-jumps.md): it looks up stars, plans a route with a station at every stop, jumps, and escapes from pirates with a jump.
 
