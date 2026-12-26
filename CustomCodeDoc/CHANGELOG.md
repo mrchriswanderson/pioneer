@@ -20,6 +20,16 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-26 -- Missions with a story, and an AI that writes them
+
+**Work item:** B-069
+**Status:** `COMMITTED`
+
+- Asked by Chris: "at least have a mission agent as part of this engine for the release r2 to show where we're heading."
+- [cs07](change-sets/cs07-story-missions.md): a new kind of mission, the errand, with a message at each stop. Ten come with the game as JSON files, and a mod can add more.
+- A second AI can write new ones while you play, through a server and a token of its own. The game sets the pay, the deadline and the places.
+- **Story missions** in the AI copilot window picks the genre. The [storyteller's brief](../business-brain/storyteller-brief.md) tells the AI its job.
+
 ## 2026-12-26 -- The version is always on the screen
 
 **Work item:** B-074

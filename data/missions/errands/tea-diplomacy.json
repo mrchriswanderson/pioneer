@@ -1,0 +1,26 @@
+{
+  "format": 1,
+  "id": "core/tea-diplomacy",
+  "author": "Pioneer AI fork",
+  "license": "GPL-3.0",
+  "genre": "intrigue",
+  "title": "Tea for two delegations",
+  "client": {
+    "name": "Helene Brandt",
+    "job": "Protocol officer",
+    "gender": "female"
+  },
+  "advert": "A discreet delivery for people who are not talking to each other. {pay}.",
+  "request": "My name is {client}. Two delegations refuse to be seen with each other. Officially you deliver tea to {stop1} and then to {stop2}. The tea is excellent. Please don't ask about the envelope.",
+  "urgency": "normal",
+  "stops": [
+    {
+      "place": "station:other",
+      "message": "A tired man signs for the tea, reads the envelope, and begins to laugh. He puts another envelope into the empty box. 'She will know what it means.'"
+    },
+    {
+      "place": "station:other",
+      "message": "She reads it and puts the kettle on for two. They were married once, you know. The talks go on tomorrow, and this time in one room."
+    }
+  ]
+}

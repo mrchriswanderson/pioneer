@@ -1,0 +1,26 @@
+{
+  "format": 1,
+  "id": "core/lost-robot",
+  "author": "Pioneer AI fork",
+  "license": "GPL-3.0",
+  "genre": "rescue",
+  "title": "Unit Seven wants to go home",
+  "client": {
+    "name": "Daniel Moreau",
+    "job": "Mechanic",
+    "gender": "male"
+  },
+  "advert": "A small repair robot is lost. Pick it up and bring it back. {pay}.",
+  "request": "{client} speaking. My repair robot got into the wrong cargo container and is now at {stop1}. They say that it has begun to repair things there. Please bring it back here to {stop2}, before they get used to it.",
+  "urgency": "normal",
+  "stops": [
+    {
+      "place": "station:other",
+      "message": "Unit Seven has mended two doors, a coffee machine, and a chair that was not broken. The crew has given it a small hat. It rolls after you without a sound."
+    },
+    {
+      "place": "station:start",
+      "message": "There you are, Seven! It has already found something loose in your landing gear. No charge. The hat stays."
+    }
+  ]
+}

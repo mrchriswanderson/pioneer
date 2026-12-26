@@ -22,14 +22,16 @@ static int l_port(lua_State *l)
 	return 1;
 }
 
-// id, request = AIBridge.Next() -- the next request as a table, or nil when there is none
+// id, request, story = AIBridge.Next() -- the next request as a table, or nil when there is none
+// FORK: cs07 -- 'story' is true when the AI that writes missions sent it
 static int l_next(lua_State *l)
 {
 	AiBridge::Call call;
 	if (!AiBridge::Next(call)) return 0;
 	lua_pushinteger(l, call.id);
 	LuaJson::PushToLua(l, Json::parse(call.body)); // the server has checked it
-	return 2;
+	lua_pushboolean(l, call.story);
+	return 3;
 }
 
 // waiting = AIBridge.Reply(id, json) -- false when nobody waits for the answer any more

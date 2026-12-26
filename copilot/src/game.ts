@@ -37,8 +37,12 @@ export class Game {
   private seen = 0;
   private met = false;
 
-  constructor(infoFile = join(userDir(), "ai-bridge", "bridge.json")) {
+  private readonly look: string;
+
+  /** `look` is the tool that the AI is sent to when it must find out where it stands. */
+  constructor(infoFile = join(userDir(), "ai-bridge", "bridge.json"), look = "pioneer_status") {
     this.infoFile = infoFile;
+    this.look = look;
   }
 
   /** Remember what the AI has been given, so that the game does not say it again. */
@@ -94,10 +98,10 @@ export class Game {
     } catch (error) {
       if (signal?.aborted) throw error;
       if ((error as NodeJS.ErrnoException).code === "ECONNREFUSED") throw new GameError(NOT_RUNNING);
-      throw new GameError("The game stopped answering. The order may still be carried out: call pioneer_status before you repeat it.");
+      throw new GameError(`The game stopped answering. The order may still be carried out: call ${this.look} before you repeat it.`);
     }
-    if (answer.status === 401) throw new GameError("The game was started again just now. Call pioneer_status. Nothing was done.");
-    try { return JSON.parse(answer.text); } catch { throw new GameError("The game's answer could not be read. Call pioneer_status before you repeat the order."); }
+    if (answer.status === 401) throw new GameError(`The game was started again just now. Call ${this.look}. Nothing was done.`);
+    try { return JSON.parse(answer.text); } catch { throw new GameError(`The game's answer could not be read. Call ${this.look} before you repeat the order.`); }
   }
 }
 

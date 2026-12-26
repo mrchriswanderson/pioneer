@@ -15,6 +15,7 @@ change is in [the plan for the mission agent](2026-12-26-mission-and-story-agent
 | Question | Answer |
 | --- | --- |
 | **Where do missions live?** | In nine Lua scripts in `data/modules/`, one for each kind (sec. 2) |
+| **What did our fork add?** | A tenth kind, the errand, whose words come from JSON files or from an AI: [cs07](change-sets/cs07-story-missions.md). The rest of this page is about the nine of upstream |
 | **Is there a mission database?** | No. Each script keeps its own adverts and missions, and saves them with the game (sec. 6) |
 | **Can I add one without changing code?** | Only new wording for what exists, and in three scripts more variants of it. The numbers and rules are in the scripts (sec. 4) |
 | **Is there a story line?** | No. There is no story engine. A few scripts come close (sec. 7) |

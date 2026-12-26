@@ -1,0 +1,26 @@
+{
+  "format": 1,
+  "id": "core/clockmaker",
+  "author": "Pioneer AI fork",
+  "license": "GPL-3.0",
+  "genre": "mystery",
+  "title": "The clockmaker's last parts",
+  "client": {
+    "name": "Ines Varga",
+    "job": "Clockmaker",
+    "gender": "female"
+  },
+  "advert": "Small parts for a very old clock. Two stops, {pay}.",
+  "request": "I am {client}. A dealer at {stop1} has kept a gear for me. Please collect it and bring it to my workshop at {stop2} before {deadline}. The clock is older than any station here, so please don't drop it.",
+  "urgency": "low",
+  "stops": [
+    {
+      "place": "station:other",
+      "message": "The dealer hands you a small box. The gear is wrapped in a page of a ship's logbook. The date on the page is still eleven years away."
+    },
+    {
+      "place": "station:other",
+      "message": "The gear fits, and the clock runs again. It counts backward. I think I had better read that logbook now."
+    }
+  ]
+}

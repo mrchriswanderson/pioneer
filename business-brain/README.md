@@ -22,6 +22,7 @@ an unofficial project of this fork. The Pioneer developers have no part in it.
 | **A player** who wants a captain with character | [Personalities](personalities/README.md) |
 | **Curious** what this project is about | [Where we are heading](guides/where-we-are-heading.md) |
 | **An AI** that is about to fly | [The captain's brief](captain-brief.md) |
+| **An AI** that writes missions | [The storyteller's brief](storyteller-brief.md) |
 | **Making videos** | [Video plan and scripts](guides/videos/README.md) |
 | **A developer** of the copilot or of the story engine | [How agents get this](guides/for-developers.md) |
 

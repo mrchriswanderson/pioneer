@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "core/silent-beacon",
+  "author": "Pioneer AI fork",
+  "license": "GPL-3.0",
+  "genre": "exploration",
+  "title": "The beacon that hums",
+  "client": {
+    "name": "Yusuf Adeyemi",
+    "job": "Radio technician",
+    "gender": "male"
+  },
+  "advert": "An old beacon sends a tone that nobody can explain. Three stops, {pay}.",
+  "request": "I am {client}. An old navigation beacon has begun to hum. Three receivers have picked it up, and I need the recordings themselves, not copies. Start at {stop1}, please, and be done by {deadline}.",
+  "urgency": "normal",
+  "stops": [
+    {
+      "place": "station:other",
+      "message": "The first recording is clear: one low tone, eleven seconds long, then silence. The operator asks you not to play it near the kitchen. The glasses did not survive."
+    },
+    {
+      "place": "station:other",
+      "message": "The second one has the same tone, but a little higher. Somebody has written on the case: 'It answers.'"
+    },
+    {
+      "place": "station:other",
+      "message": "Three tones, one chord. The beacon is measuring how far apart its listeners are. It was built to find lost ships, and I think it has found one."
+    }
+  ]
+}

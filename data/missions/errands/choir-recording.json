@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "id": "core/choir-recording",
+  "author": "Pioneer AI fork",
+  "license": "GPL-3.0",
+  "genre": "rescue",
+  "title": "A song for the night shift",
+  "client": {
+    "name": "Marit Solberg",
+    "job": "Nurse",
+    "gender": "female"
+  },
+  "advert": "A recording has to reach a patient in time. One stop, {pay}.",
+  "request": "I look after an old miner at {stop1}. His choir sang for him, one last time together, and I have the recording here. The link is too poor to send it whole. Could you carry it there before {deadline}?",
+  "urgency": "high",
+  "stops": [
+    {
+      "place": "station:ground",
+      "message": "He listened to it twice. The second time he sang the bass line, and the whole ward was quiet. Thank you for hurrying."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "id": "core/last-chess-move",
+  "author": "Pioneer AI fork",
+  "license": "GPL-3.0",
+  "genre": "comedy",
+  "title": "Chess by freighter",
+  "client": {
+    "name": "Viktor Lindqvist",
+    "job": "Retired pilot",
+    "gender": "male"
+  },
+  "advert": "One chess move, delivered by hand. One stop, {pay}.",
+  "request": "I have played the same game of chess for nineteen years. My opponent at {stop1} does not trust the network, and he is right not to, because I once cheated. Take him this envelope before {deadline}. It is only one move.",
+  "urgency": "low",
+  "stops": [
+    {
+      "place": "station:other",
+      "message": "He opens the envelope, looks at the board for a long time, and turns his king over. 'Nineteen years,' he says. 'Tell him I want a rematch. And tell him that I have moved a pawn, too. In the fourth year.'"
+    }
+  ]
+}

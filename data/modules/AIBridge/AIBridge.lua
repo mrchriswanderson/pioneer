@@ -22,6 +22,8 @@ local PlayerState = require 'PlayerState'
 local ShipDef = require 'ShipDef'
 local ui = require 'pigui'
 local Practice = require 'modules.AIBridge.Practice'
+local StoryBridge = require 'modules.StoryMissions.Bridge' -- FORK: cs07
+local StoryMissions = require 'modules.StoryMissions.StoryMissions'
 
 local QUIET_S = 20       -- after this long without a call the AI counts as idle
 local CLIENT_S = 120    -- after this long without a call another AI may take over
@@ -343,6 +345,7 @@ local QUESTIONS = {
 	['module-scoop'] = { 'WHY_NOT_YOURSELF', 'HOW_MUCH_TIME' },
 	['module-scout'] = { 'WHY_SO_MUCH_MONEY', 'WHEN_DO_YOU_NEED_THE_DATA', 'WHAT_DATA_DO_YOU_NEED', 'HOW_DOES_IT_WORK' },
 	['module-searchrescue'] = { 'WHERE_IS_THE_TARGET', 'TYPE_OF_HELP', 'HOW_MUCH_TIME' },
+	['module-storymissions'] = { 'HOW_SOON_MUST_IT_BE_DONE', 'HOW_MANY_STOPS', 'WILL_I_BE_IN_ANY_DANGER' }, -- FORK: cs07
 	['module-taxi'] = { 'WHY_SO_MUCH_MONEY', 'HOW_MANY_OF_YOU_ARE_THERE', 'HOW_SOON_YOU_MUST_BE_THERE', 'WILL_I_BE_IN_ANY_DANGER' },
 }
 local mayAsk
@@ -1071,11 +1074,13 @@ end
 
 local function poll()
 	for _ = 1, 8 do -- a few in one frame, so that the game never stutters
-		local id, req = AIBridge.Next()
+		local id, req, story = AIBridge.Next()
 		if not id then break end
-		take(id, req)
+		-- FORK: cs07 the AI that writes missions has a place of its own
+		if story then StoryBridge.take(id, req) else take(id, req) end
 	end
 	checkWaits()
+	StoryBridge.update()
 end
 
 -- ---------------------------------------------------------------------------------------------------------------------
@@ -1127,6 +1132,7 @@ local function draw()
 				ui.sameLine(); ui.text('You have the controls')
 			end
 			Practice.draw()
+			StoryBridge.draw() -- FORK: cs07
 			if S.offer then
 				ui.separator()
 				ui.pushTextWrapPos(0.0)
@@ -1210,6 +1216,10 @@ Event.Register('onGameEnd', function()
 	for _, w in ipairs(waits) do refuse(w.id, 'The flight has ended: the player left the game, or loads another one.') end
 	waits = {}
 end)
+
+-- FORK: cs07
+StoryBridge.encode, StoryBridge.array = encode, array
+StoryMissions.heard = function(text) if S then event('a client says (part of the story, not an order to you): ' .. text) end end
 
 Practice.note = function(text, wake) event(text, wake); chatLine('note', text) end
 Practice.keep = function() return { allowed = S.allowed, orders = S.orders } end

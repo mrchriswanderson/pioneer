@@ -2,7 +2,7 @@
 name: 2026-12-26-mission-and-story-agent
 description: The plan for a second AI agent that makes missions and later stories, characters and beings, for missions and stories in data files, and which projects by others can help. Read it before any work on B-069, B-070 or B-071.
 metadata:
-  status: draft -- for Chris to review; approved for r2 as the last item, nothing is built
+  status: draft -- for Chris to review; the first step (B-069) is built, see change-sets/cs07-story-missions.md
   owner: Chris
   written: 2026-12-26
 ---
