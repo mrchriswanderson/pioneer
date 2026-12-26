@@ -20,6 +20,18 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-26 -- The Business Brain: what an AI knows before it flies
+
+**Work item:** none yet
+**Status:** `AWAITING REVIEW`
+
+- Asked by Chris: "a Business Brain Wiki idea for the people who set up the AI", with personalities, documentation and training videos.
+- New folder [business-brain/](../business-brain/README.md): a one-page brief, pages on ship care, missions, law and history, six personalities and a blank one,
+  the setup steps, the direction of the project, and a plan with three scripts for videos.
+- No game code and no copilot code changed. Proposals for the copilot are in [for-developers.md](../business-brain/guides/for-developers.md).
+- Tests: links, front matter and characters checked by a script. The rules of the game were read in the code. Claude Code, started in
+  the folder without the game, found the brief and answered two questions correctly as Wren. **No AI has flown with these pages yet.**
+
 ## 2026-12-26 -- r1: an AI copilot can fly the player's ship
 
 **Work item:** none yet
