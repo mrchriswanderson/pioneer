@@ -3,7 +3,7 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/verify-fork.sh
-# Version: 1.3.0
+# Version: 1.4.0
 # Changed: 2026-12-26 10:09:41 AM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
@@ -147,6 +147,9 @@ check_guards() {
   g "cs03 one place that blocks every save" 1 'if (!s_savesAllowed) throw' src/SaveGameManager.cpp
   g "cs07 the copilot's script hands the storyteller's calls over" 1 'if story then StoryBridge.take(id, req) else take(id, req) end' data/modules/AIBridge/AIBridge.lua
   g "cs07 two tokens are told apart" 1 'TokenMatches(token, s_storyToken)' src/aibridge/AiBridge.cpp
+  g "cs08 a pilot's aim and dodging come from the ship" 2 '= GetPilotError(m_dBody, "pilot_' src/ShipAICmd.cpp
+  g "cs08 every maker of ships gives it a pilot" 1 'M.assign(ship, template and template.role' data/modules/CombatPilots/CombatPilots.lua
+  g "cs09 a beam without its ship does not crash" 1 'm_parent ? static_cast<ModelBody \*>(m_parent)->GetGeom() : nullptr' src/Beam.cpp
   g "cs03 its folder is compiled" 1 '^	src/aibridge$' CMakeLists.txt
 }
 
@@ -187,4 +190,5 @@ echo "Total: $FAILS FAIL, $WARNS WARN"
 # 2026-12-26 - 1.2.1: business-brain/ is a folder of ours, so it needs no change set.
 # 2026-12-26 - 1.2.2: A guard for the save block of cs03.
 # 2026-12-26 - 1.3.0: Guards for cs07.
+# 2026-12-26 - 1.4.0: Guards for cs08 and cs09.
 #-------------------------------------------------------------------------------------/

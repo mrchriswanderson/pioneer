@@ -246,14 +246,21 @@ release_name() {
 # Function make_checksum - Write the checksum of a download beside it
 make_checksum() { (cd "$ROOT/out" && shasum -a 256 "$1" | tee "$1.sha256"); }
 
-# Function make_copilot_zip - Pack the committed files of copilot/ with the license
+# Function make_copilot_zip - Pack the committed files of copilot/ and of the captain's handbook, with the licenses
 make_copilot_zip() {
-  local name
+  local name folder
   [ -d "$ROOT/copilot" ] || return 0
   name="Pioneer-copilot-$(release_name)"
   info "making $name.zip"
   # git archive takes only committed files, so node_modules/ and local settings stay out.
-  git -C "$ROOT" archive --format=zip --prefix="$name/" --add-file=licenses/GPL-3.txt -o "$ROOT/out/$name.zip" HEAD:copilot
+  folder="$WORK/$name"
+  mkdir -p "$folder/business-brain" "$folder/licenses"
+  git -C "$ROOT" archive HEAD:copilot | tar -x -C "$folder"
+  git -C "$ROOT" archive HEAD:business-brain | tar -x -C "$folder/business-brain"
+  rm -rf "$folder/business-brain/guides/videos"
+  cp "$ROOT/licenses/GPL-3.txt" "$ROOT/licenses/CC-BY-SA-3.0.txt" "$folder/licenses/"
+  rm -f "$ROOT/out/$name.zip"
+  ditto -c -k --norsrc --noextattr --noqtn --noacl --keepParent "$folder" "$ROOT/out/$name.zip"
   make_checksum "$name.zip"
 }
 
@@ -302,4 +309,6 @@ info "done. Double-click $APP"
 #                      as a second download (Chris: publish r1).
 # 2026-12-26 - 1.3.0: Writes the release and the commit for the screen (Chris: always know
 #                      what we are running).
+# 2026-12-26 - 1.4.0: The copilot's download has the handbook for AI captains in it (Chris:
+#                      a wiki for the people who set up the AI).
 #-------------------------------------------------------------------------------------/

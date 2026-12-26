@@ -3,13 +3,13 @@
 An AI copilot for the space game Pioneer. You talk to it in a window on the game screen. It plans, and the game's own
 autopilot flies. You can take the controls back at any moment.
 
-**Status:** version 0.6.0, still a first version. A real AI has flown a ship to Los Angeles with it, and docked. An unofficial tool of this fork, written with AI. It is not made or
+**Status:** version 0.7.0, still a first version. A real AI has flown a ship to Los Angeles with it, and docked. An unofficial tool of this fork, written with AI. It is not made or
 supported by the Pioneer developers. License: [GPL-3.0](LICENSE), like the game.
 
 | | |
 | --- | --- |
 | **Needs** | Pioneer from this fork, Node 24 or later, an AI app that speaks MCP. Not on Windows yet |
-| **It can** | See the ship and the star system, set a target, fly to a place, orbit, dock, undock, change the time acceleration, chat. At a station: read the prices and the Bulletin Board, with each mission's details. Accept missions, refuel, repair, service the hyperdrive, pay fines, buy equipment and goods, each only after your Yes in the window. Check the ship before a launch |
+| **It can** | See the ship and the star system, set a target, fly to a place, orbit, dock, undock, change the time acceleration, chat. At a station: read the prices and the Bulletin Board, with each mission's details. Accept lawful missions in this star system. Refuel, repair, service the hyperdrive, pay fines, buy equipment and goods, up to the amount you allow, and above it only after your Yes in the window. Check the ship before a launch. Scan other ships, guess how good their pilots are, and estimate the chance of winning |
 | **It cannot yet** | Jump to another star, buy ships, take equipment out of the ship, fire missiles, or wake up by itself when it has stopped listening |
 | **Your ship needs** | An autopilot. The ships of a new game have one |
 
@@ -41,10 +41,21 @@ after 60 seconds unless `tool_timeout_sec` in its settings says otherwise; `1600
 3. The window says **AI is listening**. Write there from now on, for instance: `Take us into orbit.`
 4. Press **Let the AI fly**. The game is saved as `_before_ai` before the AI's first flight.
 5. Press **Take controls** when you want the ship back.
-6. At a station, write for instance: `Which mission here suits us best?` The AI then asks
-   in the window, with **Yes, do it** and **No**. The same goes for everything that costs money.
-7. `Take care of the ship` is one question for fuel, hull, fine and hyperdrive, with one price. `Are we ready to fly to Earth?` checks the
+6. At a station, write for instance: `Which mission here suits us best?` or `Find us work.`
+7. **AI spends** in the window sets how much the AI may spend without a question, for each stop at a station. At the start it asks you about
+   all money, with **Yes, do it** and **No**. It always asks about missions that are about killing or lead to another star, and about illegal goods.
+8. `Take care of the ship` is one request for fuel, hull, fine and hyperdrive, with one price. `Are we ready to fly to Earth?` checks the
    ship and your missions, and says about how long the trip takes and how much fuel it needs.
+
+### Who your captain is
+
+The AI reads a handbook before its first flight: its job, how to keep a ship and earn money, the law, and the history of this world. It is in the
+folder `business-brain`. The handbook also has six personalities: `quill` (the start setting), `brakk`, `ledger`, `pip`, `sable` and `wren`.
+Choose one with the setting `PIONEER_CAPTAIN`, a name or the full path of a `.md` file of your own:
+
+```bash
+claude mcp add --scope user pioneer --env PIONEER_CAPTAIN=wren -- node <folder>/src/server.ts
+```
 
 ### When you are attacked
 
@@ -56,6 +67,15 @@ It does this only while the AI may fly. Say for instance: `If pirates attack us,
 - Without a radar the AI knows of an attack only when the ship is hit. A target scanner shows it the other ship's hull and shields.
 - The AI asks you with **Yes, do it** and **No** before it attacks a ship that has done nothing, the police, or anybody near a station.
 - **Take controls** ends the fight program, and you fly.
+
+### How strong are they?
+
+Ask `Can we win this?` The AI scans the ships around you and says how likely it is that you win, and why.
+
+- **Without a scanner** it knows the type of ship, and guesses the rest from it. A **target scanner** measures hull and shields and shows whether
+  there are guns. An **advanced target scanner** shows which guns and shields.
+- **Pilots differ**, from a beginner to an ace. No scanner shows it. The AI guesses it from how often they hit, and a log of your fights is in your saved game.
+- It is an estimate. It was measured in fights between ships that the game's combat autopilot flies, and it leaves out missiles.
 
 ### Practice fights
 
@@ -70,7 +90,7 @@ as they are.** Connect the AI and press **Let the AI fly**, then pick a fight in
 | A pirate with missiles | The weak pirate with four guided missiles |
 
 Your ship is the one of a new game at Mars, with ECM and a target scanner added. Every fight begins 5 km apart and with full shields, so
-that results can be compared. The next fight loads a new practice game and keeps your permission and the standing order.
+that results can be compared. Only the pilots differ, and at the end you learn who you fought. The next fight loads a new practice game and keeps your permission and the standing order.
 The fight ends when all pirates are destroyed, when you are 100 km away or docked, or when your ship is lost.
 
 ## 4. When the AI hears you
@@ -103,7 +123,7 @@ Then open **another chat** and write: `Be the storyteller for my Pioneer game. F
 
 - The game listens on `127.0.0.1` only, which other computers cannot reach. It wants a token that is new at every start of the
   game and lies in a file that only your account can read. Requests from a web browser are refused.
-- Only the listed commands exist. The AI cannot run scripts in the game, and it cannot press the window's buttons. So nothing is bought, sold or accepted without you.
+- Only the listed commands exist. The AI cannot run scripts in the game, and it cannot press the window's buttons. So it never spends more at a stop than you have set, and the game keeps that limit, not the AI.
 - One copilot and one storyteller at a time. Another one is refused until the first has gone. Each has a token of its own, and the game refuses
   the storyteller's commands from the copilot, and the copilot's from the storyteller.
 - The AI app sees your ship, the star system and what you write in the window. This server sends nothing anywhere else.

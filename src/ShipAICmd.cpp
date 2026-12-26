@@ -18,6 +18,13 @@
 static const double VICINITY_MIN = 15000.0;
 static const double VICINITY_MUL = 4.0;
 
+// FORK: cs08 -- CustomCodeDoc/change-sets/cs08-scan-and-pilots.md
+// How badly a pilot aims or dodges: 0 is perfect, 0.5 is every pilot of upstream, 1 and more is a beginner.
+static double GetPilotError(const DynamicBody *body, const char *name)
+{
+	return Clamp(body->Properties().Get(name).get_number(0.5), 0.0, 2.0);
+}
+
 AICommand *AICommand::LoadFromJson(const Json &jsonObj)
 {
 	// Return 0 if supplied object doesn't contain an "ai_command" object.
@@ -436,7 +443,7 @@ bool AICmdKill::TimeStepUpdate()
 	// trigger recheck when angular velocity reaches zero or after certain time
 
 	if (m_leadTime < Pi::game->GetTime()) {
-		double skillShoot = 0.5; // todo: should come from AI stats
+		double skillShoot = GetPilotError(m_dBody, "pilot_aim_error"); // FORK: cs08
 
 		double headdiff = (leaddir - heading).Length();
 		double leaddiff = (leaddir - targdir).Length();
@@ -466,7 +473,7 @@ bool AICmdKill::TimeStepUpdate()
 	vector3d evadethrust(0, 0, 0);
 	if (m_evadeTime < Pi::game->GetTime()) // evasion time!
 	{
-		double skillEvade = 0.5; // todo: should come from AI stats
+		double skillEvade = GetPilotError(m_dBody, "pilot_dodge_error"); // FORK: cs08
 		m_evadeTime = Pi::game->GetTime() + Pi::rng.Double(3.0, 10.0) * skillEvade;
 		if (heading.Dot(targdir) < 0.7) skillEvade += 0.5; // not in view
 		skillEvade += Pi::rng.Double(-0.5, 0.5);

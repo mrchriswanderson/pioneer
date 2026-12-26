@@ -2,7 +2,7 @@
 name: business-brain-for-developers
 description: How agents get the Business Brain -- what works now, what is proposed for the copilot's MCP server and its download, and how the story engine can use the same pages. Read it before you change either.
 metadata:
-  status: draft -- proposals, nothing of sec. 2 and 3 is built
+  status: draft -- of sec. 2 all but row 5 is built, of sec. 3 nothing
   owner: Chris
   written: 2026-12-26
 ---
@@ -16,7 +16,9 @@ metadata:
 An AI app that is started in `business-brain/` reads `CLAUDE.md` or `AGENTS.md`, and those point to the brief and the personality. It needs no code. It does need
 the player to start in the right folder, and an app that can read files.
 
-## 2. Proposed for the copilot
+## 2. For the copilot
+
+**Rows 1 to 4 and 6 are built, in r2.** Row 5 is proposed.
 
 | # | Change | Why |
 | --- | --- | --- |
@@ -25,7 +27,7 @@ the player to start in the right folder, and an app that can read files.
 | 3 | **One line at the top of the server's instructions:** "Before your first flight, read the page captain-brief and the player's personality with pioneer_handbook." | The instructions have to stay short: Claude Code cuts them at 4,096 characters |
 | 4 | **A setting for the captain:** `PIONEER_CAPTAIN=wren`, or the path of a file. Default `quill` | The choice stays from one session to the next |
 | 5 | **Later: choose the captain in the game's window** | No file and no setting to edit |
-| 6 | **Later: spending limits kept by the game** | A personality is only a request. Only the game can hold a limit (B-064 in the [backlog](../../CustomCodeDoc/backlog.md)) |
+| 6 | **Spending limits kept by the game** | A personality is only a request. Only the game can hold a limit (B-064 in the [backlog](../../CustomCodeDoc/backlog.md)) |
 
 **Rules for the tool:** it reads only `.md` files inside the folder and the player's one captain file. It refuses any other path. The player's file is the player's words,
 and all other pages are ours. No mission text or ship name ever goes in there.

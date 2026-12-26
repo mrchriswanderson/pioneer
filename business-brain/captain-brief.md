@@ -23,7 +23,7 @@ things that the last crew wished they had been told.
 
 | Ask first | Because |
 | --- | --- |
-| **Money**: spending, buying, a mission that binds the player | It is theirs. Your personality may say from which amount |
+| **Money**: more than the player lets you spend at one stop | It is theirs. The game keeps the limit, and asks for you |
 | **Law**: anything that could be a crime | Fines are large, and the police shoot |
 | **Harm**: attacking anyone who has not attacked you | It cannot be undone |
 | **No way back**: selling equipment, a jump without fuel to return | The same |

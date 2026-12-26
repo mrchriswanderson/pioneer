@@ -23,6 +23,8 @@ local PlayerState = require 'PlayerState'
 local ShipDef = require 'ShipDef'
 local ui = require 'pigui'
 local Practice = require 'modules.AIBridge.Practice'
+local Scan = require 'modules.AIBridge.Scan'
+local Serializer = require 'Serializer'
 local StoryBridge = require 'modules.StoryMissions.Bridge' -- FORK: cs07
 local StoryMissions = require 'modules.StoryMissions.StoryMissions'
 
@@ -83,6 +85,9 @@ local function newState()
 		handles = {},     -- the ships that the sensors have shown, and their handles
 		shipCount = 0,
 		attackers = {},   -- the ships that have hit the player's
+		known = {},       -- what the sensors have found out about each ship (Scan.lua)
+		shown = {},       -- how each attacker has fought: seconds within gun range, and how many of them had a hit
+		fight = nil,      -- the fight that runs now, for the log
 		react = nil,      -- a new attacker, for the standing order
 		orders = { if_attacked = 'escape', run_below_hull = 40 },
 		offer = nil,      -- the deal that waits for the player's Yes or No
@@ -176,16 +181,23 @@ local function shipHandle(s)
 	return S.handles[s]
 end
 
+local function scannerLevel() return Game.player["target_scanner_level_cap"] or 0 end
+
+local function look(s)
+	S.known[s] = S.known[s] or {}
+	return Scan.report(s, scannerLevel(), S.known[s])
+end
+
 local function contacts()
 	local P, found = Game.player, {}
-	local range, scanner = hasRadar() and RADAR_RANGE or EYE_RANGE, (P["target_scanner_level_cap"] or 0) > 0
+	local range, scanner = hasRadar() and RADAR_RANGE or EYE_RANGE, scannerLevel() > 0
 	for _, s in ipairs(Space.GetBodies('Ship')) do
 		local d = s ~= P and P:DistanceTo(s)
 		if d and d < range then
 			local away = P:GetPositionRelTo(s)
-			local c = { handle = shipHandle(s), name = s.label, type = s.shipId, flight_state = s:GetFlightState(), distance_km = km(d),
+			local c = { handle = shipHandle(s), name = s.label, type = look(s).type.value, flight_state = s:GetFlightState(), distance_km = km(d),
 				closing_speed_m_s = round(-away:dot(P:GetVelocityRelTo(s)) / math.max(away:length(), 1)), has_hit_us = S.attackers[s] and true or nil }
-			if scanner then c.hull_percent, c.shields_percent = round(s:GetHullPercent()), round(s:GetShieldsPercent() or 0) end
+			if scanner then c.hull_percent, c.shields_percent = round(S.known[s].hull_percent.value), round(S.known[s].shields_percent.value) end
 			c.d = d; found[#found + 1] = c
 		end
 	end
@@ -234,6 +246,15 @@ local function nearby(a)
 	return { places = out, found = #found, shown = #out }
 end
 
+-- What the AI may do by itself (B-064). Only the player sets the limit, with the box in the window. It counts for one stop at a station,
+-- and it is kept here in the game: no instruction to an AI, and nothing that somebody writes into an advert, can go around it.
+local SPEND_STEPS = { 0, 250, 1000, 5000, 20000 }
+local purse = { limit = 0, spent = 0 }
+
+local function spending()
+	return { limit_for_one_stop = purse.limit, left = round(math.max(0, purse.limit - purse.spent)) }
+end
+
 local function status(a)
 	local P = Game.player
 	local y, mo, d, h, mi = Game.GetDateTime()
@@ -260,6 +281,7 @@ local function status(a)
 		nav_target = brief(P:GetNavTarget()),
 		program = programInfo(S.program),
 		standing_order = S.orders,
+		may_spend_alone = spending(),
 		practice = Practice.status(),
 		waiting_for_players_yes = S.offer and S.offer.text or nil,
 		last_program = programInfo(S.last),
@@ -818,6 +840,25 @@ local function check(a)
 		next = docked and care and "pioneer_deal 'take_care' asks the player for fuel, repair, fine and hyperdrive in one question" or nil }
 end
 
+-- What the AI does by itself, and what it asks the player
+local HARM = { assassination = 'it is about killing somebody', combat = 'it is about fighting' }
+
+-- Why the player has to be asked, or nil
+local function concern(station, a, deal)
+	if not S.allowed then return 'the player has the controls' end
+	if a.action == 'accept_mission' then
+		local _, ad = openAdvert(station, a.ad)
+		if HARM[ad.icon] then return HARM[ad.icon] end
+		if ad.location and ad.location.IsSameSystem and not ad.location:IsSameSystem(Game.system.path) then return 'it is in another star system, and the AI cannot jump yet' end
+	elseif a.action == 'buy' or a.action == 'sell' then
+		if not Game.system:IsCommodityLegal(findGoods(a.name).name) then return 'these goods are illegal here' end
+		if purse.limit == 0 then return 'the player decides about trade' end
+	end
+	if deal.cost > 0.005 and purse.spent + deal.cost > purse.limit then
+		return purse.limit == 0 and 'the player decides about money' or 'it is more than the ' .. money(purse.limit) .. ' for one stop'
+	end
+end
+
 local function propose(a)
 	local station = dockedStation()
 	if a.action == 'cancel' then
@@ -839,9 +880,22 @@ local function propose(a)
 	end
 	local text = deal.text
 	if deal.cost > 0 then text = text .. '. Costs ' .. money(deal.cost) elseif deal.cost < 0 then text = text .. '. You get ' .. money(-deal.cost) end
-	S.offer = { args = a, station = station, cost = deal.cost, text = text, shown = Engine.nowTime }
-	chatLine('note', 'The AI asks: ' .. text)
-	return { asked_the_player = text, next = 'nothing is done yet. Use pioneer_wait for the answer' }
+	local why = concern(station, a, deal)
+	if why then
+		S.offer = { args = a, station = station, cost = deal.cost, text = text, shown = Engine.nowTime }
+		chatLine('note', 'The AI asks: ' .. text)
+		return { asked_the_player = text, because = why, next = 'nothing is done yet. Use pioneer_wait for the answer' }
+	end
+	local before = PlayerState.GetMoney()
+	local ok, said = pcall(deal.run)
+	local paid = before - PlayerState.GetMoney()
+	purse.spent = purse.spent + math.max(0, paid)
+	if not ok then
+		chatLine('note', 'It could not be done: ' .. text)
+		error('it could not be done: ' .. tostring(said), 0)
+	end
+	chatLine('note', 'The AI did: ' .. text)
+	return { done = text, paid = round(paid, 2), answer = said, spending = spending(), next = 'it is done, without a question. Tell the player in one sentence' }
 end
 
 local function answerOffer(yes)
@@ -1097,6 +1151,107 @@ local function fight(a)
 	return { asked_the_player = text, next = 'nothing is done yet. Use pioneer_wait for the answer' }
 end
 
+-- ---------------------------------------------------------------------------------------------------------------------
+-- Knowing the enemy: a scan, a guess of the pilot, the chance of winning, and a log of the fights in the saved game
+
+local fightLog = {}  -- the last fights of this pilot, saved with the game
+local LOG_KEPT = 30
+
+local function percent(x) return round(math.max(0.02, math.min(x, 0.98)) * 100) end
+
+-- Every second: how well does each attacker hit?
+local lastWatch = 0
+local function watchFight()
+	if Game.time - lastWatch < 1 and Game.time >= lastWatch then return end
+	lastWatch = Game.time
+	local P, near = Game.player, false
+	for s in pairs(S.attackers) do
+		if s:exists() then
+			local d, seen = P:DistanceTo(s), S.shown[s]
+			near = near or d < RADAR_RANGE
+			if Scan.inGunRange(d) and P:GetFlightState() == 'FLYING' then
+				seen.near = seen.near + 1
+				if seen.now then seen.hit = seen.hit + 1 end
+			end
+			seen.now = nil
+		end
+	end
+	local f = S.fight
+	if f and (not near or P:GetDockedWith()) then
+		S.fight = nil
+		for s in pairs(S.attackers) do notePilot(s) end
+		local entry = { date = Format.Date(f.at), seconds = round(Game.time - f.started), hull_lost_percent = math.max(0, round(f.hull - P:GetHullPercent())),
+			enemies = f.enemies, result = f.destroyed == #f.enemies and 'won' or f.destroyed > 0 and 'got away, some destroyed' or 'got away' }
+		table.insert(fightLog, entry)
+		while #fightLog > LOG_KEPT do table.remove(fightLog, 1) end
+	end
+end
+
+local function noteAttacker(by)
+	S.shown[by] = { near = 0, hit = 0 }
+	S.fight = S.fight or { at = Game.time, started = Game.time, hull = Game.player:GetHullPercent(), enemies = {}, destroyed = 0 }
+	local e = { name = by.label, type = look(by).type.value }
+	S.fight.enemies[#S.fight.enemies + 1] = e
+	S.shown[by].entry = e
+end
+
+-- When a fight or a ship ends, the log keeps what the pilot seemed to be
+local function notePilot(ship)
+	local seen = S.shown[ship]
+	if not seen or not seen.entry then return end
+	local _, level, sure = Scan.pilot(seen)
+	seen.entry.pilot, seen.entry.sure_percent = level, percent(sure)
+end
+
+local function metBefore(name)
+	for i = #fightLog, 1, -1 do
+		for _, e in ipairs(fightLog[i].enemies) do
+			if e.name == name then return { date = fightLog[i].date, result = fightLog[i].result, pilot = e.pilot } end
+		end
+	end
+end
+
+local function scan(a)
+	local P, targets = Game.player, {}
+	if a.log then
+		local out = array()
+		for i = #fightLog, math.max(1, #fightLog - 9), -1 do
+			local f = fightLog[i]
+			out[#out + 1] = { date = f.date, seconds = f.seconds, hull_lost_percent = f.hull_lost_percent, result = f.result, enemies = array({ table.unpack(f.enemies) }) }
+		end
+		return { last_fights = out, fights = #fightLog }
+	end
+	if a.target then targets[1] = findShip(a.target) else
+		for s in pairs(S.attackers) do if s:exists() and P:DistanceTo(s) < RADAR_RANGE then targets[#targets + 1] = s end end
+		if #targets == 0 then
+			local near = contacts()
+			for _, c in ipairs(near) do targets[#targets + 1] = c.flight_state == 'FLYING' and findShip(c.handle) or nil end
+		end
+	end
+	if #targets == 0 then return { ships = array(), note = 'no ship is in reach of the sensors' } end
+	local ships, reports, seen, range = array(), {}, {}, hasRadar() and RADAR_RANGE or EYE_RANGE
+	for i, s in ipairs(targets) do
+		-- out of reach, only what was found before counts
+		local known = P:DistanceTo(s) < range and look(s) or S.known[s]
+		if not known then error('that ship is out of reach of the sensors. Nothing was done.', 0) end
+		reports[i], seen[i] = known, S.shown[s] or {}
+		local all, level, sure = Scan.pilot(seen[i])
+		ships[i] = { ship = shipHandle(s), name = known.name.value, distance_km = km(P:DistanceTo(s)), scan = Scan.show(known),
+			pilot_guess = { level = level, sure_percent = percent(sure), beginner_regular_veteran_ace_percent = array { round(all[1] * 100), round(all[2] * 100),
+				round(all[3] * 100), round(all[4] * 100) }, seen_fighting_s = seen[i].near or 0 }, met_before = metBefore(known.name.value) }
+	end
+	local out, chance, low, high = { ships = ships }, Scan.chance(P, reports, seen)
+	out.chance_to_win = { percent = percent(chance), from = percent(low), to = percent(high), against = #targets == 1 and 'this ship' or ('all ' .. #targets .. ' together') }
+	out.scanner = ({ [0] = 'none: hull, guns and shields are guessed from the type of ship', 'target scanner: hull and shields are measured, guns are guessed',
+		'advanced target scanner' })[math.min(scannerLevel(), 2)]
+	return out
+end
+
+Serializer:Register('AIBridgeFightLog', function() return { fights = fightLog, spend_limit = purse.limit, spent = purse.spent } end, function(data)
+	fightLog = data.fights or {}
+	purse.limit, purse.spent = data.spend_limit or 0, data.spent or 0
+end)
+
 local accels = { paused = true, ['1x'] = true, ['10x'] = true, ['100x'] = true, ['1000x'] = true, ['10000x'] = true }
 
 local commands = {
@@ -1115,6 +1270,8 @@ local commands = {
 	deal = { args = { action = 'string', ad = 'string', name = 'string', amount = 'number' }, run = propose },
 
 	check = { args = { target = 'string' }, run = check },
+
+	scan = { args = { target = 'string', log = 'boolean' }, run = scan },
 
 	load_cargo = { args = {}, run = function() mayFly(); return loadCargo() end },
 
@@ -1340,6 +1497,19 @@ local function draw()
 				end
 				ui.sameLine(); ui.text('You have the controls')
 			end
+			if not Practice.active then
+				local labels, at = {}, 1
+				for i, n in ipairs(SPEND_STEPS) do
+					labels[i] = n == 0 and 'Ask me about all money' or 'Up to ' .. money(n) .. ' for each stop'
+					if n == purse.limit then at = i end
+				end
+				ui.text('AI spends'); ui.sameLine()
+				local changed, now = ui.combo('##aicopilot-spends', at - 1, labels)
+				if changed and SPEND_STEPS[now + 1] ~= purse.limit then
+					purse.limit = SPEND_STEPS[now + 1]
+					event('the player changed what you may spend without a question: ' .. (purse.limit == 0 and 'nothing' or money(purse.limit) .. ' for each stop at a station'))
+				end
+			end
 			Practice.draw()
 			if not Practice.active then StoryBridge.draw() end -- FORK: cs07
 			if S.offer then
@@ -1383,7 +1553,10 @@ local function playerEvent(name, text, wake)
 		if S and ship:IsPlayer() then event(text(other), wake) end
 	end)
 end
-playerEvent('onShipDocked', function(s) return 'docked at ' .. s.label end)
+playerEvent('onShipDocked', function(s)
+	purse.spent = 0
+	return 'docked at ' .. s.label
+end)
 playerEvent('onShipUndocked', function(s)
 	if S.offer and S.offer.station then S.offer = nil; chatLine('note', 'The question is gone, because the ship has left') end
 	return 'left ' .. s.label
@@ -1392,7 +1565,8 @@ playerEvent('onShipAlertChanged', function(a) return 'alert: ' .. tostring(a) en
 Event.Register('onShipDestroyed', function(ship)
 	if not S then return end
 	if S.program and S.program.target == ship then S.program.destroyed = true end
-	S.attackers[ship], S.handles[ship] = nil, nil
+	if S.fight and S.attackers[ship] then notePilot(ship); S.fight.destroyed = S.fight.destroyed + 1 end
+	S.attackers[ship], S.handles[ship], S.known[ship], S.shown[ship] = nil, nil, nil, nil
 end)
 -- One script can listen to an event only once, so everything about a hit is here
 Event.Register('onShipHit', function(ship, by)
@@ -1401,9 +1575,11 @@ Event.Register('onShipHit', function(ship, by)
 	if by and by:exists() and by:isa('Ship') and by ~= ship and not S.attackers[by] then
 		shipHandle(by)
 		S.attackers[by], first = true, true
+		noteAttacker(by)
 		chatLine('note', 'Under attack by ' .. by.label .. (S.allowed and '' or ". Fly yourself, or press 'Let the AI fly'"))
 		S.react = by
 	end
+	if S.shown[by] then S.shown[by].now = true end
 	-- Lasers hit several times a second. An AI hears of the first hit of each attacker, and then of each 15% of hull lost
 	if not first and S.hullTold and S.hullTold - hull < 15 then return end
 	S.hullTold = hull
@@ -1421,6 +1597,7 @@ Event.Register('onGameStart', function()
 	chatLine('note', "Connect an AI, then write here. It flies only after you press 'Let the AI fly'.")
 end)
 Event.Register('onGameEnd', function()
+	fightLog, purse.limit, purse.spent = {}, 0, 0
 	S = nil
 	for _, w in ipairs(waits) do refuse(w.id, 'The flight has ended: the player left the game, or loads another one.') end
 	waits = {}
@@ -1438,6 +1615,7 @@ Practice.orders = function() return S.allowed and S.orders.if_attacked .. ' ' ..
 ui.registerModule('game', { id = 'ai-bridge', draw = function()
 	if not S or not Game.player or not AIBridge.Port() then return end
 	updateProgram()
+	watchFight()
 	Practice.update()
 	poll()
 	if ui.shouldDrawUI() then draw() end

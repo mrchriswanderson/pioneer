@@ -1,0 +1,181 @@
+-- Copyright © 2008-2026 Pioneer Developers. See AUTHORS.txt for details
+-- Licensed under the terms of the GPL v3. See licenses/GPL-3.txt
+
+-- FORK: cs08 -- CustomCodeDoc/change-sets/cs08-scan-and-pilots.md
+--
+-- What the player's ship knows about another ship. M.report is the ONLY place that looks at the other ship itself. Everything
+-- else reads the report: values, how sure each one is, and how old. A device that deceives a scanner then changes only this file.
+
+local Game = require 'Game'
+local HullConfig = require 'HullConfig'
+local ShipDef = require 'ShipDef'
+
+local M = {}
+
+local SHIELD_T = 10         -- one shield generator holds as much damage as 10 t of hull
+local GUN_RANGE = 4000      -- metres. The combat autopilot of the game fires only when it is closer
+local SCAN_FRESH_S = 5
+local BEAM = 0.45           -- a beam laser does this much of what its numbers promise. Measured (cs08)
+
+-- What the guns do each second, in tons of hull, when every shot hits
+local function gunPower(ship)
+	local power, names = 0, {}
+	for _, gun in ipairs(ship:GetComponent('EquipSet'):GetInstalledOfType('weapon')) do
+		local l = gun.laser_stats
+		if l and l.mining ~= 1 then
+			power = power + l.damage / 1000 / l.rechargeTime * (l.dual == 1 and 2 or 1) * (l.beam == 1 and BEAM or 1)
+			names[#names + 1] = gun:GetName()
+		end
+	end
+	return power, names
+end
+
+-- What such a ship usually carries, by its type alone: about half of what fits
+local function usual(shipId)
+	local config, guns, shields = HullConfig.GetHullConfig(shipId), 0, 0
+	for _, slot in pairs(config and config.slots or {}) do
+		if slot.type:match('^weapon') then guns = guns + 4 * (slot.size or 1)
+		elseif slot.type:match('^shield') then shields = shields + SHIELD_T * (slot.size or 1) end
+	end
+	return math.max(4, guns * 0.6), shields * 0.5
+end
+
+-- known: what earlier looks have found, kept by the caller for each ship. level: 0 no scanner, 1 target scanner, 2 the advanced one
+function M.report(ship, level, known)
+	local now = Game.time
+	local function learn(field, value, sure)
+		local old = known[field]
+		-- a worse look never replaces a better one
+		if not old or sure >= old.sure then known[field] = { value = value, sure = sure, at = now } end
+	end
+	if not known.type then
+		local def = ShipDef[ship.shipId]
+		local guns, shields = usual(ship.shipId)
+		learn('name', ship.label, 0.95)
+		learn('type', ship.shipId, 0.95)
+		learn('hull_t', def.hullMass, 0.9)
+		learn('size_m', ship:GetPhysicalRadius(), 0.95)
+		learn('gun_power', guns, 0.3)
+		learn('shield_t', shields, 0.3)
+		learn('hull_percent', 100, 0.3)
+		learn('shields_percent', 100, 0.3)
+	end
+	if level >= 1 then
+		local power = gunPower(ship)
+		learn('hull_percent', ship:GetHullPercent(), 0.95)
+		learn('shields_percent', ship:GetShieldsPercent() or 0, 0.95)
+		learn('armed', power > 0, 0.9)
+		learn('mass_t', ship.staticMass, 0.95)
+		if not ship:GetShieldsPercent() then learn('shield_t', 0, 0.9) end
+		if power == 0 then learn('gun_power', 0, 0.9) end
+	end
+	if level >= 2 then
+		local power, names = gunPower(ship)
+		learn('gun_power', power, 0.9)
+		learn('guns', names, 0.9)
+		learn('shield_t', (ship['shield_cap'] or 0) * SHIELD_T, 0.9)
+		learn('missiles', #ship:GetComponent('EquipSet'):GetInstalledOfType('missile'), 0.9)
+	end
+	return known
+end
+
+-- The report in few words for the AI
+function M.show(known)
+	local out, least = {}, 1
+	local function put(name, field, digits)
+		local k = known[field]
+		if not k then return end
+		local v = k.value
+		if type(v) == 'number' then local m = 10 ^ (digits or 0); v = math.floor(v * m + 0.5) / m end
+		out[name] = { value = v, sure_percent = math.floor(k.sure * 100 + 0.5) }
+		if Game.time - k.at > SCAN_FRESH_S and k.sure > 0.3 and (field == 'hull_percent' or field == 'shields_percent') then
+			out[name].age_s = math.floor(Game.time - k.at)
+		end
+		least = math.min(least, k.sure)
+	end
+	put('type', 'type'); put('mass_t', 'mass_t'); put('hull_t', 'hull_t'); put('hull_percent', 'hull_percent'); put('shield_t', 'shield_t')
+	put('shields_percent', 'shields_percent'); put('armed', 'armed'); put('guns', 'guns')
+	put('gun_power_t_per_s', 'gun_power', 1); put('missiles', 'missiles')
+	return out, least
+end
+
+-- ---------------------------------------------------------------------------------------------------------------------
+-- The pilot. No sensor shows how good they are. It is guessed from how often they hit, and before that from the type of ship
+-- and from the pilots met earlier.
+
+-- Before anything is seen: about what the pilots of small and of large ships are like
+local LEVELS = { 'beginner', 'regular', 'veteran', 'ace' }
+M.PRIOR = { 0.40, 0.39, 0.16, 0.05 }
+-- Seconds in which a hit is felt, of all seconds within gun range. Measured (cs08)
+M.HIT_RATE = { 0.11, 0.45, 0.72, 0.82 }
+M.LOOSE = 6  -- hits come in rows, so this many seconds count as one look
+
+-- seen: { near = seconds within gun range, hit = how many of them had a hit }
+function M.pilot(seen)
+	local sum, p = 0, {}
+	for i in ipairs(LEVELS) do
+		local r, n, k = M.HIT_RATE[i], (seen and seen.near or 0) / M.LOOSE, (seen and seen.hit or 0) / M.LOOSE
+		p[i] = M.PRIOR[i] * r ^ k * (1 - r) ^ math.max(n - k, 0)
+		sum = sum + p[i]
+	end
+	local best = 1
+	for i in ipairs(p) do p[i] = p[i] / sum; if p[i] > p[best] then best = i end end
+	return p, LEVELS[best], p[best]
+end
+
+function M.inGunRange(d) return d < GUN_RANGE end
+
+-- ---------------------------------------------------------------------------------------------------------------------
+-- The chance of winning. Two groups wear each other down: how long the player needs for each enemy, and what all that are left
+-- do in that time. The numbers were fitted to duels of the game's own combat autopilot (cs08), which also flies for the AI.
+
+M.FIT = { pilot = { 0.22, 0.93, 1.45, 3.0 }, size = 1.05, steep = 2.1, base = 0.2 }
+
+local function winWith(me, enemies, level)
+	local order = {}
+	for i, e in ipairs(enemies) do order[i] = e end
+	table.sort(order, function(a, b) return a.hp < b.hp end)
+	local clock, loss = 0, 0
+	for _, e in ipairs(order) do
+		clock = clock + e.hp / (me.power * (e.size / 11) ^ M.FIT.size)
+		loss = loss + clock * e.power * M.FIT.pilot[level] * (me.size / 11) ^ M.FIT.size
+	end
+	if loss <= 0 then return 1 end
+	return 1 / (1 + math.exp(-(M.FIT.base + M.FIT.steep * math.log(math.max(me.hp, 0.1) / loss))))
+end
+
+-- known: a list of reports, seen: what each pilot has shown, in the same order. Returns the chance, and its range
+function M.chance(ship, reports, seen)
+	local me = { hp = ShipDef[ship.shipId].hullMass * ship:GetHullPercent() / 100 + (ship['shield_cap'] or 0) * SHIELD_T * (ship:GetShieldsPercent() or 0) / 100,
+		power = gunPower(ship), size = ship:GetPhysicalRadius() }
+	if me.power <= 0 then return 0, 0, 0 end
+	local enemies, sure, p = {}, 1, { 0, 0, 0, 0 }
+	for i, k in ipairs(reports) do
+		enemies[i] = { hp = math.max(0.5, k.hull_t.value * k.hull_percent.value / 100 + k.shield_t.value * k.shields_percent.value / 100),
+			power = k.gun_power.value, size = k.size_m.value }
+		sure = math.min(sure, k.gun_power.sure, k.shield_t.sure)
+		for level, x in ipairs((M.pilot(seen[i]))) do p[level] = p[level] + x / #reports end
+	end
+	-- What is only known from the type of ship may be off by this much, both ways. Each case counts by how likely it is
+	local off, cases, sum = 1 + (1 - sure) * 0.6, {}, 0
+	for level, weight in ipairs(p) do
+		for _, way in ipairs({ { off, 0.25 }, { 1, 0.5 }, { 1 / off, 0.25 } }) do
+			local seenAs = {}
+			for i, e in ipairs(enemies) do seenAs[i] = { hp = e.hp * way[1], power = e.power * way[1], size = e.size } end
+			local win = winWith(me, seenAs, level)
+			cases[#cases + 1] = { win, weight * way[2] }
+			sum = sum + win * weight * way[2]
+		end
+	end
+	-- the range leaves out the unlikely fifth at each end
+	table.sort(cases, function(a, b) return a[1] < b[1] end)
+	local low, high, passed = nil, nil, 0
+	for _, c in ipairs(cases) do
+		passed = passed + c[2]
+		if not low and passed >= 0.2 then low = c[1] end
+		if not high and passed >= 0.8 then high = c[1] end
+	end
+	return sum, math.min(low or sum, sum), math.max(high or sum, sum)
+end
+
+return M

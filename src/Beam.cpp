@@ -272,7 +272,9 @@ void Beam::StaticUpdate(const float timeStep)
 	CollisionContact c;
 
 	Frame *frame = Frame::GetFrame(GetFrame());
-	frame->GetCollisionSpace()->TraceRay(GetPosition(), m_dir.Normalized(), m_length, &c, static_cast<ModelBody *>(m_parent)->GetGeom());
+	// FORK: cs09 -- CustomCodeDoc/change-sets/cs09-beam-crash.md
+	// The ship that fired may be gone already: then there is nothing to leave out
+	frame->GetCollisionSpace()->TraceRay(GetPosition(), m_dir.Normalized(), m_length, &c, m_parent ? static_cast<ModelBody *>(m_parent)->GetGeom() : nullptr);
 
 	if (c.userData1) {
 		Body *hit = static_cast<Body *>(c.userData1);

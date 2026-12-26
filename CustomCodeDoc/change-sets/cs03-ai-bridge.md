@@ -15,7 +15,7 @@ metadata:
 | **Work item** | none yet |
 | **Release** | r1 |
 | **Status** | `LIVE-VERIFIED` |
-| **Touches** | `src/Pi.cpp`, `src/SaveGameManager.cpp`, `src/SaveGameManager.h`, `CMakeLists.txt`; new: `data/modules/AIBridge/Practice.lua`, `src/aibridge/AiBridge.cpp`, `src/aibridge/AiBridge.h`, `src/aibridge/LuaAiBridge.cpp`, `src/aibridge/LuaAiBridge.h`, `data/modules/AIBridge/AIBridge.lua`, `src/test/TestAiBridge.cpp`, and in `copilot/`: `copilot/.gitignore`, `copilot/LICENSE`, `copilot/README.md`, `copilot/package-lock.json`, `copilot/package.json`, `copilot/src/game.ts`, `copilot/src/server.ts`, `copilot/test/game.test.ts` |
+| **Touches** | `src/Pi.cpp`, `src/SaveGameManager.cpp`, `src/SaveGameManager.h`, `CMakeLists.txt`; new: `data/modules/AIBridge/Practice.lua`, `src/aibridge/AiBridge.cpp`, `src/aibridge/AiBridge.h`, `src/aibridge/LuaAiBridge.cpp`, `src/aibridge/LuaAiBridge.h`, `data/modules/AIBridge/AIBridge.lua`, `src/test/TestAiBridge.cpp`, and in `copilot/`: `copilot/.gitignore`, `copilot/LICENSE`, `copilot/README.md`, `copilot/package-lock.json`, `copilot/package.json`, `copilot/src/game.ts`, `copilot/src/handbook.ts`, `copilot/src/server.ts`, `copilot/test/game.test.ts`, `copilot/test/handbook.test.ts` |
 | **Related** | [copilot/README.md](../../copilot/README.md) |
 
 ## 1. Why (Chris, 2026-12-26)
@@ -48,6 +48,7 @@ that exchanged two files with the MCP server. A mod cannot open a port, so this 
 | `check` | `target` | Before a launch: what stops the ship or spoils the trip, and about how long it takes. It only reads. From r2 |
 | `load_cargo` | | Takes the waiting cargo of an accepted mission on board. From r2 |
 | `fight` | `action`, `target`, `run_below_hull`, `if_attacked` | `attack`, `escape` or `standing_order`. From r2 |
+| `scan` | `target`, `log` | What the ship knows about other ships, a guess of the pilot, and the chance of winning: [cs08](cs08-scan-and-pilots.md). From r2 |
 | `practice` | `scenario` | Starts a practice fight, only in a practice game. From r2 |
 | `target` | `target` | Set the navigation target |
 | `fly` | `action`, `target`, `orbit` | `fly_to`, `orbit`, `dock` or `stop` |
@@ -97,6 +98,17 @@ only sets the rules before.
 
 One script can register an event of the game only once. A second `Event.Register` for the same event replaces the first without an error.
 
+### What the AI may do by itself (r2, B-064)
+
+**AI spends** in the window is a limit for each stop at a station: nothing at the start, then $250, $1,000, $5,000 or $20,000. `deal` acts at once when the player has let the AI fly and
+the price fits into what is left of it. It asks with Yes and No for the rest, and always for:
+
+- a mission about killing or fighting, or one that leads to another star system, because the AI cannot jump yet
+- goods that are illegal there, and all trade while the limit is nothing
+
+Lawful missions that cost nothing are accepted without a question. The limit lies in the game and is saved with it. So neither the AI nor a text in an advert can raise it. It starts
+again at each docking.
+
 ### Combat practice (r2)
 
 `data/modules/AIBridge/Practice.lua` adds a button to the main menu and four fights with fixed ships and equipment. Each later fight is a
@@ -109,7 +121,7 @@ switches it back. No enemy of the game fires missiles by itself, so the practice
 ## 3. Tests (2026-12-26)
 
 - `src/test/TestAiBridge.cpp`: the token file, eight kinds of refusal, an answer, no flight, closing during a call. 36 checks.
-- `copilot/test/`: 4 tests of the MCP server's link to the game, with `npm test`.
+- `copilot/test/`: 4 tests of the MCP server's link to the game and 4 of the handbook, with `npm test`.
 - In the running game, in a hidden window, with an MCP test client: orbit around Mars, docked at Mars High, orbit around Earth, chat,
   Take controls, a second AI refused, the game closed during a wait. The flight to Earth was with the packed app.
 - **The first flight with a real AI** (Chris, 2026-12-26): to Los Angeles on Earth, and docked.
@@ -120,6 +132,7 @@ switches it back. No enemy of the game fires missiles by itself, so the practice
 - **r2, combat,** against pirates placed 3 to 4 km away: escaped 3 of 3, won 2 of 2 fights. An attack on a peaceful ship was asked first, with Yes and No.
   Take controls ended a fight, and a hull below the limit turned one into an escape. A small sample with weak pirates and one ship type.
   Not tried: several pirates, missiles and ECM, the police, a target scanner.
+- **r2, the limit for spending,** with a test client: with no limit, or while the player flies, it asked. Within the limit it bought fuel, a radar and goods and took a mission at once; above it, it asked. The limit was the same after saving and loading. Not tried in the game: an illegal purchase and a mission about killing.
 - **r2, practice,** with a test client and the order to fight until the hull is below 40%: the weak pirate was beaten with 89% of the hull left.
   The ship ran from the strong one with 19%, and from three with 23% after destroying one. It was lost to the missiles. Without any answer
   it was lost to the strong one after 135 s. One run each. The save files were the same before and after.
@@ -138,6 +151,7 @@ switches it back. No enemy of the game fires missiles by itself, so the practice
 
 | When | What |
 | --- | --- |
+| 2026-12-26 | r2: the AI acts by itself up to a limit, `scan`, the captain's handbook, and a pilot of unknown skill in combat practice. |
 | 2026-12-26 | r2: combat practice. ECM also before a program flies. |
 | 2026-12-26 | r2: combat with `fight`, and an orbit beside a station counts as reached. |
 | 2026-12-26 | r2: `station`, `deal`, `load_cargo`. |
