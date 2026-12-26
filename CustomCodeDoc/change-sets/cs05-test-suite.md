@@ -14,7 +14,7 @@ metadata:
 | **Change set** | cs05 |
 | **Work item** | none yet |
 | **Status** | `COMMITTED` |
-| **Touches** | `src/Pi.cpp`; new: `src/test/TestRendererGL.cpp` |
+| **Touches** | `src/Pi.cpp`; new: `src/test/TestRendererGL.cpp`, `CustomCodeBuildScripts/tests/lua-names.c`, `CustomCodeBuildScripts/tests/lua-names.sh` |
 | **Related** | [testing.md](../testing.md), [cs02](cs02-mac-opengl41.md), [cs04](cs04-task-graph-waiting.md) |
 
 ## 1. Why (Chris, 2026-12-25)
@@ -38,4 +38,5 @@ builds do not include a Mac.
 
 | When | What |
 | --- | --- |
+| 2026-12-26 | The test `lua-names`. It finds the error of B-088 in the version before the fix, and none after it. |
 | 2026-12-25 | First version. |

@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+#=====================================================================================\
+# Project: Pioneer
+#    Repo: pioneer
+#    File: CustomCodeBuildScripts/tests/lua-names.sh
+# Version: 1.0.0
+# Changed: 2026-12-26 12:45:00 PM PST
+#+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+# Notes:
+#   Finds names in our game scripts that nothing defines: a typing error, or a function that is
+#   used above the line that makes it. The game notices such a name only when it runs that line,
+#   and then it closes. It reads the scripts with the game's own Lua, and does not run them.
+#   Started by CustomCodeBuildScripts/test-mac.sh.
+#
+#   Limit: 60 seconds
+#-------------------------------------------------------------------------------------/
+
+set -euo pipefail
+
+# What Lua and the game define for every script
+KNOWN="assert error getmetatable ipairs logWarning math next pairs pcall print rawequal rawget rawset require select setmetatable string table tonumber tostring type utf8 debug Vector2 Vector3 Color"
+
+cd "$ROOT"
+LUA=contrib/lua/src
+cc -w -DLUA_USE_POSIX -I"$LUA" -o "$HOME/lua-names" CustomCodeBuildScripts/tests/lua-names.c \
+  $(find "$LUA" -name 'l*.c' ! -name lua.c ! -name luac.c) -lm
+
+"$HOME/lua-names" data/modules/AIBridge/*.lua data/modules/CombatPilots/*.lua data/modules/StoryMissions/*.lua > "$HOME/names.txt" ||
+  { grep -v '^data/[^ ]*:[0-9]* [^ ]*$' "$HOME/names.txt"; echo "FAIL  a script cannot be read"; exit 1; }
+UNKNOWN=$(awk -v known="$KNOWN" 'BEGIN { split(known, k, " "); for (i in k) ok[k[i]] = 1 } !($2 in ok)' "$HOME/names.txt" | sort -u)
+if [ -n "$UNKNOWN" ]; then
+  printf '%s\n' "$UNKNOWN"
+  echo "FAIL  nothing defines these names at the line where they are used"
+  exit 1
+fi
+echo "PASS  $(wc -l < "$HOME/names.txt" | tr -d ' ') uses of global names, all known"
+
+#=====================================================================================\
+# Change Log (oldest first; add new entries at the end)
+#+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+# 2026-12-26 - 1.0.0: First version, after the game closed because of such a name (B-088).
+#-------------------------------------------------------------------------------------/
