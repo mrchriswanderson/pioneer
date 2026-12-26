@@ -235,11 +235,8 @@ namespace Graphics {
 			}
 		}
 
-		if (!glewIsSupported("GL_ARB_vertex_attrib_binding")) {
-			Error("OpenGL extension GL_ARB_vertex_attrib_binding not supported.\n"
-				  "Pioneer can not run on your graphics card as it does not support vertex attribute bindings.\n"
-				  "Please check to see if your GPU driver vendor has an updated driver - or that drivers are installed correctly.");
-		}
+		// FORK: cs02 -- CustomCodeDoc/change-sets/cs02-mac-opengl41.md
+		// GL_ARB_vertex_attrib_binding is no longer required: BindVertexBufferToVAO does without it.
 
 		// use floating-point reverse-Z depth buffer to remove the need for depth buffer hacks
 		m_useNVDepthRanged = false;
@@ -250,10 +247,11 @@ namespace Graphics {
 			m_useNVDepthRanged = true;
 			glDepthRangedNV(-1, 1);
 		} else {
-			Error(
-				"Pioneer requires the GL_ARB_clip_control or GL_NV_depth_buffer_float OpenGL extensions.\n"
-				"These extensions are not supported by your graphics card or graphics driver version.\n"
-				"Please check to see if your GPU driver vendor has an updated driver - or that drivers are installed correctly.");
+			// FORK: cs02 -- CustomCodeDoc/change-sets/cs02-mac-opengl41.md
+			// The shaders write the depth themselves, with the same values and precision.
+			glDepthRange(0.0, 1.0);
+			OGL::Program::SetFragmentDepth(true);
+			Log::Info("No clip control in this OpenGL driver: the shaders write the depth.");
 		}
 
 		const char *ver = reinterpret_cast<const char *>(glGetString(GL_VERSION));

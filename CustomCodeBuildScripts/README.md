@@ -1,0 +1,27 @@
+---
+name: custom-code-build-scripts
+description: Our build and check scripts for this fork -- what each one does and when to run it.
+metadata:
+  status: draft -- for Chris to review
+  owner: Chris
+  written: 2026-12-25
+---
+
+# Our scripts
+
+All of them run in bash 3.2 and newer, so also on a Mac. None of them commits, merges, pushes or switches branches.
+
+| Script | What it does | When |
+| --- | --- | --- |
+| [build-mac.sh](build-mac.sh) | Compiles the game on a Mac, with the libraries it needs. Needs the network the first time | [mac-build.md](../CustomCodeDoc/mac-build.md) |
+| [verify-fork.sh](verify-fork.sh) | Checks the remotes, the branch, the license files, our changes to upstream's files, and the guards. Offline | Before every hand-off, and during a merge |
+| [check-upstream.sh](check-upstream.sh) | Shows what is new upstream. With a version, it checks and previews that merge. Needs GitHub and git 2.38 | When we watch upstream, and before a merge |
+| [fork-settings.sh](fork-settings.sh) | The upstream address and the upstream commit we carry | Edited at every merge |
+
+`verify-fork.sh` and `check-upstream.sh` come from our other forks. Their change logs name what is different here.
+
+## History
+
+| When | What |
+| --- | --- |
+| 2026-12-25 | First version. |

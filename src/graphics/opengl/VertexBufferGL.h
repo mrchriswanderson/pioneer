@@ -86,5 +86,10 @@ namespace Graphics {
 
 		GLuint BuildVAOFromDesc(const Graphics::VertexFormatDesc desc);
 
+		// FORK: cs02 -- CustomCodeDoc/change-sets/cs02-mac-opengl41.md
+		// Attach a vertex buffer to a binding of the vertex array object that is bound now.
+		// Uses GL_ARB_vertex_attrib_binding where the driver has it, and plain OpenGL 3.3 where it does not.
+		void BindVertexBufferToVAO(const Graphics::VertexFormatDesc &desc, GLuint binding, GLuint buffer, size_t offset, GLsizei stride);
+
 	} // namespace OGL
 } // namespace Graphics

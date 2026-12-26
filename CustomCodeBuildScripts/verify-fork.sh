@@ -1,0 +1,172 @@
+#!/usr/bin/env bash
+#=====================================================================================\
+# Project: Pioneer
+#    Repo: pioneer
+#    File: CustomCodeBuildScripts/verify-fork.sh
+# Version: 1.0.1
+# Changed: 2026-12-25 06:05:02 PM PST
+#+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+# Notes:
+#   Is this fork still in order? Run it before every hand-off and during every upstream merge.
+#   Read-only and offline: it changes nothing and fetches nothing.
+#   It checks the remotes, the branch, that we carry the recorded upstream commit, that the
+#   license files are upstream's, that every upstream file we changed is in a change set, the
+#   guards, and that our own files are ASCII.
+#
+#   Usage:
+#     CustomCodeBuildScripts/verify-fork.sh            # check everything
+#     CustomCodeBuildScripts/verify-fork.sh --brief    # show only WARN and FAIL
+#     CustomCodeBuildScripts/verify-fork.sh --help
+#     CustomCodeBuildScripts/verify-fork.sh --version
+#
+#   Exit status: 0 no FAIL, 1 at least one FAIL, 2 wrong usage (nothing was run).
+#   Full documentation: CustomCodeDoc/upstream-merge-and-review.md
+#-------------------------------------------------------------------------------------/
+
+# Not -e: a check goes on after a failure and reports all of them.
+set -uo pipefail
+
+# Function usage - Print the header's Notes
+usage() { awk 'NR > 2 && /^#-+\/$/ { exit } found { sub(/^# ?/, ""); print } /^# Notes:/ { found = 1 }' "${BASH_SOURCE[0]}"; }
+
+# Function version - Print the script's name and the header's version
+version() { printf '%s %s\n' "$(basename "${BASH_SOURCE[0]}")" "$(sed -n 's/^# Version: //p' "${BASH_SOURCE[0]}" | head -n 1)"; }
+
+BRIEF=false
+case "${1:-}" in
+  "")           ;;
+  -h|--help)    usage; exit 0 ;;
+  -V|--version) version; exit 0 ;;
+  --brief)      BRIEF=true ;;
+  *)            echo "[verify-fork] Error: unknown option '$1'. Nothing was run." >&2; usage >&2; exit 2 ;;
+esac
+
+ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+cd "$ROOT" || exit 2
+# shellcheck source=CustomCodeBuildScripts/fork-settings.sh
+. "$ROOT/CustomCodeBuildScripts/fork-settings.sh" || { echo "[verify-fork] Error: fork-settings.sh cannot be read. Nothing was run." >&2; exit 2; }
+FAILS=0
+WARNS=0
+
+# Function report - Print one result line (PASS, WARN, FAIL or INFO) and count it
+report() {
+  local status=$1 message=$2
+  case "$status" in
+    FAIL) FAILS=$((FAILS + 1)) ;;
+    WARN) WARNS=$((WARNS + 1)) ;;
+    *)    if [ "$BRIEF" = true ]; then return 0; fi ;;
+  esac
+  printf '%-4s  %s\n' "$status" "$message"
+}
+
+# Function g - Guard: a pattern must appear on an exact number of lines, so a merge cannot drop a change silently
+g() {
+  local label=$1 want=$2 pattern=$3 got; shift 3
+  got=$(cat "$@" 2>/dev/null | grep -c -e "$pattern")
+  if [ "$got" = "$want" ]; then report PASS "$label"; else report FAIL "$label: found $got, expected $want"; fi
+}
+
+# Function check_remotes - Check that origin is ours and that upstream cannot be pushed to
+check_remotes() {
+  local origin fetch push
+  origin=$(git remote get-url origin 2>/dev/null)
+  case "$origin" in
+    *github.com[:/]"$FORK_REPO"|*github.com[:/]"$FORK_REPO".git) report PASS "origin is $FORK_REPO on GitHub" ;;
+    *)                   report FAIL "origin is '$origin', not $FORK_REPO on GitHub" ;;
+  esac
+  if ! fetch=$(git remote get-url oss 2>/dev/null); then
+    report WARN "there is no 'oss' remote yet; add it: CustomCodeDoc/upstream-merge-and-review.md sec. 2"
+    return
+  fi
+  push=$(git remote get-url --push oss)
+  if [ "$fetch" = "$UPSTREAM_URL" ]; then report PASS "oss is $UPSTREAM_REPO"; else report FAIL "oss is '$fetch', not $UPSTREAM_URL"; fi
+  if [ "$push" = DISABLE ]; then report PASS "oss cannot be pushed to"; else report FAIL "oss can be pushed to; run: git remote set-url --push oss DISABLE"; fi
+}
+
+# Function check_branch - Check that we are on one of our own branches
+check_branch() {
+  local branch
+  branch=$(git branch --show-current)
+  case "$branch" in
+    master|upstream-merge/*|cs/*|fix/*) report PASS "branch is $branch" ;;
+    *) report FAIL "branch is '${branch:-none}', which is not one of ours; the operator switches to master" ;;
+  esac
+}
+
+# Function check_licenses - Check that each license file is upstream's, byte for byte
+check_licenses() {
+  local file
+  for file in $LICENSE_FILES; do
+    if [ -f "$file" ] && git show "$UPSTREAM_NOW:$file" | cmp -s - "$file"; then
+      report PASS "$file is upstream's"
+    else
+      report FAIL "$file is missing or differs from upstream's"
+    fi
+  done
+}
+
+# Function check_changes - Check that every upstream file we changed is named in a change set and marked
+check_changes() {
+  local file count=0
+  while IFS= read -r file; do
+    count=$((count + 1))
+    if ! grep -rqF -e "$file" CustomCodeDoc/change-sets/; then
+      report FAIL "$file differs from upstream's and no change set names it"
+    elif [ -f "$file" ] && ! grep -qE 'FORK: cs[0-9][0-9]' "$file"; then
+      report WARN "$file has no 'FORK: csNN' marker (fine only when the file cannot hold a comment)"
+    else
+      report PASS "$file is in a change set"
+    fi
+  done < <(git -c core.quotePath=false diff --name-only --no-renames "$UPSTREAM_NOW" -- . ':(exclude)CustomCode*')
+  report INFO "upstream files we changed: $count"
+}
+
+# Function check_guards - Check each change set's marked spots
+check_guards() {
+  # One line per marked spot. The marker first, then the code itself.
+  g "cs01 marker in StringF.h" 1 'FORK: cs01' src/StringF.h
+  g "cs01 to_string for long and unsigned long" 2 'to_string(\(unsigned \)\{0,1\}long value' src/StringF.h
+  g "cs01 marker in LuaPushPull.h" 1 'FORK: cs01' src/lua/LuaPushPull.h
+  g "cs01 pi_lua_generic_push for size_t" 1 'pi_lua_generic_push(lua_State \*l, size_t value)' src/lua/LuaPushPull.h
+  g "cs02 the Mac's video driver" 1 'windows,cocoa,wayland,x11' src/main.cpp
+  g "cs02 buffers go through BindVertexBufferToVAO" 2 '^[[:space:]]*BindVertexBufferToVAO(' src/graphics/opengl/VertexBufferGL.cpp src/graphics/opengl/CommandBufferGL.cpp
+  g "cs02 markers in VertexBufferGL.cpp" 4 'FORK: cs02' src/graphics/opengl/VertexBufferGL.cpp
+  g "cs02 shaders write the depth without clip control" 1 'SetFragmentDepth(true)' src/graphics/opengl/RendererGL.cpp
+  g "cs02 no stop for the missing extension" 0 'does not support vertex attribute bindings' src/graphics/opengl/RendererGL.cpp
+  g "cs02 the depth is added to the shaders" 3 'FORK: cs02' src/graphics/opengl/Program.cpp
+  g "cs02 PI_FRAGMENT_Z" 2 'define PI_FRAGMENT_Z' data/shaders/opengl/attributes.glsl
+  g "cs02 ground shadow uses it" 1 'shadowZ = PI_FRAGMENT_Z' data/shaders/opengl/ground_shadow.frag
+}
+
+# Function check_ascii - Check that our own files are ASCII
+check_ascii() {
+  local files
+  files=$(LC_ALL=C grep -rlI --exclude-dir=node_modules $'[^\t -~]' CustomCode*/)
+  if [ -z "$files" ]; then report PASS "our files are ASCII"; else report FAIL "not ASCII: $(printf '%s' "$files" | tr '\n' ' ')"; fi
+}
+
+check_remotes
+check_branch
+if ! git cat-file -e "$UPSTREAM_NOW^{commit}" 2>/dev/null; then
+  report FAIL "upstream commit $UPSTREAM_NOW is not in this clone; the license and change checks did not run"
+elif ! git merge-base --is-ancestor "$UPSTREAM_START" HEAD; then
+  report FAIL "this branch does not contain our starting commit $UPSTREAM_START; the license and change checks did not run"
+elif ! git merge-base --is-ancestor "$UPSTREAM_NOW" HEAD && ! git merge-base --is-ancestor "$UPSTREAM_NOW" MERGE_HEAD 2>/dev/null; then
+  report FAIL "this branch does not contain UPSTREAM_NOW $UPSTREAM_NOW; the license and change checks did not run"
+else
+  report PASS "carries $UPSTREAM_REPO at $(git log -1 --format='%h (%cs)' "$UPSTREAM_NOW")"
+  check_licenses
+  check_changes
+fi
+check_guards
+check_ascii
+
+echo "Total: $FAILS FAIL, $WARNS WARN"
+[ "$FAILS" -eq 0 ]
+
+#=====================================================================================\
+# Change Log (oldest first; add new entries at the end)
+#+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+# 2026-12-24 - 1.0.0: First version, after the script of another of our forks.
+# 2026-12-25 - 1.0.1: For Pioneer: origin is on GitHub, our branch is master, guards for cs01 and cs02.
+#-------------------------------------------------------------------------------------/

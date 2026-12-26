@@ -30,6 +30,8 @@ namespace Graphics {
 
 			GLuint GetVertexArrayObject(size_t hash);
 			const VertexFormatDesc &GetVertexFormatDesc(size_t hash);
+			// FORK: cs02 -- CustomCodeDoc/change-sets/cs02-mac-opengl41.md
+			const VertexFormatDesc &GetVertexFormatDescForVAO(GLuint vao);
 
 			void SetRenderState(size_t hash);
 			void SetTexture(uint32_t index, TextureGL *texture);

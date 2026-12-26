@@ -23,6 +23,11 @@ inline void pi_lua_generic_push(lua_State *l, int32_t value) { lua_pushinteger(l
 inline void pi_lua_generic_push(lua_State *l, int64_t value) { lua_pushinteger(l, value); }
 inline void pi_lua_generic_push(lua_State *l, uint32_t value) { lua_pushinteger(l, value); }
 inline void pi_lua_generic_push(lua_State *l, uint64_t value) { lua_pushinteger(l, value); }
+// FORK: cs01 -- CustomCodeDoc/change-sets/cs01-mac-build.md
+// On a Mac, size_t is unsigned long, which is not uint64_t there, so the calls are ambiguous.
+#if defined(__APPLE__)
+inline void pi_lua_generic_push(lua_State *l, size_t value) { lua_pushinteger(l, value); }
+#endif
 inline void pi_lua_generic_push(lua_State *l, double value) { lua_pushnumber(l, value); }
 inline void pi_lua_generic_push(lua_State *l, const char *value) { lua_pushstring(l, value); }
 inline void pi_lua_generic_push(lua_State *l, const std::string &value)

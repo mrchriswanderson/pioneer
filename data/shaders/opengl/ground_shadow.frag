@@ -13,7 +13,8 @@ void main(void)
 	// Get the view-space depth for this shadow fragment and store it in the shadow texture R channel
 	// Shadow strength accumulates in the G channel
 
-	float shadowZ = gl_FragCoord.z;
+	// FORK: cs02 -- CustomCodeDoc/change-sets/cs02-mac-opengl41.md
+	float shadowZ = PI_FRAGMENT_Z;
 
 	// R = view space shadow distance, G = shadow strength.
 	frag_color = vec4(shadowZ, shadowStrength, 0.0, 1.0);

@@ -1,0 +1,54 @@
+---
+name: changelog
+description: What we changed in this fork, and every upstream merge, newest first.
+metadata:
+  status: draft -- for Chris to review
+  owner: Chris
+  written: 2026-12-25
+---
+
+# Change log of our fork
+
+**What this is.** Our changes and our upstream merges, newest first. Upstream's own log is
+[Changelog.txt](../Changelog.txt). An entry starts with the work and is updated as it moves.
+
+| Status | Means |
+| --- | --- |
+| `IN PROGRESS` | Being worked on now |
+| `AWAITING REVIEW` | Done and checked, not committed |
+| `COMMITTED` | On the branch |
+| `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
+| `RETIRED` | Removed on purpose |
+
+## 2026-12-25 -- The game runs on a Mac
+
+**Work item:** none yet
+**Status:** `COMMITTED`
+
+- Asked by Chris: start on what the renderer needs to run on a Mac, and keep Windows in mind.
+- [cs02](change-sets/cs02-mac-opengl41.md): the renderer also works with OpenGL 4.1. A driver with newer features is used as before.
+- Tests: the game was seen running on the Mac, and on Linux in Docker. Windows has not been tried.
+
+| File | What changed |
+| --- | --- |
+| `src/main.cpp` | `cocoa`, the Mac's video driver, is in the list for SDL |
+| `src/graphics/opengl/VertexBufferGL.cpp`, `src/graphics/opengl/VertexBufferGL.h` | `BindVertexBufferToVAO` attaches vertex buffers with or without `GL_ARB_vertex_attrib_binding` |
+| `src/graphics/opengl/CommandBufferGL.cpp` | Uses `BindVertexBufferToVAO` |
+| `src/graphics/opengl/RenderStateCache.cpp`, `src/graphics/opengl/RenderStateCache.h` | Looks up the vertex format of a vertex array object, which the call above needs |
+| `src/graphics/opengl/RendererGL.cpp` | No longer stops when the two newer OpenGL features are missing |
+| `src/graphics/opengl/Program.cpp`, `src/graphics/opengl/Program.h` | GLSL 150 on a Mac. Where clip control is missing, each shader writes the depth itself |
+| `data/shaders/opengl/attributes.glsl`, `data/shaders/opengl/ground_shadow.frag` | `PI_FRAGMENT_Z`, the depth that the shaders write and read |
+
+## 2026-12-25 -- The game compiles on a Mac, and the fork is set up to follow upstream
+
+**Work item:** none yet
+**Status:** `COMMITTED`
+
+- Asked by Chris: an environment to compile the code on the Mac, and the `CustomCodeDoc` folders as in the other forks.
+- `CustomCodeDoc/` and `CustomCodeBuildScripts/` are new. We carry pioneerspacesim/pioneer at
+  `5aa96504b9c53cd2d27684506f6bbc3e896ef10c` (2026-12-18).
+- [cs01](change-sets/cs01-mac-build.md): two of upstream's files changed, so that the code compiles on a Mac.
+  `src/StringF.h` has `to_string` for `long` and `unsigned long`, and `src/lua/LuaPushPull.h` has `pi_lua_generic_push` for `size_t`.
+- [build-mac.sh](../CustomCodeBuildScripts/build-mac.sh) builds four missing libraries and the game: [mac-build.md](mac-build.md).
+- Tests: the build finished, and 9 of 9 unit test cases passed. The game did not start on a Mac at that point: see the
+  entry above.

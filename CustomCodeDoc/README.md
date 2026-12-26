@@ -1,0 +1,55 @@
+---
+name: readme
+description: Start here for our own work in this fork of Pioneer -- what the fork is, what we carry, which document to open and the project's conventions.
+metadata:
+  status: draft -- for Chris to review
+  owner: Chris
+  written: 2026-12-25
+---
+
+# Our fork of pioneerspacesim/pioneer
+
+**What this is.** The index of our own documents in this fork. Everything else in the repository is upstream's, except
+the `CustomCode*` folders. **What this is not:** upstream's documentation. That starts at [README.md](../README.md).
+
+| | |
+| --- | --- |
+| **Our repository** | GitHub, `mrchriswanderson/pioneer`, **public**. Remote `origin`, branch `master` |
+| **Upstream** | https://github.com/pioneerspacesim/pioneer, branch `master`. Remote `oss`, fetch only |
+| **License** | GPL-3.0 for the code; `licenses/` has the rest. These files stay exactly as upstream has them |
+| **Started from** | `5aa96504b9c53cd2d27684506f6bbc3e896ef10c` (2026-12-18), upstream's `master` on 2026-12-25 |
+| **Carried now** | `UPSTREAM_NOW` in [fork-settings.sh](../CustomCodeBuildScripts/fork-settings.sh) |
+| **Our changes to upstream's files** | [change-sets/README.md](change-sets/README.md) |
+
+> **RULE 0: only the operator commits, pushes, merges, switches branches or completes a pull request.**
+> Agents leave their work in the working tree, say what they touched, and stop.
+
+## 1. Which document to open
+
+| To... | Open |
+| --- | --- |
+| Compile the game on a Mac | [mac-build.md](mac-build.md) |
+| Take a new upstream version, or see what upstream did | [upstream-merge-and-review.md](upstream-merge-and-review.md) |
+| Change one of upstream's files, or see what we changed | [change-sets/README.md](change-sets/README.md) |
+| See our history | [CHANGELOG.md](CHANGELOG.md) |
+| See what is not decided or done yet | [open-points.md](open-points.md) |
+| Run or change our scripts | [CustomCodeBuildScripts/README.md](../CustomCodeBuildScripts/README.md) |
+
+**The rules that all projects share are not copied here.** The operator gives them to an agent separately.
+
+## 2. Conventions of this fork
+
+- **Upstream stays upstream.** Never propose, push or post anything to pioneerspacesim/pioneer unless the operator asks.
+- **Do not edit an upstream file when a file of ours can do the job.** That includes its `.github/`.
+- **Write an upstream number in full**, `pioneerspacesim/pioneer#123`.
+- **This repository is public.** Put nothing in `CustomCodeDoc/` that should not be read by everyone.
+- **The Mac build runs on the Mac, not in Docker.** A container runs Linux and cannot make a Mac program. The build still
+  installs nothing on the Mac: it stays in `out/` and `build/`, which Git ignores.
+- Upstream's `.gitignore` ignores `lib/`, `bin/`, `build/`, `Makefile`, `compile` and `*.sgm` anywhere. A file of ours with such
+  a name would silently not be committed.
+
+## History
+
+| When | What |
+| --- | --- |
+| 2026-12-25 | First version (Chris: "create the needed folders for the CustomCodeDoc as we have done with other forked projects"). |
