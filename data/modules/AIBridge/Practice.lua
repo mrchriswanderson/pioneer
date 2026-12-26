@@ -1,0 +1,213 @@
+-- Copyright © 2008-2026 Pioneer Developers. See AUTHORS.txt for details
+-- Licensed under the terms of the GPL v3. See licenses/GPL-3.txt
+
+-- FORK: cs03 -- CustomCodeDoc/change-sets/cs03-ai-bridge.md
+--
+-- Combat practice: a game of its own, started from the main menu, with fights that always begin the same way. Nothing is
+-- saved in it, so the player's own games stay as they are.
+
+local AIBridge = require 'AIBridge'
+local Character = require 'Character'
+local Engine = require 'Engine'
+local Equipment = require 'Equipment'
+local Event = require 'Event'
+local Game = require 'Game'
+local PlayerState = require 'PlayerState'
+local Space = require 'Space'
+local SystemPath = require 'SystemPath'
+local Timer = require 'Timer'
+local ui = require 'pigui'
+
+local START_KM = 5          -- how far away the enemies begin
+local AWAY_M = 1e5          -- farther than this from every enemy counts as escaped
+local MISSILE_EVERY_S = 12
+
+-- The same ships and equipment each time. Only the game's own dice, such as the aim, differ.
+local LIGHT = { 'laser.pulsecannon_1mw', 'misc.autopilot', 'sensor.radar' }
+local scenarios = {
+	{ id = 'weak', name = 'One weak pirate', about = 'A small ship with a 1 MW laser and no shield',
+		ships = { { 'pumpkinseed', LIGHT } } },
+	{ id = 'strong', name = 'One strong pirate', about = 'Your kind of ship, with a 2 MW laser and two shields',
+		ships = { { 'coronatrix', { 'laser.pulsecannon_2mw', 'shield.basic_s1', 'shield.basic_s1', 'misc.autopilot', 'sensor.radar' } } } },
+	{ id = 'group', name = 'Three weak pirates', about = 'The weak pirate, three times',
+		ships = { { 'pumpkinseed', LIGHT }, { 'pumpkinseed', LIGHT }, { 'pumpkinseed', LIGHT } } },
+	{ id = 'missiles', name = 'A pirate with missiles', about = 'The weak pirate with four guided missiles. Your ship has ECM',
+		ships = { { 'pumpkinseed', { 'laser.pulsecannon_1mw', 'missile.guided_s1', 'missile.guided_s1', 'missile.guided_s1', 'missile.guided_s1',
+			'misc.autopilot', 'sensor.radar' } } } },
+}
+
+-- The player's ship: the one of a new game at Mars, plus ECM and a target scanner
+local PLAYER = { 'misc.autopilot', 'laser.pulsecannon_1mw', 'shield.basic_s1', 'shield.basic_s1', 'sensor.radar',
+	'misc.ecm_basic', 'misc.target_scanner', 'hyperspace.hyperdrive_2', 'thruster.default_s1' }
+
+local M = { active = false, results = {} }
+local wanted           -- the next practice game: { scenario, carry }
+local round            -- the fight that runs now
+local fresh = false    -- no fight yet in this game
+
+local function install(ship, list)
+	local set = ship:GetComponent('EquipSet')
+	for _, id in ipairs(list) do
+		local e = Equipment.Get(id):Instance()
+		if e.SpecializeForShip then e:SpecializeForShip(set.config) end
+		local slot = set:GetFreeSlotForEquip(e)
+		if slot and slot.count then e:SetCount(slot.count) end
+		if slot and not set:Install(e, slot) or not slot then print('[Practice] ' .. ship.shipId .. ' has no place for ' .. id) end
+	end
+	ship:UpdateEquipStats()
+end
+
+local function find(id)
+	for _, s in ipairs(scenarios) do if s.id == id then return s end end
+end
+
+local function newGame()
+	M.active, fresh, round = true, true, nil
+	AIBridge.AllowSaves(false)
+	Game.StartGame(SystemPath.New(0, 0, 0, 0, 16), 0, 'coronatrix') -- in orbit around Mars
+	local P = Game.player
+	PlayerState.SetMoney(1000)
+	P:SetLabel('PRACTICE')
+	local me = Character.New({ title = 'Commander' })
+	me.player, me.missions, me.killcount, me.reputation = true, {}, 0, 0
+	Character.persistent = { player = me }
+	P:Enroll(me)
+	install(P, PLAYER)
+end
+
+local function begin(s)
+	local P = Game.player
+	fresh = false
+	Game.SetTimeAcceleration('1x')
+	round = { scenario = s, started = Game.time, enemies = {}, left = #s.ships }
+	for _, ship in ipairs(s.ships) do
+		local e = Space.SpawnShipNear(ship[1], P, START_KM, START_KM)
+		e:SetLabel('PIRATE ' .. (#round.enemies + 1))
+		install(e, ship[2])
+		round.enemies[#round.enemies + 1] = e
+	end
+	M.note('Practice: ' .. s.name .. ', ' .. START_KM .. ' km away. They come when all shields are full')
+	round.charging = true
+end
+
+-- A new ship has empty shields. Time runs faster until they are full, and only then the fight begins.
+local function charge()
+	local P, full = Game.player, true
+	for _, ship in ipairs({ P, table.unpack(round.enemies) }) do full = full and (ship:GetShieldsPercent() or 100) > 99 end
+	if not full then
+		if Game.GetRequestedTimeAcceleration() ~= '100x' then Game.SetTimeAcceleration('100x') end
+		return
+	end
+	Game.SetTimeAcceleration('1x')
+	round.charging, round.started = nil, Game.time
+	for _, e in ipairs(round.enemies) do e:AIKill(P) end
+	M.note('Practice: the fight begins', true)
+	local this = round
+	Timer:CallEvery(MISSILE_EVERY_S, function()
+		if round ~= this then return true end
+		for _, e in ipairs(this.enemies) do
+			if e:exists() and #e:GetComponent('EquipSet'):GetInstalledOfType('missile') > 0 then e:FireMissileAt('any', Game.player) end
+		end
+	end)
+end
+
+local function finish(result)
+	local P, r = Game.player, round
+	round = nil
+	local out = { scenario = r.scenario.id, result = result, seconds = math.floor(Game.time - r.started),
+		hull_percent = result == 'lost' and 0 or math.floor(P:GetHullPercent()), enemies_destroyed = #r.scenario.ships - r.left,
+		order = M.orders() }
+	M.results[#M.results + 1] = out
+	print(string.format('[Practice] %s %s after %d s, hull %d%%, destroyed %d of %d, order %s', out.scenario, result, out.seconds, out.hull_percent,
+		out.enemies_destroyed, #r.scenario.ships, out.order))
+	M.note(string.format('Practice %s: %s after %d s, hull %d%%', result, r.scenario.name, out.seconds, out.hull_percent), true)
+	for _, e in ipairs(r.enemies) do
+		if e:exists() and result ~= 'lost' then e:CancelAI() end
+	end
+end
+
+-- Starts a fight. The first one begins at once, a later one in a new game, so that nothing is left of the one before.
+function M.start(id)
+	local s = find(id)
+	if not s then error("no such practice fight. There are 'weak', 'strong', 'group' and 'missiles'. Nothing was done.", 0) end
+	if not M.active then error('this is not a practice game. The player starts one with Combat practice in the main menu. Nothing was done.', 0) end
+	if round then error('a practice fight is still running. Nothing was done.', 0) end
+	if fresh then
+		begin(s)
+		return { started = s.id, enemies = #s.ships, distance_km = START_KM }
+	end
+	wanted = { scenario = s, carry = M.keep() }
+	Game.EndGame()
+	return { started = s.id, note = 'a new practice game loads now. Call pioneer_status after 10 seconds; the enemies come as soon as it runs' }
+end
+
+function M.status()
+	if not M.active then return nil end
+	return { fight = round and { scenario = round.scenario.id, seconds = math.floor(Game.time - round.started), enemies_left = round.left } or nil,
+		last_result = M.results[#M.results], fights = 'weak, strong, group, missiles' }
+end
+
+-- Called in every frame of a game
+function M.update()
+	if wanted and wanted.ready then
+		local w = wanted; wanted = nil
+		if w.scenario then begin(w.scenario) end
+	end
+	if not round or Game.paused then return end
+	if round.charging then return charge() end
+	local P = Game.player
+	if round.left == 0 then return finish('won') end
+	if P:GetDockedWith() then return finish('escaped') end
+	for _, e in ipairs(round.enemies) do
+		if e:exists() and P:DistanceTo(e) < AWAY_M then return end
+	end
+	finish('escaped')
+end
+
+function M.draw()
+	if not M.active then return end
+	ui.separator()
+	if round then return ui.text('Practice: ' .. round.scenario.name .. ', ' .. round.left .. ' left') end
+	ui.text('Practice. Nothing is saved. Start a fight:')
+	for i, s in ipairs(scenarios) do
+		if i % 2 == 0 then ui.sameLine() end
+		if ui.button(s.name, Vector2(0, 0), nil, s.about) then M.start(s.id) end
+	end
+	local r = M.results[#M.results]
+	if r then ui.text(string.format('Last: %s, %s after %d s, hull %d%%', find(r.scenario).name, r.result, r.seconds, r.hull_percent)) end
+end
+
+Event.Register('onShipDestroyed', function(ship)
+	if not round then return end
+	if ship:IsPlayer() then return finish('lost') end
+	for _, e in ipairs(round.enemies) do if e == ship then round.left = round.left - 1 end end
+end)
+
+Event.Register('onGameEnd', function()
+	round, M.active = nil, false
+	AIBridge.AllowSaves(true)
+end)
+
+-- What the last game leaves for this one: the player's permission and the standing order, only between two practice games
+function M.carried()
+	if not wanted then return nil end
+	wanted.ready = true
+	return M.active and wanted.carry or nil
+end
+
+ui.registerModule('mainMenu', { id = 'ai-practice', draw = function()
+	if wanted then return newGame() end
+	ui.setNextWindowPos(Vector2(ui.screenWidth * 0.68, ui.screenHeight * 0.74), 'Always')
+	ui.window('ai-practice', { 'NoTitleBar', 'NoResize', 'AlwaysAutoResize', 'NoFocusOnAppearing' }, function()
+		ui.withFont(ui.fonts.pionillium.medlarge, function()
+			if ui.button('Combat practice', Vector2(0, 0)) then wanted = {} end
+			ui.text('Test fights for you and the AI copilot. Nothing is saved.')
+			for i = math.max(1, #M.results - 3), #M.results do
+				local r = M.results[i]
+				ui.text(string.format('%s: %s after %d s, hull %d%%', find(r.scenario).name, r.result, r.seconds, r.hull_percent))
+			end
+		end)
+	end)
+end })
+
+return M

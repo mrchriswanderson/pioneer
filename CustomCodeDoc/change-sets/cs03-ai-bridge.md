@@ -15,7 +15,7 @@ metadata:
 | **Work item** | none yet |
 | **Release** | r1 |
 | **Status** | `LIVE-VERIFIED` |
-| **Touches** | `src/Pi.cpp`, `CMakeLists.txt`; new: `src/aibridge/AiBridge.cpp`, `src/aibridge/AiBridge.h`, `src/aibridge/LuaAiBridge.cpp`, `src/aibridge/LuaAiBridge.h`, `data/modules/AIBridge/AIBridge.lua`, `src/test/TestAiBridge.cpp`, and in `copilot/`: `copilot/.gitignore`, `copilot/LICENSE`, `copilot/README.md`, `copilot/package-lock.json`, `copilot/package.json`, `copilot/src/game.ts`, `copilot/src/server.ts`, `copilot/test/game.test.ts` |
+| **Touches** | `src/Pi.cpp`, `src/SaveGameManager.cpp`, `src/SaveGameManager.h`, `CMakeLists.txt`; new: `data/modules/AIBridge/Practice.lua`, `src/aibridge/AiBridge.cpp`, `src/aibridge/AiBridge.h`, `src/aibridge/LuaAiBridge.cpp`, `src/aibridge/LuaAiBridge.h`, `data/modules/AIBridge/AIBridge.lua`, `src/test/TestAiBridge.cpp`, and in `copilot/`: `copilot/.gitignore`, `copilot/LICENSE`, `copilot/README.md`, `copilot/package-lock.json`, `copilot/package.json`, `copilot/src/game.ts`, `copilot/src/server.ts`, `copilot/test/game.test.ts` |
 | **Related** | [copilot/README.md](../../copilot/README.md) |
 
 ## 1. Why (Chris, 2026-12-26)
@@ -43,6 +43,11 @@ that exchanged two files with the MCP server. A mod cannot open a port, so this 
 | --- | --- | --- |
 | `status` | `all` | Ship, place, controls, time, program. With `all`: also places, ships within 100 km, cargo |
 | `nearby` | `name`, `kind`, `limit` | Places in this system, with handles |
+| `station` | `show`, `ad`, `name` | `prices`, `board` or `missions`. It only reads. From r2 |
+| `deal` | `action`, `ad`, `name`, `amount` | Asks the player: `refuel`, `refuel_hyperdrive`, `repair`, `pay_fine`, `buy`, `sell`, `accept_mission`. `cancel` takes the question back. From r2 |
+| `load_cargo` | | Takes the waiting cargo of an accepted mission on board. From r2 |
+| `fight` | `action`, `target`, `run_below_hull`, `if_attacked` | `attack`, `escape` or `standing_order`. From r2 |
+| `practice` | `scenario` | Starts a practice fight, only in a practice game. From r2 |
 | `target` | `target` | Set the navigation target |
 | `fly` | `action`, `target`, `orbit` | `fly_to`, `orbit`, `dock` or `stop` |
 | `time` | `acceleration` | `paused`, `1x` to `10000x` |
@@ -59,6 +64,47 @@ that exchanged two files with the MCP server. A mod cannot open a port, so this 
   ship inside the station.
 - `EnableAIBridge=0` in `config.ini` switches it off. It does not run without a window (`-s`), and on Windows it is not written yet.
 
+### Reading an advert (r2)
+
+The details of an advert exist only as a conversation: the advert's script answers with a text and with choices. So the command holds that
+conversation without a window. **One of the choices accepts the mission,** and others spend money. The command therefore asks only
+the questions that are listed by name in `QUESTIONS`, in any language of the game, and never another choice. A new kind of mission
+shows its first text until its questions are added there. Prices and the board can be read only while docked, as by the player.
+
+### Deals (r2)
+
+What costs money or binds the player becomes a question in the window. Only the player's **Yes, do it** runs it, and the price is worked
+out again at that moment. One question at a time, and it is gone when the ship leaves the station.
+
+The game has the logic of refueling, repair, fines and trade inside its station screens, where no other script can call it. So `deals`
+repeats it. **After a merge with upstream, compare it** with `01-lobby.lua`, `06-shipRepairs.lua`, `07-police.lua` and
+`commodity-market.lua`. A station also lets the ship go only without a fine and with the right crew, as with its launch button.
+
+### Combat (r2)
+
+An AI needs many seconds for an answer, and a test pirate destroyed an idle ship in about 30. So **the fight runs in the game**, and the AI
+only sets the rules before.
+
+| Part | Does |
+| --- | --- |
+| `contacts()` | What the sensors know: ships within 100 km with a radar, 10 km without one; hull and shields only with a target scanner. Combat reads nothing else, so that other sensors can later change it |
+| `react()` | The standing order, at the first hit of each attacker: `escape` (the start setting), `attack` or `report`. Only while the AI may fly |
+| `attack()` | `Ship:AIKill`, the autopilot of the pirates. Lasers only |
+| `updateFight()` | Ends the fight when the target is destroyed or gone, and turns it into an escape when the hull is below `run_below_hull` |
+| `defend()` | ECM against a missile, while the AI may fly, and not where a station enforces the law |
+| `needsYes()` | The player is asked before an attack on a ship that has not hit us, on the police, or within a station's law range (50 km) |
+
+One script can register an event of the game only once. A second `Event.Register` for the same event replaces the first without an error.
+
+### Combat practice (r2)
+
+`data/modules/AIBridge/Practice.lua` adds a button to the main menu and four fights with fixed ships and equipment. Each later fight is a
+new game, so that nothing is left of the one before. A new ship has empty shields, so time runs at up to 100x until all are full.
+
+**It must never replace a save of the player.** The game saves in many places (F9, docking, leaving), so the block is in the one function
+they all use: `SaveGameManager::SaveGame` in `src/SaveGameManager.cpp`. `AIBridge.AllowSaves` switches it, and the end of the practice game
+switches it back. No enemy of the game fires missiles by itself, so the practice script fires them, one every 12 seconds.
+
 ## 3. Tests (2026-12-26)
 
 - `src/test/TestAiBridge.cpp`: the token file, eight kinds of refusal, an answer, no flight, closing during a call. 36 checks.
@@ -66,10 +112,26 @@ that exchanged two files with the MCP server. A mod cannot open a port, so this 
 - In the running game, in a hidden window, with an MCP test client: orbit around Mars, docked at Mars High, orbit around Earth, chat,
   Take controls, a second AI refused, the game closed during a wait. The flight to Earth was with the packed app.
 - **The first flight with a real AI** (Chris, 2026-12-26): to Los Angeles on Earth, and docked.
+- **r2, `station`:** every advert of two boards read (81), without a change of money, cargo or missions. A delivery taken by the test, flown
+  to Los Angeles and paid. No real AI has used it yet.
+- **r2, `deal`:** Yes, No, cancel, too expensive, too much cargo, wrong goods, a fine, and 9 missions, one of them refused by its client for want
+  of cargo space. Money, hull, fuel and cargo were right after each. Not tried: fuel for a hyperdrive, and cargo to pick up elsewhere.
+- **r2, combat,** against pirates placed 3 to 4 km away: escaped 3 of 3, won 2 of 2 fights. An attack on a peaceful ship was asked first, with Yes and No.
+  Take controls ended a fight, and a hull below the limit turned one into an escape. A small sample with weak pirates and one ship type.
+  Not tried: several pirates, missiles and ECM, the police, a target scanner.
+- **r2, practice,** with a test client and the order to fight until the hull is below 40%: the weak pirate was beaten with 89% of the hull left.
+  The ship ran from the strong one with 19%, and from three with 23% after destroying one. It was lost to the missiles. Without any answer
+  it was lost to the strong one after 135 s. One run each. The save files were the same before and after.
+- **r2, practice with a real AI** (Claude, through the MCP server, 2026-12-26), all shields full: it beat the strong pirate in 94 s with no hull
+  damage, by an order to run below 60%. Against three it ran at 69% with two destroyed, let the shields recover, then turned back by its own
+  decision and destroyed the third. 58% of the hull was left after 599 s. The missile fight was not flown by a real AI.
 - **Not tested:** Linux, Codex. Windows has no bridge yet.
 
 ## History
 
 | When | What |
 | --- | --- |
+| 2026-12-26 | r2: combat practice. ECM also before a program flies. |
+| 2026-12-26 | r2: combat with `fight`, and an orbit beside a station counts as reached. |
+| 2026-12-26 | r2: `station`, `deal`, `load_cargo`. |
 | 2026-12-26 | First version. |

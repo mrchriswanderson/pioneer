@@ -106,10 +106,15 @@ Game *SaveGameManager::LoadGame(const std::string &name)
 	}
 }
 
+// FORK: cs03 -- CustomCodeDoc/change-sets/cs03-ai-bridge.md
+static bool s_savesAllowed = true;
+void SaveGameManager::AllowSaves(bool allowed) { s_savesAllowed = allowed; }
+
 void SaveGameManager::SaveGame(const std::string &name, Game *game)
 {
 	PROFILE_SCOPED()
 	assert(game);
+	if (!s_savesAllowed) throw CouldNotWriteToFileException();
 
 	if (game->IsHyperspace()) {
 		throw CannotSaveInHyperspace();

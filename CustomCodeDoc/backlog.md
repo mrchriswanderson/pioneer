@@ -64,10 +64,10 @@ Chris asked for these on 2026-12-26. The order is a suggestion.
 
 **At the station**
 
-- [ ] **B-016** The AI reads the trade prices of the station where the ship is docked
-- [ ] **B-017** The AI reads the Bulletin Board
-- [ ] **B-018** The AI reads the details of a mission, such as destination, pay and deadline
-- [ ] **B-019** The AI suggests a mission, and the player says yes before it is accepted
+- [x] **B-016** The AI reads the trade prices of the station where the ship is docked
+- [x] **B-017** The AI reads the Bulletin Board
+- [x] **B-018** The AI reads the details of a mission, such as destination, pay and deadline
+- [x] **B-019** The AI suggests a mission, and the player says yes before it is accepted
 - [ ] **B-063** The AI reads the station's equipment shop: what is on sale, the price, and whether it fits the ship (Chris, 2026-12-26). It can
   then suggest a purchase, such as a radar, without which the ship gives no warning of an attack
 
@@ -77,21 +77,21 @@ Chris asked for these on 2026-12-26. The order is a suggestion.
   hyperdrive's fuel and service and of unpaid fines. The player says yes before money is spent
 - [ ] **B-062** **A check before launch** (Chris, 2026-12-26): enough fuel for the trip, the hull, unpaid fines, the mission's cargo on board, and
   whether the deadline can be met
-- [ ] **B-021** Buy and sell goods. The player says yes before money is spent
+- [x] **B-021** Buy and sell goods. The player says yes before money is spent
 - [ ] **B-022** Fly a mission from accepting it to being paid, from one prompt
 
 **Combat, with the game's own combat autopilot that its pirates use**
 
-- [ ] **B-023** A warning when the ship is attacked
-- [ ] **B-024** Escape
-- [ ] **B-025** Fight back. The AI asks before it attacks anyone first
-- [ ] **B-026** A test of how well that autopilot fights in the player's ship
-- [ ] **B-061** **Combat test flights:** practice fights that the player can start, and that we run in development too, also with a real AI
+- [x] **B-023** A warning when the ship is attacked
+- [x] **B-024** Escape
+- [x] **B-025** Fight back. The AI asks before it attacks anyone first
+- [x] **B-026** A test of how well that autopilot fights in the player's ship
+- [x] **B-061** **Combat test flights:** practice fights that the player can start, and that we run in development too, also with a real AI
   connected (Chris, 2026-12-26). Each starts the same way every time, so that results can be compared, and the player's saved games stay untouched
 
 **On the screen**
 
-- [ ] **B-074** The version of the running game is always visible on the screen, so that we know what we are running (Chris, 2026-12-26)
+- [x] **B-074** The version of the running game is always visible on the screen, so that we know what we are running (Chris, 2026-12-26)
 
 **A first mission agent, the last item**
 
@@ -221,6 +221,7 @@ Pioneer is a game for one player. Its wiki says that ["actual multiplayer won't 
 
 | When | What |
 | --- | --- |
+| 2026-12-26 | r2 so far is in the code: prices, board, missions, trade, combat, practice fights and the version on the screen are ticked. Seen by Claude in test copies; Chris has not flown it yet. |
 | 2026-12-26 | The version on the screen (B-074) is in r2, and bugs are logged here (Chris). |
 | 2026-12-26 | The mission agent (B-069) is the last item of r2. Five ideas join the list: B-073 is new, and B-041, B-043, B-045 and B-056 say more (Chris). |
 | 2026-12-26 | B-065 to B-068: what is written, and what is still to be tried. |

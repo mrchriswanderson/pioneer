@@ -18,6 +18,9 @@ public:
 	static void Init();
 	static void Uninit();
 
+	// FORK: cs03 -- off in a practice game, so that it cannot replace a save of the player
+	static void AllowSaves(bool allowed);
+
 	/** Return currently supported version of the save game format. */
 	static int CurrentSaveVersion();
 

@@ -8,12 +8,20 @@
 -- What it never does: run scripts sent to it, steer the ship by hand, or fly before the player presses the button.
 
 local AIBridge = require 'AIBridge'
+local Character = require 'Character'
+local Commodities = require 'Commodities'
+local Economy = require 'Economy'
 local Engine = require 'Engine'
 local Event = require 'Event'
+local Format = require 'Format'
 local Game = require 'Game'
+local Lang = require 'Lang'
 local Space = require 'Space'
+local SpaceStation = require 'SpaceStation'
 local PlayerState = require 'PlayerState'
+local ShipDef = require 'ShipDef'
 local ui = require 'pigui'
+local Practice = require 'modules.AIBridge.Practice'
 
 local QUIET_S = 20       -- after this long without a call the AI counts as idle
 local CLIENT_S = 120    -- after this long without a call another AI may take over
@@ -69,6 +77,12 @@ local function newState()
 		nextId = 1,
 		input = "",
 		saved = false,
+		handles = {},     -- the ships that the sensors have shown, and their handles
+		shipCount = 0,
+		attackers = {},   -- the ships that have hit the player's
+		react = nil,      -- a new attacker, for the standing order
+		orders = { if_attacked = 'escape', run_below_hull = 40 },
+		offer = nil,      -- the deal that waits for the player's Yes or No
 	}
 end
 
@@ -123,7 +137,7 @@ end
 local function programInfo(p)
 	if not p then return nil end
 	return { action = p.action, orbit = p.orbit, target = p.targetInfo, state = p.state, reason = p.reason,
-		measured = p.measured or { distance_km = km(Game.player:DistanceTo(p.target)), relative_speed_m_s = round(Game.player:GetVelocityRelTo(p.target):length()) } }
+		measured = p.measured or p.target:exists() and { distance_km = km(Game.player:DistanceTo(p.target)), relative_speed_m_s = round(Game.player:GetVelocityRelTo(p.target):length()) } or nil }
 end
 
 -- Facts about the ship's place that a result can be checked against
@@ -147,19 +161,49 @@ local function measure(target)
 	return m
 end
 
--- Other ships within 100 km, nearest first
-local function shipsNear()
+-- ---------------------------------------------------------------------------------------------------------------------
+-- What the ship's sensors know. Combat uses only this, not all that the game knows: other sensors can then change it.
+
+local RADAR_RANGE, EYE_RANGE = 1e5, 1e4  -- metres. Without a radar only what can be seen
+
+local function hasRadar() return (Game.player["radar_cap"] or 0) > 0 end
+
+local function shipHandle(s)
+	if not S.handles[s] then S.shipCount = S.shipCount + 1; S.handles[s] = 'ship:' .. S.shipCount end
+	return S.handles[s]
+end
+
+local function contacts()
 	local P, found = Game.player, {}
+	local range, scanner = hasRadar() and RADAR_RANGE or EYE_RANGE, (P["target_scanner_level_cap"] or 0) > 0
 	for _, s in ipairs(Space.GetBodies('Ship')) do
-		local d = P:DistanceTo(s)
-		if s ~= P and d < 1e5 then
-			found[#found + 1] = { name = s.label, type = s.shipId, flight_state = s:GetFlightState(), distance_km = km(d) }
+		local d = s ~= P and P:DistanceTo(s)
+		if d and d < range then
+			local away = P:GetPositionRelTo(s)
+			local c = { handle = shipHandle(s), name = s.label, type = s.shipId, flight_state = s:GetFlightState(), distance_km = km(d),
+				closing_speed_m_s = round(-away:dot(P:GetVelocityRelTo(s)) / math.max(away:length(), 1)), has_hit_us = S.attackers[s] and true or nil }
+			if scanner then c.hull_percent, c.shields_percent = round(s:GetHullPercent()), round(s:GetShieldsPercent() or 0) end
+			c.d = d; found[#found + 1] = c
 		end
 	end
-	table.sort(found, function(x, y) return x.distance_km < y.distance_km end)
+	table.sort(found, function(x, y) return x.d < y.d end)
 	local out = array()
-	for i = 1, math.min(#found, 10) do out[i] = found[i] end
+	for i = 1, math.min(#found, 10) do found[i].d = nil; out[i] = found[i] end
 	return out
+end
+
+local function findShip(handle)
+	for s, h in pairs(S.handles) do
+		if h == handle and s:exists() then return s end
+	end
+	error("there is no ship '" .. tostring(handle) .. "' any more. Look at ships_near in pioneer_status with all: true. Nothing was done.", 0)
+end
+
+-- Weapons and ECM are a crime where a station enforces the law
+local function stationNear()
+	for _, s in ipairs(Space.GetBodies('SpaceStation')) do
+		if Game.player:DistanceTo(s) < s.lawEnforcedRange then return s end
+	end
 end
 
 local function cargo()
@@ -201,17 +245,420 @@ local function status(a)
 			type = P.shipId, name = P.label, flight_state = P:GetFlightState(),
 			hull_percent = round(P:GetHullPercent()), fuel_percent = round(P.fuel, 1),
 			alert = P:GetAlertState(),
+			shields_percent = P:GetShieldsPercent() and round(P:GetShieldsPercent()) or nil,
+			lasers = #P:GetComponent('EquipSet'):GetInstalledOfType('weapon'), missiles = #P:GetComponent('EquipSet'):GetInstalledOfType('missile'),
+			radar = hasRadar(), ecm = (P["ecm_power_cap"] or 0) > 0, target_scanner = (P["target_scanner_level_cap"] or 0) > 0,
 			autopilot_on_board = (P["autopilot_cap"] or 0) >= 1,
 			hyperdrive = drive and drive:GetName() or nil,
+			hyperspace_range_light_years = drive and round(P:GetHyperspaceRange(), 1) or nil,
 			money = round(PlayerState.GetMoney()),
 		},
 		place = measure(nil),
 		nav_target = brief(P:GetNavTarget()),
 		program = programInfo(S.program),
+		standing_order = S.orders,
+		practice = Practice.status(),
+		waiting_for_players_yes = S.offer and S.offer.text or nil,
 		last_program = programInfo(S.last),
 	}
-	if a.all then out.places, out.ships_near, out.cargo = nearby({ limit = 10 }).places, shipsNear(), cargo() end
+	if a.all then out.places, out.ships_near, out.cargo = nearby({ limit = 10 }).places, contacts(), cargo()
+	elseif P:GetAlertState() ~= 'none' or S.program and S.program.action == 'attack' then out.ships_near = contacts() end
 	return out
+end
+
+-- ---------------------------------------------------------------------------------------------------------------------
+-- The station: prices, the bulletin board and the player's missions. All of it only reads.
+
+local function dockedStation()
+	local station = Game.player:GetDockedWith()
+	if not station then error('the ship is not docked. Prices and the bulletin board can be read only at the station itself.', 0) end
+	return station
+end
+
+-- When something is due, and what is left of that time
+local function dueInfo(due)
+	if type(due) ~= 'number' then return nil end
+	return { date = Format.Date(due), days_left = round((due - Game.time) / 86400, 1) }
+end
+
+-- A place of a mission. A handle comes with it only in this system, where pioneer_fly can go.
+local function placeInfo(path)
+	if type(path) == 'string' then return { name = path } end
+	if not path then return nil end
+	local ok, info = pcall(function()
+		local out = { system = path:GetStarSystem().name }
+		if path:IsBodyPath() then out.name = path:GetSystemBody().name end
+		if Game.system and path:IsSameSystem(Game.system.path) then
+			for _, b in ipairs(places()) do
+				if path:IsBodyPath() and b.path.bodyIndex == path.bodyIndex then
+					out.handle, out.distance_km = handleOf(b), km(Game.player:DistanceTo(b))
+				end
+			end
+		elseif Game.system then
+			out.distance_light_years = round(Game.system:DistanceTo(path), 2)
+			out.note = 'another star system'
+		end
+		return out
+	end)
+	return ok and info or nil
+end
+
+-- The same sums as in the game's own market window
+local function prices(a)
+	local station, out = dockedStation(), array()
+	local hold = Game.player:GetComponent('CargoManager')
+	local fee, want = Economy.TradeFeeSplit * 0.01, a.name and a.name:lower()
+	local found = 0
+	for id, item in pairs(Commodities) do
+		local label = item:GetName()
+		if item.purchasable and (not want or label:lower():find(want, 1, true)) then
+			found = found + 1
+			local carried = hold:CountCommodity(item)
+			if Game.system:IsCommodityLegal(id) then
+				local price = station:GetCommodityPrice(item)
+				out[#out + 1] = {
+					name = label, stock = station:GetCommodityStock(item), carried = carried > 0 and carried or nil,
+					buy = round(price * (1 + math.sign(price) * fee), 2), sell = round(price * (1 - math.sign(price) * fee), 2),
+					compared_to_usual_percent = item.price ~= 0 and round((price - item.price) / math.abs(item.price) * 100) or nil,
+				}
+			else
+				out[#out + 1] = { name = label, illegal_here = true, carried = carried > 0 and carried or nil }
+			end
+		end
+	end
+	table.sort(out, function(x, y) return x.name < y.name end)
+	return { station = station.label, goods = out, money = round(PlayerState.GetMoney()), free_cargo_space = hold:GetFreeSpace(),
+		note = found == 0 and 'no goods of that name' or 'prices are per ton. pioneer_deal asks the player to buy or sell.' }
+end
+
+-- The questions that may be put to an advert, by their names in the language files of the adverts' modules. An advert's
+-- other answers accept a mission, spend money or commit a crime, so an answer that is not in this list is never given.
+local QUESTIONS = {
+	['module-assassination'] = { 'WHERE_CAN_I_FIND_X', 'HOW_SOON_MUST_IT_BE_DONE', 'HOW_WILL_I_BE_PAID' },
+	['module-cargorun'] = { 'WHY_SO_MUCH_MONEY', 'HOW_MUCH_MASS', 'HOW_SOON_MUST_IT_BE_DELIVERED', 'WILL_I_BE_IN_ANY_DANGER' },
+	['module-combat'] = { 'WHAT_ARE_THE_MISSION_OBJECTIVES', 'WILL_I_BE_IN_TROUBLE', 'IS_THERE_A_TIME_LIMIT', 'HOW_WILL_I_BE_PAID',
+		'DO_I_NEED_SPECIAL_EQUIPMENT' },
+	['module-deliverpackage'] = { 'WHY_SO_MUCH_MONEY', 'HOW_SOON_MUST_IT_BE_DELIVERED', 'WILL_I_BE_IN_ANY_DANGER' },
+	['module-findperson'] = { 'HOW_CAN_I_FIND_HER', 'HOW_CAN_I_FIND_HIM', 'IS_THERE_A_RISK', 'HOW_MUCH_TIME' },
+	['module-scoop'] = { 'WHY_NOT_YOURSELF', 'HOW_MUCH_TIME' },
+	['module-scout'] = { 'WHY_SO_MUCH_MONEY', 'WHEN_DO_YOU_NEED_THE_DATA', 'WHAT_DATA_DO_YOU_NEED', 'HOW_DOES_IT_WORK' },
+	['module-searchrescue'] = { 'WHERE_IS_THE_TARGET', 'TYPE_OF_HELP', 'HOW_MUCH_TIME' },
+	['module-taxi'] = { 'WHY_SO_MUCH_MONEY', 'HOW_MANY_OF_YOU_ARE_THERE', 'HOW_SOON_YOU_MUST_BE_THERE', 'WILL_I_BE_IN_ANY_DANGER' },
+}
+local mayAsk
+
+-- The one answer that accepts a mission. Only a deal with the player's Yes uses it.
+local agreements
+local function isAgreement(text)
+	if not agreements then
+		agreements = {}
+		for module in pairs(QUESTIONS) do
+			local yes = Lang.GetResource(module).OK_AGREED
+			if yes then agreements[yes] = true end
+		end
+	end
+	return agreements[text] == true
+end
+
+local function isQuestion(text)
+	if not mayAsk then
+		mayAsk = {}
+		for module, names in pairs(QUESTIONS) do
+			local l = Lang.GetResource(module)
+			for _, name in ipairs(names) do if l[name] then mayAsk[l[name]] = true end end
+		end
+	end
+	return mayAsk[text] == true
+end
+
+-- Stands in for the chat window of an advert: it only keeps what the advert says. What it does not know does nothing.
+local function listener()
+	local heard = { options = {} }
+	local form = setmetatable({}, { __index = function() return function() end end })
+	function form:Clear() heard.title, heard.message, heard.options = nil, nil, {} end
+	function form:SetTitle(text) heard.title = text end
+	function form:SetMessage(text) heard.message = text end
+	function form:SetFace(who) heard.client = who and who.name end
+	function form:AddOption(text, option) heard.options[#heard.options + 1] = { text, option } end
+	function form:AddGoodsTrader() heard.trades = true end
+	return form, heard
+end
+
+local function clean(text) return text and tostring(text):gsub('%s+', ' '):match('^ ?(.-) ?$') or nil end
+
+local function openAdvert(station, handle)
+	local ref = tonumber(handle:match('^ad:(%d+)$'))
+	local ad = ref and (SpaceStation.adverts[station] or {})[ref]
+	if not ad then error('that advert is not on this board any more. Read the board again.', 0) end
+	if SpaceStation.lockedAdvert == ref then error('the player has this advert open now. Ask them, or try again later.', 0) end
+	return ref, ad
+end
+
+local function adInfo(station, ref, ad)
+	local open = type(ad.isEnabled) ~= 'function' or ad.isEnabled(ref)
+	return {
+		ad = 'ad:' .. ref, title = clean(ad.title), text = clean(ad.description), reward = ad.reward and round(ad.reward) or nil,
+		due = dueInfo(ad.due), place = placeInfo(ad.location), open_to_player = open and true or false,
+	}
+end
+
+local function board(a)
+	local station = dockedStation()
+	local ads = SpaceStation.adverts[station] or {}
+	if not a.ad then
+		local out, want, found = {}, a.name and a.name:lower(), 0
+		for ref, ad in pairs(ads) do
+			local info = adInfo(station, ref, ad)
+			local where = info.place and ((info.place.name or '') .. ' ' .. (info.place.system or '')) or ''
+			if not want or ((info.title or '') .. ' ' .. (info.text or '') .. ' ' .. where):lower():find(want, 1, true) then
+				info.ref = ref; out[#out + 1] = info; found = found + 1
+			end
+		end
+		-- what the player can earn comes first
+		table.sort(out, function(x, y)
+			if (x.reward or -1e15) ~= (y.reward or -1e15) then return (x.reward or -1e15) > (y.reward or -1e15) end
+			return x.ref < y.ref
+		end)
+		local shown = array()
+		for i = 1, math.min(#out, 60) do out[i].ref = nil; shown[i] = out[i] end
+		return { station = station.label, adverts = shown, found = found, shown = #shown,
+			note = "call it again with one 'ad' for its details" .. (#out > #shown and '. The rest is found with a name' or '') }
+	end
+	local ref, ad = openAdvert(station, a.ad)
+	local out = adInfo(station, ref, ad)
+	local form, heard = listener()
+	local ok = pcall(ad.onChat, form, ref, 0)
+	if not ok then error('this advert could not be read. The player can open it in the game.', 0) end
+	out.client, out.says = clean(heard.client), clean(heard.message)
+	if heard.title and clean(heard.title) ~= out.title then out.heading = clean(heard.title) end
+	if heard.trades then out.trades = 'this advert sells or buys goods. The player can open it in the game.' end
+	local answers = array()
+	for _, option in ipairs(heard.options) do
+		if isQuestion(option[1]) and pcall(ad.onChat, form, ref, option[2]) then
+			answers[#answers + 1] = { question = clean(option[1]), answer = clean(heard.message) }
+		end
+	end
+	out.answers = answers
+	out.note = 'nothing is agreed yet. pioneer_deal asks the player.'
+	return out
+end
+
+-- What the missions screen shows about one mission
+local function missionPage(m)
+	local ok, page = pcall(function() return m:GetClick()(m) end)
+	return ok and type(page) == 'table' and page or {}
+end
+
+local function missions()
+	local out = array()
+	for _, m in pairs(Character.persistent.player.missions) do
+		local page, details = missionPage(m), array()
+		for _, row in ipairs(type(page.details) == 'table' and page.details or {}) do
+			if type(row) == 'table' then details[#details + 1] = clean(tostring(row[1])):gsub(':$', '') .. ': ' .. (clean(tostring(row[2] or '')) or '')
+			elseif row then details[#details + 1] = clean(tostring(row)) end
+		end
+		local can = false
+		for _, action in ipairs(page.customActions or {}) do can = can or not action.enabled or action.enabled() and true or false end
+		out[#out + 1] = {
+			type = m:GetTypeDescription(), client = m.client and m.client.name, status = m.status, reward = m.reward and round(m.reward),
+			due = dueInfo(m.due), place = placeInfo(m.destination), then_to = placeInfo(page.returnLocation),
+			text = clean(page.description), details = details, cargo_can_be_loaded_here = can or nil,
+		}
+	end
+	return { missions = out }
+end
+
+-- Takes the cargo of an accepted mission on board, as the button on its page does. It costs nothing.
+local function loadCargo()
+	dockedStation()
+	local loaded = 0
+	for _, m in pairs(Character.persistent.player.missions) do
+		for _, action in ipairs(missionPage(m).customActions or {}) do
+			if action.id == 'cargorun_load_cargo' and action.enabled() then
+				if not action.onClick() then error('the cargo does not fit: ' .. tostring(m.amount) .. ' t are needed. Nothing was done.', 0) end
+				loaded = loaded + 1
+			end
+		end
+	end
+	if loaded == 0 then error('no accepted mission has cargo waiting at this station. Nothing was done.', 0) end
+	return { missions_loaded = loaded, cargo = cargo() }
+end
+
+-- ---------------------------------------------------------------------------------------------------------------------
+-- Deals: what costs the player money or binds them. The AI proposes one, and only the player's Yes in the window does it.
+-- The game has this logic inside its station screens, so it is repeated here: 01-lobby.lua, 06-shipRepairs.lua,
+-- 07-police.lua and commodity-market.lua. Compare them after a merge with upstream.
+
+local function money(x) return Format.Money(x, true) end
+
+local function findGoods(name)
+	local want, part = name:lower(), {}
+	for id, item in pairs(Commodities) do
+		if item.purchasable and Game.system:IsCommodityLegal(id) then
+			local label = item:GetName():lower()
+			if label == want then return item end
+			if label:find(want, 1, true) then part[#part + 1] = item end
+		end
+	end
+	if #part == 1 then return part[1] end
+	error(#part == 0 and "this market has no goods named '" .. name .. "'. Nothing was done." or "more than one good has '" .. name .. "' in its name. Use the full name. Nothing was done.", 0)
+end
+
+-- How much fuel can be bought: what fits, what the station has, what the player can pay
+local function fuelDeal(station, fuel, room, label, put)
+	local price, stock = station:GetCommodityPrice(fuel), station:GetCommodityStock(fuel)
+	local mass = math.min(room, stock)
+	if price > 0 then mass = math.min(mass, PlayerState.GetMoney() / price) end
+	if room < 0.005 then error('the ' .. label .. ' is full. Nothing was done.', 0) end
+	if mass < 0.005 then error(stock <= 0 and 'the station has no fuel of that kind. Nothing was done.' or 'the player has no money for fuel. Nothing was done.', 0) end
+	local part = mass < room - 0.005 and ' (not full: ' .. (stock < room and 'the station has no more' or 'no money for more') .. ')' or ''
+	return { cost = price * mass, text = string.format('Buy %.1f t of fuel for the %s%s', mass, label, part), run = function()
+		PlayerState.AddMoney(-price * mass)
+		station:AddCommodityStock(fuel, -math.ceil(mass))
+		put(mass)
+	end }
+end
+
+-- Each returns what it costs (less than 0: the player gets money), a text for the player, and the deed itself. It is asked
+-- again after the Yes, so an old offer can never use an old price.
+local deals = {
+	refuel = function(station)
+		local P = Game.player
+		local tank = ShipDef[P.shipId].fuelTankMass
+		return fuelDeal(station, Commodities.hydrogen, tank * (100 - P.fuel) / 100, 'main tank', function(mass)
+			P:SetFuelPercent(math.min(100, P.fuel + mass * 100 / tank))
+		end)
+	end,
+
+	refuel_hyperdrive = function(station)
+		local drive = Game.player:GetInstalledHyperdrive()
+		if not drive then error('this ship has no hyperdrive. Nothing was done.', 0) end
+		return fuelDeal(station, drive.fuel or Commodities.hydrogen, drive:GetMaxFuel() - drive.storedFuel, 'hyperdrive', function(mass)
+			drive:SetFuel(Game.player, drive.storedFuel + mass)
+		end)
+	end,
+
+	repair = function()
+		local P = Game.player
+		local damage = 100 - P:GetHullPercent()
+		if damage <= 0 then error('the hull has no damage. Nothing was done.', 0) end
+		local cost = math.ceil(ShipDef[P.shipId].basePrice * (damage * 0.1)) * 0.01
+		return { cost = cost, text = string.format('Repair the hull, %.1f%% damage', damage), run = function()
+			PlayerState.AddMoney(-cost)
+			P:SetHullPercent(100)
+		end }
+	end,
+
+	pay_fine = function()
+		local _, fine = PlayerState.GetCrimeOutstanding()
+		if fine <= 0 then error('there is no fine to pay here. Nothing was done.', 0) end
+		return { cost = fine, text = 'Pay the fine', run = function()
+			PlayerState.AddMoney(-fine)
+			PlayerState.ClearCrimeFine()
+		end }
+	end,
+
+	buy = function(station, a)
+		local item, hold = findGoods(a.name), Game.player:GetComponent('CargoManager')
+		local price = station:GetCommodityPrice(item)
+		price = price * (1 + math.sign(price) * Economy.TradeFeeSplit * 0.01)
+		if station:GetCommodityStock(item) < a.amount then error('the station has only ' .. station:GetCommodityStock(item) .. ' t. Nothing was done.', 0) end
+		if hold:GetFreeSpace() < (item.mass or 1) * a.amount then error('the free cargo space is only ' .. hold:GetFreeSpace() .. ' t. Nothing was done.', 0) end
+		return { cost = price * a.amount, text = string.format('Buy %d t of %s', a.amount, item:GetName()), run = function()
+			assert(hold:AddCommodity(item, a.amount))
+			PlayerState.AddMoney(-price * a.amount)
+			station:AddCommodityStock(item, -a.amount)
+		end }
+	end,
+
+	sell = function(station, a)
+		local item, hold = findGoods(a.name), Game.player:GetComponent('CargoManager')
+		local price = station:GetCommodityPrice(item)
+		price = price * (1 - math.sign(price) * Economy.TradeFeeSplit * 0.01)
+		if hold:CountCommodity(item) < a.amount then error('the ship carries only ' .. hold:CountCommodity(item) .. ' t of it. Nothing was done.', 0) end
+		return { cost = -price * a.amount, text = string.format('Sell %d t of %s', a.amount, item:GetName()), run = function()
+			assert(hold:RemoveCommodity(item, a.amount) == a.amount)
+			PlayerState.AddMoney(price * a.amount)
+			station:AddCommodityStock(item, a.amount)
+		end }
+	end,
+
+	accept_mission = function(station, a)
+		local ref, ad = openAdvert(station, a.ad)
+		if type(ad.isEnabled) == 'function' and not ad.isEnabled(ref) then
+			error('this client does not want the player yet. A better reputation is needed. Nothing was done.', 0)
+		end
+		local form, heard = listener()
+		local yes
+		if pcall(ad.onChat, form, ref, 0) then
+			for _, option in ipairs(heard.options) do if isAgreement(option[1]) then yes = option[2] end end
+		end
+		if not yes then error('this advert is not a mission that can be accepted here. The player can open it in the game. Nothing was done.', 0) end
+		local where = placeInfo(ad.location)
+		where = where and (' - ' .. (where.name and where.name .. ', ' or '') .. (where.system or '')) or ''
+		-- a client who wants money first has a reward below 0
+		local first = math.max(0, -(ad.reward or 0))
+		return { cost = first, text = string.format("Accept the mission '%s'%s, reward %s%s", clean(ad.title), where, money(math.max(0, ad.reward or 0)),
+			ad.due and ', due ' .. Format.Date(ad.due) or ''), run = function()
+			if Game.paused then error('the game is paused, and clients do not answer then', 0) end
+			local taken = false
+			function form:RemoveAdvertOnClose() taken = true; station:RemoveAdvert(ref) end
+			ad.onChat(form, ref, yes)
+			if not taken then error(clean(heard.message) or 'the client refused', 0) end
+			return clean(heard.message)
+		end }
+	end,
+}
+
+local function propose(a)
+	local station = dockedStation()
+	if a.action == 'cancel' then
+		local had = S.offer ~= nil
+		S.offer = nil
+		return { cancelled = had }
+	end
+	local make = deals[a.action]
+	if not make then error('unknown action. Nothing was done.', 0) end
+	if S.offer then error("the player has not answered yet: '" .. S.offer.text .. "'. Wait for it, or cancel it. Nothing was done.", 0) end
+	if a.action == 'buy' or a.action == 'sell' then
+		if not a.name or not a.amount or a.amount < 1 or a.amount ~= math.floor(a.amount) then error("'name' and a whole 'amount' of tons are needed. Nothing was done.", 0) end
+	end
+	if a.action == 'accept_mission' and not a.ad then error("'ad' is needed. Nothing was done.", 0) end
+	local deal = make(station, a)
+	if deal.cost > PlayerState.GetMoney() then
+		error(string.format('this costs %s, and the player has %s. Nothing was done.', money(deal.cost), money(PlayerState.GetMoney())), 0)
+	end
+	local text = deal.text
+	if deal.cost > 0 then text = text .. '. Costs ' .. money(deal.cost) elseif deal.cost < 0 then text = text .. '. You get ' .. money(-deal.cost) end
+	S.offer = { args = a, station = station, cost = deal.cost, text = text, shown = Engine.nowTime }
+	chatLine('note', 'The AI asks: ' .. text)
+	return { asked_the_player = text, next = 'nothing is done yet. Use pioneer_wait for the answer' }
+end
+
+local function answerOffer(yes)
+	local offer = S.offer
+	S.offer = nil
+	if not yes then
+		event("the player said NO to: " .. offer.text, 'the player answered')
+		return chatLine('note', 'You said no')
+	end
+	local before = PlayerState.GetMoney()
+	local ok, result = pcall(offer.run or function()
+		if Game.player:GetDockedWith() ~= offer.station then error('the ship has left the station', 0) end
+		local deal = deals[offer.args.action](offer.station, offer.args)
+		if deal.cost > offer.cost + math.max(1, math.abs(offer.cost) * 0.02) then error('the price has changed to ' .. money(deal.cost), 0) end
+		if deal.cost > PlayerState.GetMoney() then error('there is not enough money now', 0) end
+		return deal.run()
+	end)
+	local paid = before - PlayerState.GetMoney()
+	if ok then
+		local sum = paid > 0.005 and ' Paid ' .. money(paid) .. '.' or paid < -0.005 and ' Got ' .. money(-paid) .. '.' or ''
+		event('the player said YES. Done: ' .. offer.text .. '.' .. sum .. (result and " The client says: '" .. result .. "'" or ''), 'the player answered')
+		chatLine('note', 'Done.' .. sum)
+	else
+		event('the player said yes, but it could NOT be done: ' .. tostring(result), 'the player answered')
+		chatLine('note', 'It could not be done: ' .. tostring(result))
+	end
 end
 
 -- ---------------------------------------------------------------------------------------------------------------------
@@ -245,6 +692,12 @@ local function checkGoal(p)
 	if p.action == 'dock' then
 		return P:GetDockedWith() == p.target, 'docked', 'the autopilot stopped, but the ship is not docked there'
 	elseif p.action == 'orbit' then
+		-- Beside an orbital station the ship shares the station's orbit, and the game measures it from the station
+		local by = P.frameBody
+		if by and by:isa('SpaceStation') and by:GetSystemBody().parent == p.target:GetSystemBody() and not by:IsGroundStation()
+			and P:GetVelocityRelTo(by):length() < 200 then
+			return true, 'in orbit, in the orbit of ' .. by.label
+		end
 		local o = P:GetOrbit()
 		local air = p.target:GetSystemBody().hasAtmosphere and 100000 or 0
 		local ok = P.frameBody == p.target and o.eccentricity >= 0 and o.eccentricity < 1 and o.perigee > air
@@ -261,11 +714,51 @@ local errors = {
 	ORBIT_IMPOSSIBLE = 'no such orbit is possible there',
 }
 
+-- Runs in every frame while the AI may fly: ECM is of use only in the seconds before a missile hits.
+local function defend()
+	local P = Game.player
+	if P:GetAlertState() ~= 'missile-detected' or (P["ecm_power_cap"] or 0) <= 0 or stationNear() then return end
+	if P:UseECM() then event('ECM used against a missile') end
+end
+
+local escape, react
+
+-- One of several is beaten: the standing order holds for the next one too
+local function nextAttacker()
+	local best, distance
+	for s in pairs(S.attackers) do
+		local d = s:exists() and Game.player:DistanceTo(s)
+		if d and d < RADAR_RANGE and (not distance or d < distance) then best, distance = s, d end
+	end
+	S.react = best
+end
+
+-- The fight itself is the game's combat autopilot, the one of the pirates. Only its limits are checked here.
+local function updateFight(p)
+	local P = Game.player
+	p.frames = p.frames + 1
+	if p.destroyed or p.done then finish('reached', 'the other ship is destroyed'); return nextAttacker() end
+	if P:GetHullPercent() < p.limit then
+		finish('stopped', string.format('the hull is below %d%%, so the ship runs', p.limit))
+		return escape()
+	end
+	if p.frames > 5 and not P:GetCurrentAICommand() and not Game.paused then
+		finish('stopped', 'the autopilot was switched off in the game')
+	end
+end
+
 local function updateProgram()
+	if S.react then local by = S.react; S.react = nil; react(by) end
+	if S.allowed then defend() end
 	local p, P = S.program, Game.player
 	if not p then return end
-	if not p.target:exists() then return finish('failed', 'the target is gone') end
+	if not p.target:exists() then
+		if p.action ~= 'attack' then return finish('failed', 'the target is gone') end
+		finish(p.destroyed and 'reached' or 'ended', p.destroyed and 'the other ship is destroyed' or 'the other ship is gone')
+		return nextAttacker()
+	end
 	local flight = P:GetFlightState()
+	if p.action == 'attack' then return updateFight(p) end
 	if p.state == 'leaving' then
 		-- the autopilot is already on: it lets the station or the ground push the ship out, then flies on
 		if flight ~= 'FLYING' then return end
@@ -311,6 +804,90 @@ local function mayFly()
 	if Game.InHyperspace() then error('the ship is in hyperspace. Nothing was done.', 0) end
 end
 
+local fly
+
+-- Away from here, to the nearest station: that is where pirates give up
+function escape()
+	local best, distance
+	for _, b in ipairs(places()) do
+		if b:IsStation() and (not distance or Game.player:DistanceTo(b) < distance) then best, distance = b, Game.player:DistanceTo(b) end
+	end
+	if not best then error('there is no station in this system to run to. Use pioneer_fly to get away. Nothing was done.', 0) end
+	local out = fly({ action = 'dock', target = handleOf(best) })
+	event('the ship runs to ' .. best.label, 'the ship runs')
+	return out
+end
+
+-- Defense needs no question. An attack on somebody who has done nothing, on the police, or near a station does.
+local function needsYes(target)
+	if not S.attackers[target] then return 'it has not attacked us' end
+	if target.label == (Game.system.faction.policeName or Lang.GetResource('ui-core').POLICE) then return 'it is the police' end
+	if stationNear() then return 'weapons near a station are a crime' end
+end
+
+local function attack(target, limit)
+	local P = Game.player
+	if P:GetFlightState() ~= 'FLYING' then error('the ship is not in open space', 0) end
+	if not target:exists() then error('that ship is gone', 0) end
+	local replaced = S.program and S.program.label
+	if S.program then stopProgram('replaced by a fight') end
+	Game.SetTimeAcceleration('1x')
+	P:SetCombatTarget(target)
+	P:SetFlightControlState('CONTROL_AUTOPILOT')
+	P:AIKill(target)
+	S.program = { action = 'attack', target = target, targetInfo = { handle = shipHandle(target), name = target.label, kind = 'ship' },
+		label = 'Fight with ' .. target.label, state = 'fighting', frames = 0, limit = limit }
+	chatLine('note', S.program.label .. ' started')
+	return { started = programInfo(S.program), replaced = replaced }
+end
+
+-- The standing order: what the ship does by itself in the moment of the first hit. A fight can be over before an AI has answered.
+function react(by)
+	if not S.allowed or S.orders.if_attacked == 'report' or not by:exists() or Game.player:GetFlightState() ~= 'FLYING' then return end
+	if S.program and S.program.action == 'attack' then return end
+	local P = Game.player
+	local armed = #P:GetComponent('EquipSet'):GetInstalledOfType('weapon') > 0
+	local ok, why = pcall(function()
+		if (P["autopilot_cap"] or 0) < 1 then error('this ship has no autopilot', 0) end
+		if S.orders.if_attacked == 'attack' and armed and P:GetHullPercent() >= S.orders.run_below_hull and not needsYes(by) then
+			attack(by, S.orders.run_below_hull)
+			event('standing order: the ship fights ' .. by.label, 'the ship was attacked')
+		else
+			escape()
+		end
+	end)
+	if not ok then event('the standing order could not be carried out: ' .. tostring(why), 'the ship was attacked') end
+end
+
+local function fight(a)
+	mayFly()
+	if a.action == 'standing_order' then
+		if a.if_attacked ~= 'attack' and a.if_attacked ~= 'escape' and a.if_attacked ~= 'report' then
+			error("'if_attacked' must be attack, escape or report. Nothing was done.", 0)
+		end
+		S.orders = { if_attacked = a.if_attacked, run_below_hull = math.max(0, math.min(a.run_below_hull or 40, 95)) }
+		chatLine('note', 'If we are attacked: ' .. ({ attack = 'fight', escape = 'run', report = 'only tell the AI' })[a.if_attacked])
+		return { standing_order = S.orders }
+	end
+	local P = Game.player
+	if (P["autopilot_cap"] or 0) < 1 then error('this ship has no autopilot. Nothing was done.', 0) end
+	if a.action == 'escape' then return escape() end
+	if a.action ~= 'attack' or not a.target then error("'attack' with a target, or 'escape'. Nothing was done.", 0) end
+	local limit = a.run_below_hull or 40
+	if limit < 0 or limit > 95 then error("'run_below_hull' is from 0 to 95. Nothing was done.", 0) end
+	local target = findShip(a.target)
+	if #P:GetComponent('EquipSet'):GetInstalledOfType('weapon') == 0 then error('this ship has no laser. Escape, or dock. Nothing was done.', 0) end
+	if P:GetFlightState() ~= 'FLYING' then error('the ship is not in open space. Nothing was done.', 0) end
+	if P:GetHullPercent() < limit then error('the hull is already below that limit. Nothing was done.', 0) end
+	local why = needsYes(target)
+	if not why then return attack(target, limit) end
+	if S.offer then error("the player has not answered yet: '" .. S.offer.text .. "'. Nothing was done.", 0) end
+	local text = 'Attack ' .. target.label .. ' (' .. why .. ')'
+	S.offer = { text = text, shown = Engine.nowTime, run = function() mayFly(); attack(target, limit) end }
+	chatLine('note', 'The AI asks: ' .. text)
+	return { asked_the_player = text, next = 'nothing is done yet. Use pioneer_wait for the answer' }
+end
+
 local accels = { paused = true, ['1x'] = true, ['10x'] = true, ['100x'] = true, ['1000x'] = true, ['10000x'] = true }
 
 local commands = {
@@ -318,12 +895,27 @@ local commands = {
 
 	nearby = { args = { name = 'string', kind = 'string', limit = 'number' }, run = nearby },
 
+	station = { args = { show = 'string', ad = 'string', name = 'string' }, run = function(a)
+		if a.show == 'board' then return board(a) end
+		if a.show == 'prices' then return prices(a) end
+		if a.show == 'missions' then return missions() end
+		error("'show' must be board, prices or missions. Nothing was done.", 0)
+	end },
+
+	deal = { args = { action = 'string', ad = 'string', name = 'string', amount = 'number' }, run = propose },
+
+	load_cargo = { args = {}, run = function() mayFly(); return loadCargo() end },
+
 	target = { args = { target = 'string' }, run = function(a)
 		mayFly()
 		local b = findBody(a.target)
 		Game.player:SetNavTarget(b)
 		return { nav_target = brief(b), distance_km = km(Game.player:DistanceTo(b)) }
 	end },
+
+	practice = { args = { scenario = 'string' }, run = function(a) return Practice.start(a.scenario) end },
+
+	fight = { args = { action = 'string', target = 'string', run_below_hull = 'number', if_attacked = 'string' }, run = fight },
 
 	fly = { args = { action = 'string', target = 'string', orbit = 'string' }, run = function(a)
 		local P = Game.player
@@ -345,7 +937,13 @@ local commands = {
 		if state ~= 'FLYING' and state ~= 'DOCKED' and state ~= 'LANDED' then
 			error('the ship is ' .. state .. '. Try again when that is over. Nothing was done.', 0)
 		end
-		if not S.saved then
+		if state == 'DOCKED' then
+			-- the same two checks as the launch button in the station
+			local _, fine = PlayerState.GetCrimeOutstanding()
+			if fine > 0 then error('the station does not let the ship go: there is a fine of ' .. money(fine) .. '. pioneer_deal can ask the player to pay it. Nothing was done.', 0) end
+			if not P:HasCorrectCrew() then error('the station does not let the ship go: it has too few or too many crew members. Nothing was done.', 0) end
+		end
+		if not S.saved and not Practice.active then
 			-- a way back, whatever the AI does. It replaces the last one of the same name
 			local ok = pcall(Game.SaveGame, '_before_ai')
 			S.saved = ok
@@ -392,6 +990,8 @@ local commands = {
 		return { shown = true }
 	end },
 }
+
+fly = commands.fly.run
 
 -- Returns the result, or nil and the reason why not
 local function handle(req)
@@ -526,6 +1126,18 @@ local function draw()
 				end
 				ui.sameLine(); ui.text('You have the controls')
 			end
+			Practice.draw()
+			if S.offer then
+				ui.separator()
+				ui.pushTextWrapPos(0.0)
+				ui.textColored(colors.alertYellow, S.offer.text .. '?')
+				ui.popTextWrapPos()
+				-- a click that was meant for something else must not hit a question that has just come up
+				local ready = Engine.nowTime - S.offer.shown > 0.7
+				local yes = ui.button('Yes, do it', Vector2(0, 0)); ui.sameLine()
+				local no = ui.button('No', Vector2(0, 0))
+				if ready and (yes or no) then answerOffer(yes) end
+			end
 			ui.separator()
 			local line = ui.getFrameHeightWithSpacing and (ui.getFrameHeightWithSpacing() + 6) or 38
 			ui.child('chat', Vector2(0, -line), function()
@@ -557,9 +1169,31 @@ local function playerEvent(name, text, wake)
 	end)
 end
 playerEvent('onShipDocked', function(s) return 'docked at ' .. s.label end)
-playerEvent('onShipUndocked', function(s) return 'left ' .. s.label end)
+playerEvent('onShipUndocked', function(s)
+	if S.offer and S.offer.station then S.offer = nil; chatLine('note', 'The question is gone, because the ship has left') end
+	return 'left ' .. s.label
+end)
 playerEvent('onShipAlertChanged', function(a) return 'alert: ' .. tostring(a) end, true)
-playerEvent('onShipHit', function(by) return 'the ship was hit' .. (by and by.label and (' by ' .. by.label) or '') end, true)
+Event.Register('onShipDestroyed', function(ship)
+	if not S then return end
+	if S.program and S.program.target == ship then S.program.destroyed = true end
+	S.attackers[ship], S.handles[ship] = nil, nil
+end)
+-- One script can listen to an event only once, so everything about a hit is here
+Event.Register('onShipHit', function(ship, by)
+	if not S or not ship:IsPlayer() then return end
+	local hull, first = ship:GetHullPercent(), false
+	if by and by:exists() and by:isa('Ship') and by ~= ship and not S.attackers[by] then
+		shipHandle(by)
+		S.attackers[by], first = true, true
+		chatLine('note', 'Under attack by ' .. by.label .. (S.allowed and '' or ". Fly yourself, or press 'Let the AI fly'"))
+		S.react = by
+	end
+	-- Lasers hit several times a second. An AI hears of the first hit of each attacker, and then of each 15% of hull lost
+	if not first and S.hullTold and S.hullTold - hull < 15 then return end
+	S.hullTold = hull
+	event('the ship was hit' .. (by and by.label and (' by ' .. by.label) or '') .. string.format(', hull %d%%', round(hull)), true)
+end)
 playerEvent('onShipCollided', function(o) return 'the ship bumped into ' .. (o and o.label or 'something') end, true)
 playerEvent('onEnterSystem', function() return 'arrived in ' .. Game.system.name end)
 playerEvent('onLeaveSystem', function() return 'left the system' end)
@@ -567,6 +1201,8 @@ playerEvent('onLeaveSystem', function() return 'left the system' end)
 Event.Register('onGameStart', function()
 	S = newState()
 	waits = {}
+	local kept = Practice.carried()
+	if kept then S.allowed, S.orders = kept.allowed, kept.orders end
 	chatLine('note', "Connect an AI, then write here. It flies only after you press 'Let the AI fly'.")
 end)
 Event.Register('onGameEnd', function()
@@ -575,10 +1211,15 @@ Event.Register('onGameEnd', function()
 	waits = {}
 end)
 
+Practice.note = function(text, wake) event(text, wake); chatLine('note', text) end
+Practice.keep = function() return { allowed = S.allowed, orders = S.orders } end
+Practice.orders = function() return S.allowed and S.orders.if_attacked .. ' ' .. S.orders.run_below_hull or 'player flies' end
+
 -- The window's code runs in every frame, also while the game is paused, so the AI gets its answers then too.
 ui.registerModule('game', { id = 'ai-bridge', draw = function()
 	if not S or not Game.player or not AIBridge.Port() then return end
 	updateProgram()
+	Practice.update()
 	poll()
 	if ui.shouldDrawUI() then draw() end
 end })
