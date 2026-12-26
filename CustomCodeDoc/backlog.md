@@ -28,7 +28,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-073**.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-074**.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 6 to sec. 5 or to a release.
 
@@ -59,8 +59,7 @@ copilot that talks with the player and flies the ship.
 
 Chris asked for these on 2026-12-26. The order is a suggestion.
 
-**Under review for r2:** an agent that makes missions (B-069, sec. 5.3), and the chance of winning a fight (B-072, sec. 5.1). The work they
-take is being looked at. They join this list when Chris decides so.
+**Under review for r2:** the chance of winning a fight (B-072, sec. 5.1). It joins this list when Chris decides so.
 
 **At the station**
 
@@ -89,6 +88,11 @@ take is being looked at. They join this list when Chris decides so.
 - [ ] **B-061** **Combat test flights:** practice fights that the player can start, and that we run in development too, also with a real AI
   connected (Chris, 2026-12-26). Each starts the same way every time, so that results can be compared, and the player's saved games stay untouched
 
+**A first mission agent, the last item**
+
+- [ ] **B-069** A small agent that makes missions, which the player and the copilot can find, choose and fly. It is the first step of the story
+  engine (sec. 5.3). **r2 does not wait for it:** if it is late, r2 is published without it (Chris, 2026-12-26)
+
 **To publish it**
 
 - [ ] **B-027** All tests pass, and each feature above was seen working in the game
@@ -106,7 +110,7 @@ puts programmable computers into Kerbal Space Program. How it works is not desig
 **The ship computer**
 
 - [ ] **B-043** **A computer in the ship**, with a CPU and a memory. The CPU sets how fast programs run, and the memory how large they may
-  be. Better computers can be bought
+  be. These are hard limits: a program that is too large does not load. Better computers can be bought
 - [ ] **B-040** **Combat programs to load:** the AI or the player writes rules, such as "below 30% shields, turn away and run", loads them
   into the computer, and the ship follows them at the game's full speed
 
@@ -156,9 +160,8 @@ The language model comes from outside the game, so we do not control it. What we
 
 The copilot flies a ship. This agent fills the universe. It has an MCP connection of its own, and the player does not talk to it like to the
 copilot (Chris, 2026-12-26). How it works is not designed yet.
+The first step is the mission agent in r2 (B-069).
 
-- [ ] **B-069** **A mission agent, the first step:** it makes missions that the player and the copilot can find, choose and fly. **Under review
-  for r2**
 - [ ] **B-070** **A storybook agent:** it makes stories, backstories, characters and other beings for the open star systems. The player can pick
   a genre. The agent checks what it makes against a knowledge base of its own before it goes into the game
 - [ ] **B-071** The engine agent can run in the cloud, where the player has no access to it
@@ -176,10 +179,10 @@ The programs and the computer that runs them are planned for r3 (sec. 4). These 
 
 | # | Idea | From |
 | --- | --- | --- |
-| **B-041** | **Sensors as limits:** delay, range and accuracy decide what a program knows, and better sensors improve them | Chris |
+| **B-041** | **Sensors as limits:** delay, range and accuracy decide what a program knows, and better sensors improve them. A sensor also shows how visible the player's own ship is to others | Chris |
 | **B-042** | The same sensor limits for the player's ship and the AI ships | Claude |
 | **B-044** | **Machine learning modules**, trained on simulated fights and installed like a program | Chris |
-| **B-045** | **Memory:** a ship's log, saved with the game, that a new session or another model can read | Chris |
+| **B-045** | **Memory:** a ship's log, saved with the game, that a new session or another model can read. Its space is limited, so the AI has to choose what to keep | Chris |
 | **B-046** | **The context window as part of the game:** a gauge shows how full it is. The game can only estimate it, from what it sends and receives | Chris |
 | **B-047** | **Different models as captains**, with their results recorded: missions, money, fights | Chris |
 | **B-048** | **AI against AI**, with rankings | Chris |
@@ -194,13 +197,14 @@ Pioneer is a game for one player. Its wiki says that ["actual multiplayer won't 
 | **B-050** | A shared market, messages and rankings between separate games | Claude |
 | **B-051** | Fights between two players in real time. By far the most work of these three | Claude |
 | **B-055** | **Multiplayer**, most likely around r10. Time warp has to be worked out between the players, as LunaMultiplayer does for Kerbal Space Program | Chris |
-| **B-056** | **Warping distance in place of time:** ships cross a star system with a fast drive, so that nobody has to speed up the clock that all players share. This is Claude's reading of Chris's words "warp distance travel over time warp" | Chris |
+| **B-056** | **A fast drive between planets in place of time warp:** ships cross distance quickly, so that nobody has to speed up the clock that all players share | Chris |
 
 ### 6.3 The copilot and the project
 
 | # | Idea | From |
 | --- | --- | --- |
 | **B-052** | More facts about planets and star systems, and screenshots, for the AI | Claude |
+| **B-073** | **A star atlas** that records who found each place first | Claude |
 | **B-057** | The AI knows the law, its fines and its reputation, and hears the messages of stations | Claude |
 | **B-058** | The AI buys equipment and ships, after the player's yes | Claude |
 | **B-059** | The AI hires and manages a crew, after the player's yes | Claude |
@@ -212,6 +216,7 @@ Pioneer is a game for one player. Its wiki says that ["actual multiplayer won't 
 
 | When | What |
 | --- | --- |
+| 2026-12-26 | The mission agent (B-069) is the last item of r2. Five ideas join the list: B-073 is new, and B-041, B-043, B-045 and B-056 say more (Chris). |
 | 2026-12-26 | B-065 to B-068: what is written, and what is still to be tried. |
 | 2026-12-26 | The chance of winning a fight: B-072 (Chris). |
 | 2026-12-26 | AI captains' knowledge and personalities, and the story engine: B-064 to B-071 (Chris). |
