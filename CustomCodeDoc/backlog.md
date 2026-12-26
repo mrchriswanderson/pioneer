@@ -134,7 +134,8 @@ puts programmable computers into Kerbal Space Program. How it works is not desig
 
 **Other stars**
 
-- [ ] **B-031** **Jumps to other stars**, with the route, the range and the reason when a jump is not possible
+- [ ] **B-031** **Jumps to other stars**, with the route, the range and the reason when a jump is not possible. **Written and tried** ([cs10](change-sets/cs10-star-jumps.md)), on a
+  branch of its own until r2 is published
 
 **The ship computer**
 

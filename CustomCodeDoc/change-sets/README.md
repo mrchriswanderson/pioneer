@@ -24,7 +24,7 @@ can undo a change without any error.
 | cs06 | The version on the screen | `COMMITTED` | [cs06-version-on-screen.md](cs06-version-on-screen.md) | B-074 |
 | cs07 | Missions with a story, and the agent that writes them | `LIVE-VERIFIED` | [cs07-story-missions.md](cs07-story-missions.md) | B-069 |
 | cs08 | Scanning ships, pilots with different skill, the chance of winning | `COMMITTED` | [cs08-scan-and-pilots.md](cs08-scan-and-pilots.md) | B-072, B-075, B-076 |
-| cs10 | The AI copilot jumps to other stars | `IN PROGRESS` | [cs10-star-jumps.md](cs10-star-jumps.md) | B-031 |
+| cs10 | The AI copilot jumps to other stars | `LIVE-VERIFIED` | [cs10-star-jumps.md](cs10-star-jumps.md) | B-031 |
 | cs09 | No crash when a beam laser outlives its ship | `COMMITTED` | [cs09-beam-crash.md](cs09-beam-crash.md) | B-081 |
 
 ## 1. Adding a change

@@ -14,7 +14,7 @@ metadata:
 | **Change set** | cs10 |
 | **Work item** | B-031 |
 | **Release** | r3. Kept apart from r2 |
-| **Status** | `IN PROGRESS` |
+| **Status** | `LIVE-VERIFIED` |
 | **Touches** | Only files of ours: new `data/modules/AIBridge/Stars.lua`; changed `data/modules/AIBridge/AIBridge.lua`, `copilot/src/server.ts` |
 | **Related** | [cs03](cs03-ai-bridge.md), [the captain's page about jumps](../../business-brain/work/star-jumps.md) |
 
@@ -60,6 +60,7 @@ In a hidden test copy, with a test client, 2026-12-26:
 | `stop`, and a look at the stars, in hyperspace | Refused, with the reason |
 | An unarmed ship with a full hold in a dangerous system, order `escape` | A pirate destroyed it |
 | A pirate placed beside the ship, order `jump` | Hit three times, it jumped to Tau Ceti and got away with 63% hull |
+| A separate Claude Code as captain Wren, told only "Find us one job that leads there, fly it, and tell me about the place" | It read the page about jumps, took a package to Epsilon Eridani, filled the drive, chose the order `jump`, delivered, was paid $340, and told about New Hope |
 
 **Not tested:** a start around two stars, a drive that breaks down, a route of three or more jumps.
 
