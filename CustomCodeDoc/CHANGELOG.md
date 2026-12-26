@@ -20,6 +20,14 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-26 -- The design for pirates, alliances and deception
+
+**Work item:** B-077, B-078, B-079
+**Status:** `COMMITTED`
+
+- Asked by Chris: "making friends and having a whole subsystem of pirate types and alliances that we need to look at".
+- [The draft](2026-12-26-pirates-alliances-and-deception.md). A document only: no code, and nothing was run in the game.
+
 ## 2026-12-26 -- The version is always on the screen
 
 **Work item:** B-074
