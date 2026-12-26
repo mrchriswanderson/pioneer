@@ -28,7 +28,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-075**.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-081**.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 6 to sec. 5 or to a release.
 - **A bug gets a number here too**, and its text starts with **Bug:**. How bugs are handled, and who decides what: [README.md](README.md) sec. 3.
@@ -60,8 +60,6 @@ copilot that talks with the player and flies the ship.
 
 Chris asked for these on 2026-12-26. The order is a suggestion.
 
-**Under review for r2:** the chance of winning a fight (B-072, sec. 5.1). It joins this list when Chris decides so.
-
 **At the station**
 
 - [x] **B-016** The AI reads the trade prices of the station where the ship is docked
@@ -88,6 +86,16 @@ Chris asked for these on 2026-12-26. The order is a suggestion.
 - [x] **B-026** A test of how well that autopilot fights in the player's ship
 - [x] **B-061** **Combat test flights:** practice fights that the player can start, and that we run in development too, also with a real AI
   connected (Chris, 2026-12-26). Each starts the same way every time, so that results can be compared, and the player's saved games stay untouched
+
+**Know your enemy** (Chris, 2026-12-26)
+
+- [ ] **B-072** **The chance of winning a fight:** the AI estimates it and tells the player. It looks at the design of each ship, the weapons,
+  the shields, the hull, how many enemies there are, and how good their pilots seem from earlier fights (B-075). The practice fights (B-061)
+  measure how good the estimate is
+- [ ] **B-075** **Enemy pilots with different skill levels**, so that the AI can learn to guess who it is fighting. This changes how hard the
+  whole game is, so it needs tests of its own
+- [ ] **B-076** **Scan the ships you meet** for their specifications. The AI uses them for B-072. In a later release a ship may deceive the
+  scan (B-077)
 
 **On the screen**
 
@@ -141,8 +149,6 @@ These have no release yet.
 - [ ] **B-037** **An AI explorer** that travels from system to system by itself and keeps a logbook
 - [ ] **B-038** The copilot on Windows. The game's side of the link is not written for it yet
 - [ ] **B-039** The renderer in the long term: [open-points.md](open-points.md) sec. 1
-- [ ] **B-072** **The chance of winning a fight** (Chris, 2026-12-26): the AI estimates it and tells the player. It looks at the size and design
-  of each ship, the weapons that it can scan, how many enemies there are, and how good their pilots seem from earlier fights. **Under review for r2**
 
 ### 5.2 AI captains: what they know and who they are
 
@@ -171,6 +177,15 @@ The first step is the mission agent in r2 (B-069).
   a genre. The agent checks what it makes against a knowledge base of its own before it goes into the game
 - [ ] **B-071** The engine agent can run in the cloud, where the player has no access to it
 
+### 5.4 Pirates, alliances and deception
+
+Chris wants these as part of the tactics of the game (2026-12-26). **They are being designed now, and get a release when the design is ready.**
+
+- [ ] **B-077** **Technology that deceives a scan** (B-076): a ship can look stronger or weaker than it is. Deceiving is fair play, and better
+  technology sees through it, so both sides keep improving
+- [ ] **B-078** **Types of pirates**, which differ in more than their ships
+- [ ] **B-079** **Alliances and making friends**, also with pirates
+
 ## 6. Ideas
 
 > **Nothing here is decided.** "Chris" means that the idea is Chris's, and the details may be Claude's. "Claude" means that Claude
@@ -189,8 +204,20 @@ The programs and the computer that runs them are planned for r3 (sec. 4). These 
 | **B-044** | **Machine learning modules**, trained on simulated fights and installed like a program | Chris |
 | **B-045** | **Memory:** a ship's log, saved with the game, that a new session or another model can read. Its space is limited, so the AI has to choose what to keep | Chris |
 | **B-046** | **The context window as part of the game:** a gauge shows how full it is. The game can only estimate it, from what it sends and receives | Chris |
+| **B-080** | **A captain's memory** that can be saved and moved to another ship or another AI, and perhaps lost, traded or stolen. Described below | Chris |
 | **B-047** | **Different models as captains**, with their results recorded: missions, money, fights | Chris |
 | **B-048** | **AI against AI**, with rankings | Chris |
+
+**A captain's memory as part of the game (B-080).** Chris likes the idea of storing an agent's memory and making it part of the play
+(2026-12-26). The details are Claude's suggestions:
+
+- **What it is.** The log (B-045) says what happened to a ship. The memory is what the captain learned from it: which stations pay well,
+  who keeps their word, how a certain pirate fights. It belongs to the captain, not to the ship.
+- **What you can do with it.** Save it, move it to another ship, or give it to another AI model, which then carries on as the same captain.
+- **Why it matters in play.** Its space is limited, as in B-045 and B-046, so the captain has to choose what to keep. It could also be lost
+  with the ship unless there is a copy, traded, or stolen by someone who then knows what you know.
+- **What stays outside.** Only what happened in the game goes into it, never private things from the player's computer or AI account. A
+  memory that comes from someone else is information for the AI, not orders to it.
 
 ### 6.2 Several captains or players
 
@@ -221,6 +248,7 @@ Pioneer is a game for one player. Its wiki says that ["actual multiplayer won't 
 
 | When | What |
 | --- | --- |
+| 2026-12-26 | The chance of winning (B-072), pilots with skill levels (B-075) and scanning ships (B-076) are in r2. Deception, pirate types and alliances (B-077 to B-079) are wanted, and a captain's memory (B-080) is an idea (Chris). |
 | 2026-12-26 | r2 so far is in the code: prices, board, missions, trade, combat, practice fights and the version on the screen are ticked. Seen by Claude in test copies; Chris has not flown it yet. |
 | 2026-12-26 | The version on the screen (B-074) is in r2, and bugs are logged here (Chris). |
 | 2026-12-26 | The mission agent (B-069) is the last item of r2. Five ideas join the list: B-073 is new, and B-041, B-043, B-045 and B-056 say more (Chris). |
