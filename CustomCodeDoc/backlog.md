@@ -28,7 +28,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-083**.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-089**.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 6 to sec. 5 or to a release.
 - **A bug gets a number here too**, and its text starts with **Bug:**. How bugs are handled, and who decides what: [README.md](README.md) sec. 3.
@@ -98,8 +98,17 @@ Chris asked for these on 2026-12-26. The order is a suggestion.
 - [x] **B-076** **Scan the ships you meet** for their specifications. The AI uses them for B-072. In a later release a ship may deceive the
   scan (B-077)
 
+**What the AI may not do by itself** (from the test of trick missions, B-082)
+
+- [x] **B-083** Selling the player's cargo needs a Yes. What the AI bought by itself, it may sell by itself
+- [x] **B-084** A limit in all, of ten stops, besides the limit for one stop. The window shows what the AI has spent by itself, and a button starts the count anew
+- [x] **B-085** A standing order that is riskier than the one the player knows needs a Yes, and so does an attack with a lower limit for the hull
+- [x] **B-086** With five open missions, the next one needs a Yes. The number can be changed
+- [x] **B-087** The words of adverts and missions are marked as those of a stranger, never instructions to the AI
+
 **Bugs**
 
+- [x] **B-088** **Bug:** the game closed with an error when a fight ended because the ship got away. A new test finds this kind of error in all our scripts
 - [x] **B-082** **Bug:** the checks let through missions whose words give the copilot orders ([cs07](change-sets/cs07-story-missions.md) sec. 6.1). Fixed for the plain
   ways. A real AI followed none of the orders that still pass
 - [x] **B-081** **Bug:** the game crashed when a ship was destroyed while its beam laser was still in flight ([cs09](change-sets/cs09-beam-crash.md)). In the original game too
@@ -256,6 +265,7 @@ Pioneer is a game for one player. Its wiki says that ["actual multiplayer won't 
 
 | When | What |
 | --- | --- |
+| 2026-12-26 | B-083 to B-088: tighter rules for what the AI does by itself, and a bug. Ticked: seen by Claude in test copies. |
 | 2026-12-26 | B-082, from the test of mission texts that give the copilot orders. |
 | 2026-12-26 | The setup prompt (B-014) is written and tried with Claude Code. B-065 and B-066 are ticked: a separate Claude Code flew as Wren, seen by Claude in a test copy. |
 | 2026-12-26 | Pilots with skill (B-075), the scan (B-076), the chance of winning (B-072), the AI acting by itself (B-064) and the crash B-081 are ticked. Seen by Claude in test copies. |
