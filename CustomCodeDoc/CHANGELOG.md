@@ -20,6 +20,27 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-25 -- The unit tests no longer hang, and there is a test suite
+
+**Work item:** none yet
+**Status:** `COMMITTED`
+
+- Asked by Chris: "fix the separate change", the unit tests that sometimes hang, and "we should have a test suite to run".
+- [cs04](change-sets/cs04-task-graph-waiting.md): a thread that waits for tasks is always woken when they finish.
+- [cs05](change-sets/cs05-test-suite.md) and [test-mac.sh](../CustomCodeBuildScripts/test-mac.sh): one command builds the game and runs all
+  tests, each with a time limit: [testing.md](testing.md).
+- Tests: the unit tests ran 60 times without a hang, and the test that used to hang 200 times. `test-mac.sh` gives 0 FAIL, 4 PASS
+  on the Mac. Linux and Windows were not tried.
+
+| File | What changed |
+| --- | --- |
+| `src/core/TaskGraph.cpp`, `src/core/TaskGraph.h` | Waiting threads use `WakeAllSignal`; a finished task set is read safely on ARM |
+| `src/core/WakeAllSignal.h` | New: wakes every waiting thread |
+| `src/Pi.cpp` | `HiddenWindow=1` starts the game without showing its window |
+| `src/test/TestTaskGraphWaiting.cpp`, `src/test/TestRendererGL.cpp` | New tests |
+| `CustomCodeBuildScripts/test-mac.sh`, `CustomCodeBuildScripts/tests/` | New: the runner and its four tests |
+| `CustomCodeBuildScripts/verify-fork.sh` | Guards for cs04 and cs05, and `wiki/` needs no change set |
+
 ## 2026-12-25 -- A Mac app, and a release of it
 
 **Work item:** none yet

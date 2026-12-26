@@ -29,6 +29,7 @@ the `CustomCode*` folders. **What this is not:** upstream's documentation. That 
 | To... | Open |
 | --- | --- |
 | Compile the game on a Mac | [mac-build.md](mac-build.md) |
+| Run the tests, or add one | [testing.md](testing.md) |
 | Take a new upstream version, or see what upstream did | [upstream-merge-and-review.md](upstream-merge-and-review.md) |
 | Change one of upstream's files, or see what we changed | [change-sets/README.md](change-sets/README.md) |
 | See our history | [CHANGELOG.md](CHANGELOG.md) |

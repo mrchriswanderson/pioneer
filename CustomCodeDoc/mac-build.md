@@ -38,8 +38,10 @@ build/unittest
 build/pioneer -v
 ```
 
-Expected: `Status: SUCCESS!` with 9 test cases, and `pioneer 20260907-dev`. Then start the game from the repository root:
+Expected: `Status: SUCCESS!` with 11 test cases, and `pioneer 20260907-dev`. Then start the game from the repository root:
 `build/pioneer`. Run one copy at a time: a second one warns that the headtracking port 4242 is in use.
+
+All tests with one command: [testing.md](testing.md).
 
 ## 4. The libraries
 

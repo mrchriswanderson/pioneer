@@ -3,8 +3,8 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/verify-fork.sh
-# Version: 1.0.1
-# Changed: 2026-12-25 06:05:02 PM PST
+# Version: 1.1.0
+# Changed: 2026-12-25 06:47:21 PM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   Is this fork still in order? Run it before every hand-off and during every upstream merge.
@@ -117,7 +117,7 @@ check_changes() {
     else
       report PASS "$file is in a change set"
     fi
-  done < <(git -c core.quotePath=false diff --name-only --no-renames "$UPSTREAM_NOW" -- . ':(exclude)CustomCode*')
+  done < <(git -c core.quotePath=false diff --name-only --no-renames "$UPSTREAM_NOW" -- . ':(exclude)CustomCode*' ':(exclude)wiki')
   report INFO "upstream files we changed: $count"
 }
 
@@ -136,6 +136,12 @@ check_guards() {
   g "cs02 the depth is added to the shaders" 3 'FORK: cs02' src/graphics/opengl/Program.cpp
   g "cs02 PI_FRAGMENT_Z" 2 'define PI_FRAGMENT_Z' data/shaders/opengl/attributes.glsl
   g "cs02 ground shadow uses it" 1 'shadowZ = PI_FRAGMENT_Z' data/shaders/opengl/ground_shadow.frag
+  g "cs04 waiting threads use WakeAllSignal" 2 'm_finishedTasksSignal.Wait(seen)' src/core/TaskGraph.cpp
+  g "cs04 a finished task wakes all of them" 1 'm_finishedTasksSignal.NotifyAll()' src/core/TaskGraph.cpp
+  g "cs04 markers in TaskGraph.cpp" 3 'FORK: cs04' src/core/TaskGraph.cpp
+  g "cs04 markers in TaskGraph.h" 2 'FORK: cs04' src/core/TaskGraph.h
+  g "cs04 a finished set is read with acquire" 1 'm_dependants.load(std::memory_order_acquire) == 0' src/core/TaskGraph.h
+  g "cs05 the hidden window" 1 'config->Int("HiddenWindow", 0) != 0' src/Pi.cpp
 }
 
 # Function check_ascii - Check that our own files are ASCII
@@ -169,4 +175,6 @@ echo "Total: $FAILS FAIL, $WARNS WARN"
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # 2026-12-24 - 1.0.0: First version, after the script of another of our forks.
 # 2026-12-25 - 1.0.1: For Pioneer: origin is on GitHub, our branch is master, guards for cs01 and cs02.
+# 2026-12-25 - 1.0.2: wiki/ is a folder of ours, so it needs no change set.
+# 2026-12-25 - 1.1.0: Guards for cs04 and cs05.
 #-------------------------------------------------------------------------------------/

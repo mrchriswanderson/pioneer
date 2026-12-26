@@ -1,0 +1,63 @@
+---
+name: testing
+description: How to run all tests on a Mac with one command, what each one checks, and how to add one.
+metadata:
+  status: draft -- for Chris to review
+  owner: Chris
+  written: 2026-12-25
+---
+
+# The test suite
+
+**What this is.** One command that builds the game on a Mac and runs all tests. **What this is not:** a replacement for playing. A green
+run does not say that the game looks right.
+
+## 1. Run it
+
+```bash
+CustomCodeBuildScripts/test-mac.sh
+```
+
+Expected at the end: `Total: 0 FAIL, 4 PASS`. The tests take under a minute; the first build takes a few minutes. For one test,
+name it: `CustomCodeBuildScripts/test-mac.sh --no-build renderer`.
+
+| Test | Checks | Limit |
+| --- | --- | --- |
+| `unit` | The unit tests in `src/test/`, ten times, because an error between threads shows only now and then | 60 s |
+| `renderer` | Near objects cover far objects, drawn by the Mac's graphics driver | 30 s |
+| `game` | The game starts at Cydonia, runs ten seconds and quits, without an unknown error | 90 s |
+| `fork` | Our changes to upstream's files are all there: `verify-fork.sh` | 30 s |
+
+- **A test that hangs is stopped at its limit and fails.** So is everything it started.
+- **Your own game is safe.** Each test has an empty home folder, so it never sees your settings or saved games. It does not close a
+  game that is open.
+- **No window opens**, except when the game cannot start at all: then its own error message can appear until the limit.
+
+## 2. Add a test
+
+- **C++:** add a file `src/test/Test<Name>.cpp`. The next build finds it, and `unit` runs it. Name the file in its change set.
+- **Anything else:** add `CustomCodeBuildScripts/tests/<name>.sh`. Copy a short one, such as `tests/renderer.sh`. It must:
+  1. have the line `#   Limit: <number> seconds` in its `Notes:`, and be executable;
+  2. end with status 0 only when it passed;
+  3. use `$ROOT` for the repository, and `$HOME`, an empty folder of its own, for files;
+  4. start the game with `HiddenWindow=1`, as `tests/game.sh` does;
+  5. not need another test: all of them run at the same time.
+
+## 3. When a test fails
+
+The end of its output is shown, and all of it is in `build/test-logs/<test>.log`.
+
+## 4. The runner itself
+
+Tried on 2026-12-25 with stand-ins:
+
+- **The runner:** a test that passes, one that fails, and one that hangs with a second program in the background. The hanging one was
+  stopped at its limit, and nothing was left running.
+- **`tests/game.sh`:** a game that stops while loading, crashes later, ends with an error status, or reports an unknown OpenGL
+  error or a shader error. Each one failed, and a good one passed.
+
+## History
+
+| When | What |
+| --- | --- |
+| 2026-12-25 | First version. |

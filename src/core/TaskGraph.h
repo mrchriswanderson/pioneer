@@ -8,6 +8,7 @@
 #include <vector>
 
 #include "core/Semaphore.h"
+#include "core/WakeAllSignal.h"
 
 struct TaskRange {
 	uint32_t begin;
@@ -30,7 +31,9 @@ public:
 
 	std::atomic<uint32_t> m_dependants;
 
-	bool IsComplete() { return m_dependants.load(std::memory_order_relaxed) == 0; }
+	// FORK: cs04 -- CustomCodeDoc/change-sets/cs04-task-graph-waiting.md
+	// Acquire, so that a thread that sees the set complete also sees what its tasks wrote.
+	bool IsComplete() { return m_dependants.load(std::memory_order_acquire) == 0; }
 };
 
 // A Task is the building block of the TaskGraph system.
@@ -196,8 +199,6 @@ private:
 	void WakeForNewTasks();
 	void WakeForFinishedTasks();
 
-	void WaitForFinishedTask();
-
 	std::vector<ThreadData *> m_threads;
 
 	// queue for short-lived high-priority tasks
@@ -217,5 +218,7 @@ private:
 	std::atomic<uint32_t> m_numAliveThreads;
 
 	Semaphore m_newTasksSemaphore;
-	Semaphore m_finishedTasksSemaphore;
+	// FORK: cs04 -- CustomCodeDoc/change-sets/cs04-task-graph-waiting.md
+	// Not a Semaphore: any thread can wait in WaitForTaskSet, and each must see every finished task.
+	WakeAllSignal m_finishedTasksSignal;
 };
