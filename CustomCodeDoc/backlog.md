@@ -66,17 +66,17 @@ Chris asked for these on 2026-12-26. The order is a suggestion.
 - [x] **B-017** The AI reads the Bulletin Board
 - [x] **B-018** The AI reads the details of a mission, such as destination, pay and deadline
 - [x] **B-019** The AI suggests a mission, and the player says yes before it is accepted
-- [ ] **B-063** The AI reads the station's equipment shop: what is on sale, the price, and whether it fits the ship (Chris, 2026-12-26). It can
+- [x] **B-063** The AI reads the station's equipment shop: what is on sale, the price, and whether it fits the ship (Chris, 2026-12-26). It can
   then suggest a purchase, such as a radar, without which the ship gives no warning of an attack
 
 **Everyday jobs by prompt**
 
-- [ ] **B-020** **Ship care at docking** (Chris, 2026-12-26): one request while docked refuels the ship, repairs the hull, and takes care of the
+- [x] **B-020** **Ship care at docking** (Chris, 2026-12-26): one request while docked refuels the ship, repairs the hull, and takes care of the
   hyperdrive's fuel and service and of unpaid fines. The player says yes before money is spent
-- [ ] **B-062** **A check before launch** (Chris, 2026-12-26): enough fuel for the trip, the hull, unpaid fines, the mission's cargo on board, and
+- [x] **B-062** **A check before launch** (Chris, 2026-12-26): enough fuel for the trip, the hull, unpaid fines, the mission's cargo on board, and
   whether the deadline can be met
 - [x] **B-021** Buy and sell goods. The player says yes before money is spent
-- [ ] **B-022** Fly a mission from accepting it to being paid, from one prompt
+- [x] **B-022** Fly a mission from accepting it to being paid, from one prompt
 
 **Combat, with the game's own combat autopilot that its pirates use**
 
@@ -179,7 +179,8 @@ The first step is the mission agent in r2 (B-069).
 
 ### 5.4 Pirates, alliances and deception
 
-Chris wants these as part of the tactics of the game (2026-12-26). **They are being designed now, and get a release when the design is ready.**
+Chris wants these as part of the tactics of the game (2026-12-26). **The design is a draft:**
+[2026-12-26-pirates-alliances-and-deception.md](2026-12-26-pirates-alliances-and-deception.md). It suggests a small first piece for r2, and Chris chooses the releases.
 
 - [ ] **B-077** **Technology that deceives a scan** (B-076): a ship can look stronger or weaker than it is. Deceiving is fair play, and better
   technology sees through it, so both sides keep improving
@@ -248,6 +249,8 @@ Pioneer is a game for one player. Its wiki says that ["actual multiplayer won't 
 
 | When | What |
 | --- | --- |
+| 2026-12-26 | Ship care, the check before launch, the equipment shop and a whole mission from one prompt are ticked. Seen by Claude in test copies. |
+| 2026-12-26 | B-077 to B-079 have a design, as a draft. No release is chosen yet. |
 | 2026-12-26 | The chance of winning (B-072), pilots with skill levels (B-075) and scanning ships (B-076) are in r2. Deception, pirate types and alliances (B-077 to B-079) are wanted, and a captain's memory (B-080) is an idea (Chris). |
 | 2026-12-26 | r2 so far is in the code: prices, board, missions, trade, combat, practice fights and the version on the screen are ticked. Seen by Claude in test copies; Chris has not flown it yet. |
 | 2026-12-26 | The version on the screen (B-074) is in r2, and bugs are logged here (Chris). |

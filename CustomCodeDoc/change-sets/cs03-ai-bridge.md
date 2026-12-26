@@ -43,8 +43,9 @@ that exchanged two files with the MCP server. A mod cannot open a port, so this 
 | --- | --- | --- |
 | `status` | `all` | Ship, place, controls, time, program. With `all`: also places, ships within 100 km, cargo |
 | `nearby` | `name`, `kind`, `limit` | Places in this system, with handles |
-| `station` | `show`, `ad`, `name` | `prices`, `board` or `missions`. It only reads. From r2 |
-| `deal` | `action`, `ad`, `name`, `amount` | Asks the player: `refuel`, `refuel_hyperdrive`, `repair`, `pay_fine`, `buy`, `sell`, `accept_mission`. `cancel` takes the question back. From r2 |
+| `station` | `show`, `ad`, `name` | `prices`, `board`, `missions` or `equipment`. It only reads. From r2 |
+| `deal` | `action`, `ad`, `name`, `amount` | Asks the player: `refuel`, `refuel_hyperdrive`, `repair`, `pay_fine`, `buy`, `sell`, `accept_mission`, `buy_equipment`, `service_hyperdrive`, and `take_care`: one question for all that the ship needs. `cancel` takes the question back. From r2 |
+| `check` | `target` | Before a launch: what stops the ship or spoils the trip, and about how long it takes. It only reads. From r2 |
 | `load_cargo` | | Takes the waiting cargo of an accepted mission on board. From r2 |
 | `fight` | `action`, `target`, `run_below_hull`, `if_attacked` | `attack`, `escape` or `standing_order`. From r2 |
 | `practice` | `scenario` | Starts a practice fight, only in a practice game. From r2 |
@@ -125,6 +126,12 @@ switches it back. No enemy of the game fires missiles by itself, so the practice
 - **r2, practice with a real AI** (Claude, through the MCP server, 2026-12-26), all shields full: it beat the strong pirate in 94 s with no hull
   damage, by an order to run below 60%. Against three it ran at 69% with two destroyed, let the shields recover, then turned back by its own
   decision and destroyed the third. 58% of the hull was left after 599 s. The missile fight was not flown by a real AI.
+- **r2, ship care:** fuel, fine, repair and hyperdrive fuel in one question of $1,385.17, all done and paid. With too little money the repair was
+  left out, and the question said so. The hyperdrive service was offered only when the last one was over a year ago (its date was faked).
+- **r2, a whole mission by a real AI** (Claude, through the MCP server): accepted, flown to the Moon, cargo on board, refuelled, back to Mars
+  High, paid $225. The check said 1.57 days and 59% fuel for the way there; it took 1.67 days and 64%.
+- **r2, practice with a real AI, the other two fights:** the weak pirate was beaten in 79 s with 100% hull. From the pirate with missiles the ship ran
+  at 47% hull and got away; it did not win.
 - **Not tested:** Linux, Codex. Windows has no bridge yet.
 
 ## History

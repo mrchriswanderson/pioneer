@@ -188,8 +188,8 @@ local onChat = function(form, ref, option)
 	elseif option == 4 then
 		form:SetMessage(l.NO_DANGER)
 	elseif option == 3 then
+		ads[ref] = nil -- first: the copilot's way removes the advert at once, and onDelete would say that nobody took it
 		form:RemoveAdvertOnClose()
-		ads[ref] = nil
 		-- all of the text goes along, so that the mission still works when its file is changed or gone
 		local mission = Mission.New {
 			type = 'Errand', client = ad.client, title = ad.title, request = ad.request, late = ad.late, by = ad.by,

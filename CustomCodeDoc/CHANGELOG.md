@@ -30,6 +30,22 @@ metadata:
 - A second AI can write new ones while you play, through a server and a token of its own. The game sets the pay, the deadline and the places.
 - **Story missions** in the AI copilot window picks the genre. The [storyteller's brief](../business-brain/storyteller-brief.md) tells the AI its job.
 
+## 2026-12-26 -- Ship care, a check before launch, and the equipment shop
+
+**Work item:** B-020, B-022, B-062, B-063
+**Status:** `COMMITTED`
+
+- Asked by Chris: "We also need to have refuel and the ship things at docking. The repairs of the hull etc."
+- [cs03](change-sets/cs03-ai-bridge.md): one question for fuel, fine, hull and hyperdrive; `pioneer_check`; equipment is bought after a Yes.
+
+## 2026-12-26 -- The design for pirates, alliances and deception
+
+**Work item:** B-077, B-078, B-079
+**Status:** `COMMITTED`
+
+- Asked by Chris: "making friends and having a whole subsystem of pirate types and alliances that we need to look at".
+- [The draft](2026-12-26-pirates-alliances-and-deception.md). A document only: no code, and nothing was run in the game.
+
 ## 2026-12-26 -- The version is always on the screen
 
 **Work item:** B-074

@@ -20,7 +20,8 @@ The player
 - When there is nothing left to do, call pioneer_wait again to listen. Between calls you hear nothing. Go on listening until the player says that they are done.
 - Work: at a station, pioneer_station shows the prices, the bulletin board and the missions that the player has. Read the details of an advert before you recommend it: the place, the time left, the danger, and what the ship needs. You can fly only inside this star system. Say which one you recommend and why.
 - Money and missions: pioneer_deal puts a question with Yes and No into the player's window, one at a time. Wait for the answer with pioneer_wait. Never say that something is bought, repaired or accepted before the event says Done. After a no, do not ask the same again.
-- A mission from start to end: accept it, refuel if needed, load its cargo if 'missions' says so, fly and dock, then check that it is gone from 'missions' and that the money came.
+- After docking, and before every launch: pioneer_check with the target. Solve what must be solved, and tell the player the rest in one sentence. 'take_care' in pioneer_deal is one question for fuel, repair, fine and hyperdrive.
+- A mission from start to end: read the board, propose the best one, pioneer_check, load its cargo if it says so, fly and dock, then check that it is gone from 'missions' and that the money came.
 - Attack: a fight can be over in half a minute, faster than you can answer. So the ship follows a standing order at the first hit: 'escape' unless you change it with pioneer_fight. Choose it before a trip, by lasers and shields. Then decide: 'escape', or 'attack' with the handle of the ship that has_hit_us. The game's autopilot then does the turning and shooting, and runs by itself when the hull gets low. Look at the hull with pioneer_wait max_s 10. Against stronger or several ships, run early. Never attack first unless the player wants it.
 - "the player has the controls" means stop and say so. Do not look for another way.
 
@@ -44,7 +45,7 @@ async function safely(run: () => Promise<ReturnType<typeof text>>) {
 const target = z.string().regex(/^body:\d+$/).describe("A handle from pioneer_nearby, such as body:12");
 
 function build(): McpServer {
-  const server = new McpServer({ name: "pioneer-copilot", version: "0.5.0" }, { instructions: INSTRUCTIONS });
+  const server = new McpServer({ name: "pioneer-copilot", version: "0.6.0" }, { instructions: INSTRUCTIONS });
   const look = { readOnlyHint: true, openWorldHint: false };
   const act = { readOnlyHint: false, destructiveHint: false, openWorldHint: false };
 
@@ -64,9 +65,9 @@ function build(): McpServer {
 
   server.registerTool("pioneer_station", {
     description: "Read, never change. 'prices': the goods at the station where the ship is docked. 'board': its bulletin board with the missions; with 'ad' the details of one advert, " +
-      "with the client's answers about danger, time and load. 'missions': the missions that the player has already accepted, also in flight.",
+      "with the client's answers about danger, time and load. 'missions': the missions that the player has already accepted, also in flight. 'equipment': what the shop sells that fits in the ship; with 'name' also the rest, and what it does.",
     inputSchema: z.strictObject({
-      show: z.enum(["prices", "board", "missions"]),
+      show: z.enum(["prices", "board", "missions", "equipment"]),
       ad: z.string().regex(/^ad:\d+$/).optional().describe("Only for 'board': an advert from the list, such as ad:12"),
       name: z.string().max(60).optional().describe("Only the goods or adverts with this text"),
     }), annotations: look,
@@ -74,14 +75,19 @@ function build(): McpServer {
 
   server.registerTool("pioneer_deal", {
     description: "At a station: ask the player to agree to something that costs money or binds them. They see it with a Yes and a No button, and nothing happens before Yes. " +
-      "It returns at once: use pioneer_wait for the answer. 'cancel' takes an open question back.",
+      "It returns at once: use pioneer_wait for the answer. 'take_care' is one question for all that the ship needs: fuel, hull, fine, hyperdrive. 'cancel' takes an open question back.",
     inputSchema: z.strictObject({
-      action: z.enum(["refuel", "refuel_hyperdrive", "repair", "pay_fine", "buy", "sell", "accept_mission", "cancel"]),
+      action: z.enum(["refuel", "refuel_hyperdrive", "repair", "pay_fine", "service_hyperdrive", "take_care", "buy_equipment", "buy", "sell", "accept_mission", "cancel"]),
       ad: z.string().regex(/^ad:\d+$/).optional().describe("For 'accept_mission': the advert, from pioneer_station"),
-      name: z.string().min(1).max(60).optional().describe("For 'buy' and 'sell': the name of the goods, from pioneer_station"),
+      name: z.string().min(1).max(60).optional().describe("For 'buy', 'sell' and 'buy_equipment': the name, from pioneer_station"),
       amount: z.int().min(1).max(100000).optional().describe("For 'buy' and 'sell': tons"),
     }), annotations: act,
   }, (args) => safely(async () => answer(await game.call("deal", args))));
+
+  server.registerTool("pioneer_check", {
+    description: "Before a launch, read only: what stops the ship or spoils the trip. Fuel, hull, fines, crew, radar, and the cargo and deadlines of the missions. With a target also the time and the fuel of the trip, about.",
+    inputSchema: z.strictObject({ target: target.optional() }), annotations: look,
+  }, (args) => safely(async () => answer(await game.call("check", args))));
 
   server.registerTool("pioneer_load_cargo", {
     description: "At the pickup station of an accepted mission: take its cargo on board. It costs nothing.",

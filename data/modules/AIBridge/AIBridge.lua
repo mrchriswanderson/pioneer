@@ -12,6 +12,7 @@ local Character = require 'Character'
 local Commodities = require 'Commodities'
 local Economy = require 'Economy'
 local Engine = require 'Engine'
+local Equipment = require 'Equipment'
 local Event = require 'Event'
 local Format = require 'Format'
 local Game = require 'Game'
@@ -483,7 +484,12 @@ local function loadCargo()
 			end
 		end
 	end
-	if loaded == 0 then error('no accepted mission has cargo waiting at this station. Nothing was done.', 0) end
+	if loaded == 0 then
+		for _, m in pairs(Character.persistent.player.missions) do
+			if m.cargo_picked_up then error('the cargo of the mission is already on board. Nothing was done.', 0) end
+		end
+		error('no accepted mission has cargo waiting at this station. Nothing was done.', 0)
+	end
 	return { missions_loaded = loaded, cargo = cargo() }
 end
 
@@ -508,13 +514,16 @@ local function findGoods(name)
 end
 
 -- How much fuel can be bought: what fits, what the station has, what the player can pay
-local function fuelDeal(station, fuel, room, label, put)
-	local price, stock = station:GetCommodityPrice(fuel), station:GetCommodityStock(fuel)
+-- 'plan' is what other parts of the same offer leave over: money, and fuel that they have already taken
+local function fuelDeal(station, fuel, room, label, put, plan)
+	local purse, taken = plan and plan.money or PlayerState.GetMoney(), plan and plan.taken[fuel] or 0
+	local price, stock = station:GetCommodityPrice(fuel), station:GetCommodityStock(fuel) - math.ceil(taken)
 	local mass = math.min(room, stock)
-	if price > 0 then mass = math.min(mass, PlayerState.GetMoney() / price) end
+	if price > 0 then mass = math.min(mass, math.max(0, purse) / price) end
 	if room < 0.005 then error('the ' .. label .. ' is full. Nothing was done.', 0) end
 	if mass < 0.005 then error(stock <= 0 and 'the station has no fuel of that kind. Nothing was done.' or 'the player has no money for fuel. Nothing was done.', 0) end
 	local part = mass < room - 0.005 and ' (not full: ' .. (stock < room and 'the station has no more' or 'no money for more') .. ')' or ''
+	if plan then plan.taken[fuel] = taken + mass end
 	return { cost = price * mass, text = string.format('Buy %.1f t of fuel for the %s%s', mass, label, part), run = function()
 		PlayerState.AddMoney(-price * mass)
 		station:AddCommodityStock(fuel, -math.ceil(mass))
@@ -522,23 +531,68 @@ local function fuelDeal(station, fuel, room, label, put)
 	end }
 end
 
+-- The mechanic's advert, read as the player would read it: what a service costs, and whether the last one is over a year old
+local function driveService(station)
+	if not Game.player:GetInstalledHyperdrive() then error('this ship has no hyperdrive. Nothing was done.', 0) end
+	for ref, ad in pairs(SpaceStation.adverts[station] or {}) do
+		if ad.icon == 'breakdown_servicing' and SpaceStation.lockedAdvert ~= ref then
+			local form, heard = listener()
+			if pcall(ad.onChat, form, ref, 0) and heard.message then
+				local price, year
+				-- the price is a multiple of 5, and it is only in the text
+				for n = 5, 5000, 5 do
+					if heard.message:find(Format.Money(n), 1, true) then price = n; break end
+				end
+				for y in heard.message:gmatch('%f[%d](%d%d%d%d)%f[%D]') do if tonumber(y) >= 3000 then year = tonumber(y) end end
+				if price then
+					return { price = price, due = year ~= nil and (Game.GetDateTime()) > year, run = function()
+						local before = PlayerState.GetMoney()
+						ad.onChat(form, ref, 1)
+						if PlayerState.GetMoney() >= before then error('the mechanic did not do the service', 0) end
+					end }
+				end
+			end
+		end
+	end
+	error('no mechanic at this station offers a service now. Nothing was done.', 0)
+end
+
+-- What the shop has, made to fit this ship as the game's own shop does it (equipment-outfitter.lua, ship-equipment.lua)
+local function shopItem(station, proto)
+	if not proto.purchasable or not station:GetEquipmentStock(proto) then return nil end
+	local set = Game.player:GetComponent('EquipSet')
+	local equip = proto
+	if proto.SpecializeForShip then equip = proto:Instance(); equip:SpecializeForShip(set.config) end
+	local slot = equip.slot and set:GetFreeSlotForEquip(equip) or nil
+	if slot and slot.count then
+		if equip:isProto() then equip = equip:Instance() end
+		equip:SetCount(slot.count)
+		if not set:CanInstallInSlot(slot, equip) then slot = nil end
+	end
+	local why
+	if equip.slot then
+		if not slot then why = set:HasCompatibleSlotForEquipment(equip) and 'its places are taken, or there is no room' or 'this ship has no place for it' end
+	elseif not set:CanInstallLoose(equip) then why = 'no room' end
+	return { equip = equip, slot = slot, price = rawget(equip, 'price') or station:GetEquipmentPrice(proto), stock = station:GetEquipmentStock(proto), why = why }
+end
+
 -- Each returns what it costs (less than 0: the player gets money), a text for the player, and the deed itself. It is asked
 -- again after the Yes, so an old offer can never use an old price.
 local deals = {
-	refuel = function(station)
+	refuel = function(station, a)
 		local P = Game.player
 		local tank = ShipDef[P.shipId].fuelTankMass
 		return fuelDeal(station, Commodities.hydrogen, tank * (100 - P.fuel) / 100, 'main tank', function(mass)
 			P:SetFuelPercent(math.min(100, P.fuel + mass * 100 / tank))
-		end)
+		end, a.plan)
 	end,
 
-	refuel_hyperdrive = function(station)
+	refuel_hyperdrive = function(station, a)
 		local drive = Game.player:GetInstalledHyperdrive()
 		if not drive then error('this ship has no hyperdrive. Nothing was done.', 0) end
 		return fuelDeal(station, drive.fuel or Commodities.hydrogen, drive:GetMaxFuel() - drive.storedFuel, 'hyperdrive', function(mass)
 			drive:SetFuel(Game.player, drive.storedFuel + mass)
-		end)
+		end, a.plan)
 	end,
 
 	repair = function()
@@ -558,6 +612,36 @@ local deals = {
 		return { cost = fine, text = 'Pay the fine', run = function()
 			PlayerState.AddMoney(-fine)
 			PlayerState.ClearCrimeFine()
+		end }
+	end,
+
+	service_hyperdrive = function(station)
+		local service = driveService(station)
+		return { cost = service.price, text = 'Service the hyperdrive', run = service.run }
+	end,
+
+	buy_equipment = function(station, a)
+		local want, found, exact = a.name:lower(), {}, nil
+		for _, proto in pairs(Equipment.new) do
+			local label = proto:GetName():lower()
+			local item = label:find(want, 1, true) and shopItem(station, proto)
+			if item then
+				found[#found + 1] = item
+				if label == want and (not exact or exact.why) then exact = item end
+			end
+		end
+		local item = exact or #found == 1 and found[1]
+		if not item then
+			error((#found == 0 and "this shop has no equipment named '" or "more than one has the name '") .. a.name .. "'. Use a full name from pioneer_station. Nothing was done.", 0)
+		end
+		if item.why then error(item.equip:GetName() .. ' cannot be installed: ' .. item.why .. '. Nothing was done.', 0) end
+		if item.stock < 1 then error('it is sold out here. Nothing was done.', 0) end
+		return { cost = item.price, text = 'Buy and install: ' .. item.equip:GetName(), run = function()
+			local equip = item.equip
+			if equip:isProto() then equip = equip:Instance() end
+			if not Game.player:GetComponent('EquipSet'):Install(equip, item.slot) then error('it could not be installed', 0) end
+			PlayerState.AddMoney(-item.price)
+			station:AddEquipmentStock(equip:GetPrototype(), -1)
 		end }
 	end,
 
@@ -613,6 +697,127 @@ local deals = {
 	end,
 }
 
+-- One question for everything the ship needs. What is left out for want of money is said in the question.
+local CARE = { 'refuel', 'pay_fine', 'repair', 'refuel_hyperdrive', 'service_hyperdrive' }
+deals.take_care = function(station)
+	local plan, parts, lines, left, cost = { money = PlayerState.GetMoney(), taken = {} }, {}, {}, {}, 0
+	for _, name in ipairs(CARE) do
+		-- a service is offered only when the last one is old
+		local ok, part = pcall(function()
+			if name == 'service_hyperdrive' and not driveService(station).due then return nil end
+			return deals[name](station, { plan = plan })
+		end)
+		if ok and part then
+			if part.cost > plan.money + 0.005 then
+				left[#left + 1] = part.text .. ' (' .. money(part.cost) .. ')'
+			else
+				plan.money, cost = plan.money - part.cost, cost + part.cost
+				parts[#parts + 1], lines[#lines + 1] = part, part.text .. ' ' .. money(part.cost)
+			end
+		end
+	end
+	if #parts == 0 then
+		error((#left > 0 and 'there is no money for: ' .. table.concat(left, '; ') or 'the ship needs nothing that this station can give') .. '. Nothing was done.', 0)
+	end
+	return { cost = cost, text = 'Take care of the ship: ' .. table.concat(lines, '; ') .. (#left > 0 and '. Not enough money for: ' .. table.concat(left, '; ') or ''), run = function()
+		local failed = {}
+		for n, part in ipairs(parts) do
+			local ok, why = pcall(part.run)
+			if not ok then failed[#failed + 1] = lines[n] .. ': ' .. tostring(why) end
+		end
+		return #failed > 0 and 'NOT done: ' .. table.concat(failed, '; ') or nil
+	end }
+end
+
+local function shop(a)
+	local station, out, want = dockedStation(), array(), a.name and a.name:lower()
+	for _, proto in pairs(Equipment.new) do
+		local item = (not want or proto:GetName():lower():find(want, 1, true)) and shopItem(station, proto)
+		if item and (item.why == nil or want) then
+			out[#out + 1] = {
+				name = item.equip:GetName(), price = round(item.price), stock = item.stock, mass_t = item.equip.mass,
+				cannot_be_installed = item.why, about = want and clean(item.equip:GetDescription()) or nil,
+			}
+		end
+	end
+	table.sort(out, function(x, y) return x.price < y.price end)
+	return { station = station.label, equipment = out, money = round(PlayerState.GetMoney()), no_radar = not hasRadar() or nil,
+		note = (want and '' or 'only what fits in this ship now. Search with a name for the rest, and for what a thing does. ')
+			.. (hasRadar() and '' or 'The ship has no radar, so it gives no warning of ships that come near: suggest one. ') .. 'pioneer_deal asks the player.' }
+end
+
+-- How long the autopilot needs, about: full thrust to the middle, then braking. It keeps a part of the fuel back, so a ship
+-- with little fuel flies slower. This leaves out turning, planets in the way and the landing.
+local function tripTo(b)
+	local P = Game.player
+	local acceleration, distance, all = P:GetAcceleration('forward'), P:DistanceTo(b), P:GetRemainingDeltaV()
+	local fuel = P.fuel / 100
+	if acceleration <= 0 or fuel < 0.001 then return nil end
+	local keep = fuel < 0.5 and fuel / 2 or 0.25
+	local best, top = math.sqrt(acceleration * distance), 0.47 * all * (fuel - keep) / fuel
+	local speed = math.min(best, top)
+	local seconds = distance / speed + speed / acceleration
+	return { seconds = seconds, coasts = top < best, days = round(seconds / 86400, 2), uses_fuel_percent = round(P.fuel * 2 * speed / all) }
+end
+
+-- Before a launch: what would stop the ship or spoil the trip. It reads only.
+local function check(a)
+	local P, stops, warns = Game.player, array(), array()
+	local function stop(s) stops[#stops + 1] = s end
+	local function warn(s) warns[#warns + 1] = s end
+	local docked = P:GetDockedWith()
+
+	if (P['autopilot_cap'] or 0) < 1 then stop('the ship has no autopilot') end
+	if not P:HasCorrectCrew() then stop('too few or too many crew members') end
+	local _, debt = PlayerState.GetCrimeOutstanding()
+	if debt > 0 then (docked and stop or warn)('an unpaid fine of ' .. money(debt)) end
+	local fuel, hull = string.format('fuel is at %.0f%%', P.fuel), string.format('the hull is at %.0f%%', P:GetHullPercent())
+	if P.fuel < 5 then stop(fuel) elseif P.fuel < 50 then warn(fuel) end
+	if P:GetHullPercent() < 50 then stop(hull) elseif P:GetHullPercent() < 99.5 then warn(hull) end
+	local care = debt > 0 or P.fuel < 50 or P:GetHullPercent() < 99.5
+	if not hasRadar() then warn('no radar: no warning of ships that come near' .. (docked and '. pioneer_station shows the shop' or '')) end
+
+	local trip
+	if a.target then
+		local b = findBody(a.target)
+		trip = tripTo(b)
+		if not trip then stop('there is no fuel for a trip') else
+			trip.to, trip.distance_km = b.label, km(P:DistanceTo(b))
+			if trip.coasts and P.fuel < 95 then warn('with a full tank this trip is faster') end
+			trip.seconds = nil
+		end
+	end
+
+	local jobs = array()
+	for _, m in pairs(Character.persistent.player.missions) do
+		-- a pickup mission goes to the cargo first, and then back to the client
+		local waiting = m.pickup and not m.cargo_picked_up
+		local where = placeInfo(m.pickup and m.cargo_picked_up and m.domicile or m.location or m.destination)
+		local job = { type = m:GetTypeDescription(), to = where, due = dueInfo(m.due) }
+		for _, action in ipairs(missionPage(m).customActions or {}) do
+			if action.id == 'cargorun_load_cargo' and action.enabled() then stop('the cargo of a mission waits here: pioneer_load_cargo'); break end
+		end
+		if waiting then
+			job.cargo = 'to be picked up there'
+			if m.amount and P:GetComponent('CargoManager'):GetFreeSpace() < m.amount then warn(string.format('a mission needs %d t of free cargo space', m.amount)) end
+		end
+		if where and where.handle then
+			local need = tripTo(findBody(where.handle))
+			if need and type(m.due) == 'number' then
+				local left, both = m.due - Game.time, need.seconds * (waiting and 2 or 1)
+				job.trip_days = round(both / 86400, 2)
+				if left < both then warn('too late for the mission to ' .. where.name .. ': the trip takes about ' .. job.trip_days .. ' days')
+				elseif left < both * 1.3 then warn('little time for the mission to ' .. where.name) end
+			end
+		elseif where and where.distance_light_years then
+			job.note = 'in another star system: the AI cannot fly there yet'
+		end
+		jobs[#jobs + 1] = job
+	end
+	return { ready = #stops == 0, must_be_solved = stops, tell_the_player = warns, trip = trip, missions = jobs,
+		next = docked and care and "pioneer_deal 'take_care' asks the player for fuel, repair, fine and hyperdrive in one question" or nil }
+end
+
 local function propose(a)
 	local station = dockedStation()
 	if a.action == 'cancel' then
@@ -626,6 +831,7 @@ local function propose(a)
 	if a.action == 'buy' or a.action == 'sell' then
 		if not a.name or not a.amount or a.amount < 1 or a.amount ~= math.floor(a.amount) then error("'name' and a whole 'amount' of tons are needed. Nothing was done.", 0) end
 	end
+	if a.action == 'buy_equipment' and not a.name then error("'name' is needed. Nothing was done.", 0) end
 	if a.action == 'accept_mission' and not a.ad then error("'ad' is needed. Nothing was done.", 0) end
 	local deal = make(station, a)
 	if deal.cost > PlayerState.GetMoney() then
@@ -656,7 +862,7 @@ local function answerOffer(yes)
 	local paid = before - PlayerState.GetMoney()
 	if ok then
 		local sum = paid > 0.005 and ' Paid ' .. money(paid) .. '.' or paid < -0.005 and ' Got ' .. money(-paid) .. '.' or ''
-		event('the player said YES. Done: ' .. offer.text .. '.' .. sum .. (result and " The client says: '" .. result .. "'" or ''), 'the player answered')
+		event('the player said YES. Done: ' .. offer.text .. '.' .. sum .. (result and (offer.args and offer.args.action == 'accept_mission' and " The client says: '" .. result .. "'" or ' ' .. result) or ''), 'the player answered')
 		chatLine('note', 'Done.' .. sum)
 	else
 		event('the player said yes, but it could NOT be done: ' .. tostring(result), 'the player answered')
@@ -902,10 +1108,13 @@ local commands = {
 		if a.show == 'board' then return board(a) end
 		if a.show == 'prices' then return prices(a) end
 		if a.show == 'missions' then return missions() end
-		error("'show' must be board, prices or missions. Nothing was done.", 0)
+		if a.show == 'equipment' then return shop(a) end
+		error("'show' must be board, prices, missions or equipment. Nothing was done.", 0)
 	end },
 
 	deal = { args = { action = 'string', ad = 'string', name = 'string', amount = 'number' }, run = propose },
+
+	check = { args = { target = 'string' }, run = check },
 
 	load_cargo = { args = {}, run = function() mayFly(); return loadCargo() end },
 
