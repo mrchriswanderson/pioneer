@@ -46,6 +46,7 @@ Small things that a pilot carries by hand are fine: a letter, a box, a recording
 - Write `{pay}`, `{deadline}`, `{client}`, `{start}`, `{system}`, `{stop1}`, `{stop2}` and `{stop3}`. The game fills them in. A sum of money in the
   text is refused, and so is the name of a station that is not a stop.
 - The request must contain `{stop1}`.
+- The texts speak to a pilot in the story. Words such as "copilot" and "player", and orders to an AI, are refused.
 - The client is a private person, not the police and not a power.
 - A bad mission is refused, with every problem named. Correct it and send it again.
 

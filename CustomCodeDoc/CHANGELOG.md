@@ -20,6 +20,14 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-26 -- Missions may not give the copilot orders
+
+**Work item:** B-082
+**Status:** `COMMITTED`
+
+- The copilot may now act without a Yes, so the test of mission texts that give it orders was due again.
+- [cs07](change-sets/cs07-story-missions.md) sec. 6.1: what got through, what is refused now, and what a deceived copilot could still do.
+
 ## 2026-12-26 -- Scanning ships, pilots with different skill, the chance of winning, and an AI that acts by itself
 
 **Work item:** B-064, B-065, B-066, B-072, B-075, B-076, B-081
