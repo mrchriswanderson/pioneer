@@ -30,6 +30,8 @@ the `CustomCode*` folders. **What this is not:** upstream's documentation. That 
 | --- | --- |
 | See the backlog and the checklist of each release | [backlog.md](backlog.md) |
 | Know what an AI captain is told, pick a personality, or read where the project is heading | [business-brain/README.md](../business-brain/README.md) |
+| Know how the game makes missions and stories today | [how-missions-work.md](how-missions-work.md) |
+| Read the plan for an AI that makes missions and stories | [2026-12-26-mission-and-story-agent.md](2026-12-26-mission-and-story-agent.md) |
 | Compile the game on a Mac | [mac-build.md](mac-build.md) |
 | Run the tests, or add one | [testing.md](testing.md) |
 | Take a new upstream version, or see what upstream did | [upstream-merge-and-review.md](upstream-merge-and-review.md) |

@@ -20,6 +20,17 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-26 -- How missions work, and a plan for an agent that makes them
+
+**Work item:** B-069, B-070 and B-071 in the [backlog](backlog.md)
+**Status:** `COMMITTED`
+
+- Asked by Chris: a mission agent in r2, missions and stories in "database like files", a description of how the code does it today, and a
+  look at open source projects for stories and game masters.
+- [how-missions-work.md](how-missions-work.md): how the game makes missions today, and the parts closest to a story line.
+- [The plan](2026-12-26-mission-and-story-agent.md): one small kind of mission for r2, JSON files in a folder instead of a database, and no outside project in r2.
+- Documents only. No game code changed, and nothing was run in the game.
+
 ## 2026-12-26 -- The Business Brain: what an AI knows before it flies
 
 **Work item:** B-065 to B-068 in the [backlog](backlog.md)
