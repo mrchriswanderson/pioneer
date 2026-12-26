@@ -20,6 +20,18 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-26 -- Scanning ships, pilots with different skill, the chance of winning, and an AI that acts by itself
+
+**Work item:** B-064, B-065, B-066, B-072, B-075, B-076, B-081
+**Status:** `COMMITTED`
+
+- Asked by Chris: "can we have the AI give the chance of winning", and "we can have the AI do this by itself, but it might want to ask if there is something
+  concerning like money".
+- [cs08](change-sets/cs08-scan-and-pilots.md): pilots from beginner to ace, a scan with how sure each value is, a log of your fights, and the chance of winning.
+- [cs09](change-sets/cs09-beam-crash.md): a crash in fights with beam lasers is fixed. It is in the original game too.
+- [cs03](change-sets/cs03-ai-bridge.md): **AI spends** in the window is a limit for each stop, kept by the game. Up to it the AI acts without a question.
+- The copilot has the captain's handbook and the personalities, with the tool `pioneer_handbook` and the setting `PIONEER_CAPTAIN`.
+
 ## 2026-12-26 -- Missions with a story, and an AI that writes them
 
 **Work item:** B-069

@@ -28,7 +28,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-081**.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-082**.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 6 to sec. 5 or to a release.
 - **A bug gets a number here too**, and its text starts with **Bug:**. How bugs are handled, and who decides what: [README.md](README.md) sec. 3.
@@ -89,13 +89,17 @@ Chris asked for these on 2026-12-26. The order is a suggestion.
 
 **Know your enemy** (Chris, 2026-12-26)
 
-- [ ] **B-072** **The chance of winning a fight:** the AI estimates it and tells the player. It looks at the design of each ship, the weapons,
+- [x] **B-072** **The chance of winning a fight:** the AI estimates it and tells the player. It looks at the design of each ship, the weapons,
   the shields, the hull, how many enemies there are, and how good their pilots seem from earlier fights (B-075). The practice fights (B-061)
   measure how good the estimate is
-- [ ] **B-075** **Enemy pilots with different skill levels**, so that the AI can learn to guess who it is fighting. This changes how hard the
+- [x] **B-075** **Enemy pilots with different skill levels**, so that the AI can learn to guess who it is fighting. This changes how hard the
   whole game is, so it needs tests of its own
-- [ ] **B-076** **Scan the ships you meet** for their specifications. The AI uses them for B-072. In a later release a ship may deceive the
+- [x] **B-076** **Scan the ships you meet** for their specifications. The AI uses them for B-072. In a later release a ship may deceive the
   scan (B-077)
+
+**Bugs**
+
+- [x] **B-081** **Bug:** the game crashed when a ship was destroyed while its beam laser was still in flight ([cs09](change-sets/cs09-beam-crash.md)). In the original game too
 
 **On the screen**
 
@@ -155,11 +159,11 @@ These have no release yet.
 The language model comes from outside the game, so we do not control it. What we can give it is knowledge, habits and a character
 (Chris, 2026-12-26).
 
-- [ ] **B-064** **The AI acts by itself**, and asks the player first when something is concerning, such as money. This may change B-019, where
-  the player confirms every mission
+- [x] **B-064** **The AI acts by itself**, and asks the player first when something is concerning, such as money. The player sets how much it may
+  spend at one stop. This changes B-019: lawful missions in this star system need no Yes any more. In r2
 - [ ] **B-065** **A knowledge base for AI captains**, public in this repository. Chris calls it a "Business Brain Wiki". An AI reads it before it
   flies: the backstory, the history of the solar system, how the game works, and good habits, explained as to a new intern.
-  **Written** in [business-brain/](../business-brain/README.md); no AI has flown with it yet
+  **Written** in [business-brain/](../business-brain/README.md), and the copilot reads it with a tool; no AI has flown with it yet
 - [ ] **B-066** **Personalities:** profiles that the player picks or writes for an AI captain. A careful one refuels at every landing, for example.
   **Written:** [six and a blank one](../business-brain/personalities/README.md); not yet tried in a flight
 - [ ] **B-067** **Steps to play and to set up your agent**, and a page about where this project is heading. **Written:**
@@ -249,6 +253,7 @@ Pioneer is a game for one player. Its wiki says that ["actual multiplayer won't 
 
 | When | What |
 | --- | --- |
+| 2026-12-26 | Pilots with skill (B-075), the scan (B-076), the chance of winning (B-072), the AI acting by itself (B-064) and the crash B-081 are ticked. Seen by Claude in test copies. |
 | 2026-12-26 | The mission agent (B-069) is ticked. Seen by Claude in test copies, with a script in place of a real AI app. |
 | 2026-12-26 | Ship care, the check before launch, the equipment shop and a whole mission from one prompt are ticked. Seen by Claude in test copies. |
 | 2026-12-26 | B-077 to B-079 have a design, as a draft. No release is chosen yet. |

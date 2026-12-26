@@ -8,6 +8,7 @@
 
 local AIBridge = require 'AIBridge'
 local Character = require 'Character'
+local CombatPilots = require 'modules.CombatPilots.CombatPilots'
 local Engine = require 'Engine'
 local Equipment = require 'Equipment'
 local Event = require 'Event'
@@ -18,6 +19,7 @@ local SystemPath = require 'SystemPath'
 local Timer = require 'Timer'
 local ui = require 'pigui'
 
+local PILOT_THREAT = 45     -- how good the pilots are on average: CombatPilots.lua picks a level, and nobody is told before the end
 local START_KM = 5          -- how far away the enemies begin
 local AWAY_M = 1e5          -- farther than this from every enemy counts as escaped
 local MISSILE_EVERY_S = 12
@@ -79,11 +81,12 @@ local function begin(s)
 	local P = Game.player
 	fresh = false
 	Game.SetTimeAcceleration('1x')
-	round = { scenario = s, started = Game.time, enemies = {}, left = #s.ships }
+	round = { scenario = s, started = Game.time, enemies = {}, left = #s.ships, pilot = CombatPilots.pick(PILOT_THREAT) }
 	for _, ship in ipairs(s.ships) do
 		local e = Space.SpawnShipNear(ship[1], P, START_KM, START_KM)
 		e:SetLabel('PIRATE ' .. (#round.enemies + 1))
 		install(e, ship[2])
+		CombatPilots.assign(e, round.pilot)
 		round.enemies[#round.enemies + 1] = e
 	end
 	M.note('Practice: ' .. s.name .. ', ' .. START_KM .. ' km away. They come when all shields are full')
@@ -116,11 +119,11 @@ local function finish(result)
 	round = nil
 	local out = { scenario = r.scenario.id, result = result, seconds = math.floor(Game.time - r.started),
 		hull_percent = result == 'lost' and 0 or math.floor(P:GetHullPercent()), enemies_destroyed = #r.scenario.ships - r.left,
-		order = M.orders() }
+		order = M.orders(), the_pilot_was = r.pilot }
 	M.results[#M.results + 1] = out
-	print(string.format('[Practice] %s %s after %d s, hull %d%%, destroyed %d of %d, order %s', out.scenario, result, out.seconds, out.hull_percent,
-		out.enemies_destroyed, #r.scenario.ships, out.order))
-	M.note(string.format('Practice %s: %s after %d s, hull %d%%', result, r.scenario.name, out.seconds, out.hull_percent), true)
+	print(string.format('[Practice] %s %s after %d s, hull %d%%, destroyed %d of %d, order %s, pilot %s', out.scenario, result, out.seconds, out.hull_percent,
+		out.enemies_destroyed, #r.scenario.ships, out.order, r.pilot))
+	M.note(string.format('Practice %s: %s after %d s, hull %d%%. The other pilot: %s', result, r.scenario.name, out.seconds, out.hull_percent, r.pilot), true)
 	for _, e in ipairs(r.enemies) do
 		if e:exists() and result ~= 'lost' then e:CancelAI() end
 	end

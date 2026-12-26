@@ -12,7 +12,7 @@ metadata:
 **What this is.** Every change we carry in one of upstream's files. Check each upstream merge against it, because a merge
 can undo a change without any error.
 
-**The next number is cs08.** Numbers are never used twice.
+**The next number is cs10.** Numbers are never used twice.
 
 | # | Change set | Status | Document | Work item |
 | --- | --- | --- | --- | --- |
@@ -23,6 +23,8 @@ can undo a change without any error.
 | cs05 | The test suite | `COMMITTED` | [cs05-test-suite.md](cs05-test-suite.md) | none yet |
 | cs06 | The version on the screen | `COMMITTED` | [cs06-version-on-screen.md](cs06-version-on-screen.md) | B-074 |
 | cs07 | Missions with a story, and the agent that writes them | `LIVE-VERIFIED` | [cs07-story-missions.md](cs07-story-missions.md) | B-069 |
+| cs08 | Scanning ships, pilots with different skill, the chance of winning | `COMMITTED` | [cs08-scan-and-pilots.md](cs08-scan-and-pilots.md) | B-072, B-075, B-076 |
+| cs09 | No crash when a beam laser outlives its ship | `COMMITTED` | [cs09-beam-crash.md](cs09-beam-crash.md) | B-081 |
 
 ## 1. Adding a change
 
@@ -49,10 +51,15 @@ What an upstream merge could break, per change set.
 - **cs05:** upstream may change how `src/Pi.cpp` starts the renderer. `HiddenWindow` must keep working, or a test shows a window.
 - **cs07:** upstream may change `Mission`, `MissionUtils`, `Character` or the calls of a station's board. Then accept and finish one errand after a merge.
 
+- **cs08:** upstream may give pilots a skill of its own ("should come from AI stats" in `src/ShipAICmd.cpp`). Then set theirs in place of ours. It may also
+  rename the `Make...` functions of `ShipBuilder.lua`: then all pilots are alike again, without an error.
+- **cs09:** upstream may fix the same line in `src/Beam.cpp`. Then drop ours.
+
 ## History
 
 | When | What |
 | --- | --- |
+| 2026-12-26 | cs08 and cs09. |
 | 2026-12-26 | cs07. |
 | 2026-12-26 | cs06. cs03 with r2. |
 | 2026-12-26 | cs03. |
