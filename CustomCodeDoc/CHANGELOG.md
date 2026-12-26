@@ -20,6 +20,14 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-26 -- Ship care, a check before launch, and the equipment shop
+
+**Work item:** B-020, B-022, B-062, B-063
+**Status:** `COMMITTED`
+
+- Asked by Chris: "We also need to have refuel and the ship things at docking. The repairs of the hull etc."
+- [cs03](change-sets/cs03-ai-bridge.md): one question for fuel, fine, hull and hyperdrive; `pioneer_check`; equipment is bought after a Yes.
+
 ## 2026-12-26 -- The design for pirates, alliances and deception
 
 **Work item:** B-077, B-078, B-079
