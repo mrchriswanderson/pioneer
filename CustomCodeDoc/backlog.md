@@ -18,7 +18,7 @@ copilot that talks with the player and flies the ship.
 | Release | What it is | State |
 | --- | --- | --- |
 | [mac-20260907-1](https://github.com/mrchriswanderson/pioneer/releases/tag/mac-20260907-1) | The game on a Mac, without the copilot | Published 2026-12-26 |
-| **r1** | The Mac game with the AI copilot: it flew to Los Angeles and docked | Flown, being published |
+| [r1](https://github.com/mrchriswanderson/pioneer/releases/tag/r1) | The Mac game with the AI copilot: it flew to Los Angeles and docked | Published 2026-12-26. B-012 and B-014 are still open |
 | **r2** | The copilot at the station: prices, missions, jobs by prompt. Then combat | **Being built now** |
 | After r2 | Wanted or planned, no release chosen | Sec. 4 |
 | Around r10 | Multiplayer, if we do it (Chris, 2026-12-26) | Sec. 5.2 |
@@ -47,12 +47,12 @@ copilot that talks with the player and flies the ship.
 
 **To publish it**
 
-- [ ] **B-010** The copilot's code is in this repository, under GPL-3.0
-- [ ] **B-011** A branch and a tag for r1
+- [x] **B-010** The copilot's code is in this repository, under GPL-3.0 ([cs03](change-sets/cs03-ai-bridge.md))
+- [x] **B-011** A branch and a tag for r1
 - [ ] **B-012** The Mac app with the copilot built in, as a download that was opened from a fresh download
-- [ ] **B-013** The copilot as a zip file of its own, with a short install
+- [x] **B-013** The copilot as a zip file of its own, with a short install
 - [ ] **B-014** A setup prompt to paste into Claude Code or Codex, tried from start to end in both
-- [ ] **B-015** The release page
+- [x] **B-015** The release page
 
 ## 3. Release r2: missions, trade and combat
 
@@ -150,4 +150,5 @@ Pioneer is a game for one player. Its wiki says that ["actual multiplayer won't 
 
 | When | What |
 | --- | --- |
+| 2026-12-26 | r1 is published: B-010, B-011, B-013 and B-015 are done. |
 | 2026-12-26 | First version (Chris: "All of this is written up in the backlog and let us make a check list that we publish, and track for the different releases"). |
