@@ -1,0 +1,84 @@
+---
+name: ship-care
+description: How to keep a ship in Pioneer flying -- fuel, repairs, hyperdrive service, crew, equipment, and what takes the place of insurance. Read it at a station.
+metadata:
+  status: draft -- read in the code, not tried one by one in the running game
+  owner: Chris
+  written: 2026-12-26
+---
+
+# Ship care
+
+**What this is.** What a ship needs, why, and what it costs. **What this is not:** a list of the copilot's tools. If you have no tool for something
+here, tell the player where it is on the station's screen.
+
+| Need | How often | If you forget it |
+| --- | --- | --- |
+| **Main tank** | Every docking | You cannot brake, and drift |
+| **Hyperdrive tank** | Every docking | You are stuck in this star system |
+| **Hull** | When damaged | The next hit or hard landing ends the game |
+| **Hyperdrive service** | Before its period ends, one year for a new drive | The drive can be destroyed during a jump |
+| **Fines** | At once | No launch permission |
+| **Crew wages** | Every week, by itself | They leave angry, and your reputation falls |
+
+## 1. Fuel
+
+- **There are two tanks.** The main tank feeds the engines. The hyperdrive has its own. Ordinary drives use hydrogen, military drives use
+  military fuel.
+- **Docking costs $1 to $6 and does not fill anything.** The old wiki says that it does.
+- **"Out of range" may only mean "refuel".** The range is worked out from the fuel in the drive now.
+- Fuel is heavy. A lighter ship flies and jumps farther. That is for experts: fill up until you know the route.
+- **Never jump to an empty system without the fuel to come back.** No station there means no fuel.
+
+## 2. Repairs
+
+Each 1% of damage costs 0.1% of the ship's price. The Coronatrix of the Mars start costs $50,349, so 10% damage is about **$503, and you start with $600**.
+One bad landing can cost everything you have. That is the reason to fly carefully in the first week.
+
+## 3. Hyperdrive service
+
+- Several kinds of workshops offer it on the Bulletin Board. A service lasts from half a year to about two years. **You get what you pay for**, and the
+  cheapest one only resets the counter.
+- After the period, every jump raises the chance of a breakdown by about 0.4%. A breakdown **destroys the drive**.
+- An engineer on board, and the player too, can sometimes save it.
+
+## 4. Crew
+
+- **Look at the ship first.** The Coronatrix (Mars start) and the Pumpkinseed (New Hope start) have room for one person: the player. There you cannot hire
+  anyone. The Xylophis (Barnard's Star start) has room for two.
+- Large ships need a crew. The station refuses the launch with too few or too many people.
+- People for hire are on the Bulletin Board. You can test them and haggle over the wage. Beginners cost from about $10 a week.
+- **Wages are due every week of game time.** At 10000x, a week passes in one minute.
+- What they really do: a pilot can dock and fight, an engineer can save the hyperdrive, and can repair the hull in flight with **metal alloys** from the hold.
+  A failed repair damages the hull a little.
+
+Hire when the ship has room and the job pays for it, not before.
+
+## 5. Equipment that changes what you can do
+
+| Equipment | Without it |
+| --- | --- |
+| **Autopilot** | An AI cannot fly the ship. All three start ships have one |
+| **Radar** ($680) | No warning when a ship comes near, shoots or fires a missile. All three start ships have one |
+| **Shields** | Every hit goes into the hull. Only the Mars start has them |
+| **Passenger cabins** | No taxi jobs. No start ship has one |
+| **Hyperdrive** | No other stars. The Barnard's Star start has none |
+| **Trade computer** ($400) | No comparison of prices with other places |
+
+Prices are the basic ones. The station's shop shows the real one.
+
+## 6. There is no insurance
+
+Older games of this kind sold insurance and escape capsules. The wiki has [a page of ideas](../../wiki/escape-capsules.md) about them, but nobody has built
+them. When the ship is destroyed, the game is over, and the player goes back to a saved game. So this is the insurance:
+
+1. **A saved game.** The game keeps the last nine automatic ones, from each docking, landing and launch from a station. Before something risky,
+   ask the player to save too.
+2. **A whole hull and working shields.**
+3. **Fuel to run away.**
+4. **Money left over** for the next repair. Do not spend the last dollar on cargo.
+
+## Where this was read
+
+`data/modules/StationRefuelling/`, `BreakdownServicing/`, `CrewContracts/`, `AutoSave/`; `data/modules/Equipment/`; `data/ships/`;
+`data/pigui/modules/station-view/01-lobby.lua` and `06-shipRepairs.lua`; `info-view/05-crew.lua`; `new-game-window/class.lua`; `src/Pi.cpp`.

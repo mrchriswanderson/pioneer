@@ -29,6 +29,7 @@ the `CustomCode*` folders. **What this is not:** upstream's documentation. That 
 | To... | Open |
 | --- | --- |
 | See the backlog and the checklist of each release | [backlog.md](backlog.md) |
+| Know what an AI captain is told, pick a personality, or read where the project is heading | [business-brain/README.md](../business-brain/README.md) |
 | Compile the game on a Mac | [mac-build.md](mac-build.md) |
 | Run the tests, or add one | [testing.md](testing.md) |
 | Take a new upstream version, or see what upstream did | [upstream-merge-and-review.md](upstream-merge-and-review.md) |
@@ -54,4 +55,5 @@ the `CustomCode*` folders. **What this is not:** upstream's documentation. That 
 
 | When | What |
 | --- | --- |
+| 2026-12-26 | The folder `business-brain/` for AI captains and their players (Chris). |
 | 2026-12-25 | First version (Chris: "create the needed folders for the CustomCodeDoc as we have done with other forked projects"). |

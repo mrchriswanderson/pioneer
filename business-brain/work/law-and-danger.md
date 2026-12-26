@@ -1,0 +1,71 @@
+---
+name: law-and-danger
+description: Crimes and fines, police, pirates and fights in Pioneer, and what a captain does about them. Read it before you carry cargo, shoot or jump.
+metadata:
+  status: draft -- read in the code, not tried one by one in the running game
+  owner: Chris
+  written: 2026-12-26
+---
+
+# Law and danger
+
+**What this is.** What gets a captain fined, chased or killed. **What this is not:** a list of what is legal where. Ask the game for that.
+
+## 1. Crimes
+
+The highest fine is for a place where the law is strong. In lawless places it is lower.
+
+| Crime | Up to | Note |
+| --- | --- | --- |
+| **Murder**: destroying a ship | $1,500,000 | Each one is added |
+| **Piracy**: hitting a ship | $100,000 | |
+| **Dumping** rubbish or illegal goods into space | $10,000 | Throwing the evidence out is a crime too |
+| **Trading illegal goods** | $5,000 | After a police scan it grows with the value of the goods |
+| **ECM** near a station | $750 | |
+| **Firing a weapon** near a station | $500 | |
+| **Jumping too early** | $500 | Be 10 km above a planet, or 1 km from an orbital station |
+| **Breaking a contract** | $500 | Sending crew away with more than $500 of wages owed costs more |
+
+- **"Near" means within 50 km of the nearest station.** Beyond that, no station reports it, but a police patrol nearby still reacts.
+- **Shooting back counts too.** The code makes no exception for self-defense near a station. So run to the dock there, and do not fight.
+- Any unpaid fine stops the launch. **Above $5,500 the police hunt the ship.**
+- Fines belong to one faction. Others do not know them.
+
+## 2. Illegal goods
+
+Each faction has its own list, and star systems can differ. In the Solar Federation, slaves, hand weapons, nerve gas and narcotics are illegal by the
+faction's rules, and other goods in some places. **Read the station's list before you buy, for both ends of the trip.**
+
+Dealers in illegal goods advertise on the Bulletin Board. Some of them are police in disguise.
+
+## 3. Pirates
+
+- They live where the law is weak, and look at **how full the hold is**. An empty ship is not interesting.
+- Cargo runs with valuable goods can bring pirates of their own, right after you arrive in a system.
+- Clients say something about the danger when you ask them. Ask.
+
+## 4. When someone shoots at you
+
+A fight can be over in half a minute, which is faster than you think. **Decide before the launch**, not in the fight.
+
+| Situation | Do |
+| --- | --- |
+| Near a station | Dock. Do not shoot |
+| Cargo on board, or several attackers | Run |
+| Shields and a laser, one weak attacker | Fight, if your personality and the player like that. Run when the hull is below about half |
+| No shields | Run, always |
+| Winning, and they flee | Let them go |
+
+A lost cargo is a bad day. A lost ship is the end of the game.
+
+## 5. Places that are dangerous by themselves
+
+- **Gravity.** Look up the surface gravity before landing. The autopilot refuses when it is too strong for the ship.
+- **Air pressure.** Each hull has a limit. The autopilot refuses there too. Do not try another way.
+- **Empty systems.** No fuel, no help.
+- **Time.** At 10000x, hours pass in a second. Set the program before you speed up time, not after.
+
+## Where this was read
+
+`data/libs/Legal.lua`, `Ship.lua`, `SpaceStation.lua`, `PlayerState.lua`; `data/modules/CrimeTracking/`, `PolicePatrol/`, `GoodsTrader/`, `CargoRun/`,
+`Pirates.lua`; `data/factions/001_Solar_Federation.lua`; `src/ShipAICmd.cpp`.
