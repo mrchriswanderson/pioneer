@@ -46,6 +46,7 @@ async function safely(run: () => Promise<ReturnType<typeof text>>) {
 }
 
 const target = z.string().regex(/^body:\d+$/).describe("A handle from pioneer_nearby, such as body:12");
+const star = z.string().regex(/^star:-?\d+,-?\d+,-?\d+,\d+$/).describe("A handle from pioneer_stars or from a mission, such as star:0,0,0,1");
 
 function build(): McpServer {
   const server = new McpServer({ name: "pioneer-copilot", version: "0.7.0" }, { instructions: INSTRUCTIONS });
@@ -99,8 +100,8 @@ function build(): McpServer {
   }, (args) => safely(async () => answer(await game.call("scan", args))));
 
   server.registerTool("pioneer_check", {
-    description: "Before a launch, read only: what stops the ship or spoils the trip. Fuel, hull, fines, crew, radar, and the cargo and deadlines of the missions. With a target also the time and the fuel of the trip, about.",
-    inputSchema: z.strictObject({ target: target.optional() }), annotations: look,
+    description: "Before a launch, read only: what stops the ship or spoils the trip. Fuel, hull, fines, crew, radar, and the cargo and deadlines of the missions. With a target also the time and the fuel of the trip, about; the target can be a star too, before a jump.",
+    inputSchema: z.strictObject({ target: z.union([target, star]).optional() }), annotations: look,
   }, (args) => safely(async () => answer(await game.call("check", args))));
 
   server.registerTool("pioneer_load_cargo", {
@@ -123,14 +124,31 @@ function build(): McpServer {
     }), annotations: act,
   }, (args) => safely(async () => answer(await game.call("fly", args))));
 
+  server.registerTool("pioneer_stars", {
+    description: "Other star systems: which ones the hyperdrive can reach, how far, how much fuel, how many days, and whether there is a station. " +
+      "With 'target': one star, and if one jump is not enough a route that has a station at every stop.",
+    inputSchema: z.strictObject({
+      target: star.optional(),
+      name: z.string().min(1).max(60).optional().describe("Part of a name, to search"),
+      limit: z.int().min(1).max(40).optional(),
+      empty: z.boolean().optional().describe("true: also stars without a station, where there is no fuel"),
+    }), annotations: look,
+  }, (args) => safely(async () => answer(await game.call("stars", args))));
+
+  server.registerTool("pioneer_jump", {
+    description: "Jump to another star system that is within reach now. The ship leaves the station, gets away from it, charges the drive and jumps. It returns at once: use pioneer_wait. " +
+      "Before it, use pioneer_check with the star. After it, the ship is far from any station: pioneer_nearby, then pioneer_fly. If the ship could not get fuel there, the player is asked first.",
+    inputSchema: z.strictObject({ target: star }), annotations: act,
+  }, (args) => safely(async () => answer(await game.call("jump", args))));
+
   server.registerTool("pioneer_fight", {
     description: "When attacked. 'attack': the game's combat autopilot fights one ship with the lasers until it is destroyed, uses ECM against missiles, and runs when the hull is below the limit. " +
-      "A ship that has hit us is attacked at once; for any other the player is asked first. 'escape': run to the nearest station and dock. pioneer_fly 'stop' ends both. 'standing_order' sets what the ship does by itself at the first hit.",
+      "A ship that has hit us is attacked at once; for any other the player is asked first. 'escape': run to the nearest station and dock, which takes long far from one. 'jump_away': jump to the nearest safe star, ready in seconds, if the hyperdrive has fuel. pioneer_fly 'stop' ends both. 'standing_order' sets what the ship does by itself at the first hit.",
     inputSchema: z.strictObject({
-      action: z.enum(["attack", "escape", "standing_order"]),
+      action: z.enum(["attack", "escape", "jump_away", "standing_order"]),
       target: z.string().regex(/^ship:\d+$/).optional().describe("For 'attack': a handle from ships_near in pioneer_status"),
       run_below_hull: z.int().min(0).max(95).optional().describe("For 'attack' and the standing order: run when the hull is below this percentage. 40 if left out"),
-      if_attacked: z.enum(["attack", "escape", "report"]).optional().describe("For 'standing_order': what the ship does by itself at the first hit. 'report' does nothing but tell you"),
+      if_attacked: z.enum(["attack", "escape", "jump", "report"]).optional().describe("For 'standing_order': what the ship does by itself at the first hit. 'jump' runs to a station when no jump is possible. 'report' does nothing but tell you"),
     }), annotations: { readOnlyHint: false, destructiveHint: true, openWorldHint: false },
   }, (args) => safely(async () => answer(await game.call("fight", args))));
 
