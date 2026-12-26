@@ -20,6 +20,15 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-25 -- A Mac app, and a release of it
+
+**Work item:** none yet
+**Status:** `COMMITTED`
+
+- Asked by Chris: an app to click, and a release of the working Mac version.
+- [package-mac-app.sh](../CustomCodeBuildScripts/package-mac-app.sh) packs the game as `out/Pioneer.app`, and with `--release` as
+  a zip file with the license texts: [mac-build.md](mac-build.md) sec. 5. None of upstream's files changed.
+
 ## 2026-12-25 -- The game runs on a Mac
 
 **Work item:** none yet

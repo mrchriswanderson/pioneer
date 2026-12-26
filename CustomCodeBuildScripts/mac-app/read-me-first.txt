@@ -1,0 +1,51 @@
+PIONEER FOR MAC -- UNOFFICIAL BUILD
+
+This is Pioneer, a space adventure game, built for Mac from a changed copy (a fork)
+of the original. It is not made, checked or supported by the Pioneer team. Please do
+not report problems with this build to them.
+
+  This fork:         https://github.com/mrchriswanderson/pioneer
+  Original project:  https://pioneerspacesim.net
+
+
+WHAT YOU NEED
+
+  A Mac with Apple Silicon (M1 or newer) and macOS 26 or newer.
+  It does not run on Intel Macs.
+
+
+HOW TO OPEN IT THE FIRST TIME
+
+  This app is not signed with an Apple developer account, so macOS blocks it at first.
+  Only go on if you downloaded it from the fork's own page above.
+
+  1. Move Pioneer.app to your Applications folder.
+  2. Double-click it. macOS says that it was not opened. Click Done.
+  3. Open System Settings > Privacy & Security and scroll down to Security.
+  4. Next to the message about Pioneer, click Open Anyway, and confirm.
+
+  After that it opens with a double-click.
+
+  Saved games and settings are in your Library folder, in Application Support/Pioneer.
+
+
+WHAT IS DIFFERENT FROM THE ORIGINAL
+
+  Changed in December 2026, so that the game compiles and runs on a Mac: the renderer
+  works with OpenGL 4.1. The list of changes is in the source code, in
+  CustomCodeDoc/CHANGELOG.md.
+
+
+LICENSE AND SOURCE CODE
+
+  The game is free software under the GNU General Public License, version 3. You may
+  share and change it under the same license. It comes with no warranty. The art, music
+  and sounds are under Creative Commons Attribution-ShareAlike, version 3.0 for most
+  and 4.0 for two music tracks.
+
+  The licenses folder has the full texts, AUTHORS.txt with the credits, and
+  third-party-notices.txt.
+
+  The complete source code of this build, with the scripts that make it, is on the same
+  page as the download: https://github.com/mrchriswanderson/pioneer/releases
+  The file commit.txt in the licenses folder names the exact version.
