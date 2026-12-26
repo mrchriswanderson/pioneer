@@ -21,7 +21,7 @@ data (B-043), and what a combat program sees (B-040). **What this is not:** a sp
 | **What makes sensors different from each other?** | What they see, how old and how exact it is, and whether using them gives the ship away (sec. 3 and 4) |
 | **Does the speed of light matter?** | Yes, across a star system. **No, in a dogfight**: there the delay comes from the sensor and the computer (sec. 2) |
 | **What is the sub-quantum part?** | A real but unproven theory, and on top of it technology that we invent, with fixed rules and costs (sec. 5) |
-| **How does computing power scale?** | Steps per moment, memory, and room for a machine learning module (sec. 6) |
+| **How does computing power scale?** | Steps in a second, memory, and room for a machine learning module (sec. 6) |
 | **What first?** | Tracks from the radar that ships already have, then two new sensors (sec. 9) |
 | **What does Chris decide?** | Four points (sec. 10) |
 
@@ -39,6 +39,7 @@ Read in the code at `bb862c9a8`; the copilot in `master` at `24e0fc116`. Nothing
 | Hypercloud analyzer, and four planet scanners | `data/modules/Equipment/Utility.lua` | Exploration sensors have a start |
 | **Every ship has a sensor slot. 22 of 27 have exactly one, of size 1** | `data/libs/HullConfig.lua:52`, `data/ships/` | Most ships must choose. See sec. 10, question 1 |
 | **Every ship has a computer slot, and 11 of 27 have only one.** The autopilot needs it | `data/ships/`, `Internal.lua:19` | The ship computer must contain the autopilot, or those ships lose it (sec. 6) |
+| **15 of 27 ships have computer slots of size 1 only**, among them the ships of all three new games | `data/ships/`, `data/pigui/modules/new-game-window/class.lua:32` | Size 1 needs an upgrade of its own (sec. 6) |
 | ECM destroys missiles within 4 km, by chance. It does not disturb a radar | `src/Ship.cpp:853` | Jamming is new work |
 | Equipment shows "Power draw", but the value is always 0 | `data/modules/Equipment/Stats.lua:30` | The game has no power or heat budget for equipment |
 
@@ -214,35 +215,41 @@ It has three figures, and each has an effect that can be felt:
 
 | Figure | What it limits | Felt as |
 | --- | --- | --- |
-| **Steps per moment** | How much a program does in each step of the game (60 a second) | Reaction time |
+| **Steps in a second** | How often a program can look at everything and decide | Reaction time |
 | **Memory** | How long a program is, and how much it remembers | Cleverness |
 | **Learning room** | The size of a machine learning module (B-044) | Aim and evasion that rules cannot describe |
 
-| Computer (Proposed) | Slot | Steps per moment | Memory | Learning room | Label |
-| --- | --- | --- | --- | --- | --- |
-| **Flight computer** | 1 | 100 | 4 KB | none | REAL |
-| **Combat computer** | 2 | 400 | 16 KB | 1,000 weights | REAL |
-| **Tactical computer** | 3 | 1,600 | 64 KB | 10,000 weights | REAL |
-| **Relic core**, an addition to one of these | 3 | 10 times as many, for 5 s | -- | -- | FICTION |
+The [design of the ship computer](2026-12-26-ship-computer-design.md) works this out. Its table (Proposed), with the learning room added:
 
-- **Thinking takes time by itself.** If one weight costs one step, a module of 1,000 weights answers after 3 moments (0.04 s) on a combat computer,
-  and one of 10,000 weights after 7 moments (0.1 s) on a tactical one. The age of the track grows by that. A small, quick module can win.
+| Computer | Slot | Steps in a second | A program of 70 steps reacts after | Memory | Learning room | Ships that can carry it, of 27 |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Flight computer** | 1 | 100 | 0.7 s | 128 words | none | 27 |
+| **Flight computer II** | 1 | 300 | 0.2 s | 256 words | none | 27 |
+| **Combat computer** | 2 | 1,000 | 0.07 s | 512 words | 100 weights | 12 |
+| **Tactical computer** | 3 | 5,000 | 0.01 s | 2,048 words | 1,000 weights | 8 |
+
+These four are REAL. The **relic core** (FICTION) is an addition to a computer: 10 times as many steps, for 5 s.
+
+- **So few steps are on purpose.** The game moves 60 times a second. With 100 or more steps in each of these moments, every computer would finish a program
+  of 70 to 200 steps within about 0.03 s, and nobody would feel which one is on board.
+- **Thinking takes time by itself.** If one weight costs one step, a module of 100 weights needs 0.1 s on a combat computer, and one of 1,000 weights
+  0.2 s on a tactical one. The age of the track grows by that. A small, quick module can win. Whether so few weights are of use is not known.
 - **These figures are game balance, not physics.** Even a phone today does far more. Physics is no limit either: computers now use about
   [a billion times](https://en.wikipedia.org/wiki/Landauer%27s_principle) the least energy that one step needs. The box should say "certified for flight" and not pretend that this is all the
   future can build.
 - **The autopilot goes inside.** Each ship computer includes it, because 11 ships have one computer slot only.
-- **Too slow is visible.** A program that does not finish in its moment goes on in the next one, and the screen shows it.
-- **Time acceleration.** At 10000x one moment is 167 s of game time. When a track shows a threat, time goes back to 1x before a program fights.
+- **Too slow is visible.** The screen shows the reaction time, and says when something happened between two looks.
+- **Time acceleration.** At 10000x one step of the game is 167 s. When a track shows a threat, time goes back to 1x before a program fights.
 
 **Three speeds of thinking.** The language model needs seconds. It writes the program, chooses the module and changes the plan between fights. The program
-decides many times a second. The module only advises the program with a number, such as "turn left: 0.8".
+decides in a second or less. The module only advises the program with a number, such as "turn left: 0.8".
 
 ### 6.1 How a combat program reads sensors
 
-An illustration only. The language is not designed yet:
+An illustration of the idea only. The [design](2026-12-26-ship-computer-design.md) sec. 3 proposes the language:
 
 ```text
-each moment
+each pass
     target = nearest track that is hostile
 
     if warned by radar and no target
@@ -289,9 +296,12 @@ The smallest set in which hiding, listening and shouting already work against ea
 | Step | Build | Done when |
 | --- | --- | --- |
 | **1. Tracks** | One list per ship, filled by the existing radar, with age and error. The copilot reads this list in place of the true positions | A ship without a radar reports no ships, and a track fades when the target flies behind a planet |
-| **2. Computer** | The flight and the combat computer, and programs that read tracks | The same program loses more often with a slower computer, over at least 20 test flights |
+| **2. Computer** | The flight computers of size 1 first, then the combat computer, and programs that read tracks | The same program loses more often with a slower computer, over about 60 test flights with each |
 | **3. Two new sensors** | The infrared tracker and the radar warning receiver. Radar gets on, off and one pulse | A ship with its radar off surprises one that has its radar on |
 | **4. One trick** | The decoy | A program with one sensor shoots at it, and one with two does not |
+
+**Why 60 flights:** with 60 on each side, a difference as large as 50% against 75% wins shows in about four of five comparisons. With 20 it is easily chance. A smaller
+difference needs many more.
 
 **Leak 1 of sec. 1 comes with step 2.** At first, "fight" is only accepted for a fresh track, and it ends when the track is lost. After that, the autopilot
 must aim at the track in place of the true ship. This changes `src/ShipAICmd.cpp` and `src/ship/GunManager.cpp`, which are upstream's files, so it needs
@@ -318,4 +328,5 @@ a [change set](change-sets/README.md). The pirates get the same limits then, or 
 
 | When | What |
 | --- | --- |
+| 2026-12-26 | Corrected after the [design of the ship computer](2026-12-26-ship-computer-design.md): a second computer for size 1, far fewer steps, smaller learning modules (sec. 1 and 6), and 60 test flights in place of 20 (sec. 9). |
 | 2026-12-26 | First version (Chris: "Part of this computer will be sensor type we can buy and install in the sensor array"). |
