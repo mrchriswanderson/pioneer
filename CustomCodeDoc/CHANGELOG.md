@@ -70,11 +70,12 @@ metadata:
 
 ## 2026-12-26 -- The design for pirates, alliances and deception
 
-**Work item:** B-077, B-078, B-079
+**Work item:** B-077, B-078, B-079, B-089, B-090
 **Status:** `COMMITTED`
 
 - Asked by Chris: "making friends and having a whole subsystem of pirate types and alliances that we need to look at".
 - [The draft](2026-12-26-pirates-alliances-and-deception.md). A document only: no code, and nothing was run in the game.
+- Chris chose the releases the same day: the toll taker and dangerous missions in r2, the first mask, two types of pirates and alliances in r3.
 
 ## 2026-12-26 -- The version is always on the screen
 
