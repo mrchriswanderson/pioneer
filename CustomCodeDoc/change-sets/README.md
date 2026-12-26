@@ -21,6 +21,7 @@ can undo a change without any error.
 | cs03 | A local web API for an AI copilot | `LIVE-VERIFIED` | [cs03-ai-bridge.md](cs03-ai-bridge.md) | none yet |
 | cs04 | A waiting thread is always woken | `COMMITTED` | [cs04-task-graph-waiting.md](cs04-task-graph-waiting.md) | none yet |
 | cs05 | The test suite | `COMMITTED` | [cs05-test-suite.md](cs05-test-suite.md) | none yet |
+| cs06 | The version on the screen | `COMMITTED` | [cs06-version-on-screen.md](cs06-version-on-screen.md) | B-074 |
 
 ## 1. Adding a change
 
@@ -41,7 +42,8 @@ What an upstream merge could break, per change set.
   stops at a function that is defined twice. Drop ours and retire cs01.
 - **cs02:** a new `glBindVertexBuffer` or other call newer than OpenGL 4.1 in `src/graphics/opengl/` stops the Mac. A new shader
   needs `#include "attributes.glsl"`, and must use `PI_FRAGMENT_Z` in place of `gl_FragCoord.z`.
-- **cs03:** upstream may change the start and the end of `src/Pi.cpp`, or the autopilot's Lua functions. Fly once after a merge.
+- **cs03:** upstream may change the start and the end of `src/Pi.cpp`, or the autopilot's Lua functions. Fly once after a merge. Every way
+  to save must still go through `SaveGameManager::SaveGame`, or combat practice can replace a save of the player.
 - **cs04:** upstream may fix the same in `TaskGraph`. The two tests in `src/test/TestTaskGraphWaiting.cpp` must pass; then drop ours.
 - **cs05:** upstream may change how `src/Pi.cpp` starts the renderer. `HiddenWindow` must keep working, or a test shows a window.
 
@@ -49,6 +51,7 @@ What an upstream merge could break, per change set.
 
 | When | What |
 | --- | --- |
+| 2026-12-26 | cs06. cs03 with r2. |
 | 2026-12-26 | cs03. |
 | 2026-12-25 | cs04 and cs05. |
 | 2026-12-25 | First version, with cs01 and cs02. |

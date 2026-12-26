@@ -7,6 +7,7 @@
 #include "aibridge/LuaAiBridge.h"
 
 #include "Json.h"
+#include "SaveGameManager.h"
 #include "aibridge/AiBridge.h"
 #include "lua/Lua.h"
 #include "lua/LuaJson.h"
@@ -48,6 +49,13 @@ static int l_is_waiting(lua_State *l)
 	return 1;
 }
 
+// AIBridge.AllowSaves(allowed) -- a practice game must not replace the player's saves
+static int l_allow_saves(lua_State *l)
+{
+	SaveGameManager::AllowSaves(lua_toboolean(l, 1));
+	return 0;
+}
+
 void LuaAiBridge::Register()
 {
 	lua_State *l = Lua::manager->GetLuaState();
@@ -58,6 +66,7 @@ void LuaAiBridge::Register()
 		{ "Next", l_next },
 		{ "Reply", l_reply },
 		{ "IsWaiting", l_is_waiting },
+		{ "AllowSaves", l_allow_saves },
 		{ 0, 0 }
 	};
 

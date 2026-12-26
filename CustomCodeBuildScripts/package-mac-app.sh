@@ -3,7 +3,7 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/package-mac-app.sh
-# Version: 1.2.0
+# Version: 1.3.0
 # Changed: 2026-12-26 07:46:08 AM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
@@ -216,6 +216,21 @@ add_data() {
   }
 }
 
+# Function add_version - Write the release and the commit, which the game shows on the screen
+add_version() {
+  local FORK_RELEASE release commit
+  # shellcheck source=fork-settings.sh
+  . "$ROOT/CustomCodeBuildScripts/fork-settings.sh"
+  release=$FORK_RELEASE
+  commit=$(git -C "$ROOT" rev-parse --short=9 HEAD)
+  if [ -n "$(git -C "$ROOT" status --porcelain)" ]; then
+    commit="$commit+" # changes that are in no commit
+  else
+    release=$(git -C "$ROOT" describe --tags --exact-match HEAD 2>/dev/null) || release=$FORK_RELEASE
+  fi
+  printf '{ "version": "%s %s" }\n' "$release" "$commit" > "$CONTENTS/Resources/data/fork-version.json"
+}
+
 # Function sign_app - Seal the whole app, so that macOS can see that nothing is missing or changed
 sign_app() {
   info "signing the app"
@@ -268,6 +283,7 @@ add_icon
 add_info
 add_licenses
 add_data
+add_version
 sign_app
 "$CONTENTS/MacOS/start-pioneer" -v >/dev/null || fail "the packed game does not start."
 rm -rf "$APP"
@@ -284,4 +300,6 @@ info "done. Double-click $APP"
 #                      signature, and the launcher is compiled (Chris: a release for the Mac).
 # 2026-12-26 - 1.2.0: --release names the downloads after the tag, and packs the AI copilot
 #                      as a second download (Chris: publish r1).
+# 2026-12-26 - 1.3.0: Writes the release and the commit for the screen (Chris: always know
+#                      what we are running).
 #-------------------------------------------------------------------------------------/

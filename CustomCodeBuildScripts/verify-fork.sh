@@ -3,7 +3,7 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/verify-fork.sh
-# Version: 1.2.1
+# Version: 1.2.2
 # Changed: 2026-12-26 09:29:02 AM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
@@ -144,6 +144,7 @@ check_guards() {
   g "cs05 the hidden window" 1 'config->Int("HiddenWindow", 0) != 0' src/Pi.cpp
   g "cs03 markers in Pi.cpp" 3 'FORK: cs03' src/Pi.cpp
   g "cs03 the bridge starts and stops with the game" 2 'AiBridge::St[ao][rp]t*(' src/Pi.cpp
+  g "cs03 one place that blocks every save" 1 'if (!s_savesAllowed) throw' src/SaveGameManager.cpp
   g "cs03 its folder is compiled" 1 '^	src/aibridge$' CMakeLists.txt
 }
 
@@ -182,4 +183,5 @@ echo "Total: $FAILS FAIL, $WARNS WARN"
 # 2026-12-25 - 1.1.0: Guards for cs04 and cs05.
 # 2026-12-26 - 1.2.0: Guards for cs03.
 # 2026-12-26 - 1.2.1: business-brain/ is a folder of ours, so it needs no change set.
+# 2026-12-26 - 1.2.2: A guard for the save block of cs03.
 #-------------------------------------------------------------------------------------/

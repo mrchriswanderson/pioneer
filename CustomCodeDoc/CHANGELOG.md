@@ -20,6 +20,26 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-26 -- The version is always on the screen
+
+**Work item:** B-074
+**Status:** `COMMITTED`
+
+- Asked by Chris: "Let us put the version somewhere on the screen so we alway know what we are running."
+- [cs06](change-sets/cs06-version-on-screen.md): the release and the commit, in the main menu and in flight.
+
+## 2026-12-26 -- r2 so far: the AI copilot reads stations, proposes deals, and fights
+
+**Work item:** B-016 to B-021, B-023 to B-026, B-061
+**Status:** `COMMITTED`
+
+- Asked by Chris: "We need the AI Agent to beable to read the trading prices and Bulletin board so we can get missions".
+- [cs03](change-sets/cs03-ai-bridge.md): the command `station` reads. The command `deal` asks the player with a Yes and a No button before it accepts a mission, buys,
+  sells, refuels, repairs or pays a fine.
+- Combat, after Chris's "Yes we should build a ability for the use the code for "autopilot" and the "pirates" use": the command `fight`. The
+  ship runs or fights by itself at the first hit, by a standing order.
+- Combat practice, after "Can you create missions that we can have a a flight test": four fights that always begin the same way. Nothing is saved.
+
 ## 2026-12-26 -- How missions work, and a plan for an agent that makes them
 
 **Work item:** B-069, B-070 and B-071 in the [backlog](backlog.md)

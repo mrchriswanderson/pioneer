@@ -3,14 +3,14 @@
 An AI copilot for the space game Pioneer. You talk to it in a window on the game screen. It plans, and the game's own
 autopilot flies. You can take the controls back at any moment.
 
-**Status:** version 0.2.0, a first version. A real AI has flown a ship to Los Angeles with it, and docked. An unofficial tool of this fork, written with AI. It is not made or
+**Status:** version 0.5.0, still a first version. A real AI has flown a ship to Los Angeles with it, and docked. An unofficial tool of this fork, written with AI. It is not made or
 supported by the Pioneer developers. License: [GPL-3.0](LICENSE), like the game.
 
 | | |
 | --- | --- |
 | **Needs** | Pioneer from this fork, Node 24 or later, an AI app that speaks MCP. Not on Windows yet |
-| **It can** | See the ship and the star system, set a target, fly to a place, orbit, dock, undock, change the time acceleration, chat |
-| **It cannot yet** | Jump to another star, trade, fight, or wake up by itself when it has stopped listening |
+| **It can** | See the ship and the star system, set a target, fly to a place, orbit, dock, undock, change the time acceleration, chat. At a station: read the prices and the Bulletin Board, with each mission's details. Accept missions, refuel, repair, pay fines, buy and sell, each only after your Yes in the window |
+| **It cannot yet** | Jump to another star, buy ships or equipment, fire missiles, or wake up by itself when it has stopped listening |
 | **Your ship needs** | An autopilot. The ships of a new game have one |
 
 ## 1. Install
@@ -41,6 +41,35 @@ after 60 seconds unless `tool_timeout_sec` in its settings says otherwise; `1600
 3. The window says **AI is listening**. Write there from now on, for instance: `Take us into orbit.`
 4. Press **Let the AI fly**. The game is saved as `_before_ai` before the AI's first flight.
 5. Press **Take controls** when you want the ship back.
+6. At a station, write for instance: `Which mission here suits us best?` The AI then asks
+   in the window, with **Yes, do it** and **No**. The same goes for everything that costs money.
+
+### When you are attacked
+
+A fight can be over in half a minute, which is faster than an AI answers. So the ship acts by itself at the first hit, by a
+standing order that you or the AI choose before: run to the nearest station (the start setting), fight, or only tell the AI.
+It does this only while the AI may fly. Say for instance: `If pirates attack us, fight, but run when the hull is below half.`
+
+- The game's own combat autopilot fights, the one that the pirates use. It fires the lasers, not the missiles.
+- Without a radar the AI knows of an attack only when the ship is hit. A target scanner shows it the other ship's hull and shields.
+- The AI asks you with **Yes, do it** and **No** before it attacks a ship that has done nothing, the police, or anybody near a station.
+- **Take controls** ends the fight program, and you fly.
+
+### Practice fights
+
+**Combat practice** in the main menu starts a game of its own, in orbit around Mars. **Nothing is saved in it, so your own games stay
+as they are.** Connect the AI and press **Let the AI fly**, then pick a fight in the AI copilot window, or let the AI pick one:
+
+| Fight | Against you |
+| --- | --- |
+| One weak pirate | A small ship with a 1 MW laser and no shield |
+| One strong pirate | Your kind of ship, with a 2 MW laser and two shields |
+| Three weak pirates | The weak pirate, three times |
+| A pirate with missiles | The weak pirate with four guided missiles |
+
+Your ship is the one of a new game at Mars, with ECM and a target scanner added. Every fight begins 5 km apart and with full shields, so
+that results can be compared. The next fight loads a new practice game and keeps your permission and the standing order.
+The fight ends when all pirates are destroyed, when you are 100 km away or docked, or when your ship is lost.
 
 ## 4. When the AI hears you
 
@@ -56,7 +85,7 @@ The game cannot wake an AI. The AI hears you only while it waits on the game, an
 
 - The game listens on `127.0.0.1` only, which other computers cannot reach. It wants a token that is new at every start of the
   game and lies in a file that only your account can read. Requests from a web browser are refused.
-- Only the listed commands exist. The AI cannot run scripts in the game, and it cannot press the window's buttons.
+- Only the listed commands exist. The AI cannot run scripts in the game, and it cannot press the window's buttons. So nothing is bought, sold or accepted without you.
 - One AI at a time. A second one is refused until the first has gone.
 - The AI app sees your ship, the star system and what you write in the window. This server sends nothing anywhere else.
 - `EnableAIBridge=0` in the game's `config.ini` switches the whole thing off.
