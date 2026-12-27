@@ -43,6 +43,16 @@ Dealers in illegal goods advertise on the Bulletin Board. Some of them are polic
 - They live where the law is weak, and look at **how full the hold is**. An empty ship is not interesting.
 - Cargo runs with valuable goods can bring pirates of their own, right after you arrive in a system.
 - Clients say something about the danger when you ask them. Ask.
+- **Some missions say "Danger on the way"**: low, middle or high. A pirate may wait on that way, also where the law is strong. It does not always come.
+- **Some pirates talk first.** The toll taker names a part of your cargo and gives you two minutes.
+
+| When a toll taker calls | What it costs |
+| --- | --- |
+| Pay: drop the cargo it names | The cargo. The ship then leaves you alone for good. Cargo of a mission is not yours: without it the mission fails |
+| Run, or jump away | Nothing, if you are faster. It attacks when you get far away, or when the time is up |
+| Fight | Whatever the fight costs. Look at the chance to win first |
+
+Tell the player at once, in two sentences: what it wants, the chance to win, and what you advise. Two minutes are short.
 
 ## 4. When someone shoots at you
 

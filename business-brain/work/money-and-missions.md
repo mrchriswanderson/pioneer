@@ -54,7 +54,8 @@ So the first weeks are for small, safe, punctual jobs. Some charities on the boa
 1. **Can we do it?** Space, cabins, equipment, reach.
 2. **Can we make the deadline?** Add time for refueling. When in doubt, no.
 3. **What is left after fuel and the likely repairs?** Not the reward alone.
-4. **How dangerous?** Ask the client. A cargo run with valuable goods brings pirates.
+4. **How dangerous?** Ask the client. A cargo run with valuable goods brings pirates. An advert with "Danger on the way" pays more for a reason:
+   name the danger and your chance to win before you recommend it ([law-and-danger.md](law-and-danger.md)).
 5. **What is there afterward?** A port with more jobs is worth more than a lonely one.
 
 Then recommend **one** job, with the reward, the place, the time left and the risk. Two jobs to the same place are better than one.

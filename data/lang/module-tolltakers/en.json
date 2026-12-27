@@ -1,0 +1,38 @@
+{
+  "DEMAND_1": {
+    "description": "A pirate calls. {goods} is the name of the goods",
+    "message": "{tons} t of your {goods}, and we never met. You have two minutes."
+  },
+  "DEMAND_2": {
+    "description": "A pirate calls. {goods} is the name of the goods",
+    "message": "This lane has a toll, friend. Drop {tons} t of {goods} and fly on. Two minutes."
+  },
+  "DEMAND_3": {
+    "description": "A pirate calls. {goods} is the name of the goods",
+    "message": "I could shoot first and collect later. Or you drop {tons} t of {goods}. I will count to one hundred and twenty."
+  },
+  "HOW": {
+    "description": "How to pay a pirate",
+    "message": "Drop it from the cargo list on the left, or in the AI copilot window. Running or shooting counts as a no."
+  },
+  "NOTHING": {
+    "description": "The pirate finds an empty hold",
+    "message": "An empty hold? Not worth the fuel. Fly on."
+  },
+  "PAID": {
+    "description": "The pirate has the cargo",
+    "message": "Pleasure doing business. I never saw you."
+  },
+  "RUNNING": {
+    "description": "The player flees",
+    "message": "Running? Then we do it the other way."
+  },
+  "SHOT_AT": {
+    "description": "The player shoots first",
+    "message": "Wrong answer!"
+  },
+  "TIME_UP": {
+    "description": "Two minutes have passed",
+    "message": "Time is up."
+  }
+}

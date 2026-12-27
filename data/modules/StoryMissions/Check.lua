@@ -18,7 +18,7 @@ local limits = { title = 60, name = 40, job = 40, advert = 200, request = 600, m
 M.limits = limits
 
 local fields = { format = 'number', id = 'string', author = 'string', license = 'string', genre = 'string', title = 'string', client = 'table',
-	advert = 'string', request = 'string', urgency = 'string', stops = 'table', late = 'string' }
+	advert = 'string', request = 'string', urgency = 'string', stops = 'table', late = 'string', dangerous = 'boolean' }
 local onlyInFiles = { format = true, id = true, author = true, license = true }
 local genders = { female = true, male = true }
 local rules = { ['station:other'] = true, ['station:orbital'] = true, ['station:ground'] = true, ['station:start'] = true }
@@ -44,7 +44,7 @@ function M.problems(def, fromFile)
 
 	for k, v in pairs(def) do
 		if not fields[k] or not fromFile and onlyInFiles[k] then bad("unknown field '%s'", tostring(k))
-		elseif type(v) ~= fields[k] then bad("'%s' must be a %s", k, fields[k] == 'table' and (k == 'stops' and 'list' or 'object') or fields[k]) end
+		elseif type(v) ~= fields[k] then bad("'%s' must be a %s", k, fields[k] == 'table' and (k == 'stops' and 'list' or 'object') or fields[k] == 'boolean' and 'true or false' or fields[k]) end
 	end
 
 	local stops = type(def.stops) == 'table' and #def.stops or 0

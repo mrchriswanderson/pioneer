@@ -12,7 +12,7 @@ metadata:
 **What this is.** Every change we carry in one of upstream's files. Check each upstream merge against it, because a merge
 can undo a change without any error.
 
-**The next number is cs10.** Numbers are never used twice.
+**The next number is cs12.** Numbers are never used twice.
 
 | # | Change set | Status | Document | Work item |
 | --- | --- | --- | --- | --- |
@@ -24,6 +24,7 @@ can undo a change without any error.
 | cs06 | The version on the screen | `COMMITTED` | [cs06-version-on-screen.md](cs06-version-on-screen.md) | B-074 |
 | cs07 | Missions with a story, and the agent that writes them | `LIVE-VERIFIED` | [cs07-story-missions.md](cs07-story-missions.md) | B-069 |
 | cs08 | Scanning ships, pilots with different skill, the chance of winning | `COMMITTED` | [cs08-scan-and-pilots.md](cs08-scan-and-pilots.md) | B-072, B-075, B-076 |
+| cs11 | Pirates who ask for cargo first, and dangerous missions | `LIVE-VERIFIED` | [cs11-danger-on-the-way.md](cs11-danger-on-the-way.md) | B-089, B-090 |
 | cs10 | The AI copilot jumps to other stars | `LIVE-VERIFIED` | [cs10-star-jumps.md](cs10-star-jumps.md) | B-031 |
 | cs09 | No crash when a beam laser outlives its ship | `COMMITTED` | [cs09-beam-crash.md](cs09-beam-crash.md) | B-081 |
 
@@ -55,11 +56,13 @@ What an upstream merge could break, per change set.
 - **cs08:** upstream may give pilots a skill of its own ("should come from AI stats" in `src/ShipAICmd.cpp`). Then set theirs in place of ours. It may also
   rename the `Make...` functions of `ShipBuilder.lua`: then all pilots are alike again, without an error.
 - **cs09:** upstream may fix the same line in `src/Beam.cpp`. Then drop ours.
+- **cs11:** upstream may change the line in `data/modules/Pirates.lua` where a waiting pirate attacks. Then no toll taker comes by itself, without an error.
 
 ## History
 
 | When | What |
 | --- | --- |
+| 2026-12-26 | cs11. |
 | 2026-12-26 | cs10. |
 | 2026-12-26 | cs08 and cs09. |
 | 2026-12-26 | cs07. |

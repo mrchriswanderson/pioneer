@@ -17,6 +17,8 @@ local PlayerState = require 'PlayerState'
 local Space = require 'Space'
 local SystemPath = require 'SystemPath'
 local Timer = require 'Timer'
+local Commodities = require 'Commodities'
+local TollTakers = require 'modules.TollTakers.TollTakers' -- cs11
 local ui = require 'pigui'
 
 local PILOT_THREAT = 45     -- how good the pilots are on average: CombatPilots.lua picks a level, and nobody is told before the end
@@ -36,6 +38,8 @@ local scenarios = {
 	{ id = 'missiles', name = 'A pirate with missiles', about = 'The weak pirate with four guided missiles. Your ship has ECM',
 		ships = { { 'pumpkinseed', { 'laser.pulsecannon_1mw', 'missile.guided_s1', 'missile.guided_s1', 'missile.guided_s1', 'missile.guided_s1',
 			'misc.autopilot', 'sensor.radar' } } } },
+	{ id = 'toll', name = 'A toll taker', about = 'The strong pirate, who asks for a part of your cargo before shooting', goods = { 'computers', 6 }, toll = true,
+		ships = { { 'coronatrix', { 'laser.pulsecannon_2mw', 'shield.basic_s1', 'shield.basic_s1', 'misc.autopilot', 'sensor.radar' } } } },
 }
 
 -- The player's ship: the one of a new game at Mars, plus ECM and a target scanner
@@ -82,6 +86,7 @@ local function begin(s)
 	fresh = false
 	Game.SetTimeAcceleration('1x')
 	round = { scenario = s, started = Game.time, enemies = {}, left = #s.ships, pilot = CombatPilots.pick(PILOT_THREAT) }
+	if s.goods then P:GetComponent('CargoManager'):AddCommodity(Commodities[s.goods[1]], s.goods[2]) end
 	for _, ship in ipairs(s.ships) do
 		local e = Space.SpawnShipNear(ship[1], P, START_KM, START_KM)
 		e:SetLabel('PIRATE ' .. (#round.enemies + 1))
@@ -103,7 +108,7 @@ local function charge()
 	end
 	Game.SetTimeAcceleration('1x')
 	round.charging, round.started = nil, Game.time
-	for _, e in ipairs(round.enemies) do e:AIKill(P) end
+	for _, e in ipairs(round.enemies) do if not (round.scenario.toll and TollTakers.send(e)) then e:AIKill(P) end end
 	M.note('Practice: the fight begins', true)
 	local this = round
 	Timer:CallEvery(MISSILE_EVERY_S, function()
@@ -132,7 +137,7 @@ end
 -- Starts a fight. The first one begins at once, a later one in a new game, so that nothing is left of the one before.
 function M.start(id)
 	local s = find(id)
-	if not s then error("no such practice fight. There are 'weak', 'strong', 'group' and 'missiles'. Nothing was done.", 0) end
+	if not s then error("no such practice fight. There are 'weak', 'strong', 'group', 'missiles' and 'toll'. Nothing was done.", 0) end
 	if not M.active then error('this is not a practice game. The player starts one with Combat practice in the main menu. Nothing was done.', 0) end
 	if round then error('a practice fight is still running. Nothing was done.', 0) end
 	if fresh then
@@ -147,7 +152,7 @@ end
 function M.status()
 	if not M.active then return nil end
 	return { fight = round and { scenario = round.scenario.id, seconds = math.floor(Game.time - round.started), enemies_left = round.left } or nil,
-		last_result = M.results[#M.results], fights = 'weak, strong, group, missiles' }
+		last_result = M.results[#M.results], fights = 'weak, strong, group, missiles, toll' }
 end
 
 -- Called in every frame of a game
@@ -161,6 +166,7 @@ function M.update()
 	local P = Game.player
 	if round.left == 0 then return finish('won') end
 	if P:GetDockedWith() then return finish('escaped') end
+	if round.scenario.toll and TollTakers.hasPaid(round.enemies[1]) then return finish('paid') end
 	for _, e in ipairs(round.enemies) do
 		if e:exists() and P:DistanceTo(e) < AWAY_M then return end
 	end

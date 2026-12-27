@@ -118,7 +118,7 @@ again at each docking.
 
 ### Combat practice (r2)
 
-`data/modules/AIBridge/Practice.lua` adds a button to the main menu and four fights with fixed ships and equipment. Each later fight is a
+`data/modules/AIBridge/Practice.lua` adds a button to the main menu and five fights with fixed ships and equipment. Each later fight is a
 new game, so that nothing is left of the one before. A new ship has empty shields, so time runs at up to 100x until all are full.
 
 **It must never replace a save of the player.** The game saves in many places (F9, docking, leaving), so the block is in the one function

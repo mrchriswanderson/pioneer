@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "id": "core/captains-table",
+  "author": "Pioneer AI fork",
+  "license": "GPL-3.0",
+  "genre": "mystery",
+  "title": "The table with nine places",
+  "client": {
+    "name": "Ruben Achterberg",
+    "job": "Restorer",
+    "gender": "male"
+  },
+  "advert": "An old table from a ship that nobody can find. {pay}.",
+  "request": "Achterberg, furniture and repairs. In my crates is the captain's table of a ship that is in no register. A historian at {stop1} wants to see it. Since I wrote to them, somebody calls every night and offers me more than it is worth. I never gave anybody my number.",
+  "urgency": "normal",
+  "dangerous": true,
+  "stops": [
+    {
+      "place": "station:other",
+      "message": "The historian lays a hand on the wood and counts the places. \"Nine. But the crew list that I found has eight names.\" Under the ninth place somebody has scratched a date. It is next Tuesday."
+    }
+  ],
+  "late": "The historian has left, and took the crew list along. The caller has stopped calling, too. I don't like that at all."
+}

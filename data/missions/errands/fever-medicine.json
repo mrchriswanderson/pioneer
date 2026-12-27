@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "id": "core/fever-medicine",
+  "author": "Pioneer AI fork",
+  "license": "GPL-3.0",
+  "genre": "rescue",
+  "title": "Medicine for ward four",
+  "client": {
+    "name": "Amara Osei",
+    "job": "Doctor",
+    "gender": "female"
+  },
+  "advert": "Medicine is needed at {stop1}, and somebody else wants it too. {pay}.",
+  "request": "Doctor Osei here. Eleven people in ward four at {stop1} have a fever, and what they need is in my crates. The last pilot turned back when a strange ship began to follow. I need the medicine there by {deadline}. I won't pretend that it is a quiet trip.",
+  "urgency": "high",
+  "dangerous": true,
+  "stops": [
+    {
+      "place": "station:other",
+      "message": "A nurse opens the first crate before you have finished saying hello. Eleven doses are counted out on a tray, and then a twelfth. \"For you,\" says the nurse. \"You have been up as long as we have.\""
+    }
+  ],
+  "late": "The medicine came too late to help me with ward four. They were moved to another hospital last night. All of them will live, no thanks to us."
+}

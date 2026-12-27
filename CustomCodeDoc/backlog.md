@@ -105,9 +105,9 @@ Chris asked for these on 2026-12-26. The order is a suggestion.
 
 **Danger on the way** (Chris, 2026-12-26)
 
-- [ ] **B-089** **The toll taker:** a pirate who calls and asks for cargo before shooting. You pay, run or fight. The copilot hears the demand and
+- [x] **B-089** **The toll taker:** a pirate who calls and asks for cargo before shooting. You pay, run or fight. The copilot hears the demand and
   can drop cargo ([design](2026-12-26-pirates-alliances-and-deception.md) sec. 8.1)
-- [ ] **B-090** **Dangerous missions inside a star system:** a pirate may wait on the way. The mission says so before you accept it, and it pays more
+- [x] **B-090** **Dangerous missions inside a star system:** a pirate may wait on the way. The mission says so before you accept it, and it pays more
   ([design](2026-12-26-pirates-alliances-and-deception.md) sec. 8.2)
 
 **What the AI may not do by itself** (from the test of trick missions, B-082)
@@ -277,6 +277,7 @@ Pioneer is a game for one player. Its wiki says that ["actual multiplayer won't 
 
 | When | What |
 | --- | --- |
+| 2026-12-26 | B-089, the toll taker, and B-090, dangerous missions. Ticked: seen by Claude in test copies. |
 | 2026-12-26 | B-031, jumps to other stars, moved from r3 to r2 (Chris). Ticked: seen by Claude in test copies. |
 | 2026-12-26 | The toll taker (B-089) and dangerous missions (B-090) are in r2. The first mask, two types of pirates, and opinions with alliances (B-077 to B-079) are in r3 (Chris). |
 | 2026-12-26 | B-083 to B-088: tighter rules for what the AI does by itself, and a bug. Ticked: seen by Claude in test copies. |
