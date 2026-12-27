@@ -19,10 +19,11 @@ There is one kind, the **errand**. A client asks the pilot to visit 1 to 3 stati
 
 | There is | There is not, yet |
 | --- | --- |
-| A client with a name, a job and a face | Cargo, passengers or a fight |
+| A client with a name, a job and a face | Passengers, or cargo of your own choice |
 | A line on the board, and what the client says | A choice that changes the story |
 | A message at each stop. The story goes on there | A mission in another star system |
 | Pay after the last stop, and a deadline | A client who remembers the pilot |
+| Danger: a pirate may wait on the way | A pirate whom you name or describe |
 
 Small things that a pilot carries by hand are fine: a letter, a box, a recording. The game shows nothing in the cargo hold.
 
@@ -33,6 +34,10 @@ Small things that a pilot carries by hand are fine: a letter, a box, a recording
 - Short sentences and plain words, fit for a twelve-year-old.
 - Stops that are near each other.
 - Something new each time: another tone, another job, another number of stops.
+
+**A dangerous mission** has `"dangerous": true`. The game then puts sealed crates on board, picks how dangerous it is, pays more, and says all of it to the pilot.
+You write why somebody wants the crates. Say "my crates", never how many, and do not promise a pirate, because it does not always come. One stop must be farther
+away than a million kilometers. Dangerous missions are the salt, not the meal: about one in four.
 
 ## 3. What is true here
 

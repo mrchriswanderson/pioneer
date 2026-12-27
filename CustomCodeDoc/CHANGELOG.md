@@ -20,6 +20,15 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-26 -- Pirates who ask first, and dangerous missions
+
+**Work item:** B-089, B-090
+**Status:** `LIVE-VERIFIED`, in r2 (Chris)
+
+- [cs11](change-sets/cs11-danger-on-the-way.md): a toll taker names a part of your cargo and gives you two minutes. You pay, run or fight.
+- Some missions say "Danger on the way". They pay more, and a pirate may wait. Four such missions come with the game, and an AI can write more.
+- The copilot hears the demand and can drop the cargo after your Yes. A new practice fight shows it.
+
 ## 2026-12-26 -- The AI copilot jumps to other stars
 
 **Work item:** B-031

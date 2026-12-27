@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "id": "core/bees-for-the-dome",
+  "author": "Pioneer AI fork",
+  "license": "GPL-3.0",
+  "genre": "exploration",
+  "title": "Forty thousand passengers",
+  "client": {
+    "name": "Marisol Quiroga",
+    "job": "Beekeeper",
+    "gender": "female"
+  },
+  "advert": "Forty thousand small passengers, all asleep. A rival wants them. {pay}.",
+  "request": "Quiroga is the name. In my crates sleep forty thousand bees for the new garden at {stop1}. They are the only ones in this system that fly well in low gravity, and a rival would rather see them in another dome. Keep them cool, keep them quiet, and keep away from strangers.",
+  "urgency": "normal",
+  "dangerous": true,
+  "stops": [
+    {
+      "place": "station:other",
+      "message": "The gardeners open the crates among the first apple trees. For a minute nothing happens. Then one bee climbs up, turns twice in the wrong direction, corrects itself, and forty thousand others follow."
+    }
+  ],
+  "late": "They woke up on the way, didn't they? I can hear it from here. Please close that door."
+}

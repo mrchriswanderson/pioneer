@@ -3,9 +3,57 @@
     "description": "",
     "message": "Thank you! Please go to {station} first."
   },
+  "AMBUSH": {
+    "description": "A pirate on a dangerous mission",
+    "message": "There you are. Somebody told me about your crates."
+  },
+  "CARGO": {
+    "description": "Label on the mission screen",
+    "message": "Cargo:"
+  },
+  "CARGO_TONS": {
+    "description": "{goods} is the name of the goods",
+    "message": "{tons} t of {goods}"
+  },
   "COULD_YOU_REPEAT_THE_REQUEST": {
     "description": "",
     "message": "Could you repeat the original request?"
+  },
+  "DANGER": {
+    "description": "Label on the mission screen",
+    "message": "Danger:"
+  },
+  "DANGER_ADVERT": {
+    "description": "Added to an advert",
+    "message": "Danger on the way: {danger}."
+  },
+  "DANGER_ANSWER_HIGH": {
+    "description": "",
+    "message": "Yes. Expect a pirate on the way, and one with a good ship."
+  },
+  "DANGER_ANSWER_LOW": {
+    "description": "",
+    "message": "Probably not. But somebody has asked about these crates, so keep your eyes open."
+  },
+  "DANGER_ANSWER_MIDDLE": {
+    "description": "",
+    "message": "Perhaps. A pirate was seen on that route, and they know what my crates are worth."
+  },
+  "DANGER_HIGH": {
+    "description": "How dangerous a mission is",
+    "message": "high"
+  },
+  "DANGER_LOW": {
+    "description": "How dangerous a mission is",
+    "message": "low"
+  },
+  "DANGER_MIDDLE": {
+    "description": "How dangerous a mission is",
+    "message": "middle"
+  },
+  "DANGER_REQUEST": {
+    "description": "Added to what the client says",
+    "message": "You will carry {tons} t of {goods}. Be warned: a pirate may wait on the way. I would call the danger {danger}, and the pay is higher for it."
   },
   "DEADLINE": {
     "description": "Label on the mission screen",
@@ -27,6 +75,10 @@
     "description": "",
     "message": "How soon must it be done?"
   },
+  "LOST_CARGO": {
+    "description": "Message at the last stop",
+    "message": "Some of my crates are missing. That was not the deal, and I will not pay for it."
+  },
   "MISSION": {
     "description": "Label on the mission screen",
     "message": "Mission:"
@@ -43,6 +95,10 @@
     "description": "",
     "message": "No. It is an errand between stations, nothing more."
   },
+  "NO_ROOM": {
+    "description": "The ship is too full",
+    "message": "You need {tons} t of free space in your hold for my crates. Come back when you have it."
+  },
   "OK_AGREED": {
     "description": "",
     "message": "Ok, agreed."
@@ -54,6 +110,14 @@
   "PAID": {
     "description": "Message after the last stop",
     "message": "You have been paid {cash}."
+  },
+  "SEALED_CRATES": {
+    "description": "Goods of a mission",
+    "message": "Sealed crates"
+  },
+  "SEALED_CRATES_DESCRIPTION": {
+    "description": "Goods of a mission",
+    "message": "Crates that a client has given you to deliver. Nobody has told you what is in them."
   },
   "SEVERAL_STOPS": {
     "description": "",

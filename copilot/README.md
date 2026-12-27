@@ -101,6 +101,16 @@ It does this only while the AI may fly. Say for instance: `If pirates attack us,
 - The AI asks you with **Yes, do it** and **No** before it attacks a ship that has done nothing, the police, or anybody near a station.
 - **Take controls** ends the fight program, and you fly.
 
+### When a pirate asks first
+
+Some pirates name a part of your cargo and give you two minutes. The AI copilot window shows what they want and the time left. The AI hears it too, and tells you
+your choices with the chance to win.
+
+- **Pay:** press **Drop it**, or let the AI do it. The AI asks you first, unless it bought that cargo by itself. The ship then leaves you alone for good.
+- **Run, jump away or fight:** all of these mean no, and so does waiting too long.
+- Missions with **"Danger on the way"** in the advert can bring such a pirate, or one that shoots at once. They pay more, and the AI asks you before it takes one.
+  If you give away the cargo of the mission, the mission fails.
+
 ### How strong are they?
 
 Ask `Can we win this?` The AI scans the ships around you and says how likely it is that you win, and why.
@@ -121,6 +131,7 @@ as they are.** Connect the AI and press **Let the AI fly**, then pick a fight in
 | One strong pirate | Your kind of ship, with a 2 MW laser and two shields |
 | Three weak pirates | The weak pirate, three times |
 | A pirate with missiles | The weak pirate with four guided missiles |
+| A toll taker | The strong pirate, who first asks for a part of your cargo. Paying ends it too |
 
 Your ship is the one of a new game at Mars, with ECM and a target scanner added. Every fight begins 5 km apart and with full shields, so
 that results can be compared. Only the pilots differ, and at the end you learn who you fought. The next fight loads a new practice game and keeps your permission and the standing order.
@@ -150,7 +161,7 @@ Then open **another chat** and write: `Be the storyteller for my Pioneer game. F
 - **Story missions** in the AI copilot window picks the kind of story: mystery, intrigue, rescue, exploration, comedy, a surprise, or none.
 - The AI writes the words. The game works out the pay and the deadline, and refuses a mission that breaks its rules.
 - **Without an AI** the boards still get missions from the files in `data/missions/errands`. A mod can add its own files there.
-- For now each mission is an errand to 1 to 3 stations of one star system.
+- For now each mission is an errand to 1 to 3 stations of one star system. On some of them a pirate may wait.
 
 ## 6. Safety
 

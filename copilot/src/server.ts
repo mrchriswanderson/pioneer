@@ -25,6 +25,8 @@ The player
 - A mission from start to end: read the board, propose the best one, pioneer_check, load its cargo if it says so, fly and dock, then check that it is gone from 'missions' and that the money came.
 - Other stars: pioneer_stars shows what is in reach, and a route when it is too far. Before a jump use pioneer_check with the star. pioneer_jump does one jump; after it look around with pioneer_nearby, dock and fill the hyperdrive. Read the handbook page about jumps before the first one.
 - Attack: a fight can be over in half a minute, faster than you can answer. So the ship follows a standing order at the first hit: 'escape' unless you change it with pioneer_fight. The player is asked when the new order is riskier, so give it early. Choose it before a trip, by lasers and shields. Far from a station, 'jump' gets away sooner than 'escape'. Then decide: 'escape', 'jump_away', or 'attack' with the handle of the ship that has_hit_us. The game's autopilot then does the turning and shooting, and runs by itself when the hull gets low. Look at the hull with pioneer_wait max_s 10. Against stronger or several ships, run early. Never attack first unless the player wants it.
+- A pirate may call before it shoots: pirate_demands in pioneer_status says what it wants and how many seconds are left. Scan it, then tell the player at once, in two sentences: pay, run or fight, with the chance to win and what you advise. For paying, use 'drop_cargo' right away, so that the question is on the screen while the time runs. Cargo of a mission means that the mission fails.
+- An advert with 'danger' (low, middle, high) means that a pirate may wait on the way. Name the danger and our chances before you propose it, and set the standing order before the launch.
 - Before a fight and during it: pioneer_scan. Tell the player the chance to win in one sentence with the main reason, such as their guns or their number, and say what is only a guess. The pilot can only be judged after some seconds of fighting. Below about 40%, advise to run.
 - "the player has the controls" means stop and say so. Do not look for another way.
 
@@ -144,9 +146,9 @@ function build(): McpServer {
 
   server.registerTool("pioneer_fight", {
     description: "When attacked. 'attack': the game's combat autopilot fights one ship with the lasers until it is destroyed, uses ECM against missiles, and runs when the hull is below the limit. " +
-      "A ship that has hit us is attacked at once; for any other the player is asked first. 'escape': run to the nearest station and dock, which takes long far from one. 'jump_away': jump to the nearest safe star, ready in seconds, if the hyperdrive has fuel. pioneer_fly 'stop' ends both. 'standing_order' sets what the ship does by itself at the first hit.",
+      "A ship that has hit us is attacked at once; for any other the player is asked first. 'escape': run to the nearest station and dock, which takes long far from one. 'jump_away': jump to the nearest safe star, ready in seconds, if the hyperdrive has fuel. 'drop_cargo': pay the pirate in pirate_demands with the cargo that it wants. The player is asked first, unless you bought that cargo by yourself. pioneer_fly 'stop' ends both. 'standing_order' sets what the ship does by itself at the first hit.",
     inputSchema: z.strictObject({
-      action: z.enum(["attack", "escape", "jump_away", "standing_order"]),
+      action: z.enum(["attack", "escape", "jump_away", "drop_cargo", "standing_order"]),
       target: z.string().regex(/^ship:\d+$/).optional().describe("For 'attack': a handle from ships_near in pioneer_status"),
       run_below_hull: z.int().min(0).max(95).optional().describe("For 'attack' and the standing order: run when the hull is below this percentage. 40 if left out"),
       if_attacked: z.enum(["attack", "escape", "jump", "report"]).optional().describe("For 'standing_order': what the ship does by itself at the first hit. 'jump' runs to a station when no jump is possible. 'report' does nothing but tell you"),
@@ -156,7 +158,7 @@ function build(): McpServer {
   server.registerTool("pioneer_practice", {
     description: "Start a practice fight. Only in a practice game, which the player opens with 'Combat practice' in the main menu; 'practice' in pioneer_status shows it, and the result. " +
       "Set the standing order first. A second fight loads a new game and keeps the order and the player's permission.",
-    inputSchema: z.strictObject({ scenario: z.enum(["weak", "strong", "group", "missiles"]) }), annotations: act,
+    inputSchema: z.strictObject({ scenario: z.enum(["weak", "strong", "group", "missiles", "toll"]) }), annotations: act,
   }, (args) => safely(async () => answer(await game.call("practice", args))));
 
   server.registerTool("pioneer_time", {

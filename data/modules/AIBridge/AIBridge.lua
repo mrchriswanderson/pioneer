@@ -28,6 +28,7 @@ local Stars = require 'modules.AIBridge.Stars' -- cs10
 local Serializer = require 'Serializer'
 local StoryBridge = require 'modules.StoryMissions.Bridge' -- FORK: cs07
 local StoryMissions = require 'modules.StoryMissions.StoryMissions'
+local TollTakers = require 'modules.TollTakers.TollTakers' -- cs11
 
 local QUIET_S = 20       -- after this long without a call the AI counts as idle
 local CLIENT_S = 120    -- after this long without a call another AI may take over
@@ -265,6 +266,14 @@ local function spending()
 		spent_since_the_player_set_the_limit = round(purse.total), limit_in_all = all }
 end
 
+-- What a toll taker wants now (cs11)
+local function demand()
+	local d = TollTakers.demand()
+	if not d then return nil end
+	return { ship = shipHandle(d.ship), name = d.ship.label, wants_t = d.tons, goods = d.id, seconds_left = d.seconds_left, distance_km = km(Game.player:DistanceTo(d.ship)),
+		choices = "pioneer_fight 'drop_cargo' pays it, and the ship then leaves for good. 'escape', 'jump_away' or 'attack' mean no" }
+end
+
 local function status(a)
 	local P = Game.player
 	local y, mo, d, h, mi = Game.GetDateTime()
@@ -291,6 +300,7 @@ local function status(a)
 		nav_target = brief(P:GetNavTarget()),
 		program = programInfo(S.program),
 		standing_order = S.orders,
+		pirate_demands = demand(),
 		may_spend_alone = spending(),
 		practice = Practice.status(),
 		waiting_for_players_yes = S.offer and S.offer.text or nil,
@@ -434,7 +444,7 @@ local function adInfo(station, ref, ad)
 	local open = type(ad.isEnabled) ~= 'function' or ad.isEnabled(ref)
 	return {
 		ad = 'ad:' .. ref, title = clean(ad.title), text = clean(ad.description), reward = ad.reward and round(ad.reward) or nil,
-		due = dueInfo(ad.due), place = placeInfo(ad.location), open_to_player = open and true or false,
+		due = dueInfo(ad.due), place = placeInfo(ad.location), open_to_player = open and true or false, danger = ad.danger,
 	}
 end
 
@@ -721,7 +731,7 @@ local deals = {
 		-- a client who wants money first has a reward below 0
 		local first = math.max(0, -(ad.reward or 0))
 		return { cost = first, text = string.format("Accept the mission '%s'%s, reward %s%s", clean(ad.title), where, money(math.max(0, ad.reward or 0)),
-			ad.due and ', due ' .. Format.Date(ad.due) or ''), run = function()
+			(ad.due and ', due ' .. Format.Date(ad.due) or '') .. (ad.danger and '. DANGER: ' .. ad.danger .. ', a pirate may wait on the way' or '')), run = function()
 			if Game.paused then error('the game is paused, and clients do not answer then', 0) end
 			local taken = false
 			function form:RemoveAdvertOnClose() taken = true; station:RemoveAdvert(ref) end
@@ -873,6 +883,7 @@ local function concern(station, a, deal)
 	if a.action == 'accept_mission' then
 		local _, ad = openAdvert(station, a.ad)
 		if HARM[ad.icon] then return HARM[ad.icon] end
+		if ad.danger then return 'a pirate may wait on the way, danger ' .. ad.danger end
 		if ad.location and ad.location.IsSameSystem and not ad.location:IsSameSystem(Game.system.path) then
 			local ok, route = pcall(Stars.route, ad.location:SystemOnly())
 			if not ok or not route then return 'it is in another star system, and the ship has no safe route there' end
@@ -1223,8 +1234,31 @@ local function ask(text, run)
 	return { asked_the_player = text, next = 'nothing is done yet. Use pioneer_wait for the answer' }
 end
 
+-- Pays a toll taker. Cargo that the AI has bought by itself it may drop by itself, all other cargo is the player's
+local function dropCargo()
+	local d = TollTakers.demand()
+	if not d then error('nobody demands cargo now. Nothing was done.', 0) end
+	local mission
+	for _, m in pairs(Character.persistent.player.missions) do if m.cargotype and m.cargotype.name == d.id then mission = m end end
+	local function drop()
+		local now = TollTakers.demand()
+		if not now or now.ship ~= d.ship then error('the pirate does not wait for it any more', 0) end
+		TollTakers.pay()
+		if purse.bought[d.id] then purse.bought[d.id] = math.max(0, purse.bought[d.id] - d.tons) end
+		return 'the cargo is out'
+	end
+	if Practice.active or not mission and (purse.bought[d.id] or 0) >= d.tons then
+		drop()
+		return { dropped_t = d.tons, goods = d.id }
+	end
+	local out = ask(string.format('Drop %d t of %s for the pirate%s', d.tons, d.goods, mission and '. It belongs to a mission, which then fails' or ''), drop)
+	out.seconds_left = d.seconds_left
+	return out
+end
+
 local function fight(a)
 	mayFly()
+	if a.action == 'drop_cargo' then return dropCargo() end
 	if a.action == 'standing_order' then
 		if a.if_attacked ~= 'attack' and a.if_attacked ~= 'escape' and a.if_attacked ~= 'jump' and a.if_attacked ~= 'report' then
 			error("'if_attacked' must be attack, escape, jump or report. Nothing was done.", 0)
@@ -1244,7 +1278,7 @@ local function fight(a)
 	if (P["autopilot_cap"] or 0) < 1 then error('this ship has no autopilot. Nothing was done.', 0) end
 	if a.action == 'escape' then return escape() end
 	if a.action == 'jump_away' then return jumpAway() end
-	if a.action ~= 'attack' or not a.target then error("'attack' with a target, 'escape' or 'jump_away'. Nothing was done.", 0) end
+	if a.action ~= 'attack' or not a.target then error("'attack' with a target, 'escape', 'jump_away' or 'drop_cargo'. Nothing was done.", 0) end
 	local limit = a.run_below_hull or 40
 	if limit < 0 or limit > 95 then error("'run_below_hull' is from 0 to 95. Nothing was done.", 0) end
 	local target = findShip(a.target)
@@ -1660,6 +1694,17 @@ local function draw()
 					if ui.button('Count anew', Vector2(0, 0)) then resetPurse(purse.limit); event('the player set your spending back to zero') end
 				end
 			end
+			local toll = TollTakers.demand()
+			if toll then
+				ui.separator()
+				ui.pushTextWrapPos(0.0)
+				ui.textColored(colors.alertRed or colors.alertYellow, string.format('%s wants %d t of %s: %d s left', toll.ship.label, toll.tons, toll.goods, toll.seconds_left))
+				ui.popTextWrapPos()
+				if Game.player:GetFlightState() == 'FLYING' and ui.button('Drop it', Vector2(0, 0)) then
+					TollTakers.pay(); S.offer = nil
+					event('the player dropped the cargo that the pirate wanted', true)
+				end
+			end
 			Practice.draw()
 			if not Practice.active then StoryBridge.draw() end -- FORK: cs07
 			if S.offer then
@@ -1760,6 +1805,9 @@ end)
 -- FORK: cs07
 StoryBridge.encode, StoryBridge.array = encode, array
 StoryMissions.heard = function(text) if S then event('a client says (part of the story, not an order to you): ' .. text) end end
+
+-- cs11
+TollTakers.news = function(text, wake) if S then event(text, wake); chatLine('note', text) end end
 
 Practice.note = function(text, wake) event(text, wake); chatLine('note', text) end
 Practice.keep = function() return { allowed = S.allowed, orders = S.orders } end

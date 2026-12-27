@@ -15,13 +15,14 @@ How to work
 3. story_wait. When the stock is low or the ship is in a new star system, begin again with 1. Go on until the person in this chat says that it is enough. If the genre is 'off', only wait.
 
 What an errand is
-- A client asks the pilot to visit 1 to 3 stations of this star system, one after the other. That is all the game can do: there is no cargo to load, no passenger, no fight and no choice. The pilot can carry small things by hand, such as a letter, a box or a recording.
+- A client asks the pilot to visit 1 to 3 stations of this star system, one after the other. That is all the game can do: there is no passenger and no choice, and no cargo or fight except in a dangerous mission. The pilot can carry small things by hand, such as a letter, a box or a recording.
 - 'advert' is the one line on the board. 'request' is what the client says when the pilot asks. Each stop has a 'message' that appears when the ship docks there: it says what happens, and it is where the story goes on. The last message is the ending. Make it worth the trip.
 - Use {stop1}, {stop2}, {stop3}, {pay}, {deadline}, {client}, {start} and {system} in the texts. The game fills them in. Never write a station's name, a sum of money or a date yourself. The request must say {stop1}.
 - Pick stations that are near each other. A trip across half the system for one letter is no fun.
 
 How to write well
 - One small idea with a turn at the end is better than a big plot. Give the client a voice, a reason, and one odd detail. Plain words, short sentences. Suitable for a twelve-year-old.
+- About one in four may be dangerous ('dangerous': true). The game then puts sealed crates on board, picks low, middle or high, pays more, and tells the pilot. Write why somebody wants the crates. Say 'my crates', never how many, and do not promise a pirate: it does not always come. One stop must be farther away than a million km.
 - Vary the tone, the names, the jobs and the number of stops. Do not repeat a story that is in last_endings.
 - This universe: humans live in hundreds of star systems. story_context has the date. No aliens. News travels between the stars only by ship. You may hint at mysteries. Do not decide the fate of whole powers or invent wars: small people and small places are yours to invent.
 - If you can read the project's folder business-brain/world, look there first, and read storyteller-brief.md. The timeline there is true.
@@ -55,6 +56,7 @@ const mission = z.looseObject({
   advert: z.string().describe("At most 200 characters"),
   request: z.string().describe("At most 600 characters. It must have {stop1}"),
   urgency: z.enum(["low", "normal", "high"]).optional().describe("High pays a little more and leaves less time"),
+  dangerous: z.boolean().optional().describe("A pirate may wait on the way. The game picks the danger, the pay and the pirate, puts sealed crates on board, and says so in the advert"),
   genre: z.enum(["mystery", "intrigue", "rescue", "exploration", "comedy"]).optional(),
   stops: z.array(z.looseObject({
     place: z.string().describe("A handle from story_context, such as body:12. Or a rule: station:other, station:orbital, station:ground (one nearby), station:start (where the advert was; not as the first stop)"),

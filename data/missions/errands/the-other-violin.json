@@ -1,0 +1,28 @@
+{
+  "format": 1,
+  "id": "core/the-other-violin",
+  "author": "Pioneer AI fork",
+  "license": "GPL-3.0",
+  "genre": "intrigue",
+  "title": "One of these is real",
+  "client": {
+    "name": "Teodor Lindqvist",
+    "job": "Auctioneer",
+    "gender": "male"
+  },
+  "advert": "Two violins, one of them real. Somebody wants to know which. {pay}.",
+  "request": "Lindqvist, auctions and estates. My crates hold two violins for a buyer at {stop1}. One is four hundred years old, the other was made last month. I have told everybody that I don't know which is which. That is not true, and I fear that somebody has noticed.",
+  "urgency": "normal",
+  "dangerous": true,
+  "stops": [
+    {
+      "place": "station:other",
+      "message": "The buyer plays three notes on each, smiles, and keeps the new one. \"The old one is for whoever follows you,\" says the buyer. \"Take it back to {stop2}, and let them see you do it.\""
+    },
+    {
+      "place": "station:start",
+      "message": "So the buyer kept the new one? Good. I built it myself. Now let them steal the old one, if they like. It has been insured since breakfast."
+    }
+  ],
+  "late": "The auction is over, and the buyer has bought a piano. Keep out of the music trade, pilot."
+}
