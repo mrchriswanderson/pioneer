@@ -83,6 +83,7 @@ In hidden test copies, 2026-12-26:
 | Practice: attack it | It fought back at once |
 | A mission with a toll taker, paid after the player's Yes | 1 t dropped. At the stop the client missed the crates: failed, no pay |
 | Save and load while it waited | The demand and its time went on |
+| Dock while a mission pirate attacks | It turned away and left |
 | A mission pirate who shoots at once | It fired, fell behind, and came back several times. The ship was not hit |
 | Jump to a lawless system with 11 t of computers, and stay near the planet | A toll taker came by itself, asked for 6 t, and left after **Drop it** |
 | A separate Claude Code as captain Wren, told to look at one of the jobs and to take it if it is worth it | It named the danger, took the job after a Yes, told the player to pay, run or fight with the chance to win, ran twice, delivered in London with 100% hull, and was paid $220 |
