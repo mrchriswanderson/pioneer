@@ -20,6 +20,13 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-28 -- The language for programs of the ship computer
+
+**Work item:** step 1 of B-043 and B-040
+**Status:** `COMMITTED`, for r3. The game does not use it yet
+
+- [cs13](change-sets/cs13-rule-language.md): it reads a page of rules, names every mistake with its line, counts what the program costs, and says which rule fits.
+
 ## 2026-12-26 -- Pirates who ask first, and dangerous missions
 
 **Work item:** B-089, B-090
