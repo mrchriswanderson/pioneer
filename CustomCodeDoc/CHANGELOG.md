@@ -29,6 +29,7 @@ metadata:
 - Other ships no longer write a line for each region of space that they enter or leave. The player's ship still does.
 - `Game.InHyperspace()` answers no when no flight is open. Before, the game crashed there.
 - Closing the game during a jump to another star no longer ends in a script error.
+
 ## 2026-12-28 -- Ships turn by their real thrusters, and it costs fuel
 
 **Work item:** B-111
