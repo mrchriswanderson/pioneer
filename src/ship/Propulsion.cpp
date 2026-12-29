@@ -229,10 +229,9 @@ vector3d Propulsion::GetTurnAccel() const
 double Propulsion::GetTurnAccel(const vector3d &axis) const
 {
 	const vector3d accel = GetTurnAccel();
-	double most = INFINITY;
-	for (int i = 0; i < 3; i++)
-		if (fabs(axis[i]) > 1e-6) most = std::min(most, accel[i] / fabs(axis[i]));
-	return std::isfinite(most) ? most : 0.0;
+	const vector3d part(axis.x / accel.x, axis.y / accel.y, axis.z / accel.z);
+	const double length = part.Length();
+	return length > 0.0 ? 1.0 / length : 0.0;
 }
 
 double Propulsion::GetTurnTime(double angle) const

@@ -55,6 +55,7 @@ function M.report(ship, level, known)
 		learn('type', ship.shipId, 0.95)
 		learn('hull_t', def.hullMass, 0.9)
 		learn('size_m', ship:GetPhysicalRadius(), 0.95)
+		learn('turn_s', ship:GetTurnTime(), 0.6) -- FORK: cs16. Its size and its thrusters are in plain view, its load is not
 		learn('gun_power', guns, 0.3)
 		learn('shield_t', shields, 0.3)
 		learn('hull_percent', 100, 0.3)
@@ -66,6 +67,7 @@ function M.report(ship, level, known)
 		learn('shields_percent', ship:GetShieldsPercent() or 0, 0.95)
 		learn('armed', power > 0, 0.9)
 		learn('mass_t', ship.staticMass, 0.95)
+		learn('turn_s', ship:GetTurnTime(), 0.9)
 		if not ship:GetShieldsPercent() then learn('shield_t', 0, 0.9) end
 		if power == 0 then learn('gun_power', 0, 0.9) end
 	end
@@ -95,7 +97,7 @@ function M.show(known)
 	end
 	put('type', 'type'); put('mass_t', 'mass_t'); put('hull_t', 'hull_t'); put('hull_percent', 'hull_percent'); put('shield_t', 'shield_t')
 	put('shields_percent', 'shields_percent'); put('armed', 'armed'); put('guns', 'guns')
-	put('gun_power_t_per_s', 'gun_power', 1); put('missiles', 'missiles')
+	put('gun_power_t_per_s', 'gun_power', 1); put('missiles', 'missiles'); put('turn_around_s', 'turn_s', 1)
 	return out, least
 end
 
@@ -130,6 +132,14 @@ function M.inGunRange(d) return d < GUN_RANGE end
 -- do in that time. The numbers were fitted to duels of the game's own combat autopilot (cs08), which also flies for the AI.
 
 M.FIT = { pilot = { 0.22, 0.93, 1.45, 3.0 }, size = 1.05, steep = 2.1, base = 0.2 }
+-- FORK: cs16 -- CustomCodeDoc/change-sets/cs16-ship-turning.md -- a ship that turns this much faster gets behind the other one, which then hits
+-- half as often. Beginners do not know how. The first number is TURNS_FASTER in src/ShipAICmd.cpp
+M.NIMBLE = { ratio = 1.3, hits = 0.5 }
+
+local function hits(shooter, target, targetKnows)
+	if targetKnows and shooter.turn and target.turn and shooter.turn > M.NIMBLE.ratio * target.turn then return M.NIMBLE.hits end
+	return 1
+end
 
 local function winWith(me, enemies, level)
 	local order = {}
@@ -137,8 +147,8 @@ local function winWith(me, enemies, level)
 	table.sort(order, function(a, b) return a.hp < b.hp end)
 	local clock, loss = 0, 0
 	for _, e in ipairs(order) do
-		clock = clock + e.hp / (me.power * (e.size / 11) ^ M.FIT.size)
-		loss = loss + clock * e.power * M.FIT.pilot[level] * (me.size / 11) ^ M.FIT.size
+		clock = clock + e.hp / (me.power * hits(me, e, level > 1) * (e.size / 11) ^ M.FIT.size)
+		loss = loss + clock * e.power * hits(e, me, true) * M.FIT.pilot[level] * (me.size / 11) ^ M.FIT.size
 	end
 	if loss <= 0 then return 1 end
 	return 1 / (1 + math.exp(-(M.FIT.base + M.FIT.steep * math.log(math.max(me.hp, 0.1) / loss))))
@@ -147,12 +157,12 @@ end
 -- known: a list of reports, seen: what each pilot has shown, in the same order. Returns the chance, and its range
 function M.chance(ship, reports, seen)
 	local me = { hp = ShipDef[ship.shipId].hullMass * ship:GetHullPercent() / 100 + (ship['shield_cap'] or 0) * SHIELD_T * (ship:GetShieldsPercent() or 0) / 100,
-		power = gunPower(ship), size = ship:GetPhysicalRadius() }
+		power = gunPower(ship), size = ship:GetPhysicalRadius(), turn = ship:GetTurnTime() }
 	if me.power <= 0 then return 0, 0, 0 end
 	local enemies, sure, p = {}, 1, { 0, 0, 0, 0 }
 	for i, k in ipairs(reports) do
 		enemies[i] = { hp = math.max(0.5, k.hull_t.value * k.hull_percent.value / 100 + k.shield_t.value * k.shields_percent.value / 100),
-			power = k.gun_power.value, size = k.size_m.value }
+			power = k.gun_power.value, size = k.size_m.value, turn = k.turn_s and k.turn_s.value }
 		sure = math.min(sure, k.gun_power.sure, k.shield_t.sure)
 		for level, x in ipairs((M.pilot(seen[i]))) do p[level] = p[level] + x / #reports end
 	end
@@ -161,7 +171,7 @@ function M.chance(ship, reports, seen)
 	for level, weight in ipairs(p) do
 		for _, way in ipairs({ { off, 0.25 }, { 1, 0.5 }, { 1 / off, 0.25 } }) do
 			local seenAs = {}
-			for i, e in ipairs(enemies) do seenAs[i] = { hp = e.hp * way[1], power = e.power * way[1], size = e.size } end
+			for i, e in ipairs(enemies) do seenAs[i] = { hp = e.hp * way[1], power = e.power * way[1], size = e.size, turn = e.turn } end
 			local win = winWith(me, seenAs, level)
 			cases[#cases + 1] = { win, weight * way[2] }
 			sum = sum + win * weight * way[2]
