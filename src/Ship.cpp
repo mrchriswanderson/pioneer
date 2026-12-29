@@ -338,7 +338,8 @@ void Ship::Init()
 
 	SetMassDistributionFromModel();
 	// FORK: cs16 -- CustomCodeDoc/change-sets/cs16-ship-turning.md -- every ship here has a crew. Missiles are not a Ship
-	const ShipTurning turning = ShipTurning::FromSize(GetCollMesh()->GetAabb());
+	ShipTurning turning = ShipTurning::FromSize(GetCollMesh()->GetAabb());
+	turning.UseNozzles(GetNozzles(GetModel(), m_type->linThrust[THRUSTER_FORWARD])); // FORK: cs23
 	SetInertiaPerMass(turning.inertia);
 	m_propulsion->SetTurning(turning);
 	UpdateEquipStats();

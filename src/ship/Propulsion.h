@@ -30,8 +30,8 @@ public:
 	Propulsion();
 	virtual ~Propulsion(){};
 	// Acceleration cap is infinite
-	void Init(DynamicBody *b, SceneGraph::Model *m, const int tank_mass, const double effExVel, const float lin_Thrust[], const float ang_Thrust);
-	void Init(DynamicBody *b, SceneGraph::Model *m, const int tank_mass, const double effExVel, const float lin_Thrust[], const float ang_Thrust, const float lin_AccelerationCap[]);
+	void Init(DynamicBody *b, SceneGraph::Model *m, const float tank_mass, const double effExVel, const float lin_Thrust[], const float ang_Thrust);
+	void Init(DynamicBody *b, SceneGraph::Model *m, const float tank_mass, const double effExVel, const float lin_Thrust[], const float ang_Thrust, const float lin_AccelerationCap[]);
 
 	virtual void SaveToJson(Json &jsonObj, Space *space);
 	virtual void LoadFromJson(const Json &jsonObj, Space *space);
@@ -53,6 +53,10 @@ public:
 	// FORK: cs16 -- CustomCodeDoc/change-sets/cs16-ship-turning.md
 	// Without these limits, as in a missile, the ship turns as hard as its thrusters can
 	void SetTurning(const ShipTurning &turning) { m_turning = turning; }
+	// FORK: cs23 -- CustomCodeDoc/change-sets/cs23-thruster-placement.md
+	// A main engine that tilts: at full thrust it turns the missile with this torque. Without thrust it does nothing.
+	void SetGimbalTorque(double torque) { m_gimbalTorque = torque; }
+	double GetTurnFuelUse() const; // kg/s, what the nozzles use now to turn
 	vector3d GetTurnThrust() const; // the most for each axis, within what the crew can stand
 	vector3d GetTurnAccel() const;
 	double GetTurnAccel(const vector3d &axis) const; // around any axis of length 1 in the ship's own frame
@@ -115,8 +119,8 @@ public:
 		 * are used to pass things to/from shipStats;
 		 * may be better if you not expose these fields
 		*/
-	inline float FuelTankMassLeft() { return m_fuelTankMass * m_thrusterFuel; }
-	inline void SetFuelTankMass(int fTank) { m_fuelTankMass = fTank; }
+	inline float FuelTankMassLeft() const { return m_fuelTankMass * m_thrusterFuel; }
+	inline void SetFuelTankMass(float fTank) { m_fuelTankMass = fTank; }
 	void UpdateFuel(const float timeStep);
 	inline bool IsFuelStateChanged() { return m_fuelStateChange; }
 
@@ -149,13 +153,15 @@ private:
 	float m_linThrust[THRUSTER_MAX];
 	float m_angThrust;
 	ShipTurning m_turning{ vector3d(0.0), vector3d(1.0), INFINITY, INFINITY }; // FORK: cs16
+	double m_gimbalTorque = 0.0; // FORK: cs23
+	double m_thrustPower = 1.0;	 // FORK: cs23, better thrusters turn the ship faster too
 	vector3d m_linThrusters; // 0.0-1.0, thruster levels
 	vector3d m_angThrusters; // 0.0-1.0
 	// Used to calculate max linear thrust by limiting the thruster levels
 	float m_linAccelerationCap[THRUSTER_MAX];
 
 	// Fuel
-	int m_fuelTankMass;
+	float m_fuelTankMass; // FORK: cs23, a missile carries less than a tonne
 	double m_thrusterFuel; // 0.0-1.0, remaining fuel
 	double m_reserveFuel;  // 0.0-1.0, fuel not to touch for the current AI program
 	double m_effectiveExhaustVelocity;

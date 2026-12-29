@@ -77,3 +77,19 @@ It's main role is mid to long range courier. It's intended to avoid combat, rath
 ![Sinonatrix cockpit 018](https://wiki.pioneerspacesim.net/images/f/f4/Sinonatrix_cockpit_018.png)
 
 Cockpit (upcoming)
+
+## Thrusters and turning
+
+> **Coming in r3 of our fork.** In r2 the place of the thrusters does not count yet. How it works: [Thrusters](thrusters.md).
+
+Time to turn around, by 180 degrees, calculated from the thrusters in the model:
+
+| Ship | Load | Weight | Pitch | Yaw | Roll | Fuel for a turn |
+|---|---|---|---|---|---|---|
+| Sinonatrix | empty | 44 t | 5.9 s | 5.9 s | 5.9 s | 29 kg |
+| Sinonatrix | full | 117 t | 6.3 s | 6.1 s | 6.0 s | 76 kg |
+| Sinonatrix (Police) | empty | 51 t | 5.9 s | 5.9 s | 5.9 s | 33 kg |
+| Sinonatrix (Police) | full | 124 t | 5.9 s | 5.9 s | 5.9 s | 81 kg |
+
+The model marks 46 nozzles. The tank holds 54 t.
+With a full hold, the thrusters are the limit for pitch, yaw and roll. An empty ship can be limited by what the crew can stand.

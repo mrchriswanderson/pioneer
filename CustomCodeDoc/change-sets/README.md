@@ -12,7 +12,7 @@ metadata:
 **What this is.** Every change we carry in one of upstream's files. Check each upstream merge against it, because a merge
 can undo a change without any error.
 
-**The next number is cs25.** cs13 was not used here. cs23 is on a branch of its own. cs22 is the tuning of fights, on a branch of its own. Numbers are never used twice.
+**The next number is cs26.** cs13 was not used here. cs22 (the tuning of the fights) and cs25 are on branches of their own. Numbers are never used twice.
 
 | # | Change set | Status | Document | Work item |
 | --- | --- | --- | --- | --- |
@@ -25,6 +25,7 @@ can undo a change without any error.
 | cs07 | Missions with a story, and the agent that writes them | `LIVE-VERIFIED` | [cs07-story-missions.md](cs07-story-missions.md) | B-069 |
 | cs08 | Scanning ships, pilots with different skill, the chance of winning | `COMMITTED` | [cs08-scan-and-pilots.md](cs08-scan-and-pilots.md) | B-072, B-075, B-076 |
 | cs21 | The log of the game before is kept, and other ships do not fill the log. No crash when a script asks about hyperspace without a flight, and no error when the game closes during a jump | `LIVE-VERIFIED` | [cs21-game-log.md](cs21-game-log.md) | B-108, B-109, B-110 |
+| cs23 | Turning from the real thrusters, with fuel | `COMMITTED` | [cs23-thruster-placement.md](cs23-thruster-placement.md) | B-111 |
 | cs24 | The scripts hear about every ship that is destroyed | `LIVE-VERIFIED` | [cs24-ships-that-vanish.md](cs24-ships-that-vanish.md) | B-116 |
 | cs19 | The Log Book, and the memory of the AI captain | `COMMITTED` | [cs19-log-book.md](cs19-log-book.md) | B-035, B-097 |
 | cs20 | New kinds of story missions | `COMMITTED` | [cs20-new-story-missions.md](cs20-new-story-missions.md) | B-098 |
@@ -62,6 +63,7 @@ What an upstream merge could break, per change set.
 - **cs04:** upstream may fix the same in `TaskGraph`. The two tests in `src/test/TestTaskGraphWaiting.cpp` must pass; then drop ours.
 - **cs05:** upstream may change how `src/Pi.cpp` starts the renderer. `HiddenWindow` must keep working, or a test shows a window.
 - **cs16:** upstream may change how `src/ship/Propulsion.cpp` turns a ship, the fight in `AICmdKill`, or `angular_thrust` in the ship files. Then measure the times again.
+- **cs23:** upstream may change `src/Missile.cpp`, `AICmdKamikaze`, the fuel in `Propulsion`, the missile files, or the thrusters of a ship model. Then measure the times again, and fire missiles.
 - **cs07:** upstream may change `Mission`, `MissionUtils`, `Character` or the calls of a station's board. Then accept and finish one errand after a merge.
 
 - **cs08:** upstream may give pilots a skill of its own ("should come from AI stats" in `src/ShipAICmd.cpp`). Then set theirs in place of ours. It may also
@@ -88,6 +90,7 @@ What an upstream merge could break, per change set.
 | When | What |
 | --- | --- |
 | 2026-12-28 | cs21. |
+| 2026-12-28 | cs23. |
 | 2026-12-28 | cs24. |
 | 2026-12-28 | cs19. |
 | 2026-12-28 | cs20. |

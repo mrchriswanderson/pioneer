@@ -77,3 +77,19 @@ This ship is commonly used by the police forces in the Commonwealth of Independe
 ## Notes
 
 The Pumpkinseed is not recommended for beginner pilots due to it's spartan instrumentation, typical to OKB Kaluri ships. It's small crew compartment makes it very uncomfortable for long range travel, if the pilot isn't trained for prolonged flights. In well trained and disciplined hands it can be a formidable craft for some roles.
+
+## Thrusters and turning
+
+> **Coming in r3 of our fork.** In r2 the place of the thrusters does not count yet. How it works: [Thrusters](thrusters.md).
+
+Time to turn around, by 180 degrees, calculated from the thrusters in the model:
+
+| Ship | Load | Weight | Pitch | Yaw | Roll | Fuel for a turn |
+|---|---|---|---|---|---|---|
+| Pumpkinseed | empty | 14 t | 8.8 s | 5.5 s | 9.1 s | 7 kg |
+| Pumpkinseed | full | 27 t | 12.1 s | 5.5 s | 12.6 s | 11 kg |
+| Pumpkinseed (Police) | empty | 19 t | 10.2 s | 5.5 s | 10.6 s | 9 kg |
+| Pumpkinseed (Police) | full | 30 t | 12.7 s | 5.5 s | 13.2 s | 12 kg |
+
+The model marks 75 nozzles. The tank holds 10 t.
+With a full hold, the thrusters are the limit for pitch and roll. For the rest it is what the crew can stand.

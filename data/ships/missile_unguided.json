@@ -1,5 +1,7 @@
 {
    "tag" : "missile",
+   "fuel_tank_mass" : 0.4,
+   "effective_exhaust_velocity" : 60000.0,
    "forward_thrust" : 400000.0,
    "hull_mass" : 1,
    "model" : "missile",

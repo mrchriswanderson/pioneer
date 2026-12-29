@@ -34,7 +34,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-117**. B-111, B-112 and B-114 belong to work that is not merged yet.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-118**. B-114 and B-117 belong to work that is not merged yet.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
 - **A bug gets a number here too**, and its text starts with **Bug:**. How bugs are handled, and who decides what: [README.md](README.md) sec. 3.
@@ -208,6 +208,8 @@ program after it depends on how fast a ship turns.
   script did that on 2026-12-28; no way was found for a player to reach it ([cs21](change-sets/cs21-game-log.md))
 - [x] **B-110** **Bug, from the original Pioneer, so r2 probably has it too:** closing the game during a jump to another star ends in a script error. Found by the thread that
   builds the Log Book ([cs21](change-sets/cs21-game-log.md))
+- [ ] **B-111** **Turning from the real thrusters, with fuel** (Chris, 2026-12-28). Built: [cs23](change-sets/cs23-thruster-placement.md). **Left: some ships may need
+  a redesign.** Most need it: `ac33`, `venturestar`, `dsminer`, `bluenose`. The list with reasons is in sec. 5 there. Chris accepted the times for now (2026-12-28); a new version or design may come later
 - [x] **B-113** **Bug, also in r2.1 and upstream:** a game that was saved after a ship had burned up could not be loaded. Fixed in the loader ([cs19](change-sets/cs19-log-book.md))
 - [x] **B-116** **Bug, also in r2.1 and upstream:** when a pirate burned up or was crushed in an atmosphere, the game stopped within a minute if that pirate was lying in wait.
   Fixed for all scripts at once ([cs24](change-sets/cs24-ships-that-vanish.md))
@@ -231,6 +233,12 @@ full speed. What a program knows depends on the ship's sensors.
 - [ ] **B-030** **Flight plans:** the AI writes a list of steps, the game checks it and flies it alone, with a safe stop when a step fails
 - [ ] **B-041** **Sensors as limits:** delay, range and accuracy decide what a program knows, and better sensors improve them. A sensor also shows how visible the player's own ship is to others (Chris)
 - [ ] **B-042** The same sensor limits for the player's ship and the AI ships (Claude)
+- [ ] **B-112** **Different types of engines** (Chris asked on 2026-12-28: "Do we want to have different engine type? Let us talk about it and maybe that
+  is a later release?"). **A proposal by Claude, still to be discussed.** Today all ships have one kind, in grades that only push harder. Three examples:
+  - *Standard hydrogen drive*, today's: a bit of everything
+  - *Fusion torch*: very strong, but thirsty, hot, and easy to see from far away (B-041)
+  - *Ion drive*: uses very little fuel and is hard to see, but too weak to lift off from a planet, and slow in a fight
+  - **Open, for Chris:** can a station swap the type (Claude's suggestion), or does it belong to the ship?
 - [ ] **B-099** **Ghost ships:** a scan shows a ship that is not there. It needs the tracks of real sensors (B-041), and better sensors see through it (Claude)
 
 **A first step (Claude's suggestion):** a small program language of our own that can only read the ship's data and give the ship orders. A
@@ -334,6 +342,8 @@ Wanted, or only an idea. The label at the end says whose.
 
 | When | What |
 | --- | --- |
+| 2026-12-28 | New: B-111, turning from the real thrusters (cs23), and the ships that may need a redesign. |
+| 2026-12-28 | New: B-112, types of engines, a proposal for r4. |
 | 2026-12-28 | B-113 and B-116, two bugs with ships that burn up. Fixed in master, and noted for a possible r2.2. |
 | 2026-12-28 | r2.1 is published (Chris), with the fixes of B-096, B-106 and B-107. |
 | 2026-12-28 | B-115, a bug: six neighbours of B-109 with the same missing check. Not fixed, and in no release yet. |

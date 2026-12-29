@@ -72,3 +72,17 @@ Other common aftermarket configurations include:
 - Sensor arrays and science labs fitted for deep space research missions
 
 The military has also been known to fit long range ECM / jamming / sensing equipment for "electronic warfare" roles and fitting multi missile launchers to turn the Deneb into a "missile boat".
+
+## Thrusters and turning
+
+> **Coming in r3 of our fork.** In r2 the place of the thrusters does not count yet. How it works: [Thrusters](thrusters.md).
+
+Time to turn around, by 180 degrees, calculated from the thrusters in the model:
+
+| Ship | Load | Weight | Pitch | Yaw | Roll | Fuel for a turn |
+|---|---|---|---|---|---|---|
+| Deneb | empty | 115 t | 6.8 s | 6.8 s | 6.8 s | 229 kg |
+| Deneb | full | 477 t | 7.8 s | 9.6 s | 7.5 s | 949 kg |
+
+The model marks 24 nozzles. The tank holds 182 t.
+With a full hold, the thrusters are the limit for pitch, yaw and roll. An empty ship can be limited by what the crew can stand.

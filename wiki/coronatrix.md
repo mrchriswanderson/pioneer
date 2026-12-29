@@ -71,3 +71,19 @@ The Coronatrix could prove to be a dependable and likable craft even in the hand
 ![Coro on pad 04s](https://wiki.pioneerspacesim.net/images/9/94/Coro_on_pad_04s.png)
 
 ![Coro on pad 05s](https://wiki.pioneerspacesim.net/images/4/44/Coro_on_pad_05s.png)
+
+## Thrusters and turning
+
+> **Coming in r3 of our fork.** In r2 the place of the thrusters does not count yet. How it works: [Thrusters](thrusters.md).
+
+Time to turn around, by 180 degrees, calculated from the thrusters in the model:
+
+| Ship | Load | Weight | Pitch | Yaw | Roll | Fuel for a turn |
+|---|---|---|---|---|---|---|
+| Coronatrix | empty | 23 t | 5.8 s | 5.8 s | 5.8 s | 11 kg |
+| Coronatrix | full | 60 t | 5.9 s | 5.8 s | 5.8 s | 29 kg |
+| Coronatrix (Police) | empty | 23 t | 5.8 s | 5.8 s | 5.8 s | 11 kg |
+| Coronatrix (Police) | full | 60 t | 5.9 s | 5.8 s | 5.8 s | 29 kg |
+
+The model marks 38 nozzles. The tank holds 23 t.
+With a full hold, the thrusters are the limit for pitch. For the rest it is what the crew can stand.

@@ -81,3 +81,17 @@ Xylophis is a good ship for people with low demands. It is often used by hobbyis
 ![Xylo cockpit sketchfab](https://wiki.pioneerspacesim.net/images/3/32/Xylo_cockpit_sketchfab.png)
 
 Cockpit (upcoming)
+
+## Thrusters and turning
+
+> **Coming in r3 of our fork.** In r2 the place of the thrusters does not count yet. How it works: [Thrusters](thrusters.md).
+
+Time to turn around, by 180 degrees, calculated from the thrusters in the model:
+
+| Ship | Load | Weight | Pitch | Yaw | Roll | Fuel for a turn |
+|---|---|---|---|---|---|---|
+| Xylophis | empty | 6 t | 5.4 s | 5.4 s | 5.4 s | 1 kg |
+| Xylophis | full | 18 t | 5.4 s | 5.4 s | 5.4 s | 4 kg |
+
+The model marks 40 nozzles. The tank holds 5 t.
+Even with a full hold, the thrusters are strong enough. The limit is what the crew can stand.

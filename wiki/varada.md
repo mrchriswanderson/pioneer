@@ -71,3 +71,17 @@ The Varada saw several updates to its components throughout the century. These w
 Varada's uses are quite limited due to its small size and capacity. It's sometimes used as a cheap police vessel in poorer systems, usually with some kind of jury rigged weaponry. It doesn't really make a good fighter, because it lacks the needed protection, but it can be a formidable opponent in the hands of an experienced pilot, because of its good maneuverability and low profile.
 
 It's common for bulk ships to bring along one or two of these crafts, so there's a good, flexible, and light vessel available if the need arises. Its vertically pronounced layout makes it easy to store.
+
+## Thrusters and turning
+
+> **Coming in r3 of our fork.** In r2 the place of the thrusters does not count yet. How it works: [Thrusters](thrusters.md).
+
+Time to turn around, by 180 degrees, calculated from the thrusters in the model:
+
+| Ship | Load | Weight | Pitch | Yaw | Roll | Fuel for a turn |
+|---|---|---|---|---|---|---|
+| Varada | empty | 4 t | 5.4 s | 5.4 s | 5.4 s | 1 kg |
+| Varada | full | 12 t | 5.4 s | 5.4 s | 5.4 s | 3 kg |
+
+The model marks 28 nozzles. The tank holds 5 t.
+With a full hold, the thrusters are the limit for pitch. For the rest it is what the crew can stand.
