@@ -46,7 +46,12 @@ local function say(...) print('RADARTEST ' .. string.format(...)) end
 Event.Register('onGameStart', function()
 	local P = Game.player
 	local set = P:GetComponent('EquipSet')
-	if #set:GetInstalledOfType('sensor.radar') == 0 then set:Install(Equipment.Get('sensor.radar'):Instance()) end
+	if #set:GetInstalledOfType('sensor.radar') == 0 then
+		local radar = Equipment.Get('sensor.radar'):Instance()
+		local slot = set:GetFreeSlotForEquip(radar)
+		if not slot or not set:Install(radar, slot) then say('FAIL the radar does not fit') end
+		P:UpdateEquipStats()
+	end
 	Timer:CallAt(Game.time + 1, function()
 		for name, away in pairs { ['T-NEAR'] = 50, ['T-MID'] = 5000, ['T-FAR'] = 900000 } do
 			Space.SpawnShipNear('coronatrix', P, away, away):SetLabel(name)
@@ -88,6 +93,7 @@ ask() {
   port=$(sed -n 's/.*"port": *\([0-9]*\).*/\1/p' "$info"); token=$(sed -n 's/.*"token": *"\([^"]*\)".*/\1/p' "$info")
   ANSWER=$(curl -s -m 20 -H 'Content-Type: application/json' -H "X-Pioneer-Token: $token" -H 'User-Agent:' \
     -d "{\"client\":\"test\",\"method\":\"$1\",\"params\":$2${GAME_ID:+,\"game\":\"$GAME_ID\"}}" "http://127.0.0.1:$port/rpc") || fail "$1: no answer"
+  ANSWER=$(sed 's/"events":\[[^]]*\]//' <<< "$ANSWER") # The news of the game names ships too
   GAME_ID=$(sed -n 's/.*"game":"\([^"]*\)".*/\1/p' <<< "$ANSWER")
   echo "$1 $2: ${ANSWER:0:700}"
 }
@@ -99,6 +105,7 @@ has_not() { ! grep -Eq "$1" <<< "$ANSWER" || fail "too much: $1"; }
 GAME_ID=
 until_log ready
 grep RADARTEST "$LOG"
+! grep -q 'RADARTEST FAIL' "$LOG" || fail "the radar does not fit"
 drawn=$(sed -n 's/.*RADARTEST the screen shows \([0-9]*\) ships.*/\1/p' "$LOG")
 ask status '{"all":true}';                 has '"ships_near":\[\{'; has '"on_the_screen":\{'
 ask radar '{"kind":"ship"}';               has "\"found\":$drawn[,}]"

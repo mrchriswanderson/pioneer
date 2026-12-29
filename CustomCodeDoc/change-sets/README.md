@@ -27,7 +27,7 @@ can undo a change without any error.
 | cs40 | The AI sells, buys and swaps the parts of the ship | `LIVE-VERIFIED` | [cs40-ship-parts.md](cs40-ship-parts.md) | B-180 |
 | cs39 | A README and a bug page of our own | `COMMITTED` | [cs39-our-readme.md](cs39-our-readme.md) | B-054 |
 | cs38 | A button and a key that find the ship on the system map | `COMMITTED` | [cs38-find-my-ship.md](cs38-find-my-ship.md) | B-171 |
-| cs37 | The AI sees what the radar screen shows | `COMMITTED` | [cs37-ai-sees-radar.md](cs37-ai-sees-radar.md) | B-167 |
+| cs37 | The AI sees what the radar screen shows | `LIVE-VERIFIED` | [cs37-ai-sees-radar.md](cs37-ai-sees-radar.md) | B-167 |
 | cs36 | What the AI asks about, in five steps, up to full autonomy | `LIVE-VERIFIED` | [cs36-full-autonomy.md](cs36-full-autonomy.md) | B-165 |
 | cs35 | The text size of the AI copilot window | `LIVE-VERIFIED` | [cs35-copilot-text-size.md](cs35-copilot-text-size.md) | B-164 |
 | cs34 | The AI may take any mission, when the player allows it | `LIVE-VERIFIED` | [cs34-ai-takes-jobs.md](cs34-ai-takes-jobs.md) | B-163 |

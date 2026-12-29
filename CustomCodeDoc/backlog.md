@@ -271,8 +271,8 @@ A small release right after r3 (Chris, 2026-12-29). All parts are being built no
 - [ ] **B-171** **Find my ship:** a button on the map views that centers on the ship (Chris, 2026-12-29: "Can we get a button to center on our ship, as I've lost my ship?"), and the key **H**
   ([cs38](change-sets/cs38-find-my-ship.md)). Built, and its test in a hidden game passes. Open: Chris looks at it
 
-- [ ] **B-167** **The AI sees everything that the player's radar screen shows** (Chris, 2026-12-29), up to 1,000,000 km instead of 100 km. Built, waits for r3 and for its test in a game:
-  [cs37](change-sets/cs37-ai-sees-radar.md)
+- [ ] **B-167** **The AI sees everything that the player's radar screen shows** (Chris, 2026-12-29), up to 1,000,000 km instead of 100 km. Built, and its test in a hidden game passes
+  ([cs37](change-sets/cs37-ai-sees-radar.md)). Open: Chris tries it with an AI
 
 **After the pod works:** ship insurance (Chris, 2026-12-29). It has no release yet.
 

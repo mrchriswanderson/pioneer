@@ -13,7 +13,7 @@ metadata:
 | --- | --- |
 | **Change set** | cs37 |
 | **Work item** | B-167 |
-| **Status** | `COMMITTED` on its branch, for r3.1. **Not yet seen in a running game.** Waits for r3 |
+| **Status** | `LIVE-VERIFIED` in a hidden game, for r3.1. Not yet tried with a real AI |
 | **Touches** | Nothing of upstream's |
 | **Files of ours** | `data/modules/AIBridge/Sensors.lua` (new), `data/modules/AIBridge/AIBridge.lua`, `copilot/src/server.ts`, `CustomCodeBuildScripts/tests/ai-radar.sh` |
 
@@ -57,12 +57,18 @@ After loading, the game's radar list is empty until time runs. The AI then gets 
 
 ## 6. Tests
 
-**2026-12-29, without the game,** because Chris was flying on the same Mac:
+**2026-12-29, without the game:**
 
 - The real functions ran in the game's own Lua, with stand-ins for the engine: 15 checks of distances, names, direction, paging, a ship at 5,000 km, a loaded game, and no radar. All passed.
 - `lua-names`, `verify-fork.sh` and the copilot's own tests pass.
 
-**Written, but not run yet:** `CustomCodeBuildScripts/tests/ai-radar.sh`, which asks a hidden game over its web server. **Not tried: a real AI.**
+**2026-12-29, in a hidden game near Mars:** `CustomCodeBuildScripts/tests/ai-radar.sh` asks over the game's web server, as the copilot does. It passes:
+
+- The AI got as many ships as the game's radar list holds: 8, four of them docked.
+- It found the ships at 5,000 km and 900,000 km, and could not scan the one at 5,000 km.
+- With the radar taken out, it saw only the ship at 50 km.
+
+**Not tried:** a real AI, and cargo, missiles and hyperspace clouds in a game. The radar picture itself was not compared by eye.
 
 ## History
 
