@@ -19,7 +19,7 @@ copilot that talks with the player and flies the ship.
 | --- | --- | --- |
 | [mac-20260907-1](https://github.com/mrchriswanderson/pioneer/releases/tag/mac-20260907-1) | The game on a Mac, without the copilot | Published 2026-12-26 |
 | [r1](https://github.com/mrchriswanderson/pioneer/releases/tag/r1) | The Mac game with the AI copilot: it flew to Los Angeles and docked | Published 2026-12-26. B-014 is still open |
-| **r2** | The copilot at the station: prices, missions, jobs by prompt. Then combat, and jumps to other stars | **Being built now** |
+| [r2](https://github.com/mrchriswanderson/pioneer/releases/tag/r2) | The copilot at the station: prices, missions, jobs by prompt. Then combat, and jumps to other stars | Published 2026-12-28. Codex is untested (B-014) |
 | **r3** | Ships that turn like real ships, then a ship computer that runs combat programs | Next, sec. 4 |
 | After r3 | Wanted or planned, no release chosen | Sec. 5 |
 | Around r10 | Multiplayer, if we do it (Chris, 2026-12-26) | Sec. 6.2 |
@@ -142,8 +142,8 @@ Chris asked for these on 2026-12-26. The order is a suggestion.
 
 **To publish it**
 
-- [ ] **B-027** All tests pass, and each feature above was seen working in the game
-- [ ] **B-028** A branch, a tag, the downloads and the release page
+- [x] **B-027** All tests pass, and each feature above was seen working in the game, most of them by Claude in test copies
+- [x] **B-028** A branch, a tag, the downloads and the release page
 
 ## 4. Release r3: a ship computer
 
@@ -300,6 +300,7 @@ Pioneer is a game for one player. Its wiki says that ["actual multiplayer won't 
 | --- | --- |
 | 2026-12-28 | B-093: ships turn like real ships. First in r3 (Chris). |
 | 2026-12-28 | B-014: Chris tries Codex, after the coding of r2. Until then its steps are marked **Untested**. |
+| 2026-12-28 | r2 is published (Chris). B-027 and B-028 are ticked. |
 | 2026-12-28 | B-012 is ticked: Chris opened a packed r2 as a download. B-096, a bug with two open copies, is new. |
 | 2026-12-28 | B-095: head tracking, for a later release (Chris). |
 | 2026-12-28 | B-094, a bug: the head tracking error (Chris). Fixed in r2. |
