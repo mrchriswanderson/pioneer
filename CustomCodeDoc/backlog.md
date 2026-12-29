@@ -36,7 +36,8 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-175**.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-177**.
+  B-175 is kept for the technology tree.
   B-167 and B-171 are kept for r3.1: the AI sees what the radar screen shows, and Find my ship.
   B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
@@ -299,6 +300,8 @@ can think and react in real time, and can take the controls at any moment. What 
   2026-12-29): traders and police say by radio where they are, pirates stay silent, and a sensor needs no power in r4
 - [ ] **B-169** **A ping scanner:** one loud pulse when you want it. It follows nothing, but says that something could be out there. Every mark is real (Chris, 2026-12-29). Others hear it from far away (Claude).
   Proposal: [catalog](2026-12-29-sensor-parts.md) sec. 2.3. r4 is Claude's proposal too
+- [ ] **B-174** **Things that float in space:** debris of fights and lost cargo first, with the ping scanner (Chris, 2026-12-29). How often you meet one depends on the distance you travel, and there are more where more ships are. They damage
+  the ship if you fly into them, and the AI warns first. Then wrecks, then comets, with no release yet. The rule for the distance is a proposal from Claude: [catalog](2026-12-29-sensor-parts.md) sec. 9
 - [ ] **B-170** **Cloaking in levels** (Chris, 2026-12-29), and others who see us with their own sensors and arrays (B-042). Claude proposes four: quiet running (r4), a coating (r4.1), an active cloak (r5, decided by Chris), and
   a relic cloak found by research (no release yet). None hides you from everything, and an array is the answer to a cloak. Proposal: [catalog](2026-12-29-sensor-parts.md) sec. 6
 - [ ] **B-112** **Different types of engines** (Chris asked on 2026-12-28: "Do we want to have different engine type? Let us talk about it and maybe that
@@ -469,10 +472,10 @@ above: what you build could count for its track (B-140). **Chris has not chosen 
 - [ ] **B-173** **A power limit for the whole ship:** each part needs power, and not everything can run at once. Not in r4 (Chris, 2026-12-29: "let us put in back log"). It would change every part and ship of the
   game. Today the shop shows a power draw of 0 for all ([catalog](2026-12-29-sensor-parts.md) sec. 1)
 
-**Things that float in space** (Chris, 2026-12-29). **An idea to talk about, no release yet.**
+**Fines for dumping** (Chris, 2026-12-29). **No release yet.** The things that float in space are B-174, in r4.
 
-- [ ] **B-174** **Debris, comets and other loose objects** that fly through space (Chris). A ping finds them, and you find out what they are. Claude's list: debris of fights, lost cargo, wrecks, old satellites,
-  rocks, comets, and visitors from other stars. What the game has today, what it costs, and four points to talk about: [catalog](2026-12-29-sensor-parts.md) sec. 9
+- [ ] **B-176** **Fines for ships that dump things** or do not clean up after themselves, in trading spaces (Chris). An idea to talk about. Today only the player pays, and only for waste and illegal goods near a station. Claude's
+  proposal, with time to clean up before you pay: [catalog](2026-12-29-sensor-parts.md) sec. 10
 
 **Drones** (Chris, 2026-12-29: "I want to add drones at some point with programming computers"). **No release yet.**
 
@@ -539,6 +542,7 @@ Claude's proposal: the first after r4, the other two with the tracks and station
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | B-174, things that float in space, goes to r4 with debris and lost cargo first (Chris). New, with no release yet: B-176, fines for dumping (Chris). |
 | 2026-12-29 | Decided (Chris): honest ships say where they are, the active cloak comes in r5, every mark of a ping is real, and whose arrays you can link into (B-162, B-168 to B-170). New, with no release yet: B-173, a power limit for the ship, and B-174, things that float in space. |
 | 2026-12-29 | B-172: the game could start with a map from the player's grandfather (Chris). |
 | 2026-12-29 | B-172, the map that you discover, goes to r5. Decided too: what is hidden at the start, and who names things (Chris). |

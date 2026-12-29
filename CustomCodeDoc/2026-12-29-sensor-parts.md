@@ -1,8 +1,8 @@
 ---
 name: 2026-12-29-sensor-parts
-description: The catalog for r4 -- the sensors that a ship can buy, the upgrade modules that go into them, a ping scanner, four levels of cloaking, their ranges, errors, prices and tech levels, what a new ship starts with, and how each of them shows on the radar screen. Read it before any work on B-041, B-042, B-168, B-169, B-170, B-173 or B-174, or on what the radar screen shows.
+description: The catalog for r4 -- the sensors that a ship can buy, the upgrade modules that go into them, a ping scanner, four levels of cloaking, their ranges, errors, prices and tech levels, what a new ship starts with, and how each of them shows on the radar screen. Read it before any work on B-041, B-042, B-168, B-169, B-170, B-173, B-174 or B-176, or on what the radar screen shows.
 metadata:
-  status: draft -- the main choices are made (Chris, 2026-12-29); the parts and numbers are a proposal, things that float in space (sec. 9) are still to be discussed, nothing is built
+  status: draft -- the main choices are made (Chris, 2026-12-29); the parts and numbers are a proposal, fines for dumping (sec. 10) are still to be discussed, nothing is built
   owner: Chris
   written: 2026-12-29
 ---
@@ -24,7 +24,7 @@ metadata:
 | **Is the screen empty then?** | No. Planets and stations stay, and honest ships say by radio who and where they are (sec. 4.2) |
 | **What is the price of a strong radar, besides money?** | Others hear it from ten times as far as it sees (sec. 1) |
 | **How does the screen show what is uncertain?** | A solid mark, a fading one, a line without an end, or a hollow mark in a circle (sec. 5) |
-| **What is still open?** | Things that float in space: debris, wrecks, rocks and comets (sec. 9). The four questions of sec. 8 are decided |
+| **What is still open?** | Fines for ships that dump things (sec. 10). The questions of sec. 8 and 9 are decided |
 
 ## 1. Three rules behind the numbers
 
@@ -310,10 +310,10 @@ All four on 2026-12-29:
 | 3 | **When does the active cloak, level 3, come?** Levels 1 and 2 come in r4 and r4.1 | A. In r5, with smugglers and bounty hunters. B. In r4.1, with the arrays | A. The arrays, its answer, should exist first, and r4.1 stays small | **A** |
 | 4 | **May a ping show something where nothing is?** | A. Yes, about one mark in ten. B. No, every mark is real | A. It is what "could be out there" means | **B.** Real things that float in space come in its place (sec. 9) |
 
-## 9. An idea to talk about: things that float in space
+## 9. Things that float in space
 
 Chris, 2026-12-29: "let us talk about objects that appear that are just floating items, and Debris and comets and other types of items that are flying through space Because I think that's happening often in today's world." It is B-174.
-**Nothing here is decided.**
+What Chris decided is in sec. 9.6. The rest is **(Proposed)**.
 
 ### 9.1 How it is today, in the real world
 
@@ -373,19 +373,78 @@ Read in the code at `cd745de37`, not run.
 - **For a program** it is in `tracks` with `kind = 'object'`, and is never `hostile`.
 - **A trap for later:** a pirate that drifts cold between wrecks looks like one of them, until you come near.
 
-### 9.6 To talk about
+### 9.6 What Chris decided
+
+All on 2026-12-29:
+
+| # | Question | Decision |
+| --- | --- | --- |
+| 1 | **Which kinds first?** | Debris of fights and lost cargo, in r4 with the ping scanner. Then wrecks, then comets |
+| 2 | **How often?** | "It should be by distance traveled as time is not the idea here but yes more where we see more ships" (sec. 9.7) |
+| 3 | **Can they damage the ship?** | Yes, if you fly into them, and your AI warns you first |
+
+**The warning (Proposed)** comes from the ship computer, not from the language model, which is too slow. It can only warn of what a sensor sees. The radar that a new ship has sees small things from 25 km, and at 10 km/s that is 2.5 seconds. So the game
+never puts a solid thing on the course of a fast ship.
+
+### 9.7 How often, by distance (Proposed)
+
+One number per kilometer does not work: a flight between two planets is hundreds of millions of kilometers long, and a flight around a station a few thousand. So a kilometer counts more where ships are:
+
+| Where you fly | One find, on average, in | Why |
+| --- | --- | --- |
+| **Near a port:** up to 100,000 km from a station or its planet | 1 million km | All ships come through here, and here they lose things |
+| **Between the planets** | 1,500 million km, ten times the way from the Sun to Earth | Space is almost empty |
+
+**Then traffic counts:** the odds are multiplied by a number from 0.25 in a quiet system to 3 in a busy one. The game already knows how many trade ships fly in each system and to each station.
+
+**Example:** a flight of 225 million km between two planets gives 0.35 finds at normal traffic, so one in about three flights. In a busy system it is one in each flight, and in a quiet one, one in eleven.
+
+- **Faster time changes nothing,** because only the way counts.
+- **Flying in circles does not count.** Otherwise a ship in orbit at 10,000 times the speed of time would collect finds in seconds. A port gives at most one find for each arrival and each departure.
+- **A find waits until the ship is slow enough,** under about 10 km/s. Nobody can stop for a box while passing it at a thousand kilometers in a second. So most finds lie near ports, where a flight begins and ends.
+- **A fight is extra.** What a destroyed ship leaves behind is there because of the fight, and is not counted.
+- **One thing to repair first:** traders are meant to drop cargo when they are attacked. In the code, `data/modules/TradeShips/Events.lua:261` does not say how much, and `Ship:Jettison` then does nothing. Read, not run.
+
+## 10. An idea to talk about: fines for dumping
+
+Chris, 2026-12-29: "we should talk about fines in trading spaces in case ships dump or do not clean up after themselves." It is B-176. **Nothing here is decided.**
+
+### 10.1 What the game has today
+
+Read in the code at `cd745de37`, not run.
+
+- **There is a fine for dumping:** up to 10,000 credits, less in a lawless system. It counts within 50 km of the nearest station (`data/libs/Legal.lua`, `data/libs/SpaceStation.lua:525`).
+- **Only for waste and illegal goods.** Whoever drops good cargo pays nothing (`data/modules/CrimeTracking/CrimeTracking.lua`).
+- **Only for the player.** Other ships are never fined.
+- **It is hard.** Above 5,500 credits of fines the police may come after you, so in a lawful system one box of waste can be enough.
+- **Nobody can clean up.** Picking the box up again does not take the fine back.
+
+### 10.2 How it could work (Proposed)
+
+1. **A clean zone** around each station, 50 km as today. The station says so by radio when you arrive.
+2. **Everything you drop there counts,** also good cargo, and the debris of a fight that you started. Not what you drop because a pirate forces you, and not an escape pod.
+3. **First a warning, then the fine.** You have ten minutes to pick it up. If you do, you pay nothing.
+4. **The fine fits what you left:** a small sum for each ton of good cargo, more for waste, most for dangerous goods such as radioactive ones.
+5. **Somebody must see it.** The station sees far, but outside the zone nobody does. So dumping in the dark is possible, and somebody may find it later.
+6. **The same rules for all ships.** Traders lose things too, and pay.
+7. **Cleaning is a job:** the station pays for each thing that you bring in. That is a simple first income for a new pilot with a cargo scoop.
+
+**What it costs:** scripts only, a guess. The fine, the radio message and the scoop exist. New are the ten minutes, a list of who dropped what, and the job.
+
+### 10.3 To talk about
 
 | # | Question | Claude's suggestion |
 | --- | --- | --- |
-| 1 | **Which kinds first?** | Debris of fights and lost things, because they need only scripts. Then wrecks, because maps and stories need them. Comets last |
-| 2 | **How often?** | Seldom, and in certain places. About one find in an hour of flying near routes, more where a fight was. If it is everywhere, nobody looks any more |
-| 3 | **Can they damage the ship?** | Yes for rocks and wrecks that you fly into. No hits out of nowhere, because nobody could avoid them |
-| 4 | **Which release?** | The first kinds in r4, together with the ping scanner, so that a ping has something to find. The rest later |
+| 1 | **Is there time to clean up before you pay?** | Yes, ten minutes. A mistake is then not a crime |
+| 2 | **Does good cargo count too?** | Yes, but it is cheap. A box is a danger for others, whatever is in it |
+| 3 | **Do stations pay you for cleaning up?** | Yes, a little |
+| 4 | **Which release?** | With the floating things in r4, if it stays this small. Otherwise after it |
 
 ## History
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | Chris decided about things that float in space: debris and lost cargo first, in r4, how often depends on the distance, and they can damage the ship, with a warning. New: a rule for the distance, sec. 9.7, and an idea for fines, sec. 10. |
 | 2026-12-29 | Chris decided the four questions of sec. 8: honest ships say where they are, no power limit in r4, the active cloak in r5, and every mark of a ping is real. New: an idea for things that float in space, sec. 9. |
 | 2026-12-29 | New: the ping scanner, being seen by others, and four levels of cloaking (Chris). The levels, numbers and releases are a proposal. |
 | 2026-12-29 | First version, after Chris decided that the radar screen shows only what sensors, drones and arrays pick up, and asked for the parts and the upgrade modules. |
