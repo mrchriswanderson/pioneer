@@ -12,7 +12,7 @@ metadata:
 **What this is.** Every change we carry in one of upstream's files. Check each upstream merge against it, because a merge
 can undo a change without any error.
 
-**The next number is cs30.** cs28 is reserved for the ship computer. cs13 was not used here. Numbers are never used twice.
+**The next number is cs31.** cs28 (the ship computer) and cs30 (age) are being built on their own branches. cs13 was not used here. Numbers are never used twice.
 
 | # | Change set | Status | Document | Work item |
 | --- | --- | --- | --- | --- |
