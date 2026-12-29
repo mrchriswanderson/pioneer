@@ -1,8 +1,8 @@
 ---
 name: 2026-12-29-sensor-parts
-description: The catalog for r4 -- the sensors that a ship can buy, the upgrade modules that go into them, a ping scanner, four levels of cloaking, their ranges, errors, prices and tech levels, what a new ship starts with, and how each of them shows on the radar screen. Read it before any work on B-041, B-042, B-168, B-169 or B-170, or on what the radar screen shows.
+description: The catalog for r4 -- the sensors that a ship can buy, the upgrade modules that go into them, a ping scanner, four levels of cloaking, their ranges, errors, prices and tech levels, what a new ship starts with, and how each of them shows on the radar screen. Read it before any work on B-041, B-042, B-168, B-169, B-170, B-173 or B-174, or on what the radar screen shows.
 metadata:
-  status: draft -- that the screen shows only what sensors pick up is decided (Chris, 2026-12-29); the parts and numbers are a proposal, nothing is built
+  status: draft -- the main choices are made (Chris, 2026-12-29); the parts and numbers are a proposal, things that float in space (sec. 9) are still to be discussed, nothing is built
   owner: Chris
   written: 2026-12-29
 ---
@@ -17,14 +17,14 @@ metadata:
 | Question | Answer |
 | --- | --- |
 | **What can I buy?** | Five radars, two silent sensors, two ping scanners, and five modules that upgrade a sensor (sec. 2 and 3) |
-| **What does a ping do?** | One loud shout. The answer is blurred marks: something could be there. It follows nothing (sec. 2.3) |
+| **What does a ping do?** | One loud shout. The answer is blurred marks: something is there, and you find out what. It follows nothing (sec. 2.3) |
 | **Can others see me?** | Yes, by the same rules, and better sensors see you earlier (sec. 6.1) |
 | **Can I hide?** | Yes, in four levels, from "quiet" to a rare relic cloak. None hides you from everything (sec. 6.2) |
 | **What does a new ship have?** | Today's radar. It sees ships up to 100 km away (sec. 4) |
-| **Is the screen empty then?** | No. Planets and stations stay, and honest ships say by radio who and where they are (sec. 4.2, to decide) |
+| **Is the screen empty then?** | No. Planets and stations stay, and honest ships say by radio who and where they are (sec. 4.2) |
 | **What is the price of a strong radar, besides money?** | Others hear it from ten times as far as it sees (sec. 1) |
 | **How does the screen show what is uncertain?** | A solid mark, a fading one, a line without an end, or a hollow mark in a circle (sec. 5) |
-| **What does Chris decide?** | Four points (sec. 8) |
+| **What is still open?** | Things that float in space: debris, wrecks, rocks and comets (sec. 9). The four questions of sec. 8 are decided |
 
 ## 1. Three rules behind the numbers
 
@@ -33,7 +33,7 @@ metadata:
 3. **Being heard is the price of looking.** A radar is heard from about ten times its own range by a ship with a warning receiver.
 
 **Power and heat.** The shop shows "Power draw" for each part, but the value is always 0, and the game has no limit for it (`data/modules/Equipment/Stats.lua:30`). In r4 a sensor therefore costs money, a slot and silence, not power
-(Proposed, sec. 8, question 2). Heat counts in one way: a ship with burning engines is seen by infrared from a hundred times as far as one that drifts.
+(Chris, 2026-12-29). A power limit for the whole ship is an idea for later (B-173). Heat counts in one way: a ship with burning engines is seen by infrared from a hundred times as far as one that drifts.
 
 ## 2. The sensors (Proposed)
 
@@ -78,7 +78,7 @@ A radar follows ships. A ping scanner does not. You press a button, it shouts on
 | **Deep ping scanner** | 2 | 1,000 km | 60 s | 10,000 km | 6,500 | 9 |
 
 - **It gives marks, not ships.** Each has a direction (10 degrees), a rough distance (20% off either way) and an age. It has no name, no kind and no speed, and it fades away within 60 s.
-- **"Something could be out there."** The scanner listens for echoes that are much weaker than a radar would accept. So about one mark in ten is nothing at all (sec. 8, question 4). A second ping helps: what is real shows up again.
+- **Every mark is real** (Chris, 2026-12-29). There is always something, but it need not be a ship: it can also be a wreck, a lost box or a rock (sec. 9). "Something could be out there", and you have to find out what.
 - **Everybody hears it from ten times as far.** They learn your direction, and that you are looking for something. So a ping is a question that also gives an answer.
 - **Why it reaches farther than a radar (PLAUSIBLE):** it collects its energy for a minute, and it gives up exactness. A radar has to be sure many times in a minute.
 - **"One pulse" of a radar is something else** (step 5 of r4): one normal look, exact, and only as far as that radar sees.
@@ -132,9 +132,9 @@ slot of the ship, and a cheap radar with a module can be better for you than an 
 **Where the parts are sold.** The game decides by tech level: a station sells everything up to its own level, and is sometimes sold out of what is near that level. By the dice alone, 93% of the stations have level 3, 76% level 5, 64% level 6, 50%
 level 7, 36% level 8, 24% level 9 and 14% level 10 ([technology tree](2026-12-29-technology-tree.md), sec. 1). So the first two upgrades are easy to find, and a combat radar is worth a trip. The levels are those of sec. 7 there.
 
-### 4.2 Honest ships say where they are (Proposed, to decide)
+### 4.2 Honest ships say where they are
 
-Without this, the screen would be nearly empty: 100 km is little in a star system. Real ships and aircraft have the answer. They have a **transponder**, a small radio that says again and again who and where they are.
+Chris decided on 2026-12-29 that traders and police say where they are, and pirates stay silent. The details are **(Proposed)**. Without this, the screen would be nearly empty: 100 km is little in a star system. Real ships and aircraft have the answer. They have a **transponder**, a small radio that says again and again who and where they are.
 
 - **Every ship has one**, and it costs nothing. It is heard up to 1,000,000 km away, at the speed of light. It gives the name, the kind of ship and the place.
 - **Traders, police and station traffic leave it on.** So the screen looks alive, as today.
@@ -257,7 +257,7 @@ What the screen, the AI and the programs know about a ship grows in steps:
 
 | Level | You know | Comes from |
 | --- | --- | --- |
-| **1. Something is there** | A direction, perhaps a rough distance. It may be nothing at all | Ping, warning receiver, infrared alone |
+| **1. Something is there** | A direction, perhaps a rough distance. It may be a ship or a thing that floats | Ping, warning receiver, infrared alone |
 | **2. Known** | Place, speed and size: small, medium or large | Radar, infrared together with a radar, an array of two or more |
 | **3. Identified** | The kind of ship, its name, and its state | A target scanner, or nearer than 10 km. A transponder says name and kind too, but that is only what the ship says |
 
@@ -273,7 +273,9 @@ A mask makes level 3 false. A cloak keeps you from level 1.
 | **`order.cloak(true)`** | Level 3 on. `false` ends it |
 | **`ship.seen_from`** | How far away today's radar could see you now, in meters |
 
-### 6.6 When (Proposed)
+### 6.6 When
+
+Chris decided on 2026-12-29 that the active cloak, level 3, comes in r5. The rest is **(Proposed)**.
 
 | Release | Part | Why there |
 | --- | --- | --- |
@@ -297,18 +299,93 @@ The steps are those of the design, sec. 9:
 
 **Not known yet:** what the tracks of all ships cost in speed. How crowded the screen is with transponders in a busy system. Whether sockets inside a sensor look right in the equipment screen, and whether the radar of an old saved game gets them.
 
-## 8. To decide
+## 8. What Chris decided
+
+All four on 2026-12-29:
 
 | # | Question | Options | Recommended | Decision |
 | --- | --- | --- | --- | --- |
-| 1 | **Do honest ships say by radio where they are?** | A. Yes, traders and police do, pirates do not. B. No, only sensors show ships, so the screen is nearly empty at first | A. The screen stays alive, and what is hidden becomes interesting | **Open** |
-| 2 | **Does a sensor need power?** | A. Not in r4: its price is that others hear it. B. Yes, with a power limit for the whole ship | A. B would change every part and ship of the game | **Open** |
-| 3 | **When does the active cloak, level 3, come?** Levels 1 and 2 come in r4 and r4.1 | A. In r5, with smugglers and bounty hunters. B. In r4.1, with the arrays | A. The arrays, its answer, should exist first, and r4.1 stays small | **Open** |
-| 4 | **May a ping show something where nothing is?** | A. Yes, about one mark in ten. B. No, every mark is real | A. It is what "could be out there" means | **Open** |
+| 1 | **Do honest ships say by radio where they are?** | A. Yes, traders and police do, pirates do not. B. No, only sensors show ships, so the screen is nearly empty at first | A. The screen stays alive, and what is hidden becomes interesting | **A** |
+| 2 | **Does a sensor need power?** | A. Not in r4: its price is that others hear it. B. Yes, with a power limit for the whole ship | A. B would change every part and ship of the game | **A**, and B goes into the backlog (B-173) |
+| 3 | **When does the active cloak, level 3, come?** Levels 1 and 2 come in r4 and r4.1 | A. In r5, with smugglers and bounty hunters. B. In r4.1, with the arrays | A. The arrays, its answer, should exist first, and r4.1 stays small | **A** |
+| 4 | **May a ping show something where nothing is?** | A. Yes, about one mark in ten. B. No, every mark is real | A. It is what "could be out there" means | **B.** Real things that float in space come in its place (sec. 9) |
+
+## 9. An idea to talk about: things that float in space
+
+Chris, 2026-12-29: "let us talk about objects that appear that are just floating items, and Debris and comets and other types of items that are flying through space Because I think that's happening often in today's world." It is B-174.
+**Nothing here is decided.**
+
+### 9.1 How it is today, in the real world
+
+Chris is right about the space near Earth. ESA counts about [1.2 million pieces of 1 to 10 cm](https://sdup.esoc.esa.int/discosweb/statistics/) around it (May 2025), and about
+[40,000 objects are tracked](https://www.esa.int/Space_Safety/Space_Debris/ESA_Space_Environment_Report_2025). Visitors from other stars exist too: in July 2025 the [third one](https://science.nasa.gov/solar-system/comets/3i-atlas/3i-atlas-facts-and-faqs/)
+was found, the comet 3I/ATLAS. **But far from planets, space is almost empty.** Between two planets, a real ship would meet nothing for years. So the game needs places where things are, and a reason why they are there.
+
+### 9.2 Which kinds (Proposed)
+
+| Kind | Where | Why a player cares |
+| --- | --- | --- |
+| **Debris of a fight** | Where a ship was destroyed | Metal and cargo to pick up, and a sign that somebody shoots here |
+| **Lost things**: cargo, a tool, an escape pod | Along the trade routes, near stations | Bring it back, keep it, or save somebody |
+| **Wrecks** | Off the routes, near old stations | Parts, a ship's log, an old map ([map design](2026-12-29-map-discovery.md) sec. 5). The best find of all |
+| **Old satellites and beacons** | In orbits | Some still send. Others are only scrap |
+| **Rocks**, some meters wide | Near asteroids and rings | Ore, a hiding place, and a danger |
+| **Comets** | On long orbits, bright near the star | Ice for fuel, and a sight to fly to. A tail hides a ship from infrared |
+| **A visitor from another star** | Once in a long while, very fast | Few have seen one. You have days to reach it, then it is gone. It fits research (B-137) |
+
+### 9.3 What the game has today
+
+Read in the code at `cd745de37`, not run.
+
+| Today | Where |
+| --- | --- |
+| **A script can put a loose object into space,** with any model, a speed, and a time to live. 0 means for ever. A ship with a cargo scoop picks it up. It is saved with the game | `Space.SpawnCargoNear`, `src/lua/LuaSpace.cpp:746`, and `src/CargoBody.cpp` |
+| **One kind of mission makes a debris field already:** some boxes, waste and escape pods around a planet | `data/modules/Scoop/Scoop.lua` |
+| **Asteroids are places,** like planets, with ground and an orbit. No loose rocks | `src/galaxy/` |
+| **No comets.** The code does not know them | -- |
+| **Models:** a cargo box, an escape pod, a missile, and the ships. **No rock, no broken ship, no satellite** | `data/models/` |
+
+### 9.4 What it costs
+
+- **Debris and lost things are cheap:** scripts only, with the models we have. The mission above shows how.
+- **A wreck is a ship without a pilot.** It must not be a loose object, or a large cargo scoop would swallow it whole. A broken look needs new models.
+- **Rocks need models too,** a few shapes in several sizes.
+- **Comets are the most work.** The place can be an icy asteroid on a long orbit, but the tail is new drawing code in C++.
+- **Everything is gone after a jump,** as with drones (the design, sec. 11.5). So what should stay is kept in a list, and becomes a real thing only when a ship is near. The game's own authors write in `CargoBody.cpp` that they delete loose cargo after
+  some time, so that it does not clutter the star system.
+- **How many at once?** A few dozen near the ship should be no problem, a guess. It has to be measured.
+- **Speed is a danger, and also a problem.** Two things in different orbits meet at several kilometers in a second. At 10 km/s a thing moves 167 m in one step of the game, so it may pass through a ship without a hit. Things near the player should
+  drift slowly, or be only seen.
+
+### 9.5 How a ping tells them from ships
+
+**It does not, and that is the point.** Every mark is real (Chris), but it only says "something is there". Finding out what is the player's job:
+
+| Look with | A ship that hides | A thing that floats |
+| --- | --- | --- |
+| **A ping** | A soft patch | The same patch. A small box shows only within a quarter of the range, 125 km |
+| **A second ping, a minute later** | May have changed its course | Has moved exactly as things fall |
+| **Infrared** | Warm: seen from 3,000 km, also when it drifts | Cold: seen only from close by |
+| **Radar** | A track with a size | A track with a size too, and never a change of speed |
+| **Target scanner, or nearer than 10 km** | The kind of ship | "Wreck", "cargo", "rock" |
+
+- **On the radar screen** a thing gets its own sign, a small cross, once it is known. Before that it looks like everything unknown.
+- **For a program** it is in `tracks` with `kind = 'object'`, and is never `hostile`.
+- **A trap for later:** a pirate that drifts cold between wrecks looks like one of them, until you come near.
+
+### 9.6 To talk about
+
+| # | Question | Claude's suggestion |
+| --- | --- | --- |
+| 1 | **Which kinds first?** | Debris of fights and lost things, because they need only scripts. Then wrecks, because maps and stories need them. Comets last |
+| 2 | **How often?** | Seldom, and in certain places. About one find in an hour of flying near routes, more where a fight was. If it is everywhere, nobody looks any more |
+| 3 | **Can they damage the ship?** | Yes for rocks and wrecks that you fly into. No hits out of nowhere, because nobody could avoid them |
+| 4 | **Which release?** | The first kinds in r4, together with the ping scanner, so that a ping has something to find. The rest later |
 
 ## History
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | Chris decided the four questions of sec. 8: honest ships say where they are, no power limit in r4, the active cloak in r5, and every mark of a ping is real. New: an idea for things that float in space, sec. 9. |
 | 2026-12-29 | New: the ping scanner, being seen by others, and four levels of cloaking (Chris). The levels, numbers and releases are a proposal. |
 | 2026-12-29 | First version, after Chris decided that the radar screen shows only what sensors, drones and arrays pick up, and asked for the parts and the upgrade modules. |
