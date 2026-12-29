@@ -24,7 +24,7 @@ local function gunPower(ship)
 	local power, names = 0, {}
 	for _, gun in ipairs(ship:GetComponent('EquipSet'):GetInstalledOfType('weapon')) do
 		local l = gun.laser_stats
-		if l and l.mining ~= 1 then
+		if l then -- a mining cannon hits ships as well
 			power = power + l.damage / 1000 / l.rechargeTime * (l.dual == 1 and 2 or 1) * (l.beam == 1 and BEAM or 1)
 			names[#names + 1] = gun:GetName()
 		end
@@ -59,6 +59,7 @@ local PATIENT_S = 20
 local PAUSE_S = 60      -- a longer pause between two looks, and the watch begins anew
 local MASKED = { 'gun_power', 'shield_t', 'shields_percent', 'hull_percent', 'armed', 'guns', 'missiles' }
 local DOUBT = 0.5       -- how sure a value is that may be false
+local OTHER = 0.3       -- how much a suspected mask counts for the chance of winning. A doubt is no proof, so the mask still helps (cs22)
 
 -- Is this scan deceived? Returns the mode of the mask when it is
 local function deceived(ship, level, known, from)
@@ -128,6 +129,13 @@ function M.report(ship, level, known, from)
 		learn('mass_t', ship.staticMass, 0.95)
 		learn('turn_s', ship:GetTurnTime(), 0.9) -- cs16
 		if not says.shields then learn('shield_t', 0, sure) elseif known.shield_t.sure == 0 then known.shield_t = { value = select(2, usual(ship.shipId)), sure = 0.3, at = now } end
+		-- cs22: a lion shines so brightly that even a simple scanner takes it for something big
+		if mode == 'lion' and level < 2 then
+			known.gun_power, known.shield_t = { value = says.power, sure = 0.35, at = now }, { value = says.shield_t, sure = 0.35, at = now }
+			known.bright = true
+		elseif known.bright then -- the mask went off, or was seen through
+			known.bright, known.gun_power.sure, known.shield_t.sure = nil, 0, 0
+		end
 		if says.power == 0 then learn('gun_power', 0, sure) elseif known.gun_power.sure == 0 then known.gun_power = { value = (usual(ship.shipId)), sure = 0.3, at = now } end
 		if level >= 2 then
 			learn('gun_power', says.power, sure)
@@ -254,7 +262,7 @@ function M.chance(ship, reports, seen, count)
 	-- What is only known from the type of ship may be off by this much, both ways. Each case counts by how likely it is
 	local off, cases, sum = 1 + (1 - sure) * 0.6, {}, 0
 	for level, weight in ipairs(p) do
-		for _, way in ipairs(doubt and { { 1, 0.5 }, { 1, 0.5, true } } or { { off, 0.25 }, { 1, 0.5 }, { 1 / off, 0.25 } }) do
+		for _, way in ipairs(doubt and { { 1, 1 - OTHER }, { 1, OTHER, true } } or { { off, 0.25 }, { 1, 0.5 }, { 1 / off, 0.25 } }) do
 			local seenAs = {}
 			for i, e in ipairs(enemies) do e = way[3] and e.other or e; seenAs[i] = { hp = e.hp * way[1], power = e.power * way[1], size = e.size, turn = e.turn } end
 			local win = winWith(me, seenAs, level)

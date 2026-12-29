@@ -482,6 +482,13 @@ void Ship::SetPercentHull(float p)
 	Properties().Set("hullPercent", 100.0f * (m_stats.hull_mass_left / float(m_type->hullMass)));
 }
 
+// FORK: cs22 -- CustomCodeDoc/change-sets/cs22-fight-tuning.md
+void Ship::SetPercentShields(float p)
+{
+	m_stats.shield_mass_left = 0.01f * Clamp(p, 0.0f, 100.0f) * m_stats.shield_mass;
+	Properties().Set("shieldMassLeft", m_stats.shield_mass_left);
+}
+
 void Ship::UpdateMass()
 {
 	SetMass(((double)m_stats.static_mass + m_propulsion->FuelTankMassLeft()) * 1000);

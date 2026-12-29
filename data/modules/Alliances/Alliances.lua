@@ -42,8 +42,10 @@ local RENEW_S = 10 * DAY     -- a deal can be made anew in its last days
 local ABROAD = 0.5           -- how often one of theirs is near outside their own area, once for each arrival
 local AGAIN_S = DAY          -- they come at most once in this time
 local HELP_KM = { 15, 25 }  -- near enough to be there in time
-local HELP_THREAT = { 15, 40 }
+local HELP_THREAT = { 25, 45 }
+local HELP_PILOT = 'veteran' -- who comes for a friend is not a beginner
 local HELP_HULL = 40         -- percent. A helper leaves below this
+M.helper = { threat = HELP_THREAT, pilot = HELP_PILOT, km = HELP_KM, leaves = HELP_HULL } -- cs22: for measure-fights.sh
 local FAR_M = 2e5            -- an attacker farther away than this is no danger any more
 local WITNESS_M = 1e5        -- the law sees who helps, when a station or the police are this near
 
@@ -182,7 +184,7 @@ local function sendHelp(foe)
 			for _ = 1, Engine.rand:Integer(1, 3) do
 				local ship = ShipBuilder.MakeShipNear(Game.player, MissionUtils.ShipTemplates.GenericPirate, Engine.rand:Number(HELP_THREAT[1], HELP_THREAT[2]), HELP_KM[1], HELP_KM[2])
 				ship:setprop('band', band)
-				CombatPilots.assign(ship, 'regular')
+				CombatPilots.assign(CombatPilots.ready(ship), HELP_PILOT)
 				S.helpers[ship] = { band = band, target = foe }
 				ship:AIKill(foe)
 				first = first or ship
@@ -237,6 +239,7 @@ end
 function M.startCall(band)
 	local friend = ShipBuilder.MakeShipNear(Game.player, MissionUtils.ShipTemplates.GenericPirate, Engine.rand:Number(10, 25), CALL_KM[1], CALL_KM[2])
 	local foe = ShipBuilder.MakeShipNear(friend, MissionUtils.ShipTemplates.GenericPirate, Engine.rand:Number(10, 25), 4, 8)
+	CombatPilots.ready(friend); CombatPilots.ready(foe)
 	friend:setprop('band', band)
 	foe:setprop('band', Standing.rival(band))
 	friend:SetHullPercent(60)

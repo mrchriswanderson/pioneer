@@ -62,7 +62,7 @@ end
 local PLAYER = { 'misc.autopilot', 'laser.pulsecannon_1mw', 'shield.basic_s1', 'shield.basic_s1', 'sensor.radar',
 	'misc.ecm_basic', 'misc.target_scanner', 'hyperspace.hyperdrive_2', 'thruster.default_s1' }
 
-local M = { active = false, results = {} }
+local M = { active = false, results = {}, scenarios = scenarios, PLAYER = PLAYER, PILOT_THREAT = PILOT_THREAT }
 local wanted           -- the next practice game: { scenario, carry }
 local round            -- the fight that runs now
 local fresh = false    -- no fight yet in this game
@@ -78,6 +78,8 @@ local function install(ship, list)
 	end
 	ship:UpdateEquipStats()
 end
+
+M.install = install -- cs22: measure-fights.sh uses the same ships
 
 local function find(id)
 	for _, s in ipairs(scenarios) do if s.id == id then return s end end

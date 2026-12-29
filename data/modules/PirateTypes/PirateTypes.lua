@@ -160,7 +160,7 @@ end
 local function gather(p, t, first, count)
 	for _ = 2, count do
 		local ship = ShipBuilder.MakeShipNear(Game.player, MissionUtils.ShipTemplates.GenericPirate, Engine.rand:Number(t.threat[1], t.threat[2]), t.join_km[1], t.join_km[2])
-		CombatPilots.assign(ship, t.skill)
+		CombatPilots.assign(CombatPilots.ready(ship), t.skill)
 		p.ships[#p.ships + 1] = ship
 	end
 	p.sent = #p.ships
@@ -248,6 +248,13 @@ function M.meets(ship)
 		roll = roll - t.share
 	end
 	return false
+end
+
+-- cs22, for measure-fights.sh: what this ship would do about the player. The scavenger's chance to win, or how many raiders come (nil: none)
+function M.judge(type, ship, known)
+	local p, t = { type = type, known = known }, M.types[type]
+	if type == 'raider' then return howMany(p, t, ship) end
+	return chance(p, ship)
 end
 
 -- How it ended with this ship, or nil
