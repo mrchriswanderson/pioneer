@@ -9,7 +9,7 @@ metadata:
 
 # Sensors and the ship computer
 
-**What this is.** A concept for r3 of the [backlog](backlog.md): the sensors a ship can carry (B-041, B-042), the computer that uses their
+**What this is.** A concept for r4 of the [backlog](backlog.md): the sensors a ship can carry (B-041, B-042), the computer that uses their
 data (B-043), and what a combat program sees (B-040). **What this is not:** a specification or code. Every game number here is
 **(Proposed)** by Claude, to be tuned in the test flights (B-061).
 
@@ -289,7 +289,7 @@ Each sensor needs something that beats it, and each trick needs an answer.
 - **The simple game stays.** A new pilot with a radar and the autopilot plays as today. Programs are for those who want them.
 - **AI against AI is decided by choices**: which sensors, how loud, which program. It should not be decided by which language model answers faster.
 
-## 9. A first set for r3
+## 9. A first set for r4
 
 The smallest set in which hiding, listening and shouting already work against each other:
 
@@ -319,7 +319,7 @@ a [change set](change-sets/README.md). The pirates get the same limits then, or 
 
 | # | Question | Options | Recommended |
 | --- | --- | --- | --- |
-| 1 | **Where do sensors go on a ship?** 22 ships have one sensor slot, 3 have no utility slot | A. The main sensor in the sensor slot, small passive ones in utility slots. B. A sensor array with 2 or 3 places on every ship. C. One slot, one sensor | **A for r3.** It needs no change to a ship, and it follows the game's own scanners. B is closer to "sensor array", but it changes the balance of every ship |
+| 1 | **Where do sensors go on a ship?** 22 ships have one sensor slot, 3 have no utility slot | A. The main sensor in the sensor slot, small passive ones in utility slots. B. A sensor array with 2 or 3 places on every ship. C. One slot, one sensor | **A for r4.** It needs no change to a ship, and it follows the game's own scanners. B is closer to "sensor array", but it changes the balance of every ship |
 | 2 | **Real light delay, or exaggerated in fights?** | A. Real. B. Light is slower in fights | **A.** The delay in fights comes from the sensor and the computer |
 | 3 | **Do pirates and other ships get the same limits?** | A. Yes. B. Only ships with programs | **A.** |
 | 4 | **Is relic matter the right idea for sub-quantum?** Rare, spent by use, found by exploring | A. Yes. B. It can be bought like other equipment. C. Another idea | **A.** |
@@ -328,5 +328,6 @@ a [change set](change-sets/README.md). The pirates get the same limits then, or 
 
 | When | What |
 | --- | --- |
+| 2026-12-28 | Moved with the ship computer from r3 to r4 (Chris). |
 | 2026-12-26 | Corrected after the [design of the ship computer](2026-12-26-ship-computer-design.md): a second computer for size 1, far fewer steps, smaller learning modules (sec. 1 and 6), and 60 test flights in place of 20 (sec. 9). |
 | 2026-12-26 | First version (Chris: "Part of this computer will be sensor type we can buy and install in the sensor array"). |

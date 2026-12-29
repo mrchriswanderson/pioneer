@@ -200,10 +200,10 @@ rest of r2 is ready, r2 is published without it, and it follows in r3.
 | Release | What is added |
 | --- | --- |
 | **r2** | Errands in one star system, by an agent on the player's computer |
-| **r3** | Errands to other stars, once the copilot can jump. Cargo and passengers. Pirates on the way, at a risk that the game limits |
-| **Next** (B-070) | **Characters that come back.** The game can already keep characters (`Character:Save`), so a client can remember you. Then stories over several missions, with choices |
-| **After that** (B-070) | **Open star systems:** rumors, news and local history for places that have none, and groups with a goal of their own |
-| **Later** (B-071) | The cloud (sec. 6.3) |
+| **r3** (B-098) | Errands to other stars, once the copilot can jump. Cargo and passengers. Pirates on the way, at a risk that the game limits |
+| **r5** (B-070) | **Characters that come back.** The game can already keep characters (`Character:Save`), so a client can remember you. Then stories over several missions, with choices |
+| **After that, planned for r5 too** (B-070) | **Open star systems:** rumors, news and local history for places that have none, and groups with a goal of their own |
+| **r8, planned** (B-071) | The cloud (sec. 6.3) |
 
 **Templates stay.** Each step adds a kind of mission that the game understands and can check. The agent gets more to combine, but never sends program code.
 

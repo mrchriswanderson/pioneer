@@ -318,12 +318,12 @@ Decided by Chris for r2 (B-090): a pirate may wait on the way, the mission says 
 | --- | --- | --- | --- |
 | **1** | The toll taker (B-089) and dangerous missions (B-090) | Nothing | **r2** |
 | **2** | Scavenger and raider. Pirates that judge your strength, flee, and give up | Skill levels (B-075), step 1 | r3 |
-| **3** | The mask, "lion" and "lamb", for you and for pirates. The advanced scanner shows more. The truth after a fight | The scan as a report. Fits the sensors of r3 | r3 |
+| **3** | The mask, "lion" and "lamb", for you and for pirates. The advanced scanner shows more. The truth after a fight | The scan as a report. Fits the later sensors | r3 |
 | **4** | Standing for each group, its page on the screen, bands with a home | Jumps to other stars, which come in r2 | r3 |
 | **5** | Alliances and calls for help | Step 4 | r3 |
-| **6** | Hunters and Druello's Marauders | Step 4 | Not chosen |
-| **7** | False names, ghost ships, lurers, smugglers | Steps 3 and 4 | Not chosen |
-| **8** | Stories with bands, betrayal, a hidden base | The story engine (B-070) | Not chosen |
+| **6** | Hunters and Druello's Marauders (B-100, B-101) | Step 4 | r5, planned |
+| **7** | Lurers and smugglers (B-102, B-103), ghost ships (B-099), false names (B-105) | Steps 3 and 4 | Planned: r5, r4 with the sensors, r6 with the captains |
+| **8** | Stories with bands (B-104), betrayal, a hidden base | The story engine (B-070) | r5, planned |
 
 ### 8.4 Risks and traps
 

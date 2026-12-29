@@ -59,6 +59,7 @@ GameConfig::GameConfig(const map_string &override_)
 	map["CameraSmoothing"] = "0";
 	map["AimingSensitivity"] = "1.0";
 	map["SortGeoPatches"] = "1";
+	map["HeadtrackingPort"] = "0"; // FORK: cs17 -- off. Set 4242 for opentrack
 
 	Read(FileSystem::userFiles, "config.ini");
 

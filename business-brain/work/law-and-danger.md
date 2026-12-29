@@ -59,6 +59,16 @@ Dealers in illegal goods advertise on the Bulletin Board. Some of them are polic
 
 News travels by ship. In other star systems they hear of it after ten days. Old deeds fade slowly.
 
+- **A band that knows you makes deals** (`pioneer_alliance`), in its own area. Read the terms to the player first. Making and breaking a deal is the player's choice.
+
+| Deal | From | What it means |
+| --- | --- | --- |
+| Free passage | 10 | $500 for 30 days without tolls and attacks |
+| Mutual help | 40 | They come when we are attacked. When they call, we have 15 minutes to get near, or the deal ends |
+| A shared enemy | 40 | A bounty for each destroyed ship of their rivals. Never pay a toll to those rivals |
+
+Breaking a deal costs 40 with them, and other bands hear of it. Near a station or the police, the law sees who helps us, and likes us less.
+
 | When a toll taker calls | What it costs |
 | --- | --- |
 | Pay: drop the cargo it names | The cargo. The ship then leaves you alone for good. Cargo of a mission is not yours: without it the mission fails |

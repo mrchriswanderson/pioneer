@@ -41,7 +41,7 @@ local RENEW_S = 10 * DAY     -- a deal can be made anew in its last days
 -- Their help
 local ABROAD = 0.5           -- how often one of theirs is near outside their own area, once for each arrival
 local AGAIN_S = DAY          -- they come at most once in this time
-local HELP_KM = { 30, 50 }
+local HELP_KM = { 15, 25 }  -- near enough to be there in time
 local HELP_THREAT = { 15, 40 }
 local HELP_HULL = 40         -- percent. A helper leaves below this
 local FAR_M = 2e5            -- an attacker farther away than this is no danger any more

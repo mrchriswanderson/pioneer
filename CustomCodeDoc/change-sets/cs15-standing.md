@@ -62,7 +62,7 @@ The area follows from the position of the star, so it is the same in every game.
 | 10 to 39 | Known | Ask for a quarter, up to 10 t |
 | 40 to 100 | Friend | Let you pass, and say hello once for each arrival |
 
-A pirate that a mission sends still comes to a friend, because the mission said so. It then asks for a quarter.
+A pirate that a mission sends still comes to a friend, because the mission said so. It then asks for a quarter. With a deal ([cs18](cs18-alliances.md)) it lets you pass.
 **A faction's opinion has no effect yet.** Prices, hunters, warnings and goods for friends are later steps of the design.
 
 ## 5. The copilot and the screen
