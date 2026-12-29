@@ -1,104 +1,62 @@
-[![Build](https://github.com/pioneerspacesim/pioneer/workflows/Build%20Pioneer/badge.svg)](https://github.com/pioneerspacesim/pioneer/actions)
-[![License GPLv3](https://img.shields.io/badge/license-GPL_v3-green.svg)](http://www.gnu.org/licenses/gpl-3.0.html)
-[![#pioneer on Libera.Chat](https://img.shields.io/badge/LiberaChat-%23pioneer-brightgreen.svg)](https://kiwiirc.com/client/irc.libera.chat/pioneer)
-[![Github All Releases](https://img.shields.io/github/downloads/pioneerspacesim/pioneer/latest/total)]()
+<!-- FORK: cs39 -- CustomCodeDoc/change-sets/cs39-our-readme.md -->
 
+# Pioneer for Mac, with an AI copilot (unofficial)
 
-# Pioneer Space Simulator
+> **This is an independent, changed version of [Pioneer](https://pioneerspacesim.net), made with AI, for the Mac first.** It has been changed since December 2026.
+> The Pioneer developers did not make it, do not check it and do not support it. **Please do not report problems with this version to them.**
 
-![](https://github.com/pioneerspacesim/pioneer/blob/master/data/icons/badge.png)
+An open-ended space game with real distances, real orbits and a whole galaxy to visit. Fly, trade, take missions or fight. New here: **an AI can be your copilot.** You talk with it in
+a window on the game screen, it plans, and the game's own autopilot flies. You can take the controls back at any moment, and you can play without it.
 
-Pioneer is a space adventure game set in the Milky Way galaxy at the turn of
-the 31st century.
+**Where we want to go:** a universe in which AIs travel and discover, together with players, one galaxy at a time. More in [where we are heading](business-brain/guides/where-we-are-heading.md).
 
-The game is open-ended, and you are free to explore the millions of star
-systems in the game. You can land on planets, slingshot past gas giants, and
-burn yourself to a crisp flying between binary star systems. You can try your
-hand at piracy, make your fortune trading between systems, or do missions for
-the various factions fighting for power, freedom or self-determination.
+## Play
 
-For more information, see:
-  http://pioneerspacesim.net/
+| | |
+| --- | --- |
+| **Download** | [The newest release](https://github.com/mrchriswanderson/pioneer/releases/latest), with the steps to install it |
+| **You need** | A Mac with Apple Silicon (M1 or newer) and macOS 26 or newer |
+| **For the copilot, also** | Node.js 24 or later, and Claude Code with an account of your own. Codex is untested |
+| **State** | A development version, tested on one Mac. Expect bugs |
 
+- **Connect the AI copilot:** [copilot/README.md](copilot/README.md)
+- **Learn to fly:** [the manual](wiki/manual.md) and [basic flight](wiki/basic-flight.md), copied from Pioneer's wiki
+- **What we changed:** [the change log](CustomCodeDoc/CHANGELOG.md)
+- **What comes next:** [the backlog](CustomCodeDoc/backlog.md)
 
-## Community
+**Other computers:** we build and test only on the Mac. The code should stay able to run on Windows and Linux, and Windows is planned for later. If you want Pioneer for Windows or
+Linux today, take [the original](https://pioneerspacesim.net/page/download/).
 
-Come by #pioneer at irc.libera.chat and say hi to the team:
-  https://kiwiirc.com/client/irc.libera.chat/pioneer
+## Problems and ideas
 
-Bugs? Please log an issue:
-  https://github.com/pioneerspacesim/pioneer/issues
+This version has no public bug page yet. If a problem also happens in the original Pioneer, without our changes, its developers have
+[a page for it](https://github.com/pioneerspacesim/pioneer/issues). Try it there first in their own version.
 
-Follow Pioneer on Twitter:
-  https://twitter.com/pioneerspacesim/
+## Build it
 
-Pioneer wiki
-  https://wiki.pioneerspacesim.net
+- **On a Mac:** [CustomCodeDoc/mac-build.md](CustomCodeDoc/mac-build.md)
+- **Our own documents:** [CustomCodeDoc/README.md](CustomCodeDoc/README.md)
 
-Join the player's forum:
-  https://spacesimcentral.com/viewforum.php?f=49
+## Made with AI
 
-Join the development forum:
-  http://forum.pioneerspacesim.net
+One person leads this project and decides what goes into it. AI agents (Claude) write the code, the tests and most of the texts.
 
+**The Pioneer project does not accept code written by AI.** Please do not send them anything from this repository.
 
-## Manual
+## Thank you, Pioneer
 
-Manual can be found at:
-  https://wiki.pioneerspacesim.net/wiki/Manual
+This game stands on the work of [the Pioneer developers](AUTHORS.txt), who have built Pioneer since 2008, and of the authors of its art, music, translations and wiki. If you like what you
+see, visit [the original game](https://pioneerspacesim.net) and [its source code](https://github.com/pioneerspacesim/pioneer).
 
-Basic flight:
-  https://wiki.pioneerspacesim.net/wiki/Basic_flight
+The copilot follows the example of KSP AI Bridge: [what we took from its design](CustomCodeDoc/ksp-ai-bridge-features.md).
 
-Keyboard and mouse control is found at:
-  https://wiki.pioneerspacesim.net/wiki/Keyboard_and_mouse_controls
+## License
 
+Copyright (c) 2008-2026 Pioneer Developers. Portions copyright (c) 2013-2014 Meteoric Games Ltd. Changed since December 2026 by this project.
 
-## FAQ
-
-For frequently asked questions, please see
-  https://wiki.pioneerspacesim.net/wiki/FAQ
-
-
-## BUG Reporting
-
-Please see the section of the FAQ pertaining to bugs, crashes and reporting other issues: [Bug Reporting FAQs](https://wiki.pioneerspacesim.net/wiki/FAQ#How.2Fwhere_do_I_report_my_bug.2Fcrash).
-
-Please do your best to fill out the issue template as completely as possible, especially when you're reporting a crash bug or a graphical issue. Having system information including graphics drivers and the method you used to install Pioneer helps immensely to diagnose and fix these kinds of issues.
-
-## Contributing
-
-If you are hungry to contribute, more information can be found here:
-  https://wiki.pioneerspacesim.net/wiki/How_you_can_contribute
-
-If you have a contribution you want to share, and want to learn how to make a
-pull request, see:
-  https://dev.pioneerspacesim.net/contribute/git-and-github
-
-Pioneer development documentation
-  https://dev.pioneerspacesim.net/
-
-### AI Policy
-
-Pioneer does not accept AI-generated code contributions. Code contributions generated by AI do not comply with and cannot be licensed under Pioneer's GPLv3 license, and as such the project maintainers will reject pull requests containing wholly or in large part AI-generated code.
-
-We do not condemn the use of AI-powered autocomplete as a secondary assistive tool for experienced programmers, but cannot accept any contributions where AI-generated code forms a material part of the contribution. This includes AI-generated comments and design suggestions.
-
-## Localization
-
-Localization for Pioneer is handled through Transifex, and pulled to the source from there automatically. Because of this please don't make pull requests for translations. [You can find the localization project here.](https://explore.transifex.com/pioneer/pioneer/)
-You need to register at transifex to be able to access the translations.
-
-If you want a new language introduced, [please request it on the Libera IRC channel of Pioneer](https://web.libera.chat/#pioneer), or here by making an issue for it.
-
-## Getting Pioneer
-
-Latest build is available at
-  https://pioneerspacesim.net/page/download/
-
-For compiling from source, please see [COMPILING.txt](https://github.com/pioneerspacesim/pioneer/blob/master/COMPILING.txt)
-
-
-## Changelog
-
-Please see [Changelog.txt](https://github.com/pioneerspacesim/pioneer/blob/master/Changelog.txt)
+- **Code:** [GNU General Public License, version 3](licenses/GPL-3.txt). It comes with no warranty.
+- **Art, music and sounds:** [Creative Commons Attribution-ShareAlike 3.0](licenses/CC-BY-SA-3.0.txt). Two music tracks by Francesco Corrado are under
+  [version 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- **The pages from Pioneer's wiki,** in [wiki/](wiki/README.md): Creative Commons Attribution-ShareAlike 3.0, by the contributors of that wiki.
+- **Everything else that is built in,** with its authors: [AUTHORS.txt](AUTHORS.txt) and
+  [third-party-notices.txt](CustomCodeBuildScripts/mac-app/third-party-notices.txt).

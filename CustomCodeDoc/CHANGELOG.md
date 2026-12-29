@@ -20,6 +20,13 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-29 -- A README of our own
+
+**Work item:** B-054
+**Status:** `AWAITING REVIEW`
+
+- [cs39](change-sets/cs39-our-readme.md): the front page says that this is an independent, changed version, made with AI, for the Mac first, and no longer sends our players to Pioneer's bug page.
+
 ## 2026-12-29 -- What the AI asks about, in five steps
 
 **Work item:** B-165, B-166

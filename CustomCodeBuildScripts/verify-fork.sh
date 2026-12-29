@@ -3,8 +3,8 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/verify-fork.sh
-# Version: 1.19.0
-# Changed: 2026-12-29 12:19:58 PM PST
+# Version: 1.20.0
+# Changed: 2026-12-29 01:51:17 PM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   Is this fork still in order? Run it before every hand-off and during every upstream merge.
@@ -202,6 +202,7 @@ check_guards() {
   g "cs25 a pilot stops its drift" 1 'Clamp(drift.x \* STOP_DRIFT' src/ShipAICmd.cpp
   g "cs25 a pilot thrusts while it turns" 1 'm_prop->EndAISequentialThrusters();' src/ShipAICmd.cpp
   g "cs24 heat and pressure tell the scripts too" 1 'LuaEvent::Queue("onShipDestroyed", this, planet' src/Ship.cpp
+  g "cs39 the front page says that this is a changed version" 1 'This is an independent, changed version of' README.md
   g "cs03 its folder is compiled" 1 '^	src/aibridge$' CMakeLists.txt
 }
 
@@ -258,4 +259,5 @@ echo "Total: $FAILS FAIL, $WARNS WARN"
 # 2026-12-29 - 1.17.0: Guards for cs27.
 # 2026-12-29 - 1.18.0: Guards for cs32.
 # 2026-12-29 - 1.19.0: Guard for cs36.
+# 2026-12-29 - 1.20.0: Guard for cs39.
 #-------------------------------------------------------------------------------------/
