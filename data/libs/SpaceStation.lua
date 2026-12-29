@@ -837,7 +837,8 @@ local function createSystem ()
 end
 
 local function destroySystem ()
-	Economy.ReleaseCachedSystem(Game.system)
+	-- FORK: cs21 -- CustomCodeDoc/change-sets/cs21-game-log.md. There is no system during a jump, and its economy was already released when the ship left
+	if Game.system then Economy.ReleaseCachedSystem(Game.system) end
 
 	equipmentStock = {}
 	equipmentPrice = {}

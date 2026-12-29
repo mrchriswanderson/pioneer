@@ -7,6 +7,7 @@
 -- it is made. The pilot is saved with the ship, and no sensor shows it: how good they are can only be seen in how they fight.
 
 local Engine = require 'Engine'
+local Equipment = require 'Equipment'
 local ShipBuilder = require 'modules.MissionUtils.ShipBuilder'
 
 local M = {}
@@ -41,6 +42,27 @@ function M.pick(threat)
 		if roll <= 0 then return level.id end
 	end
 	return 'regular'
+end
+
+-- cs22: a pilot who is better than this becomes one of this level
+function M.atMost(ship, id)
+	for _, level in ipairs(M.levels) do
+		if level.id == id and (ship.pilot_aim_error or 0.5) < level.aim then M.assign(ship, id) end
+	end
+	return ship
+end
+
+-- cs22: for a ship that comes to fight right away. ShipBuilder leaves some without a gun, and every new ship has empty shields, which
+-- need four minutes. This one gets the smallest gun if it has none, and full shields.
+function M.ready(ship)
+	local set = ship:GetComponent('EquipSet')
+	if #set:GetInstalledOfType('weapon') == 0 then
+		local gun = Equipment.Get('laser.pulsecannon_1mw'):Instance()
+		local slot = set:GetFreeSlotForEquip(gun)
+		if slot then set:Install(gun, slot); ship:UpdateEquipStats() end
+	end
+	ship:SetShieldsPercent(100)
+	return ship
 end
 
 -- Every module makes its fighters with one of these. They are called through the table, so this reaches all of them
