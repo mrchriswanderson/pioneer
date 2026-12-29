@@ -35,7 +35,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-159**.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-160**.
   B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -461,6 +461,16 @@ above: what you build could count for its track (B-140). **Chris has not chosen 
     and pirates can steal it
   - **To decide (Chris):** which of these steps go in, and what comes first
 
+**Life forms** (Chris, 2026-12-29). **No release yet.**
+
+- [ ] **B-159** **Creatures made from a pattern:** life based on carbon, silicon or another chemistry, with DNA or something like it (Chris)
+  - **Proposals from Claude:** one data file for each creature, its *life code*: what it is built from, where it lives, what it eats, how fast it is, and its traits. Creatures of
+    one world share a family code
+  - **A proposal from Claude:** the planet decides what can live there. The game already has the values, and scripts can read them: life, average temperature, liquids, air and metals
+  - **A proposal from Claude:** scans, samples and comparing codes are research (B-137)
+  - **To decide (Chris):** what life should exist. Today the [storyteller's brief](../business-brain/storyteller-brief.md) says "Humans only", and the design of the
+    [story agent](2026-12-26-mission-and-story-agent.md) (sec. 6.2) leaves other beings to Chris. That rule stays until Chris decides
+
 **What to do with the ore** (2026-12-29). Ideas from Claude, and Chris likes them. The price book (B-151) and orders for ore (B-152) are in r4. **Chris has not chosen a release for these three.**
 Claude's proposal: the first after r4, the other two with the tracks and stations that they need.
 
@@ -473,6 +483,7 @@ Claude's proposal: the first after r4, the other two with the tracks and station
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | New, with no release yet: B-159, creatures made from a pattern, based on carbon, silicon or another chemistry (Chris). |
 | 2026-12-29 | B-158: Chris wants the relic link, or another carrier that is discovered or researched. Four steps are proposed (Claude). |
 | 2026-12-29 | New, with no release yet: B-158, a communication network, with mail ships between the stars and data pods that ships carry. A web of drones that keeps watch is part of B-157 (Chris). |
 | 2026-12-29 | Sensor drones, which form an array that you build, are part of B-157 (Chris). |
