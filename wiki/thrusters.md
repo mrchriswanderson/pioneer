@@ -1,6 +1,6 @@
 ---
 name: thrusters
-description: How ships and missiles push and turn with their thrusters, what it costs in fuel, and how to place thrusters on a ship model. Coming in r3 of our fork.
+description: How ships and missiles push and turn with their thrusters, what it costs in fuel, and how to place thrusters on a ship model. New in r3 of our fork.
 metadata:
   status: current
   title: "Thrusters"
@@ -12,8 +12,8 @@ metadata:
 
 # Thrusters
 
-> **Coming in r3.** This page is about our fork. In r2, a ship turns with one force from its data file, wherever its thrusters
-> sit, and turning costs no fuel.
+> **New in r3.** This page is about our fork. Before r3, a ship turned with one force from its data file, wherever its thrusters
+> sat, and turning cost no fuel.
 
 ## Why the place matters
 

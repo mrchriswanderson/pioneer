@@ -21,7 +21,7 @@ copilot that talks with the player and flies the ship.
 | [r1](https://github.com/mrchriswanderson/pioneer/releases/tag/r1) | The Mac game with the AI copilot: it flew to Los Angeles and docked | Published 2026-12-26. B-014 is still open |
 | [r2](https://github.com/mrchriswanderson/pioneer/releases/tag/r2) | The copilot at the station: prices, missions, jobs by prompt. Then combat, and jumps to other stars | Published 2026-12-28. Codex is untested (B-014) |
 | [r2.1](https://github.com/mrchriswanderson/pioneer/releases/tag/r2.1) | r2 with three bugs fixed: B-096, B-106, B-107 | Published 2026-12-28 |
-| [r3](https://github.com/mrchriswanderson/pioneer/releases/tag/r3) | Fly and fight for real: ships that turn like real ships, pirates, friends and deception, new missions, a Log Book, mining, and an AI that changes ship parts | Published 2026-12-29. Still open: B-111, B-161, sec. 4.1 |
+| [r3](https://github.com/mrchriswanderson/pioneer/releases/tag/r3) | Fly and fight for real: ships that turn like real ships, pirates, friends and deception, new missions, a Log Book, mining, and an AI that changes ship parts | Published 2026-12-29. Still open: B-111, sec. 4.1 |
 | **r3.1** | A small release: an escape pod, everyone's age, and a distress call | Next, being built now, sec. 4.1.1 |
 | **r4** | The ship computer, its programs and its sensors | Planned, sec. 4.2 |
 | **r4.1** | A small release: drones and connected sensor arrays (Chris, 2026-12-29) | Planned, sec. 4.2.1 |
@@ -237,8 +237,7 @@ the one in `src/Ship.cpp`.
 
 **Wiki**
 
-- [ ] **B-161** **Wiki pages for players about r3** (Chris, 2026-12-29). Written: eight pages in [wiki/](../wiki/whats-new-in-r3.md). Left: publish them to the GitHub wiki when r3 is out, and
-  change "Coming in r3" on [Thrusters](../wiki/thrusters.md)
+- [x] **B-161** **Wiki pages for players about r3** (Chris, 2026-12-29). Written: eight pages in [wiki/](../wiki/whats-new-in-r3.md). On the GitHub wiki since r3 was published
 
 **Saving**
 
