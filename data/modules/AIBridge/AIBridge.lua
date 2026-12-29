@@ -1913,14 +1913,56 @@ local function takeControls()
 	chatLine('note', 'You have the controls')
 end
 
+-- cs35: the size of the text in this window, in percent. It is a setting of the player, in config.ini, and not part of a saved game
+local TEXT_STEPS = { 80, 90, 100, 115, 130, 150, 175, 200 }
+local TEXT_SETTING = 'AICopilotTextSize'
+local textStep           -- the place in TEXT_STEPS
+local resized            -- the window's new place and size, after a step
+
+local function findTextStep()
+	local kept = Engine.SettingsGetInt(TEXT_SETTING) -- 0 when the player never changed it
+	textStep = 3
+	for i, percent in ipairs(TEXT_STEPS) do if percent == kept then textStep = i end end
+end
+
+-- The whole window grows and shrinks with its text, so that nothing is cut off. It stays on the screen. The edges of the buttons do not
+-- shrink, so it does not get lower than at the start, or the line to write in would be cut off
+local function changeText(by)
+	local to = textStep + by
+	if not TEXT_STEPS[to] then return end
+	local factor = TEXT_STEPS[to] / TEXT_STEPS[textStep]
+	local pos, size = ui.getWindowPos(), ui.getWindowSize()
+	local w, h = math.min(size.x * factor, ui.screenWidth - 24), math.min(math.max(size.y * factor, math.min(size.y, ui.screenHeight * 0.36)), ui.screenHeight - 24)
+	resized = { size = Vector2(w, h), pos = Vector2(math.max(12, math.min(pos.x + size.x - w, ui.screenWidth - w - 12)), math.max(12, math.min(pos.y, ui.screenHeight - h - 12))) }
+	textStep = to
+	Engine.SettingsSetInt(TEXT_SETTING, TEXT_STEPS[to])
+	Engine.SaveSettings()
+end
+
 local function draw()
-	local size = Vector2(ui.screenWidth * 0.24, ui.screenHeight * 0.36)
-	ui.setNextWindowSize(size, 'FirstUseEver')
-	ui.setNextWindowPos(Vector2(ui.screenWidth - size.x - 12, ui.screenHeight * 0.30), 'FirstUseEver')
+	if not textStep then findTextStep() end
+	local percent = TEXT_STEPS[textStep] / 100
+	local size = Vector2(math.min(ui.screenWidth * 0.24 * percent, ui.screenWidth - 24), math.min(ui.screenHeight * 0.36 * math.max(percent, 1), ui.screenHeight - 24))
+	ui.setNextWindowSize(resized and resized.size or size, resized and 'Always' or 'FirstUseEver')
+	ui.setNextWindowPos(resized and resized.pos or Vector2(ui.screenWidth - size.x - 12, math.min(ui.screenHeight * 0.30, ui.screenHeight - size.y - 12)), resized and 'Always' or 'FirstUseEver')
+	resized = nil
+	local font = ui.fonts.pionillium.details
 	ui.window('AI copilot', { 'NoFocusOnAppearing', 'NoScrollbar' }, function()
-		ui.withFont(ui.fonts.pionillium.details, function()
+		ui.withFont(font.name, math.floor(font.size * percent + 0.5), function()
+			-- cs35: '-' and '+' in the top right corner, and the state of the AI beside them. A long one goes on in the next line
+			local left = ui.getCursorPos()
+			local gap = ui.getItemSpacing().x
+			local corner = left.x + ui.getContentRegion().x - ui.calcButtonSize('-').x - gap - ui.calcButtonSize('+').x
+			ui.setCursorPos(Vector2(corner, left.y))
+			local now = 'Text size ' .. TEXT_STEPS[textStep] .. '%'
+			local smaller = ui.button('-##aicopilot-text', Vector2(0, 0), nil, 'Smaller text. ' .. now); ui.sameLine()
+			local bigger = ui.button('+##aicopilot-text', Vector2(0, 0), nil, 'Bigger text. ' .. now)
+			if smaller then changeText(-1) elseif bigger then changeText(1) end
+			ui.sameLine(left.x)
+			ui.pushTextWrapPos(corner - gap)
 			local color, text = light()
 			ui.textColored(color, text)
+			ui.popTextWrapPos()
 			if S.allowed then
 				if ui.button('Take controls', Vector2(0, 0)) then takeControls() end
 				ui.sameLine(); ui.text('The AI may fly')
@@ -1943,6 +1985,7 @@ local function draw()
 					if n == purse.limit then at = i end
 				end
 				ui.text('AI spends'); ui.sameLine()
+				ui.nextItemWidth(-1) -- cs35: up to the edge, or a long choice is cut off
 				local changed, now = ui.combo('##aicopilot-spends', at - 1, labels)
 				if changed and SPEND_STEPS[now + 1] ~= purse.limit then
 					resetPurse(SPEND_STEPS[now + 1])
@@ -1953,6 +1996,7 @@ local function draw()
 					if ui.button('Count anew', Vector2(0, 0)) then resetPurse(purse.limit); event('the player set your spending back to zero') end
 				end
 				ui.text('AI takes jobs'); ui.sameLine() -- cs34
+				ui.nextItemWidth(-1) -- cs35: up to the edge, or a long choice is cut off
 				local jobsChanged, jobsNow = ui.combo('##aicopilot-jobs', jobs.any and 1 or 0, { 'Ask me about risky ones', 'Any job, even risky or illegal' })
 				if jobsChanged and (jobsNow == 1) ~= jobs.any then
 					jobs.any = jobsNow == 1
@@ -1975,6 +2019,7 @@ local function draw()
 				local modes = { 'off', 'lion', 'lamb' }
 				local at = mode == 'lion' and 1 or mode == 'lamb' and 2 or 0
 				ui.text('Mask'); ui.sameLine()
+				ui.nextItemWidth(-1) -- cs35: up to the edge, or a long choice is cut off
 				local changed, now = ui.combo('##aicopilot-mask', at, { 'Off', 'Lion: look stronger', 'Lamb: look weaker' })
 				if changed and now ~= at then
 					Masks.set(Game.player, modes[now + 1])

@@ -184,6 +184,7 @@ function M.draw()
 	ui.sameLine()
 	local at = 0
 	for i, g in ipairs(genres) do if g == now then at = i - 1 end end
+	ui.nextItemWidth(-1) -- cs35
 	local changed, index = ui.combo('##storygenre', at, names)
 	if changed then Stories.genre(genres[index + 1]) end
 end
