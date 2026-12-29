@@ -29,8 +29,8 @@ end
 
 -- Returns the name, or raises the game's reason why not
 function M.save()
-	local t = times()
-	local name = (t[SLOTS[1]] or 0) <= (t[SLOTS[2]] or 0) and SLOTS[1] or SLOTS[2]
+	local t = times() -- counted from the year 3200, so the times of today are below 0
+	local name = (t[SLOTS[1]] or -math.huge) <= (t[SLOTS[2]] or -math.huge) and SLOTS[1] or SLOTS[2]
 	Game.SaveGame(name)
 	return name
 end

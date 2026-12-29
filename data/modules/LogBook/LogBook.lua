@@ -179,7 +179,7 @@ local function look()
 	local now = P:GetHullPercent()
 	-- a fight has an entry of its own, with all the damage
 	local alert = P:GetAlertState()
-	if hull and hull - now >= DAMAGE and alert ~= 'SHIP_FIRING' and alert ~= 'MISSILE_DETECTED' then
+	if hull and hull - now >= DAMAGE and alert ~= 'ship-firing' then
 		add('Event', string.interp(l.DAMAGE, { before = string.format('%.0f', hull), after = string.format('%.0f', now) }))
 	end
 	hull = now

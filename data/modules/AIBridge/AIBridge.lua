@@ -1585,7 +1585,7 @@ Memory.facts = function()
 end
 Memory.calm = function()
 	local alert = Game.player:GetAlertState()
-	return S.told and not Game.InHyperspace() and alert ~= 'SHIP_FIRING' and alert ~= 'MISSILE_DETECTED' and not S.fight and not demand()
+	return S.told and not Game.InHyperspace() and alert ~= 'ship-firing' and not S.fight and not demand()
 end
 
 -- Saves the game with the memory in it, and stops time, so that nothing happens before the player closes the game
