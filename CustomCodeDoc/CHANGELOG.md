@@ -20,6 +20,14 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-29 -- The AI sells, buys and swaps parts of the ship
+
+**Work item:** B-180
+**Status:** `LIVE-VERIFIED` in a test copy, for r3. Not yet tried with a real AI
+
+- [cs40](change-sets/cs40-ship-parts.md): the AI copilot sees the parts in the ship and what they bring, sells one, or swaps it for a better one in one step. The player is asked before a part leaves the ship.
+- Fixed: when the AI bought a part while the player had the station's shop open, the shop kept its old list.
+
 ## 2026-12-29 -- A README and a bug page of our own
 
 **Work item:** B-054

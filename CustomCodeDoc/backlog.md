@@ -36,7 +36,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-180**.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-181**.
   B-167 and B-171 are kept for r3.1: the AI sees what the radar screen shows, and Find my ship.
   B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
@@ -202,6 +202,8 @@ program after it depends on how fast a ship turns.
 
 **Missions, memory and a bug**
 
+- [x] **B-180** **The AI sells, buys and swaps parts of the ship** (Chris, 2026-12-29: "The current version is unable to purhcase part and sell them", "We need that for r3").
+  Before, it could only buy a part for a free place ([cs40](change-sets/cs40-ship-parts.md)). Tried in a hidden game
 - [x] **B-165** **What the AI asks about, in five steps** (Chris, 2026-12-29), from **All: all jobs** to **Nothing: full autonomy**. In the last one it asks about nothing, also not about money
   and attacks. It replaces the two choices of B-163 ([cs36](change-sets/cs36-full-autonomy.md))
 - [x] **B-166** **Bug, also in r2:** a client who sells the place of lost cargo wants about $500 to $1,000 first, but the advert did not say so to the copilot. The AI paid it without a question, whatever
@@ -571,6 +573,7 @@ Claude's proposal: the first after r4, the other two with the tracks and station
 | 2026-12-29 | B-172, the map that you discover, goes to r5. Decided too: what is hidden at the start, and who names things (Chris). |
 | 2026-12-29 | New, with no release yet: B-172, a map that you discover, and finds that help you travel (Chris). A first [design](2026-12-29-map-discovery.md) is a draft. |
 | 2026-12-29 | New release r4.1: drones and connected sensor arrays, B-162. New in r4: B-168, sensor parts, upgrade modules, and a radar screen that shows only what they pick up (Chris). Also new: B-169, a ping scanner, and B-170, cloaking in levels (Chris). |
+| 2026-12-29 | New in r3: B-180, the AI changes the parts of the ship (Chris). |
 | 2026-12-29 | New in r3: B-165, what the AI asks about, in five steps (Chris), and the bug B-166. Ticked: seen by Claude in a test copy, not yet flown with a real AI. |
 | 2026-12-29 | New in r3: B-164, the text size of the AI copilot window (Chris). Ticked: seen by Claude in a test copy. |
 | 2026-12-29 | New in r3: B-163, the AI may take any job (Chris). Ticked: seen by Claude in a test copy, not yet flown with a real AI. |
