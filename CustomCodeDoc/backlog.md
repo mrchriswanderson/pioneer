@@ -269,6 +269,8 @@ A small release right after r3 (Chris, 2026-12-29). All parts are being built no
 - [ ] **The first part of B-130, tracking age:** everyone has an age, and the game shows it. It changes nothing else yet (Chris, 2026-12-29)
 - [ ] **B-160** **A distress call for a ship without fuel** (Chris, 2026-12-29). Today a ship that runs dry can call nobody. Change set cs33, being built. How it works is Claude's design,
   for Chris to judge: a station, a passing trader or a friendly band of pirates answers, and brings hydrogen for a price
+- [ ] **B-171** **Find my ship:** a button on the map views that centers on the ship (Chris, 2026-12-29: "Can we get a button to center on our ship, as I've lost my ship?"), and the key **H**
+  ([cs38](change-sets/cs38-find-my-ship.md)). Built, and its test in a hidden game passes. Open: Chris looks at it
 
 **After the pod works:** ship insurance (Chris, 2026-12-29). It has no release yet.
 
@@ -562,6 +564,7 @@ Claude's proposal: the first after r4, the other two with the tracks and station
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | New in r3.1: B-171, a button that finds the ship on the system map (Chris). |
 | 2026-12-29 | New, with no release yet: B-179, a clear source for every file. B-054, a name of our own, has a draft plan. |
 | 2026-12-29 | New in r7: B-178, the game on Steam. Until then, releases are on GitHub only (Chris). |
 | 2026-12-29 | New in r4: B-177, a bug: traders never drop cargo when they are attacked. |

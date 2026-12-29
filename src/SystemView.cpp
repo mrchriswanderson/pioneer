@@ -12,6 +12,7 @@
 #include "Player.h"
 #include "SectorView.h"
 #include "Space.h"
+#include "SpaceStation.h"
 #include "gameconsts.h"
 #include "graphics/VertexBuffer.h"
 #include "matrix4x4.h"
@@ -222,6 +223,14 @@ void SystemView::Update()
 		m_map->SetCurrentSystem(system);
 	}
 
+	// FORK: cs38 -- CustomCodeDoc/change-sets/cs38-find-my-ship.md
+	// Only here, because a change of system above resets the view and the selection.
+	if (m_findPlayerShip) {
+		m_findPlayerShip = false;
+		if (m_game->IsNormalSpace() && m_viewingCurrentSystem)
+			ShowPlayerShip();
+	}
+
 	m_map->Update(ft);
 	m_map->HandleInput(ft);
 
@@ -321,6 +330,74 @@ void SystemView::OnSwitchFrom()
 {
 	// because ships from the previous system may remain after last update
 	// m_projected.clear();
+}
+
+// FORK: cs38 -- CustomCodeDoc/change-sets/cs38-find-my-ship.md
+bool SystemView::FindPlayerShip()
+{
+	if (!m_game->IsNormalSpace())
+		return false;
+
+	SetSystemSelectionMode(SystemSelectionMode::CURRENT_SYSTEM);
+	m_findPlayerShip = true;
+	return true;
+}
+
+// FORK: cs38
+void SystemView::ShowPlayerShip()
+{
+	double distance = 0.0;
+	const SystemBody *nearBody = FindBodyNearPlayer(distance);
+
+	// The ship as it is now, not where the map's clock was
+	m_map->SetRealTime();
+
+	if (m_displayMode == Mode::Atlas) {
+		// The atlas has no ships: show the station, planet or star where the ship is
+		const SpaceStation *station = Pi::player->GetDockedWith();
+		const SystemBody *body = station ? station->GetSystemBody() : nearBody;
+		if (body) {
+			m_map->SetSelectedObject({ Projectable::OBJECT, Projectable::SYSTEMBODY, body });
+			m_map->CenterAtlasOn(body);
+		}
+	} else {
+		m_map->SetSelectedObject({ Projectable::OBJECT, Projectable::PLAYER, static_cast<const Body *>(Pi::player) });
+		m_map->ViewSelectedObject();
+		m_map->ZoomToDistance(distance);
+	}
+}
+
+// FORK: cs38
+// The planet, moon or star that the player's ship is near, and the distance to its center
+const SystemBody *SystemView::FindBodyNearPlayer(double &distance) const
+{
+	Frame *frame = Frame::GetFrame(Pi::player->GetFrame());
+	frame = Frame::GetFrame(frame->GetNonRotFrame());
+
+	// A station has a small frame of its own. What it orbits says more about where the ship is.
+	while (frame->GetSystemBody() && frame->GetSystemBody()->GetSuperType() == SystemBody::SUPERTYPE_STARPORT && frame->GetParent().valid())
+		frame = Frame::GetFrame(Frame::GetFrame(frame->GetParent())->GetNonRotFrame());
+
+	vector3d pos = Pi::player->GetPositionRelTo(frame->GetId());
+	const SystemBody *body = frame->GetSystemBody();
+
+	// Between the stars of a binary there is only an empty point, so take the nearer star
+	while (body && body->GetType() == SystemBody::TYPE_GRAVPOINT && body->HasChildren()) {
+		const SystemBody *nearest = nullptr;
+		vector3d nearestPos;
+		for (const SystemBody *kid : body->GetChildren()) {
+			const vector3d kidPos = pos - kid->GetOrbit().OrbitalPosAtTime(m_game->GetTime());
+			if (!nearest || kidPos.LengthSqr() < nearestPos.LengthSqr()) {
+				nearest = kid;
+				nearestPos = kidPos;
+			}
+		}
+		body = nearest;
+		pos = nearestPos;
+	}
+
+	distance = pos.Length();
+	return body;
 }
 
 void SystemView::SetSystemSelectionMode(SystemSelectionMode systemMode)
@@ -1216,6 +1293,44 @@ void SystemMapViewport::SetViewedObject(const Projectable &p)
 	// there may be an unwanted shift in the next frame
 	m_viewedObject = p;
 	m_animateTransition = MAX_TRANSITION_FRAMES;
+}
+
+// FORK: cs38
+void SystemMapViewport::ZoomToDistance(double distance)
+{
+	// From 5 times the distance, half the height of the screen is 2.3 times the distance (CAMERA_FOV).
+	// So a ship close to a planet has the whole planet in view.
+	m_zoomTo = Clamp(float(DEFAULT_VIEW_DISTANCE / (5.0 * std::max(distance, 1000.0))), MIN_ZOOM, MAX_ZOOM);
+}
+
+// FORK: cs38
+static bool find_in_atlas(const AtlasBodyLayout &layout, const SystemBody *body, vector2f pos, vector2f &found)
+{
+	pos += layout.offset;
+	if (layout.body == body) {
+		found = pos;
+		return true;
+	}
+	for (const auto &child : layout.children) {
+		if (find_in_atlas(child, body, pos, found))
+			return true;
+	}
+	return false;
+}
+
+// FORK: cs38
+void SystemMapViewport::CenterAtlasOn(const SystemBody *body)
+{
+	vector2f pos;
+	while (body && !find_in_atlas(m_atlasLayout, body, vector2f(), pos))
+		body = body->GetParent();
+	if (!body)
+		return;
+
+	// Without a glide of the zoom, because that would pull the map towards the mouse
+	m_atlasZoomTo = std::min(m_atlasZoomTo, 1.0f);
+	m_atlasZoom = m_atlasZoomTo;
+	m_atlasPosTo = m_atlasPosDefault - pos;
 }
 
 double SystemMapViewport::ProjectedSize(double size, vector3d pos)

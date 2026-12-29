@@ -20,6 +20,7 @@ local Color = _G.Color
 
 local ui = require 'pigui'
 local Sidebar = require 'pigui.libs.sidebar'
+local FindMyShip = require 'pigui.modules.find-my-ship' -- FORK: cs38
 
 local Serializer = require 'Serializer'
 
@@ -793,9 +794,9 @@ local function drawEdgeButtons()
 		ui.horizontalGroup(function()
 
 			-- view control buttons
-			if ui.mainMenuButton(icons.navtarget, lui.CENTER_ON_CURRENT_SYSTEM) then
-				sectorView:SwitchToPath(sectorView:GetCurrentSystemPath())
-			end
+			-- FORK: cs38 -- CustomCodeDoc/change-sets/cs38-find-my-ship.md
+			-- in place of the button that centered on the current system
+			FindMyShip.button()
 
 			if ui.mainMenuButton(icons.reset_view, lui.RESET_ORIENTATION_AND_ZOOM) then
 				sectorView:ResetView()

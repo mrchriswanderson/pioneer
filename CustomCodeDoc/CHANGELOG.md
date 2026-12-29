@@ -20,6 +20,13 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-29 -- Find my ship, on the system map
+
+**Work item:** B-171
+**Status:** `COMMITTED`, for r3.1. Measured in a hidden game; nobody has looked at the button, the rings or the key yet
+
+- [cs38](change-sets/cs38-find-my-ship.md): a button and the key **H** center the system map on the player's ship, also in the flat atlas and when the map shows another star. On the galaxy map they go to the system where the ship is.
+
 ## 2026-12-29 -- r3 is published
 
 **Work item:** sec. 4.1 of the [backlog](backlog.md)
