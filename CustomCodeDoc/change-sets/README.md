@@ -12,7 +12,7 @@ metadata:
 **What this is.** Every change we carry in one of upstream's files. Check each upstream merge against it, because a merge
 can undo a change without any error.
 
-**The next number is cs22.** cs13 was not used here. cs19 is the Log Book. cs20 and cs21 are taken too, each on a branch of its own. Numbers are never used twice.
+**The next number is cs22.** cs13 was not used here. cs19 is the Log Book, and cs21 the log work, each on a branch of its own. Numbers are never used twice.
 
 | # | Change set | Status | Document | Work item |
 | --- | --- | --- | --- | --- |
@@ -24,6 +24,7 @@ can undo a change without any error.
 | cs06 | The version on the screen | `COMMITTED` | [cs06-version-on-screen.md](cs06-version-on-screen.md) | B-074 |
 | cs07 | Missions with a story, and the agent that writes them | `LIVE-VERIFIED` | [cs07-story-missions.md](cs07-story-missions.md) | B-069 |
 | cs08 | Scanning ships, pilots with different skill, the chance of winning | `COMMITTED` | [cs08-scan-and-pilots.md](cs08-scan-and-pilots.md) | B-072, B-075, B-076 |
+| cs20 | New kinds of story missions | `COMMITTED` | [cs20-new-story-missions.md](cs20-new-story-missions.md) | B-098 |
 | cs16 | Ships turn like real ships | `COMMITTED` | [cs16-ship-turning.md](cs16-ship-turning.md) | B-093 |
 | cs18 | Alliances: deals with a band of pirates | `COMMITTED` | [cs18-alliances.md](cs18-alliances.md) | B-079 |
 | cs15 | What each group thinks of the player | `COMMITTED` | [cs15-standing.md](cs15-standing.md) | B-079 |
@@ -69,6 +70,7 @@ What an upstream merge could break, per change set.
 - **cs15:** the same line in `data/modules/Pirates.lua` as cs11 and cs12. Then enemies no longer attack on sight. Upstream may also rename `GenericPirate` or the `Make...` functions of
   `ShipBuilder.lua`: then no pirate has a band, and all are strangers, without an error.
 - **cs18:** it changes none of upstream's files. It needs `onShipHit` with the attacker, and `MakeShipNear` of `ShipBuilder.lua`.
+- **cs20:** it changes none of upstream's files. It needs `Passengers.lua`, and `TravelTime` of `MissionUtils.lua`.
 - **cs14:** upstream may change `displayTargetScannerFor` in `data/pigui/modules/flight-ui/target-scanner.lua`. The panel must read `Scan.look`, or it shows the truth behind every mask.
   A new screen that reads another ship's hull or shields must do the same. It may also rename the `Make...` functions of `ShipBuilder.lua`: then no pirate wears one.
 
@@ -76,6 +78,7 @@ What an upstream merge could break, per change set.
 
 | When | What |
 | --- | --- |
+| 2026-12-28 | cs20. |
 | 2026-12-28 | cs16. |
 | 2026-12-28 | cs18. |
 | 2026-12-28 | cs15. |

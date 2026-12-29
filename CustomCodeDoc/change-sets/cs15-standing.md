@@ -13,7 +13,7 @@ metadata:
 | --- | --- |
 | **Change set** | cs15 |
 | **Work item** | B-079, its first part. Alliances come afterwards |
-| **Status** | `COMMITTED` on its branch, not in master before r2 is published |
+| **Status** | `COMMITTED`, for r3 |
 | **Files touched** | Sec. 6 |
 | **Related** | [Design](../2026-12-26-pirates-alliances-and-deception.md) sec. 3.1, [cs11](cs11-danger-on-the-way.md), [cs12](cs12-pirate-types.md) |
 

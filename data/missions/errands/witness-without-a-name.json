@@ -1,0 +1,26 @@
+{
+  "format": 1,
+  "id": "core/witness-without-a-name",
+  "author": "Pioneer AI fork",
+  "license": "GPL-3.0",
+  "genre": "intrigue",
+  "title": "A passenger without a name",
+  "client": {
+    "name": "Mirela Stanek",
+    "job": "Bookkeeper",
+    "gender": "female"
+  },
+  "advert": "Passage to {star}, no questions. {pay}.",
+  "request": "I kept the books of a man who does not like it when bookkeepers leave. A judge in the {star} system wants to hear me. Bring me to {stop1}. He knows what I have in these crates, and he has friends with ships.",
+  "urgency": "normal",
+  "passenger": true,
+  "dangerous": true,
+  "on_the_way": "Forgive me that I keep counting. Ships behind us: none. Ships behind us a minute ago: none. It calms me down when a column adds up.",
+  "stops": [
+    {
+      "place": "star:near",
+      "message": "Two court officers are waiting. Only now does she tell you what is in the crates: blank paper. 'The books are in my head,' she says. 'But as long as he chases paper, he does not think of that.'"
+    }
+  ],
+  "late": "The hearing was yesterday. They have let him go, and he was asking about you."
+}

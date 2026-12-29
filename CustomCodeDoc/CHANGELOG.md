@@ -20,6 +20,15 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-28 -- New kinds of story missions
+
+**Work item:** B-098
+**Status:** `COMMITTED`, for r3
+
+- [cs20](change-sets/cs20-new-story-missions.md): story missions can go to another star, carry up to 20 t, take the client along as a passenger, or be for a band of pirates.
+- On dangerous ones, scavengers and raiders may wait too, also after a jump. They look at your ship first.
+- Eight new missions come with the game.
+
 ## 2026-12-28 -- Ships turn like real ships
 
 **Work item:** B-093

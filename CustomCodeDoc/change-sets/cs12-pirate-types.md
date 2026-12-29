@@ -13,7 +13,7 @@ metadata:
 | --- | --- |
 | **Change set** | cs12 |
 | **Work item** | B-078 |
-| **Status** | `COMMITTED` on its branch, not in master before r2 is published |
+| **Status** | `COMMITTED`, for r3 |
 | **Files touched** | Sec. 5 |
 | **Related** | [Design](../2026-12-26-pirates-alliances-and-deception.md) sec. 2, [cs11](cs11-danger-on-the-way.md), [cs08](cs08-scan-and-pilots.md) |
 

@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "id": "core/letter-by-hand",
+  "author": "Pioneer AI fork",
+  "license": "GPL-3.0",
+  "genre": "mystery",
+  "title": "A letter that must not be sent",
+  "client": {
+    "name": "Tobias Lindqvist",
+    "job": "Retired postmaster",
+    "gender": "male"
+  },
+  "advert": "One letter to {star}, by hand and not by post. {pay}.",
+  "request": "I ran the post here for forty years, so believe me when I say that this letter must not go by post. Take it to {stop1}, in the {star} system. Somebody will ask you for it. Do not ask them how they knew that you would come.",
+  "urgency": "low",
+  "stops": [
+    {
+      "place": "star:near",
+      "message": "A woman at the dock holds out her hand before you have said a word. She reads the letter, laughs, and shows you the first line: 'The pilot who brings you this will wonder how you knew.' She has sent him the same letter every year. This year it was his turn."
+    }
+  ],
+  "late": "She has stopped waiting at the dock. That has never happened before."
+}

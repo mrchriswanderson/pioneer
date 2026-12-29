@@ -13,7 +13,7 @@ metadata:
 | --- | --- |
 | **Change set** | cs18 |
 | **Work item** | B-079, its second part |
-| **Status** | `COMMITTED` on its branch, for r3 |
+| **Status** | `COMMITTED`, for r3 |
 | **Files touched** | Sec. 6 |
 | **Related** | [Design](../2026-12-26-pirates-alliances-and-deception.md) sec. 3.2, [cs15](cs15-standing.md) |
 

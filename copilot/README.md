@@ -204,7 +204,7 @@ Then open **another chat** and write: `Be the storyteller for my Pioneer game. F
 - **Story missions** in the AI copilot window picks the kind of story: mystery, intrigue, rescue, exploration, comedy, a surprise, or none.
 - The AI writes the words. The game works out the pay and the deadline, and refuses a mission that breaks its rules.
 - **Without an AI** the boards still get missions from the files in `data/missions/errands`. A mod can add its own files there.
-- For now each mission is an errand to 1 to 3 stations of one star system. On some of them a pirate may wait.
+- Each mission is an errand to 1 to 3 stations, perhaps at another star. It can have cargo, the client as a passenger, or a band of pirates as the client. On some of them a pirate may wait.
 
 ## 6. Safety
 

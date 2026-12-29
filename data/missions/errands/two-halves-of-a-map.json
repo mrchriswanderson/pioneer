@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "id": "core/two-halves-of-a-map",
+  "author": "Pioneer AI fork",
+  "license": "GPL-3.0",
+  "genre": "exploration",
+  "title": "The other half of a map",
+  "client": {
+    "name": "Ayaan Deshmukh",
+    "job": "Map collector",
+    "gender": "male"
+  },
+  "advert": "Fetch half a map from {star} and bring it back. Two stops, {pay}.",
+  "request": "I own the left half of the oldest star map of this region. The right half has turned up in the {star} system, at {stop1}. Pick it up and bring it back to me here. And please, roll it. Do not fold it.",
+  "urgency": "low",
+  "stops": [
+    {
+      "place": "star:near",
+      "message": "The dealer rolls the map into a tube and shakes her head. 'He will not like it,' she says. 'Tell him that I have looked at both halves.'"
+    },
+    {
+      "place": "station:start",
+      "message": "He puts the two halves side by side. They do not fit. They are both left halves, drawn by the same hand, of two different skies. He sits down slowly. 'Then there are two maps,' he says, and he looks ten years younger."
+    }
+  ],
+  "late": "Somebody else has bought it. I hope that they folded it, and that it hurts."
+}

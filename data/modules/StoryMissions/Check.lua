@@ -14,14 +14,16 @@ M.MAX_STOPS = 3
 M.GENRES = { 'mystery', 'intrigue', 'rescue', 'exploration', 'comedy' }
 M.URGENCY = { low = 0.1, normal = 0.4, high = 0.8 }
 
-local limits = { title = 60, name = 40, job = 40, advert = 200, request = 600, message = 400, late = 300, author = 80, license = 60, id = 60 }
+local limits = { title = 60, name = 40, job = 40, advert = 200, request = 600, message = 400, late = 300, on_the_way = 400, author = 80, license = 60, id = 60 }
 M.limits = limits
 
 local fields = { format = 'number', id = 'string', author = 'string', license = 'string', genre = 'string', title = 'string', client = 'table',
-	advert = 'string', request = 'string', urgency = 'string', stops = 'table', late = 'string', dangerous = 'boolean' }
+	advert = 'string', request = 'string', urgency = 'string', stops = 'table', late = 'string', dangerous = 'boolean',
+	cargo = 'string', passenger = 'boolean', pirates = 'boolean', on_the_way = 'string' } -- FORK: cs20
 local onlyInFiles = { format = true, id = true, author = true, license = true }
 local genders = { female = true, male = true }
-local rules = { ['station:other'] = true, ['station:orbital'] = true, ['station:ground'] = true, ['station:start'] = true }
+M.CARGO = { small = true, medium = true, large = true }
+local rules = { ['star:near'] = true, ['station:other'] = true, ['station:orbital'] = true, ['station:ground'] = true, ['station:start'] = true }
 
 local function length(s) return #s:gsub('[\128-\191]', '') end
 
@@ -50,6 +52,10 @@ function M.problems(def, fromFile)
 	local stops = type(def.stops) == 'table' and #def.stops or 0
 	local gaps = { client = true, start = true, system = true, pay = true, deadline = true }
 	for i = 1, stops do gaps['stop' .. i] = true end
+	local far
+	for i = 1, stops do if type(def.stops[i]) == 'table' and def.stops[i].place == 'star:near' then far = far or i end end
+	if far then gaps.star = true end
+	if def.pirates == true then gaps.band, gaps.rival = true, true end
 
 	-- One text: there, not too long, without control characters, gaps only where they are known, no sums of money
 	local function check(where, s, limit, needed, oneLine)
@@ -91,6 +97,19 @@ function M.problems(def, fromFile)
 		bad("'request' must tell the pilot where to go first: use {stop1}")
 	end
 
+	-- cs20: another star, cargo, a passenger, pirates as the client
+	if far then
+		for i = far + 1, stops do
+			local place = type(def.stops[i]) == 'table' and def.stops[i].place
+			if place == 'star:near' then bad("only one stop can be star:near") end
+			if i == far + 1 and place ~= 'station:start' then bad("after star:near, the next stop must be station:start, or there is none") end
+		end
+		if type(def.request) == 'string' and not def.request:find('{star}', 1, true) then bad("'request' must tell the pilot which star it is: use {star}") end
+	end
+	if def.cargo ~= nil and not M.CARGO[def.cargo] then bad("'cargo' must be small, medium or large") end
+	check('on_the_way', def.on_the_way, limits.on_the_way, false)
+	if def.on_the_way ~= nil and def.passenger ~= true then bad("'on_the_way' is what a passenger says, so it needs 'passenger': true") end
+
 	local client = def.client
 	if type(client) ~= 'table' then
 		if client == nil then bad("'client' is missing") end
@@ -110,7 +129,7 @@ function M.problems(def, fromFile)
 			for k in pairs(stop) do if k ~= 'place' and k ~= 'message' then bad("unknown field '%s.%s'", where, tostring(k)) end end
 			local place = stop.place
 			if type(place) ~= 'string' or not rules[place] and (fromFile or not place:find('^body:%d+$')) then
-				bad("'%s.place' must be station:other, station:orbital, station:ground or station:start%s", where, fromFile and '' or ', or a handle such as body:12')
+				bad("'%s.place' must be station:other, station:orbital, station:ground, station:start or star:near%s", where, fromFile and '' or ', or a handle such as body:12')
 			elseif place == 'station:start' and i == 1 then
 				bad("'%s.place' cannot be station:start, because the pilot is there already", where)
 			end
@@ -122,7 +141,7 @@ end
 
 -- All texts of an errand that a player reads, for checks that need the star system
 function M.texts(def)
-	local out = { title = def.title, advert = def.advert, request = def.request, late = def.late }
+	local out = { title = def.title, advert = def.advert, request = def.request, late = def.late, on_the_way = def.on_the_way }
 	for i, stop in ipairs(def.stops) do out['stops[' .. i .. '].message'] = stop.message end
 	return out
 end

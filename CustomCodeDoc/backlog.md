@@ -33,7 +33,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-108**.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-111**.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
 - **A bug gets a number here too**, and its text starts with **Bug:**. How bugs are handled, and who decides what: [README.md](README.md) sec. 3.
@@ -192,7 +192,7 @@ program after it depends on how fast a ship turns.
 
 **Missions, memory and a bug**
 
-- [ ] **B-098** **New kinds of story missions** ([design](2026-12-26-mission-and-story-agent.md) sec. 6.1): to other stars, with cargo, with passengers, and with pirates on the way (Claude)
+- [x] **B-098** **New kinds of story missions** ([design](2026-12-28-new-story-missions.md), [cs20](change-sets/cs20-new-story-missions.md)): to other stars, with cargo, with passengers, and with pirates on the way (Claude)
 - [ ] **B-035** **The Log Book**, one for the player and the AI (Chris, 2026-12-28). It extends the game's own Flight Log with missions, events such as fights, tolls and
   jumps, and the captain's notes. A new AI session reads it and knows what happened before. Before, this was "a log of the flight that the AI can look back at"
 - [ ] **B-097** **AI sleep:** the AI's plans and state are saved with the game, so that it can carry on after the game and the AI were closed (Chris, 2026-12-28)
@@ -318,6 +318,7 @@ Wanted, or only an idea. The label at the end says whose.
 
 | When | What |
 | --- | --- |
+| 2026-12-28 | B-098 ticked: seen by Claude in test copies. |
 | 2026-12-28 | B-096, a bug in r2 with several open copies. Fixed in master. |
 | 2026-12-28 | B-107, found by the thread that builds the Log Book, and fixed. |
 | 2026-12-28 | B-077, B-078 and B-079 ticked: seen by Claude in test copies. |
