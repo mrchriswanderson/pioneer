@@ -309,6 +309,6 @@ Event.Register('onGameStart', function()
 end)
 Event.Register('onGameEnd', forget)
 
-Serializer:Register('PirateTypes', function() return S end, function(data) loaded = data end)
+Serializer:Register('PirateTypes', function() return S end, function(data) loaded = next(data) and data or nil end) -- a save from before this script gives an empty table
 
 return M

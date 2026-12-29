@@ -20,6 +20,13 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-28 -- Games saved with r1 and r2 load again
+
+**Work item:** B-106
+**Status:** `LIVE-VERIFIED`, for r3
+
+- The scripts of the toll taker, the pirate types, the opinions and the deals start fresh when a saved game knows nothing of them.
+
 ## 2026-12-28 -- Alliances
 
 **Work item:** B-079, its second part
