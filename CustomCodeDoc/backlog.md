@@ -35,7 +35,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-140**.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-145**.
   B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -391,10 +391,21 @@ Wanted, or only an idea. The label at the end says whose.
 - [ ] **B-136** **Ten mixed ideas for the technology tree**, after Chris asked to look at Kerbal mods, X4 and other games. Two are picked: B-138 and B-139. Others are, for example: take a part from a
   wreck, and parts that wear out ([draft](2026-12-29-technology-tree.md) sec. 8). Each gets a number of its own when Chris picks it
 
+**Four tracks, and captains with careers** (Chris, 2026-12-29). Missions and events build up the universe in science, military, trade and religion or mysticism, and other captains
+fly missions too. The details, the order and the releases named in the [draft](2026-12-29-tracks-and-captains.md) are Claude's proposal, and **still to be decided**.
+
+- [ ] **B-140** **Points in four tracks:** each job counts for your career and for the place that asked. Ranks open work, people and places ([draft](2026-12-29-tracks-and-captains.md) sec. 2) (Chris)
+- [ ] **B-141** **Places build themselves up:** first a new wing at a station that exists, by scripts only. A region grows at a fixed pace, and what you do comes on top (sec. 2.3 and 3 there) (Chris)
+- [ ] **B-142** **New stations appear as time passes.** The game cannot add one today, so this needs a change in C++ and a small test first (sec. 1.2 there) (Chris)
+- [ ] **B-143** **NPC captains whom you get to know,** with a career, a home and friends. Simple rules run them, and only those near you are real ships (sec. 4 there). An AI captain (B-036) is later
+  the same kind of entry with a model behind it (Chris)
+- [ ] **B-144** **The game AI decides their turning points,** through the connection of the storybook agent (B-070). Without it the rules decide (sec. 5 there) (Claude, after Chris's question how an outside AI fits in)
+
 ## History
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | New, no release yet: four tracks that build up the universe, and NPC captains with careers, B-140 to B-144 (Chris). |
 | 2026-12-29 | B-137: the AI's part in research, and what sets the speed of new technology (Chris). |
 | 2026-12-29 | Chris's answers about technology: B-134 goes to r8 and costs only money for now. Military parts do not get easier to build (B-132). New: research (B-137), and two first scenes (B-138, B-139). |
 | 2026-12-29 | B-132, technology that changes, goes to r8. It spreads along trade routes and can be lost. B-134: what reversing age costs (Chris). New: B-135 and B-136, from the first draft of the technology tree. |
