@@ -25,6 +25,7 @@ can undo a change without any error.
 | cs07 | Missions with a story, and the agent that writes them | `LIVE-VERIFIED` | [cs07-story-missions.md](cs07-story-missions.md) | B-069 |
 | cs08 | Scanning ships, pilots with different skill, the chance of winning | `COMMITTED` | [cs08-scan-and-pilots.md](cs08-scan-and-pilots.md) | B-072, B-075, B-076 |
 | cs29 | The escape pod: losing the ship no longer ends the game | `COMMITTED` | [cs29-escape-pod.md](cs29-escape-pod.md) | B-121 |
+| cs30 | Everybody has an age | `LIVE-VERIFIED` | [cs30-age.md](cs30-age.md) | B-130 |
 | cs27 | Autosave is on from the start, and saves every 5 minutes in flight | `LIVE-VERIFIED` | [cs27-autosave.md](cs27-autosave.md) | B-118, B-119 |
 | cs26 | Pirates and allies, tuned for pilots who dodge | `COMMITTED` | [cs26-fight-tuning-2.md](cs26-fight-tuning-2.md) | B-114 |
 | cs25 | Pilots that really dodge | `COMMITTED` | [cs25-fight-dodging.md](cs25-fight-dodging.md) | B-117 |
@@ -81,6 +82,8 @@ What an upstream merge could break, per change set.
   `ShipBuilder.lua`: then no pirate has a band, and all are strangers, without an error.
 - **cs29:** upstream may change how a ship dies: `Ship::OnDamage`, `Ship::DoDamage` and `SetShipType`. Our call must stand before `onShipDestroyed` at both places. A new mission script from
   upstream needs a listener for `onPlayerShipLost` when it puts something on board.
+- **cs30:** upstream may change `New`, `Clone`, `Unserialize` or the start of a game in `data/libs/Character.lua`. Then somebody could have no age, and the crew list shows "nil". Upstream may also
+  give characters an age itself. Then drop ours, and take over the birth dates in saved games.
 - **cs27:** upstream may give `EnableAutosave` a default, or save on time itself. Then drop ours. It may also rename the `_autosave` files: see `newest` in `data/modules/LogBook/Saves.lua`.
 - **cs26:** nothing. It touches no file of upstream.
 - **cs25:** upstream may repair `AICmdKill` itself, or change `BeginAISequentialThrusters`. Then compare both with the same fights, and keep the better one.
@@ -101,6 +104,7 @@ What an upstream merge could break, per change set.
 | When | What |
 | --- | --- |
 | 2026-12-29 | cs29. |
+| 2026-12-29 | cs30. |
 | 2026-12-29 | cs27. |
 | 2026-12-28 | cs26. |
 | 2026-12-28 | cs25. |

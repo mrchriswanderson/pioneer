@@ -53,6 +53,7 @@ local Event = require 'Event'
 local NameGen = require 'NameGen'
 local Serializer = require 'Serializer'
 local utils = require 'utils'
+local CharacterAge = require 'CharacterAge' -- FORK: cs30 -- CustomCodeDoc/change-sets/cs30-age.md
 
 local Character;
 ---@class Character
@@ -339,6 +340,7 @@ Character = {
 		newCharacter.seed = newCharacter.seed or rand:Integer()
 		newCharacter.armour = newCharacter.armour or false
 		newCharacter.player = false -- Explicitly set this, if you need it.
+		CharacterAge.begin(newCharacter) -- FORK: cs30
 		return newCharacter
 	end,
 
@@ -387,6 +389,7 @@ Character = {
 		-- set inherited characteristics (inherit from class only, not self)
 		clone.player = false -- Just in case we cloned the player...
 		setmetatable(clone,Character.meta)
+		CharacterAge.begin(clone) -- FORK: cs30, a clone is as old as the original
 		return clone
 	end,
 
@@ -871,9 +874,12 @@ Character = {
 
 	Unserialize = function (data)
 		setmetatable(data,Character.meta)
+		CharacterAge.begin(data, true) -- FORK: cs30
 		return data
 	end,
 }
+
+for k, v in pairs(CharacterAge.methods) do Character[k] = v end -- FORK: cs30
 
 -- Meta table to be given to all children
 Character.meta = {
@@ -900,6 +906,7 @@ local onGameStart = function ()
 		local PlayerCharacter = Character.New()
 		PlayerCharacter.title = 'Commander'
 		PlayerCharacter.player = true
+		PlayerCharacter:SetAge() -- FORK: cs30
 		-- Gave the player a missions table (for Misssions.lua)
 		PlayerCharacter.missions = {}
 		-- Insert the player character into the persistent character
@@ -910,6 +917,7 @@ local onGameStart = function ()
 		Game.player:Enroll(PlayerCharacter)
 	end
 	loaded_data = nil
+	CharacterAge.startGame(Character.persistent.player) -- FORK: cs30
 end
 
 local serialize = function ()

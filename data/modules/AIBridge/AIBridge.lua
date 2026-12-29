@@ -291,6 +291,15 @@ local function demand()
 		choices = "pioneer_fight 'drop_cargo' pays it, and the ship then leaves for good. 'escape', 'jump_away' or 'attack' mean no" }
 end
 
+-- cs30: who is on board. 'age' is that of the body, in years, without time in hibernation
+local function people()
+	local out = array()
+	for c in Game.player:EachCrewMember() do
+		out[#out + 1] = { name = c.name, title = c.title, is_the_player = c.player or nil, age = c:GetAge(), born = c:GetBirthday() }
+	end
+	return out
+end
+
 local function status(a)
 	local P = Game.player
 	local y, mo, d, h, mi = Game.GetDateTime()
@@ -326,6 +335,7 @@ local function status(a)
 		last_program = programInfo(S.last),
 	}
 	if a.all then out.places, out.ships_near, out.cargo = nearby({ limit = 10 }).places, contacts(), cargo()
+		out.on_board = people()
 		out.standing = array(Standing.all())
 	elseif P:GetAlertState() or S.program and S.program.action == 'attack' then out.ships_near = contacts() end
 	return out

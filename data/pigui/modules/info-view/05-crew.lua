@@ -15,6 +15,7 @@ local textTable = require 'pigui.libs.text-table'
 
 local l = Lang.GetResource("ui-core")
 local lcrew = Lang.GetResource("module-crewcontracts")
+local lage = Lang.GetResource("module-age") -- FORK: cs30 -- CustomCodeDoc/change-sets/cs30-age.md
 local pionillium = ui.fonts.pionillium
 local orbiteer = ui.fonts.orbiteer
 local colors = ui.theme.colors
@@ -171,7 +172,7 @@ end
 local function makeCrewList()
 	local t = {
 		separated = true, headerOnly = true,
-		{ l.NAME_PERSON, l.POSITION, l.WAGE, l.OWED, l.NEXT_PAID, "", font = orbiteer.heading }
+		{ l.NAME_PERSON, lage.AGE --[[ FORK: cs30 ]], l.POSITION, l.WAGE, l.OWED, l.NEXT_PAID, "", font = orbiteer.heading }
 	}
 
 	local wageTotal = 0
@@ -186,6 +187,7 @@ local function makeCrewList()
 
 		table.insert(t, {
 			crewMember.name,
+			tostring(crewMember:GetAge()), -- FORK: cs30
 			crewMember.title or l.GENERAL_CREW,
 			{ ui.Format.Money(crewWage), color = colors.econProfit },
 			{ ui.Format.Money(crewOwed), color = colors.econLoss },
@@ -200,6 +202,7 @@ local function makeCrewList()
 
 	table.insert(t, {
 		false,
+		false, -- FORK: cs30
 		{ l.TOTAL,						color = colors.alertYellow },
 		{ ui.Format.Money(wageTotal),	color = colors.econProfit },
 		{ ui.Format.Money(owedTotal),	color = colors.econLoss },
@@ -211,7 +214,7 @@ local function makeCrewList()
 end
 
 local function drawCrewList(crewList)
-	textTable.drawTable(6, nil, crewList)
+	textTable.drawTable(7, nil, crewList) -- FORK: cs30, 6 without the age
 
 	ui.newLine()
 	ui.withFont(orbiteer.heading, function() ui.text(l.GIVE_ORDERS_TO_CREW .. ":") end)
@@ -233,6 +236,13 @@ local function drawCrewInfo(crew)
 	local info_column_width = (ui.getColumnWidth() - spacing) / 2
 	ui.child("PlayerInfoDetails", Vector2(info_column_width, 0), function()
 		ui.withFont(orbiteer.heading, function() ui.text(crew.name) end)
+		ui.newLine()
+
+		-- FORK: cs30
+		textTable.draw({
+			{ lage.AGE .. ":",	tostring(crew:GetAge()) },
+			{ lage.BORN .. ":",	crew:GetBirthday() },
+		})
 		ui.newLine()
 
 		textTable.withHeading(l.QUALIFICATION_SCORES, orbiteer.body, {
