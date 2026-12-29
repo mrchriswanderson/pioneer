@@ -12,7 +12,7 @@ const API = 1;
 export type Line = { id: number; text: string };
 export type Reply = {
   game: string; busy: boolean; result?: Record<string, unknown>;
-  player_messages: Line[]; events: Line[];
+  player_messages: Line[]; events: Line[]; memory?: Record<string, unknown>;
 };
 
 type Info = { port: number; token: string; api: number; version?: string; started?: number };
@@ -206,6 +206,7 @@ export class Game {
 /** The player's words and the news of the flight go along with every answer. */
 export function news(reply: Reply): Record<string, unknown> {
   const out: Record<string, unknown> = {};
+  if (reply.memory) out.memory = reply.memory;
   if (reply.player_messages?.length) out.player_messages = reply.player_messages.map((m) => m.text);
   if (reply.events?.length) out.events = reply.events.map((e) => e.text);
   return out;

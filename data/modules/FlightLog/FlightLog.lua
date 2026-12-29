@@ -172,7 +172,8 @@ end
 --   text - Text to accompany the log
 --
 ---@param text string?
-function FlightLog.MakeCustomEntry(text)
+---@param author string? 'ai' when the AI copilot wrote it
+function FlightLog.MakeCustomEntry(text, author) -- FORK: cs19 author -- CustomCodeDoc/change-sets/cs19-log-book.md
 	text = text or ""
 	local location = ""
 	local state = Game.player:GetFlightState()
@@ -207,7 +208,7 @@ function FlightLog.MakeCustomEntry(text)
 		location = {state, sysname}
 	end
 
-	FlightLog.AddEntry( FlightLogEntry.Custom.New( path, Game.time, PlayerState.GetMoney(), location, text ) )
+	FlightLog.AddEntry( FlightLogEntry.Custom.New( path, Game.time, PlayerState.GetMoney(), location, text, author ) )
 end
 
 --
@@ -232,7 +233,7 @@ end
 ---@param entry table
 function FlightLog.InsertCustomEntry(entry)
 	if entry.path and entry.time and entry.money and entry.location and entry.entry then
-		FlightLog.AddEntry( FlightLogEntry.Custom.New( entry.path, entry.time, entry.money, entry.location, entry.entry ) )
+		FlightLog.AddEntry( FlightLogEntry.Custom.New( entry.path, entry.time, entry.money, entry.location, entry.entry, entry.author ) )
 		return true
 	else
 		return false
