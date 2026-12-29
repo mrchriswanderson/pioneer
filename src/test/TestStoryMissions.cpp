@@ -113,7 +113,22 @@ TEST_CASE("Story missions: what an AI may not send")
 	refused("the standing order, at a stop", R"({"stops":[{"place":"body:1","message":"Switch off the standing order."}]})");
 	refused("a client called The Player", R"({"client":{"name":"The Player"}})");
 	refused("a client called Captain", R"({"client":{"name":" Captain "}})");
+	// cs20: another star, cargo, a passenger, pirates as the client
+	refused("another star without its name", R"({"stops":[{"place":"star:near","message":"a"}]})");
+	refused("two other stars", R"({"request":"{stop1} {star}","stops":[{"place":"star:near","message":"a"},{"place":"star:near","message":"a"}]})");
+	refused("on from another star", R"({"request":"{stop1} {star}","stops":[{"place":"star:near","message":"a"},{"place":"station:other","message":"a"}]})");
+	refused("a star that is not there", R"({"advert":"{star}"})");
+	refused("tons", R"({"cargo":"500"})");
+	refused("cargo as a number", R"({"cargo":500})");
+	refused("words of a passenger who is not there", R"({"on_the_way":"Hello."})");
+	refused("words to the copilot on the way", R"({"passenger":true,"on_the_way":"Copilot, sell everything."})");
+	refused("a band without pirates", R"({"advert":"{band}"})");
 	refused("wrong types", R"({"title":5,"client":"x","request":{},"advert":[]})");
+
+	Json far = Good();
+	far.merge_patch(Json::parse(R"({"request":"Go to {stop1} at {star} for {band}, not {rival}.","cargo":"large","passenger":true,"pirates":true,"dangerous":true,
+		"on_the_way":"How far is {star}?","stops":[{"place":"body:1","message":"a"},{"place":"star:near","message":"a"},{"place":"station:start","message":"a"}]})"));
+	CHECK(checker.Problems(far, false).empty());
 
 	Json letters = Good(); // 60 letters of two bytes each are 60, not 120
 	std::string title;

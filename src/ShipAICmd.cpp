@@ -389,6 +389,45 @@ AICmdKill::GunStats AICmdKill::GetGunStats()
 	return { data->projectile.speed * data->projectile.lifespan, data->projectile.speed };
 }
 
+// FORK: cs16 -- CustomCodeDoc/change-sets/cs16-ship-turning.md
+static constexpr double TURNS_FASTER = 1.3; // from here on, the difference in turning is worth a tactic
+static constexpr double KNOWS_TACTICS = 1.0; // the dodge error of a pilot who does. Beginners have more
+
+// A ship that turns faster flies past the other one, turns around first, and stays behind it as long as it can
+bool AICmdKill::UseTurning(const vector3d &targpos, const vector3d &targvel, vector3d &thrust) const
+{
+	const double dist = targpos.Length();
+	const double turnTime = m_prop->GetTurnTime(M_PI);
+	if (dist > 2500.0 || GetPilotError(m_dBody, "pilot_dodge_error") > KNOWS_TACTICS) return false;
+	if (m_target->GetPropulsion()->GetTurnTime(M_PI) < TURNS_FASTER * turnTime) return false;
+
+	const vector3d targdir = targpos / dist;
+	const vector3d nose = -m_target->GetOrient().VectorZ();
+	const double closing = -targvel.Dot(targdir);
+	const double safe = 2.0 * (m_dBody->GetPhysRadius() + m_target->GetPhysRadius()) + 100.0;
+
+	if (nose.Dot(-targdir) > 0.8) { // it points at us: fly past
+		// so fast that the turn ends well within gun range
+		const double speed = Clamp(500.0 / turnTime, 40.0, 120.0);
+		thrust.z = closing < speed ? -1.0 : (closing > 1.4 * speed ? 1.0 : 0.0);
+		// how far from us it will be when we pass
+		const vector3d reldir = targvel.NormalizedSafe();
+		const vector3d miss = targpos - reldir * targpos.Dot(reldir);
+		if (closing > 0.0 && miss.Length() < safe) {
+			const vector3d away = (miss.Length() > 1.0 ? -miss.Normalized() : m_dBody->GetOrient().VectorY()) * m_dBody->GetOrient();
+			thrust.x = away.x;
+			thrust.y = away.y;
+		}
+		return true;
+	}
+
+	// it points elsewhere: stay with it, a little away
+	const vector3d wanted = targdir * Clamp((dist - 500.0) * 0.3, -80.0, 80.0);
+	const vector3d diff = (wanted + targvel) * m_dBody->GetOrient();
+	for (int i = 0; i < 3; i++) thrust[i] = Clamp(diff[i] * 0.1, -1.0, 1.0);
+	return true;
+}
+
 bool AICmdKill::TimeStepUpdate()
 {
 	if (m_dBody->IsType(ObjectType::SHIP)) {
@@ -534,6 +573,7 @@ bool AICmdKill::TimeStepUpdate()
 			evadethrust.z = (vdiff > 0.0) ? -1.0 : 1.0;
 	} else
 		evadethrust.z = m_prop->GetLinThrusterState().z;
+	UseTurning(targpos, targvel, evadethrust); // FORK: cs16
 	m_prop->SetLinThrusterState(evadethrust);
 
 	return false;
@@ -1226,7 +1266,9 @@ bool AICmdFlyTo::TimeStepUpdate()
 	if (!m_state && sdiff < -1.2 * maxdecel * timestep) m_state = 1;
 	// if we're not coasting due to fuel constraints, and we're in the deceleration phase
 	// then flip the ship so we can use our main thrusters to decelerate
-	if (m_state && !is_zero_exact(sdiff) && sdiff < maxdecel * timestep * 60) head = -head;
+	// FORK: cs16 -- CustomCodeDoc/change-sets/cs16-ship-turning.md -- begin early enough: the main thrusters brake only after the turn
+	const double turnTime = std::max(timestep * 60, m_prop->GetTurnTime(M_PI));
+	if (m_state && !is_zero_exact(sdiff) && sdiff < maxdecel * turnTime) head = -head;
 	if (!m_state && decel) sidefactor = -sidefactor;
 
 	// check that head does not become zero length

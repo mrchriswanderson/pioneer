@@ -73,6 +73,7 @@ local function context()
 		stations = list(places), docked_at = dock and dock.label or nil,
 		ship_type = ShipDef[P.shipId].name, reputation = Character.persistent.player.reputation,
 		genre = genre, genre_note = genre == 'any' and 'the player wants to be surprised' or genre == 'off' and 'the player has switched story missions off: only wait' or nil,
+		possible_here = Stories.possible(), -- cs20
 		room_in_stock = Stories.MAX_STOCK - #Stories.stock(), last_endings = list(Stories.endings()),
 	}
 end

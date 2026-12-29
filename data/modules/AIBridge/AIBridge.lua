@@ -903,6 +903,7 @@ local function concern(station, a, deal)
 		local _, ad = openAdvert(station, a.ad)
 		if HARM[ad.icon] then return HARM[ad.icon] end
 		if ad.danger then return 'a pirate may wait on the way, danger ' .. ad.danger end
+		if ad.band then return 'it is for pirates' end
 		if ad.location and ad.location.IsSameSystem and not ad.location:IsSameSystem(Game.system.path) then
 			local ok, route = pcall(Stars.route, ad.location:SystemOnly())
 			if not ok or not route then return 'it is in another star system, and the ship has no safe route there' end

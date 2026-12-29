@@ -1,0 +1,26 @@
+{
+  "format": 1,
+  "id": "core/medicine-for-the-wrong-side",
+  "author": "Pioneer AI fork",
+  "license": "GPL-3.0",
+  "genre": "intrigue",
+  "title": "Medicine for the wrong side",
+  "client": {
+    "name": "Sanna Virtue",
+    "job": "Doctor",
+    "gender": "female"
+  },
+  "advert": "Crates to {star}, and {rival} would like to have them. {pay}.",
+  "request": "I am a doctor, and I treat {band}, because nobody else does. In these crates is what they need against the lung fever. My colleague at {stop1}, in the {star} system, is waiting for it. But {rival} know the way that you will take. They have sick people too, but they would sell it.",
+  "urgency": "high",
+  "pirates": true,
+  "dangerous": true,
+  "cargo": "small",
+  "stops": [
+    {
+      "place": "star:near",
+      "message": "The doctor there counts the boxes twice. Then she puts a fifth of them aside, with a sign that is not from {band}. 'The fever does not ask who you fly with,' she says. 'You have not seen that.'"
+    }
+  ],
+  "late": "I have two patients fewer. I do not say that it is your fault. I say it so that you know."
+}

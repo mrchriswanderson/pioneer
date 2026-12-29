@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "id": "core/grandmother-goes-to-sea",
+  "author": "Pioneer AI fork",
+  "license": "GPL-3.0",
+  "genre": "comedy",
+  "title": "Grandmother wants to see the sea",
+  "client": {
+    "name": "Wilhelmina Oduya",
+    "job": "Crane driver, retired",
+    "gender": "female"
+  },
+  "advert": "An old lady, one suitcase, one stop. {pay}.",
+  "request": "I have driven cranes in orbit for fifty-one years, and I have never stood on the ground. My grandson says that I am too old for it. So I leave today, before he is back from work. Bring me to {stop1}, and do not let me sleep through the landing.",
+  "urgency": "normal",
+  "passenger": true,
+  "on_the_way": "Is that the station, that little thing? I have been bolting pieces onto it since before you were born. From here you can hardly see that it is crooked.",
+  "stops": [
+    {
+      "place": "station:ground",
+      "message": "She walks down the ramp, stops, and looks straight up for a long time. 'No ceiling,' she says. 'Who holds all that?' Then she takes off her shoes. Her grandson has called four times. She asks you to tell him that she is out."
+    }
+  ],
+  "late": "Now he is back from work, and he has hidden my suitcase."
+}

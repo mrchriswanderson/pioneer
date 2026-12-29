@@ -13,7 +13,7 @@ metadata:
 | --- | --- |
 | **Change set** | cs14 |
 | **Work item** | B-077 |
-| **Status** | `COMMITTED` on its branch, not in master before r2 is published |
+| **Status** | `COMMITTED`, for r3 |
 | **Files touched** | Sec. 6 |
 | **Related** | [Design](../2026-12-26-pirates-alliances-and-deception.md) sec. 4 to 6, [cs08](cs08-scan-and-pilots.md), [cs12](cs12-pirate-types.md) |
 

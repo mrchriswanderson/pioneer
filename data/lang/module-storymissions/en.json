@@ -11,6 +11,14 @@
     "description": "Label on the mission screen",
     "message": "Cargo:"
   },
+  "CARGO_ADVERT": {
+    "description": "Added to an advert",
+    "message": "Needs {tons} t of space."
+  },
+  "CARGO_REQUEST": {
+    "description": "Added to what the client says",
+    "message": "You will carry {tons} t of {goods}."
+  },
   "CARGO_TONS": {
     "description": "{goods} is the name of the goods",
     "message": "{tons} t of {goods}"
@@ -67,6 +75,10 @@
     "description": "Type of mission, in the mission list",
     "message": "Errand"
   },
+  "FOR": {
+    "description": "Label on the mission screen: which group of pirates",
+    "message": "For:"
+  },
   "HOW_MANY_STOPS": {
     "description": "",
     "message": "How many stops are there?"
@@ -74,6 +86,10 @@
   "HOW_SOON_MUST_IT_BE_DONE": {
     "description": "",
     "message": "How soon must it be done?"
+  },
+  "LEFT_BEHIND": {
+    "description": "The passenger is not on board at a stop",
+    "message": "You left without me. Find somebody else for that kind of joke."
   },
   "LOST_CARGO": {
     "description": "Message at the last stop",
@@ -90,6 +106,10 @@
   "NEXT_STOP_LABEL": {
     "description": "Label on the mission screen",
     "message": "Next stop:"
+  },
+  "NO_CABIN": {
+    "description": "No free cabin",
+    "message": "You have no free passenger cabin, and I will not travel in the hold. Come back when you have one."
   },
   "NO_DANGER": {
     "description": "",
@@ -110,6 +130,18 @@
   "PAID": {
     "description": "Message after the last stop",
     "message": "You have been paid {cash}."
+  },
+  "PASSENGER": {
+    "description": "Label on the mission screen",
+    "message": "Passenger:"
+  },
+  "PASSENGER_ADVERT": {
+    "description": "Added to an advert",
+    "message": "Needs a cabin."
+  },
+  "PASSENGER_REQUEST": {
+    "description": "Added to what the client says",
+    "message": "I am coming with you, so I need a passenger cabin."
   },
   "SEALED_CRATES": {
     "description": "Goods of a mission",

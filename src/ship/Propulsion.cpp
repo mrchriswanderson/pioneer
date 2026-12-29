@@ -209,6 +209,37 @@ vector3d Propulsion::GetThrust(const vector3d &dir) const
 	return maxThrust;
 }
 
+// FORK: cs16 -- CustomCodeDoc/change-sets/cs16-ship-turning.md
+vector3d Propulsion::GetTurnThrust() const
+{
+	vector3d thrust = m_turning.torqueShare * double(m_angThrust);
+	if (std::isfinite(m_turning.maxAccel)) {
+		const vector3d limit = m_dBody->GetAngularInertiaAxes() * m_turning.maxAccel;
+		thrust = vector3d(std::min(thrust.x, limit.x), std::min(thrust.y, limit.y), std::min(thrust.z, limit.z));
+	}
+	return thrust;
+}
+
+vector3d Propulsion::GetTurnAccel() const
+{
+	const vector3d thrust = GetTurnThrust(), inertia = m_dBody->GetAngularInertiaAxes();
+	return vector3d(thrust.x / inertia.x, thrust.y / inertia.y, thrust.z / inertia.z);
+}
+
+double Propulsion::GetTurnAccel(const vector3d &axis) const
+{
+	const vector3d accel = GetTurnAccel();
+	const vector3d part(axis.x / accel.x, axis.y / accel.y, axis.z / accel.z);
+	const double length = part.Length();
+	return length > 0.0 ? 1.0 / length : 0.0;
+}
+
+double Propulsion::GetTurnTime(double angle) const
+{
+	const vector3d accel = GetTurnAccel();
+	return ::GetTurnTime(angle, std::min(accel.x, accel.y), m_turning.maxRate);
+}
+
 double Propulsion::GetThrustMin() const
 {
 	// These are the weakest thrusters in a ship
@@ -398,8 +429,10 @@ vector3d Propulsion::AIChangeVelDir(const vector3d &reqdiffvel)
 // Input in object space
 void Propulsion::AIMatchAngVelObjSpace(const vector3d &angvel, const vector3d &powerLimit, bool ignoreZeroValues)
 {
-	double maxAccel = m_angThrust / m_dBody->GetAngularInertia();
-	double invFrameAccel = 1.0 / maxAccel / Pi::game->GetTimeStep();
+	// FORK: cs16 -- each axis has its own acceleration, and nobody asks for more than the crew can stand
+	const vector3d frameAccel = GetTurnAccel() * Pi::game->GetTimeStep();
+	const double rate = angvel.Length();
+	const vector3d wanted = rate > m_turning.maxRate ? angvel * (m_turning.maxRate / rate) : angvel;
 
 	vector3d currAngVel = m_dBody->GetAngVelocity() * m_dBody->GetOrient();
 	vector3d diff;
@@ -407,8 +440,8 @@ void Propulsion::AIMatchAngVelObjSpace(const vector3d &angvel, const vector3d &p
 	for (int axis = 0; axis < 3; axis++) {
 
 		if (!ignoreZeroValues || abs(angvel[axis]) > 0.001) {
-			diff[axis] = (angvel[axis] - currAngVel[axis]);
-			diff[axis] = diff[axis] * invFrameAccel;
+			diff[axis] = (wanted[axis] - currAngVel[axis]);
+			diff[axis] = diff[axis] / frameAccel[axis];
 			diff[axis] = Clamp(diff[axis], -powerLimit[axis], powerLimit[axis]);
 		} else
 			diff[axis] = 0.0;
@@ -420,7 +453,7 @@ void Propulsion::AIMatchAngVelObjSpace(const vector3d &angvel, const vector3d &p
 // get updir as close as possible just using roll thrusters
 double Propulsion::AIFaceUpdir(const vector3d &updir, double av)
 {
-	double maxAccel = m_angThrust / m_dBody->GetAngularInertia(); // should probably be in stats anyway
+	double maxAccel = GetTurnAccel().z; // FORK: cs16
 	double frameAccel = maxAccel * Pi::game->GetTimeStep();
 
 	vector3d uphead = updir * m_dBody->GetOrient(); // create desired object-space updir
@@ -431,7 +464,7 @@ double Propulsion::AIFaceUpdir(const vector3d &updir, double av)
 	double ang = 0.0, dav = 0.0;
 	if (uphead.y < 0.99999999) {
 		ang = acos(Clamp(uphead.y, -1.0, 1.0));					 // scalar angle from head to curhead
-		double iangvel = av + calc_ivel_pos(ang, 0.0, maxAccel); // ideal angvel at current time
+		double iangvel = std::min(av + calc_ivel_pos(ang, 0.0, maxAccel), std::max(m_turning.maxRate, av)); // ideal angvel at current time. FORK: cs16, the limit
 
 		dav = uphead.x > 0 ? -iangvel : iangvel;
 	}
@@ -458,7 +491,7 @@ double Propulsion::AIFaceUpdir(const vector3d &updir, double av)
 // returns angle to target
 double Propulsion::AIFaceDirection(const vector3d &dir, double av)
 {
-	double maxAccel = m_angThrust / m_dBody->GetAngularInertia(); // should probably be in stats anyway
+	const vector3d axisAccel = GetTurnAccel(); // FORK: cs16
 
 	vector3d head = (dir * m_dBody->GetOrient()).Normalized(); // create desired object-space heading
 	vector3d dav(0.0, 0.0, 0.0);							   // desired angular velocity
@@ -466,17 +499,22 @@ double Propulsion::AIFaceDirection(const vector3d &dir, double av)
 	double ang = 0.0;
 	if (head.z > -0.99999999) {
 		ang = acos(Clamp(-head.z, -1.0, 1.0));					 // scalar angle from head to curhead
-		double iangvel = av + calc_ivel_pos(ang, 0.0, maxAccel); // ideal angvel at current time
 
 		// Normalize (head.x, head.y) to give desired angvel direction
 		if (head.z > 0.999999) head.x = 1.0;
 		double head2dnorm = 1.0 / sqrt(head.x * head.x + head.y * head.y); // NAN fix shouldn't be necessary if inputs are normalized
+		// FORK: cs16 -- the acceleration around the axis of this turn, and the limit
+		const double maxAccel = GetTurnAccel(vector3d(head.y * head2dnorm, -head.x * head2dnorm, 0.0));
+		const double iangvel = std::min(av + calc_ivel_pos(ang, 0.0, maxAccel), std::max(m_turning.maxRate, av)); // ideal angvel at current time
 		dav.x = head.y * head2dnorm * iangvel;
 		dav.y = -head.x * head2dnorm * iangvel;
 	}
 	const vector3d cav = m_dBody->GetAngVelocity() * m_dBody->GetOrient(); // current obj-rel angvel
-	const double frameAccel = maxAccel * Pi::game->GetTimeStep();
-	vector3d diff = is_zero_exact(frameAccel) ? vector3d(0.0) : (dav - cav) / frameAccel; // find diff between current & desired angvel
+	// FORK: cs16
+	const vector3d frameAccel = axisAccel * Pi::game->GetTimeStep();
+	vector3d diff(0.0); // find diff between current & desired angvel
+	for (int axis = 0; axis < 3; axis++)
+		if (!is_zero_exact(frameAccel[axis])) diff[axis] = (dav[axis] - cav[axis]) / frameAccel[axis];
 
 	// If the player is pressing a roll key, don't override roll.
 	// HACK this really shouldn't be here. a better way would be to have a

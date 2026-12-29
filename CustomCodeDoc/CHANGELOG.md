@@ -29,6 +29,24 @@ metadata:
 - The AI captain has a memory in the saved game. Stop the game and the AI, and go on another day, also with another AI. The permission to fly never comes back by itself.
 - With an AI on board the game saves about every five minutes, and **Continue** takes the newest saved game.
 - The copilot has two new tools, `pioneer_memory` and `pioneer_log`, and its window has a **Sleep** button.
+- A game that was saved after a ship had disappeared in a certain way could not be loaded any more. It loads now, also when it was saved before this change.
+
+## 2026-12-28 -- New kinds of story missions
+
+**Work item:** B-098
+**Status:** `COMMITTED`, for r3
+
+- [cs20](change-sets/cs20-new-story-missions.md): story missions can go to another star, carry up to 20 t, take the client along as a passenger, or be for a band of pirates.
+- On dangerous ones, scavengers and raiders may wait too, also after a jump. They look at your ship first.
+- Eight new missions come with the game.
+
+## 2026-12-28 -- Ships turn like real ships
+
+**Work item:** B-093
+**Status:** `COMMITTED`, for r3. The numbers are a first version for Chris to judge
+
+- [cs16](change-sets/cs16-ship-turning.md): a ship turns by its real size and weight, and within what a crew can stand. Small ships turn around in 5 to 7 seconds, most loaded freighters in 9 to 20.
+- The autopilot turns around for braking in time. In a fight, a nimble ship gets behind a heavy one, and the chance of winning counts that.
 
 ## 2026-12-28 -- Several copies of the game at the same time
 

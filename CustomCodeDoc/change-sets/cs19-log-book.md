@@ -71,6 +71,12 @@ The game cannot start an AI app. So: press **Continue**, open the AI app, and wr
 - The question that waited for Yes or No. The AI is told, and has to ask again.
 - Everything else that the AI had in its context window, unless it wrote it down.
 
+### A saved game that could not be loaded
+
+The tests found one. Some scripts keep a list of ships, such as those that attacked the player (cs15, cs18). When a ship on it disappears without being shot down, the saved game
+holds an entry without a key, and loading stopped at "table index is nil". The loader in `src/lua/LuaSerializer.cpp` now skips such an entry. This covers all scripts, also upstream's,
+and it helps saved games that are already damaged.
+
 ## 3. The Log Book
 
 It is the game's own flight log with two more kinds of entries, so its page, its notes, its saving and its export all serve them too.
@@ -109,6 +115,7 @@ It is the game's own flight log with two more kinds of entries, so its page, its
 | `data/pigui/modules/info-view/06-flightlog.lua` | Upstream's. The title, and two more checkboxes |
 | `data/pigui/modules/new-game-window/flight-log.lua` | Upstream's. It skips the new entries, which it could not read |
 | `data/pigui/views/mainmenu.lua` | Upstream's. Continue |
+| `src/lua/LuaSerializer.cpp` | Upstream's. A lost key does not spoil a saved game |
 | `data/modules/AIBridge/AIBridge.lua`, `copilot/src/server.ts`, `copilot/src/game.ts` | Of cs03. The facts, the commands, the button |
 | `data/modules/Alliances/Alliances.lua` | Of cs18. Its news also go into the Log Book |
 | `copilot/test/memory.test.ts` | The test that the memory reaches the AI |
@@ -125,6 +132,7 @@ In hidden test copies of the game, with real saved games and a small script in p
 | Leaving the flight without Sleep | Saved, and the two saved games take turns |
 | An older saved game, and one from r2 | Each has its own state. The one from r2 starts with an empty memory |
 | A jump to another star | The memory survives. In hyperspace, Sleep is refused with the reason |
+| A saved game with a ship in it that is gone | Could not be loaded before, and loads now |
 | Combat practice, and a destroyed ship | Nothing is saved |
 | `npm test` in `copilot/`, `verify-fork.sh` | No failure |
 
