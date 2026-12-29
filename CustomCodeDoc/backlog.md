@@ -18,7 +18,7 @@ copilot that talks with the player and flies the ship.
 | Release | What it is | State |
 | --- | --- | --- |
 | [mac-20260907-1](https://github.com/mrchriswanderson/pioneer/releases/tag/mac-20260907-1) | The game on a Mac, without the copilot | Published 2026-12-26 |
-| [r1](https://github.com/mrchriswanderson/pioneer/releases/tag/r1) | The Mac game with the AI copilot: it flew to Los Angeles and docked | Published 2026-12-26. B-012 and B-014 are still open |
+| [r1](https://github.com/mrchriswanderson/pioneer/releases/tag/r1) | The Mac game with the AI copilot: it flew to Los Angeles and docked | Published 2026-12-26. B-014 is still open |
 | **r2** | The copilot at the station: prices, missions, jobs by prompt. Then combat, and jumps to other stars | **Being built now** |
 | **r3** | Ships that turn like real ships, then a ship computer that runs combat programs | Next, sec. 4 |
 | After r3 | Wanted or planned, no release chosen | Sec. 5 |
@@ -28,7 +28,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-094**.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-097**.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 6 to sec. 5 or to a release.
 - **A bug gets a number here too**, and its text starts with **Bug:**. How bugs are handled, and who decides what: [README.md](README.md) sec. 3.
@@ -51,7 +51,8 @@ copilot that talks with the player and flies the ship.
 
 - [x] **B-010** The copilot's code is in this repository, under GPL-3.0 ([cs03](change-sets/cs03-ai-bridge.md))
 - [x] **B-011** A branch and a tag for r1
-- [ ] **B-012** The Mac app with the copilot built in, as a download that was opened from a fresh download
+- [x] **B-012** The Mac app with the copilot built in, as a download that was opened from a fresh download. Done with a packed r2 that was marked as downloaded:
+  Chris allowed it, and it ran. The first release had frozen on 2026-12-26, before any of our code ran; why is not known
 - [x] **B-013** The copilot as a zip file of its own, with a short install
 - [ ] **B-014** A setup prompt to paste into Claude Code or Codex, tried from start to end in both. **Written** in [copilot/README.md](../copilot/README.md)
   sec. 1. Claude Code followed it from the download to the connected server. Codex is **Untested**: only the
@@ -123,6 +124,7 @@ Chris asked for these on 2026-12-26. The order is a suggestion.
 
 **Bugs**
 
+- [x] **B-094** **Bug:** an error about head tracking at the start, when another copy of the game was open. Head tracking is now off by default ([cs17](change-sets/cs17-headtracking-off.md))
 - [x] **B-091** **Bug:** a pirate that was paid, or left behind at a station, did not fly away when it was in orbit already. It drifted along beside the ship
 - [x] **B-088** **Bug:** the game closed with an error when a fight ended because the ship got away. A new test finds this kind of error in all our scripts
 - [x] **B-082** **Bug:** the checks let through missions whose words give the copilot orders ([cs07](change-sets/cs07-story-missions.md) sec. 6.1). Fixed for the plain
@@ -196,6 +198,9 @@ These have no release yet.
 - [ ] **B-036** **AI captains** with ships of their own, first one and then three
 - [ ] **B-037** **An AI explorer** that travels from system to system by itself and keeps a logbook
 - [ ] **B-038** The copilot on Windows. The game's side of the link is not written for it yet
+- [ ] **B-096** **Bug:** with two copies of the game open, the copilot reaches the newer one, and when that one closes it reaches none until the game is started again
+- [ ] **B-095** **Head tracking:** a switch on the settings screen, leaning, and a test with a real device (Chris, 2026-12-28). What works today, and the devices:
+  [head-tracking.md](head-tracking.md)
 - [ ] **B-039** The renderer in the long term: [open-points.md](open-points.md) sec. 1
 
 ### 5.2 AI captains: what they know and who they are
@@ -295,6 +300,9 @@ Pioneer is a game for one player. Its wiki says that ["actual multiplayer won't 
 | --- | --- |
 | 2026-12-28 | B-093: ships turn like real ships. First in r3 (Chris). |
 | 2026-12-28 | B-014: Chris tries Codex, after the coding of r2. Until then its steps are marked **Untested**. |
+| 2026-12-28 | B-012 is ticked: Chris opened a packed r2 as a download. B-096, a bug with two open copies, is new. |
+| 2026-12-28 | B-095: head tracking, for a later release (Chris). |
+| 2026-12-28 | B-094, a bug: the head tracking error (Chris). Fixed in r2. |
 | 2026-12-28 | B-092: time slows down for an unknown ship (Chris). Ticked: seen by Claude in test copies. |
 | 2026-12-28 | B-091, a bug: paid pirates did not leave. Fixed in r2. |
 | 2026-12-26 | B-089, the toll taker, and B-090, dangerous missions. Ticked: seen by Claude in test copies. |
