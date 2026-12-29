@@ -738,6 +738,11 @@ bool Ship::DoDamage(float kgDamage)
 		Properties().Set("hullMassLeft", m_stats.hull_mass_left);
 		Properties().Set("hullPercent", 100.0f * (m_stats.hull_mass_left / float(m_type->hullMass)));
 		if (m_stats.hull_mass_left < 0) {
+			// FORK: cs24 -- CustomCodeDoc/change-sets/cs24-ships-that-vanish.md. Heat or pressure: tell the scripts, as for a crash into the planet
+			const Frame *frame = Frame::GetFrame(GetFrame());
+			Body *planet = frame ? frame->GetBody() : nullptr;
+			LuaEvent::Queue("onShipDestroyed", this, planet ? planet : static_cast<Body *>(this));
+
 			Explode();
 		} else {
 			if (Pi::rng.Double() < dam)

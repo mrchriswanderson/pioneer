@@ -71,3 +71,17 @@ There are quite a few of them used by smugglers due it's flexibility and low mai
 ## Notes
 
 It could be a very dependable and rewarding craft if the pilot can bear with it's simplistic instrumentation and crew compartment.
+
+## Thrusters and turning
+
+> **Coming in r3 of our fork.** In r2 the place of the thrusters does not count yet. How it works: [Thrusters](thrusters.md).
+
+Time to turn around, by 180 degrees, calculated from the thrusters in the model:
+
+| Ship | Load | Weight | Pitch | Yaw | Roll | Fuel for a turn |
+|---|---|---|---|---|---|---|
+| Mola Mola | empty | 27 t | 6.6 s | 5.4 s | 6.5 s | 14 kg |
+| Mola Mola | full | 135 t | 12.8 s | 6.6 s | 12.3 s | 56 kg |
+
+The model marks 58 nozzles. The tank holds 40 t.
+With a full hold, the thrusters are the limit for pitch, yaw and roll. An empty ship can be limited by what the crew can stand.

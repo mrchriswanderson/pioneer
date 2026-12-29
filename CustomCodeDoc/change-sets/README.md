@@ -12,7 +12,7 @@ metadata:
 **What this is.** Every change we carry in one of upstream's files. Check each upstream merge against it, because a merge
 can undo a change without any error.
 
-**The next number is cs22.** cs13 was not used here. cs21 is the log work, on a branch of its own. Numbers are never used twice.
+**The next number is cs25.** cs13 was not used here. cs21 (the log) and cs22 (the tuning of the fights) are on branches of their own. Numbers are never used twice.
 
 | # | Change set | Status | Document | Work item |
 | --- | --- | --- | --- | --- |
@@ -24,6 +24,8 @@ can undo a change without any error.
 | cs06 | The version on the screen | `COMMITTED` | [cs06-version-on-screen.md](cs06-version-on-screen.md) | B-074 |
 | cs07 | Missions with a story, and the agent that writes them | `LIVE-VERIFIED` | [cs07-story-missions.md](cs07-story-missions.md) | B-069 |
 | cs08 | Scanning ships, pilots with different skill, the chance of winning | `COMMITTED` | [cs08-scan-and-pilots.md](cs08-scan-and-pilots.md) | B-072, B-075, B-076 |
+| cs23 | Turning from the real thrusters, with fuel | `AWAITING REVIEW` | [cs23-thruster-placement.md](cs23-thruster-placement.md) | B-111 |
+| cs24 | The scripts hear about every ship that is destroyed | `LIVE-VERIFIED` | [cs24-ships-that-vanish.md](cs24-ships-that-vanish.md) | B-116 |
 | cs19 | The Log Book, and the memory of the AI captain | `COMMITTED` | [cs19-log-book.md](cs19-log-book.md) | B-035, B-097 |
 | cs20 | New kinds of story missions | `COMMITTED` | [cs20-new-story-missions.md](cs20-new-story-missions.md) | B-098 |
 | cs16 | Ships turn like real ships | `COMMITTED` | [cs16-ship-turning.md](cs16-ship-turning.md) | B-093 |
@@ -60,6 +62,7 @@ What an upstream merge could break, per change set.
 - **cs04:** upstream may fix the same in `TaskGraph`. The two tests in `src/test/TestTaskGraphWaiting.cpp` must pass; then drop ours.
 - **cs05:** upstream may change how `src/Pi.cpp` starts the renderer. `HiddenWindow` must keep working, or a test shows a window.
 - **cs16:** upstream may change how `src/ship/Propulsion.cpp` turns a ship, the fight in `AICmdKill`, or `angular_thrust` in the ship files. Then measure the times again.
+- **cs23:** upstream may change `src/Missile.cpp`, `AICmdKamikaze`, the fuel in `Propulsion`, the missile files, or the thrusters of a ship model. Then measure the times again, and fire missiles.
 - **cs07:** upstream may change `Mission`, `MissionUtils`, `Character` or the calls of a station's board. Then accept and finish one errand after a merge.
 
 - **cs08:** upstream may give pilots a skill of its own ("should come from AI stats" in `src/ShipAICmd.cpp`). Then set theirs in place of ours. It may also
@@ -70,6 +73,7 @@ What an upstream merge could break, per change set.
 - **cs12:** the same line, and the one in `onShipHit` where a hit pirate attacks. Then no scavenger and no raiders come by themselves, or they fight on when they should run.
 - **cs15:** the same line in `data/modules/Pirates.lua` as cs11 and cs12. Then enemies no longer attack on sight. Upstream may also rename `GenericPirate` or the `Make...` functions of
   `ShipBuilder.lua`: then no pirate has a band, and all are strangers, without an error.
+- **cs24:** upstream may change `Ship::DoDamage` in `src/Ship.cpp`, or send `onShipDestroyed` there itself. Then drop ours, or the event comes twice.
 - **cs19:** upstream may change `FlightLogEntry.Custom`, how the flight log is saved, or the Continue button in `data/pigui/views/mainmenu.lua`. The author of a note must stay the last
   field. If `Mission.Remove` or `PlayerState.AddMoney` changes, missions show the wrong pay, without an error.
   In `src/lua/LuaSerializer.cpp`, a table entry without a key must be skipped at loading, or some saved games stop at "table index is nil".
@@ -82,6 +86,8 @@ What an upstream merge could break, per change set.
 
 | When | What |
 | --- | --- |
+| 2026-12-28 | cs23. |
+| 2026-12-28 | cs24. |
 | 2026-12-28 | cs19. |
 | 2026-12-28 | cs20. |
 | 2026-12-28 | cs16. |

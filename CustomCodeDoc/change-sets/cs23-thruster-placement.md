@@ -13,8 +13,8 @@ metadata:
 | --- | --- |
 | **Change set** | cs23 |
 | **Work item** | B-111 |
-| **Status** | `DRAFT` |
-| **Touches** | `src/ship/ShipTurning.h`, `src/ship/ShipTurning.cpp`, `src/ship/Propulsion.h`, `src/ship/Propulsion.cpp`, `src/Ship.cpp`, `src/Missile.h`, `src/Missile.cpp`, `src/ShipAICmd.cpp`, `src/ShipType.h`, `src/ShipType.cpp`, `src/test/TestShipTurning.cpp`, `data/ships/missile_*.json`; `wiki/` |
+| **Status** | `AWAITING REVIEW` |
+| **Touches** | `src/ship/ShipTurning.h`, `src/ship/ShipTurning.cpp`, `src/ship/Propulsion.h`, `src/ship/Propulsion.cpp`, `src/Ship.cpp`, `src/Missile.h`, `src/Missile.cpp`, `src/ShipAICmd.cpp`, `src/ShipType.h`, `src/ShipType.cpp`, `src/test/TestShipTurning.cpp`, `data/ships/missile_guided.json`, `data/ships/missile_naval.json`, `data/ships/missile_smart.json`, `data/ships/missile_unguided.json`; `wiki/` |
 | **Builds on** | [cs16](cs16-ship-turning.md): size, weight, and the limits of the crew stay |
 
 ## 1. Why (Chris, 2026-12-28)
@@ -61,7 +61,18 @@ They have no crew, so no limit but their engine.
 
 ## 5. Ships that may need a redesign (B-111)
 
-TODO-REDESIGN
+Nothing is changed in the models. **Chris decides** which ships get new thrusters. Seconds are for a full ship, 180 degrees, calculated.
+
+| Ship | Pitch, yaw | Why |
+| --- | --- | --- |
+| `ac33` | 52, 39 | Small side nozzles next to huge main engines. On top only 4 small ones, against 75 that lift, many of them near the middle |
+| `dsminer` | 42, 52 | Tiny nozzles for 5,358 t. The ones that push sideways sit only at the nose |
+| `bluenose` | 31, 13 | Small side nozzles next to big main engines |
+| `venturestar` | 30, 23 | The same layout as `ac33` |
+| `lodos`, `vatakara`, `malabar` | 15 to 19, 9 to 12 | Slow in pitch, but fair for a heavy freighter |
+| `molamola` | 13, 7 | Slow in pitch |
+| `pumpkinseed`, `bowfin` | 11 to 13, 6 | **Fighters** that are slow in pitch: tiny nozzles |
+| `wave` | 6, 8 | All nozzles that push sideways sit behind the middle, so it yaws only with its main engines |
 
 ## 6. Tests (2026-12-28, hidden test copies on a Mac, sped up)
 
@@ -69,7 +80,7 @@ TODO-REDESIGN
 
 | Ship | Empty | Full |
 | --- | --- | --- |
-| `dsminer` | 10.4, **12.2** | 34.5, **TODO** |
+| `dsminer` | 10.4, **12.2** | 34.5, **40.7** |
 | `xylophis` | 5.1, **5.1** | 5.7, **5.1** |
 | `varada` | 5.2, **5.2** | 6.2, **5.2** |
 | `kanara_civ` | 5.4, **5.2** | 6.2, **5.2** |
@@ -94,7 +105,15 @@ TODO-REDESIGN
 | `venturestar` | 6.1, **9.2** | 10.3, **23.0** |
 | `ac33` | 6.3, **20.6** | 9.3, **39.1** |
 
-TODO-TESTS
+The table shows what the ship did in the game. For `dsminer` that is faster than the calculation in sec. 5, probably because the flight computer mixed pitch and yaw.
+
+| Test | Result |
+| --- | --- |
+| 24 missiles at dodging ships | All hit, after 15.2 s on average (cs16: 10.3 s) |
+| Autopilot, loaded `coronatrix` and `malabar`: station in orbit, on the ground, back in orbit, another planet | All docked, hull 100% |
+| Fuel left, `coronatrix`, cs16 and then cs23 | Orbit 99.3%, **95.9%**. Ground 98.9%, **96.2%**. Another planet 27.8%, **26.9%** |
+| A saved game from before | Loads, and docks with hull 100% |
+| 30 fights, the same ships | 15 won, 14 lost, 1 open (cs16: 17, 12, 1). No clear change |
 
 **Not tested:** flying by hand with keys, mouse or joystick; a gunfight flown by a person; ship models of mods.
 

@@ -61,3 +61,17 @@ Its main role is short to midrange cargo hauling and equipment lifting.
 ## Notes
 
 ...
+
+## Thrusters and turning
+
+> **Coming in r3 of our fork.** In r2 the place of the thrusters does not count yet. How it works: [Thrusters](thrusters.md).
+
+Time to turn around, by 180 degrees, calculated from the thrusters in the model:
+
+| Ship | Load | Weight | Pitch | Yaw | Roll | Fuel for a turn |
+|---|---|---|---|---|---|---|
+| Vatakara | empty | 790 t | 8.4 s | 8.1 s | 8.1 s | 862 kg |
+| Vatakara | full | 4,791 t | 18.1 s | 11.0 s | 16.9 s | 3,564 kg |
+
+The model marks 44 nozzles. The tank holds 2,135 t.
+With a full hold, the thrusters are the limit for pitch, yaw and roll. An empty ship can be limited by what the crew can stand.

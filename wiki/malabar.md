@@ -61,3 +61,17 @@ Usually it's used as a passenger transport, although with proper outfitting, it 
 ## Notes
 
 ...
+
+## Thrusters and turning
+
+> **Coming in r3 of our fork.** In r2 the place of the thrusters does not count yet. How it works: [Thrusters](thrusters.md).
+
+Time to turn around, by 180 degrees, calculated from the thrusters in the model:
+
+| Ship | Load | Weight | Pitch | Yaw | Roll | Fuel for a turn |
+|---|---|---|---|---|---|---|
+| Malabar | empty | 779 t | 8.3 s | 8.1 s | 8.1 s | 850 kg |
+| Malabar | full | 3,127 t | 14.7 s | 9.3 s | 13.7 s | 2,878 kg |
+
+The model marks 44 nozzles. The tank holds 1,720 t.
+With a full hold, the thrusters are the limit for pitch, yaw and roll. An empty ship can be limited by what the crew can stand.
