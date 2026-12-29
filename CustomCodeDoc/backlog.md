@@ -22,7 +22,7 @@ copilot that talks with the player and flies the ship.
 | [r2](https://github.com/mrchriswanderson/pioneer/releases/tag/r2) | The copilot at the station: prices, missions, jobs by prompt. Then combat, and jumps to other stars | Published 2026-12-28. Codex is untested (B-014) |
 | [r2.1](https://github.com/mrchriswanderson/pioneer/releases/tag/r2.1) | r2 with three bugs fixed: B-096, B-106, B-107 | Published 2026-12-28 |
 | **r3** | Fly and fight for real: ships that turn like real ships, pirates, friends and deception, new missions, a Log Book | Next, sec. 4.1 |
-| **r3.1** | The escape pod: losing the ship no longer ends the game | After r3, sec. 4.1b |
+| **r3.1** | A small release: an escape pod, and everyone's age | Being built now, sec. 4.1.1 |
 | **r4** | The ship computer, its programs and its sensors | Planned, sec. 4.2 |
 | **r5** | Living stories: people, bounty hunters, smugglers | Planned, may change. Sec. 4.3 |
 | **r6** | AI captains with ships and a memory of their own | Planned, may change. Sec. 4.4 |
@@ -35,7 +35,8 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-120**.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-135**.
+  B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
 - **A bug gets a number here too**, and its text starts with **Bug:**. How bugs are handled, and who decides what: [README.md](README.md) sec. 3.
@@ -239,12 +240,15 @@ the one in `src/Ship.cpp`.
 
   So a fix also needs better aiming or weaker dodging, and then all fights must be measured and tuned again (`measure-fights.sh`)
 
-### 4.1b Release r3.1: the escape pod
+#### 4.1.1 Release r3.1: an escape pod, and everyone's age
 
-A small release right after r3 (Chris, 2026-12-29).
+A small release right after r3 (Chris, 2026-12-29). Both parts are being built now, and go into master when r3 is published.
 
-- [ ] **B-121** **An escape pod:** losing the ship no longer ends the game. The ship, its equipment and its cargo are lost, the money is not. Every ship always has a pod
-  (Chris, 2026-12-29). The design: [cs29](change-sets/cs29-escape-pod.md)
+- [ ] **B-121** **An escape pod:** losing the ship is no longer the end of the game. Every ship has a pod. The player loses the ship, its equipment and
+  the cargo, but not the money (Chris, 2026-12-29). Built, waits for r3: [cs29](change-sets/cs29-escape-pod.md)
+- [ ] **The first part of B-130, tracking age:** everyone has an age, and the game shows it. It changes nothing else yet (Chris, 2026-12-29)
+
+**After the pod works:** ship insurance (B-122, Chris, 2026-12-29). It has no release yet, see sec. 5.
 
 ### 4.2 Release r4: the ship computer
 
@@ -291,6 +295,9 @@ copilot (Chris, 2026-12-26). How it works is not designed yet. The first step wa
 - [ ] **B-102** **Smugglers:** a sealed box for a friendly captain, a police scan, and a choice that changes who trusts you (Claude)
 - [ ] **B-103** **Lurers:** pirates with a fake call for help (Claude)
 - [ ] **B-104** **Stories with bands:** a chapter can wait for a standing, and a choice can change two of them (Claude)
+- [ ] **B-130** **People have an age**, the crew and the player too, and stories around it (Chris, 2026-12-29). Each person has two clocks: **calendar time**, which
+  always runs, and **awake time**, which is how much that person has aged. They differ only after hibernation (B-131). Tracking age comes first, in r3.1 (sec. 4.1.1).
+  Old age (B-133) is still being discussed
 
 ### 4.4 Release r6: AI captains
 
@@ -324,6 +331,8 @@ copilot (Chris, 2026-12-26). How it works is not designed yet. The first step wa
 - [ ] **B-056** **A fast drive between planets in place of time warp:** ships cross distance quickly, so that nobody has to speed up the clock that all players share (Chris)
 - [ ] **B-071** The engine agent can run in the cloud, where the player has no access to it
   **Before this one, Chris has to decide** on its cost, the accounts and what content is allowed
+- [ ] **B-131** **A hibernation unit for long-distance travel** (Chris, 2026-12-29). Someone who slept through a long trip is younger than their date of birth
+  says. The AI captains from r6 can watch over the ship meanwhile
 
 ### 4.7 Release r9: sharing the universe
 
@@ -366,11 +375,21 @@ Wanted, or only an idea. The label at the end says whose.
 - [ ] **B-115** **Bug, from the original Pioneer:** six more questions and orders of the game's scripts lack the check for an open flight that B-109 added, such as
   `Game.GetDateTime()`. Found by reading the code, not by a crash ([cs21](change-sets/cs21-game-log.md) sec. 3) (Claude)
 
+**Age, time and technology** (Chris, 2026-12-29). They belong to B-130 in r5 and B-131 in r8, and are **still being discussed**.
+
+- [ ] **B-132** **New technology appears in the shops as the years pass.** It makes a long sleep exciting, and gives old ships a reason to be upgraded.
+  Decided by Chris. Open: how the maps of technology look, and how they evolve
+- [ ] **B-133** **Old age:** crew and friends can die of it. The player can retire and go on with a successor, so the game does not end. Decided by Chris.
+  Open: the story around it
+- [ ] **B-134** **A way to reverse age**, which can be bought (Chris). An idea, not decided
+
 ## History
 
 | When | What |
 | --- | --- |
-| 2026-12-29 | New: B-121, the escape pod, in a new release r3.1, and B-122, insurance (Chris). B-123, an idea. |
+| 2026-12-29 | B-121 has a design. Numbers for ship insurance (B-122) and for a pirate or a friend who picks up the pod (B-123). |
+| 2026-12-29 | r3.1 is a small release after r3: the escape pod (B-121) and the first part of B-130, tracking age. B-130 goes to r5 and B-131 to r8. B-132 is confirmed. New: old age (B-133) and reversing it (B-134) (Chris). |
+| 2026-12-29 | New, no release yet: people have an age (B-130), hibernation for long trips (B-131), and technology that changes over the years (B-132) (Chris). |
 | 2026-12-29 | B-040 to B-043: sockets inside the computer, places for sensors, real light, equal limits for pirates, and program changes in a fight (Chris). |
 | 2026-12-29 | B-040 and B-043: Lua, a chain of parts, decisions first, and a slow first computer (Chris). One joined design for r4. |
 | 2026-12-29 | B-118, autosave from the start, and B-119, a save every 5 minutes in flight, in r3 (Chris). Ticked: seen by Claude in test copies. |
