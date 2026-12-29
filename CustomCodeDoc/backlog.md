@@ -35,7 +35,8 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-160**.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-162**.
+  B-160 is kept for the distress call.
   B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -297,7 +298,7 @@ A program cannot reach files, the network or the rest of the game.
 
 **Decided on 2026-12-29 (Chris):** programs in Lua; decisions first, steering later; better computers give speed, memory and ports, not better aim; a slow first computer
 in every new game, with one program. CPU, memory and ports sit in sockets inside the computer. The main sensor uses the sensor slot, and small listening sensors use utility slots.
-Light is real, also in fights. Pirates get the same sensor limits. The AI may change the program during a fight, within limits agreed before the flight. **Still open:** relic matter, in the [design](2026-12-29-ship-computer-and-sensors.md) sec. 10.
+Light is real, also in fights. Pirates get the same sensor limits. The AI may change the program during a fight, within limits agreed before the flight. The relic link is decided too (B-158). **Still open:** the relic lens and the relic core, in the [design](2026-12-29-ship-computer-and-sensors.md) sec. 10.
 
 ### 4.3 Release r5: living stories
 
@@ -438,6 +439,9 @@ above: what you build could count for its track (B-140). **Chris has not chosen 
     [design](2026-12-29-ship-computer-and-sensors.md) (sec. 3.1). Pirates can find a drone, or shoot it. Many drones together see faint stars better, and a wide array shows
     finer detail, which helps research
   - **A web of drones that keeps watch** over a space station or another area, and reports problems (Chris, 2026-12-29)
+- [ ] **B-161** **A sensor array that helps the ship computer** (Chris, 2026-12-29: "let us think about a sensor array that can help ship computers"). Two to four drones look for ships and report by
+  radio, at the speed of light. A program reads the reports with their age and error. It gives an early warning, but no aim. It is the first piece of B-158, with drones that have no program of their own yet.
+  A proposal: [design](2026-12-29-ship-computer-and-sensors.md) sec. 11. Claude proposes **r4.1**, right after r4. **To decide (Chris):** questions 7 to 9 in sec. 10 there
 
 **Communication** (Chris, 2026-12-29: "What type of communication network can we work into the game?"). **No release yet.**
 
@@ -492,6 +496,7 @@ Claude's proposal: the first after r4, the other two with the tracks and station
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | New, with no release yet: B-161, a sensor array that helps the ship computer (Chris). A first design is in sec. 11 of the ship computer document. Claude proposes r4.1. |
 | 2026-12-29 | Decided (Chris): four ways to talk across light years, radio inside a star system first, and how the relic stories end (B-158). Creatures and plants first, intelligent life as a rare mystery (B-159). |
 | 2026-12-29 | B-158: Chris wants a back story for the relics. The [relic stories](2026-12-29-relic-stories.md) are a first draft. |
 | 2026-12-29 | New, with no release yet: B-159, creatures made from a pattern, based on carbon, silicon or another chemistry (Chris). |

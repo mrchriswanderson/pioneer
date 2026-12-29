@@ -1,15 +1,15 @@
 ---
 name: 2026-12-29-ship-computer-and-sensors
-description: The one draft design for r4 -- sensors, ports, CPU and memory as a chain, programs in Lua shut in a closed room, the program library, the manual for AI agents, and the order of work. Read it before any work on B-040, B-041, B-042, B-043, B-145 or B-150.
+description: The one draft design for r4 -- sensors, ports, CPU and memory as a chain, programs in Lua shut in a closed room, the program library, the manual for AI agents, the order of work, and a sensor array of drones for the time after r4. Read it before any work on B-040, B-041, B-042, B-043, B-145, B-150 or B-161.
 metadata:
-  status: draft -- the main choices are made (Chris, 2026-12-29); only relic matter is open
+  status: draft -- the main choices are made (Chris, 2026-12-29); part of relic matter and the sensor array (sec. 11) are open
   owner: Chris
   written: 2026-12-29
 ---
 
 # The ship computer and its sensors
 
-**What this is.** The design for r4 of the [backlog](backlog.md): B-040, B-041, B-042, B-043, B-145 and B-150 in one document. It replaces the
+**What this is.** The design for r4 of the [backlog](backlog.md): B-040, B-041, B-042, B-043, B-145 and B-150 in one document, and a first design for the sensor array after it (B-161, sec. 11). It replaces the
 [design of 2026-12-26](2026-12-26-ship-computer-design.md). The [sensor concept](2026-12-26-sensors-and-ship-computer.md), "the concept" here, stays the place
 for physics, the list of sensors and relic matter. **What this is not:** code. Everything marked **(Proposed)** is Claude's and can change.
 
@@ -30,7 +30,8 @@ for physics, the list of sensors and relic matter. **What this is not:** code. E
 | **Can the AI change a program in a fight?** | Yes. The old one keeps running until the new one is ready (sec. 5.3) |
 | **Is a program lost with the ship?** | No. A library on the player's Mac keeps every program, outside the saved game (sec. 5.4) |
 | **Can a program mine?** | Yes. It chooses the piece and when to stop, and the autopilot aims and catches (sec. 5.5) |
-| **What is still open?** | Only relic matter, and it can wait (sec. 10) |
+| **Can drones look for the ship?** | Yes, after r4: a few drones form a sensor array and report by radio. It warns early, but its news is too old to aim with (sec. 11) |
+| **What is still open?** | Two of the relic devices, which can wait, and three questions about the array (sec. 10) |
 
 ## 1. What is decided
 
@@ -519,6 +520,7 @@ The concept stays valid for the track (sec. 3 there), the sensors (sec. 4) and r
 **Step 1 is small on purpose:** no shop, no AI, no saving. It answers the most important question first: does a reaction of 1.8 s feel right?
 
 **After r4:** steering, thrusters and guns by program. That needs new C++, because no script can turn a ship or fire its guns today. Then learning modules (B-044) and the relic devices.
+The sensor array (sec. 11) comes right after r4, if Chris agrees.
 
 **Not known yet:**
 
@@ -529,7 +531,7 @@ The concept stays valid for the track (sec. 3 there), the sensors (sec. 4) and r
 
 ## 10. To decide
 
-Chris decided questions 1 to 4 and 6 on 2026-12-29, all as recommended. One is open, and it can wait until the end of r4:
+Chris decided questions 1 to 4 and 6 on 2026-12-29, all as recommended, and a part of question 5. The rest of question 5 can wait until the end of r4. Questions 7 to 9 are about the sensor array (sec. 11):
 
 | # | Question | Options | Recommended | Decision |
 | --- | --- | --- | --- | --- |
@@ -537,15 +539,186 @@ Chris decided questions 1 to 4 and 6 on 2026-12-29, all as recommended. One is o
 | 2 | **Where do further sensors go?** | A. The main sensor in the sensor slot, small listening ones in utility slots. B. A sensor array with 2 or 3 places on every ship. C. One sensor for each ship | A | **A** |
 | 3 | **Is light slower in fights?** | A. No, real light. B. Yes | A | **A** |
 | 4 | **Do pirates get the same limits?** | A. Yes. B. No, only ships with programs | A | **A** |
-| 5 | **Is relic matter our sub-quantum technology?** Rare, spent by use, found by exploring | A. Yes. B. It can be bought like other equipment. C. Another idea | A | **Open** |
+| 5 | **Is relic matter our sub-quantum technology?** Rare, spent by use, found by exploring | A. Yes. B. It can be bought like other equipment. C. Another idea | A | **The relic link: yes** (Chris, 2026-12-29, B-158). **Open:** the relic lens and the relic core |
 | 6 | **May the AI change the program in a fight without asking?** | A. Yes, inside the limits agreed before. B. It asks each time | A | **A** |
+| 7 | **What does the radar screen show far away?** Today: every ship up to 1,000,000 km, exact and at once | A. Only ships that your own sensors or your array know. B. Everything, as today | A. With B, an array is worth little | **Open** |
+| 8 | **When does the array come?** | A. In r4.1, a small release right after r4. B. In r5, with the living stories. C. Together with satellites and your own station | A | **Open** |
+| 9 | **Can a drone be lost?** | A. Yes, others can hear it, find it and shoot it. B. No, it is safe | A. It makes the place of a drone matter | **Open** |
 
 Questions 2 to 5 were the concept's questions 1 to 4.
+
+## 11. After r4: a sensor array that helps the ship computer
+
+Chris, 2026-12-29: radio inside one star system comes first after the ship computer, with relays and watch drones, and "let us think about a sensor array that can help ship computers." This section is that
+thought. Everything in it is **(Proposed)** unless it names Chris.
+
+> **In one sentence:** you leave a few drones in space, they look for other ships and send what they see by radio, and your ship's program reads it as old news from far away.
+
+**What it gives a ship that no sensor on board can:**
+
+| Gain | Why |
+| --- | --- |
+| **See without being heard** | The ship keeps its own radar off and only listens. The drones do the looking |
+| **Distance without a radar** | One silent sensor knows only a direction. Two that are far apart know the place (sec. 11.2) |
+| **Look behind a planet** | A drone on the other side sees what the planet hides from the ship |
+| **A longer warning** | Minutes before somebody arrives, not seconds |
+
+**What it does not give:** aim. The news is too old for that, and sec. 11.2 shows it with numbers.
+
+### 11.1 The pieces
+
+| Piece | What it does | First price and size |
+| --- | --- | --- |
+| **Sensor drone** | Looks around with an infrared tracker, and reports every 10 s. It sends nothing else, and has no program yet | 2,000 credits, 2 t in the hold |
+| **Relay** | Passes reports on: farther than a drone's small radio, or around a planet | 4,000 credits, 4 t in the hold |
+| **Your own station** (B-148), later | A member of the array with a much larger sensor, and a relay too | Not before B-148 |
+| **The ship** | Receives. Every ship has a radio already, so no slot is needed | Nothing |
+
+For comparison, today's radar costs 680 credits and the autopilot 1,400.
+
+- **You put a drone down where your ship is.** It takes over the ship's orbit and stays in it. So you build the array by flying, and where you put the drones is the skill in it. Exact orbits (B-146) help.
+- **At most four drones in the first array.** Two give a place. The third and fourth cover what a planet hides, and replace a lost one.
+- **One drone is the hub.** It collects the reports, works out the places, and sends one list. When it is lost, the next drone takes over.
+- **You can pick a drone up again,** and use it elsewhere.
+- **A satellite (B-147) is the same thing with another job.** So the array should be built in a way that satellites can use.
+
+### 11.2 How exact, and how old
+
+**How exact.** A drone sees only a direction. Two directions cross at the place of the ship. The farther the drones are apart, the better. Calculated for a lens of 30 cm and infrared light (the concept, sec. 2.2), with its whole
+blur as the error, for a ship straight in front of the pair:
+
+| Distance to the ship | Drones 1,000 km apart | 10,000 km apart | 100,000 km apart |
+| --- | --- | --- | --- |
+| **10,000 km** | 6 km | 0.6 km | -- |
+| **100,000 km** | 575 km | 58 km | 6 km |
+
+With one drone, `distance` is `nil`. A ship in line with both drones has a poor distance too, and that is a reason for a third.
+
+**How old.** Light goes from the ship to the drone, and radio from there to the hub and to you, all at the speed of light. The last column is how far a ship can be from where the news puts it, if it pushes with
+20 m/s2 all that time:
+
+| Whole way | The news is old by | The ship may be off by |
+| --- | --- | --- |
+| **100,000 km** | 0.3 s | 1 m |
+| **1,000,000 km** | 3.3 s | 110 m |
+| **10,000,000 km** | 33 s | 11 km |
+| **150,000,000 km**, Earth to the Sun | 8.3 min | 2,500 km |
+
+Up to 10 s come on top, because a drone reports only every 10 s. **So near the array, the lens sets the error. Far away, the age does,** and no better lens helps against it. Better parts and good places both matter, each in its own situation.
+
+**How the game does it.** When a drone looks, the game writes the report down with the time at which it arrives: the look, plus the whole way divided by the speed of light. Nobody sees it earlier, not on the screen and not
+through the AI. The ship moves while the radio is on its way. The game ignores that, which changes the delay by less than 1% up to a speed of 3,000 km/s.
+
+### 11.3 How a program reads it
+
+The array has a list of its own. **It is not mixed into `tracks`**, or a program such as Careful fighter would try to attack a ship that only a drone sees.
+
+| New word | What it means |
+| --- | --- |
+| **`port.array`** | How many ships of the array to read. 0 if the program says nothing, so older programs work as before |
+| **`array`**, a list, nearest first | `id`, `kind`, `bearing`, `distance`, `closing`, `hostile`, `error`, `age`: 8 words each on the port, like a track |
+| **`link`** | `age` of the last report, and `members`, how many drones are in it: 2 words. Both are `nil` without an array |
+
+- **All places are given as seen from your ship, for now.** The game moves the last known place on in a straight line. `error` contains the blur, and it grows with the age.
+- **`hostile` is mostly `nil`, not known.** Infrared sees a burning engine, not a name. It is true or false only if your own sensors knew this ship before, and the array has not lost it since.
+- **A ship that your own sensors see too is in both lists,** with the same `id`. If it left `array`, Quiet watcher below would think that it is gone, and switch the radar off again.
+- **An order needs your own eyes.** `order.attack(id)` is refused for a ship that is only in `array`. The program can warn, run, or switch its own radar on.
+- **No news is news.** When `link.age` grows, a drone may be lost, or a planet is in between. A good program checks this first.
+
+**An example, Quiet watcher.** It keeps the radar off as long as nobody comes. It tells the player, and switches the radar on, when a ship could arrive within ten minutes, or when the array is silent:
+
+```lua
+local SOON, TOO_OLD = 600, 60
+local SAY = { quiet = 'Array: nobody is coming', near = 'Array: a ship is coming', blind = 'Array: no news' }
+port.tracks, port.array = 0, 5
+
+local function soonest()
+  local best
+  for _, a in ipairs(array) do
+    if a.distance and a.closing and a.closing > 0 then
+      local left = (a.distance - a.error) / a.closing
+      if not best or left < best then best = left end
+    end
+  end
+  return best
+end
+
+function look()
+  local state = 'quiet'
+  if not link.age or link.age > TOO_OLD then
+    state = 'blind'
+  else
+    local left = soonest()
+    if left and left < SOON then state = 'near' end
+  end
+  if state ~= memory.state then
+    memory.state = state
+    order.radar(state == 'quiet' and 'off' or 'on')
+    order.tell(SAY[state])
+  end
+end
+```
+
+**Measured** outside the game, like the examples in sec. 5: 2.6 KB, so it fits the first computer, and at most 82, 112 and 217 steps with 1, 3 and 10 ships in the list. With made-up readings it gave the right orders in 11 situations. It has
+not run in the game. `order.radar()` is new, and comes with step 5 of r4 (sec. 9).
+
+**The first computer is fast enough for it.** With three ships, port, CPU and port out take about 1.3 s. The report itself is up to 10 s old, plus the light. So for an array the slowest step is outside the ship, and a faster computer
+does not help. More drones, better places and a relay do.
+
+### 11.4 What keeps it fair
+
+| Limit | How it works |
+| --- | --- |
+| **Range of the lens** | A burning engine up to 300,000 km. A ship that only drifts, up to 3,000 km. So a pirate can still sneak in with cold engines |
+| **Range of the radio** | A drone's own radio reaches 1,000,000 km. A relay reaches 1,000,000,000 km, a little beyond Jupiter from Earth |
+| **Planets are in the way** | For the look and for the radio. That needs a small calculation, because the game has none that a script can use |
+| **It can be heard** | A drone sends, so a ship with a warning receiver finds it from 10,000 km away. A relay from farther |
+| **It can be shot** | A drone has no shield and no gun. You see only that its reports stop |
+| **It is work to build** | Money, room in the hold, and the flights to put it in place |
+| **One array in each star system** | With at most 10 ships in its list, the most dangerous first: those that come closer the fastest |
+| **The same for others** | Pirates who own a hideout may have an array too, with the same limits (Chris decided equal limits, sec. 8). Not in the first version |
+
+**One thing must change in the game, or nobody needs an array.** Today's radar screen shows every ship up to 1,000,000 km away, at its true place and without delay (`data/pigui/modules/radar.lua:20` and `:275`). The ship's own
+list ends at 100 km (`src/Sensors.cpp`). Sec. 10, question 7, asks for the screen to show only what your sensors or your array know. Planets and stations would stay, because they are on the map.
+
+### 11.5 What the game can do today
+
+Read in the code at `ac1467178`. Nothing was run in the game.
+
+| Question | Answer |
+| --- | --- |
+| **Can a script put a drone into space?** | Yes, as a small ship of its own type: `Space.SpawnShipOrbit` and similar commands (`src/lua/LuaSpace.cpp:1076`). Each kind of ship is a data file, as missiles are. There is no model for a drone yet |
+| **Does it stay when you jump away?** | **No.** The game throws away the whole space around you, with the ships in it, except those on the same jump, and builds the new star system (`Game::SwitchToNormalSpace` in `src/Game.cpp`) |
+| **Does it keep its orbit?** | **Not a low one, at the fastest time.** One step of the game is then 167 s. Calculated outside the game with its way of moving things: 400 km above Earth the height swings by 500 km and more within 30 days, so the drone hits the ground. At 35,800 km it stays within 1% |
+
+**So a drone is a line in a list, and only sometimes a thing in space.** The list holds its orbit, and a formula says where the drone is at any time. Only while a ship is within 1,000 km does the game put a real one there, to be seen, shot or
+picked up. This solves both problems, costs almost nothing, and is saved with the game. The other captains are planned [in the same way](2026-12-29-tracks-and-captains.md) (sec. 4 there).
+
+- **While you are in another star system, the drones wait.** The game moves ships only where you are, so there is nothing to see. When you come back, the array works again, but it cannot say who was there. That needs captains who live on
+  while you are away (B-143).
+- **Reports on their way are saved.** At the distance of the Sun, 10 ships with one report every 10 s are about 500 short lines.
+- **At fast time** reports arrive as usual. When the program gives an order because of one, the game goes back to 1x, as for any threat.
+- **Not known yet:** what the looking costs in a system with many traders, and how the array is best shown on the map.
+
+### 11.6 When, and in which order
+
+**Release: r4.1 (Proposed),** a small release right after r4, as r3.1 follows r3. It cannot be in r4 itself, because it needs steps 4 and 5 of r4: tracks with age and error, and the infrared tracker. It also builds the first piece of the
+communication network (B-158), so mail and news between the stars can use it later.
+
+| Step | Build | Done when |
+| --- | --- | --- |
+| **1. One watch drone** | Buy it, put it down, pick it up. Its reports come by radio with the real delay | It warns of a ship behind a planet, by direction only, and the window shows how old the news is |
+| **2. The array** | Two to four drones, places with their error, the new words, and Quiet watcher | A ship with its radar off knows that somebody comes, and where, before the other one is within 100 km |
+| **3. Relays** | Range, and the way around a planet | An array near a planet reports to a ship on the other side of the star system |
+
+**Later, each on its own:** your station as a member (B-148), arrays of pirates, drones with programs of their own (B-157), and science. For science, drones far apart can act like one very large telescope, which helps research (B-137). With
+a relic link (B-158), one drone could report without delay.
 
 ## History
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | New: a sensor array for the time after r4, sec. 11, after Chris asked for one. A proposal, with questions 7 to 9 in sec. 10. The relic link is decided (Chris). |
 | 2026-12-29 | Sec. 5.5 fits the mining of r3 now (cs32): one shot for each command, and the stops in a script of the game, not in the autopilot. |
 | 2026-12-29 | New: programs mine too, sec. 5.5 (Chris). The words and the example are a proposal. |
 | 2026-12-29 | New: the program library, sec. 5.4 (Chris said yes to it for r4). The details are a proposal. |
