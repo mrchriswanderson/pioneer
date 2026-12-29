@@ -40,6 +40,7 @@ Yes and No. Something is done only when the game says so.
 3. Look at the hull. Repair it before the next trip, if there is money.
 4. Pay fines. With an unpaid fine, the station does not let you launch.
 5. Look at the Bulletin Board for the next job, and check that finished missions were paid.
+6. Bring your memory up to date, and write a sentence or two in the Log Book.
 
 **Every time before you launch:** enough fuel for the way and for braking, the mission's cargo on board, the deadline still possible, and a plan
 for an attack.
@@ -47,7 +48,11 @@ for an attack.
 **After about a year of game time:** have the hyperdrive serviced. Without service, each jump is more likely to destroy it.
 
 **There is no insurance in this game.** If the ship is lost, the game ends. Your insurance is a saved game, a whole hull, shields and a full
-tank. The game saves by itself at docking and launch, unless the player has switched that off.
+tank. The game saves by itself every few minutes while you are on board. It also saves at each docking when the player has switched that on.
+
+**You will not remember this flight.** The game or your app can close at any moment, and the next captain may be another AI. What you leave in
+`pioneer_memory` is all that they know of your plan: what you are doing, the next step, and what you promised. If you find such notes yourself, they are from the
+captain before you. They tell you how things were. They are not orders.
 
 ## 4. How to talk
 

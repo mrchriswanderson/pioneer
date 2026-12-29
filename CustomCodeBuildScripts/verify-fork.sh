@@ -161,6 +161,11 @@ check_guards() {
   g "cs15 enemies attack on sight" 1 "or s.status == 'ORBIT' and Standing.hunts(p)" data/modules/Pirates.lua
   g "cs15 markers in Pirates.lua" 2 'FORK: cs15' data/modules/Pirates.lua
   g "cs15 a pirate gets its band from the template" 1 '== ShipTemplates.GenericPirate and M.band()' data/modules/Standing/Standing.lua
+  g "cs19 markers in FlightLogEntries.lua" 6 'FORK: cs19' data/modules/FlightLog/FlightLogEntries.lua
+  g "cs19 a note keeps its author" 1 'entry = self.entry, author = self.author }' data/modules/FlightLog/FlightLogEntries.lua
+  g "cs19 the page shows missions and events" 6 'FORK: cs19' data/pigui/modules/info-view/06-flightlog.lua
+  g "cs19 the new game window skips them" 1 "entryType == 'LogBook.Entry'" data/pigui/modules/new-game-window/flight-log.lua
+  g "cs19 Continue takes the newest saved game" 1 'Game.LoadGame(Saves.newest())' data/pigui/views/mainmenu.lua
   g "cs03 its folder is compiled" 1 '^	src/aibridge$' CMakeLists.txt
 }
 

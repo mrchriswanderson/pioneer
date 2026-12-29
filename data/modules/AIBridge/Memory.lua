@@ -21,11 +21,12 @@ local M = {}
 -- The notes, and how many characters each may have. Together they stay small enough for a small model
 local FIELDS = { { 'doing', 300 }, { 'plan', 600 }, { 'next_step', 300 }, { 'questions', 300 }, { 'promises', 300 }, { 'note', 600 } }
 local LINES, LINE = 6, 200      -- the last lines of the talk, and their length
-local EVERY_S = 300             -- real seconds between two saves on the way
 
 local notes = {}
 local changed, savedAt = false, 0
 local loaded                    -- what the saved game had
+
+M.every_s = 300                 -- real seconds between two saves on the way
 
 -- AIBridge.lua gives these: the facts of now, and whether this is a good moment to save
 M.facts = function() return {} end
@@ -50,7 +51,7 @@ function M.read(array)
 	local f, out = M.facts(), {}
 	for _, x in ipairs(FIELDS) do out[x[1]] = notes[x[1]] end
 	if next(out) then out.written = Format.Date(notes.at) end
-	out.last_flight, out.open_question = f.flight, f.question
+	out.last_flight, out.open_question, out.autopilot = f.flight, f.question, f.autopilot
 	if f.talk and #f.talk > 0 then
 		out.last_words = array()
 		for i, t in ipairs(f.talk) do out.last_words[i] = (t.from == 'ai' and 'AI: ' or 'player: ') .. t.text end
@@ -86,10 +87,18 @@ function M.save()
 	return name
 end
 
--- In every frame. A crash or a closed window then costs a few minutes at most
+-- In every frame. A crash then costs a few minutes at most. This does not depend on the player's setting for automatic saves, which is off at first:
+-- it uses two saved games of its own, and only while an AI is on board.
 function M.update()
-	if not changed or Practice.active or Engine.nowTime - savedAt < EVERY_S or not Engine.GetAutosaveEnabled() or not M.calm() then return end
+	if not changed or Practice.active or Engine.nowTime - savedAt < M.every_s or not M.calm() then return end
 	savedAt = Engine.nowTime -- also when it fails, or it would try again in every frame
+	local ok, why = pcall(M.save)
+	if not ok then print('[AI bridge] the game could not be saved: ' .. tostring(why)) end
+end
+
+-- The game ends. With the player's automatic saves on, the game itself makes '_exit' now, with the memory in it
+function M.leave()
+	if Practice.active or Engine.GetAutosaveEnabled() or Game.InHyperspace() then return end
 	local ok, why = pcall(M.save)
 	if not ok then print('[AI bridge] the game could not be saved: ' .. tostring(why)) end
 end
@@ -106,6 +115,6 @@ function M.doing() return notes.doing end
 
 function M.stop() notes, changed = {}, false end
 
-Serializer:Register('AIBridgeMemory', function() return { version = 1, notes = notes, facts = M.facts() } end, function(data) loaded = data end)
+Serializer:Register('AIBridgeMemory', function() return { version = 1, notes = notes, facts = M.facts() } end, function(data) loaded = next(data) and data or nil end)
 
 return M

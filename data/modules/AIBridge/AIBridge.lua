@@ -1577,12 +1577,15 @@ local function flightInfo(p, state) return { action = p.action, orbit = p.orbit,
 
 Memory.facts = function()
 	if not S then return {} end
-	return { flight = S.program and flightInfo(S.program, 'was under way') or S.last and flightInfo(S.last) or S.before,
+	-- the game's autopilot goes on after a load, but without the AI
+	local flies = not S.program and not S.last and S.before and S.before.state == 'was under way' and Game.player and Game.player:GetCurrentAICommand()
+	return { autopilot = flies and 'the autopilot still flies the ship there, but you do not lead it. When the player lets you fly, start the same flight again' or nil,
+		flight = S.program and flightInfo(S.program, 'was under way') or S.last and flightInfo(S.last) or S.before,
 		orders = S.orders, agreed = S.agreed, question = S.offer and S.offer.text or nil, talk = Memory.talk(S.chat) }
 end
 Memory.calm = function()
 	local alert = Game.player:GetAlertState()
-	return client and not Game.InHyperspace() and alert ~= 'SHIP_FIRING' and alert ~= 'MISSILE_DETECTED' and not S.fight and not demand()
+	return S.told and not Game.InHyperspace() and alert ~= 'SHIP_FIRING' and alert ~= 'MISSILE_DETECTED' and not S.fight and not demand()
 end
 
 -- Saves the game with the memory in it, and stops time, so that nothing happens before the player closes the game
@@ -2005,10 +2008,12 @@ Event.Register('onGameStart', function()
 		for _, t in ipairs(was.talk or {}) do chatLine(t.from, t.text) end
 		local doing = Memory.doing() or was.flight and was.flight.state == 'was under way' and was.flight.to and 'on the way to ' .. was.flight.to
 		if doing then chatLine('note', 'Where we were: ' .. doing) end
+		if Game.player:GetCurrentAICommand() then chatLine('note', 'The autopilot still flies') end
 		if was.question then chatLine('note', 'This question was open, and the AI has to ask it again: ' .. was.question) end
 	end
 	chatLine('note', "Connect an AI, then write here. It flies only after you press 'Let the AI fly'.")
 end)
+Event.Register('onAutoSaveBeforeGameEnds', function() if S and S.told then Memory.leave() end end) -- cs19
 Event.Register('onGameEnd', function()
 	fightLog, purse.bought = {}, {}
 	Memory.stop() -- cs19

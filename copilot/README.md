@@ -80,6 +80,23 @@ Codex stops a tool after 60 seconds. So write `tool_timeout_sec = 1600` under `[
 8. `Take care of the ship` is one request for fuel, hull, fine and hyperdrive, with one price. `Are we ready to fly to Earth?` checks the
    ship and your missions, and says about how long the trip takes and how much fuel it needs.
 
+### Stop, and go on another day
+
+1. Press **Sleep** in the AI copilot window, or tell the AI that you want to stop. The AI writes down where things stand, and the game saves and pauses. Then close both.
+2. Next time, press **Continue game** in the main menu.
+3. Open your AI app and write again: `Be my copilot in Pioneer. Keep listening for me in the game.` It can be another AI than before.
+
+The AI gets its notes, tells you where you are, and asks for **Let the AI fly**. That permission never comes back by itself.
+
+- **After a crash or a closed window** the same three steps work. While an AI is on board, the game saves about every five minutes, in two saved games of its own.
+- **The memory belongs to the saved game.** When you load an older one, the AI knows what it knew then.
+- It holds the AI's short notes, the last flight, the standing order, the spending and the last six lines of your talk. If you give a saved game to somebody, they get these too.
+
+### The Log Book
+
+**Log Book** on your ship's information screen shows your missions with their end and pay, fights, tolls, damage, fines, who changed their mind about you, and the places you
+visited. You and the AI both write notes there. The AI reads it too: ask `What have we done so far?`
+
 ### Who your captain is
 
 The AI reads a handbook before its first flight: its job, how to keep a ship and earn money, the law, and the history of this world. It is in the

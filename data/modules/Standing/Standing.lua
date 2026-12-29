@@ -301,6 +301,6 @@ Event.Register('onGameStart', function()
 end)
 Event.Register('onGameEnd', function() S = fresh() end)
 
-Serializer:Register('Standing', function() return S end, function(data) loaded = data end)
+Serializer:Register('Standing', function() return S end, function(data) loaded = next(data) and data or nil end) -- an older saved game gives an empty table
 
 return M
