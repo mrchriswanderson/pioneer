@@ -37,7 +37,6 @@ copilot that talks with the player and flies the ship.
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
 - **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-177**.
-  B-175 is kept for the technology tree.
   B-167 and B-171 are kept for r3.1: the AI sees what the radar screen shows, and Find my ship.
   B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
@@ -355,8 +354,26 @@ copilot (Chris, 2026-12-26). How it works is not designed yet. The first step wa
 - [ ] **B-172** **The map shows what somebody has found, not everything** (Chris, 2026-12-29). You find planets with your sensors, different people have different maps, and you find "maps and other items"
   that help you travel. The settled worlds around Sol are on every map, and everything farther out must be found. You name only what is on nobody's map: names that a civilization gave stay (Chris).
   It belongs to research (B-137). The details are a proposal: [draft](2026-12-29-map-discovery.md)
-  - **An idea from Chris** (2026-12-29): the game starts with a map from the player's grandfather. Proposals from Claude: it is 50 years old and partly wrong, has notes by hand, and one mark
-    that no other map explains (sec. 5.1 there)
+  - **The game starts with a map from the player's grandfather** (Chris, 2026-12-29). He is asleep in hibernation somewhere, nobody knows, and the player has a part of a map that leads
+    toward the place (Chris). The details are Claude's proposal (sec. 5.1 there)
+  - **Decided too (Chris, 2026-12-29):** the public maps reach about 50 light years, with some rumors beyond. The old map and the hidden fuel are the first finds
+- [ ] **B-159** **Creatures made from a pattern:** life based on carbon, silicon or another chemistry, with DNA or something like it (Chris)
+  - **Proposals from Claude:** one data file for each creature, its *life code*: what it is built from, where it lives, what it eats, how fast it is, and its traits. Creatures of
+    one world share a family code
+  - **A proposal from Claude:** the planet decides what can live there. The game already has the values, and scripts can read them: life, average temperature, liquids, air and metals
+  - **A proposal from Claude:** scans, samples and comparing codes are research (B-137)
+  - **Decided (Chris, 2026-12-29):** creatures and plants first, with intelligent life as a rare mystery to find. The [storyteller's brief](../business-brain/storyteller-brief.md) sec. 3
+    says what a mission may tell
+  - **Aliens whom you meet, trade with and fight:** Chris asked how much of it we can build, and in which release. **From Claude's proposal, Chris
+    confirmed the first step, r5** (2026-12-29). The later steps are not confirmed:
+
+    | Release | What comes |
+    | --- | --- |
+    | **r5** | Creatures and plants, samples, and traces such as signals and ruins |
+    | **r6** | Talking, trading and fighting, together with the AI captains. At first in ships that look like ours |
+    | **r8 or later** | Faces, ships and stations of their own, one species at a time, because each needs new art |
+
+    It starts with one species that is really strange, perhaps a slow one based on silicon. Nobody walks on foot, because the game cannot do that
 
 ### 4.4 Release r6: AI captains
 
@@ -477,6 +494,11 @@ above: what you build could count for its track (B-140). **Chris has not chosen 
 - [ ] **B-176** **Fines for ships that dump things** or do not clean up after themselves, in trading spaces (Chris). An idea to talk about. Today only the player pays, and only for waste and illegal goods near a station. Claude's
   proposal, with time to clean up before you pay: [catalog](2026-12-29-sensor-parts.md) sec. 10
 
+**Places between the stars** (Chris, 2026-12-29). **No release yet.**
+
+- [ ] **B-175** **Places between the stars,** such as a drifting colony ship (Claude's idea, Chris said yes on 2026-12-29 to an entry without a release). It needs work in the engine: a ship can only
+  jump to a star. It fits the lost colony ships in the [relic stories](2026-12-29-relic-stories.md) (sec. 3.1)
+
 **Drones** (Chris, 2026-12-29: "I want to add drones at some point with programming computers"). **No release yet.**
 
 - [ ] **B-157** **Drones with a computer that you can program** (Chris). As Claude reads it: a drone is a small craft without a crew. It carries a small ship computer of its own (B-043),
@@ -511,25 +533,6 @@ above: what you build could count for its track (B-140). **Chris has not chosen 
   - **Proposals from Claude, for the pods:** a pod can also be a small craft of its own that jumps alone. Carrying one pays a little on trips that you make anyway. What is inside is locked,
     and pirates can steal it
 
-**Life forms** (Chris, 2026-12-29). **No release yet.**
-
-- [ ] **B-159** **Creatures made from a pattern:** life based on carbon, silicon or another chemistry, with DNA or something like it (Chris)
-  - **Proposals from Claude:** one data file for each creature, its *life code*: what it is built from, where it lives, what it eats, how fast it is, and its traits. Creatures of
-    one world share a family code
-  - **A proposal from Claude:** the planet decides what can live there. The game already has the values, and scripts can read them: life, average temperature, liquids, air and metals
-  - **A proposal from Claude:** scans, samples and comparing codes are research (B-137)
-  - **Decided (Chris, 2026-12-29):** creatures and plants first, with intelligent life as a rare mystery to find. The [storyteller's brief](../business-brain/storyteller-brief.md) sec. 3
-    says what a mission may tell
-  - **Aliens whom you meet, trade with and fight:** Chris asked how much of it we can build, and in which release. **A proposal from Claude, not confirmed:**
-
-    | Release | What comes |
-    | --- | --- |
-    | **r5** | Creatures and plants, samples, and traces such as signals and ruins |
-    | **r6** | Talking, trading and fighting, together with the AI captains. At first in ships that look like ours |
-    | **r8 or later** | Faces, ships and stations of their own, one species at a time, because each needs new art |
-
-    It starts with one species that is really strange, perhaps a slow one based on silicon. Nobody walks on foot, because the game cannot do that
-
 **What to do with the ore** (2026-12-29). Ideas from Claude, and Chris likes them. The price book (B-151) and orders for ore (B-152) are in r4. **Chris has not chosen a release for these three.**
 Claude's proposal: the first after r4, the other two with the tracks and stations that they need.
 
@@ -543,6 +546,7 @@ Claude's proposal: the first after r4, the other two with the tracks and station
 | When | What |
 | --- | --- |
 | 2026-12-29 | B-174, things that float in space, goes to r4 with debris and lost cargo first (Chris). New, with no release yet: B-176, fines for dumping (Chris). |
+| 2026-12-29 | B-159, creatures and traces of other life, goes to r5. B-172: the sleeping grandfather, 50 light years of public maps, and the first finds. New, with no release yet: B-175, places between the stars (Chris). |
 | 2026-12-29 | Decided (Chris): honest ships say where they are, the active cloak comes in r5, every mark of a ping is real, and whose arrays you can link into (B-162, B-168 to B-170). New, with no release yet: B-173, a power limit for the ship, and B-174, things that float in space. |
 | 2026-12-29 | B-172: the game could start with a map from the player's grandfather (Chris). |
 | 2026-12-29 | B-172, the map that you discover, goes to r5. Decided too: what is hidden at the start, and who names things (Chris). |

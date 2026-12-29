@@ -2,7 +2,7 @@
 name: map-discovery
 description: Draft design for a map that you discover (B-172) -- what is hidden and what is public, how planets are found, maps that people own, sell and fake, finds that help you travel, and what it costs in the engine and may break. Read it before you change what the galaxy map, the system map or the copilot shows about a star system.
 metadata:
-  status: draft -- decided by Chris (2026-12-29) are what is hidden at the start, r5 for the first part, and who may name things (sec. 8); the rest is a proposal, and nothing is built or tested
+  status: draft -- decided by Chris (2026-12-29) are the seven answers in sec. 8; the rest is a proposal, and nothing is built or tested
   owner: Chris
   written: 2026-12-29
 ---
@@ -54,6 +54,8 @@ games: no world moves or changes.
 - **Levels 1 and 2 belong to a star system. Levels 3 and 4 belong to each planet and moon.** So one system can be half known.
 - **Level 2 is REAL.** Astronomers find planets of far stars by the [wobble and the dimming](https://en.wikipedia.org/wiki/Methods_of_detecting_exoplanets) that they cause. Large planets and near orbits show first, small and far ones stay hidden.
 - **At the start (decided):** the settled worlds around Sol are on every map. As Claude reads it, that means level 3 for all their planets, moons and stations.
+- **"Around Sol" means about 50 light years (decided).** The three ready starting places lie well inside it. Whoever chooses another place to start gets the map around that place (Proposed).
+- **Some rumors reach farther (decided).** A few places beyond the 50 light years are on level 1 from the start: a name, a direction, and a story that may be wrong.
 - **Everything farther out must be found (decided).** That includes settled worlds far away: you see the star, and learn that people live there from a map, from talk, or by going.
 - **Lonely stars near Sol** are not settled worlds, so they start at level 2, and there is something to find one jump from home.
 - **Each station gives you the public map of its neighbors,** the settled systems within a jump or two. So the known part grows as you travel, and there is always a next stop with fuel.
@@ -114,7 +116,7 @@ Chris wants maps and other items that you find. Each one opens a way, and none m
 | **An old map or a ship's log** | Wrecks, closed stations | Shows a few places, some of them wrong | New item. The knowing is sec. 2 |
 | **Half a map** | You have one half, another captain has the other | Together they show a place. You must find each other, and agree | Later, with captains (B-143) |
 | **A beacon** | Beside an old route | Marks stars where a ship can safely stop and get fuel. It is still sending, long after its owners left | A mark on the map. A beacon as an object is B-149 |
-| **A fuel cache in the dark** | Near a lonely star | Hydrogen for one more jump, where no station is. You can leave one yourself, for the way back | The game can put cargo into space. Whether it stays there in a saved game, and after you left, is to be checked |
+| **A fuel cache in the dark** | Near a lonely star | Hydrogen for one more jump, where no station is. You can leave one yourself, for the way back | A box that a script puts into space is saved with the game, but it is gone when you jump away (read in the code, not run). So the game keeps a list of caches, and puts each one back when you arrive |
 | **A jump key** | Rare, from a very old ship | One jump, much longer than your drive can do. Then it is burnt out | The range of a drive is worked out in a script, `data/modules/Equipment/Types.lua`, so this looks cheap |
 | **A relic that points** | With [relics](2026-12-29-relic-stories.md) | It gets warmer in one direction. Follow it over several stars | Later. It must keep the laws of relic matter: it connects, it does not look. So it points to its other half |
 
@@ -129,13 +131,20 @@ Chris wants maps and other items that you find. Each one opens a way, and none m
 - **It is about 50 years old.** The planets are right. Some stations on it closed long ago, and newer ones are missing.
 - **It shows one way out,** a few stars beyond the settled worlds around Sol. Those worlds are on every map anyway (sec. 8), so this map begins where the others end.
 - **It has notes by hand,** a few words at each place: "good soup", "do not trust the harbor master", "never again". Your AI can read them with you, and compare them with what is there today.
-- **One mark lies where no map shows a star.** He never talked about it. It can lead to the first step of the [relic stories](2026-12-29-relic-stories.md) (sec. 3.1 there).
-- **He may still be alive,** old (B-130), or asleep in a hibernation unit (B-131). So one day you can ask him.
+- **One mark lies where no other map shows anything.** He never talked about it.
+
+**Decided** (Chris, 2026-12-29): he is asleep in hibernation somewhere, and nobody knows. The player has a part of a map that leads toward the place. How that could go **(Proposed)**:
+
+- **At home they say that he disappeared.** The game does not tell more at the start. The player finds out step by step that he sleeps.
+- **The part does not show the place, only the direction:** the mark, and a torn edge. The other parts lie in places that he visited, or with people who knew him. Each one makes the area smaller.
+- **He went to look for something,** and it is the first step of the [relic stories](2026-12-29-relic-stories.md) (sec. 3.1 there). So the search for him and the search for the relics are one trip.
+- **Waking him comes late.** Hibernation for ships comes in r8 (B-131). His unit is an old one, and nobody knows whether it can be opened safely. Until then you can find traces, and perhaps the unit.
+- **He has slept for decades,** so he may be hardly older than you (B-130). And he knows the galaxy as it was.
 
 **What makes a common idea our own:** he can be wrong. The map is one person's view, like every other map here, and the player finds out where he erred, or what he left out on purpose.
 
-**What it needs:** the list of what you know (sec. 6) with a second kind of entry, "somebody says so", and a text for each note. Small, a guess. **The mark is harder:** a ship can only jump to a star that the
-game has. So there must be a real, dim star at that place, which the galaxy map leaves out until you find it. That is a change in C++, or the mark sits at a star that everybody thinks is empty.
+**What it needs:** the list of what you know (sec. 6) with a second kind of entry, "somebody says so", and a text for each note. Small, a guess. **The mark:** a ship can only jump to a star that the
+game has. So there must be a real, dim star at that place, which the galaxy map leaves out until you find it. That is a change in C++. Or the mark sits at a star that everybody thinks is empty, which needs none.
 
 ## 6. What it costs in the engine
 
@@ -181,13 +190,20 @@ Chris, 2026-12-29, form cloud-1229-1e27:
 | 2 | **When does the first part come?** | r5, with the research and the first creatures. r4 builds the sensors that it needs |
 | 3 | **May finders name things?** | Yes, and the name shows up on other people's maps later. But only what is on nobody's map: names that a civilization gave stay (sec. 4.1) |
 
+Chris, 2026-12-29, form cloud-1229-25e8:
+
+| # | Question | Decision |
+| --- | --- | --- |
+| 4 | **How far does "around Sol" reach?** | About 50 light years, "and some rumors for maps out" |
+| 5 | **Which finds come first?** | The old map and the hidden fuel |
+| 6 | **What happened to the grandfather?** | He is asleep in hibernation somewhere, and nobody knows. "But we get a map part to where that could be" (sec. 5.1) |
+| 7 | **Are there places between the stars,** like a drifting colony ship? | Yes, as an idea without a release (B-175) |
+
 Still open:
 
 | # | Question | What Claude thinks |
 | --- | --- | --- |
-| 4 | **How far does "around Sol" reach?** | 50 light years, as a first guess. The three ready starting places lie near Sol, well inside it. Whoever chooses another place to start gets the map around that place |
-| 5 | **Which finds come first?** | The grandfather's map, as the old map that everybody starts with, and the fuel cache |
-| 6 | **What is at the mark on the grandfather's map?** | The first grain of a relic, at a star that everybody thinks is empty. That needs no change in C++ |
+| 8 | **What is at the mark on the grandfather's map?** | The place where he sleeps, at a star that everybody thinks is empty (sec. 5.1). That needs no change in C++ |
 
 **A possible order:**
 
@@ -195,7 +211,7 @@ Still open:
 2. Selling maps, and old maps and logs as finds. The fuel cache.
 3. False maps, maps of other people, names, half maps. Then the jump key and the relic.
 
-**To check before step 1,** in a test game when Chris is not flying: whether a planet without a mark can still be chosen by accident, whether a box of fuel stays where it was left, and how it feels to arrive at a star and see little.
+**To check before step 1,** in a test game when Chris is not flying: whether a planet without a mark can still be chosen by accident, whether a cache is back in its place when you return, and how it feels to arrive at a star and see little.
 
 ## 9. Others who did this
 
@@ -211,6 +227,7 @@ Still open:
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | Decided (Chris): 50 light years and rumors beyond, the first finds, and the grandfather who sleeps (sec. 5.1 and 8). Fuel caches need a list, because loose objects vanish at a jump. |
 | 2026-12-29 | New: sec. 5.1, a map from your grandfather at the start (Chris). |
 | 2026-12-29 | Decided (Chris): what is hidden at the start, r5, and names (sec. 8). New: sec. 4.1. Settled worlds far from Sol are hidden too, so stations now give the map of their neighbors. |
 | 2026-12-29 | First draft (Chris: "Do we want to build out a system about map views and discovery of planets and systems"). |
