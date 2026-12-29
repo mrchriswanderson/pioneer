@@ -20,6 +20,16 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-28 -- The mask, a device that deceives a scan
+
+**Work item:** B-077
+**Status:** `COMMITTED`, for r3. Not in master before r2 is published
+
+- [cs14](change-sets/cs14-mask.md): with a mask your ship looks stronger ("lion") or weaker ("lamb") to other captains. Some pirates wear one too.
+- A close and patient look, or a better scanner, sees through it. The target scanner on the screen says when something does not add up.
+- Raiders now stay away when four of them would not be enough.
+- Two new practice fights: a ship that may bluff, and a scavenger while you have a mask.
+
 ## 2026-12-28 -- Two more types of pirates
 
 **Work item:** B-078

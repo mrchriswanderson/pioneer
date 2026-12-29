@@ -28,11 +28,11 @@ Pirates should differ in more than their ships: in what they want, whom they dar
 | **Who** | Alone, in a small ship, a beginner | Two to four, regular pilots |
 | **Comes when** | There is any cargo | There are 4 t or more |
 | **Acts** | Follows at 15 to 40 km. Never calls. Watches for 45 s at least | The first one comes near, then the others join from different sides. All attack, and call for the whole cargo |
-| **Decides by** | Its chance to win: from 60% it attacks, below 10% it leaves at once, between it waits up to 6 minutes for a weak moment | The same chance: the stronger you look, the more of them come |
+| **Decides by** | Its chance to win: from 60% it attacks, below 10% it leaves at once, between it waits up to 6 minutes for a weak moment | The same chance, for a group: the smallest group that wins with 60% comes. None comes when four have less than 25% (changed by [cs14](cs14-mask.md)) |
 | **Gives up** | At the first hit while it follows. In a fight when its shields are gone, or without shields below 85% hull | When the hold is empty, or when half of them are destroyed |
 | **Also** | Both give up when you dock or get 200 km away | |
 
-- **What they see of the player comes only from `Scan.report`** (cs08), as with a target scanner. So a mask (B-077) will deceive them without a change here.
+- **What they see of the player comes only from `Scan.report`** (cs08), the scavenger with a target scanner, raiders with an advanced one. So a mask ([cs14](cs14-mask.md)) deceives them.
 - **They are data:** the table `M.types` in `PirateTypes.lua` holds every number above. The numbers are ours and wait for real flights.
 - **Nobody is told the type.** The copilot hears what a captain could see: "follows the ship, 28 km away, and does not answer calls", or "3 ships come nearer from different sides".
 - Rubbish and illegal goods do not count as cargo, as for the toll taker.
@@ -85,4 +85,5 @@ a Yes to the question before a raid's cargo is dropped.
 
 | When | What |
 | --- | --- |
+| 2026-12-28 | Raiders choose their number by the chance of the group, and pirates without a gun are left out (cs14). |
 | 2026-12-28 | First version. |

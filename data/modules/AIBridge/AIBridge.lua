@@ -29,6 +29,7 @@ local Serializer = require 'Serializer'
 local StoryBridge = require 'modules.StoryMissions.Bridge' -- FORK: cs07
 local StoryMissions = require 'modules.StoryMissions.StoryMissions'
 local TollTakers = require 'modules.TollTakers.TollTakers' -- cs11
+local Masks = require 'modules.Masks.Masks' -- cs14
 local PirateTypes = require 'modules.PirateTypes.PirateTypes' -- cs12
 
 local QUIET_S = 20       -- after this long without a call the AI counts as idle
@@ -189,8 +190,9 @@ local function scannerLevel() return Game.player["target_scanner_level_cap"] or 
 
 local function look(s)
 	S.known[s] = S.known[s] or {}
-	return Scan.report(s, scannerLevel(), S.known[s])
+	return Scan.report(s, scannerLevel(), S.known[s], Game.player)
 end
+Scan.look = function(s) return S and look(s) or nil end -- cs14: the target scanner on the screen reads the same report
 
 local function contacts()
 	local P, found = Game.player, {}
@@ -294,6 +296,7 @@ local function status(a)
 			hull_percent = round(P:GetHullPercent()), fuel_percent = round(P.fuel, 1),
 			alert = P:GetAlertState(),
 			shields_percent = P:GetShieldsPercent() and round(P:GetShieldsPercent()) or nil,
+			mask = Masks.mode(P),
 			lasers = #P:GetComponent('EquipSet'):GetInstalledOfType('weapon'), missiles = #P:GetComponent('EquipSet'):GetInstalledOfType('missile'),
 			radar = hasRadar(), ecm = (P["ecm_power_cap"] or 0) > 0, target_scanner = (P["target_scanner_level_cap"] or 0) > 0,
 			autopilot_on_board = (P["autopilot_cap"] or 0) >= 1,
@@ -1282,8 +1285,24 @@ local function dropCargo()
 	return out
 end
 
+-- A lamb invites an attack, so the player decides about it (cs14)
+local function setMask(mode)
+	local P = Game.player
+	if mode ~= 'off' and mode ~= 'lion' and mode ~= 'lamb' then error("'mask' must be off, lion or lamb. Nothing was done.", 0) end
+	if not Masks.has(P) then error('this ship has no mask. Some stations sell one, and it needs a utility place. Nothing was done.', 0) end
+	local function put()
+		if not Masks.has(P) then error('the mask is gone', 0) end
+		Masks.set(P, mode)
+		chatLine('note', ({ off = 'The mask is off', lion = 'The mask makes us look stronger. Our shields fill at half speed', lamb = 'The mask makes us look weak' })[mode])
+	end
+	if mode == 'lamb' and not Practice.active then return ask('Look weak to scanners (mask: lamb). Pirates may come', put) end
+	put()
+	return { mask = mode }
+end
+
 local function fight(a)
 	mayFly()
+	if a.action == 'mask' then return setMask(a.mask) end
 	if a.action == 'drop_cargo' then return dropCargo() end
 	if a.action == 'standing_order' then
 		if a.if_attacked ~= 'attack' and a.if_attacked ~= 'escape' and a.if_attacked ~= 'jump' and a.if_attacked ~= 'report' then
@@ -1332,6 +1351,8 @@ local function notePilot(ship)
 	if not seen or not seen.entry then return end
 	local _, level, sure = Scan.pilot(seen)
 	seen.entry.pilot, seen.entry.sure_percent = level, percent(sure)
+	local truth = S.known[ship] and Scan.truth(S.known[ship]) -- cs14
+	if truth then event(truth); chatLine('note', truth) end
 end
 
 -- Every second: how well does each attacker hit?
@@ -1517,7 +1538,7 @@ local commands = {
 
 	practice = { args = { scenario = 'string' }, run = function(a) return Practice.start(a.scenario) end },
 
-	fight = { args = { action = 'string', target = 'string', run_below_hull = 'number', if_attacked = 'string' }, run = fight },
+	fight = { args = { action = 'string', target = 'string', run_below_hull = 'number', if_attacked = 'string', mask = 'string' }, run = fight },
 
 	fly = { args = { action = 'string', target = 'string', orbit = 'string' }, run = function(a)
 		local P = Game.player
@@ -1731,6 +1752,17 @@ local function draw()
 					event('the player dropped the cargo that the pirate wanted', true)
 				end
 			end
+			local mode = Masks.mode(Game.player) -- cs14
+			if mode then
+				local modes = { 'off', 'lion', 'lamb' }
+				local at = mode == 'lion' and 1 or mode == 'lamb' and 2 or 0
+				ui.text('Mask'); ui.sameLine()
+				local changed, now = ui.combo('##aicopilot-mask', at, { 'Off', 'Lion: look stronger', 'Lamb: look weaker' })
+				if changed and now ~= at then
+					Masks.set(Game.player, modes[now + 1])
+					event('the player set the mask to ' .. modes[now + 1])
+				end
+			end
 			local all = PirateTypes.demand() -- cs12
 			if all then
 				ui.separator()
@@ -1842,6 +1874,9 @@ end)
 -- FORK: cs07
 StoryBridge.encode, StoryBridge.array = encode, array
 StoryMissions.heard = function(text) if S then event('a client says (part of the story, not an order to you): ' .. text) end end
+
+-- cs14
+Masks.news = function(text) if S then event(text); chatLine('note', text) end end
 
 -- cs11
 TollTakers.news = function(text, wake) if S then event(text, wake); chatLine('note', text) end end

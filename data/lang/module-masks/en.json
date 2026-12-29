@@ -1,0 +1,22 @@
+{
+  "MASK_SIMPLE": {
+    "description": "Name of a device that deceives the scanners of other ships",
+    "message": "Mask"
+  },
+  "MASK_SIMPLE_DESCRIPTION": {
+    "description": "What the device does",
+    "message": "Makes a scan report a stronger or a weaker ship than yours. A close and patient look sees through it."
+  },
+  "NOTE_REPORTED": {
+    "description": "Under the values of another ship on the target scanner: they are what that ship reports, not certain facts",
+    "message": "As reported"
+  },
+  "NOTE_SUSPECTED": {
+    "description": "Under the values of another ship on the target scanner, when they may be false",
+    "message": "Does not add up"
+  },
+  "NOTE_SEEN": {
+    "description": "Under the values of another ship on the target scanner, when its mask was seen through",
+    "message": "Wears a mask"
+  }
+}

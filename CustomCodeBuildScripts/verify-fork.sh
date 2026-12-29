@@ -3,7 +3,7 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/verify-fork.sh
-# Version: 1.6.0
+# Version: 1.7.0
 # Changed: 2026-12-28 04:10:00 PM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
@@ -155,6 +155,9 @@ check_guards() {
   g "cs12 a pirate of a type decides by itself when it is hit" 1 'and not PirateTypes.has(ship) then' data/modules/Pirates.lua
   g "cs12 markers in Pirates.lua" 3 'FORK: cs12' data/modules/Pirates.lua
   g "cs11 markers in Pirates.lua" 2 'FORK: cs11' data/modules/Pirates.lua
+  g "cs14 the scanner on the screen reads the report" 1 'local report = Scan.look(target)' data/pigui/modules/flight-ui/target-scanner.lua
+  g "cs14 every maker of ships may give a pirate a mask" 1 "template.role == 'pirate' and Engine.rand" data/modules/Masks/Masks.lua
+  g "cs14 markers in target-scanner.lua" 5 'FORK: cs14' data/pigui/modules/flight-ui/target-scanner.lua
   g "cs03 its folder is compiled" 1 '^	src/aibridge$' CMakeLists.txt
 }
 
@@ -198,4 +201,5 @@ echo "Total: $FAILS FAIL, $WARNS WARN"
 # 2026-12-26 - 1.4.0: Guards for cs08 and cs09.
 # 2026-12-26 - 1.5.0: Guards for cs11.
 # 2026-12-28 - 1.6.0: Guards for cs12.
+# 2026-12-28 - 1.7.0: Guards for cs14.
 #-------------------------------------------------------------------------------------/

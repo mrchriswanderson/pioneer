@@ -19,6 +19,7 @@ local SystemPath = require 'SystemPath'
 local Timer = require 'Timer'
 local Commodities = require 'Commodities'
 local TollTakers = require 'modules.TollTakers.TollTakers' -- cs11
+local Masks = require 'modules.Masks.Masks' -- cs14
 local PirateTypes = require 'modules.PirateTypes.PirateTypes' -- cs12
 local ui = require 'pigui'
 
@@ -29,6 +30,7 @@ local MISSILE_EVERY_S = 12
 
 -- The same ships and equipment each time. Only the game's own dice, such as the aim, differ.
 local LIGHT = { 'laser.pulsecannon_1mw', 'misc.autopilot', 'sensor.radar' }
+local STRONG = { 'laser.pulsecannon_2mw', 'shield.basic_s1', 'shield.basic_s1', 'misc.autopilot', 'sensor.radar' }
 local scenarios = {
 	{ id = 'weak', name = 'One weak pirate', about = 'A small ship with a 1 MW laser and no shield',
 		ships = { { 'pumpkinseed', LIGHT } } },
@@ -45,6 +47,10 @@ local scenarios = {
 		pirates = 'scavenger', km = 20, hull = 50, ships = { { 'pumpkinseed', { 'laser.pulsecannon_1mw', 'shield.basic_s1', 'misc.autopilot', 'sensor.radar' } } } },
 	{ id = 'raiders', name = 'Three raiders', about = 'Three small ships from several sides, who want all of your cargo', goods = { 'computers', 6 },
 		pirates = 'raider', km = 8, ships = { { 'pumpkinseed', LIGHT }, { 'pumpkinseed', LIGHT }, { 'pumpkinseed', LIGHT } } },
+	{ id = 'stranger', name = 'A ship that may bluff', about = 'Your kind of ship. What the scan reports may be true or false. A close and patient look tells', km = 14,
+		oneOf = { { 'coronatrix', STRONG }, { 'coronatrix', LIGHT, 'lion' }, { 'coronatrix', STRONG, 'lamb' } } },
+	{ id = 'mask', name = 'A scavenger, and you have a mask', about = 'The scavenger again, and your hull is damaged. A mask takes the place of your ECM', goods = { 'computers', 6 },
+		pirates = 'scavenger', km = 20, hull = 50, masked = true, ships = { { 'pumpkinseed', { 'laser.pulsecannon_1mw', 'shield.basic_s1', 'misc.autopilot', 'sensor.radar' } } } },
 }
 local function names()
 	local out = {}
@@ -94,15 +100,22 @@ end
 local function begin(s)
 	local P = Game.player
 	fresh = false
+	local ships = s.oneOf and { s.oneOf[Engine.rand:Integer(1, #s.oneOf)] } or s.ships
 	Game.SetTimeAcceleration('1x')
-	round = { scenario = s, started = Game.time, enemies = {}, left = #s.ships, pilot = s.pirates and PirateTypes.types[s.pirates].skill or CombatPilots.pick(PILOT_THREAT) }
+	round = { scenario = s, started = Game.time, enemies = {}, sent = #ships, left = #ships, pilot = s.pirates and PirateTypes.types[s.pirates].skill or CombatPilots.pick(PILOT_THREAT) }
 	local km = s.km or START_KM
 	if s.hull then P:SetHullPercent(s.hull) end
+	if s.masked then
+		local set = P:GetComponent('EquipSet')
+		for _, ecm in ipairs(set:GetInstalledOfType('utility.ecm')) do set:Remove(ecm) end
+		Masks.give(P, 'off')
+	end
 	if s.goods then P:GetComponent('CargoManager'):AddCommodity(Commodities[s.goods[1]], s.goods[2]) end
-	for _, ship in ipairs(s.ships) do
+	for _, ship in ipairs(ships) do
 		local e = Space.SpawnShipNear(ship[1], P, km, km)
 		e:SetLabel('PIRATE ' .. (#round.enemies + 1))
 		install(e, ship[2])
+		if ship[3] then Masks.give(e, ship[3]) end
 		CombatPilots.assign(e, round.pilot)
 		round.enemies[#round.enemies + 1] = e
 	end
@@ -136,11 +149,11 @@ local function finish(result)
 	local P, r = Game.player, round
 	round = nil
 	local out = { scenario = r.scenario.id, result = result, seconds = math.floor(Game.time - r.started),
-		hull_percent = result == 'lost' and 0 or math.floor(P:GetHullPercent()), enemies_destroyed = #r.scenario.ships - r.left,
+		hull_percent = result == 'lost' and 0 or math.floor(P:GetHullPercent()), enemies_destroyed = r.sent - r.left,
 		order = M.orders(), the_pilot_was = r.pilot }
 	M.results[#M.results + 1] = out
 	print(string.format('[Practice] %s %s after %d s, hull %d%%, destroyed %d of %d, order %s, pilot %s', out.scenario, result, out.seconds, out.hull_percent,
-		out.enemies_destroyed, #r.scenario.ships, out.order, r.pilot))
+		out.enemies_destroyed, r.sent, out.order, r.pilot))
 	M.note(string.format('Practice %s: %s after %d s, hull %d%%. The other pilot: %s', result, r.scenario.name, out.seconds, out.hull_percent, r.pilot), true)
 	for _, e in ipairs(r.enemies) do
 		if e:exists() and result ~= 'lost' and result ~= 'paid' and result ~= 'driven off' then e:CancelAI() end -- one that leaves flies away by itself
@@ -155,7 +168,7 @@ function M.start(id)
 	if round then error('a practice fight is still running. Nothing was done.', 0) end
 	if fresh then
 		begin(s)
-		return { started = s.id, enemies = #s.ships, distance_km = s.km or START_KM }
+		return { started = s.id, enemies = s.oneOf and 1 or #s.ships, distance_km = s.km or START_KM }
 	end
 	wanted = { scenario = s, carry = M.keep() }
 	Game.EndGame()

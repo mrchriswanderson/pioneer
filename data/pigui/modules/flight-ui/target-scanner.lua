@@ -13,6 +13,8 @@ local icons = ui.theme.icons
 local lc = require 'Lang'.GetResource("core")
 local lui = require 'Lang'.GetResource("ui-core")
 local gameView = require 'pigui.views.game'
+local Scan = require 'modules.AIBridge.Scan' -- FORK: cs14 -- CustomCodeDoc/change-sets/cs14-mask.md
+local lm = require 'Lang'.GetResource("module-masks") -- FORK: cs14
 
 -- cache player each frame
 local player = nil ---@type Player
@@ -53,14 +55,16 @@ end
 
 ---@param target Ship
 local function displayTargetScannerFor(target, maxWidth)
-	local hull = target:GetHullPercent()
-	local shield = target:GetShieldsPercent() or 0
+	local report = Scan.look(target) -- FORK: cs14: what the ship reports, which a mask can make false
+	local hull = report and report.hull_percent.value or target:GetHullPercent()
+	local shield = report and report.shields_percent.value or target:GetShieldsPercent() or 0
 	local engine = target:GetInstalledHyperdrive()
 
 	local data = {
 		{ name = lui.HYPERDRIVE, value = engine and engine:GetName() or lui.NO_DRIVE },
 		{ name = lui.HUD_MASS, value = formatMass(target.staticMass) },
 		{ name = lui.HUD_CARGO_MASS, value = formatMass(target.usedCargo) },
+		{ name = not report and "" or report.mask == 'seen' and lm.NOTE_SEEN or report.mask == 'suspected' and lm.NOTE_SUSPECTED or lm.NOTE_REPORTED, value = "" }, -- FORK: cs14
 	}
 
 	ui.withFont(font_content, function()
@@ -101,7 +105,8 @@ local function displayTargetScanner(min, max)
 	end)
 	-- TODO : it would be nice if we didn't have to pre-calculate this and could
 	-- instead somehow get it from the displayTargetScannerFor() function
-	local height = (ui.gauge_height * 1.4) * 2 + textHeight * 3 + headingHeight + ui.gauge_height * 0.5
+	local height = (ui.gauge_height * 1.4) * 2 + textHeight * 4 + headingHeight -- FORK: cs14: 4 rows, not 3
+		 + ui.gauge_height * 0.5
 
 	local pos, size = ui.rectcut(min, max, height, ui.sides.bottom)
 

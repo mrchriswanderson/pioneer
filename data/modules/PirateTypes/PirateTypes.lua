@@ -30,7 +30,7 @@ local M = {}
 -- What makes the types different. share: how many of the pirates that lie in wait are of this type
 M.types = {
 	scavenger = {
-		share = 0.25, least_t = 1, skill = 'beginner',
+		share = 0.25, least_t = 1, skill = 'beginner', scanner = 1, -- a target scanner
 		most_hull_t = 40,        -- only a small ship is a scavenger's
 		near_m = 4e4,            -- from here it counts as following
 		look_s = 45,             -- it watches at least this long
@@ -41,7 +41,8 @@ M.types = {
 		hull_left = 85,          -- and one without shields runs here
 	},
 	raider = {
-		share = 0.2, least_t = 4, skill = 'regular',
+		share = 0.2, least_t = 4, skill = 'regular', scanner = 2, -- the advanced one
+		enough = 0.6, dare = 0.25, -- as many come as win with this chance, and nobody comes when four have less than that
 		near_m = 1.5e5,          -- here the others join the first one
 		join_km = { 90, 110 },   -- about where the radar ends, each on a side of its own
 		threat = { 10, 35 },     -- of those that join
@@ -51,7 +52,6 @@ M.types = {
 
 local LOST_M = 2e5       -- farther away than this, the player has got away
 local LIFE_S = 1800      -- how long dropped cargo floats in space, as in the game's own cargo screen
-local SCANNER = 1        -- what they look at the player with: a target scanner
 
 -- party: the pirates that are at it now: { type, ships, sent, lost, state = 'coming', 'following' or 'attacking', known, since, called }
 -- over: ships that are finished with the player, and why: 'fled', 'paid', 'bored', 'escaped', 'docked'
@@ -91,10 +91,10 @@ local function nearest(p)
 	return best, distance
 end
 
--- Its chance to win against the player, alone
-local function chance(p, ship)
-	p.known = Scan.report(Game.player, SCANNER, p.known or {})
-	return (Scan.chance(ship, { p.known }, { {} }))
+-- Its chance to win against the player, alone or as one of several
+local function chance(p, ship, count)
+	p.known = Scan.report(Game.player, M.types[p.type].scanner, p.known or {}, ship)
+	return (Scan.chance(ship, { p.known }, { {} }, count))
 end
 
 local function stop(why, text, wake)
@@ -149,14 +149,14 @@ function act.scavenger(p, t)
 	end
 end
 
--- The stronger the player looks, the more of them come
-local function howMany(p, first)
-	local win = chance(p, first)
-	return win > 0.6 and 2 or win > 0.3 and 3 or 4
+-- As many as they need by what they see of the player, or nil when even four are too few
+local function howMany(p, t, first)
+	for n = 2, 4 do if chance(p, first, n) >= t.enough then return n end end
+	return chance(p, first, 4) >= t.dare and 4 or nil
 end
 
-local function gather(p, t, first)
-	for _ = 2, howMany(p, first) do
+local function gather(p, t, first, count)
+	for _ = 2, count do
 		local ship = ShipBuilder.MakeShipNear(Game.player, MissionUtils.ShipTemplates.GenericPirate, Engine.rand:Number(t.threat[1], t.threat[2]), t.join_km[1], t.join_km[2])
 		CombatPilots.assign(ship, t.skill)
 		p.ships[#p.ships + 1] = ship
@@ -172,7 +172,11 @@ function act.raider(p, t)
 			return
 		end
 		if Game.player:GetFlightState() ~= 'FLYING' then return end
-		if p.sent == 1 then gather(p, t, first) end
+		if p.sent == 1 then
+			local count = howMany(p, t, first)
+			if not count then return stop('bored') end -- too far away for the player to notice
+			gather(p, t, first, count)
+		end
 		attack(p)
 		Game.SetTimeAcceleration('1x')
 		news(string.format('%d ships come nearer from different sides', p.sent), 'several ships come nearer')
@@ -232,7 +236,8 @@ function M.meets(ship)
 	for _, type in ipairs { 'scavenger', 'raider' } do
 		local t = M.types[type]
 		if roll < t.share then
-			if S.met[type] or tons < t.least_t or t.most_hull_t and ShipDef[ship.shipId].hullMass > t.most_hull_t then return false end
+			if S.met[type] or tons < t.least_t or t.most_hull_t and ShipDef[ship.shipId].hullMass > t.most_hull_t
+				or #ship:GetComponent('EquipSet'):GetInstalledOfType('weapon') == 0 then return false end
 			return M.send(type, { ship })
 		end
 		roll = roll - t.share

@@ -28,6 +28,7 @@ The player
 - A pirate may call before it shoots: pirate_demands in pioneer_status says what it wants and how many seconds are left. Scan it, then tell the player at once, in two sentences: pay, run or fight, with the chance to win and what you advise. For paying, use 'drop_cargo' right away, so that the question is on the screen while the time runs. Cargo of a mission means that the mission fails.
 - Several ships that come nearer from different sides are likely raiders. They want the whole cargo and shoot already. Dropping it ends the attack, and so does the loss of half of them. Tell the player both, and the chance to win.
 - A ship that follows and never answers waits for a weak moment. Looking strong, full shields or one hit usually drives it away. Say what you suspect and why, as a guess: the game never tells you what a ship is.
+- What a scan shows is what the other ship reports, and a mask can make it false. Compare it with places_of_this_type: more guns than places, or a warning in 'mask', means a bluff. Say it as "reported", and advise a closer or longer look when the chance has a wide range. If our ship has a mask, 'mask' in pioneer_fight sets it: put it on before others scan us, because later is too late.
 - An advert with 'danger' (low, middle, high) means that a pirate may wait on the way. Name the danger and our chances before you propose it, and set the standing order before the launch.
 - Before a fight and during it: pioneer_scan. Tell the player the chance to win in one sentence with the main reason, such as their guns or their number, and say what is only a guess. The pilot can only be judged after some seconds of fighting. Below about 40%, advise to run.
 - "the player has the controls" means stop and say so. Do not look for another way.
@@ -150,7 +151,8 @@ function build(): McpServer {
     description: "When attacked. 'attack': the game's combat autopilot fights one ship with the lasers until it is destroyed, uses ECM against missiles, and runs when the hull is below the limit. " +
       "A ship that has hit us is attacked at once; for any other the player is asked first. 'escape': run to the nearest station and dock, which takes long far from one. 'jump_away': jump to the nearest safe star, ready in seconds, if the hyperdrive has fuel. 'drop_cargo': pay the pirate in pirate_demands with the cargo that it wants. The player is asked first, unless you bought that cargo by yourself. pioneer_fly 'stop' ends both. 'standing_order' sets what the ship does by itself at the first hit.",
     inputSchema: z.strictObject({
-      action: z.enum(["attack", "escape", "jump_away", "drop_cargo", "standing_order"]),
+      action: z.enum(["attack", "escape", "jump_away", "drop_cargo", "standing_order", "mask"]),
+      mask: z.enum(["off", "lion", "lamb"]).optional().describe("For 'mask', if the ship has one: 'lion' makes scanners see a stronger ship, and our shields fill at half speed. 'lamb' makes them see a weak one, until our first hit. The player is asked before 'lamb'"),
       target: z.string().regex(/^ship:\d+$/).optional().describe("For 'attack': a handle from ships_near in pioneer_status"),
       run_below_hull: z.int().min(0).max(95).optional().describe("For 'attack' and the standing order: run when the hull is below this percentage. 40 if left out"),
       if_attacked: z.enum(["attack", "escape", "jump", "report"]).optional().describe("For 'standing_order': what the ship does by itself at the first hit. 'jump' runs to a station when no jump is possible. 'report' does nothing but tell you"),
@@ -160,7 +162,7 @@ function build(): McpServer {
   server.registerTool("pioneer_practice", {
     description: "Start a practice fight. Only in a practice game, which the player opens with 'Combat practice' in the main menu; 'practice' in pioneer_status shows it, and the result. " +
       "Set the standing order first. A second fight loads a new game and keeps the order and the player's permission.",
-    inputSchema: z.strictObject({ scenario: z.enum(["weak", "strong", "group", "missiles", "toll", "scavenger", "raiders"]) }), annotations: act,
+    inputSchema: z.strictObject({ scenario: z.enum(["weak", "strong", "group", "missiles", "toll", "scavenger", "raiders", "stranger", "mask"]) }), annotations: act,
   }, (args) => safely(async () => answer(await game.call("practice", args))));
 
   server.registerTool("pioneer_time", {
