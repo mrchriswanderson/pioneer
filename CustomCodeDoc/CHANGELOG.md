@@ -25,7 +25,7 @@ metadata:
 **Work item:** B-093
 **Status:** `COMMITTED`, for r3. The numbers are a first version for Chris to judge
 
-- [cs16](change-sets/cs16-ship-turning.md): a ship turns by its real size and weight, and within what a crew can stand. Small ships turn around in 5 to 7 seconds, most loaded freighters in 9 to 18.
+- [cs16](change-sets/cs16-ship-turning.md): a ship turns by its real size and weight, and within what a crew can stand. Small ships turn around in 5 to 7 seconds, most loaded freighters in 9 to 20.
 - The autopilot turns around for braking in time. In a fight, a nimble ship gets behind a heavy one, and the chance of winning counts that.
 
 ## 2026-12-28 -- Several copies of the game at the same time
