@@ -246,7 +246,8 @@ A small release right after r3 (Chris, 2026-12-29). Both parts are being built n
 
 - [ ] **B-121** **An escape pod:** losing the ship is no longer the end of the game. Every ship has a pod. The player loses the ship, its equipment and
   the cargo, but not the money (Chris, 2026-12-29)
-- [ ] **The first part of B-130, tracking age:** everyone has an age, and the game shows it. It changes nothing else yet (Chris, 2026-12-29)
+- [x] **The first part of B-130, tracking age:** everyone has an age, and the game shows it. It changes nothing else yet (Chris, 2026-12-29).
+  [cs30](change-sets/cs30-age.md)
 
 **After the pod works:** ship insurance (Chris, 2026-12-29). It has no release yet.
 
@@ -391,7 +392,11 @@ Wanted, or only an idea. The label at the end says whose.
 
 | When | What |
 | --- | --- |
+<<<<<<< HEAD
 | 2026-12-29 | B-132, technology that changes, goes to r8. It spreads along trade routes and can be lost. B-134: what reversing age costs (Chris). New: B-135 and B-136, from the first draft of the technology tree. |
+=======
+| 2026-12-29 | Ticked: the first part of B-130, tracking age (cs30). Seen by Claude in test copies. |
+>>>>>>> d9470d58e (cs30: everybody has an age)
 | 2026-12-29 | r3.1 is a small release after r3: the escape pod (B-121) and the first part of B-130, tracking age. B-130 goes to r5 and B-131 to r8. B-132 is confirmed. New: old age (B-133) and reversing it (B-134) (Chris). |
 | 2026-12-29 | New, no release yet: people have an age (B-130), hibernation for long trips (B-131), and technology that changes over the years (B-132) (Chris). |
 | 2026-12-29 | B-040 to B-043: sockets inside the computer, places for sensors, real light, equal limits for pirates, and program changes in a fight (Chris). |

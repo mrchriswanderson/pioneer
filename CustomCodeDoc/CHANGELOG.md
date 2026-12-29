@@ -20,6 +20,14 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-29 -- Everybody has an age
+
+**Work item:** B-130, its first part
+**Status:** `LIVE-VERIFIED` in test copies, for r3.1
+
+- [cs30](change-sets/cs30-age.md): every person has a birth date, and time awake is counted apart from calendar time. The player starts at 25. The player's page, the crew list, the hiring
+  advert and the AI show the age. It changes nothing else. People in older saved games get an age that then stays.
+
 ## 2026-12-29 -- The game saves by itself
 
 **Work item:** B-118, B-119
