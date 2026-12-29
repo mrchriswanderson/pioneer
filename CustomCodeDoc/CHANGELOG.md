@@ -20,6 +20,13 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-29 -- Find my ship, on the system map
+
+**Work item:** B-171
+**Status:** `COMMITTED` on the branch `cs/38-find-my-ship`, for r3.1. Not yet seen in a running game
+
+- [cs38](change-sets/cs38-find-my-ship.md): a button and the key **H** center the system map on the player's ship, also in the flat atlas and when the map shows another star.
+
 ## 2026-12-29 -- What the AI asks about, in five steps
 
 **Work item:** B-165, B-166

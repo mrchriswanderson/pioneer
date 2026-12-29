@@ -268,6 +268,8 @@ A small release right after r3 (Chris, 2026-12-29). All parts are being built no
 - [ ] **The first part of B-130, tracking age:** everyone has an age, and the game shows it. It changes nothing else yet (Chris, 2026-12-29)
 - [ ] **B-160** **A distress call for a ship without fuel** (Chris, 2026-12-29). Today a ship that runs dry can call nobody. Change set cs33, being built. How it works is Claude's design,
   for Chris to judge: a station, a passing trader or a friendly band of pirates answers, and brings hydrogen for a price
+- [ ] **B-171** **Find my ship:** a button on the system map that centers on the ship (Chris, 2026-12-29: "Can we get a button to center on our ship, as I've lost my ship?"), and the key **H**
+  ([cs38](change-sets/cs38-find-my-ship.md)). Built, not yet seen in a running game
 
 **After the pod works:** ship insurance (Chris, 2026-12-29). It has no release yet.
 
@@ -545,6 +547,7 @@ Claude's proposal: the first after r4, the other two with the tracks and station
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | New in r3.1: B-171, a button that finds the ship on the system map (Chris). |
 | 2026-12-29 | B-174, things that float in space, goes to r4 with debris and lost cargo first (Chris). New, with no release yet: B-176, fines for dumping (Chris). |
 | 2026-12-29 | B-159, creatures and traces of other life, goes to r5. B-172: the sleeping grandfather, 50 light years of public maps, and the first finds. New, with no release yet: B-175, places between the stars (Chris). |
 | 2026-12-29 | Decided (Chris): honest ships say where they are, the active cloak comes in r5, every mark of a ping is real, and whose arrays you can link into (B-162, B-168 to B-170). New, with no release yet: B-173, a power limit for the ship, and B-174, things that float in space. |
