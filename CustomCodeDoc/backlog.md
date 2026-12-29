@@ -35,7 +35,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-146**.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-150**.
   B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -275,6 +275,8 @@ can think and react in real time, and can take the controls at any moment. What 
   - *Ion drive*: uses very little fuel and is hard to see, but too weak to lift off from a planet, and slow in a fight
   - **Open, for Chris:** can a station swap the type (Claude's suggestion), or does it belong to the ship?
 - [ ] **B-099** **Ghost ships:** a scan shows a ship that is not there. It needs the tracks of real sensors (B-041), and better sensors see through it (Claude)
+- [ ] **B-146** **Exact orbits:** the player or the AI asks for a height and an angle, such as 400 km over the poles. Today scripts can choose only low, medium or high.
+  The autopilot's own code takes any height, but no angle. In the backlog by Chris's yes (2026-12-29); r4 is Claude's proposal. Satellites (B-147) need it
 - [ ] **B-138** **One strange star**, the first research scene: discoveries feed the tree. You study a star that does not fit, your AI offers explanations, you test one, and
   stations want the data (Chris, 2026-12-29). The rest of research comes from r5 (B-137, [draft](2026-12-29-technology-tree.md) sec. 10.6)
 
@@ -405,10 +407,21 @@ fly missions too. The details, the order and the releases named in the [draft](2
   the same kind of entry with a model behind it (Chris)
 - [ ] **B-144** **The game AI decides their turning points,** through the connection of the storybook agent (B-070). Without it the rules decide (sec. 5 there) (Claude, after Chris's question how an outside AI fits in)
 
+**Building in space** (Chris, 2026-12-29: "back log Satellites and other items for space. Even us building a space station for science or for military"). It fits the four tracks
+above: what you build could count for its track (B-140). **Chris has not chosen a release.** Claude's proposal: not before new stations (B-142), which the
+[draft](2026-12-29-tracks-and-captains.md) puts in r6.
+
+- [ ] **B-147** **Satellites:** buy or build one, and place it in an orbit (B-146) (Chris). Possible uses, from Claude: mapping, communication, science, and watching others.
+  **To check first:** can the game add a satellite during play, and keep it in a saved game? For stations it cannot (B-142)
+- [ ] **B-148** **Build a space station of your own**, for science or for the military (Chris). It needs the same change in C++ as B-142, because scripts cannot add a station during
+  play and a saved game would not keep it ([draft](2026-12-29-tracks-and-captains.md) sec. 1.2)
+- [ ] **B-149** **Other things to build in space**, an open idea (Chris). Examples from Claude: probes, telescopes, fuel depots, navigation beacons. Each gets a number of its own when Chris picks it
+
 ## History
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | New: exact orbits (B-146, proposed for r4), and building in space, with no release yet: satellites (B-147), a station of your own (B-148) and other things (B-149) (Chris). |
 | 2026-12-29 | New in r4: B-145, a program library outside the saved game (Chris). |
 | 2026-12-29 | B-138, one strange star, goes to r4, and the rest of research (B-137) to r5 (Chris). |
 | 2026-12-29 | New, no release yet: four tracks that build up the universe, and NPC captains with careers, B-140 to B-144 (Chris). |
