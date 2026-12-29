@@ -22,7 +22,7 @@ UPSTREAM_URL="https://github.com/pioneerspacesim/pioneer.git"
 UPSTREAM_BRANCH="master"
 
 # The release that is being built. The game shows it on the screen, with the commit. At a release tag it shows the tag.
-FORK_RELEASE="r3-dev"
+FORK_RELEASE="r3.1-dev"
 
 # The upstream commit this fork started from, and the one master carries now.
 UPSTREAM_START="5aa96504b9c53cd2d27684506f6bbc3e896ef10c"

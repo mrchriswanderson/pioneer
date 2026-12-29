@@ -76,9 +76,9 @@ earn money by losing ships.
 ## 5. Tests (2026-12-29, hidden test copies)
 
 `escape-pod.sh` plays six games: a lost fight with cargo, a crew member and missions on board, the game that was saved in the pod, a saved game without the pod's property, a system without a
-station, a fall on Mars, and combat practice. Each time it checks the ship, the station, the money, the missions and the Log Book. All six pass. The windows were checked in pictures.
+station, a fall on Mars, and combat practice. Each time it checks the ship, the station, the money, the missions and the Log Book. All six pass, and a real saved game from the r3 test version gets its pod too. The windows were checked in pictures.
 
-**Not tested:** a full station, a very heavy or airless world as the only choice, a loss in the moment of a jump, a real saved game from r3, and a flight with an AI connected.
+**Not tested:** a full station, a very heavy or airless world as the only choice, a loss in the moment of a jump, and a flight with an AI connected.
 
 ## 6. Later
 
