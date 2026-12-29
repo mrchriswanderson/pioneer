@@ -18,7 +18,7 @@ run does not say that the game looks right.
 CustomCodeBuildScripts/test-mac.sh
 ```
 
-Expected at the end: `Total: 0 FAIL, 6 PASS`. The tests take about a minute; the first build takes a few minutes. For one test,
+Expected at the end: `Total: 0 FAIL, 8 PASS`. The tests take about two minutes; the first build takes a few minutes. For one test,
 name it: `CustomCodeBuildScripts/test-mac.sh --no-build renderer`.
 
 | Test | Checks | Limit |
@@ -29,6 +29,7 @@ name it: `CustomCodeBuildScripts/test-mac.sh --no-build renderer`.
 | `fork` | Our changes to upstream's files are all there: `verify-fork.sh` | 30 s |
 | `quit-in-jump` | The game quits in the middle of a jump to another star, without an error | 90 s |
 | `autosave` | The game saves at docking, on the way and at the end when nobody chose, and saves nothing when autosave is off | 90 s |
+| `mining` | The starter ship with a mining cannon mines a ton on an asteroid without damage, and stops above the ground. A planet and an asteroid with a station are refused | 180 s |
 | `lua-names` | Our game scripts use no name that nothing defines. The game would close at that line | 60 s |
 
 - **A test that hangs is stopped at its limit and fails.** So is everything it started.
@@ -63,6 +64,7 @@ Tried on 2026-12-25 with stand-ins:
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | `mining`. |
 | 2026-12-29 | `autosave`. |
 | 2026-12-28 | `quit-in-jump`, and `game` checks the log of the game before. |
 | 2026-12-26 | `lua-names`. |

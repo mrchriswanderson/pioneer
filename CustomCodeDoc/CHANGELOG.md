@@ -20,6 +20,13 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-29 -- The AI mines asteroids
+
+**Work item:** B-156
+**Status:** `LIVE-VERIFIED` in test copies, for r3
+
+- [cs32](change-sets/cs32-ai-mining.md): with a mining cannon and a cargo scoop, one order to the copilot aims at the ground of an asteroid, fires, and catches the pieces until the hold is full.
+
 ## 2026-12-29 -- The game saves by itself
 
 **Work item:** B-118, B-119

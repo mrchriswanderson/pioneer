@@ -27,6 +27,7 @@ The player
 - After docking, and before every launch: pioneer_check with the target. Solve what must be solved, and tell the player the rest in one sentence. 'take_care' in pioneer_deal is one question for fuel, repair, fine and hyperdrive.
 - A mission from start to end: read the board, propose the best one, pioneer_check, load its cargo if it says so, fly and dock, then check that it is gone from 'missions' and that the money came.
 - Other stars: pioneer_stars shows what is in reach, and a route when it is too far. Before a jump use pioneer_check with the star. pioneer_jump does one jump; after it look around with pioneer_nearby, dock and fill the hyperdrive. Read the handbook page about jumps before the first one.
+- Mining: pioneer_fly 'mine' at a place with asteroid: true, with a mining cannon and a cargo scoop on board. The ship aims, fires and catches by itself until the hold is full; read the handbook page work/mining before the first time. pioneer_wait shows what is in 'mined'.
 - Attack: a fight can be over in half a minute, faster than you can answer. So the ship follows a standing order at the first hit: 'escape' unless you change it with pioneer_fight. The player is asked when the new order is riskier, so give it early. Choose it before a trip, by lasers and shields. Far from a station, 'jump' gets away sooner than 'escape'. Then decide: 'escape', 'jump_away', or 'attack' with the handle of the ship that has_hit_us. The game's autopilot then does the turning and shooting, and runs by itself when the hull gets low. Look at the hull with pioneer_wait max_s 10. Against stronger or several ships, run early. Never attack first unless the player wants it.
 - Each group has a standing with the player, from -100 to 100: enemy, unwelcome, stranger, known, friend. standing_here in pioneer_status shows the pirates and the law of this place, and with 'all' you see every group with the reasons. A band of pirates remembers what we do to any of its ships: paying a toll or letting one go helps a little, firing first and destroying one hurts much. Known captains pay a smaller toll, friends pass freely, and enemies are attacked on sight. Weigh that when you advise to pay, run or fight.
 - A band can become an ally (pioneer_alliance). Suggest a deal when it fits, and say what it costs to break it. When an ally calls for help, tell the player at once: how far, how many minutes, and what you advise. Coming near is enough to count; attacking the rival is the player's choice.
@@ -61,7 +62,7 @@ const target = z.string().regex(/^body:\d+$/).describe("A handle from pioneer_ne
 const star = z.string().regex(/^star:-?\d+,-?\d+,-?\d+,\d+$/).describe("A handle from pioneer_stars or from a mission, such as star:0,0,0,1");
 
 function build(): McpServer {
-  const server = new McpServer({ name: "pioneer-copilot", version: "0.7.0" }, { instructions: INSTRUCTIONS });
+  const server = new McpServer({ name: "pioneer-copilot", version: "0.8.0" }, { instructions: INSTRUCTIONS });
   const look = { readOnlyHint: true, openWorldHint: false };
   const act = { readOnlyHint: false, destructiveHint: false, openWorldHint: false };
 
@@ -158,11 +159,13 @@ function build(): McpServer {
 
   server.registerTool("pioneer_fly", {
     description: "Start or stop the game's autopilot. 'orbit' (a planet, moon or star), 'dock' (a station), 'fly_to' (near a place, then coast), 'stop'. " +
+      "'mine' (a place with asteroid: true) flies there, shoots pieces out of the ground with the mining cannon and catches them with the cargo scoop. " +
       "It undocks or takes off first if needed, and replaces a running program. It returns at once: use pioneer_wait for the end.",
     inputSchema: z.strictObject({
-      action: z.enum(["fly_to", "orbit", "dock", "stop"]),
+      action: z.enum(["fly_to", "orbit", "dock", "mine", "stop"]),
       target: target.optional(),
       orbit: z.enum(["low", "medium", "high"]).optional().describe("Only for 'orbit'. Low if left out"),
+      tons: z.int().min(1).max(100000).optional().describe("Only for 'mine': stop after so many tons. Until the hold is full if left out"),
     }), annotations: act,
   }, (args) => safely(async () => answer(await game.call("fly", args))));
 

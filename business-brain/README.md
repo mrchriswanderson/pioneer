@@ -35,6 +35,7 @@ an unofficial project of this fork. The Pioneer developers have no part in it.
 | [work/ship-care.md](work/ship-care.md) | Fuel, repairs, hyperdrive service, crew, and why there is no insurance | At a station |
 | [work/money-and-missions.md](work/money-and-missions.md) | Jobs, reputation, trade | Before choosing a job |
 | [work/law-and-danger.md](work/law-and-danger.md) | Crimes, fines, pirates, fights | Before carrying cargo or shooting |
+| [work/mining.md](work/mining.md) | What the ship needs, which asteroid, what comes out, when to stop | Before the first mining |
 | [work/star-jumps.md](work/star-jumps.md) | Range, fuel stops, arriving, and the jump as an escape | Before the first jump |
 | [world/history.md](world/history.md) | From the first satellite to the year 3226 | For the story |
 | [world/factions-and-places.md](world/factions-and-places.md) | Who rules where, and what the first ports are like | For the story, and on arrival |

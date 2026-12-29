@@ -25,6 +25,7 @@ local ui = require 'pigui'
 local Practice = require 'modules.AIBridge.Practice'
 local Scan = require 'modules.AIBridge.Scan'
 local Memory = require 'modules.AIBridge.Memory' -- cs19
+local Mining = require 'modules.AIBridge.Mining' -- cs32
 local LogBook = require 'modules.LogBook.LogBook' -- cs19
 local Stars = require 'modules.AIBridge.Stars' -- cs10
 local Serializer = require 'Serializer'
@@ -158,7 +159,7 @@ end
 
 local function programInfo(p)
 	if not p then return nil end
-	return { action = p.action, orbit = p.orbit, target = p.targetInfo, state = p.state, reason = p.reason,
+	return { action = p.action, orbit = p.orbit, target = p.targetInfo, state = p.state, reason = p.reason, mined = p.mined, now = p.step, -- cs32
 		measured = p.measured or p.target and p.target:exists() and { distance_km = km(Game.player:DistanceTo(p.target)), relative_speed_m_s = round(Game.player:GetVelocityRelTo(p.target):length()) } or nil }
 end
 
@@ -250,7 +251,7 @@ local function nearby(a)
 		local kind = kindOf(b)
 		if (not want or b.label:lower():find(want, 1, true)) and (not a.kind or kind == a.kind) then
 			local parent = b:GetSystemBody() and b:GetSystemBody().parent
-			found[#found + 1] = { handle = handleOf(b), name = b.label, kind = kind, d = P:DistanceTo(b), at = parent and parent.name or nil }
+			found[#found + 1] = { handle = handleOf(b), name = b.label, kind = kind, asteroid = Mining.isAsteroid(b) or nil, d = P:DistanceTo(b), at = parent and parent.name or nil }
 		end
 	end
 	table.sort(found, function(x, y) return x.d < y.d end)
@@ -1017,6 +1018,7 @@ local function startAutopilot(p)
 	-- The control state comes first: setting it clears a running program.
 	P:SetFlightControlState('CONTROL_AUTOPILOT')
 	if p.action == 'dock' then P:AIDockWith(p.target)
+	elseif p.action == 'mine' then Mining.start(p) -- cs32
 	elseif p.action == 'orbit' then P[orbitCall[p.orbit]](P, p.target)
 	else P:AIFlyTo(p.target) end
 end
@@ -1198,18 +1200,27 @@ local function updateProgram()
 		if p.accel then Game.SetTimeAcceleration(p.accel) end
 		return
 	end
+	if p.action == 'mine' then -- cs32
+		local state, reason = Mining.update(p)
+		if state then
+			finish(state, reason)
+			return Mining.hover()
+		end
+	end
 	p.frames = p.frames + 1
 	if p.action == 'dock' and P:GetDockedWith() == p.target then return finish('reached', 'docked') end
 	if flight == 'DOCKING' then return end
 	if p.done and p.done ~= 'NONE' then return finish('failed', errors[p.done] or p.done) end
-	if p.done then
+	if p.done and p.action ~= 'mine' then
 		-- a docking bay takes the ship a moment after the autopilot lets go
 		p.doneAt = p.doneAt or Game.time
 		if p.action == 'dock' and Game.time - p.doneAt < 10 then return end
 		local ok, yes, no = checkGoal(p)
 		return finish(ok and 'reached' or 'ended', ok and yes or no)
 	end
-	if p.frames > 5 and not P:GetCurrentAICommand() and not Game.paused then
+	-- a command of the mining may have ended in this very frame, and its event comes in the next one
+	p.idle = not P:GetCurrentAICommand() and not Game.paused and (p.idle or 0) + 1 or 0
+	if p.frames > 5 and p.idle > (p.action == 'mine' and 10 or 0) then
 		finish('stopped', 'the autopilot was switched off in the game')
 	end
 end
@@ -1217,8 +1228,10 @@ end
 local function stopProgram(reason)
 	if not S.program then return false end
 	if S.program.state == 'charging' then Game.player:AbortHyperjump() end
+	local mining = S.program.action == 'mine'
 	finish('stopped', reason)
 	local flight = Game.player:GetFlightState()
+	if mining and flight == 'FLYING' then return Mining.hover() end -- cs32
 	if flight == 'FLYING' or flight == 'UNDOCKING' then
 		-- "set speed" holds the ship's speed, so near a planet it does not simply fall
 		Game.player:SetFlightControlState('CONTROL_FIXSPEED')
@@ -1711,7 +1724,7 @@ local commands = {
 
 	fight = { args = { action = 'string', target = 'string', run_below_hull = 'number', if_attacked = 'string', mask = 'string' }, run = fight },
 
-	fly = { args = { action = 'string', target = 'string', orbit = 'string' }, run = function(a)
+	fly = { args = { action = 'string', target = 'string', orbit = 'string', tons = 'number' }, run = function(a)
 		local P = Game.player
 		if a.action == 'stop' then
 			if Game.InHyperspace() then error('the ship is in hyperspace. It cannot stop there. Nothing was done.', 0) end
@@ -1719,7 +1732,7 @@ local commands = {
 			return { stopped = stopped, note = stopped and 'the ship holds its speed' or 'no program of yours was running' }
 		end
 		mayFly()
-		if a.action ~= 'fly_to' and a.action ~= 'orbit' and a.action ~= 'dock' then error('unknown action. Nothing was done.', 0) end
+		if a.action ~= 'fly_to' and a.action ~= 'orbit' and a.action ~= 'dock' and a.action ~= 'mine' then error('unknown action. Nothing was done.', 0) end
 		if not a.target then error('a target is needed. Nothing was done.', 0) end
 		local b = findBody(a.target)
 		local info = brief(b)
@@ -1727,10 +1740,15 @@ local commands = {
 		if a.action == 'dock' and not station then error(info.name .. ' is not a station. Nothing was done.', 0) end
 		if a.action == 'orbit' and station then error(info.name .. ' is a station: dock there, or orbit its planet. Nothing was done.', 0) end
 		if a.action == 'dock' and P:GetDockedWith() == b then error('the ship is already docked there. Nothing was done.', 0) end
+		if a.action == 'mine' then -- cs32
+			if Practice.active then error('not in a practice game. Nothing was done.', 0) end
+			local why = Mining.why(b)
+			if why then error(why .. '. Nothing was done.', 0) end
+		end
 		local state, replaced = readyToGo()
 		local orbit = a.action == 'orbit' and (a.orbit or 'low') or nil
-		local label = ({ fly_to = 'Flight to ', dock = 'Docking at ', orbit = 'Orbit around ' })[a.action] .. info.name
-		local p = { action = a.action, orbit = orbit, target = b, targetInfo = info, label = label, state = 'leaving' }
+		local label = ({ fly_to = 'Flight to ', dock = 'Docking at ', orbit = 'Orbit around ', mine = 'Mining on ' })[a.action] .. info.name
+		local p = { action = a.action, orbit = orbit, target = b, targetInfo = info, label = label, state = 'leaving', tons = a.tons }
 		P:SetNavTarget(b)
 		-- The autopilot comes before the undocking. Without a running program the game takes the pilot for a human,
 		-- and leaves the ship inside the station for them to fly out.
@@ -2049,7 +2067,11 @@ Event.Register('onShipHit', function(ship, by)
 	S.hullTold = hull
 	event('the ship was hit' .. (by and by.label and (' by ' .. by.label) or '') .. string.format(', hull %d%%', round(hull)), true)
 end)
-playerEvent('onShipCollided', function(o) return 'the ship bumped into ' .. (o and o.label or 'something') end, true)
+Event.Register('onShipCollided', function(ship, o)
+	if not S or not ship:IsPlayer() then return end
+	if S.program and S.program.action == 'mine' and o and o:isa('CargoBody') then return end -- cs32: that is how a piece is caught
+	event('the ship bumped into ' .. (o and o.label or 'something'), true)
+end)
 playerEvent('onEnterSystem', function() Stars.forget(); return 'arrived in ' .. Game.system.name end)
 playerEvent('onLeaveSystem', function()
 	if S.offer then S.offer = nil; chatLine('note', 'The question is gone, because the ship has left the system') end
@@ -2080,6 +2102,11 @@ Event.Register('onGameEnd', function()
 	S = nil
 	for _, w in ipairs(waits) do refuse(w.id, 'The flight has ended: the player left the game, or loads another one.') end
 	waits = {}
+end)
+
+-- cs32
+Event.Register('onShipScoopCargo', function(ship, success, goods)
+	if S and S.program and S.program.action == 'mine' and ship:IsPlayer() then Mining.scooped(S.program, success, goods) end
 end)
 
 -- FORK: cs07
