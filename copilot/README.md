@@ -3,7 +3,7 @@
 An AI copilot for the space game Pioneer. You talk to it in a window on the game screen. It plans, and the game's own
 autopilot flies. You can take the controls back at any moment.
 
-**Status:** version 0.7.0, still a first version. A real AI has flown a ship to Los Angeles with it, and docked. An unofficial tool of this fork, written with AI. It is not made or
+**Status:** version 0.8.0, still a first version. A real AI has flown a ship to Los Angeles with it, and docked. An unofficial tool of this fork, written with AI. It is not made or
 supported by the Pioneer developers. License: [GPL-3.0](LICENSE), like the game.
 
 | | |

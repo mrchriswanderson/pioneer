@@ -1,6 +1,6 @@
 {
   "name": "pioneer-copilot",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "private": true,
   "description": "An AI copilot for the space game Pioneer, over MCP",
   "license": "GPL-3.0-only",
