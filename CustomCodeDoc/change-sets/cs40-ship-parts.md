@@ -13,7 +13,7 @@ metadata:
 | --- | --- |
 | **Change set** | cs40 |
 | **Work item** | B-180 |
-| **Status** | `COMMITTED`. Tested without the game. Not yet tried in the game, nor with a real AI |
+| **Status** | `LIVE-VERIFIED` in a hidden game on 2026-12-29. Not yet tried with a real AI |
 | **Touches** | No file of upstream. Ours: `data/modules/AIBridge/Parts.lua` (new), `data/modules/AIBridge/AIBridge.lua`, `copilot/src/server.ts`, `business-brain/` |
 | **Related** | [cs36](cs36-full-autonomy.md), what the AI asks about |
 
@@ -59,10 +59,20 @@ cabin, a cargo that is still to be loaded, and a place with thick air. Any other
 sells and swaps after a Yes, and changes nothing after a No. It also covers a ship that the player changed before the Yes, full autonomy, all refusals above but the cargo hold and the rack, and a new part that does not go in, in two ways.
 With six mistakes put into the code on purpose, it failed each time.
 
-**Not tested:** the running game, the shop's screen after a deal, a real AI, ships other than the Coronatrix, and most of the checks for missions.
+**In the game,** on 2026-12-29: the packed app in a hidden window at Cydonia, with the orders sent through the copilot's own server.
+
+- The prices of all parts, installed and on sale, are those of the real shop.
+- A laser was swapped for a mining cannon after a Yes, with the right money and stock. A No changed nothing.
+- The open shop had the new part in its list, and the player's own sale and purchase there still worked.
+- When the new part did not go in, the old one was back and no money was spent.
+- Full autonomy, the limit of **AI spends**, a rack with a missile, a full cargo rack, and a save and a load.
+- Parts were swapped on the Coronatrix, Xylophis, Pumpkinseed, Natrix, Varada and DSMiner.
+
+**Not tested:** a real AI, the look of the screen, and most of the checks for missions.
 
 ## History
 
 | When | What |
 | --- | --- |
 | 2026-12-29 | First version (Chris). |
+| 2026-12-29 | Tried in the game. |
