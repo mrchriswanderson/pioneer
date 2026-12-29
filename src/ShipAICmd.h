@@ -200,6 +200,10 @@ private:
 
 	GunStats GetGunStats();
 
+	// FORK: cs16 -- CustomCodeDoc/change-sets/cs16-ship-turning.md
+	// Thrust in the ship's own frame that makes use of who turns faster. False: neither does by much, or this pilot knows no tactics
+	bool UseTurning(const vector3d &targpos, const vector3d &targvel, vector3d &thrust) const;
+
 	GunManager *m_guns;
 	Ship *m_target;
 	double m_leadTime, m_evadeTime, m_closeTime;

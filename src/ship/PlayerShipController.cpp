@@ -102,7 +102,9 @@ struct PlayerShipController::Util {
 		// just take the smallest, thiese can be different if the user pokes the joystick
 		double thrustPower = std::min({ angPower.x, angPower.y, angPower.z });
 		if (want_rot > 0.00001) {
-			auto max_accel = c.m_ship->GetShipType()->angThrust / c.m_ship->GetAngularInertia() * thrustPower;
+			// FORK: cs16 -- CustomCodeDoc/change-sets/cs16-ship-turning.md
+			const vector3d axis = (ship_dir.Cross(dir) * c.m_ship->GetOrient()).NormalizedSafe();
+			auto max_accel = c.m_ship->GetPropulsion()->GetTurnAccel(axis) * thrustPower;
 			auto good_speed = sqrt(2 * max_accel * want_rot) * 0.95;
 			auto frame_speed = want_rot / timeStep;
 			auto tot_speed = std::min(good_speed, frame_speed / 2);
