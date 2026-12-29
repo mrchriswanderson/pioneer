@@ -20,6 +20,15 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-28 -- The copilot uses ECM against missiles
+
+**Work item:** B-106
+**Status:** `LIVE-VERIFIED` in test copies. **Not in r2 as it was published**
+
+- [cs03](change-sets/cs03-ai-bridge.md): the script compared the alert with words that the game never answers, so the ECM was never used. It now looks at the missiles themselves.
+- For the same reason the status always listed the ships nearby, and fast time could come back while a ship was shooting, when the AI did not answer.
+- The test `lua-names` checks these words from now on.
+
 ## 2026-12-28 -- r2 is published
 
 **Work item:** B-012, B-027, B-028
