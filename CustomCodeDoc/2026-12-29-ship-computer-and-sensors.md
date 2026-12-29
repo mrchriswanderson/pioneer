@@ -1,6 +1,6 @@
 ---
 name: 2026-12-29-ship-computer-and-sensors
-description: The one draft design for r4 -- sensors, ports, CPU and memory as a chain, programs in Lua shut in a closed room, the program library, the manual for AI agents, the order of work, and a sensor array of drones for the time after r4. Read it before any work on B-040, B-041, B-042, B-043, B-145, B-150 or B-161.
+description: The one draft design for r4 -- sensors, ports, CPU and memory as a chain, programs in Lua shut in a closed room, the program library, the manual for AI agents, the order of work, and a sensor array of drones for the time after r4. Read it before any work on B-040, B-041, B-042, B-043, B-145, B-150 or B-162.
 metadata:
   status: draft -- the main choices are made (Chris, 2026-12-29); part of relic matter and the sensor array (sec. 11) are open
   owner: Chris
@@ -9,7 +9,7 @@ metadata:
 
 # The ship computer and its sensors
 
-**What this is.** The design for r4 of the [backlog](backlog.md): B-040, B-041, B-042, B-043, B-145 and B-150 in one document, and a first design for the sensor array after it (B-161, sec. 11). It replaces the
+**What this is.** The design for r4 of the [backlog](backlog.md): B-040, B-041, B-042, B-043, B-145 and B-150 in one document, and a first design for the sensor array after it (B-162, sec. 11). It replaces the
 [design of 2026-12-26](2026-12-26-ship-computer-design.md). The [sensor concept](2026-12-26-sensors-and-ship-computer.md), "the concept" here, stays the place
 for physics, the list of sensors and relic matter. **What this is not:** code. Everything marked **(Proposed)** is Claude's and can change.
 
