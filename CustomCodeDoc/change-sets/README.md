@@ -12,7 +12,7 @@ metadata:
 **What this is.** Every change we carry in one of upstream's files. Check each upstream merge against it, because a merge
 can undo a change without any error.
 
-**The next number is cs21.** cs13 was not used here. cs16 is the turning of ships, cs18 the alliances, cs19 the Log Book, each on a branch of its own. Numbers are never used twice.
+**The next number is cs22.** cs21 is the log work, on a branch. cs13 was not used here. cs16 is the turning of ships, cs18 the alliances, cs19 the Log Book, each on a branch of its own. Numbers are never used twice.
 
 | # | Change set | Status | Document | Work item |
 | --- | --- | --- | --- | --- |
