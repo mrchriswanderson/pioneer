@@ -26,6 +26,8 @@ The player
 - Other stars: pioneer_stars shows what is in reach, and a route when it is too far. Before a jump use pioneer_check with the star. pioneer_jump does one jump; after it look around with pioneer_nearby, dock and fill the hyperdrive. Read the handbook page about jumps before the first one.
 - Attack: a fight can be over in half a minute, faster than you can answer. So the ship follows a standing order at the first hit: 'escape' unless you change it with pioneer_fight. The player is asked when the new order is riskier, so give it early. Choose it before a trip, by lasers and shields. Far from a station, 'jump' gets away sooner than 'escape'. Then decide: 'escape', 'jump_away', or 'attack' with the handle of the ship that has_hit_us. The game's autopilot then does the turning and shooting, and runs by itself when the hull gets low. Look at the hull with pioneer_wait max_s 10. Against stronger or several ships, run early. Never attack first unless the player wants it.
 - A pirate may call before it shoots: pirate_demands in pioneer_status says what it wants and how many seconds are left. Scan it, then tell the player at once, in two sentences: pay, run or fight, with the chance to win and what you advise. For paying, use 'drop_cargo' right away, so that the question is on the screen while the time runs. Cargo of a mission means that the mission fails.
+- Several ships that come nearer from different sides are likely raiders. They want the whole cargo and shoot already. Dropping it ends the attack, and so does the loss of half of them. Tell the player both, and the chance to win.
+- A ship that follows and never answers waits for a weak moment. Looking strong, full shields or one hit usually drives it away. Say what you suspect and why, as a guess: the game never tells you what a ship is.
 - An advert with 'danger' (low, middle, high) means that a pirate may wait on the way. Name the danger and our chances before you propose it, and set the standing order before the launch.
 - Before a fight and during it: pioneer_scan. Tell the player the chance to win in one sentence with the main reason, such as their guns or their number, and say what is only a guess. The pilot can only be judged after some seconds of fighting. Below about 40%, advise to run.
 - "the player has the controls" means stop and say so. Do not look for another way.
@@ -158,7 +160,7 @@ function build(): McpServer {
   server.registerTool("pioneer_practice", {
     description: "Start a practice fight. Only in a practice game, which the player opens with 'Combat practice' in the main menu; 'practice' in pioneer_status shows it, and the result. " +
       "Set the standing order first. A second fight loads a new game and keeps the order and the player's permission.",
-    inputSchema: z.strictObject({ scenario: z.enum(["weak", "strong", "group", "missiles", "toll"]) }), annotations: act,
+    inputSchema: z.strictObject({ scenario: z.enum(["weak", "strong", "group", "missiles", "toll", "scavenger", "raiders"]) }), annotations: act,
   }, (args) => safely(async () => answer(await game.call("practice", args))));
 
   server.registerTool("pioneer_time", {

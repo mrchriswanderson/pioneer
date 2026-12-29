@@ -3,8 +3,8 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/verify-fork.sh
-# Version: 1.5.0
-# Changed: 2026-12-26 10:09:41 AM PST
+# Version: 1.6.0
+# Changed: 2026-12-28 04:10:00 PM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   Is this fork still in order? Run it before every hand-off and during every upstream merge.
@@ -151,6 +151,9 @@ check_guards() {
   g "cs08 every maker of ships gives it a pilot" 1 'M.assign(ship, template and template.role' data/modules/CombatPilots/CombatPilots.lua
   g "cs09 a beam without its ship does not crash" 1 'm_parent ? static_cast<ModelBody \*>(m_parent)->GetGeom() : nullptr' src/Beam.cpp
   g "cs11 a waiting pirate may be a toll taker" 1 'and not TollTakers.meets(p) then' data/modules/Pirates.lua
+  g "cs12 a waiting pirate may be of a type" 1 'and not PirateTypes.meets(p) and not' data/modules/Pirates.lua
+  g "cs12 a pirate of a type decides by itself when it is hit" 1 'and not PirateTypes.has(ship) then' data/modules/Pirates.lua
+  g "cs12 markers in Pirates.lua" 3 'FORK: cs12' data/modules/Pirates.lua
   g "cs11 markers in Pirates.lua" 2 'FORK: cs11' data/modules/Pirates.lua
   g "cs03 its folder is compiled" 1 '^	src/aibridge$' CMakeLists.txt
 }
@@ -194,4 +197,5 @@ echo "Total: $FAILS FAIL, $WARNS WARN"
 # 2026-12-26 - 1.3.0: Guards for cs07.
 # 2026-12-26 - 1.4.0: Guards for cs08 and cs09.
 # 2026-12-26 - 1.5.0: Guards for cs11.
+# 2026-12-28 - 1.6.0: Guards for cs12.
 #-------------------------------------------------------------------------------------/

@@ -29,6 +29,7 @@ local Serializer = require 'Serializer'
 local StoryBridge = require 'modules.StoryMissions.Bridge' -- FORK: cs07
 local StoryMissions = require 'modules.StoryMissions.StoryMissions'
 local TollTakers = require 'modules.TollTakers.TollTakers' -- cs11
+local PirateTypes = require 'modules.PirateTypes.PirateTypes' -- cs12
 
 local QUIET_S = 20       -- after this long without a call the AI counts as idle
 local CLIENT_S = 120    -- after this long without a call another AI may take over
@@ -268,7 +269,11 @@ end
 
 -- What a toll taker wants now (cs11)
 local function demand()
-	local d = TollTakers.demand()
+	local d, all = TollTakers.demand(), PirateTypes.demand()
+	if all then -- raiders (cs12)
+		return { ship = shipHandle(all.ship), name = all.ship.label, ships = all.ships, wants = 'the whole cargo', wants_t = all.tons, distance_km = km(Game.player:DistanceTo(all.ship)),
+			choices = "they shoot already. pioneer_fight 'drop_cargo' drops everything, and they leave. They also leave when half of them are destroyed, or when we get 200 km away" }
+	end
 	if not d then return nil end
 	return { ship = shipHandle(d.ship), name = d.ship.label, wants_t = d.tons, goods = d.id, seconds_left = d.seconds_left, distance_km = km(Game.player:DistanceTo(d.ship)),
 		choices = "pioneer_fight 'drop_cargo' pays it, and the ship then leaves for good. 'escape', 'jump_away' or 'attack' mean no" }
@@ -1235,7 +1240,28 @@ local function ask(text, run)
 end
 
 -- Pays a toll taker. Cargo that the AI has bought by itself it may drop by itself, all other cargo is the player's
+local function dropAll(all)
+	local own, names, mission = true, {}, false
+	for i, g in ipairs(all.goods) do
+		names[i] = g.tons .. ' t of ' .. g.name
+		own = own and (purse.bought[g.id] or 0) >= g.tons
+		for _, m in pairs(Character.persistent.player.missions) do if m.cargotype and m.cargotype.name == g.id then mission = true end end
+	end
+	local function drop()
+		if not PirateTypes.demand() then error('the pirates do not want it any more', 0) end
+		for _, g in ipairs(PirateTypes.pay().goods) do if purse.bought[g.id] then purse.bought[g.id] = math.max(0, purse.bought[g.id] - g.tons) end end
+		return 'the cargo is out'
+	end
+	if Practice.active or own and not mission then
+		drop()
+		return { dropped_t = all.tons, goods = 'everything' }
+	end
+	return ask('Drop the whole cargo for the pirates: ' .. table.concat(names, ', ') .. (mission and '. Some of it belongs to a mission, which then fails' or ''), drop)
+end
+
 local function dropCargo()
+	local all = PirateTypes.demand() -- cs12
+	if all then return dropAll(all) end
 	local d = TollTakers.demand()
 	if not d then error('nobody demands cargo now. Nothing was done.', 0) end
 	local mission
@@ -1703,6 +1729,17 @@ local function draw()
 				if Game.player:GetFlightState() == 'FLYING' and ui.button('Drop it', Vector2(0, 0)) then
 					TollTakers.pay(); S.offer = nil
 					event('the player dropped the cargo that the pirate wanted', true)
+				end
+			end
+			local all = PirateTypes.demand() -- cs12
+			if all then
+				ui.separator()
+				ui.pushTextWrapPos(0.0)
+				ui.textColored(colors.alertRed or colors.alertYellow, string.format('%s wants your whole cargo, %d t', all.ship.label, all.tons))
+				ui.popTextWrapPos()
+				if Game.player:GetFlightState() == 'FLYING' and ui.button('Drop everything', Vector2(0, 0)) then
+					PirateTypes.pay(); S.offer = nil
+					event('the player dropped the whole cargo for the pirates', true)
 				end
 			end
 			Practice.draw()

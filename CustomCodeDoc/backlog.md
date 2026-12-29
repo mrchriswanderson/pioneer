@@ -161,7 +161,7 @@ program cannot reach files, the network or the rest of the game. The test flight
 
 - [ ] **B-077** **Technology that deceives a scan** (B-076): the first mask, with which a ship looks stronger or weaker than it is. Deceiving is fair
   play, and better technology sees through it, so both sides keep improving
-- [ ] **B-078** **Types of pirates**, which differ in more than their ships: the scavenger and the raider, after the toll taker of r2 (B-089)
+- [x] **B-078** **Types of pirates**, which differ in more than their ships: the scavenger and the raider, after the toll taker of r2 (B-089) ([cs12](change-sets/cs12-pirate-types.md))
 - [ ] **B-079** **Alliances and making friends**, also with pirates: each group has its own opinion of you, and a friend can become an ally
 
 ## 5. After r3: wanted or planned
@@ -277,6 +277,7 @@ Pioneer is a game for one player. Its wiki says that ["actual multiplayer won't 
 
 | When | What |
 | --- | --- |
+| 2026-12-28 | B-078, the scavenger and the raider. Ticked: seen by Claude in test copies. |
 | 2026-12-26 | B-089, the toll taker, and B-090, dangerous missions. Ticked: seen by Claude in test copies. |
 | 2026-12-26 | B-031, jumps to other stars, moved from r3 to r2 (Chris). Ticked: seen by Claude in test copies. |
 | 2026-12-26 | The toll taker (B-089) and dangerous missions (B-090) are in r2. The first mask, two types of pirates, and opinions with alliances (B-077 to B-079) are in r3 (Chris). |

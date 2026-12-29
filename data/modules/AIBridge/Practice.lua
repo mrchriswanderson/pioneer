@@ -19,6 +19,7 @@ local SystemPath = require 'SystemPath'
 local Timer = require 'Timer'
 local Commodities = require 'Commodities'
 local TollTakers = require 'modules.TollTakers.TollTakers' -- cs11
+local PirateTypes = require 'modules.PirateTypes.PirateTypes' -- cs12
 local ui = require 'pigui'
 
 local PILOT_THREAT = 45     -- how good the pilots are on average: CombatPilots.lua picks a level, and nobody is told before the end
@@ -40,7 +41,16 @@ local scenarios = {
 			'misc.autopilot', 'sensor.radar' } } } },
 	{ id = 'toll', name = 'A toll taker', about = 'The strong pirate, who asks for a part of your cargo before shooting', goods = { 'computers', 6 }, toll = true,
 		ships = { { 'coronatrix', { 'laser.pulsecannon_2mw', 'shield.basic_s1', 'shield.basic_s1', 'misc.autopilot', 'sensor.radar' } } } },
+	{ id = 'scavenger', name = 'A scavenger', about = 'A small ship that follows you and waits. Your hull is damaged, so you look weak', goods = { 'computers', 6 },
+		pirates = 'scavenger', km = 20, hull = 50, ships = { { 'pumpkinseed', { 'laser.pulsecannon_1mw', 'shield.basic_s1', 'misc.autopilot', 'sensor.radar' } } } },
+	{ id = 'raiders', name = 'Three raiders', about = 'Three small ships from several sides, who want all of your cargo', goods = { 'computers', 6 },
+		pirates = 'raider', km = 8, ships = { { 'pumpkinseed', LIGHT }, { 'pumpkinseed', LIGHT }, { 'pumpkinseed', LIGHT } } },
 }
+local function names()
+	local out = {}
+	for i, s in ipairs(scenarios) do out[i] = s.id end
+	return table.concat(out, ', ')
+end
 
 -- The player's ship: the one of a new game at Mars, plus ECM and a target scanner
 local PLAYER = { 'misc.autopilot', 'laser.pulsecannon_1mw', 'shield.basic_s1', 'shield.basic_s1', 'sensor.radar',
@@ -85,16 +95,18 @@ local function begin(s)
 	local P = Game.player
 	fresh = false
 	Game.SetTimeAcceleration('1x')
-	round = { scenario = s, started = Game.time, enemies = {}, left = #s.ships, pilot = CombatPilots.pick(PILOT_THREAT) }
+	round = { scenario = s, started = Game.time, enemies = {}, left = #s.ships, pilot = s.pirates and PirateTypes.types[s.pirates].skill or CombatPilots.pick(PILOT_THREAT) }
+	local km = s.km or START_KM
+	if s.hull then P:SetHullPercent(s.hull) end
 	if s.goods then P:GetComponent('CargoManager'):AddCommodity(Commodities[s.goods[1]], s.goods[2]) end
 	for _, ship in ipairs(s.ships) do
-		local e = Space.SpawnShipNear(ship[1], P, START_KM, START_KM)
+		local e = Space.SpawnShipNear(ship[1], P, km, km)
 		e:SetLabel('PIRATE ' .. (#round.enemies + 1))
 		install(e, ship[2])
 		CombatPilots.assign(e, round.pilot)
 		round.enemies[#round.enemies + 1] = e
 	end
-	M.note('Practice: ' .. s.name .. ', ' .. START_KM .. ' km away. They come when all shields are full')
+	M.note('Practice: ' .. s.name .. ', ' .. km .. ' km away. They come when all shields are full')
 	round.charging = true
 end
 
@@ -108,7 +120,8 @@ local function charge()
 	end
 	Game.SetTimeAcceleration('1x')
 	round.charging, round.started = nil, Game.time
-	for _, e in ipairs(round.enemies) do if not (round.scenario.toll and TollTakers.send(e)) then e:AIKill(P) end end
+	if round.scenario.pirates then PirateTypes.send(round.scenario.pirates, round.enemies)
+	else for _, e in ipairs(round.enemies) do if not (round.scenario.toll and TollTakers.send(e)) then e:AIKill(P) end end end
 	M.note('Practice: the fight begins', true)
 	local this = round
 	Timer:CallEvery(MISSILE_EVERY_S, function()
@@ -137,12 +150,12 @@ end
 -- Starts a fight. The first one begins at once, a later one in a new game, so that nothing is left of the one before.
 function M.start(id)
 	local s = find(id)
-	if not s then error("no such practice fight. There are 'weak', 'strong', 'group', 'missiles' and 'toll'. Nothing was done.", 0) end
+	if not s then error('no such practice fight. There are ' .. names() .. '. Nothing was done.', 0) end
 	if not M.active then error('this is not a practice game. The player starts one with Combat practice in the main menu. Nothing was done.', 0) end
 	if round then error('a practice fight is still running. Nothing was done.', 0) end
 	if fresh then
 		begin(s)
-		return { started = s.id, enemies = #s.ships, distance_km = START_KM }
+		return { started = s.id, enemies = #s.ships, distance_km = s.km or START_KM }
 	end
 	wanted = { scenario = s, carry = M.keep() }
 	Game.EndGame()
@@ -152,7 +165,7 @@ end
 function M.status()
 	if not M.active then return nil end
 	return { fight = round and { scenario = round.scenario.id, seconds = math.floor(Game.time - round.started), enemies_left = round.left } or nil,
-		last_result = M.results[#M.results], fights = 'weak, strong, group, missiles, toll' }
+		last_result = M.results[#M.results], fights = names() }
 end
 
 -- Called in every frame of a game
@@ -167,6 +180,13 @@ function M.update()
 	if round.left == 0 then return finish('won') end
 	if P:GetDockedWith() then return finish('escaped') end
 	if round.scenario.toll and TollTakers.hasPaid(round.enemies[1]) then return finish('paid') end
+	if round.scenario.pirates then
+		for _, e in ipairs(round.enemies) do
+			local how = PirateTypes.outcome(e)
+			-- 'driven off': they gave up or ran, and nobody had to be destroyed
+			if how then return finish(({ paid = 'paid', escaped = 'escaped', docked = 'escaped' })[how] or 'driven off') end
+		end
+	end
 	for _, e in ipairs(round.enemies) do
 		if e:exists() and P:DistanceTo(e) < AWAY_M then return end
 	end

@@ -13,6 +13,7 @@ local Event = require 'Event'
 local Game = require 'Game'
 local Lang = require 'Lang'
 local Serializer = require 'Serializer'
+local Space = require 'Space'
 local Timer = require 'Timer'
 
 local l = Lang.GetResource('module-tolltakers')
@@ -49,10 +50,20 @@ local function pickGoods()
 	return best
 end
 
-local function leave(ship)
-	local near = ship.frameBody
+-- Flies away from the player. The game's own "enter orbit" ends at once for a ship that is in orbit already, and then it would only
+-- drift beside the player. So the ship flies to the planet, moon or star that lies best on the other side.
+function M.leave(ship)
 	ship:CancelAI()
-	if near and not near:isa('SpaceStation') and ship:GetFlightState() == 'FLYING' then ship:AIEnterHighOrbit(near) end
+	if ship:GetFlightState() ~= 'FLYING' then return end
+	local toPlayer = Game.player:GetPositionRelTo(ship):normalized()
+	local best, away
+	for _, class in ipairs { 'Planet', 'Star' } do
+		for _, body in ipairs(Space.GetBodies(class)) do
+			local far = body ~= ship.frameBody and -toPlayer:dot(body:GetPositionRelTo(ship):normalized())
+			if far and (not away or far > away) then best, away = body, far end
+		end
+	end
+	if best then ship:AIFlyTo(best) end
 end
 
 -- Sends a pirate after the player, until the player docks
@@ -72,7 +83,7 @@ end
 local function gone(news)
 	local ship = S.toll.ship
 	S.toll = nil
-	if ship:exists() then leave(ship) end
+	if ship:exists() then M.leave(ship) end
 	if news then M.news(news) end
 end
 
@@ -124,6 +135,9 @@ function M.meets(ship)
 	return M.send(ship)
 end
 
+-- Is one on its way, or waiting for its toll?
+function M.busy() return S.toll ~= nil end
+
 function M.hasPaid(ship) return S.paid[ship] == true end
 
 -- What is demanded now, or nil
@@ -149,7 +163,7 @@ Event.Register('onShipHit', function(ship, by)
 	elseif S.paid[ship] then S.paid[ship] = nil; M.hunt(ship) end
 end)
 Event.Register('onPlayerDocked', function()
-	for ship in pairs(S.hunting) do if ship:exists() then leave(ship) end end
+	for ship in pairs(S.hunting) do if ship:exists() then M.leave(ship) end end
 	S.hunting = {}
 end)
 Event.Register('onShipDestroyed', function(ship)

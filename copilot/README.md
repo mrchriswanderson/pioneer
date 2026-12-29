@@ -132,10 +132,12 @@ as they are.** Connect the AI and press **Let the AI fly**, then pick a fight in
 | Three weak pirates | The weak pirate, three times |
 | A pirate with missiles | The weak pirate with four guided missiles |
 | A toll taker | The strong pirate, who first asks for a part of your cargo. Paying ends it too |
+| A scavenger | A small ship that follows you and waits. Your hull is at 50%, so you look weak. It runs when its shields are gone |
+| Three raiders | Three small ships from several sides, who want all of your cargo. They leave when they have it, or when two are destroyed |
 
-Your ship is the one of a new game at Mars, with ECM and a target scanner added. Every fight begins 5 km apart and with full shields, so
-that results can be compared. Only the pilots differ, and at the end you learn who you fought. The next fight loads a new practice game and keeps your permission and the standing order.
-The fight ends when all pirates are destroyed, when you are 100 km away or docked, or when your ship is lost.
+Your ship is the one of a new game at Mars, with ECM and a target scanner added. The first five fights begin 5 km apart, the scavenger at 20 km and
+the raiders at 8 km. All begin with full shields, so that results can be compared. Only the pilots differ, and at the end you learn who you fought. The next fight loads a new practice game and keeps your permission and the standing order.
+The fight ends when all pirates are destroyed or driven off, when you are 100 km away or docked, or when your ship is lost.
 
 ## 4. When the AI hears you
 

@@ -20,6 +20,15 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-28 -- Two more types of pirates
+
+**Work item:** B-078
+**Status:** `COMMITTED`, for r3. Not in master before r2 is published
+
+- [cs12](change-sets/cs12-pirate-types.md): a scavenger follows you, waits for a weak moment, and runs from the first hit or without shields.
+- Raiders come two to four at a time from several sides. They leave when your hold is empty or when half of them are destroyed.
+- Both judge you by what a scan of your ship shows. Two new practice fights show them.
+
 ## 2026-12-26 -- Pirates who ask first, and dangerous missions
 
 **Work item:** B-089, B-090
