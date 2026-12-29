@@ -115,7 +115,21 @@ It is the game's own flight log with two more kinds of entries, so its page, its
 
 ## 7. Tests
 
-TESTS
+In hidden test copies of the game, with real saved games and a small script in place of the AI app (2026-12-28):
+
+| Tested | Result |
+| --- | --- |
+| Log Book: missions accepted, finished and failed, a fine, damage, a toll, a fight, a deal with pirates, notes of the player and the AI, the page on the screen | Works. Mission, fine and one fight were made by a test command. A pirate really shot in another one |
+| Sleep by the AI, by the button with an AI, by the button without one. Then Continue, and a new AI session | Works. The permission to fly is off, the standing order is back |
+| The game is killed in flight, then Continue | The last save on the way comes back, with the memory |
+| Leaving the flight without Sleep | Saved, and the two saved games take turns |
+| An older saved game, and one from r2 | Each has its own state. The one from r2 starts with an empty memory |
+| A jump to another star | The memory survives. In hyperspace, Sleep is refused with the reason |
+| Combat practice, and a destroyed ship | Nothing is saved |
+| `npm test` in `copilot/`, `verify-fork.sh` | No failure |
+
+**Not tested:** a real AI app, a mission played from start to end, a new game made from a saved one played on, and an evening with the real five minutes between saves
+(the test used four seconds).
 
 ## History
 

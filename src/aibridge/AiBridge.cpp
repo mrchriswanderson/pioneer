@@ -93,9 +93,11 @@ namespace {
 	int s_listener = -1;
 	int s_port = 0;
 	std::string s_token;
-	std::string s_infoFile;
+	std::string s_infoFile; // of this copy of the game only: bridge-PORT.json
+	std::string s_firstFile; // bridge.json, for a copilot that knows only this name. It belongs to the first copy that is open
 	std::string s_storyToken; // FORK: cs07 -- for the AI that writes missions
 	std::string s_storyFile;
+	std::string s_firstStoryFile;
 
 	std::string ErrorBody(const std::string &message)
 	{
@@ -417,6 +419,16 @@ namespace {
 		return written && rename(temp.c_str(), file.c_str()) == 0;
 	}
 
+	// Does the file belong to another copy of the game that is still open? A crash leaves a file behind.
+	bool IsTaken(const std::string &path)
+	{
+		std::ifstream file(path);
+		const Json info = Json::parse(file, nullptr, false);
+		if (!info.is_object() || !info.contains("pid") || !info["pid"].is_number_integer()) return false;
+		const pid_t pid = info["pid"].get<pid_t>();
+		return pid > 1 && pid != getpid() && (kill(pid, 0) == 0 || errno == EPERM);
+	}
+
 	// Another copy of the game may have written its own file since, and that one stays.
 	void RemoveInfo(const std::string &path, const std::string &token)
 	{
@@ -444,8 +456,11 @@ namespace AiBridge {
 		s_storyToken = NewToken();
 		mkdir(folder.c_str(), 0700);
 		chmod(folder.c_str(), 0700);
-		s_infoFile = folder + "/bridge.json";
-		s_storyFile = folder + "/missions.json";
+		// Only one copy of the game can have this port, so no other copy writes these two files
+		s_infoFile = folder + "/bridge-" + std::to_string(s_port) + ".json";
+		s_storyFile = folder + "/missions-" + std::to_string(s_port) + ".json";
+		s_firstFile = folder + "/bridge.json";
+		s_firstStoryFile = folder + "/missions.json";
 		if (!WriteInfo(s_infoFile, s_token) || !WriteInfo(s_storyFile, s_storyToken)) {
 			RemoveInfo(s_infoFile, s_token);
 			Log::Warning("AI bridge: cannot write to {}\n", folder);
@@ -454,6 +469,8 @@ namespace AiBridge {
 			s_port = 0;
 			return false;
 		}
+		if (!IsTaken(s_firstFile)) WriteInfo(s_firstFile, s_token);
+		if (!IsTaken(s_firstStoryFile)) WriteInfo(s_firstStoryFile, s_storyToken);
 		s_running = true;
 		s_lastLook = Clock::time_point();
 		s_acceptThread = std::thread(AcceptLoop, s_listener);
@@ -466,6 +483,8 @@ namespace AiBridge {
 		if (!s_port) return;
 		RemoveInfo(s_infoFile, s_token);
 		RemoveInfo(s_storyFile, s_storyToken);
+		RemoveInfo(s_firstFile, s_token);
+		RemoveInfo(s_firstStoryFile, s_storyToken);
 		{
 			std::lock_guard<std::mutex> lock(s_lock);
 			s_running = false;

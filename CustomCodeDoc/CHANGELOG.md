@@ -30,6 +30,14 @@ metadata:
 - With an AI on board the game saves about every five minutes, and **Continue** takes the newest saved game.
 - The copilot has two new tools, `pioneer_memory` and `pioneer_log`, and its window has a **Sleep** button.
 
+## 2026-12-28 -- Several copies of the game at the same time
+
+**Work item:** B-096
+**Status:** `LIVE-VERIFIED` in test copies. **Not in r2 as it was published**
+
+- [cs03](change-sets/cs03-ai-bridge.md): each copy has a connection file of its own, and closing one leaves the others alone. Before, a second copy took the copilot away from the first.
+- The copilot stays with its copy. When it does not know which one is meant, it lists them and asks. The new tool is `pioneer_game`, and `story_game` for the storyteller.
+
 ## 2026-12-28 -- Games saved with r1 and r2 load again
 
 **Work item:** B-107

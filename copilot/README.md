@@ -202,6 +202,11 @@ The game cannot wake an AI. The AI hears you only while it waits on the game, an
 | AI is working | It gets your line with its next step |
 | AI idle | It has stopped. Your line is kept until you write to it in its own app |
 
+### When several copies of Pioneer are open
+
+Each copy has a number, and the AI copilot window shows it. The AI stays with the copy that it talks to, also when you open or close another one. When it does not
+know which one you mean, it asks you in its own app. You can always say: `Go to game number 5781.`
+
 ## 5. An AI that writes missions
 
 A second AI can write new missions while you play. They appear on the bulletin boards, and you or your copilot find, accept and fly them like
