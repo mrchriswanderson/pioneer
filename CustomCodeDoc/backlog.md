@@ -173,14 +173,14 @@ knowledge, habits and a character
 **First: how ships turn.** Chris wants this at the top of r3 (2026-12-28), because it changes a lot of setup and testing: every fight, docking and
 program after it depends on how fast a ship turns.
 
-- [ ] **B-093** **Ships turn like real ships** (Chris, 2026-12-28): the turning follows from each ship's real length and weight, and stays within what a
+- [x] **B-093** **Ships turn like real ships** (Chris, 2026-12-28): the turning follows from each ship's real length and weight, and stays within what a
   crew can survive. A small ship then turns around in roughly 6 to 8 seconds, and a big freighter much more slowly. The numbers are a first version
-  for Chris to judge. It is built on a branch of its own, and goes into `master` after r2 is published
+  for Chris to judge. ([cs16](change-sets/cs16-ship-turning.md))
   - **Fights are a main goal of it** (Chris, 2026-12-28: "the physics need to be part of the fighter and fighting design"). The fight autopilot turns
-    with the same code as the travel autopilot, but it does not think about turning: it points at its target and dodges at random. It has to aim and
-    hit with the new turning, and then use it: get behind a heavy ship, and keep its distance from a nimble one
-  - **To tune again after it:** the chance of winning (B-072), which counts guns, hull, shields, size and skill, but not turning; the practice fights
-    (B-061) and pilots' skill (B-075); and the mask, the pirate types and the alliances (B-077 to B-079), which were balanced on the old turning
+    with the same code as the travel autopilot, but it does not think about turning: it points at its target and dodges at random. Now it aims
+    and hits with the new turning, and gets behind a heavy ship. Keeping a distance from a nimble one was tried and gained nothing
+  - **Still to tune after it:** the practice fights (B-061) and pilots' skill (B-075); and the mask, the pirate types and the alliances
+    (B-077 to B-079), which were balanced on the old turning. The chance of winning (B-072) counts turning now
 
 **Pirates, friends and deception** (Chris, 2026-12-26). The [design](2026-12-26-pirates-alliances-and-deception.md) is a draft
 
@@ -323,6 +323,7 @@ Wanted, or only an idea. The label at the end says whose.
 | 2026-12-28 | The Log Book (B-035) and AI sleep (B-097) are in r3 (Chris). |
 | 2026-12-28 | The whole list is sorted by release, r3 to r10. New: B-098 to B-105. Hunters, smugglers, ghost ships and false names moved into r4 to r6 (Chris agreed). The rest of the order is a proposal. |
 | 2026-12-28 | The ship computer (B-040, B-043) moved from r3 to r4, with its three open questions (Chris). |
+| 2026-12-28 | B-093 is ticked: tested by Claude in test copies. Chris judges the numbers. |
 | 2026-12-28 | B-093: ships turn like real ships. First in r3 (Chris). |
 | 2026-12-28 | B-014: Chris tries Codex, after the coding of r2. Until then its steps are marked **Untested**. |
 | 2026-12-28 | B-106, a bug in r2: no ECM against missiles. Fixed in master. |
