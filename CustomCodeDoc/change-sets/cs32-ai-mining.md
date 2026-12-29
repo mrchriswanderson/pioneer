@@ -75,12 +75,13 @@ In hidden test copies, 2026-12-29, with the Coronatrix of a new game at Mars, th
 | A game saved while the ship catches a piece, and loaded | The ship catches that piece and hovers. The order is gone, as with every program, and a new one works |
 | No cannon, no scoop, hold full, 20% fuel, Ganymede, Earth, Phobos and Deimos with their stations, no permission to fly | Refused, each with its reason |
 | Fuel falls below 25% on the way | Stopped |
-| **Take controls**, and `stop` while the ship catches a piece | Stopped, and the ship hovered |
-| A pirate shoots near the ship | Stopped |
+| **Take controls** on the way to the asteroid | Stopped |
+| The AI's `stop` during the mining | Stopped, and the ship hovered at 1.6 km |
+| A pirate shoots near the ship, on the way to the asteroid | Stopped |
 
 The test `mining` in the test suite mines one ton.
 
-**Not tested:** other ships, above all big and slow ones; the 17 MW cannon; an asteroid with strong gravity or high mountains; a real AI that mines from a player's words; a mining trip with
+**Not tested:** an attack or **Take controls** in the middle of the mining, close to the ground; other ships, above all big and slow ones; the 17 MW cannon; an asteroid with strong gravity or high mountains; a real AI that mines from a player's words; a mining trip with
 the flight there and back; several weapons on one ship.
 
 ## History
