@@ -20,6 +20,23 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-28 -- A pirate that burns up no longer stops the game
+
+**Work item:** B-116
+**Status:** `LIVE-VERIFIED` in test copies, for r3
+
+- [cs24](change-sets/cs24-ships-that-vanish.md): when a ship was destroyed by heat or air pressure, the scripts did not hear of it. The game could stop within a minute, or a saved game could
+  not be loaded. Now they hear of it, as for a crash.
+
+## 2026-12-28 -- r2.1 is published
+
+**Work item:** B-096, B-106, B-107
+**Status:** `LIVE-VERIFIED`
+
+- [r2.1](https://github.com/mrchriswanderson/pioneer/releases/tag/r2.1), from `88a7765c0` on the branch `release/r2.1`: r2 with the fixes of three bugs, and nothing from r3 (Chris). The worst one:
+  a game saved in r1 closed r2 at the first docking.
+- Both files were downloaded from the page again and checked. Games saved in r1 and in r2 were loaded and docked.
+
 ## 2026-12-28 -- The Log Book, and an AI captain that remembers
 
 **Work item:** B-035, B-097
@@ -51,7 +68,7 @@ metadata:
 ## 2026-12-28 -- Several copies of the game at the same time
 
 **Work item:** B-096
-**Status:** `LIVE-VERIFIED` in test copies. **Not in r2 as it was published**
+**Status:** `LIVE-VERIFIED` in test copies. In r2.1
 
 - [cs03](change-sets/cs03-ai-bridge.md): each copy has a connection file of its own, and closing one leaves the others alone. Before, a second copy took the copilot away from the first.
 - The copilot stays with its copy. When it does not know which one is meant, it lists them and asks. The new tool is `pioneer_game`, and `story_game` for the storyteller.
@@ -102,7 +119,7 @@ metadata:
 ## 2026-12-28 -- The copilot uses ECM against missiles
 
 **Work item:** B-106
-**Status:** `LIVE-VERIFIED` in test copies. **Not in r2 as it was published**
+**Status:** `LIVE-VERIFIED` in test copies. In r2.1
 
 - [cs03](change-sets/cs03-ai-bridge.md): the script compared the alert with words that the game never answers, so the ECM was never used. It now looks at the missiles themselves.
 - For the same reason the status always listed the ships nearby, and fast time could come back while a ship was shooting, when the AI did not answer.
