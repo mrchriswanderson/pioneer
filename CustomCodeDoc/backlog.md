@@ -335,8 +335,8 @@ copilot (Chris, 2026-12-26). How it works is not designed yet. The first step wa
   says. The AI captains from r6 can watch over the ship meanwhile
 - [ ] **B-132** **New technology appears in the shops as the years pass**, with a technology map that changes. It makes a long sleep exciting, and gives old ships a reason to be
   upgraded. It spreads from a few leading worlds along the trade routes, and war or disaster can make a world lose it, so old parts become treasure (Chris, 2026-12-29).
-  Old technology gets easier to build, but not the military kind. Why it moves now: AI captains carry knowledge across closed borders. How fast is open, because Chris wants to
-  talk about research first (B-137). A draft of the tree: [2026-12-29-technology-tree.md](2026-12-29-technology-tree.md)
+  Old technology gets easier to build, but not the military kind. Why it moves now: AI captains carry knowledge across closed borders. Discoveries and labs set the speed, with a
+  shortest time for each step (B-137). A draft of the tree: [2026-12-29-technology-tree.md](2026-12-29-technology-tree.md)
 - [ ] **B-134** **A way to reverse age**, which can be bought. It costs a lot of money, more each time, and nothing else for now (Chris, 2026-12-29)
 
 ### 4.7 Release r9: sharing the universe
@@ -383,7 +383,7 @@ Wanted, or only an idea. The label at the end says whose.
 - [ ] **B-133** **Old age:** crew and friends can die of it. The player can retire and go on with a successor, so the game does not end. Decided by Chris.
   Open: the story around it
 - [ ] **B-137** **Research:** explore, learn and find out, and get others to research too. "This game might be more about that then just time and fighting and missions" (Chris,
-  2026-12-29). How it works is a proposal ([draft](2026-12-29-technology-tree.md) sec. 10)
+  2026-12-29). Decided: the AI offers explanations and the player chooses and tests one, and discoveries and labs set the speed. The rest is a proposal ([draft](2026-12-29-technology-tree.md) sec. 10)
 - [ ] **B-138** **First scene: discoveries feed the tree.** One strange star to study, and stations that want the data. Picked by Chris on 2026-12-29. The release is open ([draft](2026-12-29-technology-tree.md) sec. 10.6)
 - [ ] **B-139** **First scene: trust opens the shelf.** Some parts are sold only to friends. Picked by Chris on 2026-12-29. The release is open ([draft](2026-12-29-technology-tree.md) sec. 10.6)
 - [ ] **B-135** **New parts say which technology they belong to**, from r4 on, so that they fit into the technology tree later
@@ -395,6 +395,7 @@ Wanted, or only an idea. The label at the end says whose.
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | B-137: the AI's part in research, and what sets the speed of new technology (Chris). |
 | 2026-12-29 | Chris's answers about technology: B-134 goes to r8 and costs only money for now. Military parts do not get easier to build (B-132). New: research (B-137), and two first scenes (B-138, B-139). |
 | 2026-12-29 | B-132, technology that changes, goes to r8. It spreads along trade routes and can be lost. B-134: what reversing age costs (Chris). New: B-135 and B-136, from the first draft of the technology tree. |
 | 2026-12-29 | r3.1 is a small release after r3: the escape pod (B-121) and the first part of B-130, tracking age. B-130 goes to r5 and B-131 to r8. B-132 is confirmed. New: old age (B-133) and reversing it (B-134) (Chris). |

@@ -2,7 +2,7 @@
 name: 2026-12-29-technology-tree
 description: A first draft of the technology tree -- what the game has today, eight branches with steps that build on each other, how technology spreads between the stars and gets lost, what the player and the AI see, and ten mixed ideas, and a proposal for research. Read it before you give a new part a tech level, or work on B-131, B-132 or B-134.
 metadata:
-  status: draft -- the choices in sec. 2 and 9 are decided (Chris, 2026-12-29), the speed is open and research (sec. 10) is a proposal; nothing is built
+  status: draft -- the choices in sec. 2 and 9 are decided (Chris, 2026-12-29), research (sec. 10) is a proposal except for two decisions in it; nothing is built
   owner: Chris
   written: 2026-12-29
 ---
@@ -23,8 +23,8 @@ not:** code, or a promise. Everything marked **(Proposed)** is Claude's, and eve
 | **How fast does it move?** | About one new thing in three years, and five light years a year (sec. 5). So a normal trip shows little, and a long sleep shows a lot |
 | **What is good to do now?** | Four small habits for the parts of r4 to r7 (sec. 7) |
 | **Which ideas are the best mix from other games?** | Ten, in sec. 8. Claude's favorite: discoveries feed the tree |
-| **How do you research?** | You notice something odd, study it, explain it with your AI, and test it. Others can do it for you. A proposal (sec. 10) |
-| **What is open?** | The speed, everything in sec. 10, and relic matter |
+| **How do you research?** | You notice something odd, study it, explain it with your AI, and test it. Others can do it for you. Partly decided (sec. 10) |
+| **What is open?** | The numbers, most of sec. 10, and relic matter |
 
 ## 1. What the game has today
 
@@ -75,6 +75,7 @@ Chris, 2026-12-29:
 | **When does the changing map come?** | r8 "is a good start", with hibernation |
 | **Does new technology reach the shops over the years?** | Yes (B-132) |
 | **Does old technology get easier to build?** | Yes, but not the military kind |
+| **What sets the speed?** | Discoveries and labs, with a shortest time for each step (sec. 10.5) |
 | **What do we try first?** | Two small scenes: discoveries feed the tree, and trust opens the shelf (sec. 10.6) |
 
 ## 3. How the tree is built (Proposed)
@@ -240,7 +241,7 @@ flowchart LR
 
 ### 5.2 First numbers
 
-**Still open** (Chris, 2026-12-29): these show the pace of a galaxy that nobody pushes. Sec. 10.5 says how research would change it.
+These show the pace of a galaxy that nobody pushes. Discoveries and labs come on top (decided, sec. 10.5). The numbers are guesses.
 
 The calendar is the game's own. A jump of 8 light years takes a small freighter between half a day and three days, and a full heavy one about a month, worked out from the formula in
 `Types.lua` with estimated weights. So a year holds dozens of trips.
@@ -351,7 +352,7 @@ Answered by Chris on 2026-12-29, form cloud-1229-4246:
 | --- | --- | --- |
 | 1 | **Why does technology start to move now**, after centuries of standstill? | AI captains carry knowledge across borders that were closed for centuries |
 | 2 | **Does old technology get easier to build?** | Yes, but not the military kind. "We do not want to make this only about fighting and we want to explore events and learn and research" |
-| 3 | **How fast does it appear and spread?** | **Open.** Research comes first: "how we start researching and get other to research. This game might be more about that then just time and fighting and missions" (sec. 10) |
+| 3 | **How fast does it appear and spread?** | Discoveries and labs set the speed, with a shortest time for each step (decided later that day, sec. 10.5). Chris said before that: "how we start researching and get other to research. This game might be more about that then just time and fighting and missions" (sec. 10) |
 | 4 | **What does "young again" take besides money?** | Nothing for now |
 | 5 | **When does "young again" come?** | r8 |
 | 6 | **Which ideas do we try first**, as small scenes? | Idea 1, discoveries feed the tree, and idea 3, trust opens the shelf |
@@ -362,8 +363,8 @@ Answered by Chris on 2026-12-29, form cloud-1229-4246:
 
 ## 10. Research (Proposed)
 
-> **This whole chapter is a proposal.** Only the direction is from Chris: exploring, learning and researching, and getting others to research, may matter more in this game than time, fights and missions. Four
-> questions about it are with Chris (sec. 10.7).
+> **This chapter is a proposal, except for two decisions** (Chris, 2026-12-29, form cloud-1229-b33d): the AI offers explanations and you choose and test one (sec. 10.1), and discoveries and labs set
+> the speed, with a shortest time for each step (sec. 10.5). The details and the numbers are still proposals. What is open is in sec. 10.7.
 
 **The idea in one line:** something out there does not fit, you find out why, and what you learned changes what the galaxy can build.
 
@@ -417,7 +418,7 @@ Fights give no findings of their own. A wreck does, whoever made it.
 
 ### 10.5 What sets the speed
 
-This would replace "one new thing in about 3 years" in sec. 5.2:
+**Decided:** discoveries and labs, with a shortest time for each step. So "one new thing in about 3 years" in sec. 5.2 is only the slow pace without you. How it works is a proposal:
 
 - **A step of the tree needs three things:** the steps before it, a number of findings of the right kind, and work in labs.
 - **It also needs a shortest time**, so that money cannot buy a century in a day. The free strategy game [FreeOrion](https://github.com/freeorion/freeorion) gives [each of its technologies](https://github.com/freeorion/freeorion/blob/master/default/scripting/techs/learning/ALGO_ELEGANCE.focs.py) a cost and a number of turns.
@@ -452,13 +453,22 @@ player chooses, or find things to discover. So the scene needs: a star that dims
 **Scene 2: trust opens the shelf** (idea 3). A station shows one part that it sells only to friends, for example a better planet scanner. It says what it would take. Scene 1 can be the way to earn it: give that
 power the data. A faction's opinion of you is counted from r3 on, and has [no effect yet](change-sets/cs15-standing.md). **Effort: small**, a guess.
 
-### 10.7 With Chris now
+### 10.7 Answers, and what is open
 
-Form cloud-1229-b33d: how large the AI's part is, what sets the speed, which helpers come first, and whether a small scene belongs in r4. The answers may change this chapter.
+| Question | Answer (Chris, 2026-12-29) |
+| --- | --- |
+| **How does your AI take part?** | It offers explanations, and you choose and test one |
+| **What sets the speed?** | Discoveries and labs, with a shortest time for each step |
+| **Which helper comes first?** | Open. Claude would start with a scientist in the crew |
+| **When does research start?** | Open. Claude would put the strange star in r4, and the rest from r5 |
+
+**A larger idea came with the second answer:** missions add to four areas in which the universe builds itself up: science, military, trade, and religion or mysticism. Each gets its own stations, and other
+captains fly such missions too. It is being designed on its own. Research as described here would then be the science area, and labs would be a part of its stations.
 
 ## History
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | Two answers about research: the AI's part, and what sets the speed (sec. 10.7). |
 | 2026-12-29 | Chris answered the six choices (sec. 9). New: sec. 10, a proposal for research. |
 | 2026-12-29 | First version (Chris: "What technology do we have so far that we can map out and provide?", and "start creating a mashup of concepts"). |
