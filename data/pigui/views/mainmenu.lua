@@ -107,7 +107,7 @@ local function continueGame()
 end
 
 local function canContinue()
-	return Game.CanLoadGame('_exit') or Game.CanLoadGame('_quicksave') or Game.CanLoadGame('_autosave1') or Game.CanLoadGame('_copilot1') -- FORK: cs19
+	return Game.CanLoadGame('_exit') or Game.CanLoadGame('_quicksave') or Game.CanLoadGame('_autosave1') or Game.CanLoadGame('_copilot1') or Game.CanLoadGame('_timed1') -- FORK: cs19, cs27
 end
 
 local hasMusicList = false -- required false at init, see showMainMenu() for usage

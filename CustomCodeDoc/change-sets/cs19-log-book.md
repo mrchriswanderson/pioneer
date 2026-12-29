@@ -48,11 +48,11 @@ it starts back up" (2026-12-28). Both are read through the copilot's MCP server,
 | The game is closed or the flight is left, with an AI on board | `_exit` when automatic saves are on, and else the same two |
 | The game's own automatic saves, the quicksave, and saves by the player | Theirs |
 
-The saves on the way do not follow the setting for automatic saves. That setting is **off** in a new installation, and a crash would then lose the whole evening.
+The saves on the way do not follow the setting for automatic saves. A player can switch it off, and a crash would then lose the whole evening. Until [cs27](cs27-autosave.md) it was off in a new installation.
 
 ### When it comes back
 
-1. **Continue** in the main menu loads the newest of `_exit`, `_autosave`, `_copilot` and `_quicksave`. Before, it took `_exit` even when that one was older, as after a crash.
+1. **Continue** in the main menu loads the newest of `_exit`, `_autosave`, `_copilot`, `_quicksave` and, since [cs27](cs27-autosave.md), `_timed`. Before, it took `_exit` even when that one was older, as after a crash.
 2. The window shows the last lines of the talk and "Where we were".
 3. The first answer to a new AI carries the memory, whatever it asked, and so do the next ones until the AI has called again. That proves that it got one.
 4. The AI tells the player in a sentence or two where things stand.

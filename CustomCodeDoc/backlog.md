@@ -34,7 +34,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-118**.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-120**.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
 - **A bug gets a number here too**, and its text starts with **Bug:**. How bugs are handled, and who decides what: [README.md](README.md) sec. 3.
@@ -217,6 +217,12 @@ program after it depends on how fast a ship turns.
 **For a possible r2.2:** B-113 and B-116. Both are rare, so there is no release only for them. If r2.2 comes for another reason, both go in: the change in `src/lua/LuaSerializer.cpp` and
 the one in `src/Ship.cpp`.
 
+**Saving**
+
+- [x] **B-118** **Autosave is on from the start** (Chris, 2026-12-29), also for players who never chose. Who switched it off keeps it off. Before, it was off, and
+  Chris lost a flight of about 11 hours when the ship was destroyed ([cs27](change-sets/cs27-autosave.md))
+- [x] **B-119** **The game saves every 5 minutes during a flight** (Chris, 2026-12-29), in six saves of its own ([cs27](change-sets/cs27-autosave.md))
+
 **Fights**
 
 - [x] **B-114** **Fights are measured by a script, and tuned:** pirates, allies, the mask and the practice fights ([cs22](change-sets/cs22-fight-tuning.md)), and again after B-117 ([cs26](change-sets/cs26-fight-tuning-2.md)). For Chris to judge
@@ -357,6 +363,7 @@ Wanted, or only an idea. The label at the end says whose.
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | B-118, autosave from the start, and B-119, a save every 5 minutes in flight, in r3 (Chris). Ticked: seen by Claude in test copies. |
 | 2026-12-28 | B-114, tuned again after B-117. |
 | 2026-12-28 | B-117 is fixed. |
 | 2026-12-28 | B-114, fights are measured and tuned, and B-117, a bug in the fight autopilot. |

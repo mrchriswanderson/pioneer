@@ -20,6 +20,14 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-29 -- The game saves by itself
+
+**Work item:** B-118, B-119
+**Status:** `LIVE-VERIFIED` in test copies, for r3
+
+- [cs27](change-sets/cs27-autosave.md): autosave is on from the start, also for players who never chose. Who switched it off keeps it off.
+- With autosave on, the game also saves every 5 minutes during a flight. These six saves never take the place of those from docking.
+
 ## 2026-12-28 -- Pirates and allies are tuned again
 
 **Work item:** B-114
