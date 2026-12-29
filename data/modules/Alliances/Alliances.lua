@@ -17,6 +17,7 @@ local Format = require 'Format'
 local Game = require 'Game'
 local Lang = require 'Lang'
 local MissionUtils = require 'modules.MissionUtils'
+local PirateTypes = require 'modules.PirateTypes.PirateTypes'
 local PlayerState = require 'PlayerState'
 local Serializer = require 'Serializer'
 local ShipBuilder = require 'modules.MissionUtils.ShipBuilder'
@@ -41,11 +42,12 @@ local RENEW_S = 10 * DAY     -- a deal can be made anew in its last days
 -- Their help
 local ABROAD = 0.5           -- how often one of theirs is near outside their own area, once for each arrival
 local AGAIN_S = DAY          -- they come at most once in this time
-local HELP_KM = { 5, 8 }      -- the fight autopilot flies slowly up to a far enemy. From 15 km the fight was over before they came
-local HELP_THREAT = { 25, 45 }
+local HELP_KM = { 2, 4 }      -- a fight is decided within a minute or two, so help must be there at once (cs26)
+local HELP_COUNT = { 2, 3 }   -- a single one hardly changed a fight against three raiders (cs26)
+local HELP_THREAT = { 30, 50 }
 local HELP_PILOT = 'veteran' -- who comes for a friend is not a beginner
 local HELP_HULL = 40         -- percent. A helper leaves below this
-M.helper = { threat = HELP_THREAT, pilot = HELP_PILOT, km = HELP_KM, leaves = HELP_HULL } -- cs22: for measure-fights.sh
+M.helper = { threat = HELP_THREAT, pilot = HELP_PILOT, km = HELP_KM, count = HELP_COUNT, leaves = HELP_HULL } -- cs22: for measure-fights.sh
 local FAR_M = 2e5            -- an attacker farther away than this is no danger any more
 local WITNESS_M = 1e5        -- the law sees who helps, when a station or the police are this near
 
@@ -181,14 +183,17 @@ local function sendHelp(foe)
 		if active(band, 'help') and own ~= Standing.rival(band) and (own == band or S.abroad) and Game.time - (S.helped or -AGAIN_S) >= AGAIN_S then
 			S.helped = Game.time
 			local first
-			for _ = 1, Engine.rand:Integer(1, 3) do
+			local came = {}
+			for _ = 1, Engine.rand:Integer(HELP_COUNT[1], HELP_COUNT[2]) do
 				local ship = ShipBuilder.MakeShipNear(Game.player, MissionUtils.ShipTemplates.GenericPirate, Engine.rand:Number(HELP_THREAT[1], HELP_THREAT[2]), HELP_KM[1], HELP_KM[2])
 				ship:setprop('band', band)
 				CombatPilots.assign(CombatPilots.ready(ship), HELP_PILOT)
 				S.helpers[ship] = { band = band, target = foe }
 				ship:AIKill(foe)
 				first = first or ship
+				came[#came + 1] = ship
 			end
+			PirateTypes.helpCame(came)
 			say(first, 'HELP_COMES', band)
 			local n = 0
 			for _ in pairs(S.helpers) do n = n + 1 end

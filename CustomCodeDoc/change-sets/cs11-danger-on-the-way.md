@@ -46,10 +46,10 @@ A mission file or an AI may say `"dangerous": true`. **It only writes the words.
 | Danger | How many | A pirate comes | Its strength | Pay | Sealed crates on board |
 | --- | --- | --- | --- | --- | --- |
 | Low | 40% | 35% | 10 to 18 | 1.5 times, and $100 | 1 t |
-| Middle | 35% | 60% | 15 to 23 | 2 times, and $250 | 2 t |
-| High | 25% | 85% | 24 to 40 | 3 times, and $500 | 4 t |
+| Middle | 35% | 60% | 20 to 32 | 2 times, and $250 | 2 t |
+| High | 25% | 85% | 35 to 55 | 3 times, and $500 | 4 t |
 
-The strength is the game's own number for a ship. The numbers are ours, and were measured and changed with [cs22](cs22-fight-tuning.md).
+The strength is the game's own number for a ship. The numbers are ours, and were measured and changed with [cs22](cs22-fight-tuning.md) and [cs26](cs26-fight-tuning-2.md).
 
 - The advert, the client's words, the answer about danger and the mission screen all name the danger. Accepting is refused when the hold is too full.
 - **The pirate** waits on the longest way, 3,000 to 20,000 km after the station and never within 100 km of one. Half of them are toll takers. The others start

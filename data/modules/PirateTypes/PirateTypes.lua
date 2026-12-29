@@ -46,7 +46,7 @@ M.types = {
 		enough = 0.6, dare = 0.5, -- as many come as win with this chance, and nobody comes when four have less than that
 		near_m = 1.5e5,          -- here the others join the first one
 		join_km = { 90, 110 },   -- about where the radar ends, each on a side of its own
-		threat = { 10, 35 },     -- of those that join
+		threat = { 15, 40 },     -- of those that join
 		call_m = 2e4,            -- the first one says what they want from here
 	},
 }
@@ -286,6 +286,23 @@ function M.turnsOn(ship, by)
 	ship:setprop('turned', true)
 	ship:AIKill(by)
 	return true
+end
+
+-- cs26: when help arrives, one raider for each helper turns on it at once, but at least one stays with the player
+function M.draw(ships, helpers)
+	for i = 1, math.min(#helpers, #ships - 1) do
+		local best, distance
+		for _, s in ipairs(ships) do
+			local d = not s:hasprop('turned') and s:DistanceTo(helpers[i])
+			if d and (not distance or d < distance) then best, distance = s, d end
+		end
+		if best then M.turnsOn(best, helpers[i]) end
+	end
+end
+
+function M.helpCame(helpers)
+	local p = S.party
+	if p and p.type == 'raider' and p.state == 'attacking' then M.draw(alive(p), helpers) end
 end
 
 Event.Register('onShipHit', function(ship, by)
