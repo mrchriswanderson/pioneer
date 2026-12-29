@@ -1,6 +1,6 @@
 ---
 name: 2026-12-29-ship-computer-and-sensors
-description: The one draft design for r4 -- sensors, ports, CPU and memory as a chain, programs in Lua shut in a closed room, the program library, the manual for AI agents, and the order of work. Read it before any work on B-040, B-041, B-042, B-043 or B-145.
+description: The one draft design for r4 -- sensors, ports, CPU and memory as a chain, programs in Lua shut in a closed room, the program library, the manual for AI agents, and the order of work. Read it before any work on B-040, B-041, B-042, B-043, B-145 or B-150.
 metadata:
   status: draft -- the main choices are made (Chris, 2026-12-29); only relic matter is open
   owner: Chris
@@ -9,7 +9,7 @@ metadata:
 
 # The ship computer and its sensors
 
-**What this is.** The design for r4 of the [backlog](backlog.md): B-040, B-041, B-042, B-043 and B-145 in one document. It replaces the
+**What this is.** The design for r4 of the [backlog](backlog.md): B-040, B-041, B-042, B-043, B-145 and B-150 in one document. It replaces the
 [design of 2026-12-26](2026-12-26-ship-computer-design.md). The [sensor concept](2026-12-26-sensors-and-ship-computer.md), "the concept" here, stays the place
 for physics, the list of sensors and relic matter. **What this is not:** code. Everything marked **(Proposed)** is Claude's and can change.
 
@@ -29,6 +29,7 @@ for physics, the list of sensors and relic matter. **What this is not:** code. E
 | **What is the first thing to play?** | One practice fight, flown by the computer that comes with the ship (sec. 9) |
 | **Can the AI change a program in a fight?** | Yes. The old one keeps running until the new one is ready (sec. 5.3) |
 | **Is a program lost with the ship?** | No. A library on the player's Mac keeps every program, outside the saved game (sec. 5.4) |
+| **Can a program mine?** | Yes. It chooses the piece and when to stop, and the autopilot aims and catches (sec. 5.5) |
 | **What is still open?** | Only relic matter, and it can wait (sec. 10) |
 
 ## 1. What is decided
@@ -48,6 +49,7 @@ Chris, 2026-12-29:
 | **Do pirates get the same sensor limits?** | Yes (sec. 8) |
 | **May the AI change the program in a fight without asking?** | Yes, within limits that the player agrees to before the flight (sec. 5.3) |
 | **Do programs outlive the ship and the game?** | Yes, in a program library: a folder on the player's Mac, outside the saved game (sec. 5.4) |
+| **Do programs mine too?** | Yes, because the AI has to work with it (sec. 5.5) |
 
 ### 1.1 The core principle: who thinks, and who reacts
 
@@ -225,10 +227,11 @@ end
 
 | A program can use | First list |
 | --- | --- |
-| **`ship`** | `hull`, `shields`, `fuel`, `gun_heat`, `attacked`, `missile_near`, `time` |
+| **`ship`** | `hull`, `shields`, `fuel`, `gun_heat`, `attacked`, `missile_near`, `time`, `hold_free` |
 | **`tracks`**, a list | `id`, `hostile`, `kind`, `bearing`, `distance`, `closing`, `hull`, `shields`, `error`, `age` |
-| **`order`** | `attack(id)`, `escape()`, `hold()`, `ecm()`, `dock()`, `jump_away()`, `tell(text)` |
-| **`port`** | `tracks`: how many ships to read |
+| **`pieces`**, a list, for mining (sec. 5.5) | `id`, `good`, `distance`, `closing` |
+| **`order`** | `attack(id)`, `escape()`, `hold()`, `ecm()`, `dock()`, `jump_away()`, `tell(text)`, `mine()`, `collect(id)` |
+| **`port`** | `tracks`: how many ships to read. `pieces`: how many loose pieces, 0 if the program says nothing |
 | **`memory`** | Whatever it wants to keep |
 | **From Lua** | `if`, loops, functions, tables, `ipairs`, `pairs`, `type`, `tostring`, `tonumber`, simple `math`, `table.insert`, `table.remove` |
 
@@ -306,6 +309,80 @@ lost too. The library stays, so the AI loads the program again as soon as it has
 - **Programs from others wait for the Lua fixes** (sec. 6.2). Until those are in, the game does not read `from-others/`.
 
 **Not the same as a captain's memory** (B-080, r6). That one holds what happened in one game, its space is limited, and it can be lost or stolen. The library holds only programs and how they did, and has no such limits.
+
+### 5.5 Mining by program
+
+Chris decided on 2026-12-29 that programs mine too: "the AI Agent needs to have it work with it." The details are **(Proposed)**.
+
+**How mining works in the game.** A mining cannon breaks pieces off the ground of an asteroid, and only there. Each piece flies away at 100 to 200 m/s, and a ship with a cargo scoop catches it by touching it. Aiming
+and catching by the AI is being built for r3, as an autopilot that gets one order. **The orders of r4 use that same autopilot**, so there is only one piece of code that flies.
+
+| Who | Does what |
+| --- | --- |
+| **The program** | Which piece is worth it, when to mine on, when to stop, when to run |
+| **The autopilot** | Aims at the ground, keeps away from it, flies to a piece and catches it |
+
+This split is needed, not only tidy: in the 1.8 s of the first computer, a piece flies 180 to 360 m.
+
+| New word | What it means |
+| --- | --- |
+| **`order.mine()`** | Shoot at the ground of the asteroid where the ship is, until another order comes. Refused without a mining cannon and a scoop, or away from an asteroid |
+| **`order.collect(id)`** | Fly to this piece and catch it. A piece that cannot be caught leaves the list, so no program chases it for ever |
+| **`ship.hold_free`** | Free space in the hold, in tonnes. A piece is one tonne |
+| **`pieces`** | The loose pieces near the ship, nearest first, 4 words each on the port. `good` is what it is made of, such as `metal_ore` or `rubbish`. The game shows the player the same as a label |
+
+**An example**, for a first computer. It takes the best piece, leaves carbon ore and rubbish, and stops when the hold is full or somebody attacks:
+
+```lua
+local WORTH = { precious_metals = 3, metal_alloys = 2, metal_ore = 1 }
+port.tracks, port.pieces = 0, 10
+
+local function best()
+  local pick
+  for _, p in ipairs(pieces) do
+    local worth = WORTH[p.good]
+    if worth and (not pick or worth > WORTH[pick.good]) then pick = p end
+  end
+  return pick
+end
+
+local function still_there(id)
+  for _, p in ipairs(pieces) do
+    if p.id == id then return true end
+  end
+end
+
+function look()
+  if memory.done then return end
+  if ship.attacked then
+    memory.done = true
+    order.escape()
+  elseif ship.hold_free < 1 then
+    memory.done = true
+    order.hold()
+    order.tell('The hold is full')
+  elseif not (memory.piece and still_there(memory.piece)) then
+    local piece = best()
+    if piece then
+      memory.piece, memory.mining = piece.id, false
+      order.collect(piece.id)
+    elseif not memory.mining then
+      memory.piece, memory.mining = nil, true
+      order.mine()
+    end
+  end
+end
+```
+
+**Measured** outside the game, like the example in sec. 5.1: 2.9 KB, and at most 55, 68 and 113 steps with 1, 3 and 10 pieces. With made-up readings it did what it should: it took the best piece first, went on
+mining, stopped when the hold was full, and ran from an attack. It has not mined anything in the game.
+
+- **It is one of the five examples in the manual** (sec. 7), and a good first program for an AI. The situation changes slowly, the result is easy to count, and a wrong choice costs ore and seldom the ship.
+- **Memory becomes a choice.** This program and Careful fighter need 5 KB together, and the first computer has 4. So a miner with that computer can run, but not fight, until it buys memory.
+- **The library** (sec. 5.4) records tonnes, their value and the time for a mining program, in place of fights won.
+- **What r3 decides stays true here:** the autopilot's own stops, such as low fuel, work also when a program forgets them. The player's yes is needed as for any program, and **Take controls** ends it.
+
+**Not known yet:** what an hour of mining earns. The r3 work measures it. A program never gets tired, so if it earns too much, the game has to change and not the program.
 
 ## 6. Is Lua safe enough?
 
@@ -387,7 +464,7 @@ Chris: "Note AI Agents will be creating the programs, and so will want to know t
 | **library** | How to find, load and improve a program, how to read a record, and what a good note says |
 | **speed** | The chain, how to find the slowest step, how to write shorter programs, and how to prepare for a fight so that a setting or a switch is enough |
 | **mistakes** | Every message of the check, with a wrong line and the right one |
-| **examples** | Five programs that work, from 5 to 60 lines, each with its measured steps |
+| **examples** | Five programs that work, one of them for mining, from 5 to 60 lines, each with its measured steps |
 
 **It cannot go out of date:** the lists of words come from the same table that builds the room, and a test fails when a page misses a word or an example does not load.
 
@@ -410,7 +487,7 @@ The concept stays valid for the track (sec. 3 there), the sensors (sec. 4) and r
 | Step | Build | Done when |
 | --- | --- | --- |
 | **1. The first piece to play** | The first computer, with today's radar and the whole chain. The closed room, **Careful fighter**, the small window. Only in practice fights | Chris starts a practice fight, the program fights and runs by itself, and the window says why and how late |
-| **2. AI programs** | The manual, `pioneer_computer`, saving a game, changing a program in flight, the library, the fixes for Lua. Then also outside practice, and programs from others | An AI changes the program during a fight, the old one flies until then, and the ship fights differently. In a new game, the AI loads that program from the library |
+| **2. AI programs** | The manual, `pioneer_computer`, saving a game, changing a program in flight, the library, mining, the fixes for Lua. Then also outside practice, and programs from others | An AI changes the program during a fight, the old one flies until then, and the ship fights differently. In a new game, the AI loads that program from the library. A program fills the hold with ore and stops |
 | **3. Parts to buy** | Marks 2 to 4 and the two faster radars | The slowest step is replaced, and the window shows the gain. The same program wins more often, over about 60 fights on each side |
 | **4. Equal limits** | The autopilot of all ships aims at tracks with age and error | A pirate loses a ship that flies behind a moon |
 | **5. A second kind of sensor** | Infrared tracker and radar warning receiver, radar on, off and one pulse | A ship with its radar off surprises one that has its radar on |
@@ -445,6 +522,7 @@ Questions 2 to 5 were the concept's questions 1 to 4.
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | New: programs mine too, sec. 5.5 (Chris). The words and the example are a proposal. |
 | 2026-12-29 | New: the program library, sec. 5.4 (Chris said yes to it for r4). The details are a proposal. |
 | 2026-12-29 | Chris decided five of the six questions in sec. 10. Relic matter stays open. |
 | 2026-12-29 | First version. It joins the sensor concept and the computer design, after Chris chose Lua, decisions first, a chain of parts, and a slow first computer with one program. |
