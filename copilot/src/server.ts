@@ -29,6 +29,7 @@ The player
 - After docking, and before every launch: pioneer_check with the target. Solve what must be solved, and tell the player the rest in one sentence. 'take_care' in pioneer_deal is one question for fuel, repair, fine and hyperdrive.
 - A mission from start to end: read the board, propose the best one, pioneer_check, load its cargo if it says so, fly and dock, then check that it is gone from 'missions' and that the money came.
 - Other stars: pioneer_stars shows what is in reach, and a route when it is too far. Before a jump use pioneer_check with the star. pioneer_jump does one jump; after it look around with pioneer_nearby, dock and fill the hyperdrive. Read the handbook page about jumps before the first one.
+- Parts of the ship: pioneer_station 'installed' lists what is in the ship, what each part brings, what the ship loses without it, and the empty places. 'equipment' with a 'part' shows what can take its place and the cost of the swap. To upgrade, use 'swap_equipment' in pioneer_deal: it sells the old part and installs the new one in one step. For an empty place use 'buy_equipment'. The game asks the player before a part leaves the ship. In full autonomy it does not: then an order that costs the ship something, such as its autopilot or what a mission needs, is refused once with the reason. Repeat it with sure: true only if it is worth it, and tell the player what the ship has lost. After a new hyperdrive, fill it with 'refuel_hyperdrive'.
 - Mining: pioneer_fly 'mine' at a place with asteroid: true, with a mining cannon and a cargo scoop on board. The ship aims, fires and catches by itself until the hold is full; read the handbook page work/mining before the first time. pioneer_wait shows what is in 'mined'.
 - Attack: a fight can be over in half a minute, faster than you can answer. So the ship follows a standing order at the first hit: 'escape' unless you change it with pioneer_fight. The player is asked when the new order is riskier, so give it early. Choose it before a trip, by lasers and shields. Far from a station, 'jump' gets away sooner than 'escape'. Then decide: 'escape', 'jump_away', or 'attack' with the handle of the ship that has_hit_us. The game's autopilot then does the turning and shooting, and runs by itself when the hull gets low. Look at the hull with pioneer_wait max_s 10. Against stronger or several ships, run early. Never attack first unless the player wants it.
 - Each group has a standing with the player, from -100 to 100: enemy, unwelcome, stranger, known, friend. standing_here in pioneer_status shows the pirates and the law of this place, and with 'all' you see every group with the reasons. A band of pirates remembers what we do to any of its ships: paying a toll or letting one go helps a little, firing first and destroying one hurts much. Known captains pay a smaller toll, friends pass freely, and enemies are attacked on sight. Weigh that when you advise to pay, run or fight.
@@ -62,6 +63,8 @@ async function safely(run: () => Promise<ReturnType<typeof text>>) {
 
 const target = z.string().regex(/^body:\d+$/).describe("A handle from pioneer_nearby, such as body:12");
 const star = z.string().regex(/^star:-?\d+,-?\d+,-?\d+,\d+$/).describe("A handle from pioneer_stars or from a mission, such as star:0,0,0,1");
+
+const part = z.string().regex(/^part:\d+$/);
 
 function build(): McpServer {
   const server = new McpServer({ name: "pioneer-copilot", version: "0.8.0" }, { instructions: INSTRUCTIONS });
@@ -119,22 +122,25 @@ function build(): McpServer {
 
   server.registerTool("pioneer_station", {
     description: "Read, never change. 'prices': the goods at the station where the ship is docked. 'board': its bulletin board with the missions; with 'ad' the details of one advert, " +
-      "with the client's answers about danger, time and load. 'missions': the missions that the player has already accepted, also in flight. 'equipment': what the shop sells that fits in the ship; with 'name' also the rest, and what it does.",
+      "with the client's answers about danger, time and load. 'missions': the missions that the player has already accepted, also in flight. 'equipment': what the shop sells that fits in a free place; with 'name' also the rest, and what it does; with 'part' what can take the place of that part, and the cost of the swap. 'installed': the parts in the ship, what the station pays for each, and the empty places; also in flight, then without prices.",
     inputSchema: z.strictObject({
-      show: z.enum(["prices", "board", "missions", "equipment"]),
+      show: z.enum(["prices", "board", "missions", "equipment", "installed"]),
       ad: z.string().regex(/^ad:\d+$/).optional().describe("Only for 'board': an advert from the list, such as ad:12"),
       name: z.string().max(60).optional().describe("Only the goods or adverts with this text"),
+      part: part.optional().describe("Only for 'equipment': a part of the ship, from 'installed', such as part:3"),
     }), annotations: look,
   }, (args) => safely(async () => answer(await game.call("station", args))));
 
   server.registerTool("pioneer_deal", {
     description: "At a station: buy, sell, accept a mission, or care for the ship. 'done' in the answer: it has happened. 'asked_the_player': the player sees a Yes and a No button, and nothing happens before Yes. " +
-      "It returns at once: use pioneer_wait for that answer. 'take_care' is one deal for all that the ship needs: fuel, hull, fine, hyperdrive. 'cancel' takes an open question back.",
+      "It returns at once: use pioneer_wait for that answer. 'take_care' is one deal for all that the ship needs: fuel, hull, fine, hyperdrive. 'buy_equipment' installs a part in a free place, 'sell_equipment' takes one out and sells it, and 'swap_equipment' sells one and installs another in its place in one step. 'cancel' takes an open question back.",
     inputSchema: z.strictObject({
-      action: z.enum(["refuel", "refuel_hyperdrive", "repair", "pay_fine", "service_hyperdrive", "take_care", "buy_equipment", "buy", "sell", "accept_mission", "cancel"]),
+      action: z.enum(["refuel", "refuel_hyperdrive", "repair", "pay_fine", "service_hyperdrive", "take_care", "buy_equipment", "sell_equipment", "swap_equipment", "buy", "sell", "accept_mission", "cancel"]),
       ad: z.string().regex(/^ad:\d+$/).optional().describe("For 'accept_mission': the advert, from pioneer_station"),
-      name: z.string().min(1).max(60).optional().describe("For 'buy', 'sell' and 'buy_equipment': the name, from pioneer_station"),
+      name: z.string().min(1).max(60).optional().describe("For 'buy', 'sell', 'buy_equipment' and 'swap_equipment' (the new part): the name, from pioneer_station"),
       amount: z.int().min(1).max(100000).optional().describe("For 'buy' and 'sell': tons"),
+      part: part.optional().describe("For 'sell_equipment' and 'swap_equipment': the part that leaves the ship, from 'installed' in pioneer_station"),
+      sure: z.boolean().optional().describe("Only after the game refused a sale or a swap because of what the ship loses, and you still want it"),
     }), annotations: act,
   }, (args) => safely(async () => answer(await game.call("deal", args))));
 

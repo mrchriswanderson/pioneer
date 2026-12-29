@@ -9,8 +9,8 @@ supported by the Pioneer developers. License: [GPL-3.0](LICENSE), like the game.
 | | |
 | --- | --- |
 | **Needs** | Pioneer from this fork, Node 24 or later, an AI app that speaks MCP. Not on Windows yet |
-| **It can** | See the ship and the star system, look up other stars and jump to them, set a target, fly to a place, orbit, dock, undock, change the time acceleration, chat. At a station: read the prices and the Bulletin Board, with each mission's details. Accept lawful missions in this star system. Refuel, repair, service the hyperdrive, pay fines, buy equipment and goods, up to the amount you allow, and above it only after your Yes in the window. Check the ship before a launch. Scan other ships, guess how good their pilots are, and estimate the chance of winning. Read and write the Log Book, and leave a memory for the next captain in the saved game. Mine asteroids, use a mask, and make deals with pirates after your Yes |
-| **It cannot yet** | Buy ships, take equipment out of the ship, fire missiles, or wake up by itself when it has stopped listening |
+| **It can** | See the ship and the star system, look up other stars and jump to them, set a target, fly to a place, orbit, dock, undock, change the time acceleration, chat. At a station: read the prices and the Bulletin Board, with each mission's details. Accept lawful missions in this star system. Refuel, repair, service the hyperdrive, pay fines, buy equipment and goods, up to the amount you allow, and above it only after your Yes in the window. Sell a part of the ship or swap it for another one, also after your Yes. Check the ship before a launch. Scan other ships, guess how good their pilots are, and estimate the chance of winning. Read and write the Log Book, and leave a memory for the next captain in the saved game. Mine asteroids, use a mask, and make deals with pirates after your Yes |
+| **It cannot yet** | Buy ships, fire missiles, or wake up by itself when it has stopped listening |
 | **Your ship needs** | An autopilot. The ships of a new game have one |
 
 ## 1. Let your AI set it up
@@ -91,8 +91,8 @@ Check it with `claude mcp list`. `pioneer` must be there. In a new session, `/mc
    **-** and **+** in the top right corner of the window make its text smaller or bigger, from 80% to 200%. The game remembers the size.
 6. At a station, write for instance: `Which mission here suits us best?` or `Find us work.`
 7. **AI spends** in the window sets how much the AI may spend without a question, for each stop at a station. At the start it asks you about
-   all money, with **Yes, do it** and **No**. It always asks about illegal goods, and before it sells cargo that
-   you brought. Below the box you see what it has spent by itself, and a button to count anew.
+   all money, with **Yes, do it** and **No**. It always asks about illegal goods, before it sells cargo that
+   you brought, and before it takes a part out of your ship. Below the box you see what it has spent by itself, and a button to count anew.
    **AI asks about** sets which questions it asks. Each step asks less than the one before:
 
    | Choice | The AI asks before it takes |

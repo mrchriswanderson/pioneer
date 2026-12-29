@@ -1,0 +1,336 @@
+-- Copyright © 2008-2026 Pioneer Developers. See AUTHORS.txt for details
+-- Licensed under the terms of the GPL v3. See licenses/GPL-3.txt
+
+-- FORK: cs40 -- CustomCodeDoc/change-sets/cs40-ship-parts.md
+--
+-- The parts of the ship: what is installed, what the station pays for it, and the deals that buy, sell and swap a part.
+-- The game has this logic inside its shop (equipment-outfitter.lua, ship-equipment.lua), so it is repeated here. Compare them after a
+-- merge with upstream.
+
+local Character = require 'Character'
+local Economy = require 'Economy'
+local EquipSet = require 'EquipSet'
+local Equipment = require 'Equipment'
+local Format = require 'Format'
+local Game = require 'Game'
+local Lang = require 'Lang'
+local PlayerState = require 'PlayerState'
+local ShipDef = require 'ShipDef'
+
+local Parts = {}
+
+local function set() return Game.player:GetComponent('EquipSet') end
+local function money(x) return Format.Money(x, true) end
+local function isA(part, kind) return part ~= nil and part.slot ~= nil and EquipSet.SlotTypeMatches(part.slot.type, kind) end
+
+-- ---------------------------------------------------------------------------------------------------------------------
+-- Handles. One belongs to the part itself and not to its place, so an old handle can never sell another part.
+
+local handles, count = setmetatable({}, { __mode = 'k' }), 0
+
+local function handleOf(part)
+	if not handles[part] then count = count + 1; handles[part] = 'part:' .. count end
+	return handles[part]
+end
+
+local function find(handle)
+	for _, part in pairs(set():GetInstalledEquipment()) do
+		if handles[part] == handle then return part end
+	end
+	error("there is no part '" .. tostring(handle) .. "' in the ship. pioneer_station 'installed' lists them. Nothing was done.", 0)
+end
+
+-- Every place of the ship, also those that a part brings along, such as a missile rack. Each with its part, or without one
+local function places()
+	local out, ship = {}, set()
+	local function add(slots, inside)
+		for _, slot in pairs(slots or {}) do
+			local part = ship:GetItemInSlot(slot)
+			out[#out + 1] = { slot = slot, part = part, inside = inside }
+			if part then add(part.provides_slots, part) end
+		end
+	end
+	add(ship.config.slots)
+	for _, part in ipairs(ship:GetInstalledNonSlot()) do
+		out[#out + 1] = { part = part }
+		add(part.provides_slots, part)
+	end
+	return out
+end
+
+local function placeOf(part)
+	for _, p in ipairs(places()) do if p.part == part then return p.slot end end
+end
+
+-- The name that the game's own shop shows
+local function placeName(slot)
+	if not slot then return 'inside the ship' end
+	if slot.i18n_key then return Lang.GetResource(slot.i18n_res)[slot.i18n_key] or slot.type end
+	return Lang.GetResource('equipment-core')[(slot.hardpoint and 'HARDPOINT_' or 'SLOT_') .. slot.type:match('^[%w_-]+'):upper()] or slot.type
+end
+
+-- ---------------------------------------------------------------------------------------------------------------------
+-- What the shop allows and pays
+
+local function buyPrice(station, part) return rawget(part, 'price') or station:GetEquipmentPrice(part:GetPrototype()) or 0 end
+local function sellPrice(station, part) return buyPrice(station, part) * Economy.BaseResellPriceModifier end
+
+-- Why a part cannot be taken out, or nil. A part that the ship must have can still be swapped
+local function stuck(part, slot, swap)
+	for _, inner in pairs(part.provides_slots or {}) do
+		if set():GetItemInSlot(inner) then return 'other parts are in it. Sell those first' end
+	end
+	if not part:CanBeSold(Game.player) then
+		if part.capabilities and part.capabilities.cabin then return 'a passenger is in it' end
+		if part.capabilities and part.capabilities.cargo then return 'cargo is in it' end
+		return 'it is fixed in the ship'
+	end
+	if slot and slot.required and not swap then return 'the ship cannot be without it. It can only be swapped' end
+end
+
+-- What the shop has, made to fit this ship. With 'old': whether it can take the place of that part. nil: it is not for this place, or not on sale here
+local function shopItem(station, proto, old)
+	if not proto.purchasable or not station:GetEquipmentStock(proto) then return nil end
+	local ship = set()
+	local slot, equip, why = old and placeOf(old) or nil, proto, nil
+	if old and not EquipSet.CompatibleWithSlot(proto, slot) then return nil end
+	if proto.SpecializeForShip then equip = proto:Instance(); equip:SpecializeForShip(ship.config) end
+	if not old and equip.slot then slot = ship:GetFreeSlotForEquip(equip) end
+	if slot and slot.count then
+		if equip:isProto() then equip = equip:Instance() end
+		equip:SetCount(slot.count)
+	end
+	if old then
+		if ship:GetFreeVolume() + old.volume < equip.volume then why = 'no room' end
+	elseif equip.slot then
+		if slot and not ship:CanInstallInSlot(slot, equip) then slot = nil end
+		if not slot then why = ship:HasCompatibleSlotForEquipment(equip) and 'its places are taken, or there is no room' or 'this ship has no place for it' end
+	elseif not ship:CanInstallLoose(equip) then why = 'no room' end
+	return { equip = equip, slot = slot, price = buyPrice(station, equip), stock = station:GetEquipmentStock(proto), why = why }
+end
+
+-- One thing on sale, by its name. Some parts have the same name in several sizes: then the largest that fits
+local function choose(station, name, old)
+	local want, found, exact = name:lower(), {}, nil
+	local function size(item) return item.equip.slot and item.equip.slot.size or 0 end
+	for _, proto in pairs(Equipment.new) do
+		local label = proto:GetName():lower()
+		local item = label:find(want, 1, true) and shopItem(station, proto, old)
+		if item then
+			found[#found + 1] = item
+			if label == want and (not exact or exact.why and not item.why or not exact.why == not item.why and size(item) > size(exact)) then exact = item end
+		end
+	end
+	local item = exact or #found == 1 and found[1]
+	if not item then
+		error((#found == 0 and "this shop has no equipment named '" or "more than one has the name '") .. name .. "'" .. (old and ' for the place of ' .. old:GetName() or '')
+			.. '. Use a full name from pioneer_station. Nothing was done.', 0)
+	end
+	if item.why then
+		error(item.equip:GetName() .. ' cannot be installed: ' .. item.why .. (old and '' or ". A part in its place can be swapped: see pioneer_station 'installed'") .. '. Nothing was done.', 0)
+	end
+	if item.stock < 1 then error('it is sold out here. Nothing was done.', 0) end
+	return item
+end
+
+-- ---------------------------------------------------------------------------------------------------------------------
+-- What the ship or an accepted mission loses. Each line is for the player.
+
+local function elsewhere(m)
+	local path = m.location or m.destination
+	return type(path) == 'userdata' and Game.system ~= nil and not path:IsSameSystem(Game.system.path)
+end
+
+-- The air that the ship stands in, or that waits at the place of a mission. In atmospheres
+local function airAt(body) return body and body.parent and body.type == 'STARPORT_SURFACE' and body.parent.surfacePressure or 0 end
+
+local function losses(old, new)
+	local P, out = Game.player, {}
+	local function lose(text) out[#out + 1] = text end
+	local function of(part, cap) return part and part.capabilities and part.capabilities[cap] or 0 end
+	local function cap(name) local now = P[name .. '_cap'] or 0; return now, now - of(old, name) + of(new, name) end
+	local function gone(name) local now, after = cap(name); return now > 0 and after <= 0 end
+	local function last(kind)
+		if not isA(old, kind) or isA(new, kind) then return false end
+		return #set():GetInstalledOfType(kind) <= 1
+	end
+	local missions = Character.persistent.player.missions
+	local function mission(why, test)
+		for _, m in pairs(missions) do
+			-- the place of some missions is no path, and asking it for a star system is an error: then nothing is known about it
+			local ok, needs = pcall(test, m)
+			if ok and needs then return lose('the mission ' .. (m:GetTypeDescription() or m.type) .. ' needs ' .. why) end
+		end
+	end
+
+	if gone('autopilot') then lose('without an autopilot the AI cannot fly the ship') end
+	if isA(old, 'hyperdrive') then
+		if not new then lose('without a hyperdrive the ship cannot reach other stars') end
+		if not new or of(new, 'hyperclass') < of(old, 'hyperclass') then mission(new and 'a jump, and the new drive is weaker' or 'a hyperdrive', elsewhere) end
+	end
+	if gone('radar') then
+		lose('without a radar there is no warning of ships that come near')
+		mission('a radar', function(m) return m.type == 'Combat' end)
+	end
+	if last('weapon') then
+		lose('the ship has no weapon then')
+		mission('a weapon', function(m) return m.type == 'Combat' or m.type == 'Assassination' end)
+	end
+	if gone('shield') then lose('the ship has no shield then') end
+	if gone('cargo_scoop') then mission('a cargo scoop', function(m) return m.type == 'Scoop' end) end
+	if isA(old, 'utility.scanner.planet') then
+		local function kind(part) return part.stats and part.stats.orbital or false end
+		mission('this kind of scanner', function(m)
+			if m.type ~= 'Scout' or kind(old) ~= (m.orbital or false) then return false end
+			if isA(new, 'utility.scanner.planet') and kind(new) == kind(old) then return false end
+			return #set():GetInstalledWithFilter('Equipment.BodyScannerType', function(part) return part ~= old and kind(part) == kind(old) end) == 0
+		end)
+	end
+	if of(old, 'cabin') > of(new, 'cabin') then
+		local _, berths = cap('cabin')
+		berths = berths - (P['cabin_occupied_cap'] or 0)
+		mission('more free cabins', function(m)
+			if m.type == 'searchrescue' then return berths < (tonumber(m.pickup_crew) or 0) + (tonumber(m.pickup_pass) or 0) end
+			return m.type == 'FindPerson' and m.flavour and m.flavour.taxi and berths < 1
+		end)
+	end
+	if of(old, 'cargo') > of(new, 'cargo') then
+		local space = P:GetComponent('CargoManager'):GetFreeSpace() - of(old, 'cargo') + of(new, 'cargo')
+		mission('more cargo space', function(m) return m.pickup and not m.cargo_picked_up and (m.amount or 0) > space end)
+	end
+	local now, after = cap('atmo_shield')
+	if after < now then
+		local bears = ShipDef[P.shipId].atmosphericPressureLimit
+		local function crushed(air) return air > bears * math.max(after, 1) and air <= bears * math.max(now, 1) end
+		local dock = P:GetDockedWith()
+		if dock and crushed(airAt(dock:GetSystemBody())) then lose('DANGER: the air at this station would crush the ship after the launch') end
+		mission('this hull shielding against the air there', function(m)
+			local path = m.location or m.destination
+			return type(path) == 'userdata' and path:IsBodyPath() and crushed(airAt(path:GetSystemBody()))
+		end)
+	end
+	return #out > 0 and table.concat(out, '; ') or nil
+end
+
+-- ---------------------------------------------------------------------------------------------------------------------
+-- The deals. Each returns the same as those in AIBridge.lua: what it costs, a text for the player, and the deed itself. 'loses' is what
+-- the player must hear before it.
+
+-- The shop on the player's screen keeps its own list, and would sell a part that is gone
+local function refreshScreen()
+	local view = require 'pigui.views.station-view'
+	local tab = view.tabs[view.currentTab]
+	if tab and tab.id == 'equipmentMarketView' then view:refreshTab(view.currentTab) end
+end
+
+local function instance(equip) return equip:isProto() and equip:Instance() or equip end
+
+local function warned(text, loses) return loses and text .. '. CAREFUL: ' .. loses or text end
+
+Parts.deals = {
+	buy_equipment = function(station, a)
+		local item = choose(station, a.name)
+		return { cost = item.price, text = 'Buy and install: ' .. item.equip:GetName(), run = function()
+			local equip = instance(item.equip)
+			if not set():Install(equip, item.slot) then error('it could not be installed', 0) end
+			PlayerState.AddMoney(-item.price)
+			station:AddEquipmentStock(equip:GetPrototype(), -1)
+			refreshScreen()
+		end }
+	end,
+
+	sell_equipment = function(station, a)
+		local part = find(a.part)
+		local why = stuck(part, placeOf(part))
+		if why then error(part:GetName() .. ' cannot be sold: ' .. why .. '. Nothing was done.', 0) end
+		local price, loses = sellPrice(station, part), losses(part)
+		return { cost = -price, loses = loses, text = warned('Take out and sell: ' .. part:GetName(), loses), run = function()
+			if not set():Remove(part) then error('it could not be taken out', 0) end
+			PlayerState.AddMoney(price)
+			station:AddEquipmentStock(part:GetPrototype(), 1)
+			refreshScreen()
+		end }
+	end,
+
+	-- All that can be known is checked before the old part leaves the ship. If the new one still does not go in, the old one comes back
+	swap_equipment = function(station, a)
+		local old = find(a.part)
+		local slot = placeOf(old)
+		local why = stuck(old, slot, true)
+		if why then error(old:GetName() .. ' cannot be taken out: ' .. why .. '. Nothing was done.', 0) end
+		local item = choose(station, a.name, old)
+		if item.equip:GetPrototype() == old:GetPrototype() then error('the same part is installed there already. Nothing was done.', 0) end
+		local gets, loses = sellPrice(station, old), losses(old, item.equip)
+		local text = string.format('Swap: sell %s for %s, buy and install %s for %s', old:GetName(), money(gets), item.equip:GetName(), money(item.price))
+		if isA(item.equip, 'hyperdrive') then text = text .. '. The new hyperdrive has no fuel yet' end
+		return { cost = item.price - gets, loses = loses, text = warned(text, loses), run = function()
+			local ship, equip = set(), instance(item.equip)
+			if not ship:Remove(old) then error('the old part could not be taken out', 0) end
+			local ok, installed = pcall(ship.Install, ship, equip, slot)
+			if not ok or not installed then
+				pcall(ship.Remove, ship, equip) -- an error can come when it is half in
+				if not ship:Install(old, slot) then error('the new part did not fit, and the old one did not go back in', 0) end
+				error('the new part could not be installed. The old one is in its place again, and no money was spent', 0)
+			end
+			PlayerState.AddMoney(gets - item.price)
+			station:AddEquipmentStock(old:GetPrototype(), 1)
+			station:AddEquipmentStock(equip:GetPrototype(), -1)
+			refreshScreen()
+		end }
+	end,
+}
+
+-- ---------------------------------------------------------------------------------------------------------------------
+-- What the AI can read
+
+local function round(x, n) local m = 10 ^ (n or 0); return math.floor(x * m + 0.5) / m end
+local function clean(text) return text and tostring(text):gsub('%s+', ' '):match('^ ?(.-) ?$') or nil end
+local function sizeOf(part) return part.slot and part.slot.size or nil end
+
+-- The parts in the ship and its empty places. Prices only at a station
+function Parts.installed(array)
+	local station, parts, empty = Game.player:GetDockedWith(), array(), {}
+	for _, p in ipairs(places()) do
+		if p.part then
+			parts[#parts + 1] = {
+				part = handleOf(p.part), name = p.part:GetName(), place = placeName(p.slot), inside = p.inside and handleOf(p.inside) or nil, size = sizeOf(p.part), mass_t = round(p.part.mass, 2),
+				sells_for = station and round(sellPrice(station, p.part)) or nil, cannot_be_sold = stuck(p.part, p.slot), ship_loses = losses(p.part),
+			}
+		else
+			local key = placeName(p.slot) .. ', size ' .. p.slot.size
+			empty[key] = (empty[key] or 0) + 1
+		end
+	end
+	table.sort(parts, function(x, y) return x.place < y.place or x.place == y.place and tonumber(x.part:sub(6)) < tonumber(y.part:sub(6)) end)
+	return { station = station and station.label or nil, installed = parts, empty_places = empty, free_volume_m3 = round(set():GetFreeVolume(), 1), money = round(PlayerState.GetMoney()),
+		note = (station and '' or 'the ship is not docked, so there are no prices. ') .. "'ship_loses' is what the ship or a mission misses without the part. pioneer_station 'equipment' with a 'part' shows what can take its place, "
+			.. "and pioneer_deal has 'sell_equipment' and 'swap_equipment'" }
+end
+
+-- What the shop sells. With a.part: what can take the place of that part, and the cost after the old one is sold
+function Parts.shop(station, a, array, radar)
+	local out, want, old = array(), a.name and a.name:lower(), a.part and find(a.part) or nil
+	local gets = old and sellPrice(station, old) or nil
+	for _, proto in pairs(Equipment.new) do
+		local item = (not want or proto:GetName():lower():find(want, 1, true)) and shopItem(station, proto, old)
+		if item and (item.why == nil or want or old) and not (old and proto == old:GetPrototype()) then
+			out[#out + 1] = {
+				name = item.equip:GetName(), price = round(item.price), cost_of_the_swap = old and round(item.price - gets) or nil, stock = item.stock, size = sizeOf(item.equip), mass_t = item.equip.mass,
+				cannot_be_installed = item.why, about = (want or old) and clean(item.equip:GetDescription()) or nil,
+			}
+		end
+	end
+	table.sort(out, function(x, y) return x.price < y.price end)
+	local note
+	if old then
+		local why = stuck(old, placeOf(old), true)
+		note = why and old:GetName() .. ' cannot be taken out: ' .. why .. '. ' or "pioneer_deal 'swap_equipment' sells the old part and installs the new one in one step. A 'cost_of_the_swap' below 0 is money for the player"
+	else
+		note = (want and '' or "only what fits in a free place now. Search with a name for the rest, and for what a thing does. For something better in a place that is taken, see 'installed'. ")
+			.. (radar and '' or 'The ship has no radar, so it gives no warning of ships that come near: suggest one. ') .. 'pioneer_deal buys it, or the game asks the player first'
+	end
+	return { station = station.label, instead_of = old and { part = a.part, name = old:GetName(), sells_for = round(gets) } or nil, equipment = out, money = round(PlayerState.GetMoney()),
+		no_radar = not radar or nil, note = note }
+end
+
+return Parts
