@@ -19,7 +19,7 @@ copilot that talks with the player and flies the ship.
 | --- | --- | --- |
 | [mac-20260907-1](https://github.com/mrchriswanderson/pioneer/releases/tag/mac-20260907-1) | The game on a Mac, without the copilot | Published 2026-12-26 |
 | [r1](https://github.com/mrchriswanderson/pioneer/releases/tag/r1) | The Mac game with the AI copilot: it flew to Los Angeles and docked | Published 2026-12-26. B-014 is still open |
-| **r2** | The copilot at the station: prices, missions, jobs by prompt. Then combat, and jumps to other stars | **Being built now** |
+| [r2](https://github.com/mrchriswanderson/pioneer/releases/tag/r2) | The copilot at the station: prices, missions, jobs by prompt. Then combat, and jumps to other stars | Published 2026-12-28. Codex is untested (B-014) |
 | **r3** | Fly and fight for real: ships that turn like real ships, pirates, friends and deception, new missions, a Log Book | Next, sec. 4.1 |
 | **r4** | The ship computer, its programs and its sensors | Planned, sec. 4.2 |
 | **r5** | Living stories: people, bounty hunters, smugglers | Planned, may change. Sec. 4.3 |
@@ -158,8 +158,8 @@ knowledge, habits and a character
 
 **To publish it**
 
-- [ ] **B-027** All tests pass, and each feature above was seen working in the game
-- [ ] **B-028** A branch, a tag, the downloads and the release page
+- [x] **B-027** All tests pass, and each feature above was seen working in the game, most of them by Claude in test copies
+- [x] **B-028** A branch, a tag, the downloads and the release page
 
 ## 4. The next releases: r3 to r10
 
@@ -321,6 +321,7 @@ Wanted, or only an idea. The label at the end says whose.
 | 2026-12-28 | The ship computer (B-040, B-043) moved from r3 to r4, with its three open questions (Chris). |
 | 2026-12-28 | B-093: ships turn like real ships. First in r3 (Chris). |
 | 2026-12-28 | B-014: Chris tries Codex, after the coding of r2. Until then its steps are marked **Untested**. |
+| 2026-12-28 | r2 is published (Chris). B-027 and B-028 are ticked. |
 | 2026-12-28 | B-012 is ticked: Chris opened a packed r2 as a download. B-096, a bug with two open copies, is new. |
 | 2026-12-28 | B-095: head tracking, for a later release (Chris). |
 | 2026-12-28 | B-094, a bug: the head tracking error (Chris). Fixed in r2. |

@@ -56,6 +56,14 @@ metadata:
 - Raiders come two to four at a time from several sides. They leave when your hold is empty or when half of them are destroyed.
 - Both judge you by what a scan of your ship shows. Two new practice fights show them.
 
+## 2026-12-28 -- r2 is published
+
+**Work item:** B-012, B-027, B-028
+**Status:** `LIVE-VERIFIED`
+
+- [r2](https://github.com/mrchriswanderson/pioneer/releases/tag/r2), from `abd48946d`: the game for Mac and the copilot. Both files were downloaded from the page again and checked.
+- Asked by Chris: "can you now compile and release r2, or do we have open items?"
+
 ## 2026-12-28 -- No head tracking error at the start
 
 **Work item:** B-094, B-095
