@@ -52,7 +52,7 @@ You need a [connected AI](https://github.com/mrchriswanderson/pioneer/wiki/Conne
 3. The ship flies there, shoots, and catches the pieces. It leaves the rubbish.
 4. You can take over at any time with **Take controls**. The ship then stops above the ground.
 
-It stops by itself when the hold is full, when the fuel is down to 25%, or when somebody shoots near the ship. It asks you before it sells the ore.
+It stops by itself when the hold is full, when the fuel is down to 25%, or when somebody shoots near the ship. It asks you before it sells the ore, except in **full autonomy**.
 
 ## What comes out
 

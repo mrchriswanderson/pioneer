@@ -45,7 +45,7 @@ Both cannons break one piece with each shot. The big one only shoots a little sl
 2. `pioneer_fly` with `mine` and the asteroid. With `tons` it stops earlier. Speed up time for the flight there. While it mines, time goes at 1x.
 3. `pioneer_wait` with a long time. `mined` in the program shows the goods, the shots, and the pieces that were missed.
 4. It stops by itself when the hold is full, at 25% fuel, when somebody shoots near the ship, or when the player takes the controls. The ship then hovers above the ground.
-5. Fly to a station that buys it. **The ore belongs to the player,** so the game asks before you sell it.
+5. Fly to a station that buys it. **The ore belongs to the player,** so the game asks before you sell it, except in full autonomy.
 
 A full hold of precious metals is what pirates look for. Think of [law and danger](law-and-danger.md) before the flight home.
 

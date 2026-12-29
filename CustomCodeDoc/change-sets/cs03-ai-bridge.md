@@ -119,7 +119,7 @@ the price fits into what is left of it. It asks with Yes and No for the rest, an
 `attack` with a lower limit for the hull. At the start the player's order is `escape`. An attack on an attacker with a lower limit asks too (B-085). In combat
 practice nothing is asked.
 
-With **AI takes jobs** the player can switch off all questions about missions in this list ([cs34](cs34-ai-takes-jobs.md)).
+With **AI asks about** the player can switch off some or all questions about missions in this list ([cs34](cs34-ai-takes-jobs.md)), or all questions of any kind ([cs36](cs36-full-autonomy.md)).
 
 Lawful missions that cost nothing are accepted without a question. The limit lies in the game and is saved with it. So neither the AI nor a text in an advert can raise it. It starts
 again at each docking.

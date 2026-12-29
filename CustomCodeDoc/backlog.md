@@ -35,7 +35,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-165**.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-167**.
   B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -200,8 +200,12 @@ program after it depends on how fast a ship turns.
 
 **Missions, memory and a bug**
 
+- [x] **B-165** **What the AI asks about, in five steps** (Chris, 2026-12-29), from **All: all jobs** to **Nothing: full autonomy**. In the last one it asks about nothing, also not about money
+  and attacks. It replaces the two choices of B-163 ([cs36](change-sets/cs36-full-autonomy.md))
+- [x] **B-166** **Bug, also in r2:** a client who sells the place of lost cargo wants about $500 to $1,000 first, but the advert did not say so to the copilot. The AI paid it without a question, whatever
+  **AI spends** said. Found and fixed with cs36
 - [x] **B-164** **Bigger or smaller text in the AI copilot window** (Chris, 2026-12-29), with **-** and **+** in its top right corner ([cs35](change-sets/cs35-copilot-text-size.md))
-- [x] **B-163** **The AI may take any job** (Chris, 2026-12-29: "can we make a button to allow for AI Agent to accept any job"). **AI takes jobs** in the copilot's window: ask about risky ones, as
+- [x] **B-163** (now with the words of B-165) **The AI may take any job** (Chris, 2026-12-29: "can we make a button to allow for AI Agent to accept any job"). **AI takes jobs** in the copilot's window: ask about risky ones, as
   before, or any job, also risky or illegal ones and more than five. Chris put it in r3 ([cs34](change-sets/cs34-ai-takes-jobs.md))
 - [x] **B-098** **New kinds of story missions** ([design](2026-12-28-new-story-missions.md), [cs20](change-sets/cs20-new-story-missions.md)): to other stars, with cargo, with passengers, and with pirates on the way (Claude)
 - [x] **B-035** **The Log Book**, one for the player and the AI (Chris, 2026-12-28). It extends the game's own Flight Log with missions, events such as fights, tolls and
@@ -505,6 +509,7 @@ Claude's proposal: the first after r4, the other two with the tracks and station
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | New in r3: B-165, what the AI asks about, in five steps (Chris), and the bug B-166. Ticked: seen by Claude in a test copy, not yet flown with a real AI. |
 | 2026-12-29 | New in r3: B-164, the text size of the AI copilot window (Chris). Ticked: seen by Claude in a test copy. |
 | 2026-12-29 | New in r3: B-163, the AI may take any job (Chris). Ticked: seen by Claude in a test copy, not yet flown with a real AI. |
 | 2026-12-29 | New, with no release yet: B-162, a sensor array that helps the ship computer (Chris). A first design is in sec. 11 of the ship computer document. Claude proposes r4.1. |

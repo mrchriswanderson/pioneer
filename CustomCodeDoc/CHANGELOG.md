@@ -20,6 +20,14 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-29 -- What the AI asks about, in five steps
+
+**Work item:** B-165, B-166
+**Status:** `LIVE-VERIFIED` in a test copy, for r3
+
+- [cs36](change-sets/cs36-full-autonomy.md): the box **AI asks about** replaces **AI takes jobs**: all jobs, risky and illegal jobs, only illegal jobs, no jobs, or nothing (full autonomy).
+- Fixed: the AI could pay a client who wants money first for the place of lost cargo, without a question and above the limit.
+
 ## 2026-12-29 -- The text size of the AI copilot window
 
 **Work item:** B-164

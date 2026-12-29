@@ -270,13 +270,28 @@ local SPEND_STEPS = { 0, 250, 1000, 5000, 20000 }
 local purse = { limit = 0, spent = 0, total = 0, bought = {} }
 local STOPS_IN_ALL = 10  -- the limit in all is that of ten stops
 local OPEN_MISSIONS = 5  -- with so many open missions, the player is asked about the next one (B-086)
--- cs34: may the AI take any mission without a question (B-163)? Only the player sets it, with the box in the window, never the AI.
--- Money that a client wants first still counts against the spending limit.
-local jobs = { any = false }
+-- cs34, cs36: what the AI asks about. Only the player sets it, with the box in the window, never the AI. Each step asks less than the one before.
+-- Money, attacks and all else are asked in every step but the last. Money that a client wants first counts against the spending limit.
+local JOBS = {
+	{ id = 'all', label = 'All: all jobs', alone = 'none: the player decides about every mission' },
+	{ id = 'risky', label = 'Risky and illegal jobs', alone = 'safe and lawful ones, up to ' .. OPEN_MISSIONS .. ' open at a time' }, -- at the start
+	{ id = 'illegal', label = 'Only illegal jobs', alone = 'lawful ones, also risky ones, and any number' },
+	{ id = 'none', label = 'No jobs, but money and attacks', alone = 'any mission, also dangerous or illegal ones, and any number' },
+	{ id = 'full', label = 'Nothing: full autonomy', alone = 'any mission, also dangerous or illegal ones, and any number' },
+}
+local jobs = { asks = 'risky' }
+
+local function jobStep()
+	for i, step in ipairs(JOBS) do if step.id == jobs.asks then return i, step end end
+end
+
+-- Every question of the AI goes through 'concern' or 'ask', and both look here first. Without the permission to fly nothing changes
+local function fullAutonomy() return S.allowed and jobs.asks == 'full' end
 
 local function resetPurse(limit) purse.limit, purse.spent, purse.total = limit, 0, 0 end
 
 local function spending()
+	if jobs.asks == 'full' then return { no_limit = 'full autonomy: the player does not want to be asked. It is still their money' } end -- cs36
 	local all = purse.limit * STOPS_IN_ALL
 	return { limit_for_one_stop = purse.limit, left = round(math.max(0, math.min(purse.limit - purse.spent, all - purse.total))),
 		spent_since_the_player_set_the_limit = round(purse.total), limit_in_all = all }
@@ -324,7 +339,8 @@ local function status(a)
 		pirate_demands = demand(),
 		standing_here = not Practice.active and Standing.here() or nil,
 		may_spend_alone = spending(),
-		may_take_missions_alone = jobs.any and 'any mission' or 'safe and lawful ones, up to ' .. OPEN_MISSIONS .. ' open at a time', -- cs34
+		full_autonomy = jobs.asks == 'full' and 'on: the game asks the player about nothing, so decide by yourself' or nil, -- cs36
+		may_take_missions_alone = select(2, jobStep()).alone, -- cs34
 		practice = Practice.status(),
 		waiting_for_players_yes = S.offer and S.offer.text or nil,
 		last_program = programInfo(S.last),
@@ -467,7 +483,7 @@ end
 local function adInfo(station, ref, ad)
 	local open = type(ad.isEnabled) ~= 'function' or ad.isEnabled(ref)
 	return {
-		ad = 'ad:' .. ref, title = clean(ad.title), text = clean(ad.description), reward = ad.reward and round(ad.reward) or nil,
+		ad = 'ad:' .. ref, title = clean(ad.title), text = clean(ad.description), reward = ad.reward and round(ad.reward) or nil, client_wants_first = ad.price and round(ad.price) or nil,
 		due = dueInfo(ad.due), place = placeInfo(ad.location), open_to_player = open and true or false, danger = ad.danger,
 	}
 end
@@ -753,7 +769,7 @@ local deals = {
 		local where = placeInfo(ad.location)
 		where = where and (' - ' .. (where.name and where.name .. ', ' or '') .. (where.system or '')) or ''
 		-- a client who wants money first has a reward below 0
-		local first = math.max(0, -(ad.reward or 0))
+		local first = ad.price or math.max(0, -(ad.reward or 0))
 		return { cost = first, text = string.format("Accept the mission '%s'%s, reward %s%s", clean(ad.title), where, money(math.max(0, ad.reward or 0)),
 			(ad.due and ', due ' .. Format.Date(ad.due) or '') .. (ad.danger and '. DANGER: ' .. ad.danger .. ', a pirate may wait on the way' or '')), run = function()
 			if Game.paused then error('the game is paused, and clients do not answer then', 0) end
@@ -899,23 +915,36 @@ local function check(a)
 end
 
 -- What the AI does by itself, and what it asks the player
-local HARM = { assassination = 'it is about killing somebody', combat = 'it is about fighting' }
+local ILLEGAL = { goods = 'it is about illegal goods', arms = 'it is about weapons for a dealer' }
+
+-- Why a mission is illegal, or nil
+local function illegalJob(ad)
+	if ad.icon == 'assassination' then return 'it is about killing somebody' end
+	if ad.band then return 'it is for pirates' end
+	return ILLEGAL[ad.illegal]
+end
+
+-- Why a mission is risky, or nil
+local function riskyJob(ad)
+	if ad.icon == 'combat' then return 'it is about fighting' end
+	if ad.danger then return 'a pirate may wait on the way, danger ' .. ad.danger end
+	if ad.location and ad.location.IsSameSystem and not ad.location:IsSameSystem(Game.system.path) then
+		local ok, route = pcall(Stars.route, ad.location:SystemOnly())
+		if not ok or not route then return 'it is in another star system, and the ship has no safe route there' end
+	end
+	local open = 0
+	for _ in pairs(Character.persistent.player.missions) do open = open + 1 end
+	if open >= OPEN_MISSIONS then return 'there are ' .. open .. ' open missions already' end
+end
 
 -- Why the player has to be asked, or nil
 local function concern(station, a, deal)
 	if not S.allowed then return 'the player has the controls' end
-	if a.action == 'accept_mission' and not jobs.any then -- cs34
+	if fullAutonomy() then return nil end -- cs36
+	if a.action == 'accept_mission' then
 		local _, ad = openAdvert(station, a.ad)
-		if HARM[ad.icon] then return HARM[ad.icon] end
-		if ad.danger then return 'a pirate may wait on the way, danger ' .. ad.danger end
-		if ad.band then return 'it is for pirates' end
-		if ad.location and ad.location.IsSameSystem and not ad.location:IsSameSystem(Game.system.path) then
-			local ok, route = pcall(Stars.route, ad.location:SystemOnly())
-			if not ok or not route then return 'it is in another star system, and the ship has no safe route there' end
-		end
-		local open = 0
-		for _ in pairs(Character.persistent.player.missions) do open = open + 1 end
-		if open >= OPEN_MISSIONS then return 'there are ' .. open .. ' open missions already' end
+		local why = jobs.asks ~= 'none' and (illegalJob(ad) or jobs.asks ~= 'illegal' and riskyJob(ad)) or jobs.asks == 'all' and 'the player decides about every mission'
+		if why then return why end
 	elseif a.action == 'buy' or a.action == 'sell' then
 		if not Game.system:IsCommodityLegal(findGoods(a.name).name) then return 'these goods are illegal here' end
 		if purse.limit == 0 then return 'the player decides about trade' end
@@ -928,6 +957,8 @@ local function concern(station, a, deal)
 		return 'you have spent ' .. money(purse.total) .. ' since the player set the limit. They can start a new count in the window'
 	end
 end
+
+local BIG_DEAL = 1000  -- from this price on, the Log Book keeps what the AI did in full autonomy (cs36)
 
 local function propose(a)
 	local station = dockedStation()
@@ -959,16 +990,17 @@ local function propose(a)
 	local before = PlayerState.GetMoney()
 	local ok, said = pcall(deal.run)
 	local paid = before - PlayerState.GetMoney()
-	purse.spent, purse.total = purse.spent + math.max(0, paid), purse.total + math.max(0, paid)
+	if not fullAutonomy() then purse.spent, purse.total = purse.spent + math.max(0, paid), purse.total + math.max(0, paid) end
 	if ok and (a.action == 'buy' or a.action == 'sell') then
 		local id = findGoods(a.name).name
-		purse.bought[id] = (purse.bought[id] or 0) + (a.action == 'buy' and a.amount or -a.amount)
+		purse.bought[id] = math.max(0, (purse.bought[id] or 0) + (a.action == 'buy' and a.amount or -a.amount))
 	end
 	if not ok then
 		chatLine('note', 'It could not be done: ' .. text)
 		error('it could not be done: ' .. tostring(said), 0)
 	end
 	chatLine('note', 'The AI did: ' .. text)
+	if fullAutonomy() and math.abs(paid) >= BIG_DEAL then LogBook.event('The AI decided: ' .. text) end -- cs36
 	Memory.touch() -- cs19
 	return { done = text, paid = round(paid, 2), answer = a.action ~= 'accept_mission' and said or nil, client_says = a.action == 'accept_mission' and said or nil, spending = spending(), next = 'it is done, without a question. Tell the player in one sentence' }
 end
@@ -1332,8 +1364,14 @@ local function riskier(order)
 end
 
 local function ask(text, run, byPlayer)
+	if fullAutonomy() and not byPlayer then -- cs36
+		run()
+		chatLine('note', 'The AI decided: ' .. text)
+		LogBook.event('The AI decided: ' .. text)
+		return { done = text, program = programInfo(S.program), next = 'it is done, without a question. Tell the player in one sentence' }
+	end
 	if S.offer then error("the player has not answered yet: '" .. S.offer.text .. "'. Nothing was done.", 0) end
-	S.offer = { text = text, shown = Engine.nowTime, run = run }
+	S.offer = { text = text, shown = Engine.nowTime, run = run, byPlayer = byPlayer }
 	if not byPlayer then chatLine('note', 'The AI asks: ' .. text) end
 	return { asked_the_player = text, next = 'nothing is done yet. Use pioneer_wait for the answer' }
 end
@@ -1406,7 +1444,7 @@ local function fight(a)
 		end
 		local order = { if_attacked = a.if_attacked, run_below_hull = math.max(0, math.min(a.run_below_hull or 40, 95)) }
 		local words = 'If we are attacked: ' .. ({ attack = 'fight, and run below ' .. order.run_below_hull .. '% hull', escape = 'run', jump = 'jump to another star', report = 'do nothing, only tell the AI' })[a.if_attacked]
-		if riskier(order) then
+		if riskier(order) and not fullAutonomy() then -- in full autonomy it holds only as long as that does (cs36)
 			local out = ask(words, function() mayFly(); S.orders, S.agreed = order, order end)
 			out.standing_order_until_then = S.orders
 			return out
@@ -1558,10 +1596,12 @@ local function scan(a)
 	return out
 end
 
-Serializer:Register('AIBridgeFightLog', function() return { fights = fightLog, spend_limit = purse.limit, spent = purse.spent, spent_total = purse.total, bought = purse.bought, any_job = jobs.any } end, function(data)
+Serializer:Register('AIBridgeFightLog', function() return { fights = fightLog, spend_limit = purse.limit, spent = purse.spent, spent_total = purse.total, bought = purse.bought, any_job = jobs.asks == 'none' or jobs.asks == 'full', asks_about = jobs.asks } end, function(data)
 	fightLog = data.fights or {}
 	purse.limit, purse.spent, purse.total, purse.bought = data.spend_limit or 0, data.spent or 0, data.spent_total or 0, data.bought or {}
-	jobs.any = data.any_job == true -- cs34: older saved games do not have it
+	-- cs34, cs36: a saved game from before has neither, and one from the first test app has only any_job
+	jobs.asks = data.asks_about or data.any_job and 'none' or 'risky'
+	if not jobStep() then jobs.asks = 'risky' end
 end)
 
 -- What is the same before every flight. Returns the ship's state, and the program that it ends
@@ -1939,6 +1979,25 @@ local function changeText(by)
 	Engine.SaveSettings()
 end
 
+-- cs34, cs36: the player's choice in the box 'AI asks about'
+local function setJobs(asks)
+	local before = jobs.asks
+	jobs.asks = asks
+	local _, step = jobStep()
+	event("the player changed what you ask about to '" .. step.label .. "'. " .. (asks == 'full' and 'The game asks them about nothing any more: decide by yourself'
+		or 'You may accept without a question: ' .. step.alone .. '. Money, attacks and other matters are still asked'), asks == 'full' and 'the player gave you full autonomy')
+	if asks == 'full' and S.offer and not S.offer.byPlayer then
+		event("the open question is gone, and nothing was done: '" .. S.offer.text .. "'. Decide by yourself")
+		S.offer = nil
+	end
+	-- the player never said yes to a riskier order from that time
+	if before == 'full' and riskier(S.orders) then
+		S.orders = S.agreed
+		event('the standing order is again the one that the player knows: ' .. S.orders.if_attacked)
+		chatLine('note', 'The order for an attack is again the one you know: ' .. S.orders.if_attacked)
+	end
+end
+
 local function draw()
 	if not textStep then findTextStep() end
 	local percent = TEXT_STEPS[textStep] / 100
@@ -1984,23 +2043,29 @@ local function draw()
 					labels[i] = n == 0 and 'Ask me about all money' or 'Up to ' .. money(n) .. ' for each stop'
 					if n == purse.limit then at = i end
 				end
-				ui.text('AI spends'); ui.sameLine()
-				ui.nextItemWidth(-1) -- cs35: up to the edge, or a long choice is cut off
-				local changed, now = ui.combo('##aicopilot-spends', at - 1, labels)
-				if changed and SPEND_STEPS[now + 1] ~= purse.limit then
-					resetPurse(SPEND_STEPS[now + 1])
-					event('the player changed what you may spend without a question: ' .. (purse.limit == 0 and 'nothing' or money(purse.limit) .. ' for each stop at a station'))
+				if jobs.asks == 'full' then ui.textColored(colors.fontDim, 'AI spends: no limit, full autonomy') else -- cs36
+					ui.text('AI spends'); ui.sameLine()
+					ui.nextItemWidth(-1) -- cs35: up to the edge, or a long choice is cut off
+					local changed, now = ui.combo('##aicopilot-spends', at - 1, labels)
+					if changed and SPEND_STEPS[now + 1] ~= purse.limit then
+						resetPurse(SPEND_STEPS[now + 1])
+						event('the player changed what you may spend without a question: ' .. (purse.limit == 0 and 'nothing' or money(purse.limit) .. ' for each stop at a station'))
+					end
+					if purse.total > 0 then
+						ui.text('Spent by itself: ' .. money(purse.total) .. ' of ' .. money(purse.limit * STOPS_IN_ALL)); ui.sameLine()
+						if ui.button('Count anew', Vector2(0, 0)) then resetPurse(purse.limit); event('the player set your spending back to zero') end
+					end
 				end
-				if purse.total > 0 then
-					ui.text('Spent by itself: ' .. money(purse.total) .. ' of ' .. money(purse.limit * STOPS_IN_ALL)); ui.sameLine()
-					if ui.button('Count anew', Vector2(0, 0)) then resetPurse(purse.limit); event('the player set your spending back to zero') end
-				end
-				ui.text('AI takes jobs'); ui.sameLine() -- cs34
+				ui.text('AI asks about'); ui.sameLine() -- cs34, cs36
 				ui.nextItemWidth(-1) -- cs35: up to the edge, or a long choice is cut off
-				local jobsChanged, jobsNow = ui.combo('##aicopilot-jobs', jobs.any and 1 or 0, { 'Ask me about risky ones', 'Any job, even risky or illegal' })
-				if jobsChanged and (jobsNow == 1) ~= jobs.any then
-					jobs.any = jobsNow == 1
-					event('the player changed which missions you may accept without a question: ' .. (jobs.any and 'any mission, also dangerous or illegal ones, and any number' or 'only safe and lawful ones, up to ' .. OPEN_MISSIONS .. ' open at a time'))
+				local steps, step = {}, jobStep()
+				for i, e in ipairs(JOBS) do steps[i] = e.label end
+				local jobsChanged, jobsNow = ui.combo('##aicopilot-jobs', step - 1, steps)
+				if jobsChanged and jobsNow ~= step - 1 then setJobs(JOBS[jobsNow + 1].id) end
+				if jobs.asks == 'full' then
+					ui.pushTextWrapPos(0.0)
+					ui.textColored(colors.alertYellow, 'The AI asks about nothing: money, trade, attacks and all else')
+					ui.popTextWrapPos()
 				end
 			end
 			local toll = TollTakers.demand()
@@ -2155,7 +2220,7 @@ Event.Register('onGameEnd', function()
 	fightLog, purse.bought = {}, {}
 	Memory.stop() -- cs19
 	resetPurse(0)
-	jobs.any = false -- cs34
+	jobs.asks = 'risky' -- cs34
 	S = nil
 	for _, w in ipairs(waits) do refuse(w.id, 'The flight has ended: the player left the game, or loads another one.') end
 	waits = {}
