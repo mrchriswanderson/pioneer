@@ -43,7 +43,7 @@ The switch is **Enable Autosave** in the settings. Upstream's own saves are as b
 - **Continue** in the main menu also takes these saves, when one is the newest.
 - **With an AI on board** the game also makes the saves of cs19. They do not depend on the switch. Two sets do no harm.
 
-To see all these saves in the list, press the eye in the window that loads a game: names that start with `_` are hidden at first.
+To see all these saves in the list, press **Show autosaves**, a button with a picture, in the window that loads a game. Names that start with `_` are hidden at first.
 
 ## 4. Tests (2026-12-29, hidden test copies)
 

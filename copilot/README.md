@@ -103,7 +103,7 @@ Check it with `claude mcp list`. `pioneer` must be there. In a new session, `/mc
 
 The AI gets its notes, tells you where you are, and asks for **Let the AI fly**. That permission never comes back by itself.
 
-- **After a crash or a closed window** the same three steps work. While an AI is on board, the game saves about every five minutes, in two saved games of its own. Since r3 it also does so without an AI.
+- **After a crash or a closed window** the same three steps work. While an AI is on board, the game saves about every five minutes, in two saved games of its own. From r3 on it does so without an AI too, unless autosave is switched off.
 - **The memory belongs to the saved game.** When you load an older one, the AI knows what it knew then.
 - It holds the AI's short notes, the last flight, the standing order, the spending and the last six lines of your talk. If you give a saved game to somebody, they get these too.
 
