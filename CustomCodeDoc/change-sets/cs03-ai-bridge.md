@@ -93,7 +93,7 @@ only sets the rules before.
 | `react()` | The standing order, at the first hit of each attacker: `escape` (the start setting), `attack` or `report`. Only while the AI may fly |
 | `attack()` | `Ship:AIKill`, the autopilot of the pirates. Lasers only |
 | `updateFight()` | Ends the fight when the target is destroyed or gone, and turns it into an escape when the hull is below `run_below_hull` |
-| `defend()` | ECM against a missile, while the AI may fly, and not where a station enforces the law |
+| `defend()` | ECM against a missile that comes nearer, while the AI may fly, and not where a station enforces the law. The first try comes when there is just time for a second one, because the chance grows as the missile comes nearer |
 | `needsYes()` | The player is asked before an attack on a ship that has not hit us, on the police, or within a station's law range (50 km) |
 
 One script can register an event of the game only once. A second `Event.Register` for the same event replaces the first without an error.
@@ -168,6 +168,8 @@ switches it back. No enemy of the game fires missiles by itself, so the practice
   High, paid $225. The check said 1.57 days and 59% fuel for the way there; it took 1.67 days and 64%.
 - **r2, practice with a real AI, the other two fights:** the weak pirate was beaten in 79 s with 100% hull. From the pirate with missiles the ship ran
   at 47% hull and got away; it did not win.
+- **ECM (B-106, 2026-12-28),** in the practice fight with four missiles. Before: it was never used, and the hull went down to 48%. After, in two fights: 7 of 8 missiles were
+  stopped, one hit the shields, and the hull stayed at 100%. All fights with missiles above are from before this fix.
 - **r2, the tighter rules,** with a test client: it sold what it had bought and asked for the player's cargo, asked for each riskier order and for no safer one, and
   asked at the sixth mission. The sum was kept in a saved game, and the button set it to zero. A ship that was hit fled and docked, and the log had the fight.
 - **Not tested:** the limit of ten stops when it is reached. Linux, Codex. Windows has no bridge yet.
@@ -186,6 +188,7 @@ switches it back. No enemy of the game fires missiles by itself, so the practice
 
 | When | What |
 | --- | --- |
+| 2026-12-28 | ECM really works against missiles (B-106). |
 | 2026-12-28 | r2: the watch for unknown ships (B-092). |
 | 2026-12-26 | r2: the AI asks before it sells the player's cargo, takes a sixth mission or gives a riskier order, and has a limit in all. |
 | 2026-12-26 | r2: the AI acts by itself up to a limit, `scan`, the captain's handbook, and a pilot of unknown skill in combat practice. |

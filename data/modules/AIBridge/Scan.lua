@@ -6,8 +6,10 @@
 -- What the player's ship knows about another ship. M.report is the ONLY place that looks at the other ship itself. Everything
 -- else reads the report: values, how sure each one is, and how old. A device that deceives a scanner then changes only this file.
 
+local Equipment = require 'Equipment'
 local Game = require 'Game'
 local HullConfig = require 'HullConfig'
+local Masks = require 'modules.Masks.Masks' -- cs14
 local ShipDef = require 'ShipDef'
 
 local M = {}
@@ -40,8 +42,48 @@ local function usual(shipId)
 	return math.max(4, guns * 0.6), shields * 0.5
 end
 
+-- How many places its type has for guns and for devices such as a mask. Everybody can look that up
+local function places(shipId)
+	local config, guns, utility = HullConfig.GetHullConfig(shipId), 0, 0
+	for _, slot in pairs(config and config.slots or {}) do
+		if slot.type:match('^weapon') then guns = guns + 1 elseif slot.type:match('^utility') then utility = utility + 1 end
+	end
+	return guns, utility
+end
+
+-- ---------------------------------------------------------------------------------------------------------------------
+-- A mask against a scanner (cs14). The higher number wins, without dice, so that a captain can learn from the result
+
+local CLOSE_M = 1e4
+local PATIENT_S = 20
+local PAUSE_S = 60      -- a longer pause between two looks, and the watch begins anew
+local MASKED = { 'gun_power', 'shield_t', 'shields_percent', 'hull_percent', 'armed', 'guns', 'missiles' }
+local DOUBT = 0.5       -- how sure a value is that may be false
+
+-- Is this scan deceived? Returns the mode of the mask when it is
+local function deceived(ship, level, known, from)
+	local now, mode, strength = Game.time, Masks.worn(ship)
+	if not known.watch or now - known.watch.last > PAUSE_S then known.watch = { since = now, last = now } end
+	known.watch.last = now
+	if not mode then
+		if known.mask == 'suspected' then known.mask = nil end
+		known.open = true
+		return nil
+	end
+	-- a ship that was scanned without its mask cannot put one on afterwards
+	if known.mask == 'seen' or known.open then known.mask = 'seen'; return nil end
+	local look = level + (from and from:DistanceTo(ship) < CLOSE_M and 1 or 0) + (now - known.watch.since >= PATIENT_S and 1 or 0)
+	local mask = look > strength and 'seen' or (look == strength or known.mask == 'suspected') and 'suspected' or nil
+	if mask ~= known.mask then
+		known.mask = mask
+		for _, field in ipairs(MASKED) do if known[field] then known[field].sure = 0 end end
+	end
+	return mask ~= 'seen' and mode or nil
+end
+
 -- known: what earlier looks have found, kept by the caller for each ship. level: 0 no scanner, 1 target scanner, 2 the advanced one
-function M.report(ship, level, known)
+-- from: the ship that looks. Without it the look counts as one from far away
+function M.report(ship, level, known, from)
 	local now = Game.time
 	local function learn(field, value, sure)
 		local old = known[field]
@@ -62,23 +104,48 @@ function M.report(ship, level, known)
 		learn('shields_percent', 100, 0.3)
 	end
 	if level >= 1 then
-		local power = gunPower(ship)
-		learn('hull_percent', ship:GetHullPercent(), 0.95)
-		learn('shields_percent', ship:GetShieldsPercent() or 0, 0.95)
-		learn('armed', power > 0, 0.9)
-		learn('mass_t', ship.staticMass, 0.95)
-		learn('turn_s', ship:GetTurnTime(), 0.9)
-		if not ship:GetShieldsPercent() then learn('shield_t', 0, 0.9) end
-		if power == 0 then learn('gun_power', 0, 0.9) end
-	end
-	if level >= 2 then
 		local power, names = gunPower(ship)
-		learn('gun_power', power, 0.9)
-		learn('guns', names, 0.9)
-		learn('shield_t', (ship['shield_cap'] or 0) * SHIELD_T, 0.9)
-		learn('missiles', #ship:GetComponent('EquipSet'):GetInstalledOfType('missile'), 0.9)
+		local is = { hull = ship:GetHullPercent(), shields = ship:GetShieldsPercent(), shield_t = (ship['shield_cap'] or 0) * SHIELD_T, power = power, guns = names,
+			missiles = #ship:GetComponent('EquipSet'):GetInstalledOfType('missile') }
+		local mode, says = deceived(ship, level, known, from), is
+		if mode then
+			local guns, shields = usual(ship.shipId)
+			if mode == 'lion' then
+				local twice = {}
+				for _ = 1, 2 do for _, n in ipairs(names) do twice[#twice + 1] = n end end
+				if #twice == 0 then twice[1] = Equipment.Get('laser.pulsecannon_2mw'):GetName() end
+				says = { hull = 100, shields = 100, shield_t = math.max(2 * is.shield_t, 2 * shields, SHIELD_T), power = math.max(2 * power, guns), guns = twice, missiles = is.missiles }
+			else
+				says = { hull = is.hull, shields = nil, shield_t = 0, power = 0, guns = {}, missiles = 0 }
+			end
+			known.fooled = mode
+		end
+		known.is = is -- only for M.truth
+		local sure, exact = known.mask == 'suspected' and DOUBT or 0.9, known.mask == 'suspected' and DOUBT or 0.95
+		learn('hull_percent', says.hull, exact)
+		learn('shields_percent', says.shields or 0, exact)
+		learn('armed', says.power > 0, sure)
+		learn('mass_t', ship.staticMass, 0.95)
+		learn('turn_s', ship:GetTurnTime(), 0.9) -- cs16
+		if not says.shields then learn('shield_t', 0, sure) elseif known.shield_t.sure == 0 then known.shield_t = { value = select(2, usual(ship.shipId)), sure = 0.3, at = now } end
+		if says.power == 0 then learn('gun_power', 0, sure) elseif known.gun_power.sure == 0 then known.gun_power = { value = (usual(ship.shipId)), sure = 0.3, at = now } end
+		if level >= 2 then
+			learn('gun_power', says.power, sure)
+			learn('guns', says.guns, sure)
+			learn('shield_t', says.shield_t, sure)
+			learn('missiles', says.missiles, sure)
+		end
 	end
 	return known
+end
+
+-- After a fight: what a mask had hidden, in one sentence, or nil when nobody was fooled. Never call it before the fight is over
+function M.truth(known)
+	if not known.fooled or not known.is then return nil end
+	local is, lion = known.is, known.fooled == 'lion'
+	known.fooled = nil
+	return string.format('%s wore a mask that made it look %s. It really had %s, and %s', known.name.value, lion and 'stronger' or 'weaker',
+		#is.guns > 0 and table.concat(is.guns, ' and ') or 'no gun', is.shield_t > 0 and 'shields worth ' .. is.shield_t .. ' t of hull' or 'no shield')
 end
 
 -- The report in few words for the AI
@@ -98,6 +165,11 @@ function M.show(known)
 	put('type', 'type'); put('mass_t', 'mass_t'); put('hull_t', 'hull_t'); put('hull_percent', 'hull_percent'); put('shield_t', 'shield_t')
 	put('shields_percent', 'shields_percent'); put('armed', 'armed'); put('guns', 'guns')
 	put('gun_power_t_per_s', 'gun_power', 1); put('missiles', 'missiles'); put('turn_around_s', 'turn_s', 1)
+	-- facts about the type, for a captain who compares them with the report
+	out.places_of_this_type = { guns = 0, utility = 0 }
+	out.places_of_this_type.guns, out.places_of_this_type.utility = places(known.type.value)
+	if known.mask == 'seen' then out.mask = 'it wears a mask, and we see through it: these values are true'
+	elseif known.mask == 'suspected' then out.mask = 'something does not add up: a mask may hide the true hull, shields and guns. Closer than 10 km and 20 seconds of watching help' end
 	return out, least
 end
 
@@ -124,6 +196,9 @@ function M.pilot(seen)
 	for i in ipairs(p) do p[i] = p[i] / sum; if p[i] > p[best] then best = i end end
 	return p, LEVELS[best], p[best]
 end
+
+-- What the player's own scanner shows of a ship. AIBridge.lua sets it, so that the screen and the AI read one report
+M.look = function(ship) end
 
 function M.inGunRange(d) return d < GUN_RANGE end
 
@@ -155,23 +230,33 @@ local function winWith(me, enemies, level)
 end
 
 -- known: a list of reports, seen: what each pilot has shown, in the same order. Returns the chance, and its range
-function M.chance(ship, reports, seen)
+-- count: for a pirate who asks how a group of ships like its own would do
+function M.chance(ship, reports, seen, count)
 	local me = { hp = ShipDef[ship.shipId].hullMass * ship:GetHullPercent() / 100 + (ship['shield_cap'] or 0) * SHIELD_T * (ship:GetShieldsPercent() or 0) / 100,
 		power = gunPower(ship), size = ship:GetPhysicalRadius(), turn = ship:GetTurnTime() }
+	if count and count > 1 then -- they fire together at first, and fewer of them later
+		me.hp, me.power = me.hp * count, me.power * (count + 1) / 2
+	end
 	if me.power <= 0 then return 0, 0, 0 end
-	local enemies, sure, p = {}, 1, { 0, 0, 0, 0 }
+	local enemies, sure, p, doubt = {}, 1, { 0, 0, 0, 0 }, false
 	for i, k in ipairs(reports) do
 		enemies[i] = { hp = math.max(0.5, k.hull_t.value * k.hull_percent.value / 100 + k.shield_t.value * k.shields_percent.value / 100),
 			power = k.gun_power.value, size = k.size_m.value, turn = k.turn_s and k.turn_s.value }
+		if k.mask == 'suspected' then -- the other way round it would be a ship of its type that is much stronger, or much weaker, than reported
+			local guns, shields = usual(k.type.value)
+			local weak = k.gun_power.value < guns
+			enemies[i].other = { hp = k.hull_t.value + (weak and 1.5 * shields or 0), power = guns * (weak and 1.5 or 0.5), size = k.size_m.value, turn = enemies[i].turn }
+		end
 		sure = math.min(sure, k.gun_power.sure, k.shield_t.sure)
+		doubt = doubt or k.mask == 'suspected'
 		for level, x in ipairs((M.pilot(seen[i]))) do p[level] = p[level] + x / #reports end
 	end
 	-- What is only known from the type of ship may be off by this much, both ways. Each case counts by how likely it is
 	local off, cases, sum = 1 + (1 - sure) * 0.6, {}, 0
 	for level, weight in ipairs(p) do
-		for _, way in ipairs({ { off, 0.25 }, { 1, 0.5 }, { 1 / off, 0.25 } }) do
+		for _, way in ipairs(doubt and { { 1, 0.5 }, { 1, 0.5, true } } or { { off, 0.25 }, { 1, 0.5 }, { 1 / off, 0.25 } }) do
 			local seenAs = {}
-			for i, e in ipairs(enemies) do seenAs[i] = { hp = e.hp * way[1], power = e.power * way[1], size = e.size, turn = e.turn } end
+			for i, e in ipairs(enemies) do e = way[3] and e.other or e; seenAs[i] = { hp = e.hp * way[1], power = e.power * way[1], size = e.size, turn = e.turn } end
 			local win = winWith(me, seenAs, level)
 			cases[#cases + 1] = { win, weight * way[2] }
 			sum = sum + win * weight * way[2]
