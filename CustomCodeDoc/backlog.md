@@ -36,7 +36,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-179**.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-180**.
   B-167 and B-171 are kept for r3.1: the AI sees what the radar screen shows, and Find my ship.
   B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
@@ -454,7 +454,10 @@ Wanted, or only an idea. The label at the end says whose.
 - [ ] **B-039** The renderer in the long term: [open-points.md](open-points.md) sec. 1
 - [ ] **B-044** **Machine learning modules**, trained on simulated fights and installed like a program (Chris)
 - [ ] **B-052** More facts about planets and star systems, and screenshots, for the AI (Claude)
-- [ ] **B-054** A name and a look of our own for the project (Claude)
+- [ ] **B-054** **A name and a look of our own for the project** (Claude's idea; Chris asked for a recommendation on 2026-12-29). A draft plan:
+  [2026-12-29-own-identity.md](2026-12-29-own-identity.md). The name, the pictures and the time are Chris's choice
+- [ ] **B-179** **A clear source for every file:** write the star colors again from the published formula, and replace or confirm six sounds and tracks and three height maps
+  that came with the original game without a named source. Add a `LICENSE` file, and lead players from the About window and the error message to us. Needed before Steam (B-178)
 - [ ] **B-057** The AI knows the law, its fines and its reputation, and hears the messages of stations (Claude)
 - [ ] **B-058** The AI buys equipment and ships, after the player's yes (Claude)
 - [ ] **B-059** The AI hires and manages a crew, after the player's yes (Claude)
@@ -558,6 +561,7 @@ Claude's proposal: the first after r4, the other two with the tracks and station
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | New, with no release yet: B-179, a clear source for every file. B-054, a name of our own, has a draft plan. |
 | 2026-12-29 | New in r7: B-178, the game on Steam. Until then, releases are on GitHub only (Chris). |
 | 2026-12-29 | New in r4: B-177, a bug: traders never drop cargo when they are attacked. |
 | 2026-12-29 | B-174, things that float in space, goes to r4 with debris and lost cargo first (Chris). New, with no release yet: B-176, fines for dumping (Chris). |
