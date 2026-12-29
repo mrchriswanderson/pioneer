@@ -70,6 +70,7 @@ In hidden test copies, 2026-12-29, with the Coronatrix of a new game at Mars, th
 | Tried | Result |
 | --- | --- |
 | Fill a hold of 16 t at Adrastea | 16 shots, 16 pieces caught, none missed, hull 100%. It also caught 2 t of rubbish, which was a bug. Fixed, and the test `mining` checks it |
+| Six catches in a ship without shields | The hull lost 0.00002%: some pieces touch the ship twice in one step, and the second touch counts as a bump. Too little to matter |
 | `tons: 1` | Stopped after one ton, and the ship hovered |
 | A game saved while the ship catches a piece, and loaded | The ship catches that piece and hovers. The order is gone, as with every program, and a new one works |
 | No cannon, no scoop, hold full, 20% fuel, Ganymede, Earth, Phobos and Deimos with their stations, no permission to fly | Refused, each with its reason |

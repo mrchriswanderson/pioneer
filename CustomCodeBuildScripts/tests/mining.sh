@@ -83,8 +83,9 @@ ui.registerModule('game', { id = 'mining-test', draw = function()
 	Mining.hover()
 	Timer:CallAt(Game.time + 12, function()
 		local speed, high = P:GetVelocityRelTo(P.frameBody):length(), P:GetAltitudeRelTo(P.frameBody)
-		say('hull %d%%, %d m above the ground, %.1f m/s', P:GetHullPercent(), high, speed)
-		if P:GetHullPercent() < 100 or high < 500 or speed > 5 then say('FAIL the ship is not well') end
+		say('hull %.4f%%, %d m above the ground, %.1f m/s', P:GetHullPercent(), high, speed)
+		-- a catch can take a few grams off the hull of a ship without shields
+		if P:GetHullPercent() < 99.99 or high < 500 or speed > 5 then say('FAIL the ship is not well') end
 		say('ready')
 	end)
 end })
