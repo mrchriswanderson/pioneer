@@ -94,7 +94,7 @@ In hidden test copies, 2026-12-28:
 | 100 days later | All deals had run out |
 | Save and load | The deals were kept |
 | The window | Running deals seen in a screenshot |
-| Load a game that was saved with r2, and one with r1 | They run, all opinions are 0, and a toll taker asks. Without the fix (B-106) the r2 game did not start |
+| Load a game that was saved with r2, and one with r1 | They run, all opinions are 0, and a toll taker asks. Without the fix (B-107) the r2 game did not start |
 
 **Helped by hand:** the standing, the attackers, their first hits, the destroyed ship, the payment, the calls and the time that passed were made by test commands.
 

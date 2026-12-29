@@ -22,7 +22,7 @@ metadata:
 
 ## 2026-12-28 -- Games saved with r1 and r2 load again
 
-**Work item:** B-106
+**Work item:** B-107
 **Status:** `LIVE-VERIFIED`, for r3
 
 - The scripts of the toll taker, the pirate types, the opinions and the deals start fresh when a saved game knows nothing of them.
