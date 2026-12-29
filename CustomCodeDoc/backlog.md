@@ -34,7 +34,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-111**.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-117**. B-111, B-112, B-114 and B-115 belong to work that is not merged yet.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
 - **A bug gets a number here too**, and its text starts with **Bug:**. How bugs are handled, and who decides what: [README.md](README.md) sec. 3.
@@ -200,7 +200,13 @@ program after it depends on how fast a ship turns.
 - [x] **B-106** **Bug, also in r2:** the copilot never used the ship's ECM against missiles. Fixed in r2.1
 - [x] **B-096** **Bug, also in r2** (Chris hit it on 2026-12-28)**:** with two copies of the game open, the copilot reaches the newer one, and when that one closes it reaches none until the game is started again. Fixed in r2.1: each copy has a file of its own, and the AI asks when it does not know which copy is meant
 - [x] **B-107** **Bug:** a saved game from before a script stopped that script, because the game gives it an empty table and not nothing. Found with a game
-  saved in r2, in the opinions. The toll taker of r2 has the same bug with a game saved in r1. Fixed for r3 in all four scripts
+  saved in r2, in the opinions. The toll taker of r2 has the same bug with a game saved in r1. Fixed for r3 in all four scripts, and in r2.1
+- [x] **B-113** **Bug, also in r2.1 and upstream:** a game that was saved after a ship had burned up could not be loaded. Fixed in the loader ([cs19](change-sets/cs19-log-book.md))
+- [x] **B-116** **Bug, also in r2.1 and upstream:** when a pirate burned up or was crushed in an atmosphere, the game stopped within a minute if that pirate was lying in wait.
+  Fixed for all scripts at once ([cs24](change-sets/cs24-ships-that-vanish.md))
+
+**For a possible r2.2:** B-113 and B-116. Both are rare, so there is no release only for them. If r2.2 comes for another reason, both go in: the change in `src/lua/LuaSerializer.cpp` and
+the one in `src/Ship.cpp`.
 
 ### 4.2 Release r4: the ship computer
 
@@ -319,6 +325,7 @@ Wanted, or only an idea. The label at the end says whose.
 
 | When | What |
 | --- | --- |
+| 2026-12-28 | B-113 and B-116, two bugs with ships that burn up. Fixed in master, and noted for a possible r2.2. |
 | 2026-12-28 | r2.1 is published (Chris), with the fixes of B-096, B-106 and B-107. |
 | 2026-12-28 | B-098 ticked: seen by Claude in test copies. |
 | 2026-12-28 | B-096, a bug in r2 with several open copies. Fixed in master. |
