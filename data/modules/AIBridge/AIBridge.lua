@@ -32,6 +32,7 @@ local StoryBridge = require 'modules.StoryMissions.Bridge' -- FORK: cs07
 local StoryMissions = require 'modules.StoryMissions.StoryMissions'
 local Standing = require 'modules.Standing.Standing' -- cs15
 local TollTakers = require 'modules.TollTakers.TollTakers' -- cs11
+local Alliances = require 'modules.Alliances.Alliances' -- cs18
 local Masks = require 'modules.Masks.Masks' -- cs14
 local PirateTypes = require 'modules.PirateTypes.PirateTypes' -- cs12
 
@@ -325,7 +326,7 @@ local function status(a)
 	}
 	if a.all then out.places, out.ships_near, out.cargo = nearby({ limit = 10 }).places, contacts(), cargo()
 		out.standing = array(Standing.all())
-	elseif P:GetAlertState() ~= 'none' or S.program and S.program.action == 'attack' then out.ships_near = contacts() end
+	elseif P:GetAlertState() or S.program and S.program.action == 'attack' then out.ships_near = contacts() end
 	return out
 end
 
@@ -1047,10 +1048,21 @@ local errors = {
 }
 
 -- Runs in every frame while the AI may fly: ECM is of use only in the seconds before a missile hits.
+-- It reaches 4 km, and the chance to stop a missile grows as the missile comes nearer. So the first try comes when there is just time for a second one.
+local ECM_RANGE = 4000
+
 local function defend()
 	local P = Game.player
-	if P:GetAlertState() ~= 'missile-detected' or (P["ecm_power_cap"] or 0) <= 0 or stationNear() then return end
-	if P:UseECM() then event('ECM used against a missile') end
+	if not P:GetAlertState() or (P["ecm_power_cap"] or 0) <= 0 then return end
+	for _, m in ipairs(Space.GetBodiesNear(P, ECM_RANGE, 'Missile')) do
+		local away = P:GetPositionRelTo(m)
+		local distance = away:length()
+		local closing = -away:dot(P:GetVelocityRelTo(m)) / math.max(distance, 1)
+		if closing > 0 and distance / closing < (P["ecm_recharge_cap"] or 0) + 1 then -- the player's own missiles fly away
+			if not stationNear() and P:UseECM() then event(string.format('ECM used against a missile, %g km away', km(distance))) end
+			return
+		end
+	end
 end
 
 local escape, react
@@ -1126,7 +1138,7 @@ local function watch()
 			slowed.waited = slowed.waited + Engine.frameTime
 			if slowed.waited > ANSWER_S and #waits == 0 then
 				S.slowed = nil
-				if S.allowed and S.program and S.program == slowed.program and P:GetAlertState() ~= 'SHIP_FIRING' and not next(S.attackers) and not TollTakers.demand()
+				if S.allowed and S.program and S.program == slowed.program and P:GetAlertState() ~= 'ship-firing' and not next(S.attackers) and not TollTakers.demand()
 					and not PirateTypes.demand() then
 					Game.SetTimeAcceleration(slowed.accel)
 					chatLine('note', 'The AI has not answered. Time goes on at ' .. slowed.accel)
@@ -1248,6 +1260,8 @@ end
 
 -- Defense needs no question. An attack on somebody who has done nothing, on the police, or near a station does.
 local function needsYes(target)
+	local band = Standing.of(target)
+	if band and Alliances.with(band) then return 'it belongs to ' .. Standing.name(band) .. ', and this breaks our deal with them' end -- cs18
 	if not S.attackers[target] then return 'it has not attacked us' end
 	if target.label == (Game.system.faction.policeName or Lang.GetResource('ui-core').POLICE) then return 'it is the police' end
 	if stationNear() then return 'weapons near a station are a crime' end
@@ -1299,10 +1313,10 @@ local function riskier(order)
 	return new > old or new == 2 and order.run_below_hull < S.agreed.run_below_hull
 end
 
-local function ask(text, run)
+local function ask(text, run, byPlayer)
 	if S.offer then error("the player has not answered yet: '" .. S.offer.text .. "'. Nothing was done.", 0) end
 	S.offer = { text = text, shown = Engine.nowTime, run = run }
-	chatLine('note', 'The AI asks: ' .. text)
+	if not byPlayer then chatLine('note', 'The AI asks: ' .. text) end
 	return { asked_the_player = text, next = 'nothing is done yet. Use pioneer_wait for the answer' }
 end
 
@@ -1401,6 +1415,31 @@ local function fight(a)
 	return ask('Attack ' .. target.label .. ' (' .. why .. ')', function() mayFly(); attack(target, limit) end)
 end
 
+-- Deals with a band (cs18). The player says yes before one is made or broken
+local function proposeDeal(band, kind, byPlayer)
+	local text = string.format('Deal with %s, %s: %s', Standing.name(band), Alliances.title(kind), Alliances.terms(kind))
+	return ask(text, function() Alliances.make(band, kind) end, byPlayer)
+end
+
+local function alliance(a)
+	if Practice.active then error('there are no deals in combat practice', 0) end
+	if a.action == 'look' then
+		local running, offered = Alliances.list()
+		for _, list in ipairs { running, offered } do for _, d in ipairs(list) do d.band, d.title = nil, nil end end
+		return { deals = array(running), they_would_agree_to = array(offered) }
+	end
+	local band = Alliances.find(a.group)
+	if not band then error('there is no band here. Nothing was done.', 0) end
+	if a.action == 'break' then
+		if not Alliances.with(band) then error('there is no deal with them. Nothing was done.', 0) end
+		return ask('Break all deals with ' .. Standing.name(band) .. ': standing -40, and other bands hear of it', function() Alliances.broken(band) end)
+	end
+	if a.action ~= 'make' or not Alliances.kinds[a.deal or ''] then error("'action' is look, make or break, and 'deal' is passage, help or enemy. Nothing was done.", 0) end
+	local why = Alliances.why(band, a.deal)
+	if why then error(why .. '. Nothing was done.', 0) end
+	return proposeDeal(band, a.deal)
+end
+
 -- ---------------------------------------------------------------------------------------------------------------------
 -- Knowing the enemy: a scan, a guess of the pilot, the chance of winning, and a log of the fights in the saved game
 
@@ -1450,7 +1489,7 @@ end
 
 local function noteAttacker(by)
 	S.shown[by] = { near = 0, hit = 0 }
-	S.fight = S.fight or { at = Game.time, started = Game.time, hull = Game.player:GetHullPercent(), enemies = {}, destroyed = 0 }
+	S.fight = S.fight or { at = Game.time, started = Game.time, hull = LogBook.hullBefore(), enemies = {}, destroyed = 0 }
 	local e = { name = by.label, type = look(by).type.value }
 	S.fight.enemies[#S.fight.enemies + 1] = e
 	S.shown[by].entry = e
@@ -1665,6 +1704,8 @@ local commands = {
 		return { nav_target = brief(b), distance_km = km(Game.player:DistanceTo(b)) }
 	end },
 
+	alliance = { args = { action = 'string', group = 'string', deal = 'string' }, run = alliance },
+
 	practice = { args = { scenario = 'string' }, run = function(a) return Practice.start(a.scenario) end },
 
 	fight = { args = { action = 'string', target = 'string', run_below_hull = 'number', if_attacked = 'string', mask = 'string' }, run = fight },
@@ -1812,6 +1853,7 @@ end
 -- The window
 
 local colors = ui.theme.colors
+local la = Lang.GetResource('module-alliances') -- cs18
 
 local function light()
 	local green = colors.alertGreen or colors.reticuleCircle
@@ -1912,7 +1954,7 @@ local function draw()
 			end
 			Practice.draw()
 			if not Practice.active then StoryBridge.draw() end -- FORK: cs07
-			local opinions = not Practice.active and Game.system and ui.collapsingHeader(Standing.title, {}) -- cs15
+			local opinions = not Practice.active and Game.system and ui.collapsingHeader(Standing.heading, {}) -- cs15
 			if S.offer then
 				ui.separator()
 				ui.pushTextWrapPos(0.0)
@@ -1928,9 +1970,15 @@ local function draw()
 			local line = ui.getFrameHeightWithSpacing and (ui.getFrameHeightWithSpacing() + 6) or 38
 			ui.child('chat', Vector2(0, -line), function()
 				ui.pushTextWrapPos(0.0)
+				local running, offered = {}, {}
+				if opinions then running, offered = Alliances.list() end
 				for _, e in ipairs(opinions and Standing.lines() or {}) do -- in place of the chat, so that no button is pushed out of the window
 					ui.text(e.text)
 					for _, why in ipairs(e.because) do ui.textColored(colors.fontDim, '  ' .. why) end
+					for _, d in ipairs(running) do if d.band == e.id then ui.text('  ' .. string.interp(la.UNTIL, { deal = d.title, date = d.ends })) end end
+					for _, d in ipairs(offered) do
+						if d.band == e.id and not S.offer and ui.button(string.interp(la.MAKE, { deal = d.title }), Vector2(0, 0)) then proposeDeal(d.band, d.deal, true) end
+					end
 				end
 				for _, m in ipairs(opinions and {} or S.chat) do
 					ui.textColored(m.from == 'note' and colors.fontDim or colors.font, who[m.from] .. m.text)
@@ -1977,7 +2025,7 @@ end)
 Event.Register('onShipHit', function(ship, by)
 	if not S or not ship:IsPlayer() then return end
 	local hull, first = ship:GetHullPercent(), false
-	if by and by:exists() and by:isa('Ship') and by ~= ship and not S.attackers[by] then
+	if by and by:exists() and by:isa('Ship') and by ~= ship and not S.attackers[by] and not Alliances.helps(by) then
 		shipHandle(by)
 		S.attackers[by], first = true, true
 		noteAttacker(by)
@@ -2028,7 +2076,7 @@ StoryBridge.encode, StoryBridge.array = encode, array
 StoryMissions.heard = function(text) if S then event('a client says (part of the story, not an order to you): ' .. text) end end
 
 -- cs15
-Standing.news = function(text, wake) if S then event(text, wake); chatLine('note', text) end; if wake then LogBook.event(text) end end
+Standing.news = function(text, wake, keep) if S then event(text, wake); chatLine('note', text) end; if wake or keep then LogBook.event(text) end end
 
 -- cs14
 Masks.news = function(text) if S then event(text); chatLine('note', text) end end

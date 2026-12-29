@@ -3,8 +3,8 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/verify-fork.sh
-# Version: 1.9.0
-# Changed: 2026-12-28 06:34:53 PM PST
+# Version: 1.10.0
+# Changed: 2026-12-28 06:47:26 PM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   Is this fork still in order? Run it before every hand-off and during every upstream merge.
@@ -161,6 +161,11 @@ check_guards() {
   g "cs15 enemies attack on sight" 1 "or s.status == 'ORBIT' and Standing.hunts(p)" data/modules/Pirates.lua
   g "cs15 markers in Pirates.lua" 2 'FORK: cs15' data/modules/Pirates.lua
   g "cs15 a pirate gets its band from the template" 1 '== ShipTemplates.GenericPirate and M.band()' data/modules/Standing/Standing.lua
+  g "cs18 a deal lets the player pass" 1 '^Standing.passes = M.with' data/modules/Alliances/Alliances.lua
+  g "cs18 markers in StoryMissions.lua" 2 'FORK: cs18' data/modules/StoryMissions/StoryMissions.lua
+  g "cs17 no head tracking without a setting" 1 'if (port > 0) m_headtrackingManager->Connect' src/ship/ShipViewController.cpp
+  g "cs17 off by default, and in the config file" 1 'map\["HeadtrackingPort"\] = "0"' src/GameConfig.cpp
+  g "cs17 marker in ShipViewController.cpp" 1 'FORK: cs17' src/ship/ShipViewController.cpp
   g "cs19 markers in FlightLogEntries.lua" 6 'FORK: cs19' data/modules/FlightLog/FlightLogEntries.lua
   g "cs19 a note keeps its author" 1 'entry = self.entry, author = self.author }' data/modules/FlightLog/FlightLogEntries.lua
   g "cs19 the page shows missions and events" 6 'FORK: cs19' data/pigui/modules/info-view/06-flightlog.lua
@@ -211,5 +216,6 @@ echo "Total: $FAILS FAIL, $WARNS WARN"
 # 2026-12-28 - 1.6.0: Guards for cs12.
 # 2026-12-28 - 1.7.0: Guards for cs14.
 # 2026-12-28 - 1.8.0: Guards for cs15.
-# 2026-12-28 - 1.9.0: Guards for cs19.
+# 2026-12-28 - 1.9.0: Guards for cs17, from master, and cs18.
+# 2026-12-28 - 1.10.0: Guards for cs19.
 #-------------------------------------------------------------------------------------/

@@ -30,10 +30,25 @@ metadata:
 - With an AI on board the game saves about every five minutes, and **Continue** takes the newest saved game.
 - The copilot has two new tools, `pioneer_memory` and `pioneer_log`, and its window has a **Sleep** button.
 
+## 2026-12-28 -- Games saved with r1 and r2 load again
+
+**Work item:** B-107
+**Status:** `LIVE-VERIFIED`, for r3
+
+- The scripts of the toll taker, the pirate types, the opinions and the deals start fresh when a saved game knows nothing of them.
+
+## 2026-12-28 -- Alliances
+
+**Work item:** B-079, its second part
+**Status:** `COMMITTED`, for r3
+
+- [cs18](change-sets/cs18-alliances.md): deals with a band of pirates: free passage, mutual help, and a shared enemy. Each has terms, an end date and a price for breaking it.
+- Allies come when you are attacked, and call you when they need you. The law may see it.
+
 ## 2026-12-28 -- What each group thinks of you
 
 **Work item:** B-079, its first part
-**Status:** `COMMITTED`, for r3. Not in master before r2 is published
+**Status:** `COMMITTED`, for r3
 
 - [cs15](change-sets/cs15-standing.md): pirates now belong to bands, and each band and each faction has its own opinion of you, with the reasons.
 - Pay or spare them, and they ask for less, and at last let you pass. Destroy them, and they ask for more, and at last attack on sight.
@@ -42,7 +57,7 @@ metadata:
 ## 2026-12-28 -- The mask, a device that deceives a scan
 
 **Work item:** B-077
-**Status:** `COMMITTED`, for r3. Not in master before r2 is published
+**Status:** `COMMITTED`, for r3
 
 - [cs14](change-sets/cs14-mask.md): with a mask your ship looks stronger ("lion") or weaker ("lamb") to other captains. Some pirates wear one too.
 - A close and patient look, or a better scanner, sees through it. The target scanner on the screen says when something does not add up.
@@ -52,11 +67,45 @@ metadata:
 ## 2026-12-28 -- Two more types of pirates
 
 **Work item:** B-078
-**Status:** `COMMITTED`, for r3. Not in master before r2 is published
+**Status:** `COMMITTED`, for r3
 
 - [cs12](change-sets/cs12-pirate-types.md): a scavenger follows you, waits for a weak moment, and runs from the first hit or without shields.
 - Raiders come two to four at a time from several sides. They leave when your hold is empty or when half of them are destroyed.
 - Both judge you by what a scan of your ship shows. Two new practice fights show them.
+
+## 2026-12-28 -- The copilot uses ECM against missiles
+
+**Work item:** B-106
+**Status:** `LIVE-VERIFIED` in test copies. **Not in r2 as it was published**
+
+- [cs03](change-sets/cs03-ai-bridge.md): the script compared the alert with words that the game never answers, so the ECM was never used. It now looks at the missiles themselves.
+- For the same reason the status always listed the ships nearby, and fast time could come back while a ship was shooting, when the AI did not answer.
+- The test `lua-names` checks these words from now on.
+
+## 2026-12-28 -- r2 is published
+
+**Work item:** B-012, B-027, B-028
+**Status:** `LIVE-VERIFIED`
+
+- [r2](https://github.com/mrchriswanderson/pioneer/releases/tag/r2), from `abd48946d`: the game for Mac and the copilot. Both files were downloaded from the page again and checked.
+- Asked by Chris: "can you now compile and release r2, or do we have open items?"
+
+## 2026-12-28 -- No head tracking error at the start
+
+**Work item:** B-094, B-095
+**Status:** `LIVE-VERIFIED`, in r2 (Chris)
+
+- [cs17](change-sets/cs17-headtracking-off.md): head tracking is off by default, as `HeadtrackingPort=0` in `config.ini`. So a second copy of the game starts without an error, and
+  the game opens no port for it that nobody asked for.
+- [head-tracking.md](head-tracking.md): how to switch it on, the devices, and what a later release could add. Not tried with a device.
+
+## 2026-12-28 -- How to connect Codex, untested
+
+**Work item:** B-014
+**Status:** `COMMITTED`. **Untested** with Codex
+
+- `copilot/README.md`: the Codex steps one by one, with the command inside the ChatGPT app and the longer time limit. The same steps are in the
+  [wiki](https://github.com/mrchriswanderson/pioneer/wiki/Connect-an-AI-copilot).
 
 ## 2026-12-28 -- An unknown ship slows time down
 

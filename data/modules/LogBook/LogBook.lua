@@ -171,22 +171,31 @@ function PlayerState.AddCrime(crime, fine, faction)
 	if f.entry then f.entry.text = string.interp(l.FINE, { cash = Format.Money(f.sum), crime = kind and kind.name or crime }) end
 end
 
-local hull
+local hull, hullBefore -- the last two looks
+local damage, hitAt    -- the words for damage that may be no fight, and when a ship last hit us
+
+-- The hull before the hit that was just reported: the game reports a hit after the damage
+function M.hullBefore() return math.max(hull or 0, hullBefore or 0, Game.player:GetHullPercent()) end
+
 local function look()
 	local P = Game.player
 	if not P or Practice.active then return end
 	reputation = Character.persistent.player.reputation
 	local now = P:GetHullPercent()
-	-- a fight has an entry of its own, with all the damage
-	local alert = P:GetAlertState()
-	if hull and hull - now >= DAMAGE and alert ~= 'ship-firing' then
-		add('Event', string.interp(l.DAMAGE, { before = string.format('%.0f', hull), after = string.format('%.0f', now) }))
+	-- A fight has an entry of its own, with all the damage. The alert may come a moment after the first hit, so this waits for the next look
+	local fight = P:GetAlertState() == 'ship-firing' or hitAt and Game.time - hitAt < 3
+	if damage and not fight then add('Event', damage) end
+	damage = nil
+	if hull and hull - now >= DAMAGE and not fight then
+		damage = string.interp(l.DAMAGE, { before = string.format('%.0f', hull), after = string.format('%.0f', now) })
 	end
-	hull = now
+	hullBefore, hull = hull, now
 end
 
+Event.Register('onShipHit', function(ship, by) if ship == Game.player and by then hitAt = Game.time end end)
+
 Event.Register('onGameStart', function()
-	hull, reputation, lastFine, paid = nil, nil, nil, { sum = 0, at = 0 }
+	hull, hullBefore, damage, hitAt, reputation, lastFine, paid = nil, nil, nil, nil, nil, nil, { sum = 0, at = 0 }
 	Timer:CallEvery(1, look)
 end)
 

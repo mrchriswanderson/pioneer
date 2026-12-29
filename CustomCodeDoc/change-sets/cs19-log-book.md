@@ -78,7 +78,7 @@ It is the game's own flight log with two more kinds of entries, so its page, its
 | Kind | Entries |
 | --- | --- |
 | **Missions** | Accepted: what, for whom, where to, reward, deadline. Ended: finished, failed or just ended, what was paid, when it was accepted |
-| **Events** | Fights with their result and the hull lost, tolls, damage without a fight from 3%, fines, and groups that change their mind about you |
+| **Events** | Fights with their result and the hull lost, tolls, damage without a fight from 3%, fines, groups that change their mind about you, and what happens to your deals with pirates |
 | **Captain's notes** | Yours, and the AI's, which say so. The AI's newest 200 are kept, yours always |
 | **Travel** | Star systems and stations, as before |
 
@@ -110,6 +110,7 @@ It is the game's own flight log with two more kinds of entries, so its page, its
 | `data/pigui/modules/new-game-window/flight-log.lua` | Upstream's. It skips the new entries, which it could not read |
 | `data/pigui/views/mainmenu.lua` | Upstream's. Continue |
 | `data/modules/AIBridge/AIBridge.lua`, `copilot/src/server.ts`, `copilot/src/game.ts` | Of cs03. The facts, the commands, the button |
+| `data/modules/Alliances/Alliances.lua` | Of cs18. Its news also go into the Log Book |
 | `copilot/test/memory.test.ts` | The test that the memory reaches the AI |
 
 ## 7. Tests

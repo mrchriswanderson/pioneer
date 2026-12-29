@@ -62,5 +62,25 @@
   "HELLO_2": {
     "description": "A friendly pirate calls. {band} is the name of the group, such as 'the Ash Runners'",
     "message": "No toll from you, captain. Greetings from {band}."
+  },
+  "WHY_HELPED": {
+    "description": "Reason for an opinion",
+    "message": "You came when they called"
+  },
+  "WHY_BROKEN": {
+    "description": "Reason for an opinion",
+    "message": "You broke a deal"
+  },
+  "WHY_HEARD": {
+    "description": "Reason for an opinion",
+    "message": "They heard that you broke a deal with others"
+  },
+  "WHY_IGNORED": {
+    "description": "Reason for an opinion",
+    "message": "You did not come when they called"
+  },
+  "WHY_SEEN": {
+    "description": "Reason for an opinion",
+    "message": "You were seen with pirates"
   }
 }
