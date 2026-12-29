@@ -9,7 +9,7 @@ supported by the Pioneer developers. License: [GPL-3.0](LICENSE), like the game.
 | | |
 | --- | --- |
 | **Needs** | Pioneer from this fork, Node 24 or later, an AI app that speaks MCP. Not on Windows yet |
-| **It can** | See the ship and the star system, look up other stars and jump to them, set a target, fly to a place, orbit, dock, undock, change the time acceleration, chat. At a station: read the prices and the Bulletin Board, with each mission's details. Accept lawful missions in this star system. Refuel, repair, service the hyperdrive, pay fines, buy equipment and goods, up to the amount you allow, and above it only after your Yes in the window. Check the ship before a launch. Scan other ships, guess how good their pilots are, and estimate the chance of winning. Read and write the Log Book, and leave a memory for the next captain in the saved game |
+| **It can** | See the ship and the star system, look up other stars and jump to them, set a target, fly to a place, orbit, dock, undock, change the time acceleration, chat. At a station: read the prices and the Bulletin Board, with each mission's details. Accept lawful missions in this star system. Refuel, repair, service the hyperdrive, pay fines, buy equipment and goods, up to the amount you allow, and above it only after your Yes in the window. Check the ship before a launch. Scan other ships, guess how good their pilots are, and estimate the chance of winning. Read and write the Log Book, and leave a memory for the next captain in the saved game. Mine asteroids, use a mask, and make deals with pirates after your Yes |
 | **It cannot yet** | Buy ships, take equipment out of the ship, fire missiles, or wake up by itself when it has stopped listening |
 | **Your ship needs** | An autopilot. The ships of a new game have one |
 
@@ -103,7 +103,7 @@ Check it with `claude mcp list`. `pioneer` must be there. In a new session, `/mc
 
 The AI gets its notes, tells you where you are, and asks for **Let the AI fly**. That permission never comes back by itself.
 
-- **After a crash or a closed window** the same three steps work. While an AI is on board, the game saves about every five minutes, in two saved games of its own. From r3 on it does so without an AI too, unless autosave is switched off.
+- **After a crash or a closed window** the same three steps work. While an AI is on board, the game saves about every five minutes, in two saved games of its own. Without an AI it saves every five minutes too, in six others, unless autosave is switched off.
 - **The memory belongs to the saved game.** When you load an older one, the AI knows what it knew then.
 - It holds the AI's short notes, the last flight, the standing order, the spending and the last six lines of your talk. If you give a saved game to somebody, they get these too.
 
