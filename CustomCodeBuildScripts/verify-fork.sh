@@ -3,8 +3,8 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/verify-fork.sh
-# Version: 1.17.0
-# Changed: 2026-12-29 06:40:28 AM PST
+# Version: 1.18.0
+# Changed: 2026-12-29 07:33:09 AM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   Is this fork still in order? Run it before every hand-off and during every upstream merge.
@@ -195,6 +195,10 @@ check_guards() {
   g "cs25 a pilot stops its drift" 1 'Clamp(drift.x \* STOP_DRIFT' src/ShipAICmd.cpp
   g "cs25 a pilot thrusts while it turns" 1 'm_prop->EndAISequentialThrusters();' src/ShipAICmd.cpp
   g "cs24 heat and pressure tell the scripts too" 1 'LuaEvent::Queue("onShipDestroyed", this, planet' src/Ship.cpp
+  g "cs28 its folder is compiled" 1 '^	src/shipcomputer$' CMakeLists.txt
+  g "cs28 the game's scripts can reach the ship computer" 1 'LuaShipComputer::Register(); // FORK: cs28' src/Pi.cpp
+  g "cs28 a program sees only our list of words" 1 'lua_rawseti(l, LUA_REGISTRYINDEX, LUA_RIDX_GLOBALS);' src/shipcomputer/ProgramRoom.cpp
+  g "cs28 the computer works only in combat practice" 1 "if not Practice.active then return 'it works only in combat practice yet' end" data/modules/AIBridge/AIBridge.lua
   g "cs03 its folder is compiled" 1 '^	src/aibridge$' CMakeLists.txt
 }
 
@@ -249,4 +253,5 @@ echo "Total: $FAILS FAIL, $WARNS WARN"
 # 2026-12-28 - 1.15.0: Guard for cs22.
 # 2026-12-28 - 1.16.0: Guards for cs25.
 # 2026-12-29 - 1.17.0: Guards for cs27.
+# 2026-12-29 - 1.18.0: Guards for cs28.
 #-------------------------------------------------------------------------------------/

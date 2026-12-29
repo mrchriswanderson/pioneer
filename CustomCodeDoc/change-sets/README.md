@@ -12,7 +12,7 @@ metadata:
 **What this is.** Every change we carry in one of upstream's files. Check each upstream merge against it, because a merge
 can undo a change without any error.
 
-**The next number is cs28.** cs13 was not used here. Numbers are never used twice.
+**The next number is cs29.** cs13 was not used here. Numbers are never used twice.
 
 | # | Change set | Status | Document | Work item |
 | --- | --- | --- | --- | --- |
@@ -24,6 +24,7 @@ can undo a change without any error.
 | cs06 | The version on the screen | `COMMITTED` | [cs06-version-on-screen.md](cs06-version-on-screen.md) | B-074 |
 | cs07 | Missions with a story, and the agent that writes them | `LIVE-VERIFIED` | [cs07-story-missions.md](cs07-story-missions.md) | B-069 |
 | cs08 | Scanning ships, pilots with different skill, the chance of winning | `COMMITTED` | [cs08-scan-and-pilots.md](cs08-scan-and-pilots.md) | B-072, B-075, B-076 |
+| cs28 | The ship computer, first piece: a program flies a practice fight | `COMMITTED` | [cs28-ship-computer.md](cs28-ship-computer.md) | B-120 |
 | cs27 | Autosave is on from the start, and saves every 5 minutes in flight | `LIVE-VERIFIED` | [cs27-autosave.md](cs27-autosave.md) | B-118, B-119 |
 | cs26 | Pirates and allies, tuned for pilots who dodge | `COMMITTED` | [cs26-fight-tuning-2.md](cs26-fight-tuning-2.md) | B-114 |
 | cs25 | Pilots that really dodge | `COMMITTED` | [cs25-fight-dodging.md](cs25-fight-dodging.md) | B-117 |
@@ -78,6 +79,8 @@ What an upstream merge could break, per change set.
 - **cs12:** the same line, and the one in `onShipHit` where a hit pirate attacks. Then no scavenger and no raiders come by themselves, or they fight on when they should run.
 - **cs15:** the same line in `data/modules/Pirates.lua` as cs11 and cs12. Then enemies no longer attack on sight. Upstream may also rename `GenericPirate` or the `Make...` functions of
   `ShipBuilder.lua`: then no pirate has a band, and all are strangers, without an error.
+- **cs28:** upstream may take a newer Lua, or change `CMakeLists.txt` and the start in `src/Pi.cpp`. The tests in `src/test/TestProgramRoom.cpp` must pass: they also list every
+  word that a program can reach.
 - **cs27:** upstream may give `EnableAutosave` a default, or save on time itself. Then drop ours. It may also rename the `_autosave` files: see `newest` in `data/modules/LogBook/Saves.lua`.
 - **cs26:** nothing. It touches no file of upstream.
 - **cs25:** upstream may repair `AICmdKill` itself, or change `BeginAISequentialThrusters`. Then compare both with the same fights, and keep the better one.
@@ -97,6 +100,7 @@ What an upstream merge could break, per change set.
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | cs28. |
 | 2026-12-29 | cs27. |
 | 2026-12-28 | cs26. |
 | 2026-12-28 | cs25. |

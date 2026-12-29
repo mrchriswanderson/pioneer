@@ -20,6 +20,14 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-29 -- The ship computer, first piece
+
+**Work item:** B-120
+**Status:** `COMMITTED`, for r4. Chris has not flown it yet
+
+- [cs28](change-sets/cs28-ship-computer.md): in combat practice, a program can fly the ship. The radar, two ports and a slow CPU decide how late it reacts, and a window shows it.
+- Programs run in a closed room: a Lua of its own, without files, network or anything of the game.
+
 ## 2026-12-29 -- The game saves by itself
 
 **Work item:** B-118, B-119

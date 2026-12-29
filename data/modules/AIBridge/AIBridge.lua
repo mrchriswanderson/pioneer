@@ -35,6 +35,7 @@ local TollTakers = require 'modules.TollTakers.TollTakers' -- cs11
 local Alliances = require 'modules.Alliances.Alliances' -- cs18
 local Masks = require 'modules.Masks.Masks' -- cs14
 local PirateTypes = require 'modules.PirateTypes.PirateTypes' -- cs12
+local ShipComputer = require 'modules.ShipComputer.ShipComputer' -- cs28
 
 local QUIET_S = 20       -- after this long without a call the AI counts as idle
 local CLIENT_S = 120    -- after this long without a call another AI may take over
@@ -93,6 +94,7 @@ local function newState()
 		handles = {},     -- the ships that the sensors have shown, and their handles
 		shipCount = 0,
 		attackers = {},   -- the ships that have hit the player's
+		since = Game.time, -- the ship computer counts its seconds from here (cs28)
 		known = {},       -- what the sensors have found out about each ship (Scan.lua)
 		met = {},         -- the ships that the watch has reported already (B-092)
 		slowed = nil,     -- the watch went down to 1x for a ship, and the AI has not answered yet
@@ -997,6 +999,8 @@ end
 -- ---------------------------------------------------------------------------------------------------------------------
 -- The AI's program: undock if needed, run the game's autopilot, check the goal
 
+local SWITCHED_OFF = 'the autopilot was switched off in the game'
+
 local function finish(state, reason)
 	local p = S.program
 	if not p then return end
@@ -1005,6 +1009,7 @@ local function finish(state, reason)
 	S.last = p
 	if not Game.paused and Game.GetTimeAcceleration() ~= 'hyperspace' then Game.SetTimeAcceleration('1x') end
 	event(string.format('%s %s: %s', p.label, state, reason), 'your program ended')
+	if reason == SWITCHED_OFF then ShipComputer.off('you switched the autopilot off') end -- cs28
 	Memory.touch() -- cs19
 	chatLine('note', string.format('%s %s: %s', p.label, state, reason))
 end
@@ -1088,7 +1093,7 @@ local function updateFight(p)
 		return escape()
 	end
 	if p.frames > 5 and not P:GetCurrentAICommand() and not Game.paused then
-		finish('stopped', 'the autopilot was switched off in the game')
+		finish('stopped', SWITCHED_OFF)
 	end
 end
 
@@ -1116,7 +1121,7 @@ local function updateJump(p)
 	if not Stars.farEnough() then
 		p.frames = p.frames + 1
 		if p.done and p.done ~= 'NONE' then return finish('failed', errors[p.done] or p.done) end
-		if p.frames > 5 and not P:GetCurrentAICommand() and not Game.paused then finish('stopped', 'the autopilot was switched off in the game') end
+		if p.frames > 5 and not P:GetCurrentAICommand() and not Game.paused then finish('stopped', SWITCHED_OFF) end
 		return
 	end
 	Game.SetTimeAcceleration('1x')
@@ -1210,7 +1215,7 @@ local function updateProgram()
 		return finish(ok and 'reached' or 'ended', ok and yes or no)
 	end
 	if p.frames > 5 and not P:GetCurrentAICommand() and not Game.paused then
-		finish('stopped', 'the autopilot was switched off in the game')
+		finish('stopped', SWITCHED_OFF)
 	end
 end
 
@@ -1229,8 +1234,10 @@ end
 -- ---------------------------------------------------------------------------------------------------------------------
 -- The commands. Only these exist, each with the arguments that it knows.
 
+local byComputer = false -- cs28: this order comes from the ship computer, which the player has switched on
+
 local function mayFly()
-	if not S.allowed then
+	if not S.allowed and not byComputer then
 		error("the player has the controls. Ask them to press 'Let the AI fly' in the AI copilot window. Nothing was done.", 0)
 	end
 	if Game.InHyperspace() then error('the ship is in hyperspace. Nothing was done.', 0) end
@@ -1304,6 +1311,68 @@ function react(by)
 	end)
 	if not ok then event('the standing order could not be carried out: ' .. tostring(why), 'the ship was attacked') end
 end
+
+-- cs28: what the ship computer sees and does. A program gets rounded copies, and only what the sensors know
+local function missileNear()
+	local P = Game.player
+	if not P:GetAlertState() then return false end
+	for _, m in ipairs(Space.GetBodiesNear(P, ECM_RANGE, 'Missile')) do
+		if P:GetPositionRelTo(m):dot(P:GetVelocityRelTo(m)) < 0 then return true end -- the player's own missiles fly away
+	end
+	return false
+end
+
+ShipComputer.ship = {
+	ready = function()
+		if not Practice.active then return 'it works only in combat practice yet' end
+		if not hasRadar() then return 'the ship has no radar' end
+		if (Game.player["autopilot_cap"] or 0) < 1 then return 'the ship has no autopilot' end
+	end,
+	readings = function()
+		local P = Game.player
+		local shields, attacked = P:GetShieldsPercent(), false
+		for s in pairs(S.attackers) do attacked = attacked or s:exists() end
+		return { hull = round(P:GetHullPercent()), shields = shields and round(shields), fuel = round(P.fuel), attacked = attacked, missile_near = missileNear(), time = round(Game.time - S.since, 2) }
+	end,
+	-- The most important ships: enemies first, then the nearest
+	tracks = function(count)
+		local P, found = Game.player, {}
+		if not hasRadar() then return found end
+		for _, s in ipairs(Space.GetBodiesNear(P, RADAR_RANGE, 'Ship')) do
+			if s ~= P then found[#found + 1] = { ship = s, d = P:DistanceTo(s), hostile = S.attackers[s] and true or false } end
+		end
+		table.sort(found, function(x, y) if x.hostile ~= y.hostile then return x.hostile end return x.d < y.d end)
+		local out, scanner = {}, scannerLevel() > 0
+		for i = 1, math.min(#found, count) do
+			local s, report = found[i].ship, look(found[i].ship)
+			local away = P:GetPositionRelTo(s)
+			local ahead = Engine.WorldSpaceToShipSpace(s:GetPositionRelTo(P))
+			out[i] = { id = shipHandle(s), hostile = found[i].hostile, kind = report.type.value, distance = round(found[i].d), error = 0,
+				closing = round(-away:dot(P:GetVelocityRelTo(s)) / math.max(away:length(), 1)),
+				bearing = round(math.deg(math.acos(math.max(-1, math.min(-ahead.z / math.max(ahead:length(), 1), 1))))),
+				hull = scanner and round(report.hull_percent.value) or nil, shields = scanner and round(report.shields_percent.value) or nil }
+		end
+		return out
+	end,
+	attack = function(id)
+		local target = findShip(id)
+		local no = needsYes(target)
+		if no then error(no, 0) end
+		attack(target, 0) -- nothing is at stake in practice, so only the program decides when to run
+		return target.label
+	end,
+	escape = function()
+		byComputer = true
+		local ok, problem = pcall(escape)
+		byComputer = false
+		if not ok then error(problem, 0) end
+	end,
+	hold = function() stopProgram('the ship computer stops') end,
+	ecm = function() return not stationNear() and Game.player:UseECM() end,
+	take = function() stopProgram('the ship computer flies now'); S.allowed = false end, -- one pilot at a time
+	stop = function() stopProgram('the ship computer is off') end,
+	note = function(text) if S then event(text); chatLine('note', text) end end,
+}
 
 local RISK = { escape = 0, jump = 0, report = 1, attack = 2 }
 
@@ -1904,9 +1973,10 @@ local function draw()
 			else
 				if ui.button('Let the AI fly', Vector2(0, 0)) then
 					S.allowed = true
+					if ShipComputer.isOn() then stopProgram('the AI flies now'); ShipComputer.off('the AI flies now') end -- cs28
 					event('the player lets you fly', true); chatLine('note', 'The AI may fly now')
 				end
-				ui.sameLine(); ui.text('You have the controls')
+				ui.sameLine(); ui.text(ShipComputer.isOn() and 'The ship computer flies' or 'You have the controls') -- cs28
 			end
 			if not Practice.active then -- cs19
 				ui.sameLine()
@@ -2040,8 +2110,9 @@ Event.Register('onShipHit', function(ship, by)
 		shipHandle(by)
 		S.attackers[by], first = true, true
 		noteAttacker(by)
-		chatLine('note', 'Under attack by ' .. by.label .. (S.allowed and '' or ". Fly yourself, or press 'Let the AI fly'"))
+		chatLine('note', 'Under attack by ' .. by.label .. ((S.allowed or ShipComputer.isOn()) and '' or ". Fly yourself, or press 'Let the AI fly'"))
 		S.react = by
+		ShipComputer.hit() -- cs28
 	end
 	if S.shown[by] then S.shown[by].now = true end
 	-- Lasers hit several times a second. An AI hears of the first hit of each attacker, and then of each 15% of hull lost
@@ -2061,6 +2132,7 @@ Event.Register('onGameStart', function()
 	waits = {}
 	local kept = Practice.carried()
 	if kept then S.allowed, S.orders = kept.allowed, kept.orders end
+	ShipComputer.newGame(Practice.active) -- cs28
 	local was = Memory.start() -- cs19: everything comes back but the permission to fly, which is the player's
 	if was then
 		S.before, S.orders, S.agreed = was.flight, was.orders or S.orders, was.agreed or S.agreed
@@ -2097,7 +2169,7 @@ TollTakers.news = function(text, wake) if S then event(text, wake); chatLine('no
 
 Practice.note = function(text, wake) event(text, wake); chatLine('note', text) end
 Practice.keep = function() return { allowed = S.allowed, orders = S.orders } end
-Practice.orders = function() return S.allowed and S.orders.if_attacked .. ' ' .. S.orders.run_below_hull or 'player flies' end
+Practice.orders = function() return ShipComputer.isOn() and 'ship computer, ' .. ShipComputer.name() or S.allowed and S.orders.if_attacked .. ' ' .. S.orders.run_below_hull or 'player flies' end
 
 -- The window's code runs in every frame, also while the game is paused, so the AI gets its answers then too.
 ui.registerModule('game', { id = 'ai-bridge', showInHyperspace = true, draw = function()
@@ -2106,9 +2178,13 @@ ui.registerModule('game', { id = 'ai-bridge', showInHyperspace = true, draw = fu
 	watchFight()
 	watch()
 	Practice.update()
+	ShipComputer.update(Practice.fighting()) -- cs28
 	poll()
 	updateMemory() -- cs19
-	if ui.shouldDrawUI() then draw() end
+	if ui.shouldDrawUI() then
+		draw()
+		if Practice.active then ShipComputer.draw() end -- cs28
+	end
 end })
 
 return {}
