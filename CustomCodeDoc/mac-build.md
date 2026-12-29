@@ -39,7 +39,7 @@ build/pioneer -v
 ```
 
 Expected: `Status: SUCCESS!` with 11 test cases, and `pioneer 20260907-dev`. Then start the game from the repository root:
-`build/pioneer`. Run one copy at a time: a second one warns that the headtracking port 4242 is in use.
+`build/pioneer`.
 
 All tests with one command: [testing.md](testing.md).
 
@@ -89,6 +89,7 @@ tells players how to open it.
 
 | When | What |
 | --- | --- |
+| 2026-12-28 | Sec. 3: a second copy has no head tracking error any more (cs17). |
 | 2026-12-26 | Sec. 5: downloads named after the tag, and the copilot. |
 | 2026-12-25 | Sec. 5: the app and the release. |
 | 2026-12-25 | First version. |

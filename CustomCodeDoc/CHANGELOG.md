@@ -20,6 +20,15 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-28 -- No head tracking error at the start
+
+**Work item:** B-094, B-095
+**Status:** `LIVE-VERIFIED`, in r2 (Chris)
+
+- [cs17](change-sets/cs17-headtracking-off.md): head tracking is off by default, as `HeadtrackingPort=0` in `config.ini`. So a second copy of the game starts without an error, and
+  the game opens no port for it that nobody asked for.
+- [head-tracking.md](head-tracking.md): how to switch it on, the devices, and what a later release could add. Not tried with a device.
+
 ## 2026-12-28 -- How to connect Codex, untested
 
 **Work item:** B-014

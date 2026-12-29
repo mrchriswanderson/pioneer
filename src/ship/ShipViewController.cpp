@@ -116,10 +116,11 @@ void ShipViewController::Init()
 	m_internalCameraController->SetSmoothingEnabled(Pi::config->Int("CameraSmoothing", 0));
 
 	std::string headtrackingIP = Pi::config->String("HeadtrackingIP", "");
-	int port = Pi::config->Int("HeadtrackingPort", 4242);
+	// FORK: cs17 -- head tracking is off until the player sets it up, so no port is opened and a second copy of the game has no error
+	int port = Pi::config->Int("HeadtrackingPort", 0);
 
 	m_headtrackingManager.reset(new HeadtrackingManager());
-	m_headtrackingManager->Connect(headtrackingIP.c_str(), port);
+	if (port > 0) m_headtrackingManager->Connect(headtrackingIP.c_str(), port);
 }
 
 void ShipViewController::Activated()

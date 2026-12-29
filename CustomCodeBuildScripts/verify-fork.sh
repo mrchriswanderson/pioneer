@@ -3,8 +3,8 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/verify-fork.sh
-# Version: 1.5.0
-# Changed: 2026-12-26 10:09:41 AM PST
+# Version: 1.6.0
+# Changed: 2026-12-28 05:55:00 PM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   Is this fork still in order? Run it before every hand-off and during every upstream merge.
@@ -152,6 +152,9 @@ check_guards() {
   g "cs09 a beam without its ship does not crash" 1 'm_parent ? static_cast<ModelBody \*>(m_parent)->GetGeom() : nullptr' src/Beam.cpp
   g "cs11 a waiting pirate may be a toll taker" 1 'and not TollTakers.meets(p) then' data/modules/Pirates.lua
   g "cs11 markers in Pirates.lua" 2 'FORK: cs11' data/modules/Pirates.lua
+  g "cs17 no head tracking without a setting" 1 'if (port > 0) m_headtrackingManager->Connect' src/ship/ShipViewController.cpp
+  g "cs17 off by default, and in the config file" 1 'map\["HeadtrackingPort"\] = "0"' src/GameConfig.cpp
+  g "cs17 marker in ShipViewController.cpp" 1 'FORK: cs17' src/ship/ShipViewController.cpp
   g "cs03 its folder is compiled" 1 '^	src/aibridge$' CMakeLists.txt
 }
 
@@ -194,4 +197,5 @@ echo "Total: $FAILS FAIL, $WARNS WARN"
 # 2026-12-26 - 1.3.0: Guards for cs07.
 # 2026-12-26 - 1.4.0: Guards for cs08 and cs09.
 # 2026-12-26 - 1.5.0: Guards for cs11.
+# 2026-12-28 - 1.6.0: Guards for cs17.
 #-------------------------------------------------------------------------------------/
