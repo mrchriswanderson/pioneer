@@ -20,6 +20,13 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-29 -- Star colors of our own
+
+**Work item:** B-179
+**Status:** `AWAITING REVIEW`, for r3.1
+
+- [cs40](change-sets/cs40-star-colors.md): the color of a star comes from published physics, in code of our own, in place of code with no clear license. Stars look paler and closer to nature.
+
 ## 2026-12-29 -- A README and a bug page of our own
 
 **Work item:** B-054
