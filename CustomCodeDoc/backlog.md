@@ -54,7 +54,8 @@ copilot that talks with the player and flies the ship.
 - [ ] **B-012** The Mac app with the copilot built in, as a download that was opened from a fresh download
 - [x] **B-013** The copilot as a zip file of its own, with a short install
 - [ ] **B-014** A setup prompt to paste into Claude Code or Codex, tried from start to end in both. **Written** in [copilot/README.md](../copilot/README.md)
-  sec. 1. Claude Code followed it from the download to the connected server. Codex: only the connect command was tried
+  sec. 1. Claude Code followed it from the download to the connected server. Codex is **Untested**: only the
+  connect command was tried. Chris tries Codex after the coding of r2 (Chris, 2026-12-28)
 - [x] **B-015** The release page
 
 ## 3. Release r2: missions, trade and combat
@@ -280,6 +281,7 @@ Pioneer is a game for one player. Its wiki says that ["actual multiplayer won't 
 
 | When | What |
 | --- | --- |
+| 2026-12-28 | B-014: Chris tries Codex, after the coding of r2. Until then its steps are marked **Untested**. |
 | 2026-12-28 | B-092: time slows down for an unknown ship (Chris). Ticked: seen by Claude in test copies. |
 | 2026-12-28 | B-091, a bug: paid pirates did not leave. Fixed in r2. |
 | 2026-12-26 | B-089, the toll taker, and B-090, dangerous missions. Ticked: seen by Claude in test copies. |

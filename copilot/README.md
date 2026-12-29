@@ -15,7 +15,8 @@ supported by the Pioneer developers. License: [GPL-3.0](LICENSE), like the game.
 
 ## 1. Let your AI set it up
 
-Paste this into **Claude Code** or **Codex**. It asks you before it changes anything. Or do it yourself with sec. 2.
+Paste this into **Claude Code**. It asks you before it changes anything. Or do it yourself with sec. 2. The prompt also has the steps for **Codex**,
+which are **Untested**.
 
 ```text
 Set up the Pioneer copilot for me. Pioneer is a space game, and the copilot is an MCP server that lets you fly my ship in it.
@@ -56,13 +57,27 @@ The game's side is built into the game, so there is nothing to add to it.
 claude mcp add --scope user pioneer -- node <folder>/src/server.ts
 ```
 
-**Codex:**
+Check it with `claude mcp list`. `pioneer` must be there. In a new session, `/mcp` shows whether it is connected.
 
-```bash
-codex mcp add pioneer -- node <folder>/src/server.ts
-```
+**Codex: Untested.** We expect these steps to work, but nobody has flown with Codex yet. Only the command in step 1 was tried, and Codex put the copilot in its list.
 
-Codex stops a tool after 60 seconds. So write `tool_timeout_sec = 1600` under `[mcp_servers.pioneer]` in `~/.codex/config.toml`. The command was tried, a flight with Codex was not.
+1. Add the copilot:
+
+   ```bash
+   codex mcp add pioneer -- node <folder>/src/server.ts
+   ```
+
+   Does the Terminal say `command not found: codex`? The ChatGPT app for Mac has the command inside. Then write
+   `/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex` in place of `codex`.
+
+2. Codex stops a tool after 60 seconds, which is too short for a copilot that listens. So open `~/.codex/config.toml`, find `[mcp_servers.pioneer]`,
+   which step 1 has made, and add this line right below it:
+
+   ```toml
+   tool_timeout_sec = 1600
+   ```
+
+3. Check that `pioneer` is in the list of `codex mcp list`, then start a new session of Codex.
 
 **Another app:** add a local (stdio) MCP server with the command `node` and the full path of `src/server.ts`.
 

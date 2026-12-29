@@ -20,6 +20,14 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-28 -- How to connect Codex, untested
+
+**Work item:** B-014
+**Status:** `COMMITTED`. **Untested** with Codex
+
+- `copilot/README.md`: the Codex steps one by one, with the command inside the ChatGPT app and the longer time limit. The same steps are in the
+  [wiki](https://github.com/mrchriswanderson/pioneer/wiki/Connect-an-AI-copilot).
+
 ## 2026-12-28 -- An unknown ship slows time down
 
 **Work item:** B-092
