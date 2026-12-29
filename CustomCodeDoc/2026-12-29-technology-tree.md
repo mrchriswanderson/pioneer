@@ -76,6 +76,7 @@ Chris, 2026-12-29:
 | **Does new technology reach the shops over the years?** | Yes (B-132) |
 | **Does old technology get easier to build?** | Yes, but not the military kind |
 | **What sets the speed?** | Discoveries and labs, with a shortest time for each step (sec. 10.5) |
+| **How do messages cross light years?** | In four steps, found one after another: mail ships, whisper jump, relic link, and a gate between two black holes (B-158) |
 | **What do we try first?** | Two small scenes: discoveries feed the tree, and trust opens the shelf (sec. 10.6) |
 
 ## 3. How the tree is built (Proposed)
@@ -159,7 +160,7 @@ flowchart LR
 | **Deep scanner** | Advanced target scanner, lidar | Shows devices and cargo, sees through good masks | Design | PLAUSIBLE |
 | **Sensors for worlds**: telescope, gravity, neutrinos | Planet scanner, Mark 3 memory | Hidden moons, hollow rocks, reactors behind a planet | Design | REAL to PLAUSIBLE |
 | **Shared eyes** | Silent sensors, coded radio | Two ships join their readings into one better track | New | REAL |
-| **Relic link and lens** | Relic matter | A far probe reports at once | Design, open | FICTION |
+| **Relic link and lens** | Relic matter | A far probe reports at once | Link: B-158. Lens: open | FICTION |
 
 ### 4.3 Computers
 
@@ -357,7 +358,7 @@ Answered by Chris on 2026-12-29, form cloud-1229-4246:
 | 5 | **When does "young again" come?** | r8 |
 | 6 | **Which ideas do we try first**, as small scenes? | Idea 1, discoveries feed the tree, and idea 3, trust opens the shelf |
 
-**Relic matter:** Chris wants the relic link, and a back story for the relics (2026-12-29). The draft tells two stories: [2026-12-29-relic-stories.md](2026-12-29-relic-stories.md). Relic matter as a whole is still open in the
+**Relic matter:** Chris wants the relic link, and a back story for the relics (2026-12-29). Both of the [two stories](2026-12-29-relic-stories.md) are half true. The relic link is one of the four steps in sec. 2. The other relic devices are still open in the
 [computer design](2026-12-29-ship-computer-and-sensors.md) sec. 10. Here it stands at the top of four branches.
 
 **How sure is this?** The facts about our game were read in the code. Those about other games come from their pages, their documents, or reports about them. Nobody played them for this. Some X4 pages describe older versions.
@@ -470,6 +471,7 @@ power the data. A faction's opinion of you is counted from r3 on, and has [no ef
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | Four ways to send messages between the stars (sec. 2), and the end of the relic stories (sec. 9) (Chris). |
 | 2026-12-29 | Chris wants the relic link. Link to the [relic stories](2026-12-29-relic-stories.md) (sec. 9). |
 | 2026-12-29 | One strange star comes in r4, the rest of research from r5 (Chris). Link to the four tracks (sec. 10.7). |
 | 2026-12-29 | Two answers about research: the AI's part, and what sets the speed (sec. 10.7). |

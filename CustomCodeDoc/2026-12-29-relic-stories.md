@@ -1,8 +1,8 @@
 ---
 name: relic-stories
-description: Draft back story of the relics -- two stories that both explain relic matter, how they play in the game, how they could end, and other ways to carry a message between stars. Read it before you write a mission, a find or a device that has to do with relics.
+description: Draft back story of the relics -- two stories that both explain relic matter, how they play in the game, how they end, and other ways to carry a message between stars. Read it before you write a mission, a find or a device that has to do with relics.
 metadata:
-  status: draft -- Chris wants the relic link and a back story (2026-12-29); the stories, the names and the end are not approved, and nothing is built
+  status: draft -- decided by Chris (2026-12-29) are the relic link, the end (both stories are half true) and the four ways to send a message; the names and the details are not, and nothing is built
   owner: Chris
   written: 2026-12-29
 ---
@@ -19,9 +19,9 @@ story. Maybe even two different back stores."
 | --- | --- |
 | **What is a relic?** | A grain of rare matter. Split it, carry one half away, and a message crosses between the halves without delay. Each message spends a little of it |
 | **Where does it come from?** | Scientists say: from the beginning of the universe. Believers say: somebody left it. Every find fits both a little |
-| **Who is right?** | To decide (sec. 6) |
-| **What else can carry a message?** | Four carriers that you research or discover (sec. 5) |
-| **One thing to solve** | This universe has only humans in it. So who was "somebody"? Claude's answer: the lost colony ships (sec. 3) |
+| **Who is right?** | Both, by half. The player finds out slowly (sec. 3) |
+| **How does the galaxy talk?** | In four steps, found one after another: mail ships, whisper jump, relic link, gate (sec. 5) |
+| **What is open?** | Who "somebody" was, and the name of story two (sec. 6) |
 
 ## 1. Story one: the First Ash (Proposed)
 
@@ -56,19 +56,28 @@ Every message that you send through one wears away the last thing they left. And
 **The name is taken.** "The Long Quiet" is [who the player turns out to be](https://www.tvtropes.org/pmwiki/pmwiki.php/VisualNovel/SlayThePrincess) in the game Slay the Princess. Claude suggests **the Cut Threads** instead. A search found no
 well-known "First Ash", but the game Ashen also has old ash that remembers.
 
-## 3. Who was "somebody"?
+## 3. The end: both are half true
 
-**The rule today** is in the [storyteller's brief](../business-brain/storyteller-brief.md) sec. 3: "Humans only. No aliens, and nothing that proves them. A mystery may stay open." The original Pioneer
-[asks for the same](../wiki/custom-systems.md), and welcomes "tasteful hints to mysteries".
+**Decided** (Chris, 2026-12-29, form cloud-1229-70c8): both stories are half true, and the player finds out slowly.
 
-So the second story may be told and believed, but the game may not prove that aliens tied the threads. **There is a way to make it true without aliens (Proposed):**
+- **The scientists are right about the matter.** It is natural, and nobody made it.
+- **The believers are right about the threads.** Somebody used it before us, to tie their worlds together.
+- **They went quiet because they used it up.** And we are doing the same.
 
-- Between 2281 and 2350, 25 colony ships left Earth, and [eight never reported](../business-brain/world/history.md). One of them became the Tolan Kingdom. Seven are still missing.
-- **They were "somebody".** They found the ash long before anyone else, and carried halves from star to star, slowly, because there was no hyperdrive yet. For a while they were the only people who could talk between stars.
-- They never told Earth, because Earth was Haber's.
-- They went quiet because the ash ran out. Each of their worlds was alone again, within a few years.
+### 3.1 Who was "somebody"? (Proposed, not decided)
 
-**One thing stays unexplained.** Black holes are too far away for ships without a hyperdrive. So whoever finds the ring around one has found something that the seven ships cannot have made. The game says no more about it.
+On the same day Chris decided that intelligent life exists in this galaxy, as a rare mystery to find (B-159). So the answer can have layers, and each one opens the next:
+
+| Step | You find | You think |
+| --- | --- | --- |
+| **1** | Grains in old ice, and nothing else | It is ash |
+| **2** | A half whose edge is too straight | Somebody cut it |
+| **3** | The log of a lost colony ship | It was us. Eight of the 25 ships that left Earth [never reported](../business-brain/world/history.md). One became the Tolan Kingdom, and seven are missing. They talked to each other through the threads, and told nobody |
+| **4** | The last page of that log | They did not tie the threads. They found them |
+| **5** | A ring around a black hole, where no ship without a hyperdrive could have been | Somebody was here before anyone |
+
+- **Steps 1 to 4 need no aliens at all.** They can be built first, and they are a whole story of their own.
+- **Step 5 is a door.** Behind it lies the rare intelligent life. How much of it you ever meet is a separate question (B-159).
 
 ## 4. How it plays (Proposed)
 
@@ -107,25 +116,27 @@ So the second story may be told and believed, but the game may not prove that al
 - **Collecting:** mining comes with r3, and the strange star (B-138) is the first thing to study. Their pieces should serve here too.
 - **The laws stay as they are** (concept sec. 5.3): it only connects, it has two halves, use spends it, use makes heat, and there is one "now" for everybody. All scenes above keep them.
 
-## 5. Other carriers (Proposed)
+## 5. How the galaxy talks
+
+**Decided** (Chris, 2026-12-29): all four, found one after another. Mail ships come first, then the whisper jump, the relic link and the gate. The limits in the table are proposals.
 
 Mail ships and data pods stay the normal way (B-158). Each carrier below beats them in one thing only, so that mail is never useless.
 
 | Carrier | The idea | Limit | How you get it | Label |
 | --- | --- | --- | --- | --- |
 | **Mail ship, data pod** | A ship brings it | As old as the trip | From the start | -- |
-| **1. Whisper jump** | A hyperdrive opens a tiny hole and pushes a few words through, without a ship | Much fuel for each message, others see the flash, and only over one short hop. So you need a chain of stations | Research, in the branch of the drives | FICTION |
-| **2. Relic link** | Two halves of one grain | A few words. Two places only, and it runs out | Find a grain, and carry one half there | FICTION |
-| **3. Gate** | Two black holes that are joined inside, with a station beside each. What you send in at one comes out at the other | Only between black holes, and very costly. Whoever holds it controls the news | You discover which two belong together, and many build the stations | FICTION |
-| **4. Needle** | A gate that people make themselves, too narrow for anything but light. A ship with a hyperdrive carries one end away | It eats the power of a whole station. If the power fails, it closes for good | Research, very late | FICTION |
+| **Whisper jump** | A hyperdrive opens a tiny hole and pushes a few words through, without a ship | Much fuel for each message, others see the flash, and only over one short hop. So you need a chain of stations | Research, in the branch of the drives | FICTION |
+| **Relic link** | Two halves of one grain | A few words. Two places only, and it runs out | Find a grain, and carry one half there | FICTION |
+| **Gate** | Two black holes that are joined inside, with a station beside each. What you send in at one comes out at the other | Only between black holes, and very costly. Whoever holds it controls the news | You discover which two belong together, and many build the stations | FICTION |
+| **Needle**, an extra idea | A gate that people make themselves, too narrow for anything but light. A ship with a hyperdrive carries one end away | It eats the power of a whole station. If the power fails, it closes for good | Research, very late | FICTION |
 
 - **The whisper jump fits the game best.** Ships that jump already leave a cloud behind, and the hypercloud analyzer already reads it.
 - **The gate fits the second story best.** The ring around the black hole marks one.
 - **Every one of them needs a trip first.** You have to fly there, whatever you build. So exploring stays the beginning of everything.
-- **What is real about 3 and 4 (THEORY):** in Einstein's equations, two far black holes [can be joined inside](https://arxiv.org/abs/1306.0533), but nothing gets through. A hole that lets something through [is possible on paper](https://arxiv.org/abs/1807.04726), but it
+- **What is real about the gate and the needle (THEORY):** in Einstein's equations, two far black holes [can be joined inside](https://arxiv.org/abs/1306.0533), but nothing gets through. A hole that lets something through [is possible on paper](https://arxiv.org/abs/1807.04726), but it
   is a long way round and no shortcut. Ours are shortcuts, so they are fiction.
 
-**Claude's suggestion:** the relic link first, as a rare find. The whisper jump comes with the technology map, and the other two are goals for much later. The first three are the steps in the [backlog](backlog.md) (B-158).
+**The needle was not among the four.** It stays here as an idea for after the gate.
 
 ### 5.1 Who has had such ideas before
 
@@ -141,15 +152,12 @@ Mail ships and data pods stay the normal way (B-158). Each carrier below beats t
 
 ## 6. To decide
 
-The first question is with Chris in form cloud-1229-70c8 (question 6). The same form asks what life exists in the galaxy (question 4). **Until that is answered, there are only humans, and story two is a belief and not a fact.**
-
 | # | Question | Options | What Claude thinks |
 | --- | --- | --- | --- |
-| 1 | **How do the stories end?** | A. Both are half true: the ash is natural, somebody used it before us, and they went quiet because they used it up. B. The game never tells. C. One is true | **A, with the lost colony ships as "somebody"** (sec. 3). It is a real answer, and no aliens are needed. With B nothing changes in our rules. C with story two needs a new rule about aliens |
+| 1 | **Who was "somebody"?** | A. Both, in layers: first the lost colony ships, then someone far older. B. Only the lost ships. C. Only the older ones | A. It has a surprise in the middle, and leads to the rare intelligent life |
 | 2 | **The name of story two** | The Long Quiet, the Cut Threads, or another one | The Cut Threads, because the other name is taken |
-| 3 | **Which other carrier do we want?** | Whisper jump, gate, needle, or none | The whisper jump |
 
-**After that:** the storyteller's brief and the pages for captains get a short version, with what people believe and without the answer. Until then, no mission should mention relics.
+**What the AI may know.** The storyteller's brief says how to hint at other life. Relics are not in the game yet, so no mission should mention them. When they come, captains learn what people believe, and not the end.
 
 **How sure is this?** The laws, the history and the kinds of places were read in our files and the code. The two physics ideas come from the summaries of the papers. The Mass Effect line comes from fan pages. Whether "the Cut Threads" is used elsewhere was not checked.
 
@@ -157,4 +165,5 @@ The first question is with Chris in form cloud-1229-70c8 (question 6). The same 
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | Decided (Chris): both stories are half true, and the galaxy gets four ways to talk. New: sec. 3.1, who "somebody" was, as a proposal. |
 | 2026-12-29 | First draft (Chris: "Yes we need a relic back story. Maybe even two different back stores"). |
