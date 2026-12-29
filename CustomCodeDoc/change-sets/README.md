@@ -27,6 +27,7 @@ can undo a change without any error.
 | cs40 | The AI sells, buys and swaps the parts of the ship | `LIVE-VERIFIED` | [cs40-ship-parts.md](cs40-ship-parts.md) | B-180 |
 | cs39 | A README and a bug page of our own | `COMMITTED` | [cs39-our-readme.md](cs39-our-readme.md) | B-054 |
 | cs38 | A button and a key that find the ship on the system map | `COMMITTED` | [cs38-find-my-ship.md](cs38-find-my-ship.md) | B-171 |
+| cs37 | The AI sees what the radar screen shows | `COMMITTED` | [cs37-ai-sees-radar.md](cs37-ai-sees-radar.md) | B-167 |
 | cs36 | What the AI asks about, in five steps, up to full autonomy | `LIVE-VERIFIED` | [cs36-full-autonomy.md](cs36-full-autonomy.md) | B-165 |
 | cs35 | The text size of the AI copilot window | `LIVE-VERIFIED` | [cs35-copilot-text-size.md](cs35-copilot-text-size.md) | B-164 |
 | cs34 | The AI may take any mission, when the player allows it | `LIVE-VERIFIED` | [cs34-ai-takes-jobs.md](cs34-ai-takes-jobs.md) | B-163 |
@@ -89,6 +90,7 @@ What an upstream merge could break, per change set.
 - **cs27:** upstream may give `EnableAutosave` a default, or save on time itself. Then drop ours. It may also rename the `_autosave` files: see `newest` in `data/modules/LogBook/Saves.lua`.
 - **cs32:** upstream may add an autopilot command of its own at the end of `CmdName` in `src/ShipAICmd.h`. The number is in saved games, so ours must then move behind it. It may also change
   `Projectile::StaticUpdate`, `AICmdKamikaze`, which catches the pieces, or the groups of `GunManager`. Then run the test `mining`.
+- **cs37:** upstream may change how far the radar or the labels in space reach. `verify-fork.sh` then fails: take the new numbers into `Sensors.lua`.
 - **cs38:** upstream may change how `SystemView::Update` sets the system, or split the atlas from `SystemMapViewport` (a FIXME there says so). It may also take the key H on the map, or add such a
   button itself: then drop ours. Then run the test `find-my-ship`.
 - **cs40:** nothing of upstream is touched, but `Parts.lua` repeats the rules of the shop. Compare it with `equipment-outfitter.lua` and `ship-equipment.lua` after a merge.
@@ -113,6 +115,7 @@ What an upstream merge could break, per change set.
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | cs37. |
 | 2026-12-29 | cs38. |
 | 2026-12-29 | cs40. |
 | 2026-12-29 | cs36. |

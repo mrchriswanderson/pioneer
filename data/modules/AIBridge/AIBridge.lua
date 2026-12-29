@@ -26,6 +26,7 @@ local Scan = require 'modules.AIBridge.Scan'
 local Memory = require 'modules.AIBridge.Memory' -- cs19
 local Mining = require 'modules.AIBridge.Mining' -- cs32
 local Parts = require 'modules.AIBridge.Parts' -- cs40
+local Sensors = require 'modules.AIBridge.Sensors' -- cs37
 local LogBook = require 'modules.LogBook.LogBook' -- cs19
 local Stars = require 'modules.AIBridge.Stars' -- cs10
 local Serializer = require 'Serializer'
@@ -186,10 +187,11 @@ end
 
 -- ---------------------------------------------------------------------------------------------------------------------
 -- What the ship's sensors know. Combat uses only this, not all that the game knows: other sensors can then change it.
+-- cs37: these two are how far a scan, a fight and the warnings reach. What the AI sees on the radar is in Sensors.lua, and reaches much farther
 
 local RADAR_RANGE, EYE_RANGE = 1e5, 1e4  -- metres. Without a radar only what can be seen
 
-local function hasRadar() return (Game.player["radar_cap"] or 0) > 0 end
+local hasRadar = Sensors.hasRadar
 
 local function shipHandle(s)
 	if not S.handles[s] then S.shipCount = S.shipCount + 1; S.handles[s] = 'ship:' .. S.shipCount end
@@ -204,30 +206,43 @@ local function look(s)
 end
 Scan.look = function(s) return S and look(s) or nil end -- cs14: the target scanner on the screen reads the same report
 
+-- One ship, d metres away. Only a near one is looked at: a far one is a name, a type and a place, until it is scanned
+local function contact(s, d)
+	local P = Game.player
+	local away, near = P:GetPositionRelTo(s), d < (hasRadar() and RADAR_RANGE or EYE_RANGE)
+	local c = { handle = shipHandle(s), name = s.label, type = near and look(s).type.value or s.shipId, flight_state = s:GetFlightState(), distance_km = km(d),
+		closing_speed_m_s = round(-away:dot(P:GetVelocityRelTo(s)) / math.max(away:length(), 1)), has_hit_us = S.attackers[s] and true or nil }
+	if near and scannerLevel() > 0 then c.hull_percent, c.shields_percent = round(S.known[s].hull_percent.value), round(S.known[s].shields_percent.value) end
+	return c
+end
+
+-- The ships in reach of a scan, for a fight and for the warnings
 local function contacts()
 	local P, found = Game.player, {}
-	local range, scanner = hasRadar() and RADAR_RANGE or EYE_RANGE, scannerLevel() > 0
+	local range = hasRadar() and RADAR_RANGE or EYE_RANGE
 	for _, s in ipairs(Space.GetBodies('Ship')) do
 		local d = s ~= P and P:DistanceTo(s)
-		if d and d < range then
-			local away = P:GetPositionRelTo(s)
-			local c = { handle = shipHandle(s), name = s.label, type = look(s).type.value, flight_state = s:GetFlightState(), distance_km = km(d),
-				closing_speed_m_s = round(-away:dot(P:GetVelocityRelTo(s)) / math.max(away:length(), 1)), has_hit_us = S.attackers[s] and true or nil }
-			if scanner then c.hull_percent, c.shields_percent = round(S.known[s].hull_percent.value), round(S.known[s].shields_percent.value) end
-			c.d = d; found[#found + 1] = c
-		end
+		if d and d < range then found[#found + 1] = { s = s, d = d } end
 	end
 	table.sort(found, function(x, y) return x.d < y.d end)
 	local out = array()
-	for i = 1, math.min(#found, 10) do found[i].d = nil; out[i] = found[i] end
+	for i = 1, math.min(#found, 10) do out[i] = contact(found[i].s, found[i].d) end
 	return out
+end
+
+-- cs37: what the player's screen shows, for the AI
+local function onRadar(a)
+	return Sensors.list(a, array, function(t)
+		if t.kind == 'ship' then return contact(t.body, t.d) end
+		return { kind = t.kind, name = t.name, distance_km = km(t.d) }
+	end)
 end
 
 local function findShip(handle)
 	for s, h in pairs(S.handles) do
 		if h == handle and s:exists() then return s end
 	end
-	error("there is no ship '" .. tostring(handle) .. "' any more. Look at ships_near in pioneer_status with all: true. Nothing was done.", 0)
+	error("there is no ship '" .. tostring(handle) .. "' any more. Look with pioneer_radar. Nothing was done.", 0)
 end
 
 -- Weapons and ECM are a crime where a station enforces the law
@@ -345,7 +360,9 @@ local function status(a)
 		waiting_for_players_yes = S.offer and S.offer.text or nil,
 		last_program = programInfo(S.last),
 	}
-	if a.all then out.places, out.ships_near, out.cargo = nearby({ limit = 10 }).places, contacts(), cargo()
+	if a.all then out.places, out.cargo = nearby({ limit = 10 }).places, cargo()
+		local seen = onRadar({ kind = 'ship' }) -- cs37
+		out.ships_near, out.on_the_screen = seen.seen, seen.on_the_screen
 		out.standing = array(Standing.all())
 	elseif P:GetAlertState() or S.program and S.program.action == 'attack' then out.ships_near = contacts() end
 	return out
@@ -1406,6 +1423,10 @@ local function fight(a)
 	local limit = a.run_below_hull or 40
 	if limit < 0 or limit > 95 then error("'run_below_hull' is from 0 to 95. Nothing was done.", 0) end
 	local target = findShip(a.target)
+	-- cs37: a handle can now come from far away. As before, a fight is only with a ship that is, or once was, near enough to look at
+	if not S.known[target] and not S.attackers[target] and P:DistanceTo(target) >= (hasRadar() and RADAR_RANGE or EYE_RANGE) then
+		error('that ship is too far away for a fight. Nothing was done.', 0)
+	end
 	if #P:GetComponent('EquipSet'):GetInstalledOfType('weapon') == 0 then error('this ship has no laser. Escape, or dock. Nothing was done.', 0) end
 	if P:GetFlightState() ~= 'FLYING' then error('the ship is not in open space. Nothing was done.', 0) end
 	if P:GetHullPercent() < limit then error('the hull is already below that limit. Nothing was done.', 0) end
@@ -1521,12 +1542,12 @@ local function scan(a)
 			for _, c in ipairs(near) do targets[#targets + 1] = c.flight_state == 'FLYING' and findShip(c.handle) or nil end
 		end
 	end
-	if #targets == 0 then return { ships = array(), note = 'no ship is in reach of the sensors' } end
+	if #targets == 0 then return { ships = array(), note = 'no ship is near enough to scan. pioneer_radar shows those farther away' } end
 	local ships, reports, seen, range = array(), {}, {}, hasRadar() and RADAR_RANGE or EYE_RANGE
 	for i, s in ipairs(targets) do
 		-- out of reach, only what was found before counts
 		local known = P:DistanceTo(s) < range and look(s) or S.known[s]
-		if not known then error('that ship is out of reach of the sensors. Nothing was done.', 0) end
+		if not known then error(string.format('that ship is too far away to scan: %g km, and a scan reaches %g km. Nothing was done.', km(P:DistanceTo(s)), km(range)), 0) end
 		reports[i], seen[i] = known, S.shown[s] or {}
 		S.met[s] = true
 		local all, level, sure = Scan.pilot(seen[i])
@@ -1680,6 +1701,13 @@ local commands = {
 	status = { args = { all = 'boolean' }, run = status },
 
 	nearby = { args = { name = 'string', kind = 'string', limit = 'number' }, run = nearby },
+
+	radar = { args = { target = 'string', name = 'string', kind = 'string', flying = 'boolean', distance_km = 'number', limit = 'number', skip = 'number' }, run = function(a) -- cs37
+		local one = a.target and findShip(a.target)
+		local out = onRadar({ body = one, name = a.name, kind = a.kind, flying = a.flying, distance_km = a.distance_km, limit = a.limit, skip = a.skip })
+		if one and out.found == 0 then error(one.label .. ' is out of sight now. Nothing was done.', 0) end
+		return out
+	end },
 
 	station = { args = { show = 'string', ad = 'string', name = 'string', part = 'string' }, run = function(a)
 		if a.show == 'board' then return board(a) end
