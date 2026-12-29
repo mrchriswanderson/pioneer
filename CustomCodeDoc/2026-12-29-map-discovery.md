@@ -2,7 +2,7 @@
 name: map-discovery
 description: Draft design for a map that you discover (B-172) -- what is hidden and what is public, how planets are found, maps that people own, sell and fake, finds that help you travel, and what it costs in the engine and may break. Read it before you change what the galaxy map, the system map or the copilot shows about a star system.
 metadata:
-  status: draft -- the wish is from Chris (2026-12-29), everything else is a proposal; nothing is built or tested
+  status: draft -- decided by Chris (2026-12-29) are what is hidden at the start, r5 for the first part, and who may name things (sec. 8); the rest is a proposal, and nothing is built or tested
   owner: Chris
   written: 2026-12-29
 ---
@@ -10,15 +10,16 @@ metadata:
 # A map that you discover
 
 **What this is.** A proposal for B-172 in the [backlog](backlog.md): the map shows what somebody has found, not everything that exists. It belongs to research, sec. 10 of the
-[technology tree](2026-12-29-technology-tree.md). **What this is not:** code, or a promise. Everything is **(Proposed)** unless it names Chris.
+[technology tree](2026-12-29-technology-tree.md). **What this is not:** code, or a promise. Everything is **(Proposed)** unless it names Chris or stands under "Decided" in sec. 8.
 
 **What Chris said** (2026-12-29): "Do we want to build out a system about map views and discovery of planets and systems, and use our radar and other things to find them? [...] the map is very large, and it's interesting that we can
 see everything compared to maybe a discovery of each of the planets throughout the space systems." And: "we could find maps and other items to help us trave[l] somewhere."
 
 | | |
 | --- | --- |
-| **What changes?** | A lonely star shows only its star and its large planets. You find the rest |
-| **What stays?** | Places where people live have public maps. Nobody gets lost near Sol |
+| **What changes?** | Everything beyond the settled worlds around Sol must be found (decided) |
+| **What stays?** | The settled worlds around Sol are on every map, so beginners do not get lost (decided) |
+| **Who names things?** | Whoever lives there. You name only what is on nobody's map (decided, sec. 4.1) |
 | **How do you find things?** | Large planets by looking from far away, small ones by going near, hidden things with better sensors, and some with a map from somebody else |
 | **What is a map worth?** | You sell it, trade it, publish it, or keep it. It can be old, or a lie |
 | **What does it cost to build?** | The first part is mostly scripts, with a small change in C++ (sec. 6) |
@@ -52,7 +53,10 @@ games: no world moves or changes.
 
 - **Levels 1 and 2 belong to a star system. Levels 3 and 4 belong to each planet and moon.** So one system can be half known.
 - **Level 2 is REAL.** Astronomers find planets of far stars by the [wobble and the dimming](https://en.wikipedia.org/wiki/Methods_of_detecting_exoplanets) that they cause. Large planets and near orbits show first, small and far ones stay hidden.
-- **Public maps:** every system with people starts at level 3 for all its planets, moons and stations. The powers publish them, because they want visitors.
+- **At the start (decided):** the settled worlds around Sol are on every map. As Claude reads it, that means level 3 for all their planets, moons and stations.
+- **Everything farther out must be found (decided).** That includes settled worlds far away: you see the star, and learn that people live there from a map, from talk, or by going.
+- **Lonely stars near Sol** are not settled worlds, so they start at level 2, and there is something to find one jump from home.
+- **Each station gives you the public map of its neighbors,** the settled systems within a jump or two. So the known part grows as you travel, and there is always a next stop with fuel.
 - **Except what somebody hides.** A pirate base or a secret laboratory in a public system can be missing on the map. That is for stories, and comes later.
 
 ## 3. Finding things in a system
@@ -81,9 +85,25 @@ games: no world moves or changes.
 - **A map can be old.** A station on it may be closed, because places change (B-141, B-142). Planets stay, so only what people build gets old.
 - **A map can be false.** It shows a moon that is not there, or leaves out a base. You find out by flying there. A seller with a good name does not lie, and one who lied loses it.
 - **Maps travel like all news:** by mail ship, data pod or your own ship (B-158). When you publish one, the next star knows it weeks later.
-- **You may name what you find first** (open, sec. 8). The old name stays in the catalog, and yours stands in front of it.
 
 **How others know things without costing anything:** nothing is stored for them. A rule works it out when you ask: a power knows its own systems, a band knows what is near its home. Only what you traded is saved.
+
+### 4.1 Who gives the names
+
+**Decided** (Chris, 2026-12-29): "If we find civilizations, they have already named their planets. [...] When we meet a civilization and they give us a map, we will keep their names. When we find things that haven't been on maps or labeled by
+others, then we can name them."
+
+| The place | Its name |
+| --- | --- |
+| **Somebody lives there, or it is on a map of theirs** | Theirs, always. That counts for people and for any other civilization (B-159) |
+| **It is on nobody's map** | The first finder may name it. Later the name shows up on other people's maps |
+
+How that could work in detail **(Proposed)**:
+
+- **A catalog number is not a name.** Until somebody names a planet, the map shows the star and a letter.
+- **A name counts when you publish it.** It then travels like all news, by mail ship and data pod. If two captains name the same moon, the one who published first wins.
+- **You named it, and then you meet those who had a name for it already:** theirs goes on the map. Yours stays in your Log Book, with the date.
+- **The AI may suggest names,** and you decide.
 
 ## 5. Finds that help you travel
 
@@ -122,8 +142,9 @@ Chris wants maps and other items that you find. Each one opens a way, and none m
 | What | Why | What we do |
 | --- | --- | --- |
 | **Missions to unknown places** | Scout, rescue, combat and scooping missions pick planets at lonely stars. You could not find or choose the target | **Whoever gives you a job gives you the place.** All missions start in one function, `Mission.New`, so one hook there puts the place on your map. The Log Book already hooks in at the same place |
-| **Story missions** | Same | They go only to stations, and those are public |
-| **Routes** | Planning goes from star to star | Stars stay visible, and stops for fuel have stations, so they are public. Nothing changes |
+| **Story missions** | Same | They go to stations, and the same hook covers them |
+| **Routes** | The copilot plans from station to station, and far stations are not known at first | It plans only with stations on the map, and says so when the known part ends. Each station gives the map of its neighbors, so the next stop is known |
+| **Jobs to far places** | A job can go to a settled world that is not on your map | The same hook: the job brings the map of its target |
 | **The autopilot** | It flies to a target that you choose | You cannot choose what you do not know. It still avoids unknown planets, because they are real. Flying into one would be a bad way to discover it |
 | **A target that is not on the map** | Some windows expect every planet to have an entry | Look at each place that sets a target. This is the largest risk of ugly bugs |
 | **Traders, pirates, police** | They use the full map | They keep it. It is their home |
@@ -131,20 +152,26 @@ Chris wants maps and other items that you find. Each one opens a way, and none m
 | **The AI knows too much** | The copilot lists all planets, and their numbers have gaps when some are missing. A gap tells that something is hidden | It gets only known places. Asking for an unknown one gives the same answer as for one that does not exist. New numbers, or no numbers in the text |
 | **The AI knows real astronomy** | It has read about real stars | That is fine. The planets of nearly all stars here are made up |
 | **Updates from upstream** | The two maps are theirs | Few and small changes there, and the rest in scripts of ours |
-| **It becomes a chore** | Nobody wants to search each moon of each star | Large worlds appear by themselves, and settled systems are done. A choice at the start of a game: today's map, or discovery |
+| **It becomes a chore** | Nobody wants to search each moon of each star | Large worlds appear by themselves, and a settled system comes as one whole map. A choice at the start of a game: today's map, or discovery |
 
 **The AI and the player share one map**, the ship's. What one of them finds, both know. An AI captain (B-036) has a map of its own, and may offer to trade.
 
-## 8. To decide
+## 8. Decided, and still open
 
-Questions 1 to 3 are with Chris in form cloud-1229-1e27.
+Chris, 2026-12-29, form cloud-1229-1e27:
 
-| # | Question | Options | What Claude thinks |
-| --- | --- | --- | --- |
-| 1 | **How much is hidden at the start?** | A. Planets of lonely stars, while settled systems are public. B. Everything except your home. C. Only far away, as today | A. Discovery begins one jump from home, and no job or route near Sol gets harder |
-| 2 | **When does the first part come?** | A. r4, next to the sensors. B. r5, with the rest of research | B, because r4 is full, and the marks in the window and the lists of targets change there for the sensors. This should come after them |
-| 3 | **May finders name things?** | A. Yes. B. No | A. It is cheap in our own lists. The name in every old window is more work, and shared worlds (r9) would need rules for bad names |
-| 4 | **Which finds come first?** | Any from sec. 5 | The old map and the fuel cache |
+| # | Question | Decision |
+| --- | --- | --- |
+| 1 | **How much is hidden at the start?** | The settled worlds around Sol are on every map. Everything farther out must be found |
+| 2 | **When does the first part come?** | r5, with the research and the first creatures. r4 builds the sensors that it needs |
+| 3 | **May finders name things?** | Yes, and the name shows up on other people's maps later. But only what is on nobody's map: names that a civilization gave stay (sec. 4.1) |
+
+Still open:
+
+| # | Question | What Claude thinks |
+| --- | --- | --- |
+| 4 | **How far does "around Sol" reach?** | 50 light years, as a first guess. The three ready starting places lie near Sol, well inside it. Whoever chooses another place to start gets the map around that place |
+| 5 | **Which finds come first?** | The old map and the fuel cache |
 
 **A possible order:**
 
@@ -168,4 +195,5 @@ Questions 1 to 3 are with Chris in form cloud-1229-1e27.
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | Decided (Chris): what is hidden at the start, r5, and names (sec. 8). New: sec. 4.1. Settled worlds far from Sol are hidden too, so stations now give the map of their neighbors. |
 | 2026-12-29 | First draft (Chris: "Do we want to build out a system about map views and discovery of planets and systems"). |
