@@ -1,8 +1,8 @@
 ---
 name: 2026-12-26-ship-computer-design
-description: Draft design of the ship computer and its programs for r3 -- the first playable piece, how a program is written, checked and loaded, and how the computer's limits show in play. Read it before any work on B-043 or B-040.
+description: Draft design of the ship computer and its programs for r4 -- the first playable piece, how a program is written, checked and loaded, and how the computer's limits show in play. Read it before any work on B-043 or B-040.
 metadata:
-  status: draft -- for Chris to mark up; nothing is built
+  status: draft -- moved from r3 to r4 (Chris, 2026-12-28); nothing is built
   owner: Chris
   written: 2026-12-26
 ---
@@ -223,7 +223,8 @@ The autopilot goes inside each computer, as the concept says: 11 of 27 ships hav
 
 ## 8. To decide
 
-The concept's four questions stay as they are ([sec. 10 there](2026-12-26-sensors-and-ship-computer.md)). This draft adds three:
+The concept's four questions stay as they are ([sec. 10 there](2026-12-26-sensors-and-ship-computer.md)). This draft adds three. **All three are open.** Chris was asked on
+2026-12-28 and moved them to r4:
 
 | # | Question | Options | Recommended |
 | --- | --- | --- | --- |
@@ -235,4 +236,5 @@ The concept's four questions stay as they are ([sec. 10 there](2026-12-26-sensor
 
 | When | What |
 | --- | --- |
+| 2026-12-28 | Moved from r3 to r4. Questions 5 to 7 stay open until then (Chris). |
 | 2026-12-26 | First version. |
