@@ -19,6 +19,8 @@ local SystemPath = require 'SystemPath'
 local Timer = require 'Timer'
 local Commodities = require 'Commodities'
 local TollTakers = require 'modules.TollTakers.TollTakers' -- cs11
+local Masks = require 'modules.Masks.Masks' -- cs14
+local PirateTypes = require 'modules.PirateTypes.PirateTypes' -- cs12
 local ui = require 'pigui'
 
 local PILOT_THREAT = 45     -- how good the pilots are on average: CombatPilots.lua picks a level, and nobody is told before the end
@@ -28,6 +30,7 @@ local MISSILE_EVERY_S = 12
 
 -- The same ships and equipment each time. Only the game's own dice, such as the aim, differ.
 local LIGHT = { 'laser.pulsecannon_1mw', 'misc.autopilot', 'sensor.radar' }
+local STRONG = { 'laser.pulsecannon_2mw', 'shield.basic_s1', 'shield.basic_s1', 'misc.autopilot', 'sensor.radar' }
 local scenarios = {
 	{ id = 'weak', name = 'One weak pirate', about = 'A small ship with a 1 MW laser and no shield',
 		ships = { { 'pumpkinseed', LIGHT } } },
@@ -40,7 +43,20 @@ local scenarios = {
 			'misc.autopilot', 'sensor.radar' } } } },
 	{ id = 'toll', name = 'A toll taker', about = 'The strong pirate, who asks for a part of your cargo before shooting', goods = { 'computers', 6 }, toll = true,
 		ships = { { 'coronatrix', { 'laser.pulsecannon_2mw', 'shield.basic_s1', 'shield.basic_s1', 'misc.autopilot', 'sensor.radar' } } } },
+	{ id = 'scavenger', name = 'A scavenger', about = 'A small ship that follows you and waits. Your hull is damaged, so you look weak', goods = { 'computers', 6 },
+		pirates = 'scavenger', km = 20, hull = 50, ships = { { 'pumpkinseed', { 'laser.pulsecannon_1mw', 'shield.basic_s1', 'misc.autopilot', 'sensor.radar' } } } },
+	{ id = 'raiders', name = 'Three raiders', about = 'Three small ships from several sides, who want all of your cargo', goods = { 'computers', 6 },
+		pirates = 'raider', km = 8, ships = { { 'pumpkinseed', LIGHT }, { 'pumpkinseed', LIGHT }, { 'pumpkinseed', LIGHT } } },
+	{ id = 'stranger', name = 'A ship that may bluff', about = 'Your kind of ship. What the scan reports may be true or false. A close and patient look tells', km = 14,
+		oneOf = { { 'coronatrix', STRONG }, { 'coronatrix', LIGHT, 'lion' }, { 'coronatrix', STRONG, 'lamb' } } },
+	{ id = 'mask', name = 'A scavenger, and you have a mask', about = 'The scavenger again, and your hull is damaged. A mask takes the place of your ECM', goods = { 'computers', 6 },
+		pirates = 'scavenger', km = 20, hull = 50, masked = true, ships = { { 'pumpkinseed', { 'laser.pulsecannon_1mw', 'shield.basic_s1', 'misc.autopilot', 'sensor.radar' } } } },
 }
+local function names()
+	local out = {}
+	for i, s in ipairs(scenarios) do out[i] = s.id end
+	return table.concat(out, ', ')
+end
 
 -- The player's ship: the one of a new game at Mars, plus ECM and a target scanner
 local PLAYER = { 'misc.autopilot', 'laser.pulsecannon_1mw', 'shield.basic_s1', 'shield.basic_s1', 'sensor.radar',
@@ -84,17 +100,26 @@ end
 local function begin(s)
 	local P = Game.player
 	fresh = false
+	local ships = s.oneOf and { s.oneOf[Engine.rand:Integer(1, #s.oneOf)] } or s.ships
 	Game.SetTimeAcceleration('1x')
-	round = { scenario = s, started = Game.time, enemies = {}, left = #s.ships, pilot = CombatPilots.pick(PILOT_THREAT) }
+	round = { scenario = s, started = Game.time, enemies = {}, sent = #ships, left = #ships, pilot = s.pirates and PirateTypes.types[s.pirates].skill or CombatPilots.pick(PILOT_THREAT) }
+	local km = s.km or START_KM
+	if s.hull then P:SetHullPercent(s.hull) end
+	if s.masked then
+		local set = P:GetComponent('EquipSet')
+		for _, ecm in ipairs(set:GetInstalledOfType('utility.ecm')) do set:Remove(ecm) end
+		Masks.give(P, 'off')
+	end
 	if s.goods then P:GetComponent('CargoManager'):AddCommodity(Commodities[s.goods[1]], s.goods[2]) end
-	for _, ship in ipairs(s.ships) do
-		local e = Space.SpawnShipNear(ship[1], P, START_KM, START_KM)
+	for _, ship in ipairs(ships) do
+		local e = Space.SpawnShipNear(ship[1], P, km, km)
 		e:SetLabel('PIRATE ' .. (#round.enemies + 1))
 		install(e, ship[2])
+		if ship[3] then Masks.give(e, ship[3]) end
 		CombatPilots.assign(e, round.pilot)
 		round.enemies[#round.enemies + 1] = e
 	end
-	M.note('Practice: ' .. s.name .. ', ' .. START_KM .. ' km away. They come when all shields are full')
+	M.note('Practice: ' .. s.name .. ', ' .. km .. ' km away. They come when all shields are full')
 	round.charging = true
 end
 
@@ -108,7 +133,8 @@ local function charge()
 	end
 	Game.SetTimeAcceleration('1x')
 	round.charging, round.started = nil, Game.time
-	for _, e in ipairs(round.enemies) do if not (round.scenario.toll and TollTakers.send(e)) then e:AIKill(P) end end
+	if round.scenario.pirates then PirateTypes.send(round.scenario.pirates, round.enemies)
+	else for _, e in ipairs(round.enemies) do if not (round.scenario.toll and TollTakers.send(e)) then e:AIKill(P) end end end
 	M.note('Practice: the fight begins', true)
 	local this = round
 	Timer:CallEvery(MISSILE_EVERY_S, function()
@@ -123,26 +149,26 @@ local function finish(result)
 	local P, r = Game.player, round
 	round = nil
 	local out = { scenario = r.scenario.id, result = result, seconds = math.floor(Game.time - r.started),
-		hull_percent = result == 'lost' and 0 or math.floor(P:GetHullPercent()), enemies_destroyed = #r.scenario.ships - r.left,
+		hull_percent = result == 'lost' and 0 or math.floor(P:GetHullPercent()), enemies_destroyed = r.sent - r.left,
 		order = M.orders(), the_pilot_was = r.pilot }
 	M.results[#M.results + 1] = out
 	print(string.format('[Practice] %s %s after %d s, hull %d%%, destroyed %d of %d, order %s, pilot %s', out.scenario, result, out.seconds, out.hull_percent,
-		out.enemies_destroyed, #r.scenario.ships, out.order, r.pilot))
+		out.enemies_destroyed, r.sent, out.order, r.pilot))
 	M.note(string.format('Practice %s: %s after %d s, hull %d%%. The other pilot: %s', result, r.scenario.name, out.seconds, out.hull_percent, r.pilot), true)
 	for _, e in ipairs(r.enemies) do
-		if e:exists() and result ~= 'lost' and result ~= 'paid' then e:CancelAI() end -- one that was paid flies away by itself
+		if e:exists() and result ~= 'lost' and result ~= 'paid' and result ~= 'driven off' then e:CancelAI() end -- one that leaves flies away by itself
 	end
 end
 
 -- Starts a fight. The first one begins at once, a later one in a new game, so that nothing is left of the one before.
 function M.start(id)
 	local s = find(id)
-	if not s then error("no such practice fight. There are 'weak', 'strong', 'group', 'missiles' and 'toll'. Nothing was done.", 0) end
+	if not s then error('no such practice fight. There are ' .. names() .. '. Nothing was done.', 0) end
 	if not M.active then error('this is not a practice game. The player starts one with Combat practice in the main menu. Nothing was done.', 0) end
 	if round then error('a practice fight is still running. Nothing was done.', 0) end
 	if fresh then
 		begin(s)
-		return { started = s.id, enemies = #s.ships, distance_km = START_KM }
+		return { started = s.id, enemies = s.oneOf and 1 or #s.ships, distance_km = s.km or START_KM }
 	end
 	wanted = { scenario = s, carry = M.keep() }
 	Game.EndGame()
@@ -152,7 +178,7 @@ end
 function M.status()
 	if not M.active then return nil end
 	return { fight = round and { scenario = round.scenario.id, seconds = math.floor(Game.time - round.started), enemies_left = round.left } or nil,
-		last_result = M.results[#M.results], fights = 'weak, strong, group, missiles, toll' }
+		last_result = M.results[#M.results], fights = names() }
 end
 
 -- Called in every frame of a game
@@ -167,6 +193,13 @@ function M.update()
 	if round.left == 0 then return finish('won') end
 	if P:GetDockedWith() then return finish('escaped') end
 	if round.scenario.toll and TollTakers.hasPaid(round.enemies[1]) then return finish('paid') end
+	if round.scenario.pirates then
+		for _, e in ipairs(round.enemies) do
+			local how = PirateTypes.outcome(e)
+			-- 'driven off': they gave up or ran, and nobody had to be destroyed
+			if how then return finish(({ paid = 'paid', escaped = 'escaped', docked = 'escaped' })[how] or 'driven off') end
+		end
+	end
 	for _, e in ipairs(round.enemies) do
 		if e:exists() and P:DistanceTo(e) < AWAY_M then return end
 	end

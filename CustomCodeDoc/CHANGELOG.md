@@ -20,6 +20,49 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-28 -- Games saved with r1 and r2 load again
+
+**Work item:** B-107
+**Status:** `LIVE-VERIFIED`, for r3
+
+- The scripts of the toll taker, the pirate types, the opinions and the deals start fresh when a saved game knows nothing of them.
+
+## 2026-12-28 -- Alliances
+
+**Work item:** B-079, its second part
+**Status:** `COMMITTED`, for r3
+
+- [cs18](change-sets/cs18-alliances.md): deals with a band of pirates: free passage, mutual help, and a shared enemy. Each has terms, an end date and a price for breaking it.
+- Allies come when you are attacked, and call you when they need you. The law may see it.
+
+## 2026-12-28 -- What each group thinks of you
+
+**Work item:** B-079, its first part
+**Status:** `COMMITTED`, for r3
+
+- [cs15](change-sets/cs15-standing.md): pirates now belong to bands, and each band and each faction has its own opinion of you, with the reasons.
+- Pay or spare them, and they ask for less, and at last let you pass. Destroy them, and they ask for more, and at last attack on sight.
+- News needs ten days to other star systems, and old deeds fade.
+
+## 2026-12-28 -- The mask, a device that deceives a scan
+
+**Work item:** B-077
+**Status:** `COMMITTED`, for r3
+
+- [cs14](change-sets/cs14-mask.md): with a mask your ship looks stronger ("lion") or weaker ("lamb") to other captains. Some pirates wear one too.
+- A close and patient look, or a better scanner, sees through it. The target scanner on the screen says when something does not add up.
+- Raiders now stay away when four of them would not be enough.
+- Two new practice fights: a ship that may bluff, and a scavenger while you have a mask.
+
+## 2026-12-28 -- Two more types of pirates
+
+**Work item:** B-078
+**Status:** `COMMITTED`, for r3
+
+- [cs12](change-sets/cs12-pirate-types.md): a scavenger follows you, waits for a weak moment, and runs from the first hit or without shields.
+- Raiders come two to four at a time from several sides. They leave when your hold is empty or when half of them are destroyed.
+- Both judge you by what a scan of your ship shows. Two new practice fights show them.
+
 ## 2026-12-28 -- The copilot uses ECM against missiles
 
 **Work item:** B-106

@@ -42,7 +42,7 @@ A ship without them flies as before, also the player's. Lower is better.
 ## 3. The scan: one report
 
 `Scan.report` is the only place where the copilot looks at another ship. Everything else reads its report: each value, how sure it is, and when it was seen. A device
-that deceives a scanner (B-077) then changes this one function. The game's own scanner panel on the screen does not read it yet.
+that deceives a scanner ([cs14](cs14-mask.md)) changes this one function. Since cs14 the game's own scanner panel on the screen reads it too.
 
 | With | It knows |
 | --- | --- |

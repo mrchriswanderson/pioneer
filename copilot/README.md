@@ -140,6 +140,20 @@ Ask `Can we win this?` The AI scans the ships around you and says how likely it 
 - **Pilots differ**, from a beginner to an ace. No scanner shows it. The AI guesses it from how often they hit, and a log of your fights is in your saved game.
 - It is an estimate. It was measured in fights between ships that the game's combat autopilot flies, and it leaves out missiles.
 
+### What they think of you
+
+Pirates belong to bands, and each band and each faction has its own opinion of you. **What they think of you** in the AI copilot window lists them with the reasons.
+Pay a toll or let a beaten pirate go, and that band asks for less. Destroy its ships, and it asks for more, and at last attacks on sight.
+
+A band that knows you makes **deals**: free passage for a month, mutual help when one of you is attacked, or a bounty on their rivals. The same list has the buttons, or
+ask `Can we make a deal with the pirates here?` Each deal shows its terms first, and the AI always asks you. Breaking a deal costs you their trust and some of everyone else's.
+
+### A mask
+
+Some stations sell a **mask**, which takes one utility place. Set it in the AI copilot window, or let the AI do it. **Lion** makes your ship look stronger to other
+captains, and your shields fill at half speed. **Lamb** makes it look weak until your first hit, and the AI asks you before it uses it. Some pirates wear a mask too.
+Come closer than 10 km, watch for 20 seconds, or buy an advanced scanner to see through one.
+
 ### Practice fights
 
 **Combat practice** in the main menu starts a game of its own, in orbit around Mars. **Nothing is saved in it, so your own games stay
@@ -152,10 +166,14 @@ as they are.** Connect the AI and press **Let the AI fly**, then pick a fight in
 | Three weak pirates | The weak pirate, three times |
 | A pirate with missiles | The weak pirate with four guided missiles |
 | A toll taker | The strong pirate, who first asks for a part of your cargo. Paying ends it too |
+| A scavenger | A small ship that follows you and waits. Your hull is at 50%, so you look weak. It runs when its shields are gone |
+| Three raiders | Three small ships from several sides, who want all of your cargo. They leave when they have it, or when two are destroyed |
+| A ship that may bluff | Your kind of ship. What it reports may be true or false. A close and patient look tells |
+| A scavenger, and you have a mask | The scavenger again. A mask takes the place of your ECM: make it believe that you are strong |
 
-Your ship is the one of a new game at Mars, with ECM and a target scanner added. Every fight begins 5 km apart and with full shields, so
-that results can be compared. Only the pilots differ, and at the end you learn who you fought. The next fight loads a new practice game and keeps your permission and the standing order.
-The fight ends when all pirates are destroyed, when you are 100 km away or docked, or when your ship is lost.
+Your ship is the one of a new game at Mars, with ECM and a target scanner added. The first five fights begin 5 km apart, the scavenger at 20 km,
+the raiders at 8 km and the ship that may bluff at 14 km. All begin with full shields, so that results can be compared. Only the pilots differ, and at the end you learn who you fought. The next fight loads a new practice game and keeps your permission and the standing order.
+The fight ends when all pirates are destroyed or driven off, when you are 100 km away or docked, or when your ship is lost.
 
 ## 4. When the AI hears you
 

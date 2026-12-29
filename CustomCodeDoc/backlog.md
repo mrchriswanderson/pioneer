@@ -33,7 +33,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-107**.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-108**.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
 - **A bug gets a number here too**, and its text starts with **Bug:**. How bugs are handled, and who decides what: [README.md](README.md) sec. 3.
@@ -184,10 +184,11 @@ program after it depends on how fast a ship turns.
 
 **Pirates, friends and deception** (Chris, 2026-12-26). The [design](2026-12-26-pirates-alliances-and-deception.md) is a draft
 
-- [ ] **B-077** **Technology that deceives a scan** (B-076): the first mask, with which a ship looks stronger or weaker than it is. Deceiving is fair
-  play, and better technology sees through it, so both sides keep improving
-- [ ] **B-078** **Types of pirates**, which differ in more than their ships: the scavenger and the raider, after the toll taker of r2 (B-089)
-- [ ] **B-079** **Alliances and making friends**, also with pirates: each group has its own opinion of you, and a friend can become an ally
+- [x] **B-077** **Technology that deceives a scan** (B-076): the first mask, with which a ship looks stronger or weaker than it is. Deceiving is fair
+  play, and better technology sees through it, so both sides keep improving ([cs14](change-sets/cs14-mask.md))
+- [x] **B-078** **Types of pirates**, which differ in more than their ships: the scavenger and the raider, after the toll taker of r2 (B-089) ([cs12](change-sets/cs12-pirate-types.md))
+- [x] **B-079** **Alliances and making friends**, also with pirates: each group has its own opinion of you, and a friend can become an ally
+  ([cs15](change-sets/cs15-standing.md), [cs18](change-sets/cs18-alliances.md))
 
 **Missions, memory and a bug**
 
@@ -197,6 +198,8 @@ program after it depends on how fast a ship turns.
 - [ ] **B-097** **AI sleep:** the AI's plans and state are saved with the game, so that it can carry on after the game and the AI were closed (Chris, 2026-12-28)
 - [x] **B-106** **Bug, also in r2:** the copilot never used the ship's ECM against missiles. Fixed in master, not in the downloads of r2
 - [ ] **B-096** **Bug:** with two copies of the game open, the copilot reaches the newer one, and when that one closes it reaches none until the game is started again
+- [x] **B-107** **Bug:** a saved game from before a script stopped that script, because the game gives it an empty table and not nothing. Found with a game
+  saved in r2, in the opinions. The toll taker of r2 has the same bug with a game saved in r1. Fixed for r3 in all four scripts
 
 ### 4.2 Release r4: the ship computer
 
@@ -315,6 +318,8 @@ Wanted, or only an idea. The label at the end says whose.
 
 | When | What |
 | --- | --- |
+| 2026-12-28 | B-107, found by the thread that builds the Log Book, and fixed. |
+| 2026-12-28 | B-077, B-078 and B-079 ticked: seen by Claude in test copies. |
 | 2026-12-28 | The Log Book (B-035) and AI sleep (B-097) are in r3 (Chris). |
 | 2026-12-28 | The whole list is sorted by release, r3 to r10. New: B-098 to B-105. Hunters, smugglers, ghost ships and false names moved into r4 to r6 (Chris agreed). The rest of the order is a proposal. |
 | 2026-12-28 | The ship computer (B-040, B-043) moved from r3 to r4, with its three open questions (Chris). |

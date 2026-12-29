@@ -26,6 +26,7 @@ local Timer = require 'Timer'
 local utils = require 'utils'
 local Check = require 'modules.StoryMissions.Check'
 local ShipBuilder = require 'modules.MissionUtils.ShipBuilder'
+local Standing = require 'modules.Standing.Standing' -- FORK: cs18
 local TollTakers = require 'modules.TollTakers.TollTakers'
 
 local l = Lang.GetResource('module-storymissions')
@@ -414,7 +415,10 @@ local function ambushes()
 				local near, far = 4, 7
 				if a.toll then near, far = 20, 28 end
 				local pirate = ShipBuilder.MakeShipNear(P, MissionUtils.ShipTemplates.GenericPirate, a.threat, near, far)
-				if not (a.toll and TollTakers.send(pirate)) then
+				if Standing.passes(Standing.of(pirate)) then -- FORK: cs18: a deal with their band holds here too
+					Standing.greet(pirate, true)
+					TollTakers.leave(pirate)
+				elseif not (a.toll and TollTakers.send(pirate)) then
 					Comms.ImportantMessage(l.AMBUSH, pirate.label)
 					TollTakers.news(pirate.label .. ', a pirate, attacks. The mission was dangerous', 'a pirate attacks')
 					TollTakers.hunt(pirate)

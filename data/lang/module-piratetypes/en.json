@@ -1,0 +1,26 @@
+{
+  "DEMAND_1": {
+    "description": "One of several pirates calls while they attack",
+    "message": "Open your hold. All of it. We stop shooting when it is empty."
+  },
+  "DEMAND_2": {
+    "description": "One of several pirates calls while they attack",
+    "message": "You carry, we count. Everything out, and you may keep the ship."
+  },
+  "DEMAND_3": {
+    "description": "One of several pirates calls while they attack",
+    "message": "No talk about shares, captain. The whole cargo, now."
+  },
+  "HOW": {
+    "description": "How to end the attack of the pirates",
+    "message": "Drop everything from the cargo list on the left, or in the AI copilot window. Then they leave."
+  },
+  "NOTHING": {
+    "description": "The pirates find an empty hold",
+    "message": "Empty? All this way for nothing. Let them go."
+  },
+  "PAID": {
+    "description": "The pirates have the cargo",
+    "message": "That is all of it. Break off, everyone."
+  }
+}
