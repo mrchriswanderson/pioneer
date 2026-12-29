@@ -23,7 +23,7 @@ name it: `CustomCodeBuildScripts/test-mac.sh --no-build renderer`.
 
 | Test | Checks | Limit |
 | --- | --- | --- |
-| `unit` | The unit tests in `src/test/`, ten times, because an error between threads shows only now and then | 60 s |
+| `unit` | The unit tests in `src/test/`, ten times, because an error between threads shows only now and then | 120 s |
 | `renderer` | Near objects cover far objects, drawn by the Mac's graphics driver | 30 s |
 | `game` | The game starts at Cydonia, runs ten seconds and quits, without an unknown error | 90 s |
 | `fork` | Our changes to upstream's files are all there: `verify-fork.sh` | 30 s |

@@ -337,6 +337,10 @@ void Ship::Init()
 	m_navLights->SetEnabled(true);
 
 	SetMassDistributionFromModel();
+	// FORK: cs16 -- CustomCodeDoc/change-sets/cs16-ship-turning.md -- every ship here has a crew. Missiles are not a Ship
+	const ShipTurning turning = ShipTurning::FromSize(GetCollMesh()->GetAabb());
+	SetInertiaPerMass(turning.inertia);
+	m_propulsion->SetTurning(turning);
 	UpdateEquipStats();
 	m_stats.hull_mass_left = float(m_type->hullMass);
 	m_stats.shield_mass_left = 0;

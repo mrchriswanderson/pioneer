@@ -160,6 +160,20 @@ void DynamicBody::SetMass(double mass)
 	m_angInertia = (2 / 5.0) * m_mass * m_massRadius * m_massRadius;
 }
 
+// FORK: cs16 -- CustomCodeDoc/change-sets/cs16-ship-turning.md
+vector3d DynamicBody::GetAngularInertiaAxes() const
+{
+	return m_inertiaPerMass.x > 0.0 ? m_inertiaPerMass * m_mass : vector3d(m_angInertia);
+}
+
+vector3d DynamicBody::GetAngularResponse(const vector3d &torque) const
+{
+	if (!(m_inertiaPerMass.x > 0.0)) return torque * (1.0 / m_angInertia);
+	const vector3d inertia = GetAngularInertiaAxes();
+	const vector3d t = torque * GetOrient(); // in the axes of the body
+	return GetOrient() * vector3d(t.x / inertia.x, t.y / inertia.y, t.z / inertia.z);
+}
+
 void DynamicBody::SetFrame(FrameId fId)
 {
 	ModelBody::SetFrame(fId);
@@ -233,7 +247,7 @@ void DynamicBody::TimeStepUpdate(const float timeStep)
 		m_force += m_externalForce;
 
 		m_vel += double(timeStep) * m_force * (1.0 / m_mass);
-		m_angVel += double(timeStep) * m_torque * (1.0 / m_angInertia);
+		m_angVel += double(timeStep) * GetAngularResponse(m_torque); // FORK: cs16
 
 		double len = m_angVel.Length();
 		if (len > 1e-16) {
@@ -286,7 +300,8 @@ void DynamicBody::SetMassDistributionFromModel()
 
 vector3d DynamicBody::GetAngularMomentum() const
 {
-	return m_angInertia * m_angVel;
+	// FORK: cs16
+	return GetOrient() * (GetAngularInertiaAxes() * (m_angVel * GetOrient()));
 }
 
 vector3d DynamicBody::GetVelocity() const
