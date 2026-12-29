@@ -62,7 +62,7 @@ local OPEN_M = 1e5           -- metres to the nearest station
 local function fresh() return { deals = {}, foes = {}, helpers = {}, seen = {} } end
 local S, loaded = fresh(), nil
 
-local function news(text, wake) Standing.news(text, wake) end
+local function news(text, wake) Standing.news(text, wake, true) end -- true: also for the Log Book (cs19)
 
 local function say(ship, key, band) Comms.ImportantMessage(string.interp(l[key], { band = Standing.name(band) }), ship.label) end
 
