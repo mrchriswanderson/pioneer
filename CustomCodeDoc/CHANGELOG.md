@@ -20,6 +20,14 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-28 -- A pirate that burns up no longer stops the game
+
+**Work item:** B-116
+**Status:** `LIVE-VERIFIED` in test copies, for r3
+
+- [cs24](change-sets/cs24-ships-that-vanish.md): when a ship was destroyed by heat or air pressure, the scripts did not hear of it. The game could stop within a minute, or a saved game could
+  not be loaded. Now they hear of it, as for a crash.
+
 ## 2026-12-28 -- r2.1 is published
 
 **Work item:** B-096, B-106, B-107
