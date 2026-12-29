@@ -3,7 +3,7 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/tests/find-my-ship.sh
-# Version: 1.0.0
+# Version: 1.0.1
 # Changed: 2026-12-29 12:48:01 PM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
@@ -69,18 +69,24 @@ local function other_star()
 	say('the map goes to %s', star.name)
 end
 
--- Each step prepares, then finds the ship, then checks
+-- Only a flying ship can be put into orbit
+local function take_off()
+	if not Game.player:Undock() then say('FAIL the ship cannot take off') end
+end
+local function flying() return Game.player.flightState == 'FLYING' end
+
+-- Each step starts and waits, when it has to, then prepares, then finds the ship, then checks
 local steps = {
 	{ name = 'docked', prepare = function() Game.SetView('SystemView') Game.systemView:SetDisplayMode('Orrery') end },
 	{ name = 'docked, atlas', atlas = true, prepare = function() Game.systemView:SetDisplayMode('Atlas') end },
 	{ name = 'atlas of another star', atlas = true, prepare = other_star },
 	{ name = 'map of another star', prepare = function() Game.systemView:SetDisplayMode('Orrery') other_star() end },
-	{ name = 'in orbit', prepare = function() Game.systemView:ResetViewpoint() Space.PutShipIntoOrbit(Game.player, mars()) end },
+	{ name = 'in orbit', start = take_off, ready = flying, prepare = function() Game.systemView:ResetViewpoint() Space.PutShipIntoOrbit(Game.player, mars()) end },
 	{ name = 'galaxy map', galaxy = true, prepare = function() other_star() Game.SetView('SectorView') end },
 	{ name = 'in orbit, atlas', atlas = true, prepare = function() Game.SetView('SystemView') Game.systemView:SetDisplayMode('Atlas') end },
 }
 
-local step, phase, since = 1, 'prepare', nil
+local step, phase, since = 1, 'start', nil
 local started = false
 Event.Register('onGameStart', function() started = true end)
 ui.registerModule('game', { id = 'find-my-ship-test', draw = function()
@@ -88,7 +94,10 @@ ui.registerModule('game', { id = 'find-my-ship-test', draw = function()
 	if not started or not s then return end
 	local now = ui.getTime()
 	since = since or now
-	if phase == 'prepare' then
+	if phase == 'start' then
+		if s.start then s.start() end
+		phase = 'prepare'
+	elseif phase == 'prepare' and (not s.ready or s.ready()) then
 		s.prepare()
 		phase, since = 'find', now
 	elseif phase == 'find' and now - since > 1 then
@@ -96,7 +105,7 @@ ui.registerModule('game', { id = 'find-my-ship-test', draw = function()
 		phase, since = 'check', now
 	elseif phase == 'check' and now - since > 2 then
 		if s.galaxy then check_galaxy(s.name) else check(s.name, s.atlas) end
-		step, phase, since = step + 1, 'prepare', now
+		step, phase, since = step + 1, 'start', now
 		if not steps[step] then say('ready') end
 	end
 end })
@@ -130,4 +139,5 @@ echo "The map finds the ship: docked, in orbit, in the atlas and from another st
 # Change Log (oldest first; add new entries at the end)
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # 2026-12-29 - 1.0.0: First version, for cs38.
+# 2026-12-29 - 1.0.1: The ship takes off before it is put into orbit.
 #-------------------------------------------------------------------------------------/

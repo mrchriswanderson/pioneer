@@ -271,7 +271,7 @@ A small release right after r3 (Chris, 2026-12-29). All parts are being built no
 - [ ] **B-160** **A distress call for a ship without fuel** (Chris, 2026-12-29). Today a ship that runs dry can call nobody. Change set cs33, being built. How it works is Claude's design,
   for Chris to judge: a station, a passing trader or a friendly band of pirates answers, and brings hydrogen for a price
 - [ ] **B-171** **Find my ship:** a button on the map views that centers on the ship (Chris, 2026-12-29: "Can we get a button to center on our ship, as I've lost my ship?"), and the key **H**
-  ([cs38](change-sets/cs38-find-my-ship.md)). Built, not yet seen in a running game
+  ([cs38](change-sets/cs38-find-my-ship.md)). Built, and its test in a hidden game passes. Open: Chris looks at it
 
 **After the pod works:** ship insurance (Chris, 2026-12-29). It has no release yet.
 

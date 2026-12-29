@@ -13,7 +13,7 @@ metadata:
 | --- | --- |
 | **Change set** | cs38 |
 | **Work item** | B-171 |
-| **Status** | `COMMITTED` on `cs/38-find-my-ship`. It compiles. Not yet seen in a running game |
+| **Status** | `COMMITTED`, for r3.1. Measured in a hidden game (2026-12-29). Nobody has looked at the button, the rings or the key yet |
 | **Touches** | `src/SystemView.cpp`, `src/SystemView.h`, `src/lua/LuaSystemView.cpp`, `data/pigui/modules/system-view-ui.lua`, `data/pigui/views/map-sector-view.lua`, `data/lang/input-core/en.json`. Ours: `data/pigui/modules/find-my-ship.lua` |
 
 ## 1. Why
@@ -47,9 +47,10 @@ The direction from which the player looks stays the same. All of these details a
 
 ## 4. Tests
 
-- The game compiles on a Mac, and `lua-names` reads the script.
-- **Not run yet:** `CustomCodeBuildScripts/tests/find-my-ship.sh`. It looks for the ship docked on the ground, in orbit, in the atlas, from another star, and on the galaxy map.
-- **Not covered by that test:** the key, how the rings look, a ship docked at a station in orbit, two stars, and a jump.
+- All ten tests passed on a Mac (2026-12-29).
+- `CustomCodeBuildScripts/tests/find-my-ship.sh` runs a hidden game. The ship, or its body in the atlas, was exactly in the middle of the screen when docked on the ground, in orbit, in the atlas and
+  after the map showed another star. The galaxy map selected the current system again.
+- **Not covered by that test:** a click on the button, the key, how the rings look, a ship docked at a station in orbit, two stars, and a jump.
 
 ## History
 
