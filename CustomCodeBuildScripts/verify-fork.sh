@@ -3,8 +3,8 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/verify-fork.sh
-# Version: 1.20.0
-# Changed: 2026-12-29 12:48:30 PM PST
+# Version: 1.21.0
+# Changed: 2026-12-29 03:16:59 PM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   Is this fork still in order? Run it before every hand-off and during every upstream merge.
@@ -209,6 +209,7 @@ check_guards() {
   g "cs38 the system map has the button and the rings" 4 'FORK: cs38' data/pigui/modules/system-view-ui.lua
   g "cs38 the galaxy map has the button" 1 "^			FindMyShip.button()" data/pigui/views/map-sector-view.lua
   g "cs38 the key has a name" 1 '"BIND_MAP_FIND_MY_SHIP"' data/lang/input-core/en.json
+  g "cs39 the front page says that this is a changed version" 1 'This is an independent, changed version of' README.md
   g "cs03 its folder is compiled" 1 '^	src/aibridge$' CMakeLists.txt
 }
 
@@ -265,5 +266,6 @@ echo "Total: $FAILS FAIL, $WARNS WARN"
 # 2026-12-29 - 1.17.0: Guards for cs27.
 # 2026-12-29 - 1.18.0: Guards for cs32.
 # 2026-12-29 - 1.19.0: Guard for cs36.
-# 2026-12-29 - 1.20.0: Guards for cs38.
+# 2026-12-29 - 1.20.0: Guard for cs39.
+# 2026-12-29 - 1.21.0: Guards for cs38.
 #-------------------------------------------------------------------------------------/

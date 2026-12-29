@@ -23,6 +23,7 @@ Release r3 is about flying and fighting for real. The original game has none of 
 | **Deals with pirates** | Pay for a safe way, or fight side by side | [Deals with pirates](deals-with-pirates.md) |
 | **The mask** | A device that makes your ship look stronger or weaker | [The mask](the-mask.md) |
 | **The AI mines** | One order, and the AI copilot fills the hold with ore | [Mining asteroids](mining-asteroids.md) |
+| **The AI changes parts** | At a station, the AI copilot can sell a part of your ship, buy one, or swap an old one for a better one. It asks you before a part leaves the ship, unless you chose full autonomy | [Connect an AI copilot](https://github.com/mrchriswanderson/pioneer/wiki/Connect-an-AI-copilot) |
 | **You choose what the AI asks about** | The box **AI asks about** in the **AI copilot** window has five steps, from **All: all jobs** to **Nothing: full autonomy** | [Connect an AI copilot](https://github.com/mrchriswanderson/pioneer/wiki/Connect-an-AI-copilot) |
 | **Text size** | **-** and **+** in the top right corner of the **AI copilot** window | [Connect an AI copilot](https://github.com/mrchriswanderson/pioneer/wiki/Connect-an-AI-copilot) |
 | **New errands** | To other stars, with cargo, with a passenger, or for pirates | [Errands](errands.md) |

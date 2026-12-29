@@ -88,7 +88,7 @@ place first (sec. 6.1).
 | Read / Do | Option | Code | Who decides | Today |
 | --- | --- | --- | --- | --- |
 | Read | Shields, hull and weapon temperature | `src/lua/LuaShip.cpp:1512` to `1515` | -- | No |
-| Read | Equipment installed, free slots and space | `data/libs/EquipSet.lua` | -- | Autopilot and hyperdrive only |
+| Read | Equipment installed, free slots and space | `data/libs/EquipSet.lua` | -- | Yes |
 | Read | Cargo and free space | `CargoManager` | -- | Yes |
 | Read | Passengers and free berths | `data/libs/Passengers.lua` | -- | No |
 | Read | Jump range now, and with full tanks | `Ship.GetHyperspaceRange`, `data/libs/Ship.lua:236` | -- | No |
@@ -190,9 +190,9 @@ number of kills. Taxi and find a person need free berths; cargo needs free space
 
 | Read / Do | Option | Code | Who decides | Today |
 | --- | --- | --- | --- | --- |
-| Read | What is on sale, price, does it fit | `data/pigui/libs/equipment-outfitter.lua:224` | -- | No |
-| Do | Buy and install | `data/pigui/libs/ship-equipment.lua:57` | Limit | No |
-| Do | Remove and sell | `data/pigui/libs/ship-equipment.lua:78` | Ask | No |
+| Read | What is on sale, price, does it fit | `data/pigui/libs/equipment-outfitter.lua:224` | -- | Yes |
+| Do | Buy and install | `data/pigui/libs/ship-equipment.lua:57` | Limit | Yes |
+| Do | Remove and sell | `data/pigui/libs/ship-equipment.lua:78` | Ask | Yes |
 | Read | Ships on sale, value of the own ship | `data/libs/SpaceStation.lua:371`, `data/pigui/modules/station-view/04-shipMarket.lua:150` | -- | No |
 | Do | Buy another ship. The old one is traded in | `data/pigui/modules/station-view/04-shipMarket.lua:163` | Ask | No |
 
