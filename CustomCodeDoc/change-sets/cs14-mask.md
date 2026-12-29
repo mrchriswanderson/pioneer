@@ -91,6 +91,16 @@ In hidden test copies, 2026-12-28:
 | "Lamb" outside practice | The player was asked first |
 | 200 pirates made in two systems | 16 with a mask near the Sun (law 0.01), 36 in Gliese 667 (law 0.98) |
 | A raider against the same ship | Mask off: two came. Lion: three came |
+| "Lamb" on, and a hit on the scavenger (test command) | The mask went off, and the player was told |
+| With the watch for unknown ships (B-092), 10x time, lion on, radar | At 99.8 km time went to 1x and the AI was told. After a scan and 10x again, the scavenger followed at 39 km, then gave up by itself |
 | The panel on the screen | The new row fits. Seen in a screenshot |
 
 **Not tested:** a real AI captain with a mask, a masked pirate met on a real journey, and a lion that keeps raiders away altogether.
+
+**Good to know:** the watch reports each ship once. When the AI calls a ship harmless and speeds time up, a follower wakes the AI again, but time does not slow down until the attack.
+
+## History
+
+| When | What |
+| --- | --- |
+| 2026-12-28 | First version. |

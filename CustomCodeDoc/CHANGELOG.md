@@ -39,6 +39,14 @@ metadata:
 - Raiders come two to four at a time from several sides. They leave when your hold is empty or when half of them are destroyed.
 - Both judge you by what a scan of your ship shows. Two new practice fights show them.
 
+## 2026-12-28 -- An unknown ship slows time down
+
+**Work item:** B-092
+**Status:** `LIVE-VERIFIED`, in r2 (Chris)
+
+- [cs03](change-sets/cs03-ai-bridge.md): in fast time, the first sight of an unknown ship in open space brings time down to 1x and wakes the AI, which scans it
+  and warns the player.
+
 ## 2026-12-28 -- A paid pirate really leaves
 
 **Work item:** B-091

@@ -101,6 +101,11 @@ It does this only while the AI may fly. Say for instance: `If pirates attack us,
 - The AI asks you with **Yes, do it** and **No** before it attacks a ship that has done nothing, the police, or anybody near a station.
 - **Take controls** ends the fight program, and you fly.
 
+### When an unknown ship comes near
+
+In fast time, an unknown ship in open space brings time down to 1x, and the AI looks at it and tells you what it thinks. Then it speeds time up again, or gets you
+away. This needs a radar in your ship and a connected AI. When you have the controls, you speed time up again yourself.
+
 ### When a pirate asks first
 
 Some pirates name a part of your cargo and give you two minutes. The AI copilot window shows what they want and the time left. The AI hears it too, and tells you

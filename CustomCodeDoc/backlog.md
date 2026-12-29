@@ -28,7 +28,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-092**.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-093**.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 6 to sec. 5 or to a release.
 - **A bug gets a number here too**, and its text starts with **Bug:**. How bugs are handled, and who decides what: [README.md](README.md) sec. 3.
@@ -109,6 +109,8 @@ Chris asked for these on 2026-12-26. The order is a suggestion.
   can drop cargo ([design](2026-12-26-pirates-alliances-and-deception.md) sec. 8.1)
 - [x] **B-090** **Dangerous missions inside a star system:** a pirate may wait on the way. The mission says so before you accept it, and it pays more
   ([design](2026-12-26-pirates-alliances-and-deception.md) sec. 8.2)
+- [x] **B-092** **An unknown ship slows time down:** when one comes near in open space during fast time, time goes to 1x and the AI is told. It scans the ship,
+  tells the player, and goes back to fast time if the ship looks harmless (Chris, 2026-12-28; [cs03](change-sets/cs03-ai-bridge.md))
 
 **What the AI may not do by itself** (from the test of trick missions, B-082)
 
@@ -280,6 +282,7 @@ Pioneer is a game for one player. Its wiki says that ["actual multiplayer won't 
 | --- | --- |
 | 2026-12-28 | B-077, the first mask. Ticked: seen by Claude in test copies. |
 | 2026-12-28 | B-078, the scavenger and the raider. Ticked: seen by Claude in test copies. |
+| 2026-12-28 | B-092: time slows down for an unknown ship (Chris). Ticked: seen by Claude in test copies. |
 | 2026-12-28 | B-091, a bug: paid pirates did not leave. Fixed in r2. |
 | 2026-12-26 | B-089, the toll taker, and B-090, dangerous missions. Ticked: seen by Claude in test copies. |
 | 2026-12-26 | B-031, jumps to other stars, moved from r3 to r2 (Chris). Ticked: seen by Claude in test copies. |
