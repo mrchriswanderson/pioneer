@@ -12,7 +12,6 @@ local Character = require 'Character'
 local Commodities = require 'Commodities'
 local Economy = require 'Economy'
 local Engine = require 'Engine'
-local Equipment = require 'Equipment'
 local Event = require 'Event'
 local Format = require 'Format'
 local Game = require 'Game'
@@ -26,6 +25,7 @@ local Practice = require 'modules.AIBridge.Practice'
 local Scan = require 'modules.AIBridge.Scan'
 local Memory = require 'modules.AIBridge.Memory' -- cs19
 local Mining = require 'modules.AIBridge.Mining' -- cs32
+local Parts = require 'modules.AIBridge.Parts' -- cs40
 local LogBook = require 'modules.LogBook.LogBook' -- cs19
 local Stars = require 'modules.AIBridge.Stars' -- cs10
 local Serializer = require 'Serializer'
@@ -642,25 +642,6 @@ local function driveService(station)
 	error('no mechanic at this station offers a service now. Nothing was done.', 0)
 end
 
--- What the shop has, made to fit this ship as the game's own shop does it (equipment-outfitter.lua, ship-equipment.lua)
-local function shopItem(station, proto)
-	if not proto.purchasable or not station:GetEquipmentStock(proto) then return nil end
-	local set = Game.player:GetComponent('EquipSet')
-	local equip = proto
-	if proto.SpecializeForShip then equip = proto:Instance(); equip:SpecializeForShip(set.config) end
-	local slot = equip.slot and set:GetFreeSlotForEquip(equip) or nil
-	if slot and slot.count then
-		if equip:isProto() then equip = equip:Instance() end
-		equip:SetCount(slot.count)
-		if not set:CanInstallInSlot(slot, equip) then slot = nil end
-	end
-	local why
-	if equip.slot then
-		if not slot then why = set:HasCompatibleSlotForEquipment(equip) and 'its places are taken, or there is no room' or 'this ship has no place for it' end
-	elseif not set:CanInstallLoose(equip) then why = 'no room' end
-	return { equip = equip, slot = slot, price = rawget(equip, 'price') or station:GetEquipmentPrice(proto), stock = station:GetEquipmentStock(proto), why = why }
-end
-
 -- Each returns what it costs (less than 0: the player gets money), a text for the player, and the deed itself. It is asked
 -- again after the Yes, so an old offer can never use an old price.
 local deals = {
@@ -703,31 +684,6 @@ local deals = {
 	service_hyperdrive = function(station)
 		local service = driveService(station)
 		return { cost = service.price, text = 'Service the hyperdrive', run = service.run }
-	end,
-
-	buy_equipment = function(station, a)
-		local want, found, exact = a.name:lower(), {}, nil
-		for _, proto in pairs(Equipment.new) do
-			local label = proto:GetName():lower()
-			local item = label:find(want, 1, true) and shopItem(station, proto)
-			if item then
-				found[#found + 1] = item
-				if label == want and (not exact or exact.why) then exact = item end
-			end
-		end
-		local item = exact or #found == 1 and found[1]
-		if not item then
-			error((#found == 0 and "this shop has no equipment named '" or "more than one has the name '") .. a.name .. "'. Use a full name from pioneer_station. Nothing was done.", 0)
-		end
-		if item.why then error(item.equip:GetName() .. ' cannot be installed: ' .. item.why .. '. Nothing was done.', 0) end
-		if item.stock < 1 then error('it is sold out here. Nothing was done.', 0) end
-		return { cost = item.price, text = 'Buy and install: ' .. item.equip:GetName(), run = function()
-			local equip = item.equip
-			if equip:isProto() then equip = equip:Instance() end
-			if not Game.player:GetComponent('EquipSet'):Install(equip, item.slot) then error('it could not be installed', 0) end
-			PlayerState.AddMoney(-item.price)
-			station:AddEquipmentStock(equip:GetPrototype(), -1)
-		end }
 	end,
 
 	buy = function(station, a)
@@ -782,6 +738,8 @@ local deals = {
 	end,
 }
 
+for name, deal in pairs(Parts.deals) do deals[name] = deal end -- cs40
+
 -- One question for everything the ship needs. What is left out for want of money is said in the question.
 local CARE = { 'refuel', 'pay_fine', 'repair', 'refuel_hyperdrive', 'service_hyperdrive' }
 deals.take_care = function(station)
@@ -812,23 +770,6 @@ deals.take_care = function(station)
 		end
 		return #failed > 0 and 'NOT done: ' .. table.concat(failed, '; ') or nil
 	end }
-end
-
-local function shop(a)
-	local station, out, want = dockedStation(), array(), a.name and a.name:lower()
-	for _, proto in pairs(Equipment.new) do
-		local item = (not want or proto:GetName():lower():find(want, 1, true)) and shopItem(station, proto)
-		if item and (item.why == nil or want) then
-			out[#out + 1] = {
-				name = item.equip:GetName(), price = round(item.price), stock = item.stock, mass_t = item.equip.mass,
-				cannot_be_installed = item.why, about = want and clean(item.equip:GetDescription()) or nil,
-			}
-		end
-	end
-	table.sort(out, function(x, y) return x.price < y.price end)
-	return { station = station.label, equipment = out, money = round(PlayerState.GetMoney()), no_radar = not hasRadar() or nil,
-		note = (want and '' or 'only what fits in this ship now. Search with a name for the rest, and for what a thing does. ')
-			.. (hasRadar() and '' or 'The ship has no radar, so it gives no warning of ships that come near: suggest one. ') .. 'pioneer_deal buys it, or the game asks the player first' }
 end
 
 -- How long the autopilot needs, about: full thrust to the middle, then braking. It keeps a part of the fuel back, so a ship
@@ -950,6 +891,7 @@ local function concern(station, a, deal)
 		if purse.limit == 0 then return 'the player decides about trade' end
 		if a.action == 'sell' and (purse.bought[findGoods(a.name).name] or 0) < a.amount then return "it is the player's cargo" end
 	end
+	if a.action == 'sell_equipment' or a.action == 'swap_equipment' then return "it is a part of the player's ship" end -- cs40
 	if deal.cost > 0.005 and purse.spent + deal.cost > purse.limit then
 		return purse.limit == 0 and 'the player decides about money' or 'it is more than the ' .. money(purse.limit) .. ' for one stop'
 	end
@@ -973,7 +915,8 @@ local function propose(a)
 	if a.action == 'buy' or a.action == 'sell' then
 		if not a.name or not a.amount or a.amount < 1 or a.amount ~= math.floor(a.amount) then error("'name' and a whole 'amount' of tons are needed. Nothing was done.", 0) end
 	end
-	if a.action == 'buy_equipment' and not a.name then error("'name' is needed. Nothing was done.", 0) end
+	if (a.action == 'buy_equipment' or a.action == 'swap_equipment') and not a.name then error("'name' is needed. Nothing was done.", 0) end
+	if (a.action == 'sell_equipment' or a.action == 'swap_equipment') and not a.part then error("'part' is needed: a handle from pioneer_station 'installed'. Nothing was done.", 0) end -- cs40
 	if a.action == 'accept_mission' and not a.ad then error("'ad' is needed. Nothing was done.", 0) end
 	local deal = make(station, a)
 	if deal.cost > PlayerState.GetMoney() then
@@ -982,6 +925,8 @@ local function propose(a)
 	local text = deal.text
 	if deal.cost > 0 then text = text .. '. Costs ' .. money(deal.cost) elseif deal.cost < 0 then text = text .. '. You get ' .. money(-deal.cost) end
 	local why = concern(station, a, deal)
+	-- cs40: nobody is asked, so the AI has to hear it before the deed
+	if not why and deal.loses and not a.sure then error(deal.loses .. '. If you still want it, repeat the order with sure: true, and tell the player why. Nothing was done.', 0) end
 	if why then
 		S.offer = { args = a, station = station, cost = deal.cost, text = text, shown = Engine.nowTime }
 		chatLine('note', 'The AI asks: ' .. text)
@@ -1736,15 +1681,16 @@ local commands = {
 
 	nearby = { args = { name = 'string', kind = 'string', limit = 'number' }, run = nearby },
 
-	station = { args = { show = 'string', ad = 'string', name = 'string' }, run = function(a)
+	station = { args = { show = 'string', ad = 'string', name = 'string', part = 'string' }, run = function(a)
 		if a.show == 'board' then return board(a) end
 		if a.show == 'prices' then return prices(a) end
 		if a.show == 'missions' then return missions() end
-		if a.show == 'equipment' then return shop(a) end
-		error("'show' must be board, prices, missions or equipment. Nothing was done.", 0)
+		if a.show == 'equipment' then return Parts.shop(dockedStation(), a, array, hasRadar()) end
+		if a.show == 'installed' then return Parts.installed(array) end -- cs40
+		error("'show' must be board, prices, missions, equipment or installed. Nothing was done.", 0)
 	end },
 
-	deal = { args = { action = 'string', ad = 'string', name = 'string', amount = 'number' }, run = propose },
+	deal = { args = { action = 'string', ad = 'string', name = 'string', amount = 'number', part = 'string', sure = 'boolean' }, run = propose },
 
 	check = { args = { target = 'string' }, run = check },
 

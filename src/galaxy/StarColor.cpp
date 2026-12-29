@@ -1,7 +1,7 @@
 // Copyright (c) 2026 the developers of this fork. See AUTHORS.txt for the authors of Pioneer
 // Licensed under the terms of the GPL v3. See licenses/GPL-3.txt
 
-// FORK: cs40 -- CustomCodeDoc/change-sets/cs40-star-colors.md
+// FORK: cs41 -- CustomCodeDoc/change-sets/cs41-star-colors.md
 
 #include "StarColor.h"
 

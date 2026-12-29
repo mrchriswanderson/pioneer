@@ -25,7 +25,25 @@ metadata:
 **Work item:** B-179
 **Status:** `AWAITING REVIEW`, for r3.1
 
-- [cs40](change-sets/cs40-star-colors.md): the color of a star comes from published physics, in code of our own, in place of code with no clear license. Stars look paler and closer to nature.
+- [cs41](change-sets/cs41-star-colors.md): the color of a star comes from published physics, in code of our own, in place of code with no clear license. Stars look paler and closer to nature.
+
+## 2026-12-29 -- r3 is published
+
+**Work item:** sec. 4.1 of the [backlog](backlog.md)
+**Status:** `LIVE-VERIFIED`
+
+- [r3](https://github.com/mrchriswanderson/pioneer/releases/tag/r3), from `3d99b79b7` on `master`: everything below that says "for r3". Chris flew a build from the same day, without the ship parts, and mining worked (2026-12-29).
+- All nine tests and the copilot's own tests passed on this build, and the packed app was started once in a hidden window. The files were downloaded from the page again, and their checksums are right.
+- The release page lists what is untested, such as Codex, and a real AI that changes ship parts.
+- `master` says `r3.1-dev` now.
+
+## 2026-12-29 -- The AI sells, buys and swaps parts of the ship
+
+**Work item:** B-180
+**Status:** `LIVE-VERIFIED` in a test copy, for r3. Not yet tried with a real AI
+
+- [cs40](change-sets/cs40-ship-parts.md): the AI copilot sees the parts in the ship and what they bring, sells one, or swaps it for a better one in one step. The player is asked before a part leaves the ship.
+- Fixed: when the AI bought a part while the player had the station's shop open, the shop kept its old list.
 
 ## 2026-12-29 -- A README and a bug page of our own
 

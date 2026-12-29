@@ -9,7 +9,7 @@
 #include "JsonUtils.h"
 #include "Lang.h"
 #include "MathUtil.h"
-#include "StarColor.h" // FORK: cs40
+#include "StarColor.h" // FORK: cs41
 #include "utils.h"
 
 SystemBodyData::SystemBodyData() :
@@ -133,7 +133,7 @@ void SystemBodyData::LoadFromJson(const Json &obj)
 	m_heightMapFractal = std::min(m_heightMapFractal, uint32_t(1));
 }
 
-// FORK: cs40 -- CustomCodeDoc/change-sets/cs40-star-colors.md
+// FORK: cs41 -- CustomCodeDoc/change-sets/cs41-star-colors.md
 void SystemBodyData::GenerateStarColor()
 {
 	m_starColor = StarColor::FromTemperature(m_averageTemp);

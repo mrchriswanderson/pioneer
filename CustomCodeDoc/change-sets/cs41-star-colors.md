@@ -1,19 +1,19 @@
 ---
-name: cs40-star-colors
-description: Change set cs40 -- the color of a star is computed by code of our own from published physics, in place of code that was copied from a website without a clear license. Read it before you change star colors or merge upstream's src/galaxy/SystemBody.cpp.
+name: cs41-star-colors
+description: Change set cs41 -- the color of a star is computed by code of our own from published physics, in place of code that was copied from a website without a clear license. Read it before you change star colors or merge upstream's src/galaxy/SystemBody.cpp.
 metadata:
   status: draft -- for Chris to review
   owner: Chris
   written: 2026-12-29
 ---
 
-# cs40: star colors of our own
+# cs41: star colors of our own
 
 | | |
 | --- | --- |
-| **Change set** | cs40 |
+| **Change set** | cs41 |
 | **Work item** | B-179 |
-| **Release** | r3.1. **Not into `master` before r3 is published** (Chris, 2026-12-29) |
+| **Release** | r3.1 (Chris, 2026-12-29). r3 is published, so it can go into `master` after a look in a test game |
 | **Status** | `AWAITING REVIEW`: the unit tests pass, nobody has seen it in the game yet |
 | **Touches** | `src/galaxy/StarColor.h`, `src/galaxy/StarColor.cpp`, `src/galaxy/SystemBody.cpp`, `src/test/TestStarColor.cpp` |
 
@@ -65,4 +65,5 @@ empty data. **Not tested:** the look in the game. It needs a test game, once Chr
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | cs41 in place of cs40, which the ship parts already use. The branch is still called `cs/40-star-colors`. |
 | 2026-12-29 | First version (Chris: our own star colors come in r3.1). |
