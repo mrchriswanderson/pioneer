@@ -3,8 +3,8 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/verify-fork.sh
-# Version: 1.8.0
-# Changed: 2026-12-28 04:10:00 PM PST
+# Version: 1.9.0
+# Changed: 2026-12-28 06:34:53 PM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   Is this fork still in order? Run it before every hand-off and during every upstream merge.
@@ -211,4 +211,5 @@ echo "Total: $FAILS FAIL, $WARNS WARN"
 # 2026-12-28 - 1.6.0: Guards for cs12.
 # 2026-12-28 - 1.7.0: Guards for cs14.
 # 2026-12-28 - 1.8.0: Guards for cs15.
+# 2026-12-28 - 1.9.0: Guards for cs19.
 #-------------------------------------------------------------------------------------/

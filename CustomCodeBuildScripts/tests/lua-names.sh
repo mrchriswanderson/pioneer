@@ -3,8 +3,8 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/tests/lua-names.sh
-# Version: 1.1.0
-# Changed: 2026-12-28 04:10:00 PM PST
+# Version: 1.2.0
+# Changed: 2026-12-28 06:34:53 PM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   Finds names in our game scripts that nothing defines: a typing error, or a function that is
@@ -40,4 +40,5 @@ echo "PASS  $(wc -l < "$HOME/names.txt" | tr -d ' ') uses of global names, all k
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # 2026-12-26 - 1.0.0: First version, after the game closed because of such a name (B-088).
 # 2026-12-28 - 1.1.0: Also the scripts of the toll taker and the pirate types.
+# 2026-12-28 - 1.2.0: Also the scripts of the Log Book.
 #-------------------------------------------------------------------------------------/

@@ -110,6 +110,7 @@ It is the game's own flight log with two more kinds of entries, so its page, its
 | `data/pigui/modules/new-game-window/flight-log.lua` | Upstream's. It skips the new entries, which it could not read |
 | `data/pigui/views/mainmenu.lua` | Upstream's. Continue |
 | `data/modules/AIBridge/AIBridge.lua`, `copilot/src/server.ts`, `copilot/src/game.ts` | Of cs03. The facts, the commands, the button |
+| `copilot/test/memory.test.ts` | The test that the memory reaches the AI |
 
 ## 7. Tests
 
