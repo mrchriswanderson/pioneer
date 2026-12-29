@@ -982,21 +982,20 @@ static void hitCallback(CollisionContact *c)
 		// moving away so no collision
 		if (relVel > 0.0) return;
 		if (!OnCollision(po1, po2, c, -relVel)) return;
-		const double invAngInert1 = 1.0 / b1->GetAngularInertia();
-		const double invAngInert2 = 1.0 / b2->GetAngularInertia();
+		// FORK: cs16 -- CustomCodeDoc/change-sets/cs16-ship-turning.md -- a hit turns a long ship less than a ball
 		const double numerator = -(1.0 + coeff_rest) * relVel;
 		const double term1 = invMass1;
 		const double term2 = invMass2;
-		const double term3 = c->normal.Dot((hitPos1.Cross(c->normal) * invAngInert1).Cross(hitPos1));
-		const double term4 = c->normal.Dot((hitPos2.Cross(c->normal) * invAngInert2).Cross(hitPos2));
+		const double term3 = c->normal.Dot(b1->GetAngularResponse(hitPos1.Cross(c->normal)).Cross(hitPos1));
+		const double term4 = c->normal.Dot(b2->GetAngularResponse(hitPos2.Cross(c->normal)).Cross(hitPos2));
 
 		const double j = numerator / (term1 + term2 + term3 + term4);
 		const vector3d force = j * c->normal;
 
 		b1->SetVelocity(linVel1 * (1 - coeff_slide * c->timestep) + force * invMass1);
-		b1->SetAngVelocity(angVel1 + hitPos1.Cross(force) * invAngInert1);
+		b1->SetAngVelocity(angVel1 + b1->GetAngularResponse(hitPos1.Cross(force)));
 		b2->SetVelocity(linVel2 * (1 - coeff_slide * c->timestep) - force * invMass2);
-		b2->SetAngVelocity(angVel2 - hitPos2.Cross(force) * invAngInert2);
+		b2->SetAngVelocity(angVel2 - b2->GetAngularResponse(hitPos2.Cross(force)));
 	} else {
 		// one body is static
 		vector3d hitNormal;
@@ -1023,10 +1022,9 @@ static void hitCallback(CollisionContact *c)
 		// moving away so no collision
 		if (relVel > 0.0) return;
 		if (!OnCollision(po1, po2, c, -relVel)) return;
-		const double invAngInert = 1.0 / mover->GetAngularInertia();
 		const double numerator = -(1.0 + coeff_rest) * relVel;
 		const double term1 = invMass1;
-		const double term3 = c->normal.Dot((hitPos1.Cross(c->normal) * invAngInert).Cross(hitPos1));
+		const double term3 = c->normal.Dot(mover->GetAngularResponse(hitPos1.Cross(c->normal)).Cross(hitPos1));
 
 		const double j = numerator / (term1 + term3);
 		const vector3d force = j * c->normal;
@@ -1063,7 +1061,7 @@ static void hitCallback(CollisionContact *c)
 		if (final_vel.LengthSqr() < 0.1) final_vel = vector3d(0.0);
 
 		mover->SetVelocity(final_vel);
-		mover->SetAngVelocity(angVel1 + hitPos1.Cross(force) * invAngInert);
+		mover->SetAngVelocity(angVel1 + mover->GetAngularResponse(hitPos1.Cross(force)));
 	}
 }
 

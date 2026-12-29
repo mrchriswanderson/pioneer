@@ -7,6 +7,7 @@
 #include "DynamicBody.h"
 #include "JsonFwd.h"
 #include "MathUtil.h"
+#include "ShipTurning.h"
 #include "scenegraph/Model.h"
 #include "vector3.h"
 
@@ -49,6 +50,15 @@ public:
 	double GetThrustMin() const;
 	inline float GetAngThrustCap() const { return m_angThrust; }
 
+	// FORK: cs16 -- CustomCodeDoc/change-sets/cs16-ship-turning.md
+	// Without these limits, as in a missile, the ship turns as hard as its thrusters can
+	void SetTurning(const ShipTurning &turning) { m_turning = turning; }
+	vector3d GetTurnThrust() const; // the most for each axis, within what the crew can stand
+	vector3d GetTurnAccel() const;
+	double GetTurnAccel(const vector3d &axis) const; // around any axis of length 1 in the ship's own frame
+	double GetMaxTurnRate() const { return m_turning.maxRate; }
+	double GetTurnTime(double angle) const; // seconds from rest to rest, by pitch or yaw, whichever is slower
+
 	vector3d GetThrustUncapped(const vector3d &dir) const;
 
 	inline double GetAccel(Thruster thruster) const { return GetThrust(thruster) / m_dBody->GetMass(); }
@@ -76,7 +86,7 @@ public:
 	inline void ClearAngThrusterState() { m_angThrusters = vector3d::Zero; }
 
 	inline vector3d GetActualLinThrust() const { return m_linThrusters * GetThrustUncapped(m_linThrusters); }
-	inline vector3d GetActualAngThrust() const { return m_angThrusters * m_angThrust; }
+	inline vector3d GetActualAngThrust() const { return m_angThrusters * GetTurnThrust(); } // FORK: cs16
 
 	// Fuel
 	enum FuelState { // <enum scope='Propulsion' name=PropulsionFuelStatus prefix=FUEL_ public>
@@ -138,6 +148,7 @@ private:
 	// Thrust and thrusters
 	float m_linThrust[THRUSTER_MAX];
 	float m_angThrust;
+	ShipTurning m_turning{ vector3d(0.0), vector3d(1.0), INFINITY, INFINITY }; // FORK: cs16
 	vector3d m_linThrusters; // 0.0-1.0, thruster levels
 	vector3d m_angThrusters; // 0.0-1.0
 	// Used to calculate max linear thrust by limiting the thruster levels
