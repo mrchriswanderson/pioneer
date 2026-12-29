@@ -23,6 +23,7 @@ Release r3 is about flying and fighting for real. The original game has none of 
 | **Deals with pirates** | Pay for a safe way, or fight side by side | [Deals with pirates](deals-with-pirates.md) |
 | **The mask** | A device that makes your ship look stronger or weaker | [The mask](the-mask.md) |
 | **The AI mines** | One order, and the AI copilot fills the hold with ore | [Mining asteroids](mining-asteroids.md) |
+| **The AI takes any job** | A box in the **AI copilot** window. The AI then accepts risky and illegal missions too, without asking you | [Connect an AI copilot](https://github.com/mrchriswanderson/pioneer/wiki/Connect-an-AI-copilot) |
 | **New errands** | To other stars, with cargo, with a passenger, or for pirates | [Errands](errands.md) |
 | **Log Book and saving** | The game writes down what happened, and saves by itself | [Log Book and saved games](log-book-and-saved-games.md) |
 | **Real turning** | Ships turn by their thrusters, their size and their weight | [Thrusters](thrusters.md) |
