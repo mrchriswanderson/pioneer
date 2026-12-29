@@ -20,6 +20,13 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-28 -- Pilots that really dodge
+
+**Work item:** B-117
+**Status:** `COMMITTED`, for r3
+
+- [cs25](change-sets/cs25-fight-dodging.md): AI pilots fly up to their enemy, dodge in bursts, and aim steadily between them. Before, they thrusted only for a moment every few seconds.
+
 ## 2026-12-28 -- Fights are measured, and tuned
 
 **Work item:** B-114
