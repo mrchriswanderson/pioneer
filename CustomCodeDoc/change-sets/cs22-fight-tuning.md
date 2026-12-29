@@ -119,7 +119,12 @@ The player's ship is whole. Scavengers: how many of 100 attack at once. The othe
 - **Against raiders, a lion still does not help:** they come with more ships. In this test they never stayed away, also with the new limit of 50%. Whether that is good play is for Chris to
   judge.
 
-## 6. Not tested
+## 6. Tests
+
+With cs23, in hidden test copies: raiders attacked, allies arrived 5 to 8 km away with full shields, a raider that an ally hit turned on that ally once, and a game saved in the middle of
+it went on after loading. `test-mac.sh` and the copilot's tests pass.
+
+**Not tested:**
 
 - A person at the controls. All fights were flown by the autopilot, which flies the same way at every level of the player.
 - **The numbers with [cs23](cs23-thruster-placement.md)**, which came into master after this measurement. The dodging fix (cs25, B-117) will change all fights, so the next measuring and
