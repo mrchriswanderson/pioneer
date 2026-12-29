@@ -165,7 +165,8 @@ program cannot reach files, the network or the rest of the game. The test flight
 - [x] **B-077** **Technology that deceives a scan** (B-076): the first mask, with which a ship looks stronger or weaker than it is. Deceiving is fair
   play, and better technology sees through it, so both sides keep improving ([cs14](change-sets/cs14-mask.md))
 - [x] **B-078** **Types of pirates**, which differ in more than their ships: the scavenger and the raider, after the toll taker of r2 (B-089) ([cs12](change-sets/cs12-pirate-types.md))
-- [ ] **B-079** **Alliances and making friends**, also with pirates: each group has its own opinion of you, and a friend can become an ally
+- [ ] **B-079** **Alliances and making friends**, also with pirates: each group has its own opinion of you, and a friend can become an ally.
+  The opinions are built ([cs15](change-sets/cs15-standing.md)). Alliances are still open
 
 ## 5. After r3: wanted or planned
 
@@ -280,6 +281,7 @@ Pioneer is a game for one player. Its wiki says that ["actual multiplayer won't 
 
 | When | What |
 | --- | --- |
+| 2026-12-28 | B-079, the first part: opinions. Not ticked, because alliances are missing. |
 | 2026-12-28 | B-077, the first mask. Ticked: seen by Claude in test copies. |
 | 2026-12-28 | B-078, the scavenger and the raider. Ticked: seen by Claude in test copies. |
 | 2026-12-28 | B-092: time slows down for an unknown ship (Chris). Ticked: seen by Claude in test copies. |

@@ -1,0 +1,66 @@
+{
+  "TITLE": {
+    "description": "Heading of a list: what each group thinks of the player",
+    "message": "What they think of you"
+  },
+  "ENEMY": {
+    "description": "The worst opinion of a group",
+    "message": "Enemy"
+  },
+  "UNWELCOME": {
+    "description": "A bad opinion of a group",
+    "message": "Unwelcome"
+  },
+  "STRANGER": {
+    "description": "No opinion of a group",
+    "message": "Stranger"
+  },
+  "KNOWN": {
+    "description": "A good opinion of a group",
+    "message": "Known"
+  },
+  "FRIEND": {
+    "description": "The best opinion of a group",
+    "message": "Friend"
+  },
+  "WHY_PAID": {
+    "description": "Reason for an opinion",
+    "message": "You paid what they asked"
+  },
+  "WHY_SPARED": {
+    "description": "Reason for an opinion",
+    "message": "You let one of theirs go"
+  },
+  "WHY_SHOT": {
+    "description": "Reason for an opinion",
+    "message": "You fired first on one of theirs"
+  },
+  "WHY_DESTROYED": {
+    "description": "Reason for an opinion",
+    "message": "You destroyed one of theirs"
+  },
+  "WHY_RIVAL": {
+    "description": "Reason for an opinion",
+    "message": "You destroyed a ship of their rivals"
+  },
+  "WHY_LAW": {
+    "description": "Reason for an opinion",
+    "message": "You destroyed a pirate in their space"
+  },
+  "WHY_MISSION": {
+    "description": "Reason for an opinion",
+    "message": "You finished a mission in their space"
+  },
+  "WHY_FAILED": {
+    "description": "Reason for an opinion",
+    "message": "You failed a mission in their space"
+  },
+  "HELLO_1": {
+    "description": "A friendly pirate calls. {band} is the name of the group, such as 'the Ash Runners'",
+    "message": "I know that ship. You are a friend of {band}. Fly on."
+  },
+  "HELLO_2": {
+    "description": "A friendly pirate calls. {band} is the name of the group, such as 'the Ash Runners'",
+    "message": "No toll from you, captain. Greetings from {band}."
+  }
+}

@@ -20,6 +20,7 @@ local Scan = require 'modules.AIBridge.Scan'
 local Serializer = require 'Serializer'
 local ShipDef = require 'ShipDef'
 local ShipBuilder = require 'modules.MissionUtils.ShipBuilder'
+local Standing = require 'modules.Standing.Standing' -- cs15
 local Timer = require 'Timer'
 local TollTakers = require 'modules.TollTakers.TollTakers'
 
@@ -102,6 +103,7 @@ local function stop(why, text, wake)
 	S.party = nil
 	for _, ship in ipairs(alive(p)) do
 		S.over[ship] = why
+		if why == 'fled' and ship == nearest(p) then Standing.runs(ship) end -- one for each party
 		TollTakers.leave(ship)
 	end
 	if text then news(text, wake) end
@@ -186,6 +188,7 @@ function act.raider(p, t)
 	local _, tons = loot()
 	if tons == 0 then
 		Comms.ImportantMessage(p.called and l.PAID or l.NOTHING, first.label)
+		if p.called then Standing.paid(first) end
 		return stop('paid', 'the pirates find nothing left on board and leave')
 	end
 	if not p.called and d < t.call_m then
@@ -230,7 +233,9 @@ end
 -- Pirates.lua asks this before a pirate attacks. True: it does not attack, or not yet, because others are at it.
 function M.meets(ship)
 	if S.party or S.over[ship] then return true end
-	if TollTakers.busy() then return false end
+	local standing = Standing.with(ship) -- cs15
+	if standing == 'friend' then Standing.greet(ship); return true end
+	if standing == 'enemy' or TollTakers.busy() then return false end
 	local _, tons = loot()
 	local roll = Engine.rand:Number(1)
 	for _, type in ipairs { 'scavenger', 'raider' } do

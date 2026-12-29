@@ -14,6 +14,7 @@ local Game = require 'Game'
 local Lang = require 'Lang'
 local Serializer = require 'Serializer'
 local Space = require 'Space'
+local Standing = require 'modules.Standing.Standing' -- cs15
 local Timer = require 'Timer'
 
 local l = Lang.GetResource('module-tolltakers')
@@ -21,7 +22,6 @@ local l = Lang.GetResource('module-tolltakers')
 local CALL_M = 3e4       -- it calls from this near
 local RUN_M = 1.5e5      -- farther away than this counts as running
 local WAIT_S = 120
-local MOST_T = 20
 local CHANCE = 0.35      -- how many of the pirates that lie in wait are toll takers
 local LIFE_S = 1800      -- how long dropped cargo floats in space, as in the game's own cargo screen
 
@@ -94,13 +94,15 @@ local function call(t)
 		S.paid[t.ship] = true
 		return gone(t.ship.label .. ', a pirate, found nothing worth taking and leaves')
 	end
+	local share, most = Standing.toll(t.ship) -- by what its band thinks of the player
 	t.had = hold():CountCommodity(goods)
-	t.id, t.tons = goods.name, math.min(math.ceil(t.had / 2), MOST_T)
+	t.id, t.tons = goods.name, math.min(math.ceil(t.had * share), most)
 	t.state, t.due = 'waiting', Game.time + WAIT_S
 	Game.SetTimeAcceleration('1x')
 	say(t.ship, string.interp(l['DEMAND_' .. Engine.rand:Integer(1, 3)], { tons = t.tons, goods = goods:GetName():lower() }))
 	Comms.Message(l.HOW, t.ship.label)
-	M.news(string.format('%s, a pirate, demands %d t of %s within %d s, or it attacks', t.ship.label, t.tons, goods:GetName():lower(), WAIT_S), 'a pirate demands cargo')
+	M.news(string.format('%s, a pirate%s, demands %d t of %s within %d s, or it attacks', t.ship.label,
+		Standing.of(t.ship) and ' of ' .. Standing.name(Standing.of(t.ship)) or '', t.tons, goods:GetName():lower(), WAIT_S), 'a pirate demands cargo')
 end
 
 local function update()
@@ -113,6 +115,7 @@ local function update()
 		if d < CALL_M and P:GetFlightState() == 'FLYING' then call(t) end
 	elseif t.had - hold():CountCommodity(CommodityType.GetCommodity(t.id)) >= t.tons then
 		S.paid[t.ship] = true
+		Standing.paid(t.ship)
 		say(t.ship, l.PAID)
 		gone(t.ship.label .. ' has its toll and leaves the ship alone')
 	elseif d > RUN_M then refused(l.RUNNING, 'the ship ran')
@@ -131,7 +134,7 @@ end
 -- Pirates.lua asks this before a pirate attacks. True: the ship is a toll taker, or has its toll, so it does not attack.
 function M.meets(ship)
 	if S.paid[ship] or S.toll and S.toll.ship == ship then return true end
-	if S.met or S.toll or not pickGoods() or Engine.rand:Number(1) > CHANCE then return false end
+	if Standing.with(ship) == 'enemy' or S.met or S.toll or not pickGoods() or Engine.rand:Number(1) > CHANCE then return false end
 	return M.send(ship)
 end
 

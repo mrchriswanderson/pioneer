@@ -12,7 +12,7 @@ metadata:
 **What this is.** Every change we carry in one of upstream's files. Check each upstream merge against it, because a merge
 can undo a change without any error.
 
-**The next number is cs15.** Another branch has cs13. Numbers are never used twice.
+**The next number is cs16.** Another branch has cs13. Numbers are never used twice.
 
 | # | Change set | Status | Document | Work item |
 | --- | --- | --- | --- | --- |
@@ -24,6 +24,7 @@ can undo a change without any error.
 | cs06 | The version on the screen | `COMMITTED` | [cs06-version-on-screen.md](cs06-version-on-screen.md) | B-074 |
 | cs07 | Missions with a story, and the agent that writes them | `LIVE-VERIFIED` | [cs07-story-missions.md](cs07-story-missions.md) | B-069 |
 | cs08 | Scanning ships, pilots with different skill, the chance of winning | `COMMITTED` | [cs08-scan-and-pilots.md](cs08-scan-and-pilots.md) | B-072, B-075, B-076 |
+| cs15 | What each group thinks of the player | `COMMITTED` | [cs15-standing.md](cs15-standing.md) | B-079 |
 | cs14 | The mask, a device that deceives a scan | `COMMITTED` | [cs14-mask.md](cs14-mask.md) | B-077 |
 | cs12 | The scavenger and the raiders, two types of pirates | `COMMITTED` | [cs12-pirate-types.md](cs12-pirate-types.md) | B-078 |
 | cs11 | Pirates who ask for cargo first, and dangerous missions | `LIVE-VERIFIED` | [cs11-danger-on-the-way.md](cs11-danger-on-the-way.md) | B-089, B-090 |
@@ -60,6 +61,8 @@ What an upstream merge could break, per change set.
 - **cs09:** upstream may fix the same line in `src/Beam.cpp`. Then drop ours.
 - **cs11:** upstream may change the line in `data/modules/Pirates.lua` where a waiting pirate attacks. Then no toll taker comes by itself, without an error.
 - **cs12:** the same line, and the one in `onShipHit` where a hit pirate attacks. Then no scavenger and no raiders come by themselves, or they fight on when they should run.
+- **cs15:** the same line in `data/modules/Pirates.lua` as cs11 and cs12. Then enemies no longer attack on sight. Upstream may also rename `GenericPirate` or the `Make...` functions of
+  `ShipBuilder.lua`: then no pirate has a band, and all are strangers, without an error.
 - **cs14:** upstream may change `displayTargetScannerFor` in `data/pigui/modules/flight-ui/target-scanner.lua`. The panel must read `Scan.look`, or it shows the truth behind every mask.
   A new screen that reads another ship's hull or shields must do the same. It may also rename the `Make...` functions of `ShipBuilder.lua`: then no pirate wears one.
 
@@ -67,6 +70,7 @@ What an upstream merge could break, per change set.
 
 | When | What |
 | --- | --- |
+| 2026-12-28 | cs15. |
 | 2026-12-28 | cs14. |
 | 2026-12-28 | cs12. |
 | 2026-12-26 | cs11. |

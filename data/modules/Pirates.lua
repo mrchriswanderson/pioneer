@@ -13,6 +13,7 @@ local MissionUtils = require 'modules.MissionUtils'
 local ShipBuilder  = require 'modules.MissionUtils.ShipBuilder'
 local TollTakers = require 'modules.TollTakers.TollTakers' -- FORK: cs11 -- CustomCodeDoc/change-sets/cs11-danger-on-the-way.md
 local PirateTypes = require 'modules.PirateTypes.PirateTypes' -- FORK: cs12 -- CustomCodeDoc/change-sets/cs12-pirate-types.md
+local Standing = require 'modules.Standing.Standing' -- FORK: cs15 -- CustomCodeDoc/change-sets/cs15-standing.md
 
 local pirates = {}
 local planets = {}
@@ -134,7 +135,7 @@ local onGameStart = function ()
 
 	Timer:CallEvery(60, function ()
 		for p, s in pairs(pirates) do
-			if s.status == 'LURK' and p:DistanceTo(Game.player) < 1.5e10 and not PirateTypes.meets(p) and not TollTakers.meets(p) then -- FORK: cs11, FORK: cs12
+			if (s.status == 'LURK' or s.status == 'ORBIT' and Standing.hunts(p)) and p:DistanceTo(Game.player) < 1.5e10 and not PirateTypes.meets(p) and not TollTakers.meets(p) then -- FORK: cs11, FORK: cs12, FORK: cs15
 				p:AIKill(Game.player)
 				s.status = 'ATTACK'
 			end

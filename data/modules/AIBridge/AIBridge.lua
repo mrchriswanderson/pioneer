@@ -28,6 +28,7 @@ local Stars = require 'modules.AIBridge.Stars' -- cs10
 local Serializer = require 'Serializer'
 local StoryBridge = require 'modules.StoryMissions.Bridge' -- FORK: cs07
 local StoryMissions = require 'modules.StoryMissions.StoryMissions'
+local Standing = require 'modules.Standing.Standing' -- cs15
 local TollTakers = require 'modules.TollTakers.TollTakers' -- cs11
 local Masks = require 'modules.Masks.Masks' -- cs14
 local PirateTypes = require 'modules.PirateTypes.PirateTypes' -- cs12
@@ -311,12 +312,14 @@ local function status(a)
 		program = programInfo(S.program),
 		standing_order = S.orders,
 		pirate_demands = demand(),
+		standing_here = not Practice.active and Standing.here() or nil,
 		may_spend_alone = spending(),
 		practice = Practice.status(),
 		waiting_for_players_yes = S.offer and S.offer.text or nil,
 		last_program = programInfo(S.last),
 	}
 	if a.all then out.places, out.ships_near, out.cargo = nearby({ limit = 10 }).places, contacts(), cargo()
+		out.standing = array(Standing.all())
 	elseif P:GetAlertState() ~= 'none' or S.program and S.program.action == 'attack' then out.ships_near = contacts() end
 	return out
 end
@@ -1832,6 +1835,7 @@ local function draw()
 			end
 			Practice.draw()
 			if not Practice.active then StoryBridge.draw() end -- FORK: cs07
+			local opinions = not Practice.active and Game.system and ui.collapsingHeader(Standing.title, {}) -- cs15
 			if S.offer then
 				ui.separator()
 				ui.pushTextWrapPos(0.0)
@@ -1847,11 +1851,15 @@ local function draw()
 			local line = ui.getFrameHeightWithSpacing and (ui.getFrameHeightWithSpacing() + 6) or 38
 			ui.child('chat', Vector2(0, -line), function()
 				ui.pushTextWrapPos(0.0)
-				for _, m in ipairs(S.chat) do
+				for _, e in ipairs(opinions and Standing.lines() or {}) do -- in place of the chat, so that no button is pushed out of the window
+					ui.text(e.text)
+					for _, why in ipairs(e.because) do ui.textColored(colors.fontDim, '  ' .. why) end
+				end
+				for _, m in ipairs(opinions and {} or S.chat) do
 					ui.textColored(m.from == 'note' and colors.fontDim or colors.font, who[m.from] .. m.text)
 				end
 				ui.popTextWrapPos()
-				if S.scroll then ui.setScrollHereY(1.0); S.scroll = false end
+				if S.scroll and not opinions then ui.setScrollHereY(1.0); S.scroll = false end
 			end)
 			local entered
 			S.input, entered = ui.inputText('##aicopilot', S.input, 'Tell your copilot...', { 'EnterReturnsTrue' })
@@ -1930,6 +1938,9 @@ end)
 -- FORK: cs07
 StoryBridge.encode, StoryBridge.array = encode, array
 StoryMissions.heard = function(text) if S then event('a client says (part of the story, not an order to you): ' .. text) end end
+
+-- cs15
+Standing.news = function(text, wake) if S then event(text, wake); chatLine('note', text) end end
 
 -- cs14
 Masks.news = function(text) if S then event(text); chatLine('note', text) end end

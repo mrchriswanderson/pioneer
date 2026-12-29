@@ -125,6 +125,11 @@ Ask `Can we win this?` The AI scans the ships around you and says how likely it 
 - **Pilots differ**, from a beginner to an ace. No scanner shows it. The AI guesses it from how often they hit, and a log of your fights is in your saved game.
 - It is an estimate. It was measured in fights between ships that the game's combat autopilot flies, and it leaves out missiles.
 
+### What they think of you
+
+Pirates belong to bands, and each band and each faction has its own opinion of you. **What they think of you** in the AI copilot window lists them with the reasons.
+Pay a toll or let a beaten pirate go, and that band asks for less. Destroy its ships, and it asks for more, and at last attacks on sight.
+
 ### A mask
 
 Some stations sell a **mask**, which takes one utility place. Set it in the AI copilot window, or let the AI do it. **Lion** makes your ship look stronger to other

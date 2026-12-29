@@ -20,6 +20,15 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-28 -- What each group thinks of you
+
+**Work item:** B-079, its first part
+**Status:** `COMMITTED`, for r3. Not in master before r2 is published
+
+- [cs15](change-sets/cs15-standing.md): pirates now belong to bands, and each band and each faction has its own opinion of you, with the reasons.
+- Pay or spare them, and they ask for less, and at last let you pass. Destroy them, and they ask for more, and at last attack on sight.
+- News needs ten days to other star systems, and old deeds fade.
+
 ## 2026-12-28 -- The mask, a device that deceives a scan
 
 **Work item:** B-077
