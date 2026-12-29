@@ -90,8 +90,12 @@ Check it with `claude mcp list`. `pioneer` must be there. In a new session, `/mc
 5. Press **Take controls** when you want the ship back.
 6. At a station, write for instance: `Which mission here suits us best?` or `Find us work.`
 7. **AI spends** in the window sets how much the AI may spend without a question, for each stop at a station. At the start it asks you about
-   all money, with **Yes, do it** and **No**. It always asks about missions that are about killing or lead to a star with no safe route, about illegal goods, and before it sells cargo that
-   you brought. With five open missions it asks about the next one. Below the box you see what it has spent by itself, and a button to count anew.
+   all money, with **Yes, do it** and **No**. It always asks about illegal goods, and before it sells cargo that
+   you brought. Below the box you see what it has spent by itself, and a button to count anew.
+   **AI takes jobs** sets which missions it may accept without a question:
+   - **Ask me about risky ones**, at the start: it asks about missions that are dangerous, about killing or fighting, for pirates, or lead to a star with no safe route. With five open missions it also asks about the next one.
+   - **Any job, even risky or illegal:** it asks about none of these, and there is no limit of five. A client who wants money first still counts against **AI spends**, and
+     the AI still asks before it attacks a ship that has not attacked you. After **Take controls** it asks about every mission, until you let it fly again.
 8. `Take care of the ship` is one request for fuel, hull, fine and hyperdrive, with one price. `Are we ready to fly to Earth?` checks the
    ship and your missions, and says about how long the trip takes and how much fuel it needs.
 
@@ -232,7 +236,7 @@ Then open **another chat** and write: `Be the storyteller for my Pioneer game. F
 
 - The game listens on `127.0.0.1` only, which other computers cannot reach. It wants a token that is new at every start of the
   game and lies in a file that only your account can read. Requests from a web browser are refused.
-- Only the listed commands exist. The AI cannot run scripts in the game, and it cannot press the window's buttons. So it never spends more at a stop than you have set, and the game keeps that limit, not the AI.
+- Only the listed commands exist. The AI cannot run scripts in the game, and it cannot press the window's buttons. So it never spends more at a stop than you have set, and it cannot change **AI takes jobs**. The game keeps both, not the AI.
 - One copilot and one storyteller at a time. Another one is refused until the first has gone. Each has a token of its own, and the game refuses
   the storyteller's commands from the copilot, and the copilot's from the storyteller.
 - The AI app sees your ship, the star system and what you write in the window. This server sends nothing anywhere else.

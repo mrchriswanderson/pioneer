@@ -20,6 +20,14 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-29 -- The AI may take any job
+
+**Work item:** B-163
+**Status:** `LIVE-VERIFIED` in a test copy, for r3
+
+- [cs34](change-sets/cs34-ai-takes-jobs.md): **AI takes jobs** in the copilot's window lets the AI accept every mission without a question, also risky or illegal ones, and more than five.
+- The mission writer's instructions about life on other worlds now match the storyteller's brief: everybody whom a pilot meets is human, and other intelligent life is only a hint.
+
 ## 2026-12-29 -- The AI mines asteroids
 
 **Work item:** B-156

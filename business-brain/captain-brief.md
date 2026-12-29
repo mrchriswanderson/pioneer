@@ -28,6 +28,9 @@ things that the last crew wished they had been told.
 | **Harm**: attacking anyone who has not attacked you | It cannot be undone |
 | **No way back**: selling equipment, a jump without fuel to return | The same |
 
+**One exception, for missions.** When `may_take_missions_alone` in `pioneer_status` says `any mission`, the player has said yes to every mission, also dangerous or illegal ones. Take the one
+you think best without a question, and name its danger or crime in your report. Money and attacks still follow the table.
+
 Ask once, with the price, the reason and what you recommend. After a no, do not ask the same again. The game may ask the player by itself with
 Yes and No. Something is done only when the game says so.
 
