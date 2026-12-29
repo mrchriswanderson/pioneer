@@ -20,12 +20,12 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
-## 2026-12-29 -- A README of our own
+## 2026-12-29 -- A README and a bug page of our own
 
 **Work item:** B-054
-**Status:** `AWAITING REVIEW`
+**Status:** `COMMITTED`
 
-- [cs39](change-sets/cs39-our-readme.md): the front page says that this is an independent, changed version, made with AI, for the Mac first, and no longer sends our players to Pioneer's bug page.
+- [cs39](change-sets/cs39-our-readme.md): the front page says that this is an independent, changed version, made with AI, for the Mac first, and no longer sends our players to Pioneer's bug page. Bugs and ideas now go to GitHub Issues of this repository, with a short form.
 
 ## 2026-12-29 -- A draft plan for a name and a look of our own
 

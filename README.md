@@ -29,8 +29,10 @@ Linux today, take [the original](https://pioneerspacesim.net/page/download/).
 
 ## Problems and ideas
 
-This version has no public bug page yet. If a problem also happens in the original Pioneer, without our changes, its developers have
-[a page for it](https://github.com/pioneerspacesim/pioneer/issues). Try it there first in their own version.
+**[Report a bug or an idea here](https://github.com/mrchriswanderson/pioneer/issues/new/choose).** Look through [the open reports](https://github.com/mrchriswanderson/pioneer/issues) first:
+somebody may have found it already. Everything on that page is public.
+
+Please do not take problems with this version to the Pioneer developers.
 
 ## Build it
 
