@@ -2,7 +2,7 @@
 name: 2026-12-29-tracks-and-captains
 description: A draft design for four tracks (science, military, trade, faith) in which missions build up the universe, and for NPC captains with careers -- what the game has today, how points become stations, who thinks for the captains, what it costs, and the first piece to play. Read it before any work on B-140 to B-144, B-036 or B-070.
 metadata:
-  status: draft -- the idea is Chris's (2026-12-29), the design is a proposal; nothing is built
+  status: draft -- the idea is Chris's (2026-12-29), the design is a proposal that goes on with working assumptions, which Chris has not decided (sec. 10); nothing is built
   owner: Chris
   written: 2026-12-29
 ---
@@ -11,6 +11,8 @@ metadata:
 
 **What this is.** A draft for a universe that builds itself up while time passes, and for other captains who take part in it. **What this is not:** code, or a promise.
 Everything marked **(Proposed)** is Claude's, and every number is a first guess to be tuned in play.
+
+> **Working assumptions, Chris has not decided.** The draft goes on with the recommended answer to each open question in sec. 10, until Chris changes one. No game code before Chris has chosen what to build first.
 
 > **The idea (Chris, 2026-12-29, form cloud-1229-b33d):** missions and events add to four areas: science, military, trade/capitalism, and religion/mysticism. As time goes on, the universe builds
 > space stations in these areas. Other ships run missions too, "like NPCs we get to know", on "a path of careers". Maybe the game AI and the ship computers can work out the details.
@@ -91,7 +93,7 @@ flowchart LR
 
 ### 2.2 Your career
 
-**You can have all four at once,** and most players will have one strong one.
+**You can follow all four at once, but a high rank in one costs trust in its rival.** So choices matter, and nobody is locked in (working assumption, sec. 10).
 
 | Rank | Points | About as many jobs | Opens |
 | --- | --- | --- | --- |
@@ -102,6 +104,9 @@ flowchart LR
 | **5. Legend** | 700 | 230 | A station with your name on it |
 
 - **A rank never falls.** What people think of you can, and that is standing (B-079). So a famous general can be hated.
+- **The rivals (Proposed):** military and faith, because one trusts force and the other shelter. Science and trade, because one shares what it finds and the other sells it.
+- **What it costs (Proposed):** from rank 4 on, the people of the rival track trust you less. They keep their best work and their shelf back until you have done a few jobs for them. Your rank with them stays.
+- **Not known yet:** where this trust is kept. Standing today has bands and factions, and no tracks.
 - **Ranks open things, they do not make you stronger.** No bonus to weapons, speed or luck.
 - **The game's reputation stays**, because its missions use it.
 
@@ -173,7 +178,7 @@ So a region without you opens about six wings a year, or one station. A player w
 | **Friends, a rival, and what they think of you** | The number that the game's characters already have |
 | **The last ten things they did** | So that they have something to tell |
 
-**Start with 12.** That is as many as a player can tell apart, in Claude's opinion: three for each track, and all four kinds of people among them.
+**Start with about ten, here 12** (working assumption, sec. 10). That is as many as a player can tell apart, in Claude's opinion: three for each track, and all four kinds of people among them.
 
 ### 4.2 How you meet them
 
@@ -320,18 +325,24 @@ The saved size is in the game's own form: its layout for tables, CBOR and gzip.
 | **Inferred** | The way to add a station (sec. 1.2), and that steps 1 to 3 need no C++ |
 | **Guessed** | All points, ranks, times and efforts, the tokens, and that 12 is the right number of people |
 
-## 10. To decide
+## 10. Working assumptions, Chris has not decided
 
-| # | Question | Options | Recommended |
+**All eight are open.** The draft uses the recommended answer until Chris changes one. Questions 6 to 8 were in form cloud-1229-0d8c, which came back on 2026-12-29 with these three left blank.
+
+| # | Question | Options | Used for now |
 | --- | --- | --- | --- |
 | 1 | **Who thinks for the captains?** | A. Rules, and one game AI for the turning points. B. Only rules. C. An AI for each | A |
 | 2 | **What do we build first?** | A. One system with a wing and three captains. B. A real new station first. C. The captains first, without points | A, with the half-day test for a station |
 | 3 | **Can captains die?** | A. Yes, after a warning that gives you time to help. B. They only retire. C. Yes, at any time | A |
 | 4 | **How does religion appear?** | A. Invented faiths, and the game never says who is right. B. Mysticism only: signs and riddles, no faiths. C. Leave it for later | A |
 | 5 | **Do you see the points?** | A. Bars at the station, and your ranks. B. Only words, such as "they need little more". C. All numbers, everywhere | A |
+| 6 | **For whom do mission points count?** | A. The captain and the star system. B. Only the captain. C. Only the star system | A |
+| 7 | **May a captain follow more than one track?** | A. All four, but a high rank in one costs trust in its rival. B. All four, with no downside. C. One career at a time | A |
+| 8 | **How many captains can you get to know at first?** | A. About ten, with real lives. B. About a hundred, more simply drawn | A |
 
 ## History
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | The open questions become working assumptions, and three more join them. New: a high rank costs trust in the rival track (sec. 2.2). Chris has decided none of them. |
 | 2026-12-29 | First version (Chris: "Maybe that is the tracks we can built up and have a skill point and concept for different events and building up of the universe and time goes on"). |
