@@ -20,17 +20,22 @@ copilot that talks with the player and flies the ship.
 | [mac-20260907-1](https://github.com/mrchriswanderson/pioneer/releases/tag/mac-20260907-1) | The game on a Mac, without the copilot | Published 2026-12-26 |
 | [r1](https://github.com/mrchriswanderson/pioneer/releases/tag/r1) | The Mac game with the AI copilot: it flew to Los Angeles and docked | Published 2026-12-26. B-014 is still open |
 | **r2** | The copilot at the station: prices, missions, jobs by prompt. Then combat, and jumps to other stars | **Being built now** |
-| **r3** | Ships that turn like real ships, then a ship computer that runs combat programs | Next, sec. 4 |
-| After r3 | Wanted or planned, no release chosen | Sec. 5 |
-| Around r10 | Multiplayer, if we do it (Chris, 2026-12-26) | Sec. 6.2 |
-| Ideas | Not decided | Sec. 6 |
+| **r3** | Fly and fight for real: ships that turn like real ships, pirates, friends and deception, new missions, a Log Book | Next, sec. 4.1 |
+| **r4** | The ship computer, its programs and its sensors | Planned, sec. 4.2 |
+| **r5** | Living stories: people, bounty hunters, smugglers | Planned, may change. Sec. 4.3 |
+| **r6** | AI captains with ships and a memory of their own | Planned, may change. Sec. 4.4 |
+| **r7** | Any AI on any computer | Planned, may change. Sec. 4.5 |
+| **r8** | A connected universe | Planned, may change. Sec. 4.6 |
+| **r9** | Sharing the universe | Planned, may change. Sec. 4.7 |
+| **r10** | Multiplayer, if we do it (Chris, 2026-12-26) | Planned, may change. Sec. 4.8 |
+| No release yet | Wanted, or only an idea | Sec. 5 |
 
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-097**.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-106**.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
-- An idea becomes work only when Chris says so. It then moves from sec. 6 to sec. 5 or to a release.
+- An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
 - **A bug gets a number here too**, and its text starts with **Bug:**. How bugs are handled, and who decides what: [README.md](README.md) sec. 3.
 
 ## 2. Release r1: the first flight
@@ -138,17 +143,32 @@ Chris asked for these on 2026-12-26. The order is a suggestion.
 **A first mission agent, the last item**
 
 - [x] **B-069** A small agent that makes missions, which the player and the copilot can find, choose and fly. It is the first step of the story
-  engine (sec. 5.3). **r2 does not wait for it:** if it is late, r2 is published without it (Chris, 2026-12-26)
+  engine (sec. 4.3). **r2 does not wait for it:** if it is late, r2 is published without it (Chris, 2026-12-26)
+
+**AI captains: what they know and who they are** (Chris, 2026-12-26). The language model comes from outside the game, so we do not control it. What we can give it is
+knowledge, habits and a character
+
+- [x] **B-064** **The AI acts by itself**, and asks the player first when something is concerning, such as money. The player sets how much it may
+  spend at one stop. This changes B-019: lawful missions in this star system need no Yes any more. In r2
+- [x] **B-065** **A knowledge base for AI captains**, public in this repository. Chris calls it a "Business Brain Wiki". An AI reads it before it
+  flies: the backstory, the history of the solar system, how the game works, and good habits, explained as to a new intern.
+  **Written** in [business-brain/](../business-brain/README.md), and the copilot reads it with a tool. An AI has flown with it
+- [x] **B-066** **Personalities:** profiles that the player picks or writes for an AI captain. A careful one refuels at every landing, for example.
+  **Written:** [six and a blank one](../business-brain/personalities/README.md). Wren has flown, the others not yet
 
 **To publish it**
 
 - [ ] **B-027** All tests pass, and each feature above was seen working in the game
 - [ ] **B-028** A branch, a tag, the downloads and the release page
 
-## 4. Release r3: a ship computer
+## 4. The next releases: r3 to r10
 
-The release after r2. Chris wants the ship computer in it (2026-12-26), after the example of [kOS](https://github.com/KSP-KOS/KOS), a mod that
-puts programmable computers into Kerbal Space Program. How it works is not designed yet, so the details below are Claude's suggestions.
+> **Planned, may change.** Chris decided what r3 is about and moved the ship computer to r4, and agreed that hunters, smugglers, ghost ships and false names go to the releases about stories, sensors and captains
+> (2026-12-28). The rest of the order is Claude's proposal, shown to Chris the same day.
+>
+> "Chris" at an item means that the idea is Chris's, and the details may be Claude's. "Claude" means that Claude suggested it.
+
+### 4.1 Release r3: fly and fight for real
 
 **First: how ships turn.** Chris wants this at the top of r3 (2026-12-28), because it changes a lot of setup and testing: every fight, docking and
 program after it depends on how fast a ship turns.
@@ -162,101 +182,72 @@ program after it depends on how fast a ship turns.
   - **To tune again after it:** the chance of winning (B-072), which counts guns, hull, shields, size and skill, but not turning; the practice fights
     (B-061) and pilots' skill (B-075); and the mask, the pirate types and the alliances (B-077 to B-079), which were balanced on the old turning
 
-**The ship computer**
-
-- [ ] **B-043** **A computer in the ship**, with a CPU and a memory. The CPU sets how fast programs run, and the memory how large they may
-  be. These are hard limits: a program that is too large does not load. Better computers can be bought
-- [ ] **B-040** **Combat programs to load:** the AI or the player writes rules, such as "below 30% shields, turn away and run", loads them
-  into the computer, and the ship follows them at the game's full speed. A draft design for both, not decided:
-  [2026-12-26-ship-computer-design.md](2026-12-26-ship-computer-design.md)
-
-**A first step (Claude's suggestion):** a small program language of our own that can only read the ship's data and give the ship orders. A
-program cannot reach files, the network or the rest of the game. The test flights of B-061 show whether a program fights well.
-
-**kOS is an example, not a source.** It is under GPL-3.0, like Pioneer. We describe the ideas in our own words and write our own code.
-
-**Pirates, friends and deception** (Chris, 2026-12-26). The [design](2026-12-26-pirates-alliances-and-deception.md) is a draft. What it holds beyond these is in sec. 5.4
+**Pirates, friends and deception** (Chris, 2026-12-26). The [design](2026-12-26-pirates-alliances-and-deception.md) is a draft
 
 - [ ] **B-077** **Technology that deceives a scan** (B-076): the first mask, with which a ship looks stronger or weaker than it is. Deceiving is fair
   play, and better technology sees through it, so both sides keep improving
 - [ ] **B-078** **Types of pirates**, which differ in more than their ships: the scavenger and the raider, after the toll taker of r2 (B-089)
 - [ ] **B-079** **Alliances and making friends**, also with pirates: each group has its own opinion of you, and a friend can become an ally
 
-## 5. After r3: wanted or planned
+**Missions, memory and a bug**
 
-These have no release yet.
-
-### 5.1 The copilot and the game
-
-- [ ] **B-029** **Models on your own computer**, through Ollama or a similar program, as KSP AI Bridge does (Chris, 2026-12-26). Best after
-  B-030, because small models do better with one checked plan than with many single steps
-- [ ] **B-030** **Flight plans:** the AI writes a list of steps, the game checks it and flies it alone, with a safe stop when a step fails
-- [ ] **B-032** More about the ship: shields, cargo, equipment, jump range
-- [ ] **B-033** **Pause AI**, a button that refuses every new command
-- [ ] **B-034** The game can wait while the AI thinks
-- [ ] **B-035** A log of the flight that the AI can look back at
-- [ ] **B-036** **AI captains** with ships of their own, first one and then three
-- [ ] **B-037** **An AI explorer** that travels from system to system by itself and keeps a logbook
-- [ ] **B-038** The copilot on Windows. The game's side of the link is not written for it yet
+- [ ] **B-098** **New kinds of story missions** ([design](2026-12-26-mission-and-story-agent.md) sec. 6.1): to other stars, with cargo, with passengers, and with pirates on the way (Claude)
+- [ ] **B-035** **The Log Book**, one for the player and the AI (Chris, 2026-12-28). It extends the game's own Flight Log with missions, events such as fights, tolls and
+  jumps, and the captain's notes. A new AI session reads it and knows what happened before. Before, this was "a log of the flight that the AI can look back at"
+- [ ] **B-097** **AI sleep:** the AI's plans and state are saved with the game, so that it can carry on after the game and the AI were closed (Chris, 2026-12-28)
 - [ ] **B-096** **Bug:** with two copies of the game open, the copilot reaches the newer one, and when that one closes it reaches none until the game is started again
-- [ ] **B-095** **Head tracking:** a switch on the settings screen, leaning, and a test with a real device (Chris, 2026-12-28). What works today, and the devices:
-  [head-tracking.md](head-tracking.md)
-- [ ] **B-039** The renderer in the long term: [open-points.md](open-points.md) sec. 1
 
-### 5.2 AI captains: what they know and who they are
+### 4.2 Release r4: the ship computer
 
-The language model comes from outside the game, so we do not control it. What we can give it is knowledge, habits and a character
-(Chris, 2026-12-26).
+Chris wants a ship computer after the example of [kOS](https://github.com/KSP-KOS/KOS), a mod that puts programmable computers into Kerbal Space Program
+(2026-12-26). He moved it from r3 to r4 on 2026-12-28.
 
-- [x] **B-064** **The AI acts by itself**, and asks the player first when something is concerning, such as money. The player sets how much it may
-  spend at one stop. This changes B-019: lawful missions in this star system need no Yes any more. In r2
-- [x] **B-065** **A knowledge base for AI captains**, public in this repository. Chris calls it a "Business Brain Wiki". An AI reads it before it
-  flies: the backstory, the history of the solar system, how the game works, and good habits, explained as to a new intern.
-  **Written** in [business-brain/](../business-brain/README.md), and the copilot reads it with a tool. An AI has flown with it
-- [x] **B-066** **Personalities:** profiles that the player picks or writes for an AI captain. A careful one refuels at every landing, for example.
-  **Written:** [six and a blank one](../business-brain/personalities/README.md). Wren has flown, the others not yet
-- [ ] **B-067** **Steps to play and to set up your agent**, and a page about where this project is heading. **Written:**
-  [the steps](../business-brain/guides/set-up-your-captain.md) and [the page](../business-brain/guides/where-we-are-heading.md); nobody has followed the steps from
-  start to end yet
-- [ ] **B-068** **Videos on how to play**, on YouTube. **Planned:** [six videos, three with a script](../business-brain/guides/videos/README.md); none is recorded
+The thought behind it: a language model needs seconds to think, which is too slow for a fight. So it writes programs before the fight, and they run in the game at
+full speed. What a program knows depends on the ship's sensors.
 
-### 5.3 The story engine: a second kind of agent
+- [ ] **B-043** **A computer in the ship**, with a CPU and a memory. The CPU sets how fast programs run, and the memory how large they may
+  be. These are hard limits: a program that is too large does not load. Better computers can be bought
+- [ ] **B-040** **Combat programs to load:** the AI or the player writes rules, such as "below 30% shields, turn away and run", loads them
+  into the computer, and the ship follows them at the game's full speed. A draft design for both, not decided:
+  [2026-12-26-ship-computer-design.md](2026-12-26-ship-computer-design.md)
+- [ ] **B-030** **Flight plans:** the AI writes a list of steps, the game checks it and flies it alone, with a safe stop when a step fails
+- [ ] **B-041** **Sensors as limits:** delay, range and accuracy decide what a program knows, and better sensors improve them. A sensor also shows how visible the player's own ship is to others (Chris)
+- [ ] **B-042** The same sensor limits for the player's ship and the AI ships (Claude)
+- [ ] **B-099** **Ghost ships:** a scan shows a ship that is not there. It needs the tracks of real sensors (B-041), and better sensors see through it (Claude)
 
-The copilot flies a ship. This agent fills the universe. It has an MCP connection of its own, and the player does not talk to it like to the
-copilot (Chris, 2026-12-26). How it works is not designed yet.
-The first step is the mission agent in r2 (B-069).
+**A first step (Claude's suggestion):** a small program language of our own that can only read the ship's data and give the ship orders. A
+program cannot reach files, the network or the rest of the game. The test flights of B-061 show whether a program fights well.
+
+**kOS is an example, not a source.** It is under GPL-3.0, like Pioneer. We describe the ideas in our own words and write our own code.
+
+**Open, for Chris to decide in r4** ([design](2026-12-26-ship-computer-design.md) sec. 8). He was asked on 2026-12-28, and moved all three to r4:
+
+1. How are programs written: rules in plain words, or a full programming language?
+2. What does a better computer give: only faster reactions and more memory, or better aim too?
+3. How do players get their first one: by buying it, or with every new ship?
+
+### 4.3 Release r5: living stories
+
+The copilot flies a ship. The storybook agent fills the universe. It has an MCP connection of its own, and the player does not talk to it like to the
+copilot (Chris, 2026-12-26). How it works is not designed yet. The first step was the mission agent in r2 (B-069).
+**The game controls what is real**, such as ships, scans, money and the law. The agent picks from that and writes the people and the plot.
 
 - [ ] **B-070** **A storybook agent:** it makes stories, backstories, characters and other beings for the open star systems. The player can pick
   a genre. The agent checks what it makes against a knowledge base of its own before it goes into the game
-- [ ] **B-071** The engine agent can run in the cloud, where the player has no access to it
+- [ ] **B-100** **Bounty hunters:** a band whose ships you destroyed hires one, with a name and a past. You fight, hide, pay, or find out who sent the hunter (Claude)
+- [ ] **B-101** **Druello's Marauders** as a band with a home and people of its own. In r3 they are only a name and an opinion (Claude)
+- [ ] **B-102** **Smugglers:** a sealed box for a friendly captain, a police scan, and a choice that changes who trusts you (Claude)
+- [ ] **B-103** **Lurers:** pirates with a fake call for help (Claude)
+- [ ] **B-104** **Stories with bands:** a chapter can wait for a standing, and a choice can change two of them (Claude)
 
-### 5.4 Pirates, alliances and deception
+### 4.4 Release r6: AI captains
 
-Chris wants these as part of the tactics of the game (2026-12-26). The first parts have a release: B-089 and B-090 in r2 (sec. 3), and B-077 to B-079 in r3
-(sec. 4). **No release yet**, from the [design](2026-12-26-pirates-alliances-and-deception.md) sec. 8.3: hunters, Druello's Marauders, smugglers and lurers; false names and ghost ships;
-and stories with bands.
-
-## 6. Ideas
-
-> **Nothing here is decided.** "Chris" means that the idea is Chris's, and the details may be Claude's. "Claude" means that Claude
-> suggested it.
-
-### 6.1 How AIs fight, sense and remember
-
-The thought behind them: a language model needs seconds to think, which is too slow for a fight. So it writes programs before the
-fight, and they run in the game at full speed. What a program knows depends on the ship's sensors.
-The programs and the computer that runs them are planned for r3 (sec. 4). These ideas build on them.
-
-| # | Idea | From |
-| --- | --- | --- |
-| **B-041** | **Sensors as limits:** delay, range and accuracy decide what a program knows, and better sensors improve them. A sensor also shows how visible the player's own ship is to others | Chris |
-| **B-042** | The same sensor limits for the player's ship and the AI ships | Claude |
-| **B-044** | **Machine learning modules**, trained on simulated fights and installed like a program | Chris |
-| **B-045** | **Memory:** a ship's log, saved with the game, that a new session or another model can read. Its space is limited, so the AI has to choose what to keep | Chris |
-| **B-046** | **The context window as part of the game:** a gauge shows how full it is. The game can only estimate it, from what it sends and receives | Chris |
-| **B-080** | **A captain's memory** that can be saved and moved to another ship or another AI, and perhaps lost, traded or stolen. Described below | Chris |
-| **B-047** | **Different models as captains**, with their results recorded: missions, money, fights | Chris |
-| **B-048** | **AI against AI**, with rankings | Chris |
+- [ ] **B-036** **AI captains** with ships of their own, first one and then three
+- [ ] **B-037** **An AI explorer** that travels from system to system by itself and keeps a logbook
+- [ ] **B-045** **Memory:** a ship's log, saved with the game, that a new session or another model can read. Its space is limited, so the AI has to choose what to keep (Chris)
+- [ ] **B-080** **A captain's memory** that can be saved and moved to another ship or another AI, and perhaps lost, traded or stolen. Described below (Chris)
+- [ ] **B-046** **The context window as part of the game:** a gauge shows how full it is. The game can only estimate it, from what it sends and receives (Chris)
+- [ ] **B-105** **False names:** a ship that you know comes back under another name, and a captain with a memory can notice it (Claude)
 
 **A captain's memory as part of the game (B-080).** Chris likes the idea of storing an agent's memory and making it part of the play
 (2026-12-26). The details are Claude's suggestions:
@@ -269,35 +260,63 @@ The programs and the computer that runs them are planned for r3 (sec. 4). These 
 - **What stays outside.** Only what happened in the game goes into it, never private things from the player's computer or AI account. A
   memory that comes from someone else is information for the AI, not orders to it.
 
-### 6.2 Several captains or players
+### 4.5 Release r7: any AI on any computer
 
-Pioneer is a game for one player. Its wiki says that ["actual multiplayer won't ever be in the game"](../wiki/network-features.md).
+- [ ] **B-029** **Models on your own computer**, through Ollama or a similar program, as KSP AI Bridge does (Chris, 2026-12-26). Best after
+  B-030, because small models do better with one checked plan than with many single steps
+- [ ] **B-038** The copilot on Windows. The game's side of the link is not written for it yet
+- [ ] **B-053** Easier installs: a one-click extension for the Claude desktop app, and a signed Mac app (Claude)
 
-| # | Idea | From |
-| --- | --- | --- |
-| **B-049** | Several AI captains from different AI apps in one game | Claude |
-| **B-050** | A shared market, messages and rankings between separate games | Claude |
-| **B-051** | Fights between two players in real time. By far the most work of these three | Claude |
-| **B-055** | **Multiplayer**, most likely around r10. Time warp has to be worked out between the players, as LunaMultiplayer does for Kerbal Space Program | Chris |
-| **B-056** | **A fast drive between planets in place of time warp:** ships cross distance quickly, so that nobody has to speed up the clock that all players share | Chris |
+### 4.6 Release r8: a connected universe
 
-### 6.3 The copilot and the project
+- [ ] **B-056** **A fast drive between planets in place of time warp:** ships cross distance quickly, so that nobody has to speed up the clock that all players share (Chris)
+- [ ] **B-071** The engine agent can run in the cloud, where the player has no access to it
+  **Before this one, Chris has to decide** on its cost, the accounts and what content is allowed
 
-| # | Idea | From |
-| --- | --- | --- |
-| **B-052** | More facts about planets and star systems, and screenshots, for the AI | Claude |
-| **B-073** | **A star atlas** that records who found each place first | Claude |
-| **B-057** | The AI knows the law, its fines and its reputation, and hears the messages of stations | Claude |
-| **B-058** | The AI buys equipment and ships, after the player's yes | Claude |
-| **B-059** | The AI hires and manages a crew, after the player's yes | Claude |
-| **B-060** | Mapping, fuel scooping, mining and rescue. The game has no autopilot for these, so each needs a new one | Claude |
-| **B-053** | Easier installs: a one-click extension for the Claude desktop app, and a signed Mac app | Claude |
-| **B-054** | A name and a look of our own for the project | Claude |
+### 4.7 Release r9: sharing the universe
+
+- [ ] **B-049** Several AI captains from different AI apps in one game (Claude)
+- [ ] **B-050** A shared market, messages and rankings between separate games (Claude)
+- [ ] **B-047** **Different models as captains**, with their results recorded: missions, money, fights (Chris)
+- [ ] **B-048** **AI against AI**, with rankings (Chris)
+
+### 4.8 Release r10: multiplayer
+
+If we do it (Chris, 2026-12-26). Pioneer is a game for one player. Its wiki says that ["actual multiplayer won't ever be in the game"](../wiki/network-features.md).
+
+- [ ] **B-055** **Multiplayer**, most likely around r10. Time warp has to be worked out between the players, as LunaMultiplayer does for Kerbal Space Program (Chris)
+- [ ] **B-051** Fights between two players in real time. By far the most work of these three (Claude)
+
+## 5. No release yet
+
+Wanted, or only an idea. The label at the end says whose.
+
+- [ ] **B-095** **Head tracking:** a switch on the settings screen, leaning, and a test with a real device (Chris, 2026-12-28). What works today, and the devices:
+  [head-tracking.md](head-tracking.md)
+- [ ] **B-032** More about the ship: shields, cargo, equipment, jump range
+- [ ] **B-033** **Pause AI**, a button that refuses every new command
+- [ ] **B-034** The game can wait while the AI thinks
+- [ ] **B-039** The renderer in the long term: [open-points.md](open-points.md) sec. 1
+- [ ] **B-044** **Machine learning modules**, trained on simulated fights and installed like a program (Chris)
+- [ ] **B-052** More facts about planets and star systems, and screenshots, for the AI (Claude)
+- [ ] **B-054** A name and a look of our own for the project (Claude)
+- [ ] **B-057** The AI knows the law, its fines and its reputation, and hears the messages of stations (Claude)
+- [ ] **B-058** The AI buys equipment and ships, after the player's yes (Claude)
+- [ ] **B-059** The AI hires and manages a crew, after the player's yes (Claude)
+- [ ] **B-060** Mapping, fuel scooping, mining and rescue. The game has no autopilot for these, so each needs a new one (Claude)
+- [ ] **B-067** **Steps to play and to set up your agent**, and a page about where this project is heading. **Written:**
+  [the steps](../business-brain/guides/set-up-your-captain.md) and [the page](../business-brain/guides/where-we-are-heading.md); nobody has followed the steps from
+  start to end yet
+- [ ] **B-068** **Videos on how to play**, on YouTube. **Planned:** [six videos, three with a script](../business-brain/guides/videos/README.md); none is recorded
+- [ ] **B-073** **A star atlas** that records who found each place first (Claude)
 
 ## History
 
 | When | What |
 | --- | --- |
+| 2026-12-28 | The Log Book (B-035) and AI sleep (B-097) are in r3 (Chris). |
+| 2026-12-28 | The whole list is sorted by release, r3 to r10. New: B-098 to B-105. Hunters, smugglers, ghost ships and false names moved into r4 to r6 (Chris agreed). The rest of the order is a proposal. |
+| 2026-12-28 | The ship computer (B-040, B-043) moved from r3 to r4, with its three open questions (Chris). |
 | 2026-12-28 | B-093: ships turn like real ships. First in r3 (Chris). |
 | 2026-12-28 | B-014: Chris tries Codex, after the coding of r2. Until then its steps are marked **Untested**. |
 | 2026-12-28 | B-012 is ticked: Chris opened a packed r2 as a download. B-096, a bug with two open copies, is new. |
