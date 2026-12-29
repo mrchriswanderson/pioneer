@@ -204,6 +204,14 @@ private:
 	// Thrust in the ship's own frame that makes use of who turns faster. False: neither does by much, or this pilot knows no tactics
 	bool UseTurning(const vector3d &targpos, const vector3d &targvel, vector3d &thrust) const;
 
+	// FORK: cs25 -- CustomCodeDoc/change-sets/cs25-fight-dodging.md
+	// What the pilot has decided. It is kept here, because the thrusters are cleared in every step at normal speed,
+	// and scaled down to what the crew can stand. Not saved: after loading, the pilot decides anew.
+	vector3d m_dodge = vector3d(0.0);
+	double m_dodgeEnd = 0.0;
+	double m_fightDist = 500.0;
+	bool m_coast = false;
+
 	GunManager *m_guns;
 	Ship *m_target;
 	double m_leadTime, m_evadeTime, m_closeTime;
