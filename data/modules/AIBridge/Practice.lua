@@ -130,7 +130,7 @@ local function finish(result)
 		out.enemies_destroyed, #r.scenario.ships, out.order, r.pilot))
 	M.note(string.format('Practice %s: %s after %d s, hull %d%%. The other pilot: %s', result, r.scenario.name, out.seconds, out.hull_percent, r.pilot), true)
 	for _, e in ipairs(r.enemies) do
-		if e:exists() and result ~= 'lost' then e:CancelAI() end
+		if e:exists() and result ~= 'lost' and result ~= 'paid' then e:CancelAI() end -- one that was paid flies away by itself
 	end
 end
 

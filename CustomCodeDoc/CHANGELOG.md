@@ -20,6 +20,13 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-28 -- A paid pirate really leaves
+
+**Work item:** B-091
+**Status:** `LIVE-VERIFIED`
+
+- [cs11](change-sets/cs11-danger-on-the-way.md): in orbit, a paid toll taker had no order and drifted along beside the ship. Now it flies away.
+
 ## 2026-12-26 -- Pirates who ask first, and dangerous missions
 
 **Work item:** B-089, B-090
