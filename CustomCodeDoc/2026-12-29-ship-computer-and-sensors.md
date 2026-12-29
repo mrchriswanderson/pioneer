@@ -2,7 +2,7 @@
 name: 2026-12-29-ship-computer-and-sensors
 description: The one draft design for r4 -- sensors, ports, CPU and memory as a chain, programs in Lua shut in a closed room, the manual for AI agents, and the order of work. Read it before any work on B-040, B-041, B-042 or B-043.
 metadata:
-  status: draft -- three choices are made (Chris, 2026-12-29), the rest is for Chris to mark up; nothing is built
+  status: draft -- the main choices are made (Chris, 2026-12-29); only relic matter is open
   owner: Chris
   written: 2026-12-29
 ---
@@ -21,14 +21,14 @@ for physics, the list of sensors and relic matter. **What this is not:** code. E
 
 | Question | Answer |
 | --- | --- |
-| **What did Chris decide?** | Lua, decisions before steering, a chain of parts, and a slow first computer with one program (sec. 1) |
+| **What did Chris decide?** | Lua, decisions before steering, a chain of parts, and a slow first computer with one program. Then where parts and sensors go, real light, equal limits for pirates, and program changes in a fight (sec. 1) |
 | **How do pirates think today?** | Short Lua scripts decide whom to attack. One C++ autopilot flies the fight, with perfect eyes (sec. 2) |
 | **How fast is the first computer?** | It reacts at most 1.8 s after something happens. The best parts for every ship make that 0.5 s (sec. 3) |
 | **Do the parts fit the ships?** | Yes, all 27, if they sit inside the computer (sec. 4) |
 | **Is Lua safe enough?** | In our test a closed room stopped all 13 bad programs. The game's own Lua rules did not (sec. 6) |
 | **What is the first thing to play?** | One practice fight, flown by the computer that comes with the ship (sec. 9) |
 | **Can the AI change a program in a fight?** | Yes. The old one keeps running until the new one is ready (sec. 5.3) |
-| **What does Chris decide?** | Six points (sec. 10) |
+| **What is still open?** | Only relic matter, and it can wait (sec. 10) |
 
 ## 1. What is decided
 
@@ -41,6 +41,11 @@ Chris, 2026-12-29:
 | **What makes a computer better?** | More speed, memory and sensor ports. Aiming stays with programs and sensors |
 | **Is CPU speed enough?** | No: "So speed of CPU works but too simple." The speed of the sensors and the ports counts too |
 | **What does a new player start with?** | A slow computer, with room for one short program that comes with the ship |
+| **Where do CPU, memory and ports go?** | In sockets inside the ship computer (sec. 4.1) |
+| **Where do further sensors go?** | The main sensor in the sensor slot, small listening sensors in utility slots |
+| **Is light slower in fights?** | No, light is real. Sensors, ports and CPU make the delay |
+| **Do pirates get the same sensor limits?** | Yes (sec. 8) |
+| **May the AI change the program in a fight without asking?** | Yes, within limits that the player agrees to before the flight (sec. 5.3) |
 
 ### 1.1 The core principle: who thinks, and who reacts
 
@@ -142,7 +147,7 @@ The ships do not have room for four separate parts in their own slots:
 | Can carry a sensor of size 1, of size 2 or more | 27, 5 |
 | Have no utility slot | 3 |
 
-**(Proposed) The computer goes into the ship's computer slot, and has four sockets of its own:** CPU, memory, port in, port out. The game can already do this: a missile rack
+**The computer goes into the ship's computer slot, and has four sockets of its own** (Chris, 2026-12-29): CPU, memory, port in, port out. The game can already do this: a missile rack
 brings slots for its missiles (`provides_slots` in `data/libs/EquipSet.lua:596`). A socket has the size of the computer, so size decides which parts fit. The sensor stays in the ship's sensor slot.
 
 ### 4.2 First numbers (Proposed)
@@ -246,7 +251,7 @@ end
 - **The current order goes on** until the new program gives another one, so a fight does not stop for the change.
 - **`memory` stays** when it is a new version of the same program. Another program begins with an empty one.
 - **The first computer has room for one program**, so its AI can change settings or load, but not switch. That is a reason to buy memory.
-- **No question in the middle of a fight.** Before the flight, the player agrees to limits: may it attack, and below what hull must it run. The game holds the ship to them, whatever the program says. A new
+- **No question in the middle of a fight** (Chris, 2026-12-29). Before the flight, the player agrees to limits: may it attack, and below what hull must it run. The game holds the ship to them, whatever the program says. A new
   program inside these limits needs no new yes. One that wants more has to ask, and the old one flies until the answer. Today's standing order already works like this (`riskier` in `AIBridge.lua`).
 
 **The time the AI needs to write is the longest part.** It is not measured yet. Step 2 (sec. 9) measures it for a short change and for a new program.
@@ -345,7 +350,7 @@ The concept stays valid for the track (sec. 3 there), the sensors (sec. 4) and r
 
 - **Aiming.** In r4 the autopilot aims, not the program. "Aiming stays with programs and sensors" therefore means: **the autopilot has to aim at the track, not at the true ship.** Until it does (step 4 below),
   a better sensor gives quicker decisions, but no better aim.
-- **Pirates.** They look 60 times a second and without error. Once the player has a chain, that is a large advantage. In step 4 they get the same radars and delays. They do not need programs for that.
+- **Pirates.** They look 60 times a second and without error. Once the player has a chain, that is a large advantage. In step 4 they get the same radars and delays (Chris, 2026-12-29). They do not need programs for that.
 - **A relic core** that is only a faster CPU would gain little, as sec. 3.2 shows. Better: for one look, the whole chain has no delay (Proposed).
 
 ## 9. The order of work
@@ -371,19 +376,22 @@ The concept stays valid for the track (sec. 3 there), the sensors (sec. 4) and r
 
 ## 10. To decide
 
-| # | Question | Options | Recommended |
-| --- | --- | --- | --- |
-| 1 | **Where do CPU, memory and ports go?** | A. In sockets inside the computer. B. Each in a slot of the ship | **A.** B does not fit: 11 ships have one computer slot |
-| 2 | **Where do further sensors go?** | A. The main sensor in the sensor slot, small passive ones in utility slots. B. A sensor array with 2 or 3 places on every ship. C. One sensor for each ship | **A.** The chain helps it: each further sensor fills the port, so nobody simply takes all |
-| 3 | **Is light slower in fights?** | A. No, real light. B. Yes | **A.** The chain now makes the delay |
-| 4 | **Do pirates get the same limits?** | A. Yes. B. No, only ships with programs | **A.** More important now, see sec. 8 |
-| 5 | **Is relic matter our sub-quantum technology?** Rare, spent by use, found by exploring | A. Yes. B. It can be bought like other equipment. C. Another idea | **A.** Not needed before the end of r4 |
-| 6 | **May the AI change the program in a fight without asking?** | A. Yes, inside the limits agreed before. B. It asks each time | **A.** A question in a fight costs the time that the program was to save |
+Chris decided questions 1 to 4 and 6 on 2026-12-29, all as recommended. One is open, and it can wait until the end of r4:
 
-Questions 2 to 5 are the concept's questions 1 to 4, still open.
+| # | Question | Options | Recommended | Decision |
+| --- | --- | --- | --- | --- |
+| 1 | **Where do CPU, memory and ports go?** | A. In sockets inside the computer. B. Each in a slot of the ship | A | **A** |
+| 2 | **Where do further sensors go?** | A. The main sensor in the sensor slot, small listening ones in utility slots. B. A sensor array with 2 or 3 places on every ship. C. One sensor for each ship | A | **A** |
+| 3 | **Is light slower in fights?** | A. No, real light. B. Yes | A | **A** |
+| 4 | **Do pirates get the same limits?** | A. Yes. B. No, only ships with programs | A | **A** |
+| 5 | **Is relic matter our sub-quantum technology?** Rare, spent by use, found by exploring | A. Yes. B. It can be bought like other equipment. C. Another idea | A | **Open** |
+| 6 | **May the AI change the program in a fight without asking?** | A. Yes, inside the limits agreed before. B. It asks each time | A | **A** |
+
+Questions 2 to 5 were the concept's questions 1 to 4.
 
 ## History
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | Chris decided five of the six questions in sec. 10. Relic matter stays open. |
 | 2026-12-29 | First version. It joins the sensor concept and the computer design, after Chris chose Lua, decisions first, a chain of parts, and a slow first computer with one program. |
