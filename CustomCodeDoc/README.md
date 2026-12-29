@@ -48,6 +48,7 @@ the `CustomCode*` folders, `wiki/` and `business-brain/`. **What this is not:** 
 | Compile the game on a Mac | [mac-build.md](mac-build.md) |
 | Run the tests, or add one | [testing.md](testing.md) |
 | Know what Pioneer's other repositories are, whether we use them, and their licenses | [other-repositories.md](other-repositories.md) |
+| Read the draft plan for a name and a look of our own. Not decided | [2026-12-29-own-identity.md](2026-12-29-own-identity.md) |
 | Take a new upstream version, or see what upstream did | [upstream-merge-and-review.md](upstream-merge-and-review.md) |
 | Change one of upstream's files, or see what we changed | [change-sets/README.md](change-sets/README.md) |
 | See our history | [CHANGELOG.md](CHANGELOG.md) |
@@ -98,6 +99,7 @@ steps marked **(operator)** in [upstream-merge-and-review.md](upstream-merge-and
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | The draft plan for our own identity joins the index. |
 | 2026-12-29 | The page about Pioneer's other repositories joins the index. |
 | 2026-12-29 | The draft of the map that you discover joins the index. |
 | 2026-12-29 | The catalog of sensor parts joins the index. |

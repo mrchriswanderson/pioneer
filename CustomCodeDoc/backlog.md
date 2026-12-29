@@ -36,7 +36,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-178**.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-180**.
   B-167 and B-171 are kept for r3.1: the AI sees what the radar screen shows, and Find my ship.
   B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
@@ -403,6 +403,17 @@ copilot (Chris, 2026-12-26). How it works is not designed yet. The first step wa
   B-030, because small models do better with one checked plan than with many single steps
 - [ ] **B-038** The copilot on Windows. The game's side of the link is not written for it yet
 - [ ] **B-053** Easier installs: a one-click extension for the Claude desktop app, and a signed Mac app (Claude)
+- [ ] **B-178** **The game on Steam**, so that people can find and download it easily (Chris, 2026-12-29: "we will think about all that is needed at that point. For now a release in
+  github"). Until then, releases are on GitHub only. Notes for r7 by Claude, from Steam's documents as read on 2026-12-29:
+  - **License first:** the game is GPL-3.0, and Steam [warns](https://partner.steamgames.com/doc/sdk/uploading/distributing_opensource) against combining such code with its toolkit, the
+    Steamworks SDK. The plan is to ship without the toolkit and without Steam's copy protection. Steam says that the toolkit is [only required for the upload](https://partner.steamgames.com/doc/sdk).
+    **To check first:** is that enough for the GPL and for Steam's agreement?
+  - **Cost and time:** [$100 for each game](https://partner.steamgames.com/doc/gettingstarted/appfee). The paperwork takes [15 to 30 days](https://partner.steamgames.com/steamdirect),
+    and the store page must say "coming soon" for [at least 2 weeks](https://partner.steamgames.com/doc/store/releasing) before the release
+  - **Mac:** the app must be [notarized by Apple](https://partner.steamgames.com/doc/store/application/platforms) (B-053)
+  - **AI:** Steam asks [what was made with AI](https://partner.steamgames.com/doc/gettingstarted/contentsurvey). For what an AI makes while somebody plays, it also asks which guardrails
+    keep illegal content out
+  - **Before that:** our own name and pictures, and a finished copyright check
 
 ### 4.6 Release r8: a connected universe
 
@@ -443,7 +454,10 @@ Wanted, or only an idea. The label at the end says whose.
 - [ ] **B-039** The renderer in the long term: [open-points.md](open-points.md) sec. 1
 - [ ] **B-044** **Machine learning modules**, trained on simulated fights and installed like a program (Chris)
 - [ ] **B-052** More facts about planets and star systems, and screenshots, for the AI (Claude)
-- [ ] **B-054** A name and a look of our own for the project (Claude)
+- [ ] **B-054** **A name and a look of our own for the project** (Claude's idea; Chris asked for a recommendation on 2026-12-29). A draft plan:
+  [2026-12-29-own-identity.md](2026-12-29-own-identity.md). The name, the pictures and the time are Chris's choice
+- [ ] **B-179** **A clear source for every file:** write the star colors again from the published formula, and replace or confirm six sounds and tracks and three height maps
+  that came with the original game without a named source. Add a `LICENSE` file, and lead players from the About window and the error message to us. Needed before Steam (B-178)
 - [ ] **B-057** The AI knows the law, its fines and its reputation, and hears the messages of stations (Claude)
 - [ ] **B-058** The AI buys equipment and ships, after the player's yes (Claude)
 - [ ] **B-059** The AI hires and manages a crew, after the player's yes (Claude)
@@ -547,6 +561,8 @@ Claude's proposal: the first after r4, the other two with the tracks and station
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | New, with no release yet: B-179, a clear source for every file. B-054, a name of our own, has a draft plan. |
+| 2026-12-29 | New in r7: B-178, the game on Steam. Until then, releases are on GitHub only (Chris). |
 | 2026-12-29 | New in r4: B-177, a bug: traders never drop cargo when they are attacked. |
 | 2026-12-29 | B-174, things that float in space, goes to r4 with debris and lost cargo first (Chris). New, with no release yet: B-176, fines for dumping (Chris). |
 | 2026-12-29 | B-159, creatures and traces of other life, goes to r5. B-172: the sleeping grandfather, 50 light years of public maps, and the first finds. New, with no release yet: B-175, places between the stars (Chris). |

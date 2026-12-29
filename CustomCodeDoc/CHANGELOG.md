@@ -27,6 +27,13 @@ metadata:
 
 - [cs39](change-sets/cs39-our-readme.md): the front page says that this is an independent, changed version, made with AI, for the Mac first, and no longer sends our players to Pioneer's bug page.
 
+## 2026-12-29 -- A draft plan for a name and a look of our own
+
+**Work item:** B-054, B-179
+**Status:** `COMMITTED`, documents only
+
+- [2026-12-29-own-identity.md](2026-12-29-own-identity.md): where Pioneer's name, logo and links are, what must stay, the order and the cost. Nothing is decided.
+
 ## 2026-12-29 -- What the AI asks about, in five steps
 
 **Work item:** B-165, B-166
