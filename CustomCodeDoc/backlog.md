@@ -446,13 +446,13 @@ above: what you build could count for its track (B-140). **Chris has not chosen 
     no radio between stars and [news travels by ship](2026-12-26-pirates-alliances-and-deception.md) (sec. 3.1)
   - **Data pods** (Chris, 2026-12-29: "pods of data for ship that move around to carry and transmit"). As Claude reads it: a pod rides on any ship, picks up data in each system that the
     ship visits, and sends it on when it arrives
-  - **Proposals from Claude, inside a star system:** radio and lasers, at the speed of light, with relays that you can build (B-147)
+  - **First, after the ship computer: radio inside one star system,** with relays (B-147) and watch drones (B-157) (Chris, 2026-12-29). Lasers too, and all of it at the speed of light
+    (proposals from Claude)
   - **The relic link,** rare, for contact without delay (Claude's idea, Chris on 2026-12-29: "Love the Relic link"). One half must be carried there first, and each use spends it
     ([concept](2026-12-26-sensors-and-ship-computer.md) sec. 5.2 and 5.3). **It needs a story and names of its own:** in EVE Online, two halves of one droplet link two places and wear out with
     the data sent ([source](https://universe.eveonline.com/scientific-articles/faster-than-light-communication))
-  - **A back story for the relics,** "maybe even two different back stores" (Chris, 2026-12-29). A first draft with two stories, not approved: [2026-12-29-relic-stories.md](2026-12-29-relic-stories.md)
-  - **Or another carrier that is discovered or researched** (B-137), and that needs warp ability, or something like a black hole (Chris, 2026-12-29)
-  - **Proposals from Claude, as steps that are found one after another:**
+  - **A back story for the relics,** "maybe even two different back stores" (Chris, 2026-12-29). Both are half true, and players find out slowly (decided). The names are open: [2026-12-29-relic-stories.md](2026-12-29-relic-stories.md)
+  - **Decided (Chris, 2026-12-29): four ways to talk across light years, found one after another** (B-137). What each one costs is a proposal from Claude:
     1. Mail ships and data pods.
     2. A *whisper jump*: a hyperdrive opens a tiny hole and pushes a few words through. It costs much fuel, and others see the flash.
     3. The relic link.
@@ -460,7 +460,6 @@ above: what you build could count for its track (B-140). **Chris has not chosen 
   - **A proposal from Claude:** time runs slower near a black hole, so people there age less (B-130)
   - **Proposals from Claude, for the pods:** a pod can also be a small craft of its own that jumps alone. Carrying one pays a little on trips that you make anyway. What is inside is locked,
     and pirates can steal it
-  - **To decide (Chris):** which of these steps go in, and what comes first
 
 **Life forms** (Chris, 2026-12-29). **No release yet.**
 
@@ -469,8 +468,17 @@ above: what you build could count for its track (B-140). **Chris has not chosen 
     one world share a family code
   - **A proposal from Claude:** the planet decides what can live there. The game already has the values, and scripts can read them: life, average temperature, liquids, air and metals
   - **A proposal from Claude:** scans, samples and comparing codes are research (B-137)
-  - **To decide (Chris):** what life should exist. Today the [storyteller's brief](../business-brain/storyteller-brief.md) says "Humans only", and the design of the
-    [story agent](2026-12-26-mission-and-story-agent.md) (sec. 6.2) leaves other beings to Chris. That rule stays until Chris decides
+  - **Decided (Chris, 2026-12-29):** creatures and plants first, with intelligent life as a rare mystery to find. The [storyteller's brief](../business-brain/storyteller-brief.md) sec. 3
+    says what a mission may tell
+  - **Aliens whom you meet, trade with and fight:** Chris asked how much of it we can build, and in which release. **A proposal from Claude, not confirmed:**
+
+    | Release | What comes |
+    | --- | --- |
+    | **r5** | Creatures and plants, samples, and traces such as signals and ruins |
+    | **r6** | Talking, trading and fighting, together with the AI captains. At first in ships that look like ours |
+    | **r8 or later** | Faces, ships and stations of their own, one species at a time, because each needs new art |
+
+    It starts with one species that is really strange, perhaps a slow one based on silicon. Nobody walks on foot, because the game cannot do that
 
 **What to do with the ore** (2026-12-29). Ideas from Claude, and Chris likes them. The price book (B-151) and orders for ore (B-152) are in r4. **Chris has not chosen a release for these three.**
 Claude's proposal: the first after r4, the other two with the tracks and stations that they need.
@@ -484,6 +492,7 @@ Claude's proposal: the first after r4, the other two with the tracks and station
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | Decided (Chris): four ways to talk across light years, radio inside a star system first, and how the relic stories end (B-158). Creatures and plants first, intelligent life as a rare mystery (B-159). |
 | 2026-12-29 | B-158: Chris wants a back story for the relics. The [relic stories](2026-12-29-relic-stories.md) are a first draft. |
 | 2026-12-29 | New, with no release yet: B-159, creatures made from a pattern, based on carbon, silicon or another chemistry (Chris). |
 | 2026-12-29 | B-158: Chris wants the relic link, or another carrier that is discovered or researched. Four steps are proposed (Claude). |
