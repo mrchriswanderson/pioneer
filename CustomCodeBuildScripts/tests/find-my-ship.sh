@@ -9,7 +9,7 @@
 # Notes:
 #   FORK: cs38 -- CustomCodeDoc/change-sets/cs38-find-my-ship.md
 #   Looks for the player's ship on the system map, in a hidden window: docked at Cydonia, in the
-#   flat atlas, while the map shows another star, and in orbit around Mars. It fails
+#   flat atlas, while the map shows another star, in orbit around Mars, and on the galaxy map. It fails
 #   when the ship, or in the atlas its planet, is not in the middle of the screen after two seconds.
 #   It does not press the key, and does not look at the picture.
 #   Started by CustomCodeBuildScripts/test-mac.sh.
@@ -44,6 +44,13 @@ local function off_center(atlas)
 	end
 end
 
+-- The galaxy map must select the current system again
+local function check_galaxy(name)
+	local view = Game.sectorView
+	if not view:GetSelectedSystemPath():IsSameSystem(view:GetCurrentSystemPath()) then return say('FAIL %s: another star is selected', name) end
+	say('%s: the current system is selected', name)
+end
+
 local function check(name, atlas)
 	local off, view = off_center(atlas), Game.systemView
 	local selected = view:GetSelectedObject()
@@ -69,7 +76,8 @@ local steps = {
 	{ name = 'atlas of another star', atlas = true, prepare = other_star },
 	{ name = 'map of another star', prepare = function() Game.systemView:SetDisplayMode('Orrery') other_star() end },
 	{ name = 'in orbit', prepare = function() Game.systemView:ResetViewpoint() Space.PutShipIntoOrbit(Game.player, mars()) end },
-	{ name = 'in orbit, atlas', atlas = true, prepare = function() Game.systemView:SetDisplayMode('Atlas') end },
+	{ name = 'galaxy map', galaxy = true, prepare = function() other_star() Game.SetView('SectorView') end },
+	{ name = 'in orbit, atlas', atlas = true, prepare = function() Game.SetView('SystemView') Game.systemView:SetDisplayMode('Atlas') end },
 }
 
 local step, phase, since = 1, 'prepare', nil
@@ -87,7 +95,7 @@ ui.registerModule('game', { id = 'find-my-ship-test', draw = function()
 		FindMyShip.find()
 		phase, since = 'check', now
 	elseif phase == 'check' and now - since > 2 then
-		check(s.name, s.atlas)
+		if s.galaxy then check_galaxy(s.name) else check(s.name, s.atlas) end
 		step, phase, since = step + 1, 'prepare', now
 		if not steps[step] then say('ready') end
 	end

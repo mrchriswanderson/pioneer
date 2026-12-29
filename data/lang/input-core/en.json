@@ -92,7 +92,7 @@
     "message": "Freelook Yaw"
   },
   "BIND_MAP_FIND_MY_SHIP": {
-    "description": "Descriptive name for the MapFindMyShip action. Also the tooltip of its button on the system map.",
+    "description": "Descriptive name for the MapFindMyShip action. Also the tooltip of its button on both maps.",
     "message": "Find My Ship"
   },
   "BIND_MAP_TOGGLE_SELECTION_FOLLOW_VIEW": {

@@ -2,8 +2,8 @@
 -- Licensed under the terms of the GPL v3. See licenses/GPL-3.txt
 
 -- FORK: cs38 -- CustomCodeDoc/change-sets/cs38-find-my-ship.md
--- The button and the key that center the system map on the player's ship, and the rings that show it for a moment.
--- system-view-ui.lua draws both.
+-- The button and the key that center both maps on the player's ship, and the rings that show it on the system map for a
+-- moment. system-view-ui.lua and map-sector-view.lua draw them.
 
 local Engine = require 'Engine'
 local Event = require 'Event'
@@ -29,29 +29,38 @@ local FindMyShip = {
 local marked_at
 
 function FindMyShip.find()
+	if Game.CurrentView() == 'SectorView' then
+		-- SwitchToPath moves the map only while the map follows the selection
+		local here = Game.sectorView:GetCurrentSystemPath()
+		Game.sectorView:SwitchToPath(here)
+		Game.sectorView:GetMap():GotoSystemPath(here)
+		return
+	end
+
 	if not Game.systemView:FindPlayerShip() then return end -- during a jump the ship is nowhere
 	marked_at = ui.getTime()
 	FindMyShip.onFound()
 end
 
 local action = Input.RegisterActionBinding('BindMapFindMyShip', 'MapControls.GeneralViewControls', { activator = { key = Input.keys.h } })
-local input_frame = Input.CreateInputFrame('SystemMapFindMyShip', false)
+local input_frame = Input.CreateInputFrame('MapFindMyShip', false)
 input_frame:AddAction(action)
 action:OnPressed(FindMyShip.find)
 
--- The key works on the system map only
+-- The key works on the maps only
+local maps = { SystemView = true, SectorView = true }
 Event.Register('onViewChanged', function(newView, previousView)
-	if newView == 'SystemView' then
+	marked_at = nil
+	if maps[newView] then
 		input_frame:AddToStack()
-	elseif previousView == 'SystemView' then
+	elseif maps[previousView] then
 		input_frame:RemoveFromStack()
-		marked_at = nil
 	end
 end)
 
 function FindMyShip.button()
 	local tooltip = bindManager.registerAction('BindMapFindMyShip').tooltip
-	local variant = Game.InHyperspace() and ui.theme.buttonColors.disabled or nil
+	local variant = Game.CurrentView() == 'SystemView' and Game.InHyperspace() and ui.theme.buttonColors.disabled or nil
 	if ui.mainMenuButton(icons.navtarget, tooltip, variant) then FindMyShip.find() end
 end
 

@@ -207,6 +207,7 @@ check_guards() {
   g "cs38 markers in SystemView.cpp" 7 'FORK: cs38' src/SystemView.cpp
   g "cs38 markers in SystemView.h" 4 'FORK: cs38' src/SystemView.h
   g "cs38 the system map has the button and the rings" 4 'FORK: cs38' data/pigui/modules/system-view-ui.lua
+  g "cs38 the galaxy map has the button" 1 "^			FindMyShip.button()" data/pigui/views/map-sector-view.lua
   g "cs38 the key has a name" 1 '"BIND_MAP_FIND_MY_SHIP"' data/lang/input-core/en.json
   g "cs03 its folder is compiled" 1 '^	src/aibridge$' CMakeLists.txt
 }
