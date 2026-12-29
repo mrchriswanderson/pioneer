@@ -196,6 +196,7 @@ program after it depends on how fast a ship turns.
 - [ ] **B-035** **The Log Book**, one for the player and the AI (Chris, 2026-12-28). It extends the game's own Flight Log with missions, events such as fights, tolls and
   jumps, and the captain's notes. A new AI session reads it and knows what happened before. Before, this was "a log of the flight that the AI can look back at"
 - [ ] **B-097** **AI sleep:** the AI's plans and state are saved with the game, so that it can carry on after the game and the AI were closed (Chris, 2026-12-28)
+- [x] **B-106** **Bug, also in r2:** the copilot never used the ship's ECM against missiles. Fixed in master, not in the downloads of r2
 - [ ] **B-096** **Bug:** with two copies of the game open, the copilot reaches the newer one, and when that one closes it reaches none until the game is started again
 - [x] **B-107** **Bug:** a saved game from before a script stopped that script, because the game gives it an empty table and not nothing. Found with a game
   saved in r2, in the opinions. The toll taker of r2 has the same bug with a game saved in r1. Fixed for r3 in all four scripts
@@ -324,6 +325,7 @@ Wanted, or only an idea. The label at the end says whose.
 | 2026-12-28 | The ship computer (B-040, B-043) moved from r3 to r4, with its three open questions (Chris). |
 | 2026-12-28 | B-093: ships turn like real ships. First in r3 (Chris). |
 | 2026-12-28 | B-014: Chris tries Codex, after the coding of r2. Until then its steps are marked **Untested**. |
+| 2026-12-28 | B-106, a bug in r2: no ECM against missiles. Fixed in master. |
 | 2026-12-28 | r2 is published (Chris). B-027 and B-028 are ticked. |
 | 2026-12-28 | B-012 is ticked: Chris opened a packed r2 as a download. B-096, a bug with two open copies, is new. |
 | 2026-12-28 | B-095: head tracking, for a later release (Chris). |
