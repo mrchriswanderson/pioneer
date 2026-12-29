@@ -480,6 +480,8 @@ local placeAdvert = function (station, ad)
 				title       = l["ADTITLE_" .. ad.id],
 				description = ad.desc,
 				icon        = "haul",
+				price       = -ad.reward, -- FORK: cs36 -- CustomCodeDoc/change-sets/cs36-full-autonomy.md
+				illegal     = ad.id == "ILLEGAL_GOODS" and "goods" or nil, -- FORK: cs36
 				onChat      = onChat,
 				onDelete    = onDelete,
 				isEnabled   = isEnabled
@@ -495,6 +497,7 @@ local placeAdvert = function (station, ad)
 				dist        = (p and p.path == ad.planet) and p:GetPhysicalRadius() * 3 or nil,
 				reward      = ad.reward,
 				location    = ad.location,
+				illegal     = ad.id == "ARMS_DEALER" and "arms" or nil, -- FORK: cs36
 				onChat      = onChat,
 				onDelete    = onDelete,
 				isEnabled   = isEnabled

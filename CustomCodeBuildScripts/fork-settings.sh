@@ -3,8 +3,8 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/fork-settings.sh
-# Version: 1.2.0
-# Changed: 2026-12-29 06:25:28 AM PST
+# Version: 1.3.0
+# Changed: 2026-12-29 03:15:36 PM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   What differs between our forks: where upstream is and which upstream commit we carry.
@@ -37,4 +37,5 @@ LICENSE_FILES="AUTHORS.txt licenses/GPL-3.txt licenses/CC-BY-SA-3.0.txt licenses
 # 2026-12-25 - 1.0.0: First version, from our other forks (Chris: "as we have done with other forked projects").
 # 2026-12-26 - 1.1.0: FORK_RELEASE, for the version on the screen (Chris).
 # 2026-12-29 - 1.2.0: r3-dev, because master carries r3 now.
+# 2026-12-29 - 1.3.0: r3.1-dev, because r3 is published.
 #-------------------------------------------------------------------------------------/

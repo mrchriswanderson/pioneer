@@ -13,7 +13,7 @@ metadata:
 | --- | --- |
 | **Change set** | cs29 |
 | **Work item** | B-121 |
-| **Status** | `COMMITTED` on its branch, for r3.1. Seen in hidden test games. Waits for r3 |
+| **Status** | `LIVE-VERIFIED` in hidden test games, for r3.1. Not yet tried with a real AI |
 | **Touches** | `src/Ship.cpp`, `src/Ship.h`, `src/Player.cpp`, `src/Player.h`, `src/lua/LuaPlayer.cpp`, `data/lang/ships/en.json`, `data/modules/BulkShips.lua`, and the missions: `data/modules/CargoRun/CargoRun.lua`, `data/modules/Taxi/Taxi.lua`, `data/modules/FindPerson/FindPerson.lua`, `data/modules/Scoop/Scoop.lua`, `data/modules/SearchRescue/SearchRescue.lua` |
 | **Files of ours** | `data/modules/EscapePod/EscapePod.lua`, `data/lang/module-escapepod/en.json`, `data/ships/escape_pod.json`, `CustomCodeBuildScripts/tests/escape-pod.sh`, and small additions to the copilot, the Log Book, the story missions, the toll taker and the pirate types |
 | **Related** | [Autosave](cs27-autosave.md), [the Log Book](cs19-log-book.md), [ships that vanish](cs24-ships-that-vanish.md) |
@@ -78,7 +78,8 @@ earn money by losing ships.
 `escape-pod.sh` plays six games: a lost fight with cargo, a crew member and missions on board, the game that was saved in the pod, a saved game without the pod's property, a system without a
 station, a fall on Mars, and combat practice. Each time it checks the ship, the station, the money, the missions and the Log Book. All six pass, and a real saved game from the r3 test version gets its pod too. The windows were checked in pictures.
 
-**Not tested:** a full station, a very heavy or airless world as the only choice, a loss in the moment of a jump, and a flight with an AI connected.
+**Not tested:** a full station, a very heavy or airless world as the only choice, a loss in the moment of a jump, and a loss with a real AI. A scripted
+stand-in for the AI stayed connected through a rescue, and flew the new ship out of the station.
 
 ## 6. Later
 

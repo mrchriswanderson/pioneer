@@ -67,6 +67,20 @@ Hire when the ship has room and the job pays for it, not before.
 
 Prices are the basic ones. The station's shop shows the real one.
 
+**To change a part** at a station:
+
+1. `pioneer_station` with `installed`: the parts, what each one brings, what the ship loses without it, and the empty places.
+2. `equipment` with that part: what can take its place, and the cost after the old one is sold.
+3. `pioneer_deal` with `swap_equipment`. If the new part does not go in, the old one stays. `buy_equipment` is for an empty place, `sell_equipment` for a part
+   that nobody needs any more.
+
+- **A station pays 80% of the price.** Selling a part and buying it back costs a fifth of it, so do not try things out.
+- **A larger part needs room,** and it is heavier: the ship flies and jumps less far.
+- **A new hyperdrive has an empty tank.** Fill it before you leave.
+- **Never sell what the ship needs to fly home:** the autopilot, the only hyperdrive, or the hull shielding on a planet with thick air. Look at the accepted
+  missions too. The game names what is lost, but the choice is yours or the player's.
+- A mining cannon takes the place of a laser. Swap back before a dangerous trip.
+
 ## 6. When the ship is lost, and what protects it
 
 Losing the ship does not end the game. An escape pod saves everybody on board, and a rescue ship brings the player to a station with a simple ship. The money, the

@@ -94,7 +94,7 @@ only sets the rules before.
 
 | Part | Does |
 | --- | --- |
-| `contacts()` | What the sensors know: ships within 100 km with a radar, 10 km without one; hull and shields only with a target scanner. Combat reads nothing else, so that other sensors can later change it |
+| `contacts()` | What a scan and a fight reach, not all that the AI sees ([cs37](cs37-ai-sees-radar.md)): ships within 100 km with a radar, 10 km without one; hull and shields only with a target scanner. Combat reads nothing else, so that other sensors can later change it |
 | `react()` | The standing order, at the first hit of each attacker: `escape` (the start setting), `attack` or `report`. Only while the AI may fly |
 | `attack()` | `Ship:AIKill`, the autopilot of the pirates. Lasers only |
 | `updateFight()` | Ends the fight when the target is destroyed or gone, and turns it into an escape when the hull is below `run_below_hull` |
@@ -112,11 +112,14 @@ the price fits into what is left of it. It asks with Yes and No for the rest, an
 - goods that are illegal there, and all trade while the limit is nothing
 - cargo that it did not buy by itself: it is the player's (B-083)
 - the next mission when five are open (B-086)
+- a mission with a danger on the way ([cs11](cs11-danger-on-the-way.md)), or for a band of pirates
 - a price that would bring all it has spent by itself above ten times the limit. The window shows the sum, and **Count anew** sets it back to zero (B-084)
 
 `fight` asks before a standing order that is riskier than the one that the player has said Yes to: `escape` and `jump` are the safest, then `report`, then `attack`, and
 `attack` with a lower limit for the hull. At the start the player's order is `escape`. An attack on an attacker with a lower limit asks too (B-085). In combat
 practice nothing is asked.
+
+With **AI asks about** the player can switch off some or all questions about missions in this list ([cs34](cs34-ai-takes-jobs.md)), or all questions of any kind ([cs36](cs36-full-autonomy.md)).
 
 Lawful missions that cost nothing are accepted without a question. The limit lies in the game and is saved with it. So neither the AI nor a text in an advert can raise it. It starts
 again at each docking.

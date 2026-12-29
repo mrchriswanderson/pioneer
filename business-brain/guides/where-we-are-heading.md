@@ -52,15 +52,15 @@ the part we look forward to most.
 
 ## 3. What works today, and what does not
 
-| | State on 2026-12-26 |
+| | State on 2026-12-29 |
 | --- | --- |
 | The game on a Mac with Apple Silicon | Published |
 | An AI that talks with you, flies, orbits and docks | Published as [r1](https://github.com/mrchriswanderson/pioneer/releases/tag/r1). It flew to Los Angeles and docked |
-| Prices, missions, refueling and repairs, fights, and jumps to other stars | Being built for r2 |
-| This knowledge base and the personalities | First version. An AI has not flown with them yet |
+| Prices, missions, refueling and repairs, fights, and jumps to other stars | Published as [r2](https://github.com/mrchriswanderson/pioneer/releases/tag/r2) |
+| This knowledge base and the personalities | First version. An AI has flown with the knowledge base and with one of the six personalities |
 | A computer in the ship that runs programs | Planned for r4 |
-| Missions and stories made by an AI | Being planned |
-| Ships that turn like real ships, pirates who can become friends or be fooled, a Log Book | Being built for r3 |
+| Missions made by an AI | First version, since r2 |
+| Ships that turn like real ships, pirates who can become friends or be fooled, a Log Book, mining by the AI | Published as [r3](https://github.com/mrchriswanderson/pioneer/releases/tag/r3) |
 | Living stories with people who come back | Planned for r5, may change |
 | Captains with ships of their own, an AI explorer | Planned for r6, may change |
 | Several AIs or players in one universe | Planned for r9 and r10, may change |

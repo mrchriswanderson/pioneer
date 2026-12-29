@@ -190,6 +190,14 @@ static int l_systemview_view_selected_object(lua_State *l)
 	return 0;
 }
 
+// FORK: cs38 -- CustomCodeDoc/change-sets/cs38-find-my-ship.md
+static int l_systemview_find_player_ship(lua_State *l)
+{
+	SystemView *sv = LuaObject<SystemView>::CheckFromLua(1);
+	LuaPush<bool>(l, sv->FindPlayerShip());
+	return 1;
+}
+
 static int l_systemview_reset_viewpoint(lua_State *l)
 {
 	SystemView *sv = LuaObject<SystemView>::CheckFromLua(1);
@@ -392,6 +400,7 @@ void LuaObject<SystemView>::RegisterClass()
 		{ "SetSelectedObject", l_systemview_set_selected_object },
 		{ "ViewSelectedObject", l_systemview_view_selected_object },
 		{ "ResetViewpoint", l_systemview_reset_viewpoint },
+		{ "FindPlayerShip", l_systemview_find_player_ship }, // FORK: cs38
 		{ "SetVisibility", l_systemview_set_visibility },
 		{ "SetColor", l_systemview_set_color },
 		{ "SetRotateMode", l_systemview_set_rotate_mode },

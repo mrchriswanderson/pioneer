@@ -21,9 +21,10 @@ copilot that talks with the player and flies the ship.
 | [r1](https://github.com/mrchriswanderson/pioneer/releases/tag/r1) | The Mac game with the AI copilot: it flew to Los Angeles and docked | Published 2026-12-26. B-014 is still open |
 | [r2](https://github.com/mrchriswanderson/pioneer/releases/tag/r2) | The copilot at the station: prices, missions, jobs by prompt. Then combat, and jumps to other stars | Published 2026-12-28. Codex is untested (B-014) |
 | [r2.1](https://github.com/mrchriswanderson/pioneer/releases/tag/r2.1) | r2 with three bugs fixed: B-096, B-106, B-107 | Published 2026-12-28 |
-| **r3** | Fly and fight for real: ships that turn like real ships, pirates, friends and deception, new missions, a Log Book | Next, sec. 4.1 |
-| **r3.1** | A small release: an escape pod, and everyone's age | Being built now, sec. 4.1.1 |
+| [r3](https://github.com/mrchriswanderson/pioneer/releases/tag/r3) | Fly and fight for real: ships that turn like real ships, pirates, friends and deception, new missions, a Log Book, mining, and an AI that changes ship parts | Published 2026-12-29. Still open: B-111, sec. 4.1 |
+| **r3.1** | A small release: an escape pod, everyone's age, and a distress call | Next, being built now, sec. 4.1.1 |
 | **r4** | The ship computer, its programs and its sensors | Planned, sec. 4.2 |
+| **r4.1** | A small release: drones and connected sensor arrays (Chris, 2026-12-29) | Planned, sec. 4.2.1 |
 | **r5** | Living stories: people, bounty hunters, smugglers | Planned, may change. Sec. 4.3 |
 | **r6** | AI captains with ships and a memory of their own | Planned, may change. Sec. 4.4 |
 | **r7** | Any AI on any computer | Planned, may change. Sec. 4.5 |
@@ -35,7 +36,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-140**.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-181**.
   B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -193,8 +194,22 @@ program after it depends on how fast a ship turns.
 - [x] **B-079** **Alliances and making friends**, also with pirates: each group has its own opinion of you, and a friend can become an ally
   ([cs15](change-sets/cs15-standing.md), [cs18](change-sets/cs18-alliances.md))
 
+**Mining**
+
+- [x] **B-156** **The AI mines asteroids** (Chris, 2026-12-29: "Let us allow AI to aim the cannon at the ground and catch the pieces"). One order aims the mining cannon, fires, and
+  catches the pieces with the cargo scoop, until the hold is full. Chris put it in r3, and r3 waits for it ([cs32](change-sets/cs32-ai-mining.md))
+
 **Missions, memory and a bug**
 
+- [x] **B-180** **The AI sells, buys and swaps parts of the ship** (Chris, 2026-12-29: "The current version is unable to purhcase part and sell them", "We need that for r3").
+  Before, it could only buy a part for a free place ([cs40](change-sets/cs40-ship-parts.md)). Tried in a hidden game
+- [x] **B-165** **What the AI asks about, in five steps** (Chris, 2026-12-29), from **All: all jobs** to **Nothing: full autonomy**. In the last one it asks about nothing, also not about money
+  and attacks. It replaces the two choices of B-163 ([cs36](change-sets/cs36-full-autonomy.md))
+- [x] **B-166** **Bug, also in r2:** a client who sells the place of lost cargo wants about $500 to $1,000 first, but the advert did not say so to the copilot. The AI paid it without a question, whatever
+  **AI spends** said. Found and fixed with cs36
+- [x] **B-164** **Bigger or smaller text in the AI copilot window** (Chris, 2026-12-29), with **-** and **+** in its top right corner ([cs35](change-sets/cs35-copilot-text-size.md))
+- [x] **B-163** (now with the words of B-165) **The AI may take any job** (Chris, 2026-12-29: "can we make a button to allow for AI Agent to accept any job"). **AI takes jobs** in the copilot's window: ask about risky ones, as
+  before, or any job, also risky or illegal ones and more than five. Chris put it in r3 ([cs34](change-sets/cs34-ai-takes-jobs.md))
 - [x] **B-098** **New kinds of story missions** ([design](2026-12-28-new-story-missions.md), [cs20](change-sets/cs20-new-story-missions.md)): to other stars, with cargo, with passengers, and with pirates on the way (Claude)
 - [x] **B-035** **The Log Book**, one for the player and the AI (Chris, 2026-12-28). It extends the game's own Flight Log with missions, events such as fights, tolls and
   jumps, and the captain's notes. A new AI session reads it and knows what happened before. Before, this was "a log of the flight that the AI can look back at"
@@ -219,6 +234,10 @@ program after it depends on how fast a ship turns.
 **For a possible r2.2:** B-113 and B-116. Both are rare, so there is no release only for them. If r2.2 comes for another reason, both go in: the change in `src/lua/LuaSerializer.cpp` and
 the one in `src/Ship.cpp`.
 
+**Wiki**
+
+- [x] **B-161** **Wiki pages for players about r3** (Chris, 2026-12-29). Written: eight pages in [wiki/](../wiki/whats-new-in-r3.md). On the GitHub wiki since r3 was published
+
 **Saving**
 
 - [x] **B-118** **Autosave is on from the start** (Chris, 2026-12-29), also for players who never chose. Who switched it off keeps it off. Before, it was off, and
@@ -240,14 +259,21 @@ the one in `src/Ship.cpp`.
 
   So a fix also needs better aiming or weaker dodging, and then all fights must be measured and tuned again (`measure-fights.sh`)
 
-#### 4.1.1 Release r3.1: an escape pod, and everyone's age
+#### 4.1.1 Release r3.1: an escape pod, everyone's age, and a distress call
 
-A small release right after r3 (Chris, 2026-12-29). Both parts are being built now, and go into master when r3 is published.
+A small release right after r3 (Chris, 2026-12-29). The parts go into master one by one.
 
 - [ ] **B-121** **An escape pod:** losing the ship is no longer the end of the game. Every ship has a pod. The player loses the ship, its equipment and
-  the cargo, but not the money (Chris, 2026-12-29). Built, waits for r3: [cs29](change-sets/cs29-escape-pod.md)
+  the cargo, but not the money (Chris, 2026-12-29). Built, and its tests in hidden games pass: [cs29](change-sets/cs29-escape-pod.md)
 - [x] **The first part of B-130, tracking age:** everyone has an age, and the game shows it. It changes nothing else yet (Chris, 2026-12-29).
   [cs30](change-sets/cs30-age.md)
+- [ ] **B-160** **A distress call for a ship without fuel** (Chris, 2026-12-29). Today a ship that runs dry can call nobody. Change set cs33, being built. How it works is Claude's design,
+  for Chris to judge: a station, a passing trader or a friendly band of pirates answers, and brings hydrogen for a price
+- [ ] **B-171** **Find my ship:** a button on the map views that centers on the ship (Chris, 2026-12-29: "Can we get a button to center on our ship, as I've lost my ship?"), and the key **H**
+  ([cs38](change-sets/cs38-find-my-ship.md)). Built, and its test in a hidden game passes. Open: Chris looks at it
+
+- [ ] **B-167** **The AI sees everything that the player's radar screen shows** (Chris, 2026-12-29), up to 1,000,000 km instead of 100 km. Built, and its test in a hidden game passes
+  ([cs37](change-sets/cs37-ai-sees-radar.md)). Open: Chris tries it with an AI
 
 **After the pod works:** ship insurance (B-122, Chris, 2026-12-29). It has no release yet, see sec. 5.
 
@@ -262,10 +288,29 @@ can think and react in real time, and can take the controls at any moment. What 
 - [ ] **B-043** **A computer in the ship**, with a CPU, a memory and ports. How fast the ship reacts depends on a chain: sensor, port, CPU, port. Better parts can
   be bought. A program that is too large does not load. Every new game starts with a slow one, with one short program (Chris, 2026-12-29)
 - [ ] **B-040** **Combat programs to load:** the AI or the player writes them in Lua, shut in a room of their own. In r4 they decide, such as attack, run, jam
-  missiles or dock. Steering and guns come later (Chris, 2026-12-29). The draft design for B-040 to B-043: [2026-12-29-ship-computer-and-sensors.md](2026-12-29-ship-computer-and-sensors.md)
+  missiles or dock. Steering and guns come later (Chris, 2026-12-29). The draft design for B-040 to B-043, B-145 and B-150: [2026-12-29-ship-computer-and-sensors.md](2026-12-29-ship-computer-and-sensors.md)
+- [ ] **B-145** **A program library:** a folder on the player's Mac, outside the saved game, where the AI keeps every ship program it writes, with versions and notes on how each one did in fights.
+  A lost ship is no lost work, a new game can start with the best programs, and one program can be shared as one small file. In the story it is the AI's own memory (Claude's idea, Chris said
+  yes on 2026-12-29). How it works: [design](2026-12-29-ship-computer-and-sensors.md) sec. 5.4
+- [ ] **B-150** **Programs mine too**, because the AI has to work with it (Chris, 2026-12-29). The program chooses the piece and when to stop. The autopilot of r3 aims at the ground and catches.
+  A mining program is one of the examples for an AI that begins (Claude). How it works: [design](2026-12-29-ship-computer-and-sensors.md) sec. 5.5
+- [ ] **B-151** **A price book:** the AI writes down every price that it sees at a station, with the place and the date, and uses it to find the best buyer. Today it sees prices only
+  where the ship is docked (Claude's idea, Chris agreed on 2026-12-29)
+- [ ] **B-152** **Orders for ore on the Bulletin Board:** a station asks for an amount by a date, at a fixed price, before you mine (Claude's idea, Chris agreed on 2026-12-29)
 - [ ] **B-030** **Flight plans:** the AI writes a list of steps, the game checks it and flies it alone, with a safe stop when a step fails
 - [ ] **B-041** **Sensors as limits:** delay, range and accuracy decide what a program knows, and better sensors improve them. A sensor also shows how visible the player's own ship is to others (Chris)
 - [ ] **B-042** The same sensor limits for the player's ship and the AI ships, pirates too (Claude's idea, decided by Chris on 2026-12-29)
+- [ ] **B-168** **Sensor parts and upgrade modules, and a radar screen that shows only what they pick up** (Chris, 2026-12-29: "We need to create the parts for sensors and the upgrade modules"). The same limits
+  hold for the player and the AI. A proposal with five radars, two silent sensors and five modules: [2026-12-29-sensor-parts.md](2026-12-29-sensor-parts.md). Decided too (Chris,
+  2026-12-29): traders and police say by radio where they are, pirates stay silent, and a sensor needs no power in r4
+- [ ] **B-169** **A ping scanner:** one loud pulse when you want it. It follows nothing, but says that something could be out there. Every mark is real (Chris, 2026-12-29). Others hear it from far away (Claude).
+  Proposal: [catalog](2026-12-29-sensor-parts.md) sec. 2.3. r4 is Claude's proposal too
+- [ ] **B-174** **Things that float in space:** debris of fights and lost cargo first, with the ping scanner (Chris, 2026-12-29). How often you meet one depends on the distance you travel, and there are more where more ships are. They damage
+  the ship if you fly into them, and the AI warns first. Then wrecks, then comets, with no release yet. The rule for the distance is a proposal from Claude: [catalog](2026-12-29-sensor-parts.md) sec. 9
+- [ ] **B-177** **Bug:** traders never drop cargo when they are attacked, although the game means them to. `data/modules/TradeShips/Events.lua:261` does not tell `Ship:Jettison` how much to drop and how long it lasts, so
+  nothing happens. Read in the code, not run. It is needed for the lost cargo of B-174
+- [ ] **B-170** **Cloaking in levels** (Chris, 2026-12-29), and others who see us with their own sensors and arrays (B-042). Claude proposes four: quiet running (r4), a coating (r4.1), an active cloak (r5, decided by Chris), and
+  a relic cloak found by research (no release yet). None hides you from everything, and an array is the answer to a cloak. Proposal: [catalog](2026-12-29-sensor-parts.md) sec. 6
 - [ ] **B-112** **Different types of engines** (Chris asked on 2026-12-28: "Do we want to have different engine type? Let us talk about it and maybe that
   is a later release?"). **A proposal by Claude, still to be discussed.** Today all ships have one kind, in grades that only push harder. Three examples:
   - *Standard hydrogen drive*, today's: a bit of everything
@@ -273,6 +318,10 @@ can think and react in real time, and can take the controls at any moment. What 
   - *Ion drive*: uses very little fuel and is hard to see, but too weak to lift off from a planet, and slow in a fight
   - **Open, for Chris:** can a station swap the type (Claude's suggestion), or does it belong to the ship?
 - [ ] **B-099** **Ghost ships:** a scan shows a ship that is not there. It needs the tracks of real sensors (B-041), and better sensors see through it (Claude)
+- [ ] **B-146** **Exact orbits:** the player or the AI asks for a height and an angle, such as 400 km over the poles. Today scripts can choose only low, medium or high.
+  The autopilot's own code takes any height, but no angle. In the backlog by Chris's yes (2026-12-29); r4 is Claude's proposal. Satellites (B-147) need it
+- [ ] **B-138** **One strange star**, the first research scene: discoveries feed the tree. You study a star that does not fit, your AI offers explanations, you test one, and
+  stations want the data (Chris, 2026-12-29). The rest of research comes from r5 (B-137, [draft](2026-12-29-technology-tree.md) sec. 10.6)
 
 **A first step (Claude's suggestion):** the first computer flies one practice fight with the program that comes with it ([design](2026-12-29-ship-computer-and-sensors.md) sec. 9).
 A program cannot reach files, the network or the rest of the game.
@@ -281,7 +330,16 @@ A program cannot reach files, the network or the rest of the game.
 
 **Decided on 2026-12-29 (Chris):** programs in Lua; decisions first, steering later; better computers give speed, memory and ports, not better aim; a slow first computer
 in every new game, with one program. CPU, memory and ports sit in sockets inside the computer. The main sensor uses the sensor slot, and small listening sensors use utility slots.
-Light is real, also in fights. Pirates get the same sensor limits. The AI may change the program during a fight, within limits agreed before the flight. **Still open:** relic matter, in the [design](2026-12-29-ship-computer-and-sensors.md) sec. 10.
+Light is real, also in fights. Pirates get the same sensor limits. The AI may change the program during a fight, within limits agreed before the flight. The relic link is decided too (B-158). **Still open:** the relic lens and the relic core, in the [design](2026-12-29-ship-computer-and-sensors.md) sec. 10.
+
+#### 4.2.1 Release r4.1: drones and connected sensor arrays
+
+A small release right after r4 (Chris, 2026-12-29). It needs the tracks and the infrared tracker of r4.
+
+- [ ] **B-162** **A sensor array that helps the ship computer** (Chris, 2026-12-29: "let us think about a sensor array that can help ship computers"). Two to four drones look for ships and report by
+  radio, at the speed of light. A program reads the reports with their age and error. It gives an early warning, but no aim. Others can find and shoot a drone (Chris). It is the first piece of B-158, with
+  drones that have no program of their own yet (B-157). The ship can link into an array, and sees whether it works ([design](2026-12-29-ship-computer-and-sensors.md) sec. 11, a proposal).
+  Decided too (Chris): your own array with drones and satellites, a station's for a fee, and a friendly band's by a deal
 
 ### 4.3 Release r5: living stories
 
@@ -299,6 +357,31 @@ copilot (Chris, 2026-12-26). How it works is not designed yet. The first step wa
 - [ ] **B-130** **People have an age**, the crew and the player too, and stories around it (Chris, 2026-12-29). Each person has two clocks: **calendar time**, which
   always runs, and **awake time**, which is how much that person has aged. They differ only after hibernation (B-131). Tracking age comes first, in r3.1 (sec. 4.1.1).
   Old age (B-133) is still being discussed
+- [ ] **B-137** **Research:** explore, learn and find out, and get others to research too. "This game might be more about that then just time and fighting and missions" (Chris,
+  2026-12-29). Decided: the AI offers explanations and the player chooses and tests one, and discoveries and labs set the speed. The rest is a proposal ([draft](2026-12-29-technology-tree.md) sec. 10)
+- [ ] **B-172** **The map shows what somebody has found, not everything** (Chris, 2026-12-29). You find planets with your sensors, different people have different maps, and you find "maps and other items"
+  that help you travel. The settled worlds around Sol are on every map, and everything farther out must be found. You name only what is on nobody's map: names that a civilization gave stay (Chris).
+  It belongs to research (B-137). The details are a proposal: [draft](2026-12-29-map-discovery.md)
+  - **The game starts with a map from the player's grandfather** (Chris, 2026-12-29). He is asleep in hibernation somewhere, nobody knows, and the player has a part of a map that leads
+    toward the place (Chris). The details are Claude's proposal (sec. 5.1 there)
+  - **Decided too (Chris, 2026-12-29):** the public maps reach about 50 light years, with some rumors beyond. The old map and the hidden fuel are the first finds
+- [ ] **B-159** **Creatures made from a pattern:** life based on carbon, silicon or another chemistry, with DNA or something like it (Chris)
+  - **Proposals from Claude:** one data file for each creature, its *life code*: what it is built from, where it lives, what it eats, how fast it is, and its traits. Creatures of
+    one world share a family code
+  - **A proposal from Claude:** the planet decides what can live there. The game already has the values, and scripts can read them: life, average temperature, liquids, air and metals
+  - **A proposal from Claude:** scans, samples and comparing codes are research (B-137)
+  - **Decided (Chris, 2026-12-29):** creatures and plants first, with intelligent life as a rare mystery to find. The [storyteller's brief](../business-brain/storyteller-brief.md) sec. 3
+    says what a mission may tell
+  - **Aliens whom you meet, trade with and fight:** Chris asked how much of it we can build, and in which release. **From Claude's proposal, Chris
+    confirmed the first step, r5** (2026-12-29). The later steps are not confirmed:
+
+    | Release | What comes |
+    | --- | --- |
+    | **r5** | Creatures and plants, samples, and traces such as signals and ruins |
+    | **r6** | Talking, trading and fighting, together with the AI captains. At first in ships that look like ours |
+    | **r8 or later** | Faces, ships and stations of their own, one species at a time, because each needs new art |
+
+    It starts with one species that is really strange, perhaps a slow one based on silicon. Nobody walks on foot, because the game cannot do that
 
 ### 4.4 Release r6: AI captains
 
@@ -326,6 +409,17 @@ copilot (Chris, 2026-12-26). How it works is not designed yet. The first step wa
   B-030, because small models do better with one checked plan than with many single steps
 - [ ] **B-038** The copilot on Windows. The game's side of the link is not written for it yet
 - [ ] **B-053** Easier installs: a one-click extension for the Claude desktop app, and a signed Mac app (Claude)
+- [ ] **B-178** **The game on Steam**, so that people can find and download it easily (Chris, 2026-12-29: "we will think about all that is needed at that point. For now a release in
+  github"). Until then, releases are on GitHub only. Notes for r7 by Claude, from Steam's documents as read on 2026-12-29:
+  - **License first:** the game is GPL-3.0, and Steam [warns](https://partner.steamgames.com/doc/sdk/uploading/distributing_opensource) against combining such code with its toolkit, the
+    Steamworks SDK. The plan is to ship without the toolkit and without Steam's copy protection. Steam says that the toolkit is [only required for the upload](https://partner.steamgames.com/doc/sdk).
+    **To check first:** is that enough for the GPL and for Steam's agreement?
+  - **Cost and time:** [$100 for each game](https://partner.steamgames.com/doc/gettingstarted/appfee). The paperwork takes [15 to 30 days](https://partner.steamgames.com/steamdirect),
+    and the store page must say "coming soon" for [at least 2 weeks](https://partner.steamgames.com/doc/store/releasing) before the release
+  - **Mac:** the app must be [notarized by Apple](https://partner.steamgames.com/doc/store/application/platforms) (B-053)
+  - **AI:** Steam asks [what was made with AI](https://partner.steamgames.com/doc/gettingstarted/contentsurvey). For what an AI makes while somebody plays, it also asks which guardrails
+    keep illegal content out
+  - **Before that:** our own name and pictures, and a finished copyright check
 
 ### 4.6 Release r8: a connected universe
 
@@ -336,8 +430,8 @@ copilot (Chris, 2026-12-26). How it works is not designed yet. The first step wa
   says. The AI captains from r6 can watch over the ship meanwhile
 - [ ] **B-132** **New technology appears in the shops as the years pass**, with a technology map that changes. It makes a long sleep exciting, and gives old ships a reason to be
   upgraded. It spreads from a few leading worlds along the trade routes, and war or disaster can make a world lose it, so old parts become treasure (Chris, 2026-12-29).
-  Old technology gets easier to build, but not the military kind. Why it moves now: AI captains carry knowledge across closed borders. How fast is open, because Chris wants to
-  talk about research first (B-137). A draft of the tree: [2026-12-29-technology-tree.md](2026-12-29-technology-tree.md)
+  Old technology gets easier to build, but not the military kind. Why it moves now: AI captains carry knowledge across closed borders. Discoveries and labs set the speed, with a
+  shortest time for each step (B-137). A draft of the tree: [2026-12-29-technology-tree.md](2026-12-29-technology-tree.md)
 - [ ] **B-134** **A way to reverse age**, which can be bought. It costs a lot of money, more each time, and nothing else for now (Chris, 2026-12-29)
 
 ### 4.7 Release r9: sharing the universe
@@ -366,11 +460,14 @@ Wanted, or only an idea. The label at the end says whose.
 - [ ] **B-039** The renderer in the long term: [open-points.md](open-points.md) sec. 1
 - [ ] **B-044** **Machine learning modules**, trained on simulated fights and installed like a program (Chris)
 - [ ] **B-052** More facts about planets and star systems, and screenshots, for the AI (Claude)
-- [ ] **B-054** A name and a look of our own for the project (Claude)
+- [ ] **B-054** **A name and a look of our own for the project** (Claude's idea; Chris asked for a recommendation on 2026-12-29). A draft plan:
+  [2026-12-29-own-identity.md](2026-12-29-own-identity.md). The name, the pictures and the time are Chris's choice
+- [ ] **B-179** **A clear source for every file:** write the star colors again from the published formula, and replace or confirm six sounds and tracks and three height maps
+  that came with the original game without a named source. Add a `LICENSE` file, and lead players from the About window and the error message to us. Needed before Steam (B-178)
 - [ ] **B-057** The AI knows the law, its fines and its reputation, and hears the messages of stations (Claude)
 - [ ] **B-058** The AI buys equipment and ships, after the player's yes (Claude)
 - [ ] **B-059** The AI hires and manages a crew, after the player's yes (Claude)
-- [ ] **B-060** Mapping, fuel scooping, mining and rescue. The game has no autopilot for these, so each needs a new one (Claude)
+- [ ] **B-060** Mapping, fuel scooping and rescue. The game has no autopilot for these, so each needs a new one (Claude). Mining is done (B-156)
 - [ ] **B-067** **Steps to play and to set up your agent**, and a page about where this project is heading. **Written:**
   [the steps](../business-brain/guides/set-up-your-captain.md) and [the page](../business-brain/guides/where-we-are-heading.md); nobody has followed the steps from
   start to end yet
@@ -381,24 +478,133 @@ Wanted, or only an idea. The label at the end says whose.
 - [ ] **B-115** **Bug, from the original Pioneer:** six more questions and orders of the game's scripts lack the check for an open flight that B-109 added, such as
   `Game.GetDateTime()`. Found by reading the code, not by a crash ([cs21](change-sets/cs21-game-log.md) sec. 3) (Claude)
 
-**Age, time and technology** (Chris, 2026-12-29). They belong to B-130 in r5, and to B-131, B-132 and B-134 in r8, and are **still being discussed**.
+**Age, time and technology** (Chris, 2026-12-29). They belong to B-130 and B-137 in r5, and to B-131, B-132 and B-134 in r8, and are **still being discussed**.
 
 - [ ] **B-133** **Old age:** crew and friends can die of it. The player can retire and go on with a successor, so the game does not end. Decided by Chris.
   Open: the story around it
-- [ ] **B-137** **Research:** explore, learn and find out, and get others to research too. "This game might be more about that then just time and fighting and missions" (Chris,
-  2026-12-29). How it works is a proposal ([draft](2026-12-29-technology-tree.md) sec. 10)
-- [ ] **B-138** **First scene: discoveries feed the tree.** One strange star to study, and stations that want the data. Picked by Chris on 2026-12-29. The release is open ([draft](2026-12-29-technology-tree.md) sec. 10.6)
 - [ ] **B-139** **First scene: trust opens the shelf.** Some parts are sold only to friends. Picked by Chris on 2026-12-29. The release is open ([draft](2026-12-29-technology-tree.md) sec. 10.6)
 - [ ] **B-135** **New parts say which technology they belong to**, from r4 on, so that they fit into the technology tree later
   ([draft](2026-12-29-technology-tree.md) sec. 7) (Claude)
 - [ ] **B-136** **Ten mixed ideas for the technology tree**, after Chris asked to look at Kerbal mods, X4 and other games. Two are picked: B-138 and B-139. Others are, for example: take a part from a
   wreck, and parts that wear out ([draft](2026-12-29-technology-tree.md) sec. 8). Each gets a number of its own when Chris picks it
 
+**Four tracks, and captains with careers** (Chris, 2026-12-29). Missions and events build up the universe in science, military, trade and religion or mysticism, and other captains
+fly missions too. The details, the order and the releases named in the [draft](2026-12-29-tracks-and-captains.md) are Claude's proposal, and **still to be decided**.
+
+- [ ] **B-140** **Points in four tracks:** each job counts for your career and for the place that asked. Ranks open work, people and places ([draft](2026-12-29-tracks-and-captains.md) sec. 2) (Chris)
+- [ ] **B-141** **Places build themselves up:** first a new wing at a station that exists, by scripts only. A region grows at a fixed pace, and what you do comes on top (sec. 2.3 and 3 there) (Chris)
+- [ ] **B-142** **New stations appear as time passes.** The game cannot add one today, so this needs a change in C++ and a small test first (sec. 1.2 there) (Chris)
+- [ ] **B-143** **NPC captains whom you get to know,** with a career, a home and friends. Simple rules run them, and only those near you are real ships (sec. 4 there). An AI captain (B-036) is later
+  the same kind of entry with a model behind it (Chris)
+- [ ] **B-144** **The game AI decides their turning points,** through the connection of the storybook agent (B-070). Without it the rules decide (sec. 5 there) (Claude, after Chris's question how an outside AI fits in)
+
+**Building in space** (Chris, 2026-12-29: "back log Satellites and other items for space. Even us building a space station for science or for military"). It fits the four tracks
+above: what you build could count for its track (B-140). **Chris has not chosen a release.** Claude's proposal: not before new stations (B-142), which the
+[draft](2026-12-29-tracks-and-captains.md) puts in r6.
+
+- [ ] **B-147** **Satellites:** buy or build one, and place it in an orbit (B-146) (Chris). Possible uses, from Claude: mapping, communication, science, and watching others.
+  **To check first:** can the game add a satellite during play, and keep it in a saved game? For stations it cannot (B-142)
+- [ ] **B-148** **Build a space station of your own**, for science or for the military (Chris). It needs the same change in C++ as B-142, because scripts cannot add a station during
+  play and a saved game would not keep it ([draft](2026-12-29-tracks-and-captains.md) sec. 1.2)
+- [ ] **B-149** **Other things to build in space**, an open idea (Chris). Examples from Claude: probes, telescopes, fuel depots, navigation beacons. Each gets a number of its own when Chris picks it
+
+**Power** (Chris, 2026-12-29). **No release yet.**
+
+- [ ] **B-173** **A power limit for the whole ship:** each part needs power, and not everything can run at once. Not in r4 (Chris, 2026-12-29: "let us put in back log"). It would change every part and ship of the
+  game. Today the shop shows a power draw of 0 for all ([catalog](2026-12-29-sensor-parts.md) sec. 1)
+
+**Fines for dumping** (Chris, 2026-12-29). **No release yet.** The things that float in space are B-174, in r4.
+
+- [ ] **B-176** **Fines for ships that dump things** or do not clean up after themselves, in trading spaces (Chris). An idea to talk about. Today only the player pays, and only for waste and illegal goods near a station. Claude's
+  proposal, with time to clean up before you pay: [catalog](2026-12-29-sensor-parts.md) sec. 10
+
+**Places between the stars** (Chris, 2026-12-29). **No release yet.**
+
+- [ ] **B-175** **Places between the stars,** such as a drifting colony ship (Claude's idea, Chris said yes on 2026-12-29 to an entry without a release). It needs work in the engine: a ship can only
+  jump to a star. It fits the lost colony ships in the [relic stories](2026-12-29-relic-stories.md) (sec. 3.1)
+
+**Drones** (Chris, 2026-12-29: "I want to add drones at some point with programming computers"). **No release yet.**
+
+- [ ] **B-157** **Drones with a computer that you can program** (Chris). As Claude reads it: a drone is a small craft without a crew. It carries a small ship computer of its own (B-043),
+  and the AI or the player writes its programs, as for the ship (B-040). So it comes after the ship computer of r4. Possible jobs, from Claude: mining (B-150), scouting, guarding
+  the ship, and work on satellites and stations (B-147, B-148). **To check first:** can a drone fly its program while the player's ship is far away, and does a saved game keep it?
+  - **Sensor drones** (Chris, 2026-12-29: "for getting information from a sensor array we build"). Several drones, each with a sensor, form one array that the player builds. It goes with
+    the sensors of r4 (B-041), satellites (B-147) and research (B-137)
+  - **Proposals from Claude:** drones far apart see a ship from several directions, and together work out where it is. Their data arrives late, because light is real in the
+    [design](2026-12-29-ship-computer-and-sensors.md) (sec. 3.1). Pirates can find a drone, or shoot it. Many drones together see faint stars better, and a wide array shows
+    finer detail, which helps research
+  - **A web of drones that keeps watch** over a space station or another area, and reports problems (Chris, 2026-12-29)
+
+**Communication** (Chris, 2026-12-29: "What type of communication network can we work into the game?"). **No release yet.**
+
+- [ ] **B-158** **A communication network:** something like the internet, and a way to send messages across light years (Chris). Drones and sensor arrays (B-157) could report through it
+  - **Between the stars: mail ships** (Claude's idea, Chris said yes on 2026-12-29). They carry messages, news and prices, so news from far away is old. This keeps the rule that there is
+    no radio between stars and [news travels by ship](2026-12-26-pirates-alliances-and-deception.md) (sec. 3.1)
+  - **Data pods** (Chris, 2026-12-29: "pods of data for ship that move around to carry and transmit"). As Claude reads it: a pod rides on any ship, picks up data in each system that the
+    ship visits, and sends it on when it arrives
+  - **First, after the ship computer: radio inside one star system,** with relays (B-147) and watch drones (B-157) (Chris, 2026-12-29). Lasers too, and all of it at the speed of light
+    (proposals from Claude)
+  - **The relic link,** rare, for contact without delay (Claude's idea, Chris on 2026-12-29: "Love the Relic link"). One half must be carried there first, and each use spends it
+    ([concept](2026-12-26-sensors-and-ship-computer.md) sec. 5.2 and 5.3). **It needs a story and names of its own:** in EVE Online, two halves of one droplet link two places and wear out with
+    the data sent ([source](https://universe.eveonline.com/scientific-articles/faster-than-light-communication))
+  - **A back story for the relics,** "maybe even two different back stores" (Chris, 2026-12-29). Both are half true, and players find out slowly (decided). The names are open: [2026-12-29-relic-stories.md](2026-12-29-relic-stories.md)
+  - **Decided (Chris, 2026-12-29): four ways to talk across light years, found one after another** (B-137). What each one costs is a proposal from Claude:
+    1. Mail ships and data pods.
+    2. A *whisper jump*: a hyperdrive opens a tiny hole and pushes a few words through. It costs much fuel, and others see the flash.
+    3. The relic link.
+    4. A gate: two connected black holes, with a station beside each. It is very costly, and whoever holds it controls the news.
+  - **A proposal from Claude:** time runs slower near a black hole, so people there age less (B-130)
+  - **Proposals from Claude, for the pods:** a pod can also be a small craft of its own that jumps alone. Carrying one pays a little on trips that you make anyway. What is inside is locked,
+    and pirates can steal it
+
+**What to do with the ore** (2026-12-29). Ideas from Claude, and Chris likes them. The price book (B-151) and orders for ore (B-152) are in r4. **Chris has not chosen a release for these three.**
+Claude's proposal: the first after r4, the other two with the tracks and stations that they need.
+
+- [ ] **B-153** **Refining on board:** a small refinery in the ship turns ore into metal alloys. Smelting takes fuel (Chris). **To balance:** a tonne of metal ore has a base price
+  of 43, and a tonne of metal alloys 75. So the fuel and the ore that is lost must cost less than the difference, or nobody would refine
+- [ ] **B-154** **Regular customers:** deliver on time a few times, and get a contract with a better price. It belongs to the trade track (B-140)
+- [ ] **B-155** **Keep the metal, and build your own station with it** (B-148)
+
 ## History
 
 | When | What |
 | --- | --- |
 | 2026-12-29 | B-121 has a design. Numbers for ship insurance (B-122) and for a pirate or a friend who picks up the pod (B-123). |
+| 2026-12-29 | New in r3.1: B-167, the AI sees what the radar screen shows (Chris). |
+| 2026-12-29 | New in r3.1: B-171, a button that finds the ship on the system map (Chris). |
+| 2026-12-29 | New, with no release yet: B-179, a clear source for every file. B-054, a name of our own, has a draft plan. |
+| 2026-12-29 | New in r7: B-178, the game on Steam. Until then, releases are on GitHub only (Chris). |
+| 2026-12-29 | New in r4: B-177, a bug: traders never drop cargo when they are attacked. |
+| 2026-12-29 | B-174, things that float in space, goes to r4 with debris and lost cargo first (Chris). New, with no release yet: B-176, fines for dumping (Chris). |
+| 2026-12-29 | B-159, creatures and traces of other life, goes to r5. B-172: the sleeping grandfather, 50 light years of public maps, and the first finds. New, with no release yet: B-175, places between the stars (Chris). |
+| 2026-12-29 | Decided (Chris): honest ships say where they are, the active cloak comes in r5, every mark of a ping is real, and whose arrays you can link into (B-162, B-168 to B-170). New, with no release yet: B-173, a power limit for the ship, and B-174, things that float in space. |
+| 2026-12-29 | B-172: the game could start with a map from the player's grandfather (Chris). |
+| 2026-12-29 | B-172, the map that you discover, goes to r5. Decided too: what is hidden at the start, and who names things (Chris). |
+| 2026-12-29 | New, with no release yet: B-172, a map that you discover, and finds that help you travel (Chris). A first [design](2026-12-29-map-discovery.md) is a draft. |
+| 2026-12-29 | New release r4.1: drones and connected sensor arrays, B-162. New in r4: B-168, sensor parts, upgrade modules, and a radar screen that shows only what they pick up (Chris). Also new: B-169, a ping scanner, and B-170, cloaking in levels (Chris). |
+| 2026-12-29 | r3 is published (Chris). r3.1 is next. |
+| 2026-12-29 | New in r3: B-180, the AI changes the parts of the ship (Chris). |
+| 2026-12-29 | New in r3: B-165, what the AI asks about, in five steps (Chris), and the bug B-166. Ticked: seen by Claude in a test copy, not yet flown with a real AI. |
+| 2026-12-29 | New in r3: B-164, the text size of the AI copilot window (Chris). Ticked: seen by Claude in a test copy. |
+| 2026-12-29 | New in r3: B-163, the AI may take any job (Chris). Ticked: seen by Claude in a test copy, not yet flown with a real AI. |
+| 2026-12-29 | New, with no release yet: B-162, a sensor array that helps the ship computer (Chris). A first design is in sec. 11 of the ship computer document. Claude proposes r4.1. |
+| 2026-12-29 | New in r3.1: B-160, a distress call for a ship without fuel (Chris). |
+| 2026-12-29 | New in r3: B-161, wiki pages for players (Chris). |
+| 2026-12-29 | Decided (Chris): four ways to talk across light years, radio inside a star system first, and how the relic stories end (B-158). Creatures and plants first, intelligent life as a rare mystery (B-159). |
+| 2026-12-29 | B-158: Chris wants a back story for the relics. The [relic stories](2026-12-29-relic-stories.md) are a first draft. |
+| 2026-12-29 | New, with no release yet: B-159, creatures made from a pattern, based on carbon, silicon or another chemistry (Chris). |
+| 2026-12-29 | B-158: Chris wants the relic link, or another carrier that is discovered or researched. Four steps are proposed (Claude). |
+| 2026-12-29 | New, with no release yet: B-158, a communication network, with mail ships between the stars and data pods that ships carry. A web of drones that keeps watch is part of B-157 (Chris). |
+| 2026-12-29 | Sensor drones, which form an array that you build, are part of B-157 (Chris). |
+| 2026-12-29 | New, with no release yet: B-157, drones with a computer that you can program (Chris). |
+| 2026-12-29 | B-156, the AI mines asteroids, is new in r3, and r3 waits for it (Chris). Ticked: seen by Claude in test copies. |
+| 2026-12-29 | Where mined ore goes: a price book (B-151) and orders for ore (B-152) in r4. No release yet: refining on board, which takes fuel (B-153), regular customers (B-154), and metal for your own station (B-155) (Chris). |
+| 2026-12-29 | New in r4: B-150, ship computer programs that mine (Chris). |
+| 2026-12-29 | New: exact orbits (B-146, proposed for r4), and building in space, with no release yet: satellites (B-147), a station of your own (B-148) and other things (B-149) (Chris). |
+| 2026-12-29 | New in r4: B-145, a program library outside the saved game (Chris). |
+| 2026-12-29 | B-138, one strange star, goes to r4, and the rest of research (B-137) to r5 (Chris). |
+| 2026-12-29 | New, no release yet: four tracks that build up the universe, and NPC captains with careers, B-140 to B-144 (Chris). |
+| 2026-12-29 | B-137: the AI's part in research, and what sets the speed of new technology (Chris). |
 | 2026-12-29 | Chris's answers about technology: B-134 goes to r8 and costs only money for now. Military parts do not get easier to build (B-132). New: research (B-137), and two first scenes (B-138, B-139). |
 | 2026-12-29 | B-132, technology that changes, goes to r8. It spreads along trade routes and can be lost. B-134: what reversing age costs (Chris). New: B-135 and B-136, from the first draft of the technology tree. |
 | 2026-12-29 | Ticked: the first part of B-130, tracking age (cs30). Seen by Claude in test copies. |

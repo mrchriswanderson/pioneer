@@ -27,7 +27,7 @@ reviews code and design. **What this is not:** our own documents. Those are in `
 - **License:** [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), as the wiki states for its content. The
   full text is in [licenses/CC-BY-SA-3.0.txt](../licenses/CC-BY-SA-3.0.txt). Keep this license on these files and on
   anything adapted from them.
-- **Added by our fork:** the page [Thrusters](thrusters.md), and the section "Thrusters and turning" on each ship page.
+- **Added by our fork:** the pages under "Our fork" in sec. 3, the page [Thrusters](thrusters.md), and the section "Thrusters and turning" on each ship page.
 - **Credit:** the contributors of the Pioneer wiki. Each page's history is behind its `source` link.
 - **Copied on** 2026-12-25: 228 pages, with redirects followed.
 - **Changed from the original:** converted to Markdown, front matter added, links between pages made relative, and the
@@ -40,6 +40,19 @@ reviews code and design. **What this is not:** our own documents. Those are in `
 - **Do not edit the pages by hand.** The next copy would overwrite the change.
 
 ## 3. Pages
+
+### Our fork
+
+| Page | Last edit | Wiki's mark | Starts with |
+| --- | --- | --- | --- |
+| [What is new in r3](whats-new-in-r3.md) | 2026 | our own page | What a player meets in release r3 of this fork, with a link to the page about each part. Start here. |
+| [Groups and reputation](groups-and-reputation.md) | 2026 | our own page | What each band of pirates and each faction thinks of the player, what changes it, and what it does. New in r3 of this fork. |
+| [Pirates](pirates.md) | 2026 | our own page | The kinds of pirates in this fork, what each of them wants, and what to do when one comes. Read it before you carry valuable cargo. |
+| [Deals with pirates](deals-with-pirates.md) | 2026 | our own page | The three deals that a player can make with a band of pirates, what each side promises, and what breaks a deal. New in r3 of this fork. |
+| [The mask](the-mask.md) | 2026 | our own page | A device that makes a ship look stronger or weaker to a scan, how to use it, and how to see through one. New in r3 of this fork. |
+| [Mining asteroids](mining-asteroids.md) | 2026 | our own page | How to mine an asteroid by hand or with the AI copilot, what the ship needs, what comes out, and what it earns. |
+| [Errands](errands.md) | 2026 | our own page | Errands are small missions with a story on the Bulletin Board. What kinds there are, what they need, and which are dangerous. |
+| [Log Book and saved games](log-book-and-saved-games.md) | 2026 | our own page | The Log Book of missions, events and notes, when the game saves by itself, and how to go on another day. New in r3 of this fork. |
 
 ### Playing the game
 
@@ -122,7 +135,7 @@ reviews code and design. **What this is not:** our own documents. Those are in `
 | [Sinonatrix](sinonatrix.md) | 2022 |  | Sinonatrix is an older OPLI Barnard courier model which shares some parts and structural elements with the... |
 | [Skipjack](skipjack.md) | 2021 |  |  |
 | [Storeria](storeria.md) | 2021 |  | Storeria is a medium freighter manufactured OPLI-Barnard Inc. Not intended for atmospheric reentry, and... |
-| [Thrusters](thrusters.md) | 2026 | our own page | How ships and missiles push and turn, what it costs in fuel, and how to place thrusters on a model. Coming in r3 |
+| [Thrusters](thrusters.md) | 2026 | our own page | How ships and missiles push and turn, what it costs in fuel, and how to place thrusters on a model. New in r3 |
 | [Varada](varada.md) | 2021 |  | A small but fast one seater shuttle which is widely used as short range courier. It has a very small cargo... |
 | [Vatakara](vatakara.md) | 2021 |  | Vatakara is the mainline mid-to-long range medium cargo freighter vessel from Mandarava-Csepel Shipworks,... |
 | [Venturestar](venturestar.md) | 2024 |  | Once the initial rush of manufacturing the AC33 had tailed off, Albr Corp saw the opportunity to make more... |
@@ -368,4 +381,5 @@ The wiki sends these names to another page.
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | Eight pages of our own about r3, for players (Chris). They are on the GitHub wiki since r3 was published, the same day. |
 | 2026-12-25 | First copy (Chris: "I want to pull the wiki into Markdown files"). |

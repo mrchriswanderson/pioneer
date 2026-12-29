@@ -74,6 +74,13 @@ void Ship::AIKill(Ship *target)
 }
 
 
+// FORK: cs32 -- CustomCodeDoc/change-sets/cs32-ai-mining.md
+void Ship::AIShootGround(Planet *target)
+{
+	AIClearInstructions();
+	m_curAICmd = new AICmdShootGround(this, target);
+}
+
 bool Ship::IsAIAttacking(const Ship *target) const
 {
 	return m_curAICmd &&

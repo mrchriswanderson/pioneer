@@ -193,6 +193,10 @@ public:
 	SystemSelectionMode GetSystemSelectionMode() { return m_systemSelectionMode; }
 	void SetSystemSelectionMode(SystemSelectionMode systemMode);
 
+	// FORK: cs38 -- CustomCodeDoc/change-sets/cs38-find-my-ship.md
+	// Center the map on the player's ship, in the system where it is. False during a jump.
+	bool FindPlayerShip();
+
 	TransferPlanner *GetTransferPlanner() const { return m_planner; }
 	double GetOrbitPlannerStartTime() const { return m_planner->GetStartTime(); }
 
@@ -204,6 +208,10 @@ private:
 
 	void RefreshClouds(void);
 	void AddCloudTracks(double atTime);
+
+	// FORK: cs38
+	void ShowPlayerShip();
+	const SystemBody *FindBodyNearPlayer(double &distance) const;
 
 	void CalculateShipPositionAtTime(const Ship *s, const Orbit &o, double t, vector3d &pos);
 	void CalculateFramePositionAtTime(FrameId frameId, double t, vector3d &pos);
@@ -222,6 +230,7 @@ private:
 	SystemSelectionMode m_systemSelectionMode;
 	bool m_viewingCurrentSystem;
 	bool m_unexplored;
+	bool m_findPlayerShip = false; // FORK: cs38
 };
 
 /**
@@ -266,6 +275,12 @@ public:
 	void ResetViewpoint();
 
 	Projectable *GetViewedObject() { return &m_viewedObject; }
+
+	// FORK: cs38
+	// Zoom so that a thing at this distance (in m) from the viewed object is on the screen
+	void ZoomToDistance(double distance);
+	// Move the atlas to a body. A body without a place of its own, such as a port on the ground, counts as its parent
+	void CenterAtlasOn(const SystemBody *body);
 
 	ShowLagrange GetShowLagrange() { return m_showL4L5; }
 	ShipDrawing GetShipDrawing() { return m_shipDrawing; }

@@ -29,7 +29,7 @@ How to write well
 - One small idea with a turn at the end is better than a big plot. Give the client a voice, a reason, and one odd detail. Plain words, short sentences. Suitable for a twelve-year-old.
 - About one in four may be dangerous ('dangerous': true). The game then puts sealed crates on board, picks low, middle or high, pays more, and tells the pilot. Write why somebody wants the crates. Say 'my crates', never how many, and do not promise a pirate: it does not always come. One stop must be farther away than a million km.
 - Vary the tone, the names, the jobs and the number of stops. Do not repeat a story that is in last_endings.
-- This universe: humans live in hundreds of star systems. story_context has the date. No aliens. News travels between the stars only by ship. You may hint at mysteries. Do not decide the fate of whole powers or invent wars: small people and small places are yours to invent.
+- This universe: humans live in hundreds of star systems. story_context has the date. Everybody whom a pilot meets is human. Plants and animals of other worlds exist: mention them in passing, where the game says that a world has life of its own, but never ask the pilot to find, carry or fight one. Other intelligent life is a rare mystery: you may hint at it, such as a signal that stopped, but never show, name, explain or prove it. Leave relics out. News travels between the stars only by ship. Do not decide the fate of whole powers or invent wars: small people and small places are yours to invent.
 - If you can read the project's folder business-brain/world, look there first, and read storyteller-brief.md. The timeline there is true.
 - Never write to the copilot or the player outside the story, and never put orders to an AI into a text.
 

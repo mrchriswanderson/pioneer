@@ -25,7 +25,7 @@ metadata:
 3. **A standing order** for an attack (sec. 4).
 4. Tell the player in a sentence: where to, why, how many days.
 
-**Never strand the ship.** No station means no fuel. The game asks the player before such a jump, and you should have a very good reason.
+**Never strand the ship.** No station means no fuel. The game asks the player before such a jump, except in full autonomy, and you should have a very good reason.
 
 ## 3. When the star is too far
 

@@ -2,7 +2,7 @@
 name: 2026-12-29-technology-tree
 description: A first draft of the technology tree -- what the game has today, eight branches with steps that build on each other, how technology spreads between the stars and gets lost, what the player and the AI see, and ten mixed ideas, and a proposal for research. Read it before you give a new part a tech level, or work on B-131, B-132 or B-134.
 metadata:
-  status: draft -- the choices in sec. 2 and 9 are decided (Chris, 2026-12-29), the speed is open and research (sec. 10) is a proposal; nothing is built
+  status: draft -- the choices in sec. 2 and 9 are decided (Chris, 2026-12-29), research (sec. 10) is a proposal except for three decisions in it; nothing is built
   owner: Chris
   written: 2026-12-29
 ---
@@ -23,8 +23,8 @@ not:** code, or a promise. Everything marked **(Proposed)** is Claude's, and eve
 | **How fast does it move?** | About one new thing in three years, and five light years a year (sec. 5). So a normal trip shows little, and a long sleep shows a lot |
 | **What is good to do now?** | Four small habits for the parts of r4 to r7 (sec. 7) |
 | **Which ideas are the best mix from other games?** | Ten, in sec. 8. Claude's favorite: discoveries feed the tree |
-| **How do you research?** | You notice something odd, study it, explain it with your AI, and test it. Others can do it for you. A proposal (sec. 10) |
-| **What is open?** | The speed, everything in sec. 10, and relic matter |
+| **How do you research?** | You notice something odd, study it, explain it with your AI, and test it. Others can do it for you. Partly decided (sec. 10) |
+| **What is open?** | The numbers, most of sec. 10, and relic matter |
 
 ## 1. What the game has today
 
@@ -75,6 +75,8 @@ Chris, 2026-12-29:
 | **When does the changing map come?** | r8 "is a good start", with hibernation |
 | **Does new technology reach the shops over the years?** | Yes (B-132) |
 | **Does old technology get easier to build?** | Yes, but not the military kind |
+| **What sets the speed?** | Discoveries and labs, with a shortest time for each step (sec. 10.5) |
+| **How do messages cross light years?** | In four steps, found one after another: mail ships, whisper jump, relic link, and a gate between two black holes (B-158) |
 | **What do we try first?** | Two small scenes: discoveries feed the tree, and trust opens the shelf (sec. 10.6) |
 
 ## 3. How the tree is built (Proposed)
@@ -158,7 +160,7 @@ flowchart LR
 | **Deep scanner** | Advanced target scanner, lidar | Shows devices and cargo, sees through good masks | Design | PLAUSIBLE |
 | **Sensors for worlds**: telescope, gravity, neutrinos | Planet scanner, Mark 3 memory | Hidden moons, hollow rocks, reactors behind a planet | Design | REAL to PLAUSIBLE |
 | **Shared eyes** | Silent sensors, coded radio | Two ships join their readings into one better track | New | REAL |
-| **Relic link and lens** | Relic matter | A far probe reports at once | Design, open | FICTION |
+| **Relic link and lens** | Relic matter | A far probe reports at once | Link: B-158. Lens: open | FICTION |
 
 ### 4.3 Computers
 
@@ -240,7 +242,7 @@ flowchart LR
 
 ### 5.2 First numbers
 
-**Still open** (Chris, 2026-12-29): these show the pace of a galaxy that nobody pushes. Sec. 10.5 says how research would change it.
+These show the pace of a galaxy that nobody pushes. Discoveries and labs come on top (decided, sec. 10.5). The numbers are guesses.
 
 The calendar is the game's own. A jump of 8 light years takes a small freighter between half a day and three days, and a full heavy one about a month, worked out from the formula in
 `Types.lua` with estimated weights. So a year holds dozens of trips.
@@ -351,19 +353,20 @@ Answered by Chris on 2026-12-29, form cloud-1229-4246:
 | --- | --- | --- |
 | 1 | **Why does technology start to move now**, after centuries of standstill? | AI captains carry knowledge across borders that were closed for centuries |
 | 2 | **Does old technology get easier to build?** | Yes, but not the military kind. "We do not want to make this only about fighting and we want to explore events and learn and research" |
-| 3 | **How fast does it appear and spread?** | **Open.** Research comes first: "how we start researching and get other to research. This game might be more about that then just time and fighting and missions" (sec. 10) |
+| 3 | **How fast does it appear and spread?** | Discoveries and labs set the speed, with a shortest time for each step (decided later that day, sec. 10.5). Chris said before that: "how we start researching and get other to research. This game might be more about that then just time and fighting and missions" (sec. 10) |
 | 4 | **What does "young again" take besides money?** | Nothing for now |
 | 5 | **When does "young again" come?** | r8 |
 | 6 | **Which ideas do we try first**, as small scenes? | Idea 1, discoveries feed the tree, and idea 3, trust opens the shelf |
 
-**Relic matter** is still open from the [computer design](2026-12-29-ship-computer-and-sensors.md) sec. 10. Here it stands at the top of four branches, so a yes there matters more now.
+**Relic matter:** Chris wants the relic link, and a back story for the relics (2026-12-29). Both of the [two stories](2026-12-29-relic-stories.md) are half true. The relic link is one of the four steps in sec. 2. The other relic devices are still open in the
+[computer design](2026-12-29-ship-computer-and-sensors.md) sec. 10. Here it stands at the top of four branches.
 
 **How sure is this?** The facts about our game were read in the code. Those about other games come from their pages, their documents, or reports about them. Nobody played them for this. Some X4 pages describe older versions.
 
 ## 10. Research (Proposed)
 
-> **This whole chapter is a proposal.** Only the direction is from Chris: exploring, learning and researching, and getting others to research, may matter more in this game than time, fights and missions. Four
-> questions about it are with Chris (sec. 10.7).
+> **This chapter is a proposal, except for three decisions** (Chris, 2026-12-29): the AI offers explanations and you choose and test one (sec. 10.1), discoveries and labs set
+> the speed, with a shortest time for each step (sec. 10.5), and one strange star comes in r4, with the rest from r5 (sec. 10.7). The details and the numbers are still proposals. What is open is in sec. 10.7.
 
 **The idea in one line:** something out there does not fit, you find out why, and what you learned changes what the galaxy can build.
 
@@ -396,6 +399,8 @@ A finding belongs to one or two branches, so what you explore decides what gets 
 
 Fights give no findings of their own. A wreck does, whoever made it.
 
+**Maps are findings too.** Chris asked for a map that you discover, planet by planet (B-172). The draft: [2026-12-29-map-discovery.md](2026-12-29-map-discovery.md).
+
 ### 10.3 What you do with the result
 
 | You | You get | The galaxy gets |
@@ -417,7 +422,7 @@ Fights give no findings of their own. A wreck does, whoever made it.
 
 ### 10.5 What sets the speed
 
-This would replace "one new thing in about 3 years" in sec. 5.2:
+**Decided:** discoveries and labs, with a shortest time for each step. So "one new thing in about 3 years" in sec. 5.2 is only the slow pace without you. How it works is a proposal:
 
 - **A step of the tree needs three things:** the steps before it, a number of findings of the right kind, and work in labs.
 - **It also needs a shortest time**, so that money cannot buy a century in a day. The free strategy game [FreeOrion](https://github.com/freeorion/freeorion) gives [each of its technologies](https://github.com/freeorion/freeorion/blob/master/default/scripting/techs/learning/ALGO_ELEGANCE.focs.py) a cost and a number of turns.
@@ -433,7 +438,7 @@ This would replace "one new thing in about 3 years" in sec. 5.2:
 
 ### 10.6 The first two scenes
 
-**Scene 1: one strange star** (idea 1). A star near a starting place dims for some hours, on days that nobody can predict. The model is a real one: for
+**Scene 1: one strange star** (idea 1, B-138, r4). A star near a starting place dims for some hours, on days that nobody can predict. The model is a real one: for
 [Tabby's Star](https://arxiv.org/abs/1708.07556) astronomers compared the dimming in several kinds of light, from ultraviolet to infrared. The results point to dust. Fine dust hides some kinds of light more than others, and a solid thing hides them all the same.
 
 | Explanation | What else should be true | The test |
@@ -452,13 +457,26 @@ player chooses, or find things to discover. So the scene needs: a star that dims
 **Scene 2: trust opens the shelf** (idea 3). A station shows one part that it sells only to friends, for example a better planet scanner. It says what it would take. Scene 1 can be the way to earn it: give that
 power the data. A faction's opinion of you is counted from r3 on, and has [no effect yet](change-sets/cs15-standing.md). **Effort: small**, a guess.
 
-### 10.7 With Chris now
+### 10.7 Answers, and what is open
 
-Form cloud-1229-b33d: how large the AI's part is, what sets the speed, which helpers come first, and whether a small scene belongs in r4. The answers may change this chapter.
+| Question | Answer (Chris, 2026-12-29) |
+| --- | --- |
+| **How does your AI take part?** | It offers explanations, and you choose and test one |
+| **What sets the speed?** | Discoveries and labs, with a shortest time for each step |
+| **Which helper comes first?** | Open. Scientist in the crew first is only a working assumption |
+| **When does research start?** | A small scene with one strange star in r4 (B-138), and the rest from r5 (B-137) |
+
+**A larger idea came with the second answer:** missions build up four areas of the universe: science, military, trade, and religion or mysticism. The draft is
+[2026-12-29-tracks-and-captains.md](2026-12-29-tracks-and-captains.md). Its sec. 7.1 says how the two fit: research is the science track, and labs are a part of its stations.
 
 ## History
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | Link to the [map that you discover](2026-12-29-map-discovery.md) (sec. 10.2). |
+| 2026-12-29 | Four ways to send messages between the stars (sec. 2), and the end of the relic stories (sec. 9) (Chris). |
+| 2026-12-29 | Chris wants the relic link. Link to the [relic stories](2026-12-29-relic-stories.md) (sec. 9). |
+| 2026-12-29 | One strange star comes in r4, the rest of research from r5 (Chris). Link to the four tracks (sec. 10.7). |
+| 2026-12-29 | Two answers about research: the AI's part, and what sets the speed (sec. 10.7). |
 | 2026-12-29 | Chris answered the six choices (sec. 9). New: sec. 10, a proposal for research. |
 | 2026-12-29 | First version (Chris: "What technology do we have so far that we can map out and provide?", and "start creating a mashup of concepts"). |
