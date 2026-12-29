@@ -20,6 +20,16 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-28 -- A log that helps to find a problem
+
+**Work item:** B-108, B-109, B-110
+**Status:** `LIVE-VERIFIED` in test copies, for r3
+
+- [cs21](change-sets/cs21-game-log.md): when a new game starts, the log of the game before is kept as `output-previous.txt`. Before, it was lost.
+- Other ships no longer write a line for each region of space that they enter or leave. The player's ship still does.
+- `Game.InHyperspace()` answers no when no flight is open. Before, the game crashed there.
+- Closing the game during a jump to another star no longer ends in a script error.
+
 ## 2026-12-28 -- Ships turn by their real thrusters, and it costs fuel
 
 **Work item:** B-111

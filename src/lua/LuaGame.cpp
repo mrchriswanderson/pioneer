@@ -440,7 +440,8 @@ static int l_game_attr_paused(lua_State *l)
 
 static int l_game_in_hyperspace(lua_State *l)
 {
-	LuaPush(l, Pi::game->IsHyperspace() || Pi::player->GetFlightState() == Ship::HYPERSPACE);
+	// FORK: cs21 -- CustomCodeDoc/change-sets/cs21-game-log.md. Without a flight, as in the main menu, the game crashed here
+	LuaPush(l, Pi::game && (Pi::game->IsHyperspace() || Pi::player->GetFlightState() == Ship::HYPERSPACE));
 	return 1;
 }
 

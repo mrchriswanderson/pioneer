@@ -331,7 +331,8 @@ void Body::UpdateFrame()
 		FrameId parent = frame->GetParent();
 		Frame *newFrame = Frame::GetFrame(parent);
 		if (newFrame) { // don't fall out of root frame
-			Log::Verbose("{} leaves frame{}\n", GetLabel(), frame->GetLabel());
+			if (IsType(ObjectType::PLAYER)) // FORK: cs21 -- CustomCodeDoc/change-sets/cs21-game-log.md. Other ships filled the log
+				Log::Verbose("{} leaves frame{}\n", GetLabel(), frame->GetLabel());
 			SwitchToFrame(parent);
 			return;
 		}
@@ -343,7 +344,8 @@ void Body::UpdateFrame()
 		const vector3d pos = GetPositionRelTo(kid);
 		if (pos.Length() >= kid_frame->GetRadius()) continue;
 		SwitchToFrame(kid);
-		Log::Verbose("{} enters frame{}\n", GetLabel(), frame->GetLabel());
+		if (IsType(ObjectType::PLAYER)) // FORK: cs21
+			Log::Verbose("{} enters frame{}\n", GetLabel(), frame->GetLabel());
 		break;
 	}
 }
