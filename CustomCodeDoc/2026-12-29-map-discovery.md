@@ -1,0 +1,171 @@
+---
+name: map-discovery
+description: Draft design for a map that you discover (B-172) -- what is hidden and what is public, how planets are found, maps that people own, sell and fake, finds that help you travel, and what it costs in the engine and may break. Read it before you change what the galaxy map, the system map or the copilot shows about a star system.
+metadata:
+  status: draft -- the wish is from Chris (2026-12-29), everything else is a proposal; nothing is built or tested
+  owner: Chris
+  written: 2026-12-29
+---
+
+# A map that you discover
+
+**What this is.** A proposal for B-172 in the [backlog](backlog.md): the map shows what somebody has found, not everything that exists. It belongs to research, sec. 10 of the
+[technology tree](2026-12-29-technology-tree.md). **What this is not:** code, or a promise. Everything is **(Proposed)** unless it names Chris.
+
+**What Chris said** (2026-12-29): "Do we want to build out a system about map views and discovery of planets and systems, and use our radar and other things to find them? [...] the map is very large, and it's interesting that we can
+see everything compared to maybe a discovery of each of the planets throughout the space systems." And: "we could find maps and other items to help us trave[l] somewhere."
+
+| | |
+| --- | --- |
+| **What changes?** | A lonely star shows only its star and its large planets. You find the rest |
+| **What stays?** | Places where people live have public maps. Nobody gets lost near Sol |
+| **How do you find things?** | Large planets by looking from far away, small ones by going near, hidden things with better sensors, and some with a map from somebody else |
+| **What is a map worth?** | You sell it, trade it, publish it, or keep it. It can be old, or a lie |
+| **What does it cost to build?** | The first part is mostly scripts, with a small change in C++ (sec. 6) |
+| **The biggest trap** | The game's own "unexplored" flag also removes the people. So we must not use it to hide places (sec. 1) |
+
+## 1. What the game does today
+
+Read in the code at `6f9bab6e1`. Nothing was run.
+
+| Today | Where |
+| --- | --- |
+| **Each star system is explored or not.** There is nothing in between | `ExplorationState`, `src/galaxy/StarSystem.h:36` |
+| **Nearly everything within about 520 light years of Sol is explored** at the start. From there to 720 it gets less, and beyond it only the homes of powers are | `src/galaxy/SectorGenerator.cpp:177` |
+| **An unexplored system** is gray on the galaxy map, and its system map stays empty. The kind of star is shown | `SectorMap.cpp:1081`, `system-view-ui.lua` |
+| **Arriving is enough to explore it.** After one second for each planet and moon, all of it is on the map | `data/modules/System/Explore.lua` |
+| **An unexplored system has no people and no stations, also after you explored it** | `StarSystemGenerator.cpp:1471` |
+
+**So Chris sees everything because everybody starts in the middle of the explored part.** The first unexplored star is hundreds of light years away.
+
+**The trap.** If we marked more systems as unexplored, their people and stations would vanish. **So what you know needs a list of its own,** next to the flag, and the galaxy itself stays as it is. That is also good for saved
+games: no world moves or changes.
+
+## 2. Four levels of knowing
+
+| Level | You know | You get it from |
+| --- | --- | --- |
+| **1. Rumor** | There is a star, and somebody says there is more | Talk, an old log, a story |
+| **2. Seen from far** | The kind of star, and its large planets | Every telescope. This is the start for all lonely stars |
+| **3. Scanned** | A planet or moon with its orbit, size and rough data | Finding it in the system (sec. 3), or a map |
+| **4. Visited** | Exact map, metals, air, life | Being there, and scanning it |
+
+- **Levels 1 and 2 belong to a star system. Levels 3 and 4 belong to each planet and moon.** So one system can be half known.
+- **Level 2 is REAL.** Astronomers find planets of far stars by the [wobble and the dimming](https://en.wikipedia.org/wiki/Methods_of_detecting_exoplanets) that they cause. Large planets and near orbits show first, small and far ones stay hidden.
+- **Public maps:** every system with people starts at level 3 for all its planets, moons and stations. The powers publish them, because they want visitors.
+- **Except what somebody hides.** A pirate base or a secret laboratory in a public system can be missing on the map. That is for stories, and comes later.
+
+## 3. Finding things in a system
+
+**You arrive, and look around.** The larger a world, the farther away you notice it:
+
+| A world like | Found from | So |
+| --- | --- | --- |
+| **Jupiter** | 47 times the distance from the Sun to the Earth (AU) | At once, almost everywhere |
+| **The Earth** | 4 AU | Soon after you arrive, when it is not too far out |
+| **The Moon** | 1.2 AU | When you fly through the inner system |
+| **Ceres**, a large asteroid | 0.3 AU | When you go looking |
+| **A rock of 20 km** | 1 million km | Only when you are nearly there |
+
+- **The rule is one line:** 100,000 times its radius. It is a guess, to be tuned while flying.
+- **A better eye sees farther.** The telescope and the gravity sensor from the [sensor concept](2026-12-26-sensors-and-ship-computer.md) sec. 4 multiply it, for example by 3 and by 10. An array of drones (B-162) looks from several places at once, and finds what hides behind a planet.
+- **Radar and ping do not find planets.** Their [ranges](2026-12-29-sensor-parts.md) are hundreds or thousands of kilometers, and planets are millions apart. **They find the small things:** a wreck, a cache, a drifting box (sec. 5). The ping is made for that: "something could be out there".
+- **You can see what is not on the map.** A planet in the window is there, whether you found it or not. It has no name and no mark. Pointing at it is a way to find it.
+- **You are told what is missing, now and then.** "The third planet wobbles. Something pulls at it." That is the first step of research, notice (tree, sec. 10.1), and the AI can help to work out where to look.
+
+## 4. Different people, different maps
+
+- **Everybody has a map of their own.** The powers know their space. Pirates know where to hide. Scientists know the strange stars. Traders know the shortest way.
+- **You can trade maps, buy, steal or share them.** The seller tells you the region and how old it is, not what is in it.
+- **New maps are worth money**, once. More for far places, more for level 4, and most for something odd. They count for the science track (B-140), and as findings (tree, sec. 10.3): keep, publish, sell or give away.
+- **A map can be old.** A station on it may be closed, because places change (B-141, B-142). Planets stay, so only what people build gets old.
+- **A map can be false.** It shows a moon that is not there, or leaves out a base. You find out by flying there. A seller with a good name does not lie, and one who lied loses it.
+- **Maps travel like all news:** by mail ship, data pod or your own ship (B-158). When you publish one, the next star knows it weeks later.
+- **You may name what you find first** (open, sec. 8). The old name stays in the catalog, and yours stands in front of it.
+
+**How others know things without costing anything:** nothing is stored for them. A rule works it out when you ask: a power knows its own systems, a band knows what is near its home. Only what you traded is saved.
+
+## 5. Finds that help you travel
+
+Chris wants maps and other items that you find. Each one opens a way, and none makes the ship stronger for good.
+
+| Find | Where | What it does | In the game today |
+| --- | --- | --- | --- |
+| **An old map or a ship's log** | Wrecks, closed stations | Shows a few places, some of them wrong | New item. The knowing is sec. 2 |
+| **Half a map** | You have one half, another captain has the other | Together they show a place. You must find each other, and agree | Later, with captains (B-143) |
+| **A beacon** | Beside an old route | Marks stars where a ship can safely stop and get fuel. It is still sending, long after its owners left | A mark on the map. A beacon as an object is B-149 |
+| **A fuel cache in the dark** | Near a lonely star | Hydrogen for one more jump, where no station is. You can leave one yourself, for the way back | The game can put cargo into space. Whether it stays there in a saved game, and after you left, is to be checked |
+| **A jump key** | Rare, from a very old ship | One jump, much longer than your drive can do. Then it is burnt out | The range of a drive is worked out in a script, `data/modules/Equipment/Types.lua`, so this looks cheap |
+| **A relic that points** | With [relics](2026-12-29-relic-stories.md) | It gets warmer in one direction. Follow it over several stars | Later. It must keep the laws of relic matter: it connects, it does not look. So it points to its other half |
+
+- **The best find is a chain:** a log names a star, a cache there makes the next jump possible, and behind it lies something that nobody has on a map.
+- **The way back counts.** A cache or a key can bring you where you cannot leave. The AI should say so before the jump. It already checks for fuel after a jump today.
+- **They fit into stories.** The storybook agent (B-070) may give one as a reward, but the game decides which place it shows.
+
+## 6. What it costs in the engine
+
+| Piece | Where | Effort (a guess) |
+| --- | --- | --- |
+| **The list of what you know,** saved with the game. Only what differs from the start is kept | A new script | Small |
+| **Finding worlds while you fly:** every few seconds, compare distance and size | The same script | Small |
+| **The list of planets,** in flight and beside the system map | One filter in `system-overview-window.lua`, used by both | Small |
+| **The marks in the window** | `data/pigui/views/game.lua`. C++ puts marks that are close together into one group, and an unknown world must not lead a group | Small to medium |
+| **The system map** draws all planets in C++. A comment in the code calls it the "perfect-knowledge abstraction" | `AddBodyTrack` and the atlas view in `src/SystemView.cpp`. They need to ask what is known | Medium. It is upstream's file, so a [change set](change-sets/README.md) |
+| **The info on the galaxy map:** number of planets, text | `map-sector-view.lua` | Small |
+| **The copilot** | `places()` in `AIBridge.lua`, and `Stars.lua` | Small |
+| **Selling maps, false maps, names, finds** | New scripts, one after another | Medium each |
+
+**No new pictures are needed**, apart from a few icons.
+
+## 7. What may break
+
+| What | Why | What we do |
+| --- | --- | --- |
+| **Missions to unknown places** | Scout, rescue, combat and scooping missions pick planets at lonely stars. You could not find or choose the target | **Whoever gives you a job gives you the place.** All missions start in one function, `Mission.New`, so one hook there puts the place on your map. The Log Book already hooks in at the same place |
+| **Story missions** | Same | They go only to stations, and those are public |
+| **Routes** | Planning goes from star to star | Stars stay visible, and stops for fuel have stations, so they are public. Nothing changes |
+| **The autopilot** | It flies to a target that you choose | You cannot choose what you do not know. It still avoids unknown planets, because they are real. Flying into one would be a bad way to discover it |
+| **A target that is not on the map** | Some windows expect every planet to have an entry | Look at each place that sets a target. This is the largest risk of ugly bugs |
+| **Traders, pirates, police** | They use the full map | They keep it. It is their home |
+| **Old saved games** | They have no such list | They keep today's map, all known. Only new games start with less |
+| **The AI knows too much** | The copilot lists all planets, and their numbers have gaps when some are missing. A gap tells that something is hidden | It gets only known places. Asking for an unknown one gives the same answer as for one that does not exist. New numbers, or no numbers in the text |
+| **The AI knows real astronomy** | It has read about real stars | That is fine. The planets of nearly all stars here are made up |
+| **Updates from upstream** | The two maps are theirs | Few and small changes there, and the rest in scripts of ours |
+| **It becomes a chore** | Nobody wants to search each moon of each star | Large worlds appear by themselves, and settled systems are done. A choice at the start of a game: today's map, or discovery |
+
+**The AI and the player share one map**, the ship's. What one of them finds, both know. An AI captain (B-036) has a map of its own, and may offer to trade.
+
+## 8. To decide
+
+Questions 1 to 3 are with Chris in form cloud-1229-1e27.
+
+| # | Question | Options | What Claude thinks |
+| --- | --- | --- | --- |
+| 1 | **How much is hidden at the start?** | A. Planets of lonely stars, while settled systems are public. B. Everything except your home. C. Only far away, as today | A. Discovery begins one jump from home, and no job or route near Sol gets harder |
+| 2 | **When does the first part come?** | A. r4, next to the sensors. B. r5, with the rest of research | B, because r4 is full, and the marks in the window and the lists of targets change there for the sensors. This should come after them |
+| 3 | **May finders name things?** | A. Yes. B. No | A. It is cheap in our own lists. The name in every old window is more work, and shared worlds (r9) would need rules for bad names |
+| 4 | **Which finds come first?** | Any from sec. 5 | The old map and the fuel cache |
+
+**A possible order:**
+
+1. What you know, finding worlds, both maps and the copilot, and missions that bring their place.
+2. Selling maps, and old maps and logs as finds. The fuel cache.
+3. False maps, maps of other people, names, half maps. Then the jump key and the relic.
+
+**To check before step 1,** in a test game when Chris is not flying: whether a planet without a mark can still be chosen by accident, whether a box of fuel stays where it was left, and how it feels to arrive at a star and see little.
+
+## 9. Others who did this
+
+| Game | What it does | What we take |
+| --- | --- | --- |
+| **Elite Dangerous** | You [scan a system](https://www.pcgamer.com/the-new-elite-dangerous-update-makes-exploration-more-fun) for its planets, sell the data, and your name stays on what you found first | Data is worth money, and the finder is remembered. Ours needs no special mode: you find while you fly |
+| **Naev**, open source | Places stay off the map until you [come near, hear of them or buy a map](https://naev.org/blarg/2012-01-23_more_happenings/) (2012). Some hide on purpose | Three ways to learn one thing |
+| [Endless Sky](https://github.com/endless-sky/endless-sky), open source, GPL-3.0 | You see a system when you visit it, or buy a map of the stars around | Maps as goods |
+
+**We take thoughts, never content.** The lines about Elite and Endless Sky rest on articles and players' reports, and nobody played them for this.
+
+## History
+
+| When | What |
+| --- | --- |
+| 2026-12-29 | First draft (Chris: "Do we want to build out a system about map views and discovery of planets and systems"). |
