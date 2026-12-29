@@ -3,7 +3,7 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/verify-fork.sh
-# Version: 1.14.0
+# Version: 1.15.0
 # Changed: 2026-12-28 09:51:20 PM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
@@ -174,6 +174,10 @@ check_guards() {
   g "cs17 no head tracking without a setting" 1 'if (port > 0) m_headtrackingManager->Connect' src/ship/ShipViewController.cpp
   g "cs17 off by default, and in the config file" 1 'map\["HeadtrackingPort"\] = "0"' src/GameConfig.cpp
   g "cs17 marker in ShipViewController.cpp" 1 'FORK: cs17' src/ship/ShipViewController.cpp
+  g "cs21 the previous log is kept" 1 'Log::KeepPreviousLog("output.txt", "output-previous.txt")' src/Pi.cpp
+  g "cs21 only the player's changes of frame are logged" 2 'if (IsType(ObjectType::PLAYER)) // FORK: cs21' src/Body.cpp
+  g "cs21 no crash without a flight" 1 'LuaPush(l, Pi::game && (Pi::game->IsHyperspace()' src/lua/LuaGame.cpp
+  g "cs21 no system is released during a jump" 1 'if Game.system then Economy.ReleaseCachedSystem(Game.system) end' data/libs/SpaceStation.lua
   g "cs19 a key that is gone does not spoil a saved game" 1 'if (lua_isnil(l, -2)) // FORK: cs19' src/lua/LuaSerializer.cpp
   g "cs19 markers in FlightLogEntries.lua" 6 'FORK: cs19' data/modules/FlightLog/FlightLogEntries.lua
   g "cs19 a note keeps its author" 1 'entry = self.entry, author = self.author }' data/modules/FlightLog/FlightLogEntries.lua
@@ -236,5 +240,6 @@ echo "Total: $FAILS FAIL, $WARNS WARN"
 # 2026-12-28 - 1.11.0: Guards for cs19.
 # 2026-12-28 - 1.12.0: Guard for cs24.
 # 2026-12-28 - 1.13.0: Guards for cs23.
-# 2026-12-28 - 1.14.0: Guard for cs22.
+# 2026-12-28 - 1.14.0: Guards for cs21.
+# 2026-12-28 - 1.15.0: Guard for cs22.
 #-------------------------------------------------------------------------------------/

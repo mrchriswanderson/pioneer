@@ -61,6 +61,7 @@
 #include "core/GuiApplication.h"
 #include "core/Log.h"
 #include "core/OS.h"
+#include "core/PreviousLog.h" // FORK: cs21
 
 #include "lua/Lua.h"
 #include "aibridge/AiBridge.h" // FORK: cs03
@@ -327,6 +328,7 @@ void Pi::App::OnStartup()
 
 	SetupProfiler(Pi::config);
 
+	Log::KeepPreviousLog("output.txt", "output-previous.txt"); // FORK: cs21 -- CustomCodeDoc/change-sets/cs21-game-log.md
 	Log::GetLog()->SetLogFile("output.txt");
 
 	if (config->Int("LogVerbose", 0))
