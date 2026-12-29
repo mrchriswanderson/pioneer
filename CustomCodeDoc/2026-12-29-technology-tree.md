@@ -357,7 +357,8 @@ Answered by Chris on 2026-12-29, form cloud-1229-4246:
 | 5 | **When does "young again" come?** | r8 |
 | 6 | **Which ideas do we try first**, as small scenes? | Idea 1, discoveries feed the tree, and idea 3, trust opens the shelf |
 
-**Relic matter** is still open from the [computer design](2026-12-29-ship-computer-and-sensors.md) sec. 10. Here it stands at the top of four branches, so a yes there matters more now.
+**Relic matter:** Chris wants the relic link, and a back story for the relics (2026-12-29). The draft tells two stories: [2026-12-29-relic-stories.md](2026-12-29-relic-stories.md). Relic matter as a whole is still open in the
+[computer design](2026-12-29-ship-computer-and-sensors.md) sec. 10. Here it stands at the top of four branches.
 
 **How sure is this?** The facts about our game were read in the code. Those about other games come from their pages, their documents, or reports about them. Nobody played them for this. Some X4 pages describe older versions.
 
@@ -469,6 +470,7 @@ power the data. A faction's opinion of you is counted from r3 on, and has [no ef
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | Chris wants the relic link. Link to the [relic stories](2026-12-29-relic-stories.md) (sec. 9). |
 | 2026-12-29 | One strange star comes in r4, the rest of research from r5 (Chris). Link to the four tracks (sec. 10.7). |
 | 2026-12-29 | Two answers about research: the AI's part, and what sets the speed (sec. 10.7). |
 | 2026-12-29 | Chris answered the six choices (sec. 9). New: sec. 10, a proposal for research. |

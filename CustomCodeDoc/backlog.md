@@ -450,6 +450,7 @@ above: what you build could count for its track (B-140). **Chris has not chosen 
   - **The relic link,** rare, for contact without delay (Claude's idea, Chris on 2026-12-29: "Love the Relic link"). One half must be carried there first, and each use spends it
     ([concept](2026-12-26-sensors-and-ship-computer.md) sec. 5.2 and 5.3). **It needs a story and names of its own:** in EVE Online, two halves of one droplet link two places and wear out with
     the data sent ([source](https://universe.eveonline.com/scientific-articles/faster-than-light-communication))
+  - **A back story for the relics,** "maybe even two different back stores" (Chris, 2026-12-29). A first draft with two stories, not approved: [2026-12-29-relic-stories.md](2026-12-29-relic-stories.md)
   - **Or another carrier that is discovered or researched** (B-137), and that needs warp ability, or something like a black hole (Chris, 2026-12-29)
   - **Proposals from Claude, as steps that are found one after another:**
     1. Mail ships and data pods.
@@ -483,6 +484,7 @@ Claude's proposal: the first after r4, the other two with the tracks and station
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | B-158: Chris wants a back story for the relics. The [relic stories](2026-12-29-relic-stories.md) are a first draft. |
 | 2026-12-29 | New, with no release yet: B-159, creatures made from a pattern, based on carbon, silicon or another chemistry (Chris). |
 | 2026-12-29 | B-158: Chris wants the relic link, or another carrier that is discovered or researched. Four steps are proposed (Claude). |
 | 2026-12-29 | New, with no release yet: B-158, a communication network, with mail ships between the stars and data pods that ships carry. A web of drones that keeps watch is part of B-157 (Chris). |
