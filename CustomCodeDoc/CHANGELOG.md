@@ -20,6 +20,13 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-29 -- A draft plan for a name and a look of our own
+
+**Work item:** B-054, B-179
+**Status:** `COMMITTED`, documents only
+
+- [2026-12-29-own-identity.md](2026-12-29-own-identity.md): where Pioneer's name, logo and links are, what must stay, the order and the cost. Nothing is decided.
+
 ## 2026-12-29 -- What the AI asks about, in five steps
 
 **Work item:** B-165, B-166
