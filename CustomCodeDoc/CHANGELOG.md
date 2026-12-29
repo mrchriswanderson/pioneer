@@ -23,7 +23,7 @@ metadata:
 ## 2026-12-28 -- Ships turn by their real thrusters, and it costs fuel
 
 **Work item:** B-111
-**Status:** `AWAITING REVIEW`, for r3
+**Status:** `COMMITTED`, for r3
 
 - [cs23](change-sets/cs23-thruster-placement.md): the place and size of the thrusters in the model decide how fast a ship turns. Missiles steer with a tilting engine and carry
   a small tank. Turning uses fuel.

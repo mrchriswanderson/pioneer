@@ -24,7 +24,7 @@ can undo a change without any error.
 | cs06 | The version on the screen | `COMMITTED` | [cs06-version-on-screen.md](cs06-version-on-screen.md) | B-074 |
 | cs07 | Missions with a story, and the agent that writes them | `LIVE-VERIFIED` | [cs07-story-missions.md](cs07-story-missions.md) | B-069 |
 | cs08 | Scanning ships, pilots with different skill, the chance of winning | `COMMITTED` | [cs08-scan-and-pilots.md](cs08-scan-and-pilots.md) | B-072, B-075, B-076 |
-| cs23 | Turning from the real thrusters, with fuel | `AWAITING REVIEW` | [cs23-thruster-placement.md](cs23-thruster-placement.md) | B-111 |
+| cs23 | Turning from the real thrusters, with fuel | `COMMITTED` | [cs23-thruster-placement.md](cs23-thruster-placement.md) | B-111 |
 | cs24 | The scripts hear about every ship that is destroyed | `LIVE-VERIFIED` | [cs24-ships-that-vanish.md](cs24-ships-that-vanish.md) | B-116 |
 | cs19 | The Log Book, and the memory of the AI captain | `COMMITTED` | [cs19-log-book.md](cs19-log-book.md) | B-035, B-097 |
 | cs20 | New kinds of story missions | `COMMITTED` | [cs20-new-story-missions.md](cs20-new-story-missions.md) | B-098 |

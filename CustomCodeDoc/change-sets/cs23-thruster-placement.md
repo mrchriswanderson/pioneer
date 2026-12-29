@@ -2,7 +2,7 @@
 name: cs23-thruster-placement
 description: Change set cs23 -- ships turn by the place and size of the thrusters in their models, missiles steer with a tilting engine and carry a small tank, and turning costs fuel. Read it before you change turning, missiles, thruster fuel, or the thrusters of a ship model.
 metadata:
-  status: draft -- for Chris to review
+  status: current
   owner: Chris
   written: 2026-12-28
 ---
@@ -13,7 +13,7 @@ metadata:
 | --- | --- |
 | **Change set** | cs23 |
 | **Work item** | B-111 |
-| **Status** | `AWAITING REVIEW` |
+| **Status** | `COMMITTED` |
 | **Touches** | `src/ship/ShipTurning.h`, `src/ship/ShipTurning.cpp`, `src/ship/Propulsion.h`, `src/ship/Propulsion.cpp`, `src/Ship.cpp`, `src/Missile.h`, `src/Missile.cpp`, `src/ShipAICmd.cpp`, `src/ShipType.h`, `src/ShipType.cpp`, `src/test/TestShipTurning.cpp`, `data/ships/missile_guided.json`, `data/ships/missile_naval.json`, `data/ships/missile_smart.json`, `data/ships/missile_unguided.json`; `wiki/` |
 | **Builds on** | [cs16](cs16-ship-turning.md): size, weight, and the limits of the crew stay |
 
@@ -121,4 +121,4 @@ The table shows what the ship did in the game. For `dsminer` that is faster than
 
 | When | What |
 | --- | --- |
-| 2026-12-28 | First version, for Chris to judge. |
+| 2026-12-28 | First version. Chris accepted the times for this version of the ships; a new design of some ships may follow. |
