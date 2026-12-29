@@ -61,3 +61,19 @@ When it was built, the Kanara had some serious problems due to a strain miscalcu
 ## Other uses
 
 The Kanara is a formidable combat ship that is most often used by police or military forces. It is also often used by pirates beause of its reliability and ability to approach and avoid conflict.
+
+## Thrusters and turning
+
+> **Coming in r3 of our fork.** In r2 the place of the thrusters does not count yet. How it works: [Thrusters](thrusters.md).
+
+Time to turn around, by 180 degrees, calculated from the thrusters in the model:
+
+| Ship | Load | Weight | Pitch | Yaw | Roll | Fuel for a turn |
+|---|---|---|---|---|---|---|
+| Kanara (Police) | empty | 11 t | 5.4 s | 5.4 s | 5.4 s | 3 kg |
+| Kanara (Police) | full | 23 t | 5.4 s | 5.8 s | 5.7 s | 6 kg |
+| Kanara (Civilian) | empty | 10 t | 5.4 s | 5.4 s | 5.4 s | 2 kg |
+| Kanara (Civilian) | full | 22 t | 5.4 s | 5.9 s | 5.7 s | 6 kg |
+
+The model marks 30 nozzles. The tank holds 4 t.
+With a full hold, the thrusters are the limit for yaw and roll. For the rest it is what the crew can stand.

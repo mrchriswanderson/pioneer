@@ -49,3 +49,17 @@ metadata:
 | Frontal drag | 0.4 |
 | Sideways drag | 0.8 |
 | Top drag | 0.9 |
+
+## Thrusters and turning
+
+> **Coming in r3 of our fork.** In r2 the place of the thrusters does not count yet. How it works: [Thrusters](thrusters.md).
+
+Time to turn around, by 180 degrees, calculated from the thrusters in the model:
+
+| Ship | Load | Weight | Pitch | Yaw | Roll | Fuel for a turn |
+|---|---|---|---|---|---|---|
+| Skipjack | empty | 99 t | 6.4 s | 6.4 s | 6.4 s | 71 kg |
+| Skipjack | full | 281 t | 6.5 s | 6.4 s | 6.4 s | 202 kg |
+
+The model marks 60 nozzles. The tank holds 116 t.
+With a full hold, the thrusters are the limit for pitch. For the rest it is what the crew can stand.

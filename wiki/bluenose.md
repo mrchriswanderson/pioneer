@@ -75,3 +75,17 @@ The Bluenose underwent a number of revisions during production with many more al
 ## Other uses
 
 Often found used as intra-system runabouts ferrying people and goods between stations.
+
+## Thrusters and turning
+
+> **Coming in r3 of our fork.** In r2 the place of the thrusters does not count yet. How it works: [Thrusters](thrusters.md).
+
+Time to turn around, by 180 degrees, calculated from the thrusters in the model:
+
+| Ship | Load | Weight | Pitch | Yaw | Roll | Fuel for a turn |
+|---|---|---|---|---|---|---|
+| Bluenose | empty | 133 t | 13.6 s | 6.7 s | 10.0 s | 120 kg |
+| Bluenose | full | 671 t | 30.6 s | 13.0 s | 22.5 s | 269 kg |
+
+The model marks 40 nozzles. The tank holds 278 t.
+With a full hold, the thrusters are the limit for pitch, yaw and roll. An empty ship can be limited by what the crew can stand.

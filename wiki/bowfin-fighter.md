@@ -80,3 +80,17 @@ Some pilots retrofit it to light courier jobs in these rough parts of the galaxy
 
 ![Bowfin concept art](https://wiki.pioneerspacesim.net/images/d/d0/Kaluri-med-fighter_crop.png)  
 *Bowfin concept art*
+
+## Thrusters and turning
+
+> **Coming in r3 of our fork.** In r2 the place of the thrusters does not count yet. How it works: [Thrusters](thrusters.md).
+
+Time to turn around, by 180 degrees, calculated from the thrusters in the model:
+
+| Ship | Load | Weight | Pitch | Yaw | Roll | Fuel for a turn |
+|---|---|---|---|---|---|---|
+| Bowfin | empty | 22 t | 8.0 s | 5.7 s | 6.3 s | 12 kg |
+| Bowfin | full | 44 t | 10.9 s | 6.4 s | 7.6 s | 22 kg |
+
+The model marks 45 nozzles. The tank holds 20 t.
+With a full hold, the thrusters are the limit for pitch, yaw and roll. An empty ship can be limited by what the crew can stand.

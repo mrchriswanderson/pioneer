@@ -50,3 +50,32 @@ TEST_CASE("Ship turning")
 		CHECK(std::isinf(GetTurnTime(1.0, 0.0, 1.0)));
 	}
 }
+
+// FORK: cs23 -- CustomCodeDoc/change-sets/cs23-thruster-placement.md
+TEST_CASE("Ship turning: from the place of the thrusters")
+{
+	// four nozzles that push up or down, at bow and stern, and two at each side for yaw
+	const auto Ship = [](double lever) {
+		std::vector<Nozzle> n;
+		for (double z : { -lever, lever })
+			for (double x : { -1.0, 1.0 })
+				for (double y : { -1.0, 1.0 }) {
+					n.push_back({ vector3d(x, y, z), vector3d(0, -y, 0), 1000.0 });
+					n.push_back({ vector3d(x, y, z), vector3d(-x, 0, 0), 1000.0 });
+				}
+		return n;
+	};
+	ShipTurning near = ShipTurning::FromSize(Box(8, 4, 18)), far = near, none = near, noseOnly = near;
+	near.UseNozzles(Ship(4.0));
+	far.UseNozzles(Ship(8.0));
+	CHECK(near.nozzleTorque.x > 0.0);
+	CHECK(far.nozzleTorque.x == doctest::Approx(2.0 * near.nozzleTorque.x)); // twice as far out, twice the turn
+	CHECK(far.nozzleTorque.y == doctest::Approx(2.0 * near.nozzleTorque.y));
+	CHECK(far.sideForce.x == doctest::Approx(near.sideForce.x)); // for the same fuel
+
+	none.UseNozzles({});
+	CHECK(none.nozzleTorque.x == 0.0);
+	// one nozzle alone would push the ship away, so it gives no turn
+	noseOnly.UseNozzles({ { vector3d(0, 0, -8), vector3d(0, 1, 0), 1000.0 } });
+	CHECK(noseOnly.nozzleTorque.x == 0.0);
+}

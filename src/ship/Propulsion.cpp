@@ -88,7 +88,7 @@ void Propulsion::EndAISequentialThrusters()
 	m_aiRollActive = false;
 }
 
-void Propulsion::Init(DynamicBody *b, SceneGraph::Model *m, const int tank_mass, const double effExVel, const float lin_Thrust[], const float ang_Thrust)
+void Propulsion::Init(DynamicBody *b, SceneGraph::Model *m, const float tank_mass, const double effExVel, const float lin_Thrust[], const float ang_Thrust)
 {
 	m_fuelTankMass = tank_mass;
 	m_effectiveExhaustVelocity = effExVel;
@@ -101,7 +101,7 @@ void Propulsion::Init(DynamicBody *b, SceneGraph::Model *m, const int tank_mass,
 	m_dBody = b;
 }
 
-void Propulsion::Init(DynamicBody *b, SceneGraph::Model *m, const int tank_mass, const double effExVel, const float lin_Thrust[], const float ang_Thrust, const float lin_AccelerationCap[])
+void Propulsion::Init(DynamicBody *b, SceneGraph::Model *m, const float tank_mass, const double effExVel, const float lin_Thrust[], const float ang_Thrust, const float lin_AccelerationCap[])
 {
 	Init(b, m, tank_mass, effExVel, lin_Thrust, ang_Thrust);
 	for (int i = 0; i < Thruster::THRUSTER_MAX; i++)
@@ -114,6 +114,7 @@ void Propulsion::SetThrustPowerMult(double p, const float lin_Thrust[], const fl
 	for (int i = 0; i < Thruster::THRUSTER_MAX; i++)
 		m_linThrust[i] = lin_Thrust[i] * p;
 	m_angThrust = ang_Thrust * p;
+	m_thrustPower = p; // FORK: cs23
 }
 
 void Propulsion::SetAccelerationCapMult(double p, const float lin_AccelerationCap[])
@@ -212,12 +213,37 @@ vector3d Propulsion::GetThrust(const vector3d &dir) const
 // FORK: cs16 -- CustomCodeDoc/change-sets/cs16-ship-turning.md
 vector3d Propulsion::GetTurnThrust() const
 {
-	vector3d thrust = m_turning.torqueShare * double(m_angThrust);
+	// FORK: cs23 -- CustomCodeDoc/change-sets/cs23-thruster-placement.md
+	vector3d thrust = m_turning.nozzleTorque.x > 0.0 ? m_turning.nozzleTorque * m_thrustPower : m_turning.torqueShare * double(m_angThrust);
+	if (m_gimbalTorque > 0.0) {
+		// a tilted engine at the tail pitches and yaws, but cannot roll
+		const double gimbal = m_gimbalTorque * Clamp(-m_linThrusters.z, 0.0, 1.0);
+		thrust += vector3d(gimbal, gimbal, 0.0);
+	}
 	if (std::isfinite(m_turning.maxAccel)) {
 		const vector3d limit = m_dBody->GetAngularInertiaAxes() * m_turning.maxAccel;
 		thrust = vector3d(std::min(thrust.x, limit.x), std::min(thrust.y, limit.y), std::min(thrust.z, limit.z));
 	}
 	return thrust;
+}
+
+// FORK: cs23 -- CustomCodeDoc/change-sets/cs23-thruster-placement.md
+double Propulsion::GetTurnFuelUse() const
+{
+	const vector3d thrust = GetTurnThrust();
+	double use = 0.0;
+	for (int axis = 0; axis < 3; axis++) {
+		const double level = std::abs(m_angThrusters[axis]);
+		if (m_turning.nozzleTorque.x > 0.0) {
+			const double share = level * thrust[axis] / m_turning.nozzleTorque[axis];
+			use += share * m_turning.sideForce[axis] / SIDE_EXHAUST_VELOCITY;
+			if (m_effectiveExhaustVelocity > 0.0) use += share * m_turning.mainForce[axis] / m_effectiveExhaustVelocity;
+		} else {
+			// No marked nozzles: small thrusters, one metre from the middle. A tilted engine burns no more than a straight one
+			use += level * std::min(thrust[axis], m_turning.torqueShare[axis] * m_angThrust) / SIDE_EXHAUST_VELOCITY;
+		}
+	}
+	return use;
 }
 
 vector3d Propulsion::GetTurnAccel() const
@@ -272,6 +298,10 @@ void Propulsion::UpdateFuel(const float timeStep)
 	double totalThrust = (fabs(m_linThrusters.x) + fabs(m_linThrusters.y) + fabs(m_linThrusters.z));
 	FuelState lastState = GetFuelState();
 	m_thrusterFuel -= timeStep * (totalThrust * fuelUseRate);
+	// FORK: cs23 -- turning costs fuel too
+	if (m_fuelTankMass > 0.f) m_thrusterFuel -= timeStep * GetTurnFuelUse() / (1000.0 * m_fuelTankMass);
+	m_thrusterFuel = std::max(m_thrusterFuel, 0.0);
+	if (m_thrusterFuel <= 0.0) m_angThrusters = vector3d(0.0);
 	FuelState currentState = GetFuelState();
 
 	if (currentState != lastState)

@@ -34,11 +34,7 @@ Missile::Missile(Body *owner, const MissileDef &mdef)
 
 void Missile::Init()
 {
-	SetMass(m_type->hullMass * 1000);
-
 	SetModel(m_type->modelName.c_str());
-	SetMassDistributionFromModel();
-
 	SetLabel(Lang::MISSILE);
 
 	Disarm();
@@ -50,8 +46,29 @@ void Missile::Init()
 	m_aiMessage = AIERROR_NONE;
 	m_decelerating = false;
 
-	m_propulsion->Init(this, GetModel(), m_type->fuelTankMass, m_type->effectiveExhaustVelocity, m_type->linThrust, m_type->angThrust);
+	InitPhysics();
 	m_exhaustSpawner.RefreshMounts(GetModel());
+}
+
+// FORK: cs23 -- CustomCodeDoc/change-sets/cs23-thruster-placement.md
+// A missile turns by its real length and weight. Its engine at the tail tilts, and small thrusters help. It has no crew to spare.
+void Missile::InitPhysics()
+{
+	m_propulsion->Init(this, GetModel(), m_type->fuelTankMass, m_type->effectiveExhaustVelocity, m_type->linThrust, m_type->angThrust);
+	const Aabb &box = GetCollMesh()->GetAabb();
+	SetMassDistributionFromModel();
+	SetInertiaPerMass(ShipTurning::FromSize(box).inertia);
+	UpdateMass();
+
+	double tail = box.max.z;
+	for (const Nozzle &n : GetNozzles(GetModel(), m_type->linThrust[THRUSTER_FORWARD]))
+		tail = n.pos.z;
+	m_propulsion->SetGimbalTorque(m_type->linThrust[THRUSTER_FORWARD] * sin(m_type->engineGimbal) * tail);
+}
+
+void Missile::UpdateMass()
+{
+	SetMass((m_type->hullMass + m_propulsion->FuelTankMassLeft()) * 1000.0);
 }
 
 Missile::Missile(const Json &jsonObj, Space *space) :
@@ -82,7 +99,7 @@ Missile::Missile(const Json &jsonObj, Space *space) :
 		throw SavedGameCorruptException();
 	}
 
-	m_propulsion->Init(this, GetModel(), m_type->fuelTankMass, m_type->effectiveExhaustVelocity, m_type->linThrust, m_type->angThrust);
+	InitPhysics();
 	m_exhaustSpawner.RefreshMounts(GetModel());
 }
 
@@ -218,13 +235,19 @@ void Missile::TimeStepUpdate(const float timeStep)
 
 	DynamicBody::TimeStepUpdate(timeStep);
 	m_propulsion->UpdateFuel(timeStep);
+	// FORK: cs23 -- it gets lighter as it burns fuel
+	UpdateMass();
 
 	const float MISSILE_DETECTION_RADIUS = m_missileStats.fuzeRadius;
 	const float MISSILE_TRIGGER_RADIUS = 10.0f;
 
 	const Body *target = GetTarget();
 
-	if (!m_owner) {
+	// FORK: cs23 -- out of fuel and flying away from its target: it destroys itself
+	const bool lost = m_propulsion->GetFuelState() == Propulsion::FUEL_EMPTY && target &&
+		target->GetPositionRelTo(this).Dot(GetVelocityRelTo(target)) < 0.0;
+
+	if (!m_owner || lost) {
 		Explode();
 	} else if (m_armed) {
 		Space::BodyNearList nearby = Pi::game->GetSpace()->GetBodiesMaybeNear(this, MISSILE_DETECTION_RADIUS);

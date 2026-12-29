@@ -55,3 +55,17 @@ metadata:
 Storeria is a medium freighter manufactured OPLI-Barnard Inc. Not intended for atmospheric reentry, and it's weak ventral thrusters aren't suitable for landing on planets with higher gravity.
 
 ## Role
+
+## Thrusters and turning
+
+> **Coming in r3 of our fork.** In r2 the place of the thrusters does not count yet. How it works: [Thrusters](thrusters.md).
+
+Time to turn around, by 180 degrees, calculated from the thrusters in the model:
+
+| Ship | Load | Weight | Pitch | Yaw | Roll | Fuel for a turn |
+|---|---|---|---|---|---|---|
+| Storeria | empty | 291 t | 7.9 s | 7.9 s | 7.9 s | 307 kg |
+| Storeria | full | 1,845 t | 12.1 s | 8.8 s | 9.9 s | 1,921 kg |
+
+The model marks 27 nozzles. The tank holds 660 t.
+With a full hold, the thrusters are the limit for pitch, yaw and roll. An empty ship can be limited by what the crew can stand.

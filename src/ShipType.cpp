@@ -178,7 +178,8 @@ ShipType::ShipType(const Id &_id, const std::string &path)
 	hullMass = data.value("hull_mass", 100);
 	capacity = data.value("capacity", 0.0);
 	cargo = data.value("cargo", 0);
-	fuelTankMass = data.value("fuel_tank_mass", 5);
+	fuelTankMass = data.value("fuel_tank_mass", 5.0f);
+	engineGimbal = DEG2RAD(data.value("engine_gimbal", 0.0f)); // FORK: cs23
 
 	for (Json::iterator role = data["roles"].begin(); role != data["roles"].end(); ++role) {
 		roles[*role] = true;

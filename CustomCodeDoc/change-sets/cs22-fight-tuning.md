@@ -122,7 +122,8 @@ The player's ship is whole. Scavengers: how many of 100 attack at once. The othe
 ## 6. Not tested
 
 - A person at the controls. All fights were flown by the autopilot, which flies the same way at every level of the player.
-- Numbers after the next change of turning (cs23). The script has to run again then.
+- **The numbers with [cs23](cs23-thruster-placement.md)**, which came into master after this measurement. The dodging fix (cs25, B-117) will change all fights, so the next measuring and
+  tuning comes after it.
 
 ## 7. The files
 

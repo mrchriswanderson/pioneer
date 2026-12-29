@@ -28,6 +28,15 @@ metadata:
 - [cs22](change-sets/cs22-fight-tuning.md): a script flies test fights and prints who wins. After it, pirates of missions are a little weaker, allies are better and come from nearer, pirates
   arrive with a gun and full shields, and a mask that looks strong no longer attracts scavengers.
 
+## 2026-12-28 -- Ships turn by their real thrusters, and it costs fuel
+
+**Work item:** B-111
+**Status:** `COMMITTED`, for r3
+
+- [cs23](change-sets/cs23-thruster-placement.md): the place and size of the thrusters in the model decide how fast a ship turns. Missiles steer with a tilting engine and carry
+  a small tank. Turning uses fuel.
+- The wiki has a new page, [Thrusters](../wiki/thrusters.md), and each ship page shows the ship's turning times.
+
 ## 2026-12-28 -- A pirate that burns up no longer stops the game
 
 **Work item:** B-116

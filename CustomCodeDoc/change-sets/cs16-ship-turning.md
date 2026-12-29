@@ -30,7 +30,7 @@ turned around in 1 to 2 seconds and reached 280 degrees a second. That is about 
 **Its shape.** A ship is a box with the size of its model, equally heavy everywhere. So a long ship is hard to pitch and yaw, and easy to roll. A full
 hold makes it slower. The thrusters that roll it sit at its sides and have a shorter lever.
 
-**Its thrusters.** 35% of `angular_thrust` in the ship files is used (`TURNING_THRUST` in `src/ship/ShipTurning.cpp`). **This is the number to change** when ships
+**Its thrusters.** Since [cs23](cs23-thruster-placement.md) the nozzles in the model decide, and this is only for a model without any. 35% of `angular_thrust` in the ship files is used (`TURNING_THRUST` in `src/ship/ShipTurning.cpp`). **This is the number to change** when ships
 should turn faster or slower. It was chosen so that a small loaded ship needs 6 to 8 seconds.
 
 **Its crew.** The flight computer never asks for more than this:
@@ -54,7 +54,7 @@ Sources: [NASA-STD-3001 Vol. 2 Rev. A](https://standards.nasa.gov/sites/default/
 | Flying by hand | The same code and the same limits |
 | Autopilot, long flights | It turns around for braking as early as the ship needs. Before, it was always 1 second at normal speed |
 | Docking and landing | Not changed. It waits until the ship points the right way |
-| Missiles | **Not changed.** Nobody sits in them |
+| Missiles | **Not changed** here. Since [cs23](cs23-thruster-placement.md) they have a real shape, weight and fuel |
 | The copilot's order to escape | Not changed. It flies to the nearest station with the autopilot |
 | Collisions | A hit turns a ship by its real shape |
 | Saved games | No new data. The shape comes from the model when a game loads |
