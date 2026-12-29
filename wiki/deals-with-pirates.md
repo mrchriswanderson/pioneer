@@ -17,7 +17,7 @@ metadata:
 A band that thinks well of you makes deals. The game checks that both sides keep them.
 
 **How to make one:** fly to the area of the band and open **What they think of you** in the AI copilot window. A deal that the band would make has a button there. You
-see the terms before you say yes. An AI copilot can also propose a deal, but it always asks you first.
+see the terms before you say yes. An AI copilot can also propose a deal, but it asks you first, unless you have set **AI asks about** to **Nothing: full autonomy**.
 
 ## The three deals
 

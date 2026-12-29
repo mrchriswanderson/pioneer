@@ -3,8 +3,8 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/verify-fork.sh
-# Version: 1.18.0
-# Changed: 2026-12-29 09:30:00 AM PST
+# Version: 1.19.0
+# Changed: 2026-12-29 12:19:58 PM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   Is this fork still in order? Run it before every hand-off and during every upstream merge.
@@ -174,6 +174,7 @@ check_guards() {
   g "cs17 no head tracking without a setting" 1 'if (port > 0) m_headtrackingManager->Connect' src/ship/ShipViewController.cpp
   g "cs17 off by default, and in the config file" 1 'map\["HeadtrackingPort"\] = "0"' src/GameConfig.cpp
   g "cs17 marker in ShipViewController.cpp" 1 'FORK: cs17' src/ship/ShipViewController.cpp
+  g "cs36 adverts for lost cargo tell their price and what is illegal" 3 'FORK: cs36' data/modules/Scoop/Scoop.lua
   g "cs32 a saved game knows the shot into the ground" 1 'case CMD_SHOOTGROUND: return new AICmdShootGround' src/ShipAICmd.cpp
   g "cs32 the command has its name" 1 '"CMD_SHOOTGROUND"' src/enum_table.cpp
   g "cs32 the ship takes the order" 1 'void Ship::AIShootGround' src/Ship-AI.cpp
@@ -256,4 +257,5 @@ echo "Total: $FAILS FAIL, $WARNS WARN"
 # 2026-12-28 - 1.16.0: Guards for cs25.
 # 2026-12-29 - 1.17.0: Guards for cs27.
 # 2026-12-29 - 1.18.0: Guards for cs32.
+# 2026-12-29 - 1.19.0: Guard for cs36.
 #-------------------------------------------------------------------------------------/

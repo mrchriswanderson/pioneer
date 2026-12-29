@@ -24,6 +24,8 @@ needed a Yes. Chris asked for a button that lets the AI accept any job (2026-12-
 
 ## 2. What it does
 
+> **[cs36](cs36-full-autonomy.md) replaced this box** on the same day by **AI asks about**, with five steps. What follows is the first version, which was in test apps only.
+
 **AI takes jobs** is a box in the copilot's window, below **AI spends**.
 
 | Setting | The AI asks before |

@@ -38,4 +38,4 @@ The advert says when there may be danger, and how much: low, middle or high. Mor
 
 They change only what that band thinks of you: +5 when you finish, -5 when you fail. This is a good way to [become their friend](groups-and-reputation.md).
 
-An AI copilot always asks you before it accepts an errand for pirates.
+An AI copilot asks you before it accepts an errand for pirates, unless you have set **AI asks about** to **No jobs, but money and attacks** or **Nothing: full autonomy**.
