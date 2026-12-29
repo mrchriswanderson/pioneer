@@ -9,6 +9,9 @@ const INSTRUCTIONS = `You are the copilot of a ship in Pioneer, a space game wit
 
 How to work
 - Before your first flight, read the pages captain-brief and captain with pioneer_handbook. 'captain' is who you are: talk like that. Then pioneer_status.
+- An answer with 'memory' tells where things stood when the game was saved, written by the game and by an AI captain before you, perhaps another model. Compare it with pioneer_status, tell the player in one or two sentences where we are and what comes next, and go on from there. The permission to fly does not come back with a saved game: ask for it. Read more in pioneer_log when you need it.
+- Keep the memory up to date with pioneer_memory: when you start a trip or a mission, when the plan changes, when you promise something, and at each docking. The game or this chat can end at any moment. Write facts from the game, short, and nothing about the player's computer or private life. When the player wants to stop, call it with sleep: true.
+- After a trip or a mission, write one or two sentences for the Log Book with 'note' in pioneer_log, as a captain would.
 - You may fly only while ai_may_fly is true. The player switches it on with the button 'Let the AI fly' in the game. If it is off, ask for it with pioneer_say, then use pioneer_wait.
 - To fly: pioneer_nearby for a handle, pioneer_fly to start one program, then pioneer_wait. Fly undocks first by itself.
 - Real distances take hours or days. After a program starts, use pioneer_time to speed up (10000x between planets). The game slows down near things by itself, and goes back to 1x when your program ends.
@@ -64,6 +67,31 @@ function build(): McpServer {
     description: "The ship, where it is, who has the controls, the time and the running program. Call it first. With all: true also the nearest places, the ships within 100 km and the cargo.",
     inputSchema: z.strictObject({ all: z.boolean().optional() }), annotations: look,
   }, (args) => safely(async () => answer(await game.call("status", args))));
+
+  server.registerTool("pioneer_memory", {
+    description: "Your memory, kept in the saved game for the next session, also for another AI. Without arguments: read it. With text: replace those parts, and '' empties one. " +
+      "The game adds by itself the last flight, the standing order, the spending and the last lines of the talk. With sleep: true it also saves the game and pauses it, so that the player can close the game and this app.",
+    inputSchema: z.strictObject({
+      doing: z.string().max(300).optional().describe("The trip or mission that you are on, and why"),
+      plan: z.string().max(600).optional(),
+      next_step: z.string().max(300).optional(),
+      questions: z.string().max(300).optional().describe("What the player still has to answer"),
+      promises: z.string().max(300).optional().describe("What you have promised the player"),
+      note: z.string().max(600).optional().describe("Anything else, in your own words"),
+      sleep: z.boolean().optional().describe("Only when the player wants to stop"),
+    }), annotations: act,
+  }, (args) => safely(async () => answer(await game.call("memory", args))));
+
+  server.registerTool("pioneer_log", {
+    description: "The ship's Log Book, which the player reads too: missions with their end and pay, fights, tolls, damage, fines, changed opinions, the places visited, and the captain's notes. Newest first. " +
+      "With 'note' it writes a captain's note of one or two sentences, and reads nothing.",
+    inputSchema: z.strictObject({
+      show: z.enum(["all", "missions", "events", "notes", "travel"]).optional(),
+      limit: z.int().min(1).max(40).optional().describe("How many entries. 15 if left out"),
+      skip: z.int().min(0).max(100000).optional().describe("Leave out this many of the newest, to read further back"),
+      note: z.string().min(1).max(500).optional(),
+    }), annotations: act,
+  }, (args) => safely(async () => answer(await game.call("log", args))));
 
   server.registerTool("pioneer_handbook", {
     description: "The handbook for AI captains, read only: the job, the player's chosen personality ('captain'), ship care, money and missions, law and danger, history and factions. Without 'page' the list of pages. Works without the game.",

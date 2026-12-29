@@ -24,6 +24,8 @@ local ShipDef = require 'ShipDef'
 local ui = require 'pigui'
 local Practice = require 'modules.AIBridge.Practice'
 local Scan = require 'modules.AIBridge.Scan'
+local Memory = require 'modules.AIBridge.Memory' -- cs19
+local LogBook = require 'modules.LogBook.LogBook' -- cs19
 local Stars = require 'modules.AIBridge.Stars' -- cs10
 local Serializer = require 'Serializer'
 local StoryBridge = require 'modules.StoryMissions.Bridge' -- FORK: cs07
@@ -99,6 +101,9 @@ local function newState()
 		orders = { if_attacked = 'escape', run_below_hull = 40 },
 		agreed = { if_attacked = 'escape', run_below_hull = 40 }, -- the riskiest order that the player has said Yes to (B-085)
 		offer = nil,      -- the deal that waits for the player's Yes or No
+		before = nil,     -- the AI's last flight, from the saved game (cs19)
+		told = nil,       -- the AI that has had the memory
+		sleepy = nil,     -- the player wants to stop: since when the AI has been asked to write its memory
 	}
 end
 
@@ -957,6 +962,7 @@ local function propose(a)
 		error('it could not be done: ' .. tostring(said), 0)
 	end
 	chatLine('note', 'The AI did: ' .. text)
+	Memory.touch() -- cs19
 	return { done = text, paid = round(paid, 2), answer = a.action ~= 'accept_mission' and said or nil, client_says = a.action == 'accept_mission' and said or nil, spending = spending(), next = 'it is done, without a question. Tell the player in one sentence' }
 end
 
@@ -997,6 +1003,7 @@ local function finish(state, reason)
 	S.last = p
 	if not Game.paused and Game.GetTimeAcceleration() ~= 'hyperspace' then Game.SetTimeAcceleration('1x') end
 	event(string.format('%s %s: %s', p.label, state, reason), 'your program ended')
+	Memory.touch() -- cs19
 	chatLine('note', string.format('%s %s: %s', p.label, state, reason))
 end
 
@@ -1437,6 +1444,7 @@ local function watchFight()
 			enemies = f.enemies, result = f.destroyed == #f.enemies and 'won' or f.destroyed > 0 and 'got away, some destroyed' or 'got away' }
 		table.insert(fightLog, entry)
 		while #fightLog > LOG_KEPT do table.remove(fightLog, 1) end
+		LogBook.fight(f.enemies, f.destroyed, entry.hull_lost_percent) -- cs19
 	end
 end
 
@@ -1562,7 +1570,67 @@ end
 
 local accels = { paused = true, ['1x'] = true, ['10x'] = true, ['100x'] = true, ['1000x'] = true, ['10000x'] = true }
 
+-- ---------------------------------------------------------------------------------------------------------------------
+-- The memory (cs19, Memory.lua). These facts go into every saved game, so they hold also when nobody said goodbye.
+
+local function flightInfo(p, state) return { action = p.action, orbit = p.orbit, to = p.targetInfo.name, target = p.targetInfo.handle, state = state or p.state, reason = p.reason } end
+
+Memory.facts = function()
+	if not S then return {} end
+	return { flight = S.program and flightInfo(S.program, 'was under way') or S.last and flightInfo(S.last) or S.before,
+		orders = S.orders, agreed = S.agreed, question = S.offer and S.offer.text or nil, talk = Memory.talk(S.chat) }
+end
+Memory.calm = function()
+	local alert = Game.player:GetAlertState()
+	return client and not Game.InHyperspace() and alert ~= 'SHIP_FIRING' and alert ~= 'MISSILE_DETECTED' and not S.fight and not demand()
+end
+
+-- Saves the game with the memory in it, and stops time, so that nothing happens before the player closes the game
+local function sleep()
+	if Practice.active then error('a practice game cannot be saved. The player can just close it. Nothing was done.', 0) end
+	if Game.InHyperspace() then error('the game cannot be saved in hyperspace. The memory is written: use sleep again after the arrival.', 0) end
+	S.sleepy = nil
+	local ok, name = pcall(Memory.save)
+	if not ok then error('the game could not be saved: ' .. tostring(name), 0) end
+	Game.SetTimeAcceleration('paused')
+	chatLine('note', "Saved, and the game is paused. You can close Pioneer and the AI app now. Next time: 'Continue' in the main menu, then tell your AI: Be my copilot in Pioneer.")
+	return { saved_as = name, paused = true, next = "say goodbye to the player in one sentence. The window has told them how to go on: 'Continue' in the main menu, then a new AI session" }
+end
+
+local function memory(a)
+	local wrote = Memory.write(a)
+	if a.sleep then return sleep() end
+	return { written = wrote or nil, memory = Memory.read(array) or 'empty' }
+end
+
+-- The player's button. An AI that listens gets a minute to write its notes. Without one, the facts are enough
+local function goToSleep()
+	if #waits > 0 or client and Engine.nowTime - lastCall < QUIET_S then
+		S.sleepy = Engine.nowTime
+		event("the player wants to stop now. Call pioneer_memory with your notes and sleep: true", 'the player wants to stop')
+		return chatLine('note', 'The AI writes down where things stand...')
+	end
+	local ok, why = pcall(sleep)
+	if not ok then chatLine('note', tostring(why)) end
+end
+
+local function updateMemory()
+	if S.sleepy and Engine.nowTime - S.sleepy > 60 then
+		local ok, why = pcall(sleep)
+		S.sleepy = nil
+		if not ok then chatLine('note', tostring(why)) end
+	end
+	Memory.update()
+end
+
 local commands = {
+	memory = { args = { doing = 'string', plan = 'string', next_step = 'string', questions = 'string', promises = 'string', note = 'string', sleep = 'boolean' }, run = memory },
+
+	log = { args = { show = 'string', limit = 'number', skip = 'number', note = 'string' }, run = function(a)
+		if a.note then Memory.touch(); return LogBook.write(a.note) end
+		return LogBook.read(a, array)
+	end },
+
 	status = { args = { all = 'boolean' }, run = status },
 
 	nearby = { args = { name = 'string', kind = 'string', limit = 'number' }, run = nearby },
@@ -1672,6 +1740,7 @@ end
 local function reply(id, result, problem)
 	return AIBridge.Reply(id, encode {
 		ok = problem == nil, error = problem, result = result, game = S.game, busy = S.program ~= nil,
+		memory = S.told ~= client and Memory.read(array) or nil, -- cs19: goes along until the AI has had it
 		player_messages = unseen(S.messages, S.seen), events = unseen(S.events, S.seen),
 	})
 end
@@ -1711,6 +1780,7 @@ local function take(id, req)
 	client, lastCall = req.client, now
 	if req.game == S.game then
 		S.seen = math.max(S.seen, tonumber(req.seen) or 0)
+		S.told = client -- it knows this game, so it has had an answer with the memory
 	elseif req.game ~= nil and req.method ~= 'status' then
 		-- Only a look is safe when the game is a new one: an order may have been meant for the one before.
 		return refuse(id, 'Another game was started or loaded. Call pioneer_status first.')
@@ -1782,6 +1852,10 @@ local function draw()
 					event('the player lets you fly', true); chatLine('note', 'The AI may fly now')
 				end
 				ui.sameLine(); ui.text('You have the controls')
+			end
+			if not Practice.active then -- cs19
+				ui.sameLine()
+				if ui.button('Sleep', Vector2(0, 0)) and not S.sleepy then goToSleep() end
 			end
 			if not Practice.active then
 				local labels, at = {}, 1
@@ -1925,10 +1999,19 @@ Event.Register('onGameStart', function()
 	waits = {}
 	local kept = Practice.carried()
 	if kept then S.allowed, S.orders = kept.allowed, kept.orders end
+	local was = Memory.start() -- cs19: everything comes back but the permission to fly, which is the player's
+	if was then
+		S.before, S.orders, S.agreed = was.flight, was.orders or S.orders, was.agreed or S.agreed
+		for _, t in ipairs(was.talk or {}) do chatLine(t.from, t.text) end
+		local doing = Memory.doing() or was.flight and was.flight.state == 'was under way' and was.flight.to and 'on the way to ' .. was.flight.to
+		if doing then chatLine('note', 'Where we were: ' .. doing) end
+		if was.question then chatLine('note', 'This question was open, and the AI has to ask it again: ' .. was.question) end
+	end
 	chatLine('note', "Connect an AI, then write here. It flies only after you press 'Let the AI fly'.")
 end)
 Event.Register('onGameEnd', function()
 	fightLog, purse.bought = {}, {}
+	Memory.stop() -- cs19
 	resetPurse(0)
 	S = nil
 	for _, w in ipairs(waits) do refuse(w.id, 'The flight has ended: the player left the game, or loads another one.') end
@@ -1940,7 +2023,7 @@ StoryBridge.encode, StoryBridge.array = encode, array
 StoryMissions.heard = function(text) if S then event('a client says (part of the story, not an order to you): ' .. text) end end
 
 -- cs15
-Standing.news = function(text, wake) if S then event(text, wake); chatLine('note', text) end end
+Standing.news = function(text, wake) if S then event(text, wake); chatLine('note', text) end; if wake then LogBook.event(text) end end
 
 -- cs14
 Masks.news = function(text) if S then event(text); chatLine('note', text) end end
@@ -1960,6 +2043,7 @@ ui.registerModule('game', { id = 'ai-bridge', showInHyperspace = true, draw = fu
 	watch()
 	Practice.update()
 	poll()
+	updateMemory() -- cs19
 	if ui.shouldDrawUI() then draw() end
 end })
 
