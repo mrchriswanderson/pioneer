@@ -35,7 +35,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-158**.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-159**.
   B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -437,6 +437,21 @@ above: what you build could count for its track (B-140). **Chris has not chosen 
   - **Proposals from Claude:** drones far apart see a ship from several directions, and together work out where it is. Their data arrives late, because light is real in the
     [design](2026-12-29-ship-computer-and-sensors.md) (sec. 3.1). Pirates can find a drone, or shoot it. Many drones together see faint stars better, and a wide array shows
     finer detail, which helps research
+  - **A web of drones that keeps watch** over a space station or another area, and reports problems (Chris, 2026-12-29)
+
+**Communication** (Chris, 2026-12-29: "What type of communication network can we work into the game?"). **No release yet.**
+
+- [ ] **B-158** **A communication network:** something like the internet, and a way to send messages across light years (Chris). Drones and sensor arrays (B-157) could report through it
+  - **Between the stars: mail ships** (Claude's idea, Chris said yes on 2026-12-29). They carry messages, news and prices, so news from far away is old. This keeps the rule that there is
+    no radio between stars and [news travels by ship](2026-12-26-pirates-alliances-and-deception.md) (sec. 3.1)
+  - **Data pods** (Chris, 2026-12-29: "pods of data for ship that move around to carry and transmit"). As Claude reads it: a pod rides on any ship, picks up data in each system that the
+    ship visits, and sends it on when it arrives
+  - **Proposals from Claude, inside a star system:** radio and lasers, at the speed of light, with relays that you can build (B-147)
+  - **A proposal from Claude, for contact without delay:** a rare relic link. One half must be carried there first, and each use spends it
+    ([concept](2026-12-26-sensors-and-ship-computer.md) sec. 5.2 and 5.3)
+  - **Proposals from Claude, for the pods:** a pod can also be a small craft of its own that jumps alone. Carrying one pays a little on trips that you make anyway. What is inside is locked,
+    and pirates can steal it
+  - **To decide (Chris):** what comes first
 
 **What to do with the ore** (2026-12-29). Ideas from Claude, and Chris likes them. The price book (B-151) and orders for ore (B-152) are in r4. **Chris has not chosen a release for these three.**
 Claude's proposal: the first after r4, the other two with the tracks and stations that they need.
@@ -450,6 +465,7 @@ Claude's proposal: the first after r4, the other two with the tracks and station
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | New, with no release yet: B-158, a communication network, with mail ships between the stars and data pods that ships carry. A web of drones that keeps watch is part of B-157 (Chris). |
 | 2026-12-29 | Sensor drones, which form an array that you build, are part of B-157 (Chris). |
 | 2026-12-29 | New, with no release yet: B-157, drones with a computer that you can program (Chris). |
 | 2026-12-29 | B-156, the AI mines asteroids, is new in r3, and r3 waits for it (Chris). Ticked: seen by Claude in test copies. |
