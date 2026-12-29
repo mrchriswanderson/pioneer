@@ -34,7 +34,8 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-120**.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-133**.
+  B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
 - **A bug gets a number here too**, and its text starts with **Bug:**. How bugs are handled, and who decides what: [README.md](README.md) sec. 3.
@@ -356,10 +357,20 @@ Wanted, or only an idea. The label at the end says whose.
 - [ ] **B-115** **Bug, from the original Pioneer:** six more questions and orders of the game's scripts lack the check for an open flight that B-109 added, such as
   `Game.GetDateTime()`. Found by reading the code, not by a crash ([cs21](change-sets/cs21-game-log.md) sec. 3) (Claude)
 
+**Age and long journeys** (Chris, 2026-12-29). Today nobody in the game has an age. Time changes only a crew member's skills: they can grow, never
+shrink, and the game checks that once a week, on payday.
+
+- [ ] **B-130** **People have an age**, the crew and the player too (Chris)
+- [ ] **B-131** **A hibernation unit for long-distance travel** (Chris). Each person then has two clocks: **calendar time**, which always runs, and
+  **awake time**, which is how much that person has aged. Someone who slept through a long trip is younger than their date of birth says
+- [ ] **B-132** **The world changes with calendar time:** new technology appears over the years, so a long sleep has a price. Chris: "I think real time
+  will matter, and so different technology will be added." This is Claude's reading of it, and Chris has not confirmed it yet
+
 ## History
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | New, no release yet: people have an age (B-130), hibernation for long trips (B-131), and technology that changes over the years (B-132) (Chris). |
 | 2026-12-29 | B-040 to B-043: sockets inside the computer, places for sensors, real light, equal limits for pirates, and program changes in a fight (Chris). |
 | 2026-12-29 | B-040 and B-043: Lua, a chain of parts, decisions first, and a slow first computer (Chris). One joined design for r4. |
 | 2026-12-29 | B-118, autosave from the start, and B-119, a save every 5 minutes in flight, in r3 (Chris). Ticked: seen by Claude in test copies. |
