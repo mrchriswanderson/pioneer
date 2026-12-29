@@ -3,7 +3,7 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/verify-fork.sh
-# Version: 1.14.0
+# Version: 1.15.0
 # Changed: 2026-12-28 09:51:20 PM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
@@ -184,6 +184,7 @@ check_guards() {
   g "cs19 the page shows missions and events" 6 'FORK: cs19' data/pigui/modules/info-view/06-flightlog.lua
   g "cs19 the new game window skips them" 1 "entryType == 'LogBook.Entry'" data/pigui/modules/new-game-window/flight-log.lua
   g "cs19 Continue takes the newest saved game" 1 'Game.LoadGame(Saves.newest())' data/pigui/views/mainmenu.lua
+  g "cs22 scripts can charge shields" 1 '"SetShieldsPercent", l_ship_set_shields_percent' src/lua/LuaShip.cpp
   g "cs23 a ship turns by its nozzles" 1 'turning.UseNozzles(' src/Ship.cpp
   g "cs23 turning uses fuel" 1 'double Propulsion::GetTurnFuelUse' src/ship/Propulsion.cpp
   g "cs23 a missile gets its shape" 1 'void Missile::InitPhysics' src/Missile.cpp
@@ -240,4 +241,5 @@ echo "Total: $FAILS FAIL, $WARNS WARN"
 # 2026-12-28 - 1.12.0: Guard for cs24.
 # 2026-12-28 - 1.13.0: Guards for cs23.
 # 2026-12-28 - 1.14.0: Guards for cs21.
+# 2026-12-28 - 1.15.0: Guard for cs22.
 #-------------------------------------------------------------------------------------/

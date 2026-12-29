@@ -155,6 +155,21 @@ static int l_ship_set_hull_percent(lua_State *l)
 	return 0;
 }
 
+/* Method: SetShieldsPercent
+ *
+ * FORK: cs22 -- CustomCodeDoc/change-sets/cs22-fight-tuning.md
+ *
+ * Charges the shields of the ship to the given percentage. A new ship has empty ones. Does nothing for a ship without shields.
+ *
+ * > ship:SetShieldsPercent(percent)
+ */
+static int l_ship_set_shields_percent(lua_State *l)
+{
+	Ship *s = LuaObject<Ship>::CheckFromLua(1);
+	s->SetPercentShields(float(luaL_checknumber(l, 2)));
+	return 0;
+}
+
 /*
  * Method: SetFuelPercent
  *
@@ -1513,6 +1528,7 @@ void LuaObject<Ship>::RegisterClass()
 		{ "GetThrusterState", l_ship_get_thruster_state },
 		{ "GetThrusterAcceleration", l_ship_get_thruster_acceleration },
 		{ "GetTurnTime", l_ship_get_turn_time }, // FORK: cs16
+		{ "SetShieldsPercent", l_ship_set_shields_percent }, // FORK: cs22
 		{ "GetOrbit", l_ship_get_orbit },
 
 		{ "IsDocked", l_ship_is_docked },

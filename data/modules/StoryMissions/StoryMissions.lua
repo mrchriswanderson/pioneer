@@ -19,6 +19,7 @@ local Lang = require 'Lang'
 local Mission = require 'Mission'
 local MissionUtils = require 'modules.MissionUtils'
 local Passengers = require 'Passengers'
+local CombatPilots = require 'modules.CombatPilots.CombatPilots'
 local PirateTypes = require 'modules.PirateTypes.PirateTypes'
 local PlayerState = require 'PlayerState'
 local Serializer = require 'Serializer'
@@ -43,12 +44,14 @@ local REPUTATION = 0.5
 local KEEP_ENDINGS = 12
 
 -- FORK: cs11 -- dangerous errands. The words come from the file or the AI, all of this from the game.
--- 'of': how many of 100 dangerous errands are like this. 'pirate': how often one really waits. 'threat': the game's own number for a ship
+-- 'of': how many of 100 dangerous errands are like this. 'pirate': how often one really waits. 'threat': the game's own number for a ship.
+-- 'best': no better pilot comes, so that a low danger is a low one (cs22)
 local DANGER = {
-	low = { of = 40, pirate = 0.35, threat = { 10, 18 }, pay = 1.5, extra = 100, tons = 1 },
-	middle = { of = 35, pirate = 0.6, threat = { 18, 28 }, pay = 2, extra = 250, tons = 2 },
-	high = { of = 25, pirate = 0.85, threat = { 28, 45 }, pay = 3, extra = 500, tons = 4 },
+	low = { of = 40, pirate = 0.35, threat = { 10, 18 }, best = 'regular', pay = 1.5, extra = 100, tons = 1 },
+	middle = { of = 35, pirate = 0.6, threat = { 15, 23 }, pay = 2, extra = 250, tons = 2 },
+	high = { of = 25, pirate = 0.85, threat = { 24, 40 }, pay = 3, extra = 500, tons = 4 },
 }
+M.DANGER = DANGER -- cs22: for measure-fights.sh
 local LONG_LEG = 1e9           -- a dangerous errand has a leg of at least this, so that there is open space for the pirate
 local FROM_START = { 3e6, 2e7 } -- the pirate comes this far from the station where the leg begins
 local STATION_NEAR = 1e5       -- and never this near a station
@@ -531,6 +534,9 @@ local function ambushes()
 				-- One that only wants to shoot must come near at once: from 20 km a ship under full thrust leaves it behind without a shot
 				local kind = a.kind or a.toll and 'toll' or 'shoot' -- 'toll' is from r2
 				local pirate = ShipBuilder.MakeShipNear(P, MissionUtils.ShipTemplates.GenericPirate, a.threat, START_KM[kind][1], START_KM[kind][2])
+				CombatPilots.ready(pirate)
+				local best = m.danger and DANGER[m.danger].best
+				if best then CombatPilots.atMost(pirate, best) end
 				if m.band then pirate:setprop('band', Standing.rival(m.band)) end
 				if Standing.passes(Standing.of(pirate)) then -- FORK: cs18: a deal with their band holds here too
 					Standing.greet(pirate, true)

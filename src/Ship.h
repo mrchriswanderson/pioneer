@@ -235,6 +235,7 @@ public:
 	float GetPercentShields() const;
 	float GetPercentHull() const;
 	void SetPercentHull(float);
+	void SetPercentShields(float); // FORK: cs22 -- CustomCodeDoc/change-sets/cs22-fight-tuning.md
 
 	void EnterSystem();
 

@@ -113,6 +113,10 @@ function Ship:SetHullPercent(percent) end
 ---@return number
 function Ship:GetShieldsPercent() end
 
+-- FORK: cs22. Charge the shields to the given percentage. A new ship has empty ones
+---@param percent number
+function Ship:SetShieldsPercent(percent) end
+
 -- Sets the thruster fuel tank of the ship to the given percentage of its maximum.
 ---@param percent number
 function Ship:SetFuelPercent(percent) end

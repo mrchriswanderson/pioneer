@@ -40,7 +40,7 @@ falls by 40, and it falls by 5 with every other band except their rivals. A stra
 
 ## 3. Mutual help
 
-**They come:** when a ship hits yours, one to three of theirs arrive 15 to 25 km away and attack it. This happens at most once a day: always in their own area, in
+**They come:** when a ship hits yours, one to three of theirs arrive 5 to 8 km away and attack it. They are veterans, and a raider that they hit turns on them ([cs22](cs22-fight-tuning.md)). This happens at most once a day: always in their own area, in
 half of the star systems elsewhere, and never in the area of their rivals. A helper leaves below 40% hull, and all leave when no attacker is near. They do not help against the police.
 
 **They call:** in their area, after four of ten arrivals, 5 to 20 minutes later and away from stations. One of theirs is chased by a rival, 70 to 95 km away. Come nearer than
