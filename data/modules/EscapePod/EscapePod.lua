@@ -277,8 +277,8 @@ local function lines()
 	end
 	local now = l.CALLING
 	if S.stage == 'coming' then now = S.rescuerName and say('COMING', { ship = S.rescuerName }) or l.GROUND
-	elseif S.to then now = say('FAR', { system = S.to })
-	elseif S.full then now = l.NO_ROOM end
+	elseif S.full then now = l.NO_ROOM
+	elseif S.to then now = say('FAR', { system = S.to }) end
 	return { say('LOST', { ship = S.name }), now }
 end
 
