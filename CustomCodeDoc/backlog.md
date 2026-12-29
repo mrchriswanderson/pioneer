@@ -36,7 +36,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-177**.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-178**.
   B-167 and B-171 are kept for r3.1: the AI sees what the radar screen shows, and Find my ship.
   B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
@@ -301,6 +301,8 @@ can think and react in real time, and can take the controls at any moment. What 
   Proposal: [catalog](2026-12-29-sensor-parts.md) sec. 2.3. r4 is Claude's proposal too
 - [ ] **B-174** **Things that float in space:** debris of fights and lost cargo first, with the ping scanner (Chris, 2026-12-29). How often you meet one depends on the distance you travel, and there are more where more ships are. They damage
   the ship if you fly into them, and the AI warns first. Then wrecks, then comets, with no release yet. The rule for the distance is a proposal from Claude: [catalog](2026-12-29-sensor-parts.md) sec. 9
+- [ ] **B-177** **Bug:** traders never drop cargo when they are attacked, although the game means them to. `data/modules/TradeShips/Events.lua:261` does not tell `Ship:Jettison` how much to drop and how long it lasts, so
+  nothing happens. Read in the code, not run. It is needed for the lost cargo of B-174
 - [ ] **B-170** **Cloaking in levels** (Chris, 2026-12-29), and others who see us with their own sensors and arrays (B-042). Claude proposes four: quiet running (r4), a coating (r4.1), an active cloak (r5, decided by Chris), and
   a relic cloak found by research (no release yet). None hides you from everything, and an array is the answer to a cloak. Proposal: [catalog](2026-12-29-sensor-parts.md) sec. 6
 - [ ] **B-112** **Different types of engines** (Chris asked on 2026-12-28: "Do we want to have different engine type? Let us talk about it and maybe that
@@ -545,6 +547,7 @@ Claude's proposal: the first after r4, the other two with the tracks and station
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | New in r4: B-177, a bug: traders never drop cargo when they are attacked. |
 | 2026-12-29 | B-174, things that float in space, goes to r4 with debris and lost cargo first (Chris). New, with no release yet: B-176, fines for dumping (Chris). |
 | 2026-12-29 | B-159, creatures and traces of other life, goes to r5. B-172: the sleeping grandfather, 50 light years of public maps, and the first finds. New, with no release yet: B-175, places between the stars (Chris). |
 | 2026-12-29 | Decided (Chris): honest ships say where they are, the active cloak comes in r5, every mark of a ping is real, and whose arrays you can link into (B-162, B-168 to B-170). New, with no release yet: B-173, a power limit for the ship, and B-174, things that float in space. |
