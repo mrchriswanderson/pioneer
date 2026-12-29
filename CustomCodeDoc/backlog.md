@@ -432,6 +432,11 @@ above: what you build could count for its track (B-140). **Chris has not chosen 
 - [ ] **B-157** **Drones with a computer that you can program** (Chris). As Claude reads it: a drone is a small craft without a crew. It carries a small ship computer of its own (B-043),
   and the AI or the player writes its programs, as for the ship (B-040). So it comes after the ship computer of r4. Possible jobs, from Claude: mining (B-150), scouting, guarding
   the ship, and work on satellites and stations (B-147, B-148). **To check first:** can a drone fly its program while the player's ship is far away, and does a saved game keep it?
+  - **Sensor drones** (Chris, 2026-12-29: "for getting information from a sensor array we build"). Several drones, each with a sensor, form one array that the player builds. It goes with
+    the sensors of r4 (B-041), satellites (B-147) and research (B-137)
+  - **Proposals from Claude:** drones far apart see a ship from several directions, and together work out where it is. Their data arrives late, because light is real in the
+    [design](2026-12-29-ship-computer-and-sensors.md) (sec. 3.1). Pirates can find a drone, or shoot it. Many drones together see faint stars better, and a wide array shows
+    finer detail, which helps research
 
 **What to do with the ore** (2026-12-29). Ideas from Claude, and Chris likes them. The price book (B-151) and orders for ore (B-152) are in r4. **Chris has not chosen a release for these three.**
 Claude's proposal: the first after r4, the other two with the tracks and stations that they need.
@@ -445,6 +450,7 @@ Claude's proposal: the first after r4, the other two with the tracks and station
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | Sensor drones, which form an array that you build, are part of B-157 (Chris). |
 | 2026-12-29 | New, with no release yet: B-157, drones with a computer that you can program (Chris). |
 | 2026-12-29 | B-156, the AI mines asteroids, is new in r3, and r3 waits for it (Chris). Ticked: seen by Claude in test copies. |
 | 2026-12-29 | Where mined ore goes: a price book (B-151) and orders for ore (B-152) in r4. No release yet: refining on board, which takes fuel (B-153), regular customers (B-154), and metal for your own station (B-155) (Chris). |
