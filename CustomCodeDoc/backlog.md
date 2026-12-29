@@ -348,6 +348,9 @@ copilot (Chris, 2026-12-26). How it works is not designed yet. The first step wa
   Old age (B-133) is still being discussed
 - [ ] **B-137** **Research:** explore, learn and find out, and get others to research too. "This game might be more about that then just time and fighting and missions" (Chris,
   2026-12-29). Decided: the AI offers explanations and the player chooses and tests one, and discoveries and labs set the speed. The rest is a proposal ([draft](2026-12-29-technology-tree.md) sec. 10)
+- [ ] **B-172** **The map shows what somebody has found, not everything** (Chris, 2026-12-29). You find planets with your sensors, different people have different maps, and you find "maps and other items"
+  that help you travel. The settled worlds around Sol are on every map, and everything farther out must be found. You name only what is on nobody's map: names that a civilization gave stay (Chris).
+  It belongs to research (B-137). The details are a proposal: [draft](2026-12-29-map-discovery.md)
 
 ### 4.4 Release r6: AI captains
 
@@ -438,14 +441,6 @@ Wanted, or only an idea. The label at the end says whose.
 - [ ] **B-136** **Ten mixed ideas for the technology tree**, after Chris asked to look at Kerbal mods, X4 and other games. Two are picked: B-138 and B-139. Others are, for example: take a part from a
   wreck, and parts that wear out ([draft](2026-12-29-technology-tree.md) sec. 8). Each gets a number of its own when Chris picks it
 
-**A map that you discover** (Chris, 2026-12-29: "Do we want to build out a system about map views and discovery of planets and systems"). It belongs to research (B-137). **No release yet.**
-
-- [ ] **B-172** **The map shows what somebody has found, not everything.** You find planets with your sensors, and different people have different maps (Chris). You also find "maps and other items" that
-  help you travel (Chris). A [draft design](2026-12-29-map-discovery.md), nothing decided
-  - **Proposals from Claude:** settled systems have public maps, and lonely stars show only their large planets. Maps are bought, traded, stolen, old or false. Finds are, for example, a ship's log, half
-    a map, a fuel cache, and a key for one long jump
-  - **To decide (Chris):** how much is hidden at the start, the release of the first part (Claude proposes r5), and whether finders may name things
-
 **Four tracks, and captains with careers** (Chris, 2026-12-29). Missions and events build up the universe in science, military, trade and religion or mysticism, and other captains
 fly missions too. The details, the order and the releases named in the [draft](2026-12-29-tracks-and-captains.md) are Claude's proposal, and **still to be decided**.
 
@@ -531,6 +526,7 @@ Claude's proposal: the first after r4, the other two with the tracks and station
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | B-172, the map that you discover, goes to r5. Decided too: what is hidden at the start, and who names things (Chris). |
 | 2026-12-29 | New, with no release yet: B-172, a map that you discover, and finds that help you travel (Chris). A first [design](2026-12-29-map-discovery.md) is a draft. |
 | 2026-12-29 | New release r4.1: drones and connected sensor arrays, B-162. New in r4: B-168, sensor parts, upgrade modules, and a radar screen that shows only what they pick up (Chris). Also new: B-169, a ping scanner, and B-170, cloaking in levels (Chris). |
 | 2026-12-29 | New in r3: B-165, what the AI asks about, in five steps (Chris), and the bug B-166. Ticked: seen by Claude in a test copy, not yet flown with a real AI. |
