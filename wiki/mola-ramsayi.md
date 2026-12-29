@@ -55,3 +55,17 @@ metadata:
 ### Description
 
 ### Role
+
+## Thrusters and turning
+
+> **Coming in r3 of our fork.** In r2 the place of the thrusters does not count yet. How it works: [Thrusters](thrusters.md).
+
+Time to turn around, by 180 degrees, calculated from the thrusters in the model:
+
+| Ship | Load | Weight | Pitch | Yaw | Roll | Fuel for a turn |
+|---|---|---|---|---|---|---|
+| Mola Ramsayi | empty | 191 t | 6.0 s | 6.0 s | 6.0 s | 357 kg |
+| Mola Ramsayi | full | 1,063 t | 6.0 s | 6.0 s | 6.1 s | 1,985 kg |
+
+The model marks 81 nozzles. The tank holds 480 t.
+With a full hold, the thrusters are the limit for yaw and roll. For the rest it is what the crew can stand.

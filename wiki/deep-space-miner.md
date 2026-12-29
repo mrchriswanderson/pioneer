@@ -61,3 +61,17 @@ With time, the early versions of the shielding devices were replaced by more adv
 ## Other uses
 
 Because of its size, the DeepSpaceMiner is capable of carrying huge masses and a lot of equipment. Therefore the first production line was especially built for mining activities. Today they are used as huge freighters, often stand-alone. Modified versions are used as homes, hotels and VIP transports.
+
+## Thrusters and turning
+
+> **Coming in r3 of our fork.** In r2 the place of the thrusters does not count yet. How it works: [Thrusters](thrusters.md).
+
+Time to turn around, by 180 degrees, calculated from the thrusters in the model:
+
+| Ship | Load | Weight | Pitch | Yaw | Roll | Fuel for a turn |
+|---|---|---|---|---|---|---|
+| Deep Space Miner | empty | 493 t | 12.6 s | 15.7 s | 11.8 s | 572 kg |
+| Deep Space Miner | full | 5,358 t | 41.6 s | 51.7 s | 38.8 s | 1,886 kg |
+
+The model marks 44 nozzles. The tank holds 1,850 t.
+With a full hold, the thrusters are the limit for pitch, yaw and roll. An empty ship can be limited by what the crew can stand.

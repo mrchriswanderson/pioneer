@@ -61,3 +61,17 @@ Initial uptake of the Venturestar was not as high as expected, so after a few mo
 The advertising campaign was stepped up to market the Venturestar as a military grade civilian freighter which set it apart from all the other similar ships which were marketed as "Luxury" freighters.
 
 These small changes, as superficial as they were, pushed the Venturestar from obscurity to being a ship that can be found throughout the known galaxy.
+
+## Thrusters and turning
+
+> **Coming in r3 of our fork.** In r2 the place of the thrusters does not count yet. How it works: [Thrusters](thrusters.md).
+
+Time to turn around, by 180 degrees, calculated from the thrusters in the model:
+
+| Ship | Load | Weight | Pitch | Yaw | Roll | Fuel for a turn |
+|---|---|---|---|---|---|---|
+| Venturestar | empty | 313 t | 12.3 s | 9.4 s | 14.8 s | 602 kg |
+| Venturestar | full | 1,879 t | 30.2 s | 23.0 s | 36.4 s | 1,476 kg |
+
+The model marks 88 nozzles. The tank holds 740 t.
+With a full hold, the thrusters are the limit for pitch, yaw and roll. An empty ship can be limited by what the crew can stand.

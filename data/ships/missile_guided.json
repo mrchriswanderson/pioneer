@@ -1,8 +1,11 @@
 {
    "tag" : "missile",
-   "angular_thrust" : 20000.0,
+   "angular_thrust" : 2000.0,
+   "fuel_tank_mass" : 0.4,
+   "effective_exhaust_velocity" : 60000.0,
+   "engine_gimbal" : 8.0,
    "forward_thrust" : 200000.0,
-   "reverse_thrust" : 100000.0,
+   "reverse_thrust" : 0.1,
    "hull_mass" : 1,
    "model" : "missile",
    "name" : "MISSILE_GUIDED",

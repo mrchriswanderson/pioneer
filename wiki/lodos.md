@@ -83,3 +83,17 @@ The ship is relatively new, but there has been improvements to the design.
 Although the original design did not really put any emphasis on it, the newer versions of Lodos has really comfortable and mostly soundproof crew compartments. This is seen as a huge improvement compared to the original internal design; which was cramped up and full of equipment, more like those of 20th century submarines or an old classic Russian Soyuz TMA.
 
 The cockpit has been redesigned, and panels have been rearranged to provide more space for larger displays. The cockpit panel layout now closely resembles an ancient BOEING/Airbus airliner.
+
+## Thrusters and turning
+
+> **Coming in r3 of our fork.** In r2 the place of the thrusters does not count yet. How it works: [Thrusters](thrusters.md).
+
+Time to turn around, by 180 degrees, calculated from the thrusters in the model:
+
+| Ship | Load | Weight | Pitch | Yaw | Roll | Fuel for a turn |
+|---|---|---|---|---|---|---|
+| Lodos | empty | 787 t | 8.6 s | 8.6 s | 8.6 s | 1,296 kg |
+| Lodos | full | 5,318 t | 19.2 s | 12.1 s | 12.9 s | 8,755 kg |
+
+The model marks 36 nozzles. The tank holds 2,190 t.
+With a full hold, the thrusters are the limit for pitch, yaw and roll. An empty ship can be limited by what the crew can stand.

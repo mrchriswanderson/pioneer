@@ -27,6 +27,7 @@ reviews code and design. **What this is not:** our own documents. Those are in `
 - **License:** [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), as the wiki states for its content. The
   full text is in [licenses/CC-BY-SA-3.0.txt](../licenses/CC-BY-SA-3.0.txt). Keep this license on these files and on
   anything adapted from them.
+- **Added by our fork:** the page [Thrusters](thrusters.md), and the section "Thrusters and turning" on each ship page.
 - **Credit:** the contributors of the Pioneer wiki. Each page's history is behind its `source` link.
 - **Copied on** 2026-12-25: 228 pages, with redirects followed.
 - **Changed from the original:** converted to Markdown, front matter added, links between pages made relative, and the
@@ -121,6 +122,7 @@ reviews code and design. **What this is not:** our own documents. Those are in `
 | [Sinonatrix](sinonatrix.md) | 2022 |  | Sinonatrix is an older OPLI Barnard courier model which shares some parts and structural elements with the... |
 | [Skipjack](skipjack.md) | 2021 |  |  |
 | [Storeria](storeria.md) | 2021 |  | Storeria is a medium freighter manufactured OPLI-Barnard Inc. Not intended for atmospheric reentry, and... |
+| [Thrusters](thrusters.md) | 2026 | our own page | How ships and missiles push and turn, what it costs in fuel, and how to place thrusters on a model. Coming in r3 |
 | [Varada](varada.md) | 2021 |  | A small but fast one seater shuttle which is widely used as short range courier. It has a very small cargo... |
 | [Vatakara](vatakara.md) | 2021 |  | Vatakara is the mainline mid-to-long range medium cargo freighter vessel from Mandarava-Csepel Shipworks,... |
 | [Venturestar](venturestar.md) | 2024 |  | Once the initial rush of manufacturing the AC33 had tailed off, Albr Corp saw the opportunity to make more... |

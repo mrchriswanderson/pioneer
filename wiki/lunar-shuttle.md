@@ -61,3 +61,17 @@ Over the time the exterior stayed the same while the interior changed a bit. New
 ## Other uses
 
 The Sol Federation used some LunarShuttles as light, comfortable, two-manned escort and patrol ship.
+
+## Thrusters and turning
+
+> **Coming in r3 of our fork.** In r2 the place of the thrusters does not count yet. How it works: [Thrusters](thrusters.md).
+
+Time to turn around, by 180 degrees, calculated from the thrusters in the model:
+
+| Ship | Load | Weight | Pitch | Yaw | Roll | Fuel for a turn |
+|---|---|---|---|---|---|---|
+| Lunar Shuttle | empty | 18 t | 6.0 s | 5.7 s | 5.7 s | 10 kg |
+| Lunar Shuttle | full | 47 t | 7.8 s | 5.7 s | 6.7 s | 26 kg |
+
+The model marks 33 nozzles. The tank holds 26 t.
+With a full hold, the thrusters are the limit for pitch and roll. For the rest it is what the crew can stand.

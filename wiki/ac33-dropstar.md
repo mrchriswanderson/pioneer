@@ -76,3 +76,17 @@ Many small shipyards have started buying up older Dropstar's that the Federal Na
 ## Other uses
 
 The Federation Navy has been known to fit hyperdrives, extended fuel tanks and multi-missile tubes to the AC33, turning them into quite a formidable long range "missile boat".
+
+## Thrusters and turning
+
+> **Coming in r3 of our fork.** In r2 the place of the thrusters does not count yet. How it works: [Thrusters](thrusters.md).
+
+Time to turn around, by 180 degrees, calculated from the thrusters in the model:
+
+| Ship | Load | Weight | Pitch | Yaw | Roll | Fuel for a turn |
+|---|---|---|---|---|---|---|
+| AC-33 Dropstar | empty | 385 t | 27.3 s | 20.4 s | 31.5 s | 364 kg |
+| AC-33 Dropstar | full | 1,411 t | 52.3 s | 39.0 s | 60.4 s | 697 kg |
+
+The model marks 88 nozzles. The tank holds 740 t.
+With a full hold, the thrusters are the limit for pitch, yaw and roll. An empty ship can be limited by what the crew can stand.

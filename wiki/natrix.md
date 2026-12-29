@@ -57,3 +57,17 @@ The Natrix is a small multi-role craft manufactured by OPLI-Barnard Inc. As a ch
 ## Role
 
 It's a decent multi-role craft fit for mid-rang cargo and courier tasks, but it shines more in low-range and interplanetary context. It needs some remodeling of the crew space to be sufficiently roomy and comfortable for a mid-range flight. As with it's smaller counterpart Amphiesma, it's quite popular among companies on a budget. It's similarly popular among smugglers and alike.
+
+## Thrusters and turning
+
+> **Coming in r3 of our fork.** In r2 the place of the thrusters does not count yet. How it works: [Thrusters](thrusters.md).
+
+Time to turn around, by 180 degrees, calculated from the thrusters in the model:
+
+| Ship | Load | Weight | Pitch | Yaw | Roll | Fuel for a turn |
+|---|---|---|---|---|---|---|
+| Natrix | empty | 129 t | 6.5 s | 6.5 s | 6.5 s | 124 kg |
+| Natrix | full | 433 t | 8.6 s | 7.7 s | 6.7 s | 417 kg |
+
+The model marks 56 nozzles. The tank holds 200 t.
+With a full hold, the thrusters are the limit for pitch, yaw and roll. An empty ship can be limited by what the crew can stand.
