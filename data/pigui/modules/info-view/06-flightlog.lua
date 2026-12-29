@@ -16,12 +16,13 @@ local icons = ui.theme.icons
 local gray = Color(145, 145, 145)
 
 local l = Lang.GetResource("ui-core")
+local logbook = Lang.GetResource("module-logbook") -- FORK: cs19 -- CustomCodeDoc/change-sets/cs19-log-book.md
 
 local iconSize = ui.rescaleUI(Vector2(28, 28))
 
 local earliestFirst = true
 local exportHtml = true
-local includedSet = { System = true, Custom = true, Station = true }
+local includedSet = { System = true, Custom = true, Station = true, Mission = true, Event = true } -- FORK: cs19 Mission, Event
 
 local function writeLogEntry( entry, formatter, write_header )
 	if write_header then
@@ -162,7 +163,9 @@ local function displayFilterOptions()
 	local c
 	local flight_log = true;
 
-	c,includedSet.Custom = ui.checkbox(l.LOG_CUSTOM, includedSet.Custom)
+	c,includedSet.Custom = ui.checkbox(logbook.NOTES, includedSet.Custom) -- FORK: cs19
+	c,includedSet.Mission = ui.checkbox(logbook.MISSIONS, includedSet.Mission) -- FORK: cs19
+	c,includedSet.Event = ui.checkbox(logbook.EVENTS, includedSet.Event) -- FORK: cs19
 	c,includedSet.Station = ui.checkbox(l.LOG_STATION, includedSet.Station)
 	c,includedSet.System = ui.checkbox(l.LOG_SYSTEM, includedSet.System)
 	ui.separator()
@@ -210,7 +213,7 @@ end
 
 InfoView:registerView({
 	id = "captainsLog",
-	name = l.FLIGHT_LOG,
+	name = logbook.TITLE, -- FORK: cs19
 	icon = ui.theme.icons.bookmark,
 	showView = true,
 	draw = drawScreen,

@@ -279,7 +279,10 @@ void LuaSerializer::unpickle_json(lua_State *l, const Json &value)
 				for (size_t i = 0; i < inner.size(); i += 2) {
 					unpickle_json(l, inner[i + 0]);
 					unpickle_json(l, inner[i + 1]);
-					lua_rawset(l, -3);
+					if (lua_isnil(l, -2)) // FORK: cs19 -- CustomCodeDoc/change-sets/cs19-log-book.md. The key was a ship that is gone: without this the game cannot be loaded
+						lua_pop(l, 2);
+					else
+						lua_rawset(l, -3);
 				}
 
 				LUA_DEBUG_CHECK(l, 1);

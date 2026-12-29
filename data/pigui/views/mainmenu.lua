@@ -8,6 +8,7 @@ local MusicPlayer = require 'modules.MusicPlayer'
 local Lang = require 'Lang'
 local Vector2 = _G.Vector2
 local NewGameWindow = require("pigui.modules.new-game-window.class")
+local Saves = require 'modules.LogBook.Saves' -- FORK: cs19
 
 local lui = Lang.GetResource("ui-core")
 local qlc = Lang.GetResource("quitconfirmation-core")
@@ -100,15 +101,13 @@ local function quitGame()
 end
 
 local function continueGame()
-	if Game.CanLoadGame('_exit') and ( Engine.GetAutosaveEnabled() or not Game.CanLoadGame('_quicksave') ) then
-		Game.LoadGame("_exit")
-	else
-		Game.LoadGame('_quicksave')
-	end
+	-- FORK: cs19 -- CustomCodeDoc/change-sets/cs19-log-book.md
+	-- After a crash '_exit' is an old one, so this takes the newest of all that the game saved by itself, and of the quicksave
+	Game.LoadGame(Saves.newest())
 end
 
 local function canContinue()
-	return Game.CanLoadGame('_exit') or Game.CanLoadGame('_quicksave')
+	return Game.CanLoadGame('_exit') or Game.CanLoadGame('_quicksave') or Game.CanLoadGame('_autosave1') or Game.CanLoadGame('_copilot1') -- FORK: cs19
 end
 
 local hasMusicList = false -- required false at init, see showMainMenu() for usage
