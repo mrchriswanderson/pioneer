@@ -154,6 +154,11 @@ program after it depends on how fast a ship turns.
 - [ ] **B-093** **Ships turn like real ships** (Chris, 2026-12-28): the turning follows from each ship's real length and weight, and stays within what a
   crew can survive. A small ship then turns around in roughly 6 to 8 seconds, and a big freighter much more slowly. The numbers are a first version
   for Chris to judge. It is built on a branch of its own, and goes into `master` after r2 is published
+  - **Fights are a main goal of it** (Chris, 2026-12-28: "the physics need to be part of the fighter and fighting design"). The fight autopilot turns
+    with the same code as the travel autopilot, but it does not think about turning: it points at its target and dodges at random. It has to aim and
+    hit with the new turning, and then use it: get behind a heavy ship, and keep its distance from a nimble one
+  - **To tune again after it:** the chance of winning (B-072), which counts guns, hull, shields, size and skill, but not turning; the practice fights
+    (B-061) and pilots' skill (B-075); and the mask, the pirate types and the alliances (B-077 to B-079), which were balanced on the old turning
 
 **The ship computer**
 
