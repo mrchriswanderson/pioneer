@@ -21,8 +21,8 @@ copilot that talks with the player and flies the ship.
 | [r1](https://github.com/mrchriswanderson/pioneer/releases/tag/r1) | The Mac game with the AI copilot: it flew to Los Angeles and docked | Published 2026-12-26. B-014 is still open |
 | [r2](https://github.com/mrchriswanderson/pioneer/releases/tag/r2) | The copilot at the station: prices, missions, jobs by prompt. Then combat, and jumps to other stars | Published 2026-12-28. Codex is untested (B-014) |
 | [r2.1](https://github.com/mrchriswanderson/pioneer/releases/tag/r2.1) | r2 with three bugs fixed: B-096, B-106, B-107 | Published 2026-12-28 |
-| **r3** | Fly and fight for real: ships that turn like real ships, pirates, friends and deception, new missions, a Log Book, mining | Next, sec. 4.1 |
-| **r3.1** | A small release: an escape pod, everyone's age, and a distress call | Being built now, sec. 4.1.1 |
+| [r3](https://github.com/mrchriswanderson/pioneer/releases/tag/r3) | Fly and fight for real: ships that turn like real ships, pirates, friends and deception, new missions, a Log Book, mining, and an AI that changes ship parts | Published 2026-12-29. Still open: B-111, B-161, sec. 4.1 |
+| **r3.1** | A small release: an escape pod, everyone's age, and a distress call | Next, being built now, sec. 4.1.1 |
 | **r4** | The ship computer, its programs and its sensors | Planned, sec. 4.2 |
 | **r4.1** | A small release: drones and connected sensor arrays (Chris, 2026-12-29) | Planned, sec. 4.2.1 |
 | **r5** | Living stories: people, bounty hunters, smugglers | Planned, may change. Sec. 4.3 |
@@ -573,6 +573,7 @@ Claude's proposal: the first after r4, the other two with the tracks and station
 | 2026-12-29 | B-172, the map that you discover, goes to r5. Decided too: what is hidden at the start, and who names things (Chris). |
 | 2026-12-29 | New, with no release yet: B-172, a map that you discover, and finds that help you travel (Chris). A first [design](2026-12-29-map-discovery.md) is a draft. |
 | 2026-12-29 | New release r4.1: drones and connected sensor arrays, B-162. New in r4: B-168, sensor parts, upgrade modules, and a radar screen that shows only what they pick up (Chris). Also new: B-169, a ping scanner, and B-170, cloaking in levels (Chris). |
+| 2026-12-29 | r3 is published (Chris). r3.1 is next. |
 | 2026-12-29 | New in r3: B-180, the AI changes the parts of the ship (Chris). |
 | 2026-12-29 | New in r3: B-165, what the AI asks about, in five steps (Chris), and the bug B-166. Ticked: seen by Claude in a test copy, not yet flown with a real AI. |
 | 2026-12-29 | New in r3: B-164, the text size of the AI copilot window (Chris). Ticked: seen by Claude in a test copy. |
