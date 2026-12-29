@@ -34,6 +34,7 @@ the `CustomCode*` folders, `wiki/` and `business-brain/`. **What this is not:** 
 | Know what an AI needs access to in the game, area by area | [ai-agent-options.md](ai-agent-options.md) |
 | Compare our copilot with KSP AI Bridge, its model | [ksp-ai-bridge-features.md](ksp-ai-bridge-features.md) |
 | Read the design for r4: the ship computer, its sensors and programs in Lua. A draft, partly decided | [2026-12-29-ship-computer-and-sensors.md](2026-12-29-ship-computer-and-sensors.md) |
+| Read the catalog of sensors and upgrade modules for r4, the ping scanner, cloaking, and what the radar screen shows. A draft, partly decided | [2026-12-29-sensor-parts.md](2026-12-29-sensor-parts.md) |
 | Read the physics of sensors, the list of sensors and relic matter. A draft, not decided | [2026-12-26-sensors-and-ship-computer.md](2026-12-26-sensors-and-ship-computer.md) |
 | Read the older design of the ship computer. Replaced | [2026-12-26-ship-computer-design.md](2026-12-26-ship-computer-design.md) |
 | Read the design for pirates, alliances and faking a scan. The releases are decided, the details are a draft | [2026-12-26-pirates-alliances-and-deception.md](2026-12-26-pirates-alliances-and-deception.md) |
@@ -95,6 +96,7 @@ steps marked **(operator)** in [upstream-merge-and-review.md](upstream-merge-and
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | The catalog of sensor parts joins the index. |
 | 2026-12-29 | The draft of the relic stories joins the index. |
 | 2026-12-29 | The draft for four tracks and NPC captains joins the index. |
 | 2026-12-29 | The draft of the technology tree joins the index. |

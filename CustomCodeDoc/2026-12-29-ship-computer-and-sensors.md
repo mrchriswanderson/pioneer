@@ -1,8 +1,8 @@
 ---
 name: 2026-12-29-ship-computer-and-sensors
-description: The one draft design for r4 -- sensors, ports, CPU and memory as a chain, programs in Lua shut in a closed room, the program library, the manual for AI agents, the order of work, and a sensor array of drones for the time after r4. Read it before any work on B-040, B-041, B-042, B-043, B-145, B-150 or B-162.
+description: The one draft design for r4 -- sensors, ports, CPU and memory as a chain, programs in Lua shut in a closed room, the program library, the manual for AI agents, the order of work, and a sensor array of drones for the time after r4. Read it before any work on B-040, B-041, B-042, B-043, B-145, B-150 or B-162. The catalog of sensors to buy is in 2026-12-29-sensor-parts.
 metadata:
-  status: draft -- the main choices are made (Chris, 2026-12-29); part of relic matter and the sensor array (sec. 11) are open
+  status: draft -- the main choices are made (Chris, 2026-12-29); part of relic matter and one question about the sensor array (sec. 11) are open
   owner: Chris
   written: 2026-12-29
 ---
@@ -10,7 +10,8 @@ metadata:
 # The ship computer and its sensors
 
 **What this is.** The design for r4 of the [backlog](backlog.md): B-040, B-041, B-042, B-043, B-145 and B-150 in one document, and a first design for the sensor array after it (B-162, sec. 11). It replaces the
-[design of 2026-12-26](2026-12-26-ship-computer-design.md). The [sensor concept](2026-12-26-sensors-and-ship-computer.md), "the concept" here, stays the place
+[design of 2026-12-26](2026-12-26-ship-computer-design.md). The parts to buy and the radar screen are in the
+[catalog of sensor parts](2026-12-29-sensor-parts.md). The [sensor concept](2026-12-26-sensors-and-ship-computer.md), "the concept" here, stays the place
 for physics, the list of sensors and relic matter. **What this is not:** code. Everything marked **(Proposed)** is Claude's and can change.
 
 > **In one sentence:** the AI writes a short Lua program, and how fast the ship reacts depends on a chain: the sensor looks, a port reads, the CPU
@@ -30,8 +31,9 @@ for physics, the list of sensors and relic matter. **What this is not:** code. E
 | **Can the AI change a program in a fight?** | Yes. The old one keeps running until the new one is ready (sec. 5.3) |
 | **Is a program lost with the ship?** | No. A library on the player's Mac keeps every program, outside the saved game (sec. 5.4) |
 | **Can a program mine?** | Yes. It chooses the piece and when to stop, and the autopilot aims and catches (sec. 5.5) |
-| **Can drones look for the ship?** | Yes, after r4: a few drones form a sensor array and report by radio. It warns early, but its news is too old to aim with (sec. 11) |
-| **What is still open?** | Two of the relic devices, which can wait, and three questions about the array (sec. 10) |
+| **What does the radar screen show?** | From r4 on, only what the ship's sensors, drones and arrays pick up. The [catalog](2026-12-29-sensor-parts.md) has the parts |
+| **Can drones look for the ship?** | Yes, in r4.1: a few drones form a sensor array and report by radio. It warns early, but its news is too old to aim with (sec. 11) |
+| **What is still open?** | Two of the relic devices, which can wait, and which arrays of others you can use (sec. 10). Four more questions are in the [catalog](2026-12-29-sensor-parts.md), sec. 8 |
 
 ## 1. What is decided
 
@@ -51,6 +53,9 @@ Chris, 2026-12-29:
 | **May the AI change the program in a fight without asking?** | Yes, within limits that the player agrees to before the flight (sec. 5.3) |
 | **Do programs outlive the ship and the game?** | Yes, in a program library: a folder on the player's Mac, outside the saved game (sec. 5.4) |
 | **Do programs mine too?** | Yes, because the AI has to work with it (sec. 5.5) |
+| **What does the radar screen show from r4 on?** | Only what the ship's sensors, drones and arrays pick up, the same for the player and the AI |
+| **When do drones and connected sensor arrays come?** | In r4.1, a small release right after r4 (sec. 11) |
+| **Can others find and shoot a drone?** | Yes |
 
 ### 1.1 The core principle: who thinks, and who reacts
 
@@ -171,7 +176,8 @@ brings slots for its missiles (`provides_slots` in `data/libs/EquipSet.lua:596`)
 | **Fast radar** | 0.5 s | sensor, size 1 |
 | **Combat radar** | 0.25 s | sensor, size 1 |
 
-- **All radars are size 1**, because 22 of 27 ships have no larger sensor slot. A larger sensor sees farther or sharper, and is not quicker.
+- **These three radars are size 1**, because 22 of 27 ships have no larger sensor slot. A larger sensor sees farther or sharper, and is not quicker. All sensors, their ranges, prices and upgrade modules are in the
+  [catalog](2026-12-29-sensor-parts.md).
 - **Each further sensor sends its own readings through the same port.** So more sensors need a better port.
 - **Mark 4 shows only in a crowd.** With three ships and a short program, it gains 0.05 s over Mark 3. It is for clever programs, and later for learning modules.
 - **These numbers are game balance, not physics.** Any phone is faster. The first test flights will change them.
@@ -513,14 +519,16 @@ The concept stays valid for the track (sec. 3 there), the sensors (sec. 4) and r
 | --- | --- | --- |
 | **1. The first piece to play** | The first computer, with today's radar and the whole chain. The closed room, **Careful fighter**, the small window. Only in practice fights | Chris starts a practice fight, the program fights and runs by itself, and the window says why and how late |
 | **2. AI programs** | The manual, `pioneer_computer`, saving a game, changing a program in flight, the library, mining, the fixes for Lua. Then also outside practice, and programs from others | An AI changes the program during a fight, the old one flies until then, and the ship fights differently. In a new game, the AI loads that program from the library. A program fills the hold with ore and stops |
-| **3. Parts to buy** | Marks 2 to 4 and the two faster radars | The slowest step is replaced, and the window shows the gain. The same program wins more often, over about 60 fights on each side |
-| **4. Equal limits** | The autopilot of all ships aims at tracks with age and error | A pirate loses a ship that flies behind a moon |
+| **3. Parts to buy** | Marks 2 to 4, the two faster radars and their first modules | The slowest step is replaced, and the window shows the gain. The same program wins more often, over about 60 fights on each side |
+| **4. Equal limits** | The autopilot of all ships aims at tracks with age and error. The radar screen, the marks in space and the map show tracks only | A pirate loses a ship that flies behind a moon |
 | **5. A second kind of sensor** | Infrared tracker and radar warning receiver, radar on, off and one pulse | A ship with its radar off surprises one that has its radar on |
 
 **Step 1 is small on purpose:** no shop, no AI, no saving. It answers the most important question first: does a reaction of 1.8 s feel right?
 
+**Being seen and hiding:** others see your ship by the same rules, a scanner can send one ping, and cloaks come in four levels (Chris, 2026-12-29). See the [catalog](2026-12-29-sensor-parts.md), sec. 2.3 and 6.
+
 **After r4:** steering, thrusters and guns by program. That needs new C++, because no script can turn a ship or fire its guns today. Then learning modules (B-044) and the relic devices.
-The sensor array (sec. 11) comes right after r4, if Chris agrees.
+The sensor array (sec. 11) comes right after r4, in r4.1.
 
 **Not known yet:**
 
@@ -531,7 +539,8 @@ The sensor array (sec. 11) comes right after r4, if Chris agrees.
 
 ## 10. To decide
 
-Chris decided questions 1 to 4 and 6 on 2026-12-29, all as recommended, and a part of question 5. The rest of question 5 can wait until the end of r4. Questions 7 to 9 are about the sensor array (sec. 11):
+Chris decided questions 1 to 4 and 6 on 2026-12-29, all as recommended, and a part of question 5. The rest of question 5 can wait until the end of r4. Questions 7 to 9 are about the sensor array (sec. 11), and Chris
+decided them on the same day, as recommended. Question 10 is new:
 
 | # | Question | Options | Recommended | Decision |
 | --- | --- | --- | --- | --- |
@@ -541,16 +550,17 @@ Chris decided questions 1 to 4 and 6 on 2026-12-29, all as recommended, and a pa
 | 4 | **Do pirates get the same limits?** | A. Yes. B. No, only ships with programs | A | **A** |
 | 5 | **Is relic matter our sub-quantum technology?** Rare, spent by use, found by exploring | A. Yes. B. It can be bought like other equipment. C. Another idea | A | **The relic link: yes** (Chris, 2026-12-29, B-158). **Open:** the relic lens and the relic core |
 | 6 | **May the AI change the program in a fight without asking?** | A. Yes, inside the limits agreed before. B. It asks each time | A | **A** |
-| 7 | **What does the radar screen show far away?** Today: every ship up to 1,000,000 km, exact and at once | A. Only ships that your own sensors or your array know. B. Everything, as today | A. With B, an array is worth little | **Open** |
-| 8 | **When does the array come?** | A. In r4.1, a small release right after r4. B. In r5, with the living stories. C. Together with satellites and your own station | A | **Open** |
-| 9 | **Can a drone be lost?** | A. Yes, others can hear it, find it and shoot it. B. No, it is safe | A. It makes the place of a drone matter | **Open** |
+| 7 | **What does the radar screen show far away?** Today: every ship up to 1,000,000 km, exact and at once | A. Only ships that your own sensors or your array know. B. Everything, as today | A. With B, an array is worth little | **A**, from r4 on |
+| 8 | **When does the array come?** | A. In r4.1, a small release right after r4. B. In r5, with the living stories. C. Together with satellites and your own station | A | **A**, "Drones and connected sensor arrays" |
+| 9 | **Can a drone be lost?** | A. Yes, others can hear it, find it and shoot it. B. No, it is safe | A. It makes the place of a drone matter | **A** |
+| 10 | **Whose arrays can you link into?** (sec. 11.7) | A. Your own, a station's for a fee, and a friendly band's by a deal. B. Your own and a station's. C. Only your own | A. Friends and fees make arrays useful before you own one | **Open** |
 
 Questions 2 to 5 were the concept's questions 1 to 4.
 
 ## 11. After r4: a sensor array that helps the ship computer
 
 Chris, 2026-12-29: radio inside one star system comes first after the ship computer, with relays and watch drones, and "let us think about a sensor array that can help ship computers." This section is that
-thought. Everything in it is **(Proposed)** unless it names Chris.
+thought. **Decided by Chris on the same day:** it comes in r4.1, others can find and shoot a drone, and the radar screen shows only what sensors and arrays pick up. The rest is **(Proposed)** unless it names Chris.
 
 > **In one sentence:** you leave a few drones in space, they look for other ships and send what they see by radio, and your ship's program reads it as old news from far away.
 
@@ -617,7 +627,7 @@ The array has a list of its own. **It is not mixed into `tracks`**, or a program
 | --- | --- |
 | **`port.array`** | How many ships of the array to read. 0 if the program says nothing, so older programs work as before |
 | **`array`**, a list, nearest first | `id`, `kind`, `bearing`, `distance`, `closing`, `hostile`, `error`, `age`: 8 words each on the port, like a track |
-| **`link`** | `age` of the last report, and `members`, how many drones are in it: 2 words. Both are `nil` without an array |
+| **`link`** | `age` of the last report, `members`, how many drones are in it, and `state` and `expected` (sec. 11.8): 4 words. All are `nil` without an array |
 
 - **All places are given as seen from your ship, for now.** The game moves the last known place on in a straight line. `error` contains the blur, and it grows with the age.
 - **`hostile` is mostly `nil`, not known.** Infrared sees a burning engine, not a name. It is true or false only if your own sensors knew this ship before, and the array has not lost it since.
@@ -676,10 +686,11 @@ does not help. More drones, better places and a relay do.
 | **It can be shot** | A drone has no shield and no gun. You see only that its reports stop |
 | **It is work to build** | Money, room in the hold, and the flights to put it in place |
 | **One array in each star system** | With at most 10 ships in its list, the most dangerous first: those that come closer the fastest |
-| **The same for others** | Pirates who own a hideout may have an array too, with the same limits (Chris decided equal limits, sec. 8). Not in the first version |
+| **The same for others** | "If other ships have better sensors and arrays then they can see us" (Chris, 2026-12-29). Stations and bands have arrays too, with the same limits, and they see you in their area. They come with step 4 (sec. 11.6) |
 
 **One thing must change in the game, or nobody needs an array.** Today's radar screen shows every ship up to 1,000,000 km away, at its true place and without delay (`data/pigui/modules/radar.lua:20` and `:275`). The ship's own
-list ends at 100 km (`src/Sensors.cpp`). Sec. 10, question 7, asks for the screen to show only what your sensors or your array know. Planets and stations would stay, because they are on the map.
+list ends at 100 km (`src/Sensors.cpp`). Chris decided on 2026-12-29 that from r4 on the screen shows only what your sensors, your drones and your array know. Planets and stations stay, because they are on the map. Three more places show
+ships today, and the [catalog](2026-12-29-sensor-parts.md) (sec. 5.1) names them.
 
 ### 11.5 What the game can do today
 
@@ -702,7 +713,7 @@ picked up. This solves both problems, costs almost nothing, and is saved with th
 
 ### 11.6 When, and in which order
 
-**Release: r4.1 (Proposed),** a small release right after r4, as r3.1 follows r3. It cannot be in r4 itself, because it needs steps 4 and 5 of r4: tracks with age and error, and the infrared tracker. It also builds the first piece of the
+**Release: r4.1 (Chris, 2026-12-29),** a small release right after r4, as r3.1 follows r3. It cannot be in r4 itself, because it needs steps 4 and 5 of r4: tracks with age and error, and the infrared tracker. It also builds the first piece of the
 communication network (B-158), so mail and news between the stars can use it later.
 
 | Step | Build | Done when |
@@ -710,14 +721,66 @@ communication network (B-158), so mail and news between the stars can use it lat
 | **1. One watch drone** | Buy it, put it down, pick it up. Its reports come by radio with the real delay | It warns of a ship behind a planet, by direction only, and the window shows how old the news is |
 | **2. The array** | Two to four drones, places with their error, the new words, and Quiet watcher | A ship with its radar off knows that somebody comes, and where, before the other one is within 100 km |
 | **3. Relays** | Range, and the way around a planet | An array near a planet reports to a ship on the other side of the star system |
+| **4. Arrays of others** | Stations and bands have arrays that see you. Links to a station's array and a friendly band's (sec. 11.7) | A new player pays a station, and sees a pirate that the ship's own radar cannot see |
 
-**Later, each on its own:** your station as a member (B-148), arrays of pirates, drones with programs of their own (B-157), and science. For science, drones far apart can act like one very large telescope, which helps research (B-137). With
+**Later, each on its own:** your station as a member (B-148), drones with programs of their own (B-157), and science. For science, drones far apart can act like one very large telescope, which helps research (B-137). With
 a relic link (B-158), one drone could report without delay.
+
+### 11.7 Linking your ship into an array
+
+Chris, 2026-12-29: "We should have a sensor array design so we can see ships if the sensor array is working for us to link into." So an array can belong to somebody else, and your ship can use it. The details are **(Proposed)**.
+
+| Whose array | Where | What it asks | What it does not show |
+| --- | --- | --- | --- |
+| **Yours** | Where you put the drones | Nothing | -- |
+| **A station's**, to guide the traffic | Around stations of tech level 7 and more, up to 1,000,000 km from them | 100 credits for 30 days. Free from a standing of 40 with its faction, refused below -10 | Police and military ships. It says that it leaves some out |
+| **A band's**, "shared eyes" | In the area of a band that has one | A deal, like those of [cs18](change-sets/cs18-alliances.md): a standing of 40, for 90 days | Its own ships, unless you have the deal of mutual help |
+
+**How it goes:**
+
+1. **You arrive.** Your ship hears which arrays are there: yours by itself, a station's because it says so, a band's only with the deal.
+2. **You or the AI ask to link.** The fee is shown first, and it counts as spending for the AI's rules. The request and the answer travel at the speed of light, so far away it takes minutes.
+3. **You receive a key, and from then on you only listen.** The ship can go silent.
+4. **Your own array and one other can be linked at the same time.** A ship that both see is shown once, with the smaller error. That is how two arrays are connected.
+
+**What a link gives away:** the owner knows that you are here, and where you were when you asked. A ship with a warning receiver hears the request from 10,000 km away. So asking a station for help is a choice, not only a fee. Your own drones ask nothing.
+
+**A link ends** when its time is over, when you leave the star system, or when the owner no longer trusts you: after an attack on one of theirs, at once.
+
+### 11.8 Is it working?
+
+You and the AI see five states. **The game says what is missing, and gives a reason only when your side could know it.**
+
+| State | When | What you notice |
+| --- | --- | --- |
+| **Working** | All members report | Normal age and error |
+| **Weak** | A member is missing, but at least one reports | Larger errors. With only one left, directions without a distance |
+| **Jammed** | Noise on the radio: fewer than half of the reports arrive. Not before a jammer exists in the game | The news gets old, and jumps. The drones know the direction of the noise |
+| **Silent** | Three reports in a row are missing, so at least 30 s | The last picture stays, its circles grow, and it is gone after 2 min |
+| **Not linked** | No array here, no key, or too far away | Nothing |
+
+**The reasons that your side can know:**
+
+- **A planet is in between.** The orbits are known, so the game says when the drone comes back: "silent, back in 14 min".
+- **Somebody was there.** If the last reports of a drone showed a ship coming closer, it says so: "silent for 4 min, a ship was near". That is a hint, not a proof.
+- **Otherwise "silent, reason unknown".** You have to fly there and look.
+
+```text
+ARRAY   Mars watch    WEAK, 2 of 3    news 12 s old
+drone 1   working, hub         drone 3   silent for 4 min, a ship was near
+drone 2   working              4 ships are known only through the array
+```
+
+- **When the state changes,** you get one line, and the AI's wait ends, as with other events. The drones and their states are also on the map of the star system.
+- **A program reads it too.** `link` gets two more words: `state`, one of the five in small letters, and `expected`, how many members there should be. A better Quiet watcher treats `weak` as a warning, because a drone that falls silent may be the first
+  sign of an attack.
+- **How such ships look on the radar screen** is in the [catalog of sensor parts](2026-12-29-sensor-parts.md), sec. 5.2: a hollow mark, in a circle as large as the error, with its age.
 
 ## History
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | Chris decided questions 7 to 9: the radar screen shows only what sensors pick up, arrays come in r4.1, and drones can be shot. New: linking into an array (sec. 11.7), its state (sec. 11.8), and the [catalog of sensor parts](2026-12-29-sensor-parts.md), with a ping scanner and cloaks. |
 | 2026-12-29 | New: a sensor array for the time after r4, sec. 11, after Chris asked for one. A proposal, with questions 7 to 9 in sec. 10. The relic link is decided (Chris). |
 | 2026-12-29 | Sec. 5.5 fits the mining of r3 now (cs32): one shot for each command, and the stops in a script of the game, not in the autopilot. |
 | 2026-12-29 | New: programs mine too, sec. 5.5 (Chris). The words and the example are a proposal. |
