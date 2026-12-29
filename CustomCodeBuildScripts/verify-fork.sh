@@ -3,8 +3,8 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/verify-fork.sh
-# Version: 1.16.0
-# Changed: 2026-12-28 10:42:04 PM PST
+# Version: 1.17.0
+# Changed: 2026-12-29 06:40:28 AM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   Is this fork still in order? Run it before every hand-off and during every upstream merge.
@@ -174,6 +174,8 @@ check_guards() {
   g "cs17 no head tracking without a setting" 1 'if (port > 0) m_headtrackingManager->Connect' src/ship/ShipViewController.cpp
   g "cs17 off by default, and in the config file" 1 'map\["HeadtrackingPort"\] = "0"' src/GameConfig.cpp
   g "cs17 marker in ShipViewController.cpp" 1 'FORK: cs17' src/ship/ShipViewController.cpp
+  g "cs27 autosave is on by default" 1 'map\["EnableAutosave"\] = "1"; // FORK: cs27' src/GameConfig.cpp
+  g "cs27 Continue also finds a save on the way" 1 "Game.CanLoadGame('_timed1')" data/pigui/views/mainmenu.lua
   g "cs21 the previous log is kept" 1 'Log::KeepPreviousLog("output.txt", "output-previous.txt")' src/Pi.cpp
   g "cs21 only the player's changes of frame are logged" 2 'if (IsType(ObjectType::PLAYER)) // FORK: cs21' src/Body.cpp
   g "cs21 no crash without a flight" 1 'LuaPush(l, Pi::game && (Pi::game->IsHyperspace()' src/lua/LuaGame.cpp
@@ -246,4 +248,5 @@ echo "Total: $FAILS FAIL, $WARNS WARN"
 # 2026-12-28 - 1.14.0: Guards for cs21.
 # 2026-12-28 - 1.15.0: Guard for cs22.
 # 2026-12-28 - 1.16.0: Guards for cs25.
+# 2026-12-29 - 1.17.0: Guards for cs27.
 #-------------------------------------------------------------------------------------/

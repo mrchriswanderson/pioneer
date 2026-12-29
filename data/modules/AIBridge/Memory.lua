@@ -87,7 +87,7 @@ function M.save()
 	return name
 end
 
--- In every frame. A crash then costs a few minutes at most. This does not depend on the player's setting for automatic saves, which is off at first:
+-- In every frame. A crash then costs a few minutes at most. This does not depend on the player's setting for automatic saves, which the player can switch off:
 -- it uses two saved games of its own, and only while an AI is on board.
 function M.update()
 	if not changed or Practice.active or Engine.nowTime - savedAt < M.every_s or not M.calm() then return end
