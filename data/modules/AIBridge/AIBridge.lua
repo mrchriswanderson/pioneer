@@ -270,6 +270,9 @@ local SPEND_STEPS = { 0, 250, 1000, 5000, 20000 }
 local purse = { limit = 0, spent = 0, total = 0, bought = {} }
 local STOPS_IN_ALL = 10  -- the limit in all is that of ten stops
 local OPEN_MISSIONS = 5  -- with so many open missions, the player is asked about the next one (B-086)
+-- cs34: may the AI take any mission without a question (B-163)? Only the player sets it, with the box in the window, never the AI.
+-- Money that a client wants first still counts against the spending limit.
+local jobs = { any = false }
 
 local function resetPurse(limit) purse.limit, purse.spent, purse.total = limit, 0, 0 end
 
@@ -321,6 +324,7 @@ local function status(a)
 		pirate_demands = demand(),
 		standing_here = not Practice.active and Standing.here() or nil,
 		may_spend_alone = spending(),
+		may_take_missions_alone = jobs.any and 'any mission' or 'safe and lawful ones, up to ' .. OPEN_MISSIONS .. ' open at a time', -- cs34
 		practice = Practice.status(),
 		waiting_for_players_yes = S.offer and S.offer.text or nil,
 		last_program = programInfo(S.last),
@@ -900,7 +904,7 @@ local HARM = { assassination = 'it is about killing somebody', combat = 'it is a
 -- Why the player has to be asked, or nil
 local function concern(station, a, deal)
 	if not S.allowed then return 'the player has the controls' end
-	if a.action == 'accept_mission' then
+	if a.action == 'accept_mission' and not jobs.any then -- cs34
 		local _, ad = openAdvert(station, a.ad)
 		if HARM[ad.icon] then return HARM[ad.icon] end
 		if ad.danger then return 'a pirate may wait on the way, danger ' .. ad.danger end
@@ -1554,9 +1558,10 @@ local function scan(a)
 	return out
 end
 
-Serializer:Register('AIBridgeFightLog', function() return { fights = fightLog, spend_limit = purse.limit, spent = purse.spent, spent_total = purse.total, bought = purse.bought } end, function(data)
+Serializer:Register('AIBridgeFightLog', function() return { fights = fightLog, spend_limit = purse.limit, spent = purse.spent, spent_total = purse.total, bought = purse.bought, any_job = jobs.any } end, function(data)
 	fightLog = data.fights or {}
 	purse.limit, purse.spent, purse.total, purse.bought = data.spend_limit or 0, data.spent or 0, data.spent_total or 0, data.bought or {}
+	jobs.any = data.any_job == true -- cs34: older saved games do not have it
 end)
 
 -- What is the same before every flight. Returns the ship's state, and the program that it ends
@@ -1947,6 +1952,12 @@ local function draw()
 					ui.text('Spent by itself: ' .. money(purse.total) .. ' of ' .. money(purse.limit * STOPS_IN_ALL)); ui.sameLine()
 					if ui.button('Count anew', Vector2(0, 0)) then resetPurse(purse.limit); event('the player set your spending back to zero') end
 				end
+				ui.text('AI takes jobs'); ui.sameLine() -- cs34
+				local jobsChanged, jobsNow = ui.combo('##aicopilot-jobs', jobs.any and 1 or 0, { 'Ask me about risky ones', 'Any job, even risky or illegal' })
+				if jobsChanged and (jobsNow == 1) ~= jobs.any then
+					jobs.any = jobsNow == 1
+					event('the player changed which missions you may accept without a question: ' .. (jobs.any and 'any mission, also dangerous or illegal ones, and any number' or 'only safe and lawful ones, up to ' .. OPEN_MISSIONS .. ' open at a time'))
+				end
 			end
 			local toll = TollTakers.demand()
 			if toll then
@@ -2099,6 +2110,7 @@ Event.Register('onGameEnd', function()
 	fightLog, purse.bought = {}, {}
 	Memory.stop() -- cs19
 	resetPurse(0)
+	jobs.any = false -- cs34
 	S = nil
 	for _, w in ipairs(waits) do refuse(w.id, 'The flight has ended: the player left the game, or loads another one.') end
 	waits = {}
