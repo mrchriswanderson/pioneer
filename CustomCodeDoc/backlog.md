@@ -36,7 +36,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-173**.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-175**.
   B-167 and B-171 are kept for r3.1: the AI sees what the radar screen shows, and Find my ship.
   B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
@@ -295,10 +295,11 @@ can think and react in real time, and can take the controls at any moment. What 
 - [ ] **B-041** **Sensors as limits:** delay, range and accuracy decide what a program knows, and better sensors improve them. A sensor also shows how visible the player's own ship is to others (Chris)
 - [ ] **B-042** The same sensor limits for the player's ship and the AI ships, pirates too (Claude's idea, decided by Chris on 2026-12-29)
 - [ ] **B-168** **Sensor parts and upgrade modules, and a radar screen that shows only what they pick up** (Chris, 2026-12-29: "We need to create the parts for sensors and the upgrade modules"). The same limits
-  hold for the player and the AI. A proposal with five radars, two silent sensors and five modules: [2026-12-29-sensor-parts.md](2026-12-29-sensor-parts.md). **To decide (Chris):** questions 1 and 2 in sec. 8 there
-- [ ] **B-169** **A ping scanner:** one loud pulse when you want it. It follows nothing, but says that something could be out there (Chris, 2026-12-29). Others hear it from far away (Claude).
+  hold for the player and the AI. A proposal with five radars, two silent sensors and five modules: [2026-12-29-sensor-parts.md](2026-12-29-sensor-parts.md). Decided too (Chris,
+  2026-12-29): traders and police say by radio where they are, pirates stay silent, and a sensor needs no power in r4
+- [ ] **B-169** **A ping scanner:** one loud pulse when you want it. It follows nothing, but says that something could be out there. Every mark is real (Chris, 2026-12-29). Others hear it from far away (Claude).
   Proposal: [catalog](2026-12-29-sensor-parts.md) sec. 2.3. r4 is Claude's proposal too
-- [ ] **B-170** **Cloaking in levels** (Chris, 2026-12-29), and others who see us with their own sensors and arrays (B-042). Claude proposes four: quiet running (r4), a coating (r4.1), an active cloak (r5), and
+- [ ] **B-170** **Cloaking in levels** (Chris, 2026-12-29), and others who see us with their own sensors and arrays (B-042). Claude proposes four: quiet running (r4), a coating (r4.1), an active cloak (r5, decided by Chris), and
   a relic cloak found by research (no release yet). None hides you from everything, and an array is the answer to a cloak. Proposal: [catalog](2026-12-29-sensor-parts.md) sec. 6
 - [ ] **B-112** **Different types of engines** (Chris asked on 2026-12-28: "Do we want to have different engine type? Let us talk about it and maybe that
   is a later release?"). **A proposal by Claude, still to be discussed.** Today all ships have one kind, in grades that only push harder. Three examples:
@@ -328,7 +329,7 @@ A small release right after r4 (Chris, 2026-12-29). It needs the tracks and the 
 - [ ] **B-162** **A sensor array that helps the ship computer** (Chris, 2026-12-29: "let us think about a sensor array that can help ship computers"). Two to four drones look for ships and report by
   radio, at the speed of light. A program reads the reports with their age and error. It gives an early warning, but no aim. Others can find and shoot a drone (Chris). It is the first piece of B-158, with
   drones that have no program of their own yet (B-157). The ship can link into an array, and sees whether it works ([design](2026-12-29-ship-computer-and-sensors.md) sec. 11, a proposal).
-  **To decide (Chris):** whose arrays you can link into, question 10 in sec. 10 there
+  Decided too (Chris): your own array with drones and satellites, a station's for a fee, and a friendly band's by a deal
 
 ### 4.3 Release r5: living stories
 
@@ -463,6 +464,16 @@ above: what you build could count for its track (B-140). **Chris has not chosen 
   play and a saved game would not keep it ([draft](2026-12-29-tracks-and-captains.md) sec. 1.2)
 - [ ] **B-149** **Other things to build in space**, an open idea (Chris). Examples from Claude: probes, telescopes, fuel depots, navigation beacons. Each gets a number of its own when Chris picks it
 
+**Power** (Chris, 2026-12-29). **No release yet.**
+
+- [ ] **B-173** **A power limit for the whole ship:** each part needs power, and not everything can run at once. Not in r4 (Chris, 2026-12-29: "let us put in back log"). It would change every part and ship of the
+  game. Today the shop shows a power draw of 0 for all ([catalog](2026-12-29-sensor-parts.md) sec. 1)
+
+**Things that float in space** (Chris, 2026-12-29). **An idea to talk about, no release yet.**
+
+- [ ] **B-174** **Debris, comets and other loose objects** that fly through space (Chris). A ping finds them, and you find out what they are. Claude's list: debris of fights, lost cargo, wrecks, old satellites,
+  rocks, comets, and visitors from other stars. What the game has today, what it costs, and four points to talk about: [catalog](2026-12-29-sensor-parts.md) sec. 9
+
 **Drones** (Chris, 2026-12-29: "I want to add drones at some point with programming computers"). **No release yet.**
 
 - [ ] **B-157** **Drones with a computer that you can program** (Chris). As Claude reads it: a drone is a small craft without a crew. It carries a small ship computer of its own (B-043),
@@ -528,6 +539,7 @@ Claude's proposal: the first after r4, the other two with the tracks and station
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | Decided (Chris): honest ships say where they are, the active cloak comes in r5, every mark of a ping is real, and whose arrays you can link into (B-162, B-168 to B-170). New, with no release yet: B-173, a power limit for the ship, and B-174, things that float in space. |
 | 2026-12-29 | B-172: the game could start with a map from the player's grandfather (Chris). |
 | 2026-12-29 | B-172, the map that you discover, goes to r5. Decided too: what is hidden at the start, and who names things (Chris). |
 | 2026-12-29 | New, with no release yet: B-172, a map that you discover, and finds that help you travel (Chris). A first [design](2026-12-29-map-discovery.md) is a draft. |

@@ -2,7 +2,7 @@
 name: 2026-12-29-ship-computer-and-sensors
 description: The one draft design for r4 -- sensors, ports, CPU and memory as a chain, programs in Lua shut in a closed room, the program library, the manual for AI agents, the order of work, and a sensor array of drones for the time after r4. Read it before any work on B-040, B-041, B-042, B-043, B-145, B-150 or B-162. The catalog of sensors to buy is in 2026-12-29-sensor-parts.
 metadata:
-  status: draft -- the main choices are made (Chris, 2026-12-29); part of relic matter and one question about the sensor array (sec. 11) are open
+  status: draft -- the main choices are made (Chris, 2026-12-29); only a part of relic matter is open
   owner: Chris
   written: 2026-12-29
 ---
@@ -33,7 +33,7 @@ for physics, the list of sensors and relic matter. **What this is not:** code. E
 | **Can a program mine?** | Yes. It chooses the piece and when to stop, and the autopilot aims and catches (sec. 5.5) |
 | **What does the radar screen show?** | From r4 on, only what the ship's sensors, drones and arrays pick up. The [catalog](2026-12-29-sensor-parts.md) has the parts |
 | **Can drones look for the ship?** | Yes, in r4.1: a few drones form a sensor array and report by radio. It warns early, but its news is too old to aim with (sec. 11) |
-| **What is still open?** | Two of the relic devices, which can wait, and which arrays of others you can use (sec. 10). Four more questions are in the [catalog](2026-12-29-sensor-parts.md), sec. 8 |
+| **What is still open?** | Two of the relic devices, and they can wait (sec. 10) |
 
 ## 1. What is decided
 
@@ -540,7 +540,7 @@ The sensor array (sec. 11) comes right after r4, in r4.1.
 ## 10. To decide
 
 Chris decided questions 1 to 4 and 6 on 2026-12-29, all as recommended, and a part of question 5. The rest of question 5 can wait until the end of r4. Questions 7 to 9 are about the sensor array (sec. 11), and Chris
-decided them on the same day, as recommended. Question 10 is new:
+decided them on the same day, as recommended. Question 10 followed, and is decided too:
 
 | # | Question | Options | Recommended | Decision |
 | --- | --- | --- | --- | --- |
@@ -553,7 +553,7 @@ decided them on the same day, as recommended. Question 10 is new:
 | 7 | **What does the radar screen show far away?** Today: every ship up to 1,000,000 km, exact and at once | A. Only ships that your own sensors or your array know. B. Everything, as today | A. With B, an array is worth little | **A**, from r4 on |
 | 8 | **When does the array come?** | A. In r4.1, a small release right after r4. B. In r5, with the living stories. C. Together with satellites and your own station | A | **A**, "Drones and connected sensor arrays" |
 | 9 | **Can a drone be lost?** | A. Yes, others can hear it, find it and shoot it. B. No, it is safe | A. It makes the place of a drone matter | **A** |
-| 10 | **Whose arrays can you link into?** (sec. 11.7) | A. Your own, a station's for a fee, and a friendly band's by a deal. B. Your own and a station's. C. Only your own | A. Friends and fees make arrays useful before you own one | **Open** |
+| 10 | **Whose arrays can you link into?** (sec. 11.7) | A. Your own, a station's for a fee, and a friendly band's by a deal. B. Your own and a station's. C. Only your own | A. Friends and fees make arrays useful before you own one | **A**, "and also our own drones and satellites" |
 
 Questions 2 to 5 were the concept's questions 1 to 4.
 
@@ -590,7 +590,8 @@ For comparison, today's radar costs 680 credits and the autopilot 1,400.
 - **At most four drones in the first array.** Two give a place. The third and fourth cover what a planet hides, and replace a lost one.
 - **One drone is the hub.** It collects the reports, works out the places, and sends one list. When it is lost, the next drone takes over.
 - **You can pick a drone up again,** and use it elsewhere.
-- **A satellite (B-147) is the same thing with another job.** So the array should be built in a way that satellites can use.
+- **Your satellites belong to the array too** (Chris, 2026-12-29). As Claude reads it: a satellite with a sensor is the same part as a sensor drone, left in an orbit for good, so it can come in r4.1. Satellites with
+  other jobs stay in B-147, and one that you build later joins the array like a drone.
 
 ### 11.2 How exact, and how old
 
@@ -728,7 +729,8 @@ a relic link (B-158), one drone could report without delay.
 
 ### 11.7 Linking your ship into an array
 
-Chris, 2026-12-29: "We should have a sensor array design so we can see ships if the sensor array is working for us to link into." So an array can belong to somebody else, and your ship can use it. The details are **(Proposed)**.
+Chris, 2026-12-29: "We should have a sensor array design so we can see ships if the sensor array is working for us to link into." So an array can belong to somebody else, and your ship can use it. Chris
+decided on the same day: your own, with your drones and satellites, a station's for a fee, and a friendly band's by a deal. The details are **(Proposed)**.
 
 | Whose array | Where | What it asks | What it does not show |
 | --- | --- | --- | --- |
@@ -780,6 +782,7 @@ drone 2   working              4 ships are known only through the array
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | Chris decided question 10: your own array with drones and satellites, a station's for a fee, and a friendly band's by a deal. |
 | 2026-12-29 | Chris decided questions 7 to 9: the radar screen shows only what sensors pick up, arrays come in r4.1, and drones can be shot. New: linking into an array (sec. 11.7), its state (sec. 11.8), and the [catalog of sensor parts](2026-12-29-sensor-parts.md), with a ping scanner and cloaks. |
 | 2026-12-29 | New: a sensor array for the time after r4, sec. 11, after Chris asked for one. A proposal, with questions 7 to 9 in sec. 10. The relic link is decided (Chris). |
 | 2026-12-29 | Sec. 5.5 fits the mining of r3 now (cs32): one shot for each command, and the stops in a script of the game, not in the autopilot. |
