@@ -56,7 +56,7 @@ stay as they were: a toll taker, or a pirate who shoots at once. **The Solar Sys
 | --- | --- |
 | `data/modules/Pirates.lua` | Upstream's. Two hooks: a waiting pirate, and a pirate that is hit |
 | `data/modules/PirateTypes/PirateTypes.lua`, `data/lang/module-piratetypes/en.json` | The types and their words |
-| `data/modules/TollTakers/TollTakers.lua` | Of cs11. `busy()`, so that two parties never demand at once. **`leave()` is a fix:** the game's "enter orbit" ended at once for a ship in orbit, so a pirate that gave up only drifted beside the player. Now it flies away |
+| `data/modules/TollTakers/TollTakers.lua` | Of cs11. `busy()`, so that two parties never demand at once. |
 | `data/modules/AIBridge/AIBridge.lua`, `data/modules/AIBridge/Practice.lua`, `copilot/src/server.ts` | Of cs03. Sec. 4 |
 
 ## 6. Tests
@@ -68,7 +68,7 @@ In hidden test copies, 2026-12-28:
 | Practice, scavenger, hull at 50%, order to fight | It followed, saw a chance of 63%, attacked after 45 s, and ran when its shields were gone |
 | The same with a full hull | Chance 51%. It did not attack, and left when its patience was over (shortened to 10 s for the test). With the limit for "too strong" raised to 70% it left at once |
 | A scavenger that is hit while it follows | It ran, and was 364 km away about a minute later, part of it at 10x time |
-| Practice, raiders, cargo dropped | All three left, result `paid` |
+| Practice, raiders, cargo dropped | All three left, result `paid`. Each was more than 150 km away soon after |
 | Practice, raiders, order to fight | One lost: they fought on. Two of three lost: the last one ran, result `driven off` |
 | One raider sent from 170 km | Another one joined it, and both attacked an unarmed ship. A stronger chance for the pirate means fewer ships |
 | Save and load in the middle of a raid | The raid and the demand went on |

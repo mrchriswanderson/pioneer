@@ -29,6 +29,13 @@ metadata:
 - Raiders come two to four at a time from several sides. They leave when your hold is empty or when half of them are destroyed.
 - Both judge you by what a scan of your ship shows. Two new practice fights show them.
 
+## 2026-12-28 -- A paid pirate really leaves
+
+**Work item:** B-091
+**Status:** `LIVE-VERIFIED`
+
+- [cs11](change-sets/cs11-danger-on-the-way.md): in orbit, a paid toll taker had no order and drifted along beside the ship. Now it flies away.
+
 ## 2026-12-26 -- Pirates who ask first, and dangerous missions
 
 **Work item:** B-089, B-090
