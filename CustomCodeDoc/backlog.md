@@ -24,6 +24,7 @@ copilot that talks with the player and flies the ship.
 | **r3** | Fly and fight for real: ships that turn like real ships, pirates, friends and deception, new missions, a Log Book, mining | Next, sec. 4.1 |
 | **r3.1** | A small release: an escape pod, everyone's age, and a distress call | Being built now, sec. 4.1.1 |
 | **r4** | The ship computer, its programs and its sensors | Planned, sec. 4.2 |
+| **r4.1** | A small release: drones and connected sensor arrays (Chris, 2026-12-29) | Planned, sec. 4.2.1 |
 | **r5** | Living stories: people, bounty hunters, smugglers | Planned, may change. Sec. 4.3 |
 | **r6** | AI captains with ships and a memory of their own | Planned, may change. Sec. 4.4 |
 | **r7** | Any AI on any computer | Planned, may change. Sec. 4.5 |
@@ -35,7 +36,8 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-167**.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-171**.
+  B-167 is kept for r3.1: the AI sees what the radar screen shows.
   B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -292,6 +294,12 @@ can think and react in real time, and can take the controls at any moment. What 
 - [ ] **B-030** **Flight plans:** the AI writes a list of steps, the game checks it and flies it alone, with a safe stop when a step fails
 - [ ] **B-041** **Sensors as limits:** delay, range and accuracy decide what a program knows, and better sensors improve them. A sensor also shows how visible the player's own ship is to others (Chris)
 - [ ] **B-042** The same sensor limits for the player's ship and the AI ships, pirates too (Claude's idea, decided by Chris on 2026-12-29)
+- [ ] **B-168** **Sensor parts and upgrade modules, and a radar screen that shows only what they pick up** (Chris, 2026-12-29: "We need to create the parts for sensors and the upgrade modules"). The same limits
+  hold for the player and the AI. A proposal with five radars, two silent sensors and five modules: [2026-12-29-sensor-parts.md](2026-12-29-sensor-parts.md). **To decide (Chris):** questions 1 and 2 in sec. 8 there
+- [ ] **B-169** **A ping scanner:** one loud pulse when you want it. It follows nothing, but says that something could be out there (Chris, 2026-12-29). Others hear it from far away (Claude).
+  Proposal: [catalog](2026-12-29-sensor-parts.md) sec. 2.3. r4 is Claude's proposal too
+- [ ] **B-170** **Cloaking in levels** (Chris, 2026-12-29), and others who see us with their own sensors and arrays (B-042). Claude proposes four: quiet running (r4), a coating (r4.1), an active cloak (r5), and
+  a relic cloak found by research (no release yet). None hides you from everything, and an array is the answer to a cloak. Proposal: [catalog](2026-12-29-sensor-parts.md) sec. 6
 - [ ] **B-112** **Different types of engines** (Chris asked on 2026-12-28: "Do we want to have different engine type? Let us talk about it and maybe that
   is a later release?"). **A proposal by Claude, still to be discussed.** Today all ships have one kind, in grades that only push harder. Three examples:
   - *Standard hydrogen drive*, today's: a bit of everything
@@ -312,6 +320,15 @@ A program cannot reach files, the network or the rest of the game.
 **Decided on 2026-12-29 (Chris):** programs in Lua; decisions first, steering later; better computers give speed, memory and ports, not better aim; a slow first computer
 in every new game, with one program. CPU, memory and ports sit in sockets inside the computer. The main sensor uses the sensor slot, and small listening sensors use utility slots.
 Light is real, also in fights. Pirates get the same sensor limits. The AI may change the program during a fight, within limits agreed before the flight. The relic link is decided too (B-158). **Still open:** the relic lens and the relic core, in the [design](2026-12-29-ship-computer-and-sensors.md) sec. 10.
+
+#### 4.2.1 Release r4.1: drones and connected sensor arrays
+
+A small release right after r4 (Chris, 2026-12-29). It needs the tracks and the infrared tracker of r4.
+
+- [ ] **B-162** **A sensor array that helps the ship computer** (Chris, 2026-12-29: "let us think about a sensor array that can help ship computers"). Two to four drones look for ships and report by
+  radio, at the speed of light. A program reads the reports with their age and error. It gives an early warning, but no aim. Others can find and shoot a drone (Chris). It is the first piece of B-158, with
+  drones that have no program of their own yet (B-157). The ship can link into an array, and sees whether it works ([design](2026-12-29-ship-computer-and-sensors.md) sec. 11, a proposal).
+  **To decide (Chris):** whose arrays you can link into, question 10 in sec. 10 there
 
 ### 4.3 Release r5: living stories
 
@@ -452,9 +469,6 @@ above: what you build could count for its track (B-140). **Chris has not chosen 
     [design](2026-12-29-ship-computer-and-sensors.md) (sec. 3.1). Pirates can find a drone, or shoot it. Many drones together see faint stars better, and a wide array shows
     finer detail, which helps research
   - **A web of drones that keeps watch** over a space station or another area, and reports problems (Chris, 2026-12-29)
-- [ ] **B-162** **A sensor array that helps the ship computer** (Chris, 2026-12-29: "let us think about a sensor array that can help ship computers"). Two to four drones look for ships and report by
-  radio, at the speed of light. A program reads the reports with their age and error. It gives an early warning, but no aim. It is the first piece of B-158, with drones that have no program of their own yet.
-  A proposal: [design](2026-12-29-ship-computer-and-sensors.md) sec. 11. Claude proposes **r4.1**, right after r4. **To decide (Chris):** questions 7 to 9 in sec. 10 there
 
 **Communication** (Chris, 2026-12-29: "What type of communication network can we work into the game?"). **No release yet.**
 
@@ -509,6 +523,7 @@ Claude's proposal: the first after r4, the other two with the tracks and station
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | New release r4.1: drones and connected sensor arrays, B-162. New in r4: B-168, sensor parts, upgrade modules, and a radar screen that shows only what they pick up (Chris). Also new: B-169, a ping scanner, and B-170, cloaking in levels (Chris). |
 | 2026-12-29 | New in r3: B-165, what the AI asks about, in five steps (Chris), and the bug B-166. Ticked: seen by Claude in a test copy, not yet flown with a real AI. |
 | 2026-12-29 | New in r3: B-164, the text size of the AI copilot window (Chris). Ticked: seen by Claude in a test copy. |
 | 2026-12-29 | New in r3: B-163, the AI may take any job (Chris). Ticked: seen by Claude in a test copy, not yet flown with a real AI. |

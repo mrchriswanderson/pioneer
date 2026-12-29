@@ -1,0 +1,314 @@
+---
+name: 2026-12-29-sensor-parts
+description: The catalog for r4 -- the sensors that a ship can buy, the upgrade modules that go into them, a ping scanner, four levels of cloaking, their ranges, errors, prices and tech levels, what a new ship starts with, and how each of them shows on the radar screen. Read it before any work on B-041, B-042, B-168, B-169 or B-170, or on what the radar screen shows.
+metadata:
+  status: draft -- that the screen shows only what sensors pick up is decided (Chris, 2026-12-29); the parts and numbers are a proposal, nothing is built
+  owner: Chris
+  written: 2026-12-29
+---
+
+# Sensor parts, cloaks, and what the radar screen shows
+
+**What this is.** The parts list for the sensors of r4 (B-168), with the ping scanner (B-169) and cloaking (B-170), all in the [backlog](backlog.md). It belongs to the [ship computer design](2026-12-29-ship-computer-and-sensors.md), "the design" here. The physics is in the
+[sensor concept](2026-12-26-sensors-and-ship-computer.md), "the concept". **What this is not:** code. Everything marked **(Proposed)** is Claude's, and every number is a first guess for the test flights.
+
+> **Chris, 2026-12-29:** from r4 on, the radar screen shows only what the ship's sensors and drones pick up, with the same limits for the player and the AI. "We need to create the parts for sensors and the upgrade modules."
+
+| Question | Answer |
+| --- | --- |
+| **What can I buy?** | Five radars, two silent sensors, two ping scanners, and five modules that upgrade a sensor (sec. 2 and 3) |
+| **What does a ping do?** | One loud shout. The answer is blurred marks: something could be there. It follows nothing (sec. 2.3) |
+| **Can others see me?** | Yes, by the same rules, and better sensors see you earlier (sec. 6.1) |
+| **Can I hide?** | Yes, in four levels, from "quiet" to a rare relic cloak. None hides you from everything (sec. 6.2) |
+| **What does a new ship have?** | Today's radar. It sees ships up to 100 km away (sec. 4) |
+| **Is the screen empty then?** | No. Planets and stations stay, and honest ships say by radio who and where they are (sec. 4.2, to decide) |
+| **What is the price of a strong radar, besides money?** | Others hear it from ten times as far as it sees (sec. 1) |
+| **How does the screen show what is uncertain?** | A solid mark, a fading one, a line without an end, or a hollow mark in a circle (sec. 5) |
+| **What does Chris decide?** | Four points (sec. 8) |
+
+## 1. Three rules behind the numbers
+
+1. **A larger antenna sees farther, in step with its size.** Twice as wide means twice as far and half the error. So a slot of size 2 is worth something.
+2. **More power helps little.** The echo fades with the fourth power of the distance (the concept, sec. 2.3). Four times the power gives only 1.4 times the range, but others hear it from twice as far.
+3. **Being heard is the price of looking.** A radar is heard from about ten times its own range by a ship with a warning receiver.
+
+**Power and heat.** The shop shows "Power draw" for each part, but the value is always 0, and the game has no limit for it (`data/modules/Equipment/Stats.lua:30`). In r4 a sensor therefore costs money, a slot and silence, not power
+(Proposed, sec. 8, question 2). Heat counts in one way: a ship with burning engines is seen by infrared from a hundred times as far as one that drifts.
+
+## 2. The sensors (Proposed)
+
+### 2.1 Radars, for the sensor slot
+
+A radar gives direction, distance and speed, on all sides. A planet blocks it.
+
+| Radar | Slot | Sees a ship up to | Looks every | Error in direction | Heard from | Sockets | Price | Tech level |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **Radar**, today's | 1 | 100 km | 1.0 s | 0.3 degrees | 1,000 km | 1 | 680 | 3 |
+| **Fast radar** | 1 | 100 km | 0.5 s | 0.2 degrees | 1,000 km | 1 | 2,400 | 6 |
+| **Combat radar** | 1 | 100 km | 0.25 s | 0.1 degrees | 1,000 km | 2 | 9,500 | 10 |
+| **Long radar** | 2 | 200 km | 1.0 s | 0.15 degrees | 2,000 km | 2 | 6,000 | 7 |
+| **Survey radar** | 3 | 300 km | 1.0 s | 0.1 degrees | 3,000 km | 2 | 18,000 | 9 |
+
+- **What the error means:** 0.3 degrees are 520 m at 100 km, and 21 m at 4 km, where the autopilot begins to fire. 0.1 degrees are 7 m there. So with step 4 of r4 a better radar also hits better. The error in distance is 20 m for all.
+- **Small things are seen from a quarter of the range:** missiles, cargo and escape pods.
+- **22 of 27 ships have no sensor slot larger than size 1.** For them, "farther" comes from a module, from infrared, or from an array. The large radars are for five big ships.
+- **Weight and room:** size 1 as today's radar, 1 t and 1 m3. Size 2: 3 t and 3 m3. Size 3: 8 t and 8 m3.
+
+### 2.2 Silent sensors, for a utility slot
+
+They send nothing, so nobody hears them. **They give a direction, and no distance.**
+
+| Sensor | Slot | Sees or hears | Looks every | Error | Blind | Sockets | Price | Tech level |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **Infrared tracker** | 1 | Burning engines up to 300,000 km, a drifting ship up to 3,000 km | 1.0 s | 0.002 degrees | Within 10 degrees of the star, and behind planets | 1 | 3,200 | 7 |
+| **Radar warning receiver** | 1 | A ship whose radar is on, as far as that radar is heard. Says which kind of radar, and whether it follows you | With each pulse | 5 degrees | Ships with their radar off | 0 | 1,200 | 7 |
+
+- **Each weighs 0.5 t** and needs almost no room.
+- **Radar and infrared together** make the best track: the exact distance of one, and the exact direction of the other.
+- **Three of 27 ships have no utility slot:** both Kanaras and the Varada. They stay with a radar.
+- **The target scanners stay as they are.** They need a fresh track of your own sensors: today they work at any distance.
+
+### 2.3 The ping scanner, for a utility slot
+
+A radar follows ships. A ping scanner does not. You press a button, it shouts once, very loud, and listens for the weakest answers.
+
+| Scanner | Slot | Finds a ship up to | Ready again after | Heard from | Price | Tech level |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Ping scanner** | 1 | 500 km | 60 s | 5,000 km | 1,800 | 6 |
+| **Deep ping scanner** | 2 | 1,000 km | 60 s | 10,000 km | 6,500 | 9 |
+
+- **It gives marks, not ships.** Each has a direction (10 degrees), a rough distance (20% off either way) and an age. It has no name, no kind and no speed, and it fades away within 60 s.
+- **"Something could be out there."** The scanner listens for echoes that are much weaker than a radar would accept. So about one mark in ten is nothing at all (sec. 8, question 4). A second ping helps: what is real shows up again.
+- **Everybody hears it from ten times as far.** They learn your direction, and that you are looking for something. So a ping is a question that also gives an answer.
+- **Why it reaches farther than a radar (PLAUSIBLE):** it collects its energy for a minute, and it gives up exactness. A radar has to be sure many times in a minute.
+- **"One pulse" of a radar is something else** (step 5 of r4): one normal look, exact, and only as far as that radar sees.
+
+### 2.4 For r4.1
+
+| Part | Price | Tech level | Described in |
+| --- | --- | --- | --- |
+| **Sensor drone**, with an infrared tracker of the same kind | 2,000 | 7 | The design, sec. 11.1 |
+| **Relay** | 4,000 | 8 | The design, sec. 11.1 |
+
+Later, as in the concept: lidar, telescope, jammer, and the sensors for worlds.
+
+## 3. The upgrade modules (Proposed)
+
+**A sensor has one or two sockets, and a module goes into a socket.** The game can do this already: a missile rack brings slots for its missiles, and the parts of the ship computer use the same way (the design, sec. 4.1). So an upgrade takes no
+slot of the ship, and a cheap radar with a module can be better for you than an expensive one.
+
+| Module | Goes into | What it does | What it costs besides money | Price | Tech level |
+| --- | --- | --- | --- | --- | --- |
+| **Amplifier** | A radar | Range x 1.4, so 100 km become 140 | Heard from twice as far | 1,500 | 5 |
+| **Track filter** | A radar | Half the error, and a lost ship stays on the screen for 20 s, not 10 | -- | 2,000 | 6 |
+| **Quiet pulse** | A radar | Heard from only half as far | Range x 0.8 | 3,500 | 8 |
+| **Sun shade** | An infrared tracker | Blind only within 3 degrees of the star | -- | 800 | 5 |
+| **Cooled eye** | An infrared tracker | Sees a drifting ship from twice as far, 6,000 km | -- | 2,500 | 8 |
+
+- **One of each kind in a sensor.** Amplifier and quiet pulse do not fit together.
+- **A radar that you sell takes its modules along** unless you take them out first. The shop asks.
+- **Every module has a size of 1**, so all fit every sensor.
+- **A second radar slot is no second module.** Two radars on one ship work side by side, and the better reading counts.
+
+**Three ways to spend about 5,000 credits**, for a ship with a sensor slot of size 1 and one utility slot:
+
+| Choice | Price | Good for |
+| --- | --- | --- |
+| **Fast radar with a track filter** | 4,400 | Fighting |
+| **Today's radar with an amplifier, and a warning receiver** | 2,700 | Trading: see them early, and notice who looks at you |
+| **Infrared tracker with a sun shade** beside today's radar | 4,000 | Hiding: the radar stays off until it is needed |
+
+## 4. What a ship starts with
+
+### 4.1 New games, new ships and old games
+
+| Case | Today | From r4 (Proposed) |
+| --- | --- | --- |
+| **A new game** | All three starts have a radar on board | The same |
+| **A ship bought at a station** | No radar | Today's radar is standard equipment, with its price included, like the first computer (the design, sec. 4.3) |
+| **An old saved game** | A radar, if you had one | The same part under the same name. It gets the new numbers |
+| **A ship without any sensor** | No radar screen at all | The screen stays, with planets, stations, and honest ships (sec. 4.2) |
+
+**Where the parts are sold.** The game decides by tech level: a station sells everything up to its own level, and is sometimes sold out of what is near that level. By the dice alone, 93% of the stations have level 3, 76% level 5, 64% level 6, 50%
+level 7, 36% level 8, 24% level 9 and 14% level 10 ([technology tree](2026-12-29-technology-tree.md), sec. 1). So the first two upgrades are easy to find, and a combat radar is worth a trip. The levels are those of sec. 7 there.
+
+### 4.2 Honest ships say where they are (Proposed, to decide)
+
+Without this, the screen would be nearly empty: 100 km is little in a star system. Real ships and aircraft have the answer. They have a **transponder**, a small radio that says again and again who and where they are.
+
+- **Every ship has one**, and it costs nothing. It is heard up to 1,000,000 km away, at the speed of light. It gives the name, the kind of ship and the place.
+- **Traders, police and station traffic leave it on.** So the screen looks alive, as today.
+- **Pirates switch it off.** So does anybody who hides. Finding those is what sensors and arrays are for, and "no transponder" is a warning by itself.
+- **Yours can be switched off too**, by you, your AI or a program. Near a station that is against the law, and the first time brings only a warning.
+- **It can lie**, later: false names (B-105) fit here.
+
+## 5. The radar screen
+
+### 5.1 One list for everybody
+
+Today four places show ships, each in its own way, and all of them know the exact truth:
+
+| Place | Shows ships up to | Where |
+| --- | --- | --- |
+| **The radar screen** | 1,000,000 km | `data/pigui/modules/radar.lua:20`, `:275` |
+| **The marks in space**, through the window | 1,000 km | `data/pigui/views/game.lua:33` |
+| **The map of the star system** | Everywhere | `SystemView::RefreshShips`, `src/SystemView.cpp:136` |
+| **The target scanner** | Any distance, once a ship is chosen | `data/pigui/modules/flight-ui/target-scanner.lua` |
+
+**From r4 all four read one list: the tracks of your ship.** The AI and the programs read the same one. In r3.1 the AI gets what the screen shows. That step stays useful: in r4 the list behind both is replaced once. If one of the four is forgotten,
+the sensors are worth nothing, because everybody looks there.
+
+**What stays:** your eyes. A ship that is close is seen through the window, with or without a sensor. It then has no mark. Planets, moons and stations are on the map and stay on the screen.
+
+### 5.2 How each kind of knowledge looks
+
+| Known by | On the radar screen | Example of its label |
+| --- | --- | --- |
+| **Your radar** | A solid square, as today | `small ship, 42 km`. With a target scanner: `Pumpkinseed, 42 km` |
+| **A transponder** | A solid square, smaller | `MV Dorothea, 80,000 km, says so itself` |
+| **Your radar, some seconds ago** | The square fades, and a circle around it grows: the ship is somewhere in it. Gone after 10 s, or 20 s with a track filter | `42 km +/- 1 km, 6 s ago` |
+| **Infrared or the warning receiver alone** | A line from the middle to the rim, without an end: the direction is known, the distance is not | `burning engine, distance unknown` |
+| **A ping** | A soft patch without a border, which fades. It cannot be chosen as a target | `something, about 300 km, 20 s ago` |
+| **An array alone** (r4.1) | A hollow square in another color, in a circle as large as the error. The age stands beside it | `ship, 61,000 km +/- 60 km, 12 s old` |
+
+- **Color never says it alone.** Solid, hollow, faded, patch and line can be told apart without color.
+- **When the circle is larger than the distance,** the mark becomes a line: only the direction is left.
+- **A ring shows how far your own radar sees.** Outside it, everything comes from others or from silent sensors.
+- **A click chooses a ship as today.** Attack and the target scanner need a fresh track of your own sensors.
+
+**One line under the screen** says what is working:
+
+```text
+Radar 100 km, heard from 1,000 km  |  Infrared  |  Array 3 of 3, 12 s
+Radar OFF                          |  Infrared  |  Array WEAK, 2 of 3, 14 s
+```
+
+**What the AI reads** is the same: for each ship `seen_by`, `distance`, `error` and `age`, and for each sensor its range, its state, its modules, and from how far it is heard. It cannot know more than the screen.
+
+### 5.3 What could break
+
+- **Jobs that need a far ship.** Some missions send you to a ship. If its transponder is off, the job has to say where it was last seen. Each kind of mission has to be checked before the screen changes.
+- **Pirates.** They must live by the same list, or they have perfect eyes and you do not (B-042). That is why the screen changes in the same step.
+- **Upstream's files.** The radar screen, the marks and the map belong to upstream, so this needs a [change set](change-sets/README.md).
+
+## 6. Being seen, and hiding
+
+Chris, 2026-12-29: "If other ships have better sensors and arrays then they can see us. We also want cloaking and different levels and also we should have a scanner we can use to scan when we want that does not track but create a ping,
+that is some kind of technology so we know something could be out there." The ping is in sec. 2.3. The rest is here. The details are **(Proposed)**.
+
+### 6.1 Others see you by the same rules
+
+- **Every ship knows only its own list of tracks:** pirates, police, traders and you. A pirate with an amplifier sees you from 140 km, and you see it with today's radar from 100 km. Then it knows of you first.
+- **Better parts belong to better pilots.** A weak pirate has today's radar. Raiders and veterans have an amplifier or a fast radar, and some an infrared tracker. The police have a long radar where the ship can carry one.
+- **Arrays of others see you too** (r4.1): a station's array sees who flies around it, and a band's array sees who enters its area. That is one more reason to be a friend.
+- **Meetings have to follow from this.** Today a script lets raiders appear 90 to 110 km from you, whether they could know of you or not (`data/modules/PirateTypes/PirateTypes.lua`). From r4 a pirate should come because it noticed you. So a quiet
+  ship meets fewer of them, and hiding is worth something in every flight.
+- **The line under the screen says how visible you are,** and why:
+
+```text
+Seen from:  radar 100 km  |  infrared 300,000 km, engines burn  |  transponder ON
+```
+
+### 6.2 Four levels of cloaking
+
+| Level | What it is | Part | What it costs in use | Label |
+| --- | --- | --- | --- | --- |
+| **1. Quiet running** | Radar and transponder off, engines cold. You drift | None. Every ship can | No speed changes, no own radar | REAL |
+| **2. Coating** | A skin that swallows radar | Utility slot, size 1. 12,000 credits, tech level 9 | Nothing. It is always on | REAL |
+| **3. Active cloak** | A field that leads radar and heat around the ship | Utility slot, size 2, which 15 of 27 ships have. 45,000 credits, military | The heat stays inside: 5 minutes at most, then 10 minutes to cool, and meanwhile you shine. **No shooting, no radar, no ping** while it is on | FICTION |
+| **4. Relic cloak** | For a short time, there is almost nothing to find | Found by research, never sold | 60 s for each use, and it spends relic matter | FICTION |
+
+**From how far a ship is found,** by today's radar, an infrared tracker and a ping scanner:
+
+| You | Radar | Infrared | Ping |
+| --- | --- | --- | --- |
+| **Fly normally**, engines burning | 100 km | 300,000 km | 500 km |
+| **Level 1** | 100 km | 3,000 km | 500 km |
+| **Levels 1 and 2** | 50 km | 3,000 km | 250 km |
+| **Level 3**, drifting | 10 km | 300 km | 50 km |
+| **Level 3**, engines burning | 10 km | 30,000 km | 50 km |
+| **Level 4** | 1 km | 1 km | 1 km |
+
+**No level hides you from everything:**
+
+- **Heat.** A burning engine gives away also a ship with an active cloak, only from less far. When it cools, it is seen from ten times as far as a drifting ship.
+- **Two sides.** The active cloak works against one direction. When somebody else looks from another side, at least 60 degrees apart, both see you from half the normal distance. **So an array is the answer to a cloak,** and a pair of police ships is too.
+- **Nearness.** Whoever is close sees you through the window.
+- **Your own noise.** A radar pulse, a ping, a message or a transponder tells where you are, whatever you wear.
+
+**The law.** Near a station a ship has to be visible: transponder on, active cloak off. The first time brings a warning. The parts themselves are legal, as the mask is.
+
+### 6.3 Cloak and mask
+
+They answer two different questions, so a ship may own both:
+
+| | Hides | Works against | When |
+| --- | --- | --- | --- |
+| **Cloak** | **That** you are there | Radar, infrared, ping | Before you are found |
+| **Mask** ([cs14](change-sets/cs14-mask.md)) | **What** you are | The target scanner | After you are found |
+
+- **A mask fits with levels 1 and 2:** hard to find, and when found, a false picture.
+- **It does not work together with levels 3 and 4.** A mask sends out a false picture, and that is heard. The cloak switches it off, and it comes back when the cloak ends.
+- **The cloak cannot be faked by a mask,** and a target scanner sees no cloak on a ship. But a ship that suddenly is gone from the screen says enough.
+
+### 6.4 Three levels of knowledge
+
+What the screen, the AI and the programs know about a ship grows in steps:
+
+| Level | You know | Comes from |
+| --- | --- | --- |
+| **1. Something is there** | A direction, perhaps a rough distance. It may be nothing at all | Ping, warning receiver, infrared alone |
+| **2. Known** | Place, speed and size: small, medium or large | Radar, infrared together with a radar, an array of two or more |
+| **3. Identified** | The kind of ship, its name, and its state | A target scanner, or nearer than 10 km. A transponder says name and kind too, but that is only what the ship says |
+
+A mask makes level 3 false. A cloak keeps you from level 1.
+
+### 6.5 For programs and the AI
+
+| New word | What it means |
+| --- | --- |
+| **`order.ping()`** | One ping. Refused while the scanner charges |
+| **`pings`**, a list | `bearing`, `distance` and `age` of each mark: 3 words. **No `id`**, so nothing can be attacked or followed by it. `port.pings` says how many to read, 0 if the program says nothing |
+| **`order.quiet(true)`** | Level 1: radar and transponder off, engines cold. `false` ends it |
+| **`order.cloak(true)`** | Level 3 on. `false` ends it |
+| **`ship.seen_from`** | How far away today's radar could see you now, in meters |
+
+### 6.6 When (Proposed)
+
+| Release | Part | Why there |
+| --- | --- | --- |
+| **r4**, step 4 | Others see you by the same rules, and meetings follow from it | It is the same list of tracks |
+| **r4**, step 5 | Ping scanner, level 1 | They need "radar on, off and one pulse" anyway |
+| **r4.1** | Level 2, arrays of stations and bands that see you | Arrays and the coating answer each other |
+| **r5** | Level 3 | It fits smugglers (B-102) and bounty hunters (B-100), and needs arrays as its answer first |
+| **After research** (B-137), no release yet | Level 4 | It needs relic matter |
+
+## 7. The order of work
+
+The steps are those of the design, sec. 9:
+
+| Step of r4 | Sensors in it |
+| --- | --- |
+| **3. Parts to buy** | Fast and combat radar, sockets, amplifier and track filter. The ranges count for programs |
+| **4. Equal limits** | One list of tracks for all ships, the radar screen and the other three places, transponders, long and survey radar. Others see you by the same rules (sec. 6.1) |
+| **5. A second kind of sensor** | Infrared tracker, warning receiver, radar on, off and one pulse, the other three modules, the ping scanner, and quiet running |
+
+**Done when:** a pirate with its transponder off is not on the screen at 150 km, but it is with an amplifier at 130 km, and a ship with infrared sees a line toward it from much farther away when its engine burns.
+
+**Not known yet:** what the tracks of all ships cost in speed. How crowded the screen is with transponders in a busy system. Whether sockets inside a sensor look right in the equipment screen, and whether the radar of an old saved game gets them.
+
+## 8. To decide
+
+| # | Question | Options | Recommended | Decision |
+| --- | --- | --- | --- | --- |
+| 1 | **Do honest ships say by radio where they are?** | A. Yes, traders and police do, pirates do not. B. No, only sensors show ships, so the screen is nearly empty at first | A. The screen stays alive, and what is hidden becomes interesting | **Open** |
+| 2 | **Does a sensor need power?** | A. Not in r4: its price is that others hear it. B. Yes, with a power limit for the whole ship | A. B would change every part and ship of the game | **Open** |
+| 3 | **When does the active cloak, level 3, come?** Levels 1 and 2 come in r4 and r4.1 | A. In r5, with smugglers and bounty hunters. B. In r4.1, with the arrays | A. The arrays, its answer, should exist first, and r4.1 stays small | **Open** |
+| 4 | **May a ping show something where nothing is?** | A. Yes, about one mark in ten. B. No, every mark is real | A. It is what "could be out there" means | **Open** |
+
+## History
+
+| When | What |
+| --- | --- |
+| 2026-12-29 | New: the ping scanner, being seen by others, and four levels of cloaking (Chris). The levels, numbers and releases are a proposal. |
+| 2026-12-29 | First version, after Chris decided that the radar screen shows only what sensors, drones and arrays pick up, and asked for the parts and the upgrade modules. |
