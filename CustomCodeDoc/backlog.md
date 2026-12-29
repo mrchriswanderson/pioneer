@@ -36,7 +36,6 @@ copilot that talks with the player and flies the ship.
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
 - **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-163**.
-  B-161 is kept for the wiki pages about r3.
   B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -224,6 +223,11 @@ program after it depends on how fast a ship turns.
 
 **For a possible r2.2:** B-113 and B-116. Both are rare, so there is no release only for them. If r2.2 comes for another reason, both go in: the change in `src/lua/LuaSerializer.cpp` and
 the one in `src/Ship.cpp`.
+
+**Wiki**
+
+- [ ] **B-161** **Wiki pages for players about r3** (Chris, 2026-12-29). Written: eight pages in [wiki/](../wiki/whats-new-in-r3.md). Left: publish them to the GitHub wiki when r3 is out, and
+  change "Coming in r3" on [Thrusters](../wiki/thrusters.md)
 
 **Saving**
 
@@ -500,6 +504,7 @@ Claude's proposal: the first after r4, the other two with the tracks and station
 | --- | --- |
 | 2026-12-29 | New, with no release yet: B-162, a sensor array that helps the ship computer (Chris). A first design is in sec. 11 of the ship computer document. Claude proposes r4.1. |
 | 2026-12-29 | New in r3.1: B-160, a distress call for a ship without fuel (Chris). |
+| 2026-12-29 | New in r3: B-161, wiki pages for players (Chris). |
 | 2026-12-29 | Decided (Chris): four ways to talk across light years, radio inside a star system first, and how the relic stories end (B-158). Creatures and plants first, intelligent life as a rare mystery (B-159). |
 | 2026-12-29 | B-158: Chris wants a back story for the relics. The [relic stories](2026-12-29-relic-stories.md) are a first draft. |
 | 2026-12-29 | New, with no release yet: B-159, creatures made from a pattern, based on carbon, silicon or another chemistry (Chris). |
