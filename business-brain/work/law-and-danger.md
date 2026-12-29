@@ -44,6 +44,8 @@ Dealers in illegal goods advertise on the Bulletin Board. Some of them are polic
 - Cargo runs with valuable goods can bring pirates of their own, right after you arrive in a system.
 - Clients say something about the danger when you ask them. Ask.
 - **Some missions say "Danger on the way"**: low, middle or high. A pirate may wait on that way, also where the law is strong. It does not always come.
+- **An unknown ship in open space slows time down to 1x.** Scan it, and tell the player in one sentence what you think. If it looks harmless, speed time up
+  again. If it comes straight at you, or the scan shows a strong ship, get away while it is still far off.
 - **Some pirates talk first.** The toll taker names a part of your cargo and gives you two minutes.
 
 | When a toll taker calls | What it costs |

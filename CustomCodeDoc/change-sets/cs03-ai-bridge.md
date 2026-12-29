@@ -116,6 +116,19 @@ practice nothing is asked.
 Lawful missions that cost nothing are accepted without a question. The limit lies in the game and is saved with it. So neither the AI nor a text in an advert can raise it. It starts
 again at each docking.
 
+### The watch for unknown ships (r2, B-092)
+
+When a ship that the AI has not met comes within 100 km in open space, the AI's `wait` ends, and the news says what the ship is, how far away, and whether it
+comes nearer. Time goes from its fast speed down to 1x, so that there is time to scan the ship and warn the player.
+
+- **Each ship counts once.** A ship that was scanned, or has attacked, does not slow time down again.
+- **Open space** means more than 500 km from every station. Nearer than that there is always traffic, so nothing changes there.
+- **The AI goes on by itself** with `time` when the ship looks harmless. The game's own rule stays: at most 10x until the ship is 100 km away.
+- **If the AI does not answer for 90 s**, the old speed comes back, but only while its program still runs, and nobody has attacked or asked for a toll.
+- **When the player has the controls**, time stays at 1x until the player speeds it up. The window says so.
+- **Without an AI that listens, and in combat practice, there is no watch.** Without a radar the ship sees nothing.
+- It looks at every frame, not once a second as the game's alert does. At 10000x one step is still up to 167 s, so a ship that only flies past can be missed.
+
 ### Combat practice (r2)
 
 `data/modules/AIBridge/Practice.lua` adds a button to the main menu and five fights with fixed ships and equipment. Each later fight is a
@@ -159,10 +172,21 @@ switches it back. No enemy of the game fires missiles by itself, so the practice
   asked at the sixth mission. The sum was kept in a saved game, and the button set it to zero. A ship that was hit fled and docked, and the log had the fight.
 - **Not tested:** the limit of ten stops when it is reached. Linux, Codex. Windows has no bridge yet.
 
+**The watch (B-092, 2026-12-28), in hidden test copies**
+
+| Test | Result |
+| --- | --- |
+| A harmless ship 65 km away at 1000x | 1x, the AI told. After its `time 1000x`, the same ship did not slow time down again |
+| A ship beside the station where the flight began | No stop |
+| A toll taker 8 km away at 10000x | 1x, before its two minutes were over. Escape started |
+| The AI does not answer | 1000x again, seen after 96 s |
+| The player at the controls at 1000x | 1x, and it stayed so until the player's side asked for 1000x |
+
 ## History
 
 | When | What |
 | --- | --- |
+| 2026-12-28 | r2: the watch for unknown ships (B-092). |
 | 2026-12-26 | r2: the AI asks before it sells the player's cargo, takes a sixth mission or gives a riskier order, and has a limit in all. |
 | 2026-12-26 | r2: the AI acts by itself up to a limit, `scan`, the captain's handbook, and a pilot of unknown skill in combat practice. |
 | 2026-12-26 | r2: combat practice. ECM also before a program flies. |

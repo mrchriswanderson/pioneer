@@ -88,6 +88,8 @@ local function newState()
 		shipCount = 0,
 		attackers = {},   -- the ships that have hit the player's
 		known = {},       -- what the sensors have found out about each ship (Scan.lua)
+		met = {},         -- the ships that the watch has reported already (B-092)
+		slowed = nil,     -- the watch went down to 1x for a ship, and the AI has not answered yet
 		shown = {},       -- how each attacker has fought: seconds within gun range, and how many of them had a hit
 		fight = nil,      -- the fight that runs now, for the log
 		react = nil,      -- a new attacker, for the standing order
@@ -1092,6 +1094,57 @@ local function updateJump(p)
 	p.state, p.frames = 'charging', 0
 end
 
+-- The watch (B-092): when an unknown ship comes near in open space, time goes down to 1x and the AI is told. Each ship counts once.
+-- Only with an AI that listens: nobody else would speed time up again. Without a radar the ship sees nothing, as before.
+local OPEN_SPACE = 5e5  -- metres to the nearest station. Nearer than this there is always traffic
+local ANSWER_S = 90     -- seconds without an answer from the AI, then the old speed comes back
+
+local function watch()
+	local P, slowed = Game.player, S.slowed
+	if slowed then
+		if Game.GetRequestedTimeAcceleration() ~= '1x' or P:GetFlightState() ~= 'FLYING' then
+			if not Game.paused then S.slowed = nil end -- somebody has chosen another speed
+		elseif not Game.paused then
+			slowed.waited = slowed.waited + Engine.frameTime
+			if slowed.waited > ANSWER_S and #waits == 0 then
+				S.slowed = nil
+				if S.allowed and S.program and S.program == slowed.program and P:GetAlertState() ~= 'SHIP_FIRING' and not next(S.attackers) and not TollTakers.demand() then
+					Game.SetTimeAcceleration(slowed.accel)
+					chatLine('note', 'The AI has not answered. Time goes on at ' .. slowed.accel)
+				end
+			end
+		end
+	end
+	local listens = client and (#waits > 0 or Engine.nowTime - lastCall < QUIET_S)
+	if not listens or Game.paused or Practice.active or P:GetFlightState() ~= 'FLYING' or not hasRadar() then return end
+
+	local new, distance
+	for _, s in ipairs(Space.GetBodiesNear(P, RADAR_RANGE, 'Ship')) do
+		if s ~= P and not S.met[s] and not S.attackers[s] and s:GetFlightState() == 'FLYING' then
+			local d = P:DistanceTo(s)
+			if d < RADAR_RANGE and (not distance or d < distance) then new, distance = s, d end
+		end
+	end
+	if not new then return end
+	for _, s in ipairs(Space.GetBodies('SpaceStation')) do if P:DistanceTo(s) < OPEN_SPACE then return end end
+
+	S.met[new] = true
+	local accel, away = Game.GetRequestedTimeAcceleration(), P:GetPositionRelTo(new)
+	local closing = -away:dot(P:GetVelocityRelTo(new)) / math.max(away:length(), 1)
+	local text = string.format('an unknown ship is near: %s (%s), %s, %g km away, %s at %d m/s', new.label, shipHandle(new), look(new).type.value, km(distance),
+		closing > 0 and 'coming nearer' or 'moving away', math.abs(round(closing)))
+	if accel ~= '1x' then
+		Game.SetTimeAcceleration('1x')
+		if S.program then S.program.accel = nil end
+		S.slowed = { accel = accel, waited = 0, program = S.program }
+		text = text .. string.format('. Time went from %s down to 1x. Scan the ship with pioneer_scan and tell the player in one sentence what you think. If it looks harmless, %s', accel,
+			S.allowed and 'go on with pioneer_time ' .. accel or 'say that the player can speed time up again: the player has the controls')
+		chatLine('note', string.format('Unknown ship: %s, %g km. Time goes at 1x%s', new.label, km(distance),
+			S.allowed and S.program and ' until the AI has looked at it' or ' now. You can speed it up again'))
+	end
+	event(text, 'an unknown ship is near')
+end
+
 local function updateProgram()
 	if S.react then local by = S.react; S.react = nil; react(by) end
 	if S.allowed then defend() end
@@ -1376,6 +1429,7 @@ local function scan(a)
 		local known = P:DistanceTo(s) < range and look(s) or S.known[s]
 		if not known then error('that ship is out of reach of the sensors. Nothing was done.', 0) end
 		reports[i], seen[i] = known, S.shown[s] or {}
+		S.met[s] = true
 		local all, level, sure = Scan.pilot(seen[i])
 		ships[i] = { ship = shipHandle(s), name = known.name.value, distance_km = km(P:DistanceTo(s)), scan = Scan.show(known),
 			pilot_guess = { level = level, sure_percent = percent(sure), beginner_regular_veteran_ace_percent = array { round(all[1] * 100), round(all[2] * 100),
@@ -1610,6 +1664,7 @@ local function take(id, req)
 		-- Only a look is safe when the game is a new one: an order may have been meant for the one before.
 		return refuse(id, 'Another game was started or loaded. Call pioneer_status first.')
 	end
+	if S.slowed then S.slowed.waited = 0 end -- the AI is awake, so the speed is its own choice
 	if req.method == 'wait' then
 		local s = type(req.params) == 'table' and tonumber(req.params.max_s) or 20
 		waits[#waits + 1] = { id = id, ends = now + math.max(0, math.min(s, 60)) }
@@ -1761,7 +1816,7 @@ Event.Register('onShipDestroyed', function(ship)
 	if not S then return end
 	if S.program and S.program.target == ship then S.program.destroyed = true end
 	if S.fight and S.attackers[ship] then notePilot(ship); S.fight.destroyed = S.fight.destroyed + 1 end
-	S.attackers[ship], S.handles[ship], S.known[ship], S.shown[ship] = nil, nil, nil, nil
+	S.attackers[ship], S.handles[ship], S.known[ship], S.shown[ship], S.met[ship] = nil, nil, nil, nil, nil
 end)
 -- One script can listen to an event only once, so everything about a hit is here
 Event.Register('onShipHit', function(ship, by)
@@ -1818,6 +1873,7 @@ ui.registerModule('game', { id = 'ai-bridge', showInHyperspace = true, draw = fu
 	if not S or not Game.player or not AIBridge.Port() then return end
 	updateProgram()
 	watchFight()
+	watch()
 	Practice.update()
 	poll()
 	if ui.shouldDrawUI() then draw() end
