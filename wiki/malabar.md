@@ -64,7 +64,7 @@ Usually it's used as a passenger transport, although with proper outfitting, it 
 
 ## Thrusters and turning
 
-> **Coming in r3 of our fork.** In r2 the place of the thrusters does not count yet. How it works: [Thrusters](thrusters.md).
+> **New in r3 of our fork.** Before r3, the place of the thrusters did not count. How it works: [Thrusters](thrusters.md).
 
 Time to turn around, by 180 degrees, calculated from the thrusters in the model:
 
