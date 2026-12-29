@@ -37,7 +37,7 @@ the `CustomCode*` folders, `wiki/` and `business-brain/`. **What this is not:** 
 | Read the physics of sensors, the list of sensors and relic matter. A draft, not decided | [2026-12-26-sensors-and-ship-computer.md](2026-12-26-sensors-and-ship-computer.md) |
 | Read the older design of the ship computer. Replaced | [2026-12-26-ship-computer-design.md](2026-12-26-ship-computer-design.md) |
 | Read the design for pirates, alliances and faking a scan. The releases are decided, the details are a draft | [2026-12-26-pirates-alliances-and-deception.md](2026-12-26-pirates-alliances-and-deception.md) |
-| Read the draft of the technology tree: what exists, what can come, how it spreads, and ten mixed ideas. Partly decided | [2026-12-29-technology-tree.md](2026-12-29-technology-tree.md) |
+| Read the draft of the technology tree: what exists, what can come, how it spreads, ten mixed ideas, and a proposal for research. Partly decided | [2026-12-29-technology-tree.md](2026-12-29-technology-tree.md) |
 | Switch on head tracking, or read what a later release could add | [head-tracking.md](head-tracking.md) |
 | Know how the game makes missions and stories today | [how-missions-work.md](how-missions-work.md) |
 | Read the plan for an AI that makes missions and stories | [2026-12-26-mission-and-story-agent.md](2026-12-26-mission-and-story-agent.md) |

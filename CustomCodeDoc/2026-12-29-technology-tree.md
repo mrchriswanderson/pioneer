@@ -1,8 +1,8 @@
 ---
 name: 2026-12-29-technology-tree
-description: A first draft of the technology tree -- what the game has today, eight branches with steps that build on each other, how technology spreads between the stars and gets lost, what the player and the AI see, and ten mixed ideas. Read it before you give a new part a tech level, or work on B-131, B-132 or B-134.
+description: A first draft of the technology tree -- what the game has today, eight branches with steps that build on each other, how technology spreads between the stars and gets lost, what the player and the AI see, and ten mixed ideas, and a proposal for research. Read it before you give a new part a tech level, or work on B-131, B-132 or B-134.
 metadata:
-  status: draft -- four choices are decided (Chris, 2026-12-29), the rest is for Chris to mark up; nothing is built
+  status: draft -- the choices in sec. 2 and 9 are decided (Chris, 2026-12-29), the speed is open and research (sec. 10) is a proposal; nothing is built
   owner: Chris
   written: 2026-12-29
 ---
@@ -18,12 +18,13 @@ not:** code, or a promise. Everything marked **(Proposed)** is Claude's, and eve
 | Question | Answer |
 | --- | --- |
 | **What do we have today?** | 124 parts, each with a level from 1 to 12, or "military". Nothing builds on anything else, and nothing ever changes (sec. 1) |
-| **What did Chris decide?** | It spreads along trade routes, it can be lost, young again costs money and memories, and the changing map starts in r8 (sec. 2) |
+| **What did Chris decide?** | It spreads along trade routes, it can be lost, young again costs money, military parts never get easier to build, and the changing map starts in r8 (sec. 2 and 9) |
 | **What does the tree look like?** | Eight branches. A step needs the step before it, and sometimes one from another branch (sec. 3 and 4) |
 | **How fast does it move?** | About one new thing in three years, and five light years a year (sec. 5). So a normal trip shows little, and a long sleep shows a lot |
 | **What is good to do now?** | Four small habits for the parts of r4 to r7 (sec. 7) |
 | **Which ideas are the best mix from other games?** | Ten, in sec. 8. Claude's favorite: discoveries feed the tree |
-| **What is open?** | Six choices for Chris (sec. 9) |
+| **How do you research?** | You notice something odd, study it, explain it with your AI, and test it. Others can do it for you. A proposal (sec. 10) |
+| **What is open?** | The speed, everything in sec. 10, and relic matter |
 
 ## 1. What the game has today
 
@@ -60,7 +61,7 @@ Read in the code at `241621e1b`. Nothing was run for this document.
 So the game already has rare places. They only have no reason, no history and no future.
 
 **One conflict to solve.** Our [history](../business-brain/world/history.md) sec. 3 tells captains: "Hyperdrives have not improved for centuries." A tree that grows needs
-a reason why the standstill ends now (sec. 9, question 1).
+a reason why the standstill ends now. Decided: AI captains carry knowledge across the closed borders. The history page gets a sentence about it when the tree is built.
 
 ## 2. What is decided
 
@@ -70,18 +71,20 @@ Chris, 2026-12-29:
 | --- | --- |
 | **How does technology spread?** | From a few leading worlds, along the trade routes |
 | **Can a world lose it?** | Yes, through war or disaster. Old parts become treasure |
-| **What does reversing age cost?** | A lot of money, more each time, and some memories |
+| **What does reversing age cost?** | A lot of money, more each time. It takes no memories for now, and comes in r8 |
 | **When does the changing map come?** | r8 "is a good start", with hibernation |
 | **Does new technology reach the shops over the years?** | Yes (B-132) |
+| **Does old technology get easier to build?** | Yes, but not the military kind |
+| **What do we try first?** | Two small scenes: discoveries feed the tree, and trust opens the shelf (sec. 10.6) |
 
 ## 3. How the tree is built (Proposed)
 
 - **A technology is not a part.** "Fast radar" is a technology. The parts of size 1 to 5 that use it all point to it. The tree knows technologies, the shop sells parts.
 - **The tree and the parts are kept apart.** The tree is one file, and a part only says where it belongs. The
   [Community Tech Tree](https://github.com/post-kerbin-mining-corporation/CommunityTechTree) for Kerbal Space Program works like this, so many mods can share one tree. We take the principle, not its content.
-- **You never "research" a button.** Worlds invent. You find, carry, sell, protect or steal. That fits a captain better than a laboratory.
+- **Research is something you do, not a button.** You study what does not fit, explain it and test it, and you get others to research too (sec. 10). Worlds then build what was learned.
 - **Each step changes what you can do**, not only a number. Where a branch has only "the same, 10% better", it is a mark and not a step.
-- **No level 13.** New things appear at level 10 to 12, so only a few places can build them, and get easier with age (sec. 5.1).
+- **No level 13.** New things appear at level 10 to 12, so only a few places can build them. The ones that are not military get easier with age (sec. 5.1).
 
 Each entry has a state and a label:
 
@@ -210,32 +213,34 @@ flowchart LR
 | **Acceleration couch** | Life support | The crew stands harder turns, so a small ship turns faster | New | PLAUSIBLE |
 | **Hibernation** | Escape pod, Mark 2 | Sleep for months, with a doctor or an AI on watch | r8, B-131 | PLAUSIBLE |
 | **Long sleep** | Hibernation, learning modules | Sleep for decades | New, part of B-131 | PLAUSIBLE |
-| **Young again** | Long sleep, relic matter | Takes years off a body (sec. 4.8) | B-134 | FICTION |
+| **Young again** | Long sleep, relic matter | Takes years off a body (sec. 4.8) | r8, B-134 | FICTION |
 
 **What science says today:** nobody has put a human into hibernation yet, but it has been done with
 [rats, by a drug into the brain](https://www.scientificamerican.com/article/can-future-astronauts-be-put-into-comas-for-space-travel-like-in-project/). Making cells young again is in its
 [first test in a person](https://www.scientificamerican.com/article/world-first-therapy-to-make-cells-young-again-given-to-a-person/), in one eye, and only to see whether it is safe.
 
-### 4.8 Young again: money and memories (Proposed)
+### 4.8 Young again: money
+
+**For now it costs only money** (Chris, 2026-12-29: "Nothing, it is money for now"). This replaces the earlier decision that it also takes memories. It comes in r8, with hibernation. The numbers are **(Proposed)**:
 
 - **Each treatment takes 15 years off.** The first costs 500,000 credits, and each further one three times as much as the one before.
 - **It is offered in very few places**, and those become famous for it.
-- **A crew member** loses a part of one skill, and may no longer know why they like you.
-- **The player** loses pages of the Log Book: entries older than some years turn blank. **Your AI captain still knows them**, and can tell you who you were. It is the one who remembers.
-- The game says before the payment how many pages will go. Nothing is really deleted from the saved game.
 
 ## 5. How it moves (Proposed)
 
 ### 5.1 Five rules
 
-1. **Leading worlds invent.** Each great power has two or three, and each has a branch it is good at. This gives a reason to travel to a certain star.
+1. **Leading worlds build it first.** What they build comes from their own work, and from what you and others find out (sec. 10). Each great power has two or three, and each has a branch it is good at. This gives a reason to travel to a certain star.
 2. **Ships carry it.** A new technology moves from one inhabited system to the next, by the jumps that freighters fly. Rich systems pass it on sooner. A tense border slows it down.
-3. **It gets easier.** What only a level 12 station can build at first, a level 11 station can build 20 years later. After 80 years, level 8 is enough. So today's military parts become ordinary one day.
+3. **It gets easier.** What only a level 12 station can build at first, a level 11 station can build 20 years later. After 80 years, level 8 is enough.
+   **Military parts stay military** (Chris).
 4. **War and disaster take it away.** A struck world loses levels, and forgets what it learned last. If a leading world falls before its newest work has left, that work is gone everywhere, and the last working
    parts become treasure.
 5. **You can be the ship that carries it** (sec. 5.4).
 
 ### 5.2 First numbers
+
+**Still open** (Chris, 2026-12-29): these show the pace of a galaxy that nobody pushes. Sec. 10.5 says how research would change it.
 
 The calendar is the game's own. A jump of 8 light years takes a small freighter between half a day and three days, and a full heavy one about a month, worked out from the formula in
 `Types.lua` with estimated weights. So a year holds dozens of trips.
@@ -245,7 +250,7 @@ The calendar is the game's own. A jump of 8 light years takes a small freighter 
 | **A new technology appears** | About every 3 years, somewhere among the leading worlds |
 | **It travels** | 5 light years in a year. Between rival powers, 5 years more |
 | **A world needs to learn it** | 0 to 4 years, by its seed |
-| **It gets one level easier** | Every 20 years, at most 4 levels |
+| **It gets one level easier**, if it is not military | Every 20 years, at most 4 levels |
 | **War or disaster** | About one struck world within 50 light years in 10 years |
 | **A struck world** | Loses 2 to 4 levels, and what reached it in the last 20 years. It gets back one level in 5 years |
 
@@ -321,7 +326,7 @@ Chris asked for ideas from the internet, above all Kerbal mods and X4, and a mix
 | **9** | **Sleep needs a watch** | Hibernation uses power and a coolant. Who watches: a crew member who grows old, or the AI? The alarm wakes you, slowly | Escape pod, Mark 2 | Medium | r8 |
 | **10** | **Raise a world** | A poor colony needs a list of goods over years. Finish it, and its level goes up for good, with your name on it | Spreading | Medium | r8, together in r9 |
 
-**Claude would start with 1, then 3.** Idea 1 fits "discover the Universe" best, and gives the tree its fuel. Idea 3 is the cheapest, because standing is already there.
+**Chris chose 1 and 3 as the first scenes** (sec. 10.6). Idea 1 fits "discover the Universe" best, and gives the tree its fuel. Idea 3 is the cheapest, because standing is already there.
 
 | Seen in | What we learned | For idea |
 | --- | --- | --- |
@@ -338,23 +343,122 @@ Chris asked for ideas from the internet, above all Kerbal mods and X4, and a mix
 **We take thoughts, never content.** No code, art, names or texts. If we ever want a file, check its license first: the Community Tech Tree and DeepFreeze forbid commercial use, and the art of
 Near Future, Far Future and MKS is "all rights reserved". Neither fits our GPL-3.0.
 
-## 9. To decide
+## 9. Choices
 
-| # | Question | Options | Recommended |
-| --- | --- | --- | --- |
-| 1 | **Why does technology start to move now**, after centuries of standstill? | A. AI captains carry knowledge across borders that were closed for centuries. B. Relic matter was found. C. There was no standstill, and we change that sentence | **A.** It puts AI captains at the center of the story |
-| 2 | **Does old technology get easier to build**, the military kind too? | A. Yes, one level in 20 years. B. Yes, but military parts stay military. C. No | **A.** |
-| 3 | **How fast?** | A. As in sec. 5.2: thirty years change a lot. B. Three times as fast, so that it shows without sleeping. C. Slower | **A.** |
-| 4 | **Which memories does "young again" take from the player?** | A. Old pages of the Log Book, and the AI still knows them. B. Skills and standing. C. Both | **A.** |
-| 5 | **When does "young again" come?** | A. r8, with hibernation. B. r5, with old age | **A.** |
-| 6 | **Which of the ten ideas do we try first**, as a small scene? | A. 1, discoveries feed the tree. B. 3, trust opens the shelf. C. Another one | **A.** |
+Answered by Chris on 2026-12-29, form cloud-1229-4246:
+
+| # | Question | Decision |
+| --- | --- | --- |
+| 1 | **Why does technology start to move now**, after centuries of standstill? | AI captains carry knowledge across borders that were closed for centuries |
+| 2 | **Does old technology get easier to build?** | Yes, but not the military kind. "We do not want to make this only about fighting and we want to explore events and learn and research" |
+| 3 | **How fast does it appear and spread?** | **Open.** Research comes first: "how we start researching and get other to research. This game might be more about that then just time and fighting and missions" (sec. 10) |
+| 4 | **What does "young again" take besides money?** | Nothing for now |
+| 5 | **When does "young again" come?** | r8 |
+| 6 | **Which ideas do we try first**, as small scenes? | Idea 1, discoveries feed the tree, and idea 3, trust opens the shelf |
 
 **Relic matter** is still open from the [computer design](2026-12-29-ship-computer-and-sensors.md) sec. 10. Here it stands at the top of four branches, so a yes there matters more now.
 
 **How sure is this?** The facts about our game were read in the code. Those about other games come from their pages, their documents, or reports about them. Nobody played them for this. Some X4 pages describe older versions.
 
+## 10. Research (Proposed)
+
+> **This whole chapter is a proposal.** Only the direction is from Chris: exploring, learning and researching, and getting others to research, may matter more in this game than time, fights and missions. Four
+> questions about it are with Chris (sec. 10.7).
+
+**The idea in one line:** something out there does not fit, you find out why, and what you learned changes what the galaxy can build.
+
+### 10.1 A question, not a button
+
+| Step | What you do | What can go wrong |
+| --- | --- | --- |
+| **1. Notice** | A reading does not fit: a star that dims, a wreck without a name, a moon that is too light | You fly past, because nobody looked |
+| **2. Study** | Stay, with the right sensor, for long enough. Data fills the ship computer's memory | The wrong sensor, too little time, no space |
+| **3. Explain** | You and your AI find two or three explanations. Each says what else should be true | All of them are wrong |
+| **4. Test** | You choose one, and do what would tell it apart from the others: another sensor, another place, another date | The result fits two of them |
+| **5. Decide** | Keep it, publish it, sell it or give it away (sec. 10.3) | Somebody else was first |
+
+- **The game knows the answer, and nobody is told.** Not the player, and not the AI. The AI gets the same readings as the player and reasons from them. So its explanation is a real one, and it can be wrong.
+- **Being wrong is a result.** A tested and failed explanation stays in the Log Book, and leaves fewer to test.
+- **A finding has a strength:** a guess, supported, or proven. You may publish a guess. If it turns out wrong, your name suffers.
+- **Without an AI it works too.** The game then offers the explanations from a list that belongs to the object, the right one among them.
+
+### 10.2 What a finding is good for
+
+A finding belongs to one or two branches, so what you explore decides what gets better:
+
+| You study | It helps |
+| --- | --- |
+| **Strange stars, black holes** | Drives, sensors, hull |
+| **Wrecks** | Whatever the ship had, and the hull |
+| **Living worlds** | Life, computers |
+| **Hyperspace clouds and old jump trails** | Drives, deception |
+| **Ruins, relic matter** | Computers, life, and things that nobody can build yet |
+
+Fights give no findings of their own. A wreck does, whoever made it.
+
+### 10.3 What you do with the result
+
+| You | You get | The galaxy gets |
+| --- | --- | --- |
+| **Keep it** | A lead over everybody, until somebody else finds out | Nothing |
+| **Publish it** | Your name on it, and trust with everyone who can use it | Every world near enough works on it |
+| **Sell it** to one power | Money | One power is ahead, and its rivals want it too |
+| **Give it** to a poor world | A friend for a long time | A new place that can do something special |
+
+### 10.4 Getting others to research
+
+| Helper | What it does | What it costs | What it needs in the game |
+| --- | --- | --- | --- |
+| **A scientist in the crew** | Studies faster, and sees what does not fit. Uses the skill "sensors", which does nothing today | Pay, and a cabin. May want to publish what you want to keep | Small. The crew and the skill exist |
+| **Requests** | You offer money for a sample or a reading from a certain place, and other captains bring it. Worlds ask you the same way | A reward, paid on delivery | Medium. The bulletin board exists, but only for jobs to the player |
+| **A lab at a station** | You pay for it, and choose its branch. It works while you travel or sleep | A sum each month. It needs new findings, or it slows down | Medium |
+| **Shared knowledge** | A power that trusts you tells you what it knows, and what it is stuck on | Trust (standing), and your own results in return | Small, after idea 3 |
+| **Rival captains** | AI captains with questions of their own. They can be first, trade a result, or work with you | A race | Large. After AI captains, r6 |
+
+### 10.5 What sets the speed
+
+This would replace "one new thing in about 3 years" in sec. 5.2:
+
+- **A step of the tree needs three things:** the steps before it, a number of findings of the right kind, and work in labs.
+- **It also needs a shortest time**, so that money cannot buy a century in a day. The free strategy game [FreeOrion](https://github.com/freeorion/freeorion) gives [each of its technologies](https://github.com/freeorion/freeorion/blob/master/default/scripting/techs/learning/ALGO_ELEGANCE.focs.py) a cost and a number of turns.
+- **Without you, the galaxy goes on slowly**, at the pace of sec. 5.2. What you do comes on top.
+- **Sleeping is no shortcut.** Your labs work on while you sleep, but only as long as their findings last. So you go out and explore, then sleep, then see what came of it.
+- **It can still be worked out by date** (sec. 5.3). The saved game keeps your findings and your labs, and nothing has to run while you are away.
+
+| First numbers | |
+| --- | --- |
+| **Findings for one step** | 3 supported ones, or 2 proven |
+| **Work in a lab** | 2 years for one lab, 1 year for three |
+| **Shortest time** | 1 year for a step of level 10, 3 years for level 12 |
+
+### 10.6 The first two scenes
+
+**Scene 1: one strange star** (idea 1). A star near a starting place dims for some hours, on days that nobody can predict. The model is a real one: for
+[Tabby's Star](https://arxiv.org/abs/1708.07556) astronomers compared the dimming in several kinds of light, from ultraviolet to infrared. The results point to dust. Fine dust hides some kinds of light more than others, and a solid thing hides them all the same.
+
+| Explanation | What else should be true | The test |
+| --- | --- | --- |
+| **A cloud of dust** | Infrared dims less than visible light | Watch one dimming in both |
+| **A moon that breaks apart** | The same, and there are pieces | Fly there and scan |
+| **Something that was built** | Both dim the same, and it is not warm like a planet | Watch in both, then go and look |
+
+- **The answer is rolled for each game**, so nobody can look it up.
+- **Then one station wants the data**, another wants it for itself, and you choose.
+- **It works when** a player who does not care about fights wants to know the answer, and when the AI is wrong now and then.
+
+**What the game has for it:** a scanner that collects data over time while the ship is in the right place (`data/modules/Scout/ScanManager.lua`). It scans planets for missions only. Its authors note there that it cannot yet scan what the
+player chooses, or find things to discover. So the scene needs: a star that dims, a scan of a star in two kinds of light, the explanations, and the choice at the end. **Effort: medium**, a guess.
+
+**Scene 2: trust opens the shelf** (idea 3). A station shows one part that it sells only to friends, for example a better planet scanner. It says what it would take. Scene 1 can be the way to earn it: give that
+power the data. A faction's opinion of you is counted from r3 on, and has [no effect yet](change-sets/cs15-standing.md). **Effort: small**, a guess.
+
+### 10.7 With Chris now
+
+Form cloud-1229-b33d: how large the AI's part is, what sets the speed, which helpers come first, and whether a small scene belongs in r4. The answers may change this chapter.
+
 ## History
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | Chris answered the six choices (sec. 9). New: sec. 10, a proposal for research. |
 | 2026-12-29 | First version (Chris: "What technology do we have so far that we can map out and provide?", and "start creating a mashup of concepts"). |
