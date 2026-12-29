@@ -40,7 +40,7 @@ test("the storyteller uses its own token and only its own commands", async () =>
     await rpc("initialize", { protocolVersion: "2025-06-18", capabilities: {}, clientInfo: { name: "test", version: "1" } });
     child.stdin.write(JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized" }) + "\n");
     const { tools } = await rpc("tools/list", {});
-    assert.deepEqual(tools.map((t: { name: string }) => t.name).sort(), ["story_check", "story_context", "story_list", "story_offer", "story_wait", "story_withdraw"]);
+    assert.deepEqual(tools.map((t: { name: string }) => t.name).sort(), ["story_check", "story_context", "story_game", "story_list", "story_offer", "story_wait", "story_withdraw"]);
 
     // A field that the game does not know must reach the game, which refuses it by name
     const mission = { title: "A", client: { name: "B" }, advert: "c", request: "{stop1}", stops: [{ place: "body:1", message: "d" }], reward: 9 };

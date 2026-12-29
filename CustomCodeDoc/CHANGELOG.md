@@ -20,6 +20,16 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-28 -- r2.1: three bugs of r2
+
+**Work item:** B-096, B-106, B-107
+**Status:** `LIVE-VERIFIED` in test copies
+
+- **B-107:** a game saved in r1, or in the Mac release without the copilot, stopped r2 at the first docking. The script of the toll taker now starts fresh with such a game.
+- **B-096:** each open copy of the game has a connection file of its own. The copilot stays with its copy, or asks which one is meant (`pioneer_game`).
+- **B-106:** the copilot uses ECM against missiles.
+- Nothing from r3 is in this release.
+
 ## 2026-12-28 -- No head tracking error at the start
 
 **Work item:** B-094, B-095
