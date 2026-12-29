@@ -1,0 +1,58 @@
+{
+  "PASSAGE": {
+    "description": "Name of a deal",
+    "message": "Free passage"
+  },
+  "HELP": {
+    "description": "Name of a deal",
+    "message": "Mutual help"
+  },
+  "ENEMY": {
+    "description": "Name of a deal",
+    "message": "A shared enemy"
+  },
+  "TERMS_PASSAGE": {
+    "description": "Terms of a deal. {days} is a number, {price} is money",
+    "message": "For {price} their ships leave you alone for {days} days, with no toll and no attack."
+  },
+  "TERMS_HELP": {
+    "description": "Terms of a deal. {days} is a number",
+    "message": "For {days} days they come when you are attacked, if one of theirs is near. When one of them calls, you come."
+  },
+  "TERMS_ENEMY": {
+    "description": "Terms of a deal. {days} is a number, {price} is money",
+    "message": "For {days} days they pay {price} for each ship of their rivals that you destroy. You pay no toll to those rivals."
+  },
+  "BREAKING": {
+    "description": "The price for breaking a deal",
+    "message": "If you fire at one of them or break the terms, all deals with them end, your standing falls by 40, and other bands hear of it."
+  },
+  "MAKE": {
+    "description": "Button that makes a deal. {deal} is its name",
+    "message": "Make a deal: {deal}"
+  },
+  "UNTIL": {
+    "description": "A deal that runs. {deal} is its name, {date} is a date",
+    "message": "Deal: {deal}, until {date}"
+  },
+  "HELP_COMES": {
+    "description": "An allied pirate calls. {band} is the name of the group",
+    "message": "Hold on. {band} keep their word."
+  },
+  "HELP_DONE": {
+    "description": "An allied pirate leaves after a fight",
+    "message": "That was the last of them. Fly safe."
+  },
+  "CALL_1": {
+    "description": "An allied pirate calls for help. {band} is the name of the group",
+    "message": "This is one of {band}. I have company, and I cannot shake it. Can you come?"
+  },
+  "CALL_2": {
+    "description": "An allied pirate calls for help",
+    "message": "You said you would come when we call. I am calling."
+  },
+  "THANKS": {
+    "description": "An allied pirate is saved",
+    "message": "You came. We will remember that."
+  }
+}

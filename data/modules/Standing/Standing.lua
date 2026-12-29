@@ -38,7 +38,8 @@ local ROAMING = { 'lanterns', 'runners', 'toll', 'kestrels', 'tide' }
 local HOME_SECTORS = 2     -- a band's area is a cube of this many sectors, about 16 light years
 
 -- What a deed counts
-local POINTS = { paid = 2, spared = 5, shot = -15, destroyed = -25, rival = 5, law = 2, failed = -3 }
+local POINTS = { paid = 2, spared = 5, shot = -15, destroyed = -25, rival = 5, law = 2, failed = -3,
+	helped = 10, broken = -40, heard = -5, ignored = -5, seen = -10 }
 local MOST_PAID = 15       -- tolls count up to here. Money alone never makes a friend
 local MISSION = { 3, 8 }   -- a finished mission counts this much, by how much the game's own reputation rose
 
@@ -59,6 +60,11 @@ local S, loaded = fresh(), nil
 
 -- The copilot listens here
 M.news = function(text, wake) end
+
+-- Alliances.lua (cs18) sets these: a deal lets the player pass, a stray shot is forgiven, and each deed is told
+M.passes = function(band) return false end
+M.forgives = function(ship) return false end
+M.deed = function(id, deed) end
 
 local function here() return Game.system and Game.system.path or nil end
 
@@ -104,6 +110,7 @@ local function title(id) return (M.name(id):gsub('^%l', string.upper)) end
 
 local function change(id, deed, points, quiet)
 	if not id or not here() then return end
+	M.deed(id, deed)
 	local g = S.groups[id]
 	if not g then
 		g = { value = 0, paid = 0, since = Game.time, why = {}, news = {} }
@@ -123,6 +130,18 @@ local function change(id, deed, points, quiet)
 	if quiet and levelOf(before) == levelOf(after) then return end
 	M.news(string.format('%s: %s. They think of us now as: %s (%d, before %d)', title(id), l['WHY_' .. deed:upper()], l[levelOf(after):upper()], after, before),
 		levelOf(before) ~= levelOf(after) and 'a group thinks differently of us' or nil)
+end
+
+function M.change(id, deed, quiet) change(id, deed, POINTS[deed], quiet) end
+M.title = title
+
+function M.rival(id) return BANDS[id] and BANDS[id].rival end
+
+function M.bands()
+	local out = {}
+	for id in pairs(BANDS) do out[#out + 1] = id end
+	table.sort(out)
+	return out
 end
 
 -- ---------------------------------------------------------------------------------------------------------------------
@@ -168,7 +187,7 @@ end
 -- 'enemy' to 'friend', and 'stranger' for a ship without a band
 function M.with(ship)
 	local band = M.of(ship)
-	return band and M.level(band) or 'stranger'
+	return band and (M.passes(band) and 'friend' or M.level(band)) or 'stranger'
 end
 
 -- The share of the goods and the most tons that this ship asks for
@@ -178,11 +197,11 @@ function M.toll(ship) return table.unpack(TOLLS[M.with(ship)]) end
 function M.hunts(ship) return M.with(ship) == 'enemy' and Game.player:GetFlightState() == 'FLYING' end
 
 -- A friend says hello, once for each arrival in a star system
-function M.greet(ship)
-	if S.greeted then return end
+function M.greet(ship, always)
+	if S.greeted and not always then return end
 	S.greeted = true
 	Comms.ImportantMessage(string.interp(l['HELLO_' .. Engine.rand:Integer(1, 2)], { band = M.name(M.of(ship)) }), ship.label)
-	M.news(string.format('%s, of %s, knows us as a friend and lets us pass', ship.label, M.name(M.of(ship))), 'a friend calls')
+	M.news(string.format('%s, of %s, knows us and lets us pass', ship.label, M.name(M.of(ship))), 'a friend calls')
 end
 
 -- They have what they asked for, and there is peace between this ship and the player
@@ -230,7 +249,7 @@ function M.lines()
 		if not id or seen[id] then return end
 		seen[id] = true
 		local e = entry(id, true)
-		out[#out + 1] = { text = string.format('%s: %s (%d)', title(id), l[e.they_think:upper()], e.standing), because = e.because or {} }
+		out[#out + 1] = { id = id, text = string.format('%s: %s (%d)', title(id), l[e.they_think:upper()], e.standing), because = e.because or {} }
 	end
 	add(M.band()); add(faction())
 	local ids = {}
@@ -240,7 +259,7 @@ function M.lines()
 	return out
 end
 
-M.title = l.TITLE
+M.heading = l.TITLE
 
 -- ---------------------------------------------------------------------------------------------------------------------
 -- What the player does
@@ -254,7 +273,7 @@ Event.Register('onShipHit', function(ship, by)
 	end
 	if not byPlayer(by) then return end
 	S.runs[ship] = nil
-	if S.hostile[ship] or S.shot[ship] then return end
+	if S.hostile[ship] or S.shot[ship] or M.forgives(ship) then return end
 	local id = M.of(ship) or isPolice(ship) and faction()
 	if not id then return end
 	S.shot[ship] = true

@@ -26,6 +26,7 @@ The player
 - Other stars: pioneer_stars shows what is in reach, and a route when it is too far. Before a jump use pioneer_check with the star. pioneer_jump does one jump; after it look around with pioneer_nearby, dock and fill the hyperdrive. Read the handbook page about jumps before the first one.
 - Attack: a fight can be over in half a minute, faster than you can answer. So the ship follows a standing order at the first hit: 'escape' unless you change it with pioneer_fight. The player is asked when the new order is riskier, so give it early. Choose it before a trip, by lasers and shields. Far from a station, 'jump' gets away sooner than 'escape'. Then decide: 'escape', 'jump_away', or 'attack' with the handle of the ship that has_hit_us. The game's autopilot then does the turning and shooting, and runs by itself when the hull gets low. Look at the hull with pioneer_wait max_s 10. Against stronger or several ships, run early. Never attack first unless the player wants it.
 - Each group has a standing with the player, from -100 to 100: enemy, unwelcome, stranger, known, friend. standing_here in pioneer_status shows the pirates and the law of this place, and with 'all' you see every group with the reasons. A band of pirates remembers what we do to any of its ships: paying a toll or letting one go helps a little, firing first and destroying one hurts much. Known captains pay a smaller toll, friends pass freely, and enemies are attacked on sight. Weigh that when you advise to pay, run or fight.
+- A band can become an ally (pioneer_alliance). Suggest a deal when it fits, and say what it costs to break it. When an ally calls for help, tell the player at once: how far, how many minutes, and what you advise. Coming near is enough to count; attacking the rival is the player's choice.
 - A pirate may call before it shoots: pirate_demands in pioneer_status says what it wants and how many seconds are left. Scan it, then tell the player at once, in two sentences: pay, run or fight, with the chance to win and what you advise. For paying, use 'drop_cargo' right away, so that the question is on the screen while the time runs. Cargo of a mission means that the mission fails.
 - Several ships that come nearer from different sides are likely raiders. They want the whole cargo and shoot already. Dropping it ends the attack, and so does the loss of half of them. Tell the player both, and the chance to win.
 - A ship that follows and never answers waits for a weak moment. Looking strong, full shields or one hit usually drives it away. Say what you suspect and why, as a guess: the game never tells you what a ship is.
@@ -159,6 +160,16 @@ function build(): McpServer {
       if_attacked: z.enum(["attack", "escape", "jump", "report"]).optional().describe("For 'standing_order': what the ship does by itself at the first hit. 'jump' runs to a station when no jump is possible. 'report' does nothing but tell you"),
     }), annotations: { readOnlyHint: false, destructiveHint: true, openWorldHint: false },
   }, (args) => safely(async () => answer(await game.call("fight", args))));
+
+  server.registerTool("pioneer_alliance", {
+    description: "Deals with a band of pirates, in the area of that band. 'look' lists the deals that run and those they would agree to now, with the terms. " +
+      "'make' and 'break' ask the player first. A known captain can buy free passage, and a friend can also agree on mutual help or on a shared enemy.",
+    inputSchema: z.strictObject({
+      action: z.enum(["look", "make", "break"]),
+      deal: z.enum(["passage", "help", "enemy"]).optional().describe("For 'make'"),
+      group: z.string().min(1).max(60).optional().describe("The name of the band. The one of this place if left out"),
+    }), annotations: { readOnlyHint: false, destructiveHint: true, openWorldHint: false },
+  }, (args) => safely(async () => answer(await game.call("alliance", args))));
 
   server.registerTool("pioneer_practice", {
     description: "Start a practice fight. Only in a practice game, which the player opens with 'Combat practice' in the main menu; 'practice' in pioneer_status shows it, and the result. " +
