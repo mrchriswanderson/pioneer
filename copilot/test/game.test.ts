@@ -56,3 +56,52 @@ test("no game, a closed game and an unfit game are said plainly", async (t) => {
   const unfit = await fakeGame(t, () => ({}), 2);
   await assert.rejects(new Game(unfit.file).call("status"), /do not fit/);
 });
+
+// Several copies of the game in one folder. Each answers 'hello' with its own ship, or says that it has no flight.
+async function severalGames(t: TestContext, ships: (string | null)[]) {
+  const folder = await mkdtemp(join(tmpdir(), "copilot-"));
+  const games = [];
+  for (const ship of ships) {
+    const methods: string[] = [];
+    const server = createServer(async (req, res) => {
+      let body = "";
+      for await (const part of req) body += part;
+      methods.push(JSON.parse(body).method);
+      res.end(JSON.stringify(ship ? { ok: true, game: ship, result: { ship }, player_messages: [], events: [] } : { ok: false, error: "Pioneer is running, but no flight is open." }));
+    });
+    await new Promise<void>((done) => server.listen(0, "127.0.0.1", done));
+    const { port } = server.address() as AddressInfo;
+    const close = () => { server.close(); server.closeAllConnections(); };
+    t.after(close);
+    const info = JSON.stringify({ port, token: `token-${port}`, api: 1, started: 1798500000 });
+    await writeFile(join(folder, `bridge-${port}.json`), info);
+    if (!games.length) await writeFile(join(folder, "bridge.json"), info);
+    games.push({ port, methods, close, file: join(folder, `bridge-${port}.json`) });
+  }
+  return { first: join(folder, "bridge.json"), games };
+}
+
+test("with several copies the AI must choose, and then stays with its copy", async (t) => {
+  const { first, games: [a, b] } = await severalGames(t, ["ANNA", "BERT"]);
+  const game = new Game(first);
+  await assert.rejects(game.call("fly"), (e) => e instanceof GameError && /2 copies/.test(e.message) && e.message.includes("ANNA") && e.message.includes("BERT") && /pioneer_game/.test(e.message));
+  assert.ok(![...a!.methods, ...b!.methods].includes("fly"));
+  await game.use(b!.port);
+  assert.deepEqual((await game.call("status")).result, { ship: "BERT" });
+  assert.deepEqual((await game.copies()).filter((c) => c.connected).map((c) => c.number), [b!.port]);
+  await assert.rejects(game.use(1), /No open copy/);
+  await game.use(a!.port);
+  assert.ok(b!.methods.includes("bye"));
+  assert.deepEqual((await game.call("status")).result, { ship: "ANNA" });
+});
+
+test("another copy that opens or closes does not take the AI away", async (t) => {
+  const { first, games: [a, b] } = await severalGames(t, ["ANNA", null]);
+  const game = new Game(first);
+  const reply = await game.call("status"); // only one has a flight
+  assert.deepEqual(reply.result, { ship: "ANNA" });
+  assert.match(reply.events[0]!.text, new RegExp(`number ${a!.port}`));
+  b!.close();
+  assert.deepEqual((await game.call("status")).events, []);
+  assert.deepEqual((await game.copies()).map((c) => c.number), [a!.port]); // the file of a crashed copy is no copy
+});
