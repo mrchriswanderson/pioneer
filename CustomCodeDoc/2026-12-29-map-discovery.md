@@ -122,6 +122,21 @@ Chris wants maps and other items that you find. Each one opens a way, and none m
 - **The way back counts.** A cache or a key can bring you where you cannot leave. The AI should say so before the jump. It already checks for fuel after a jump today.
 - **They fit into stories.** The storybook agent (B-070) may give one as a reward, but the game decides which place it shows.
 
+### 5.1 The first find: a map from your grandfather
+
+**From Chris** (2026-12-29): "We can start the game with a map given to the player from his grandfather. Common idea I know." The details are **(Proposed)**:
+
+- **It is about 50 years old.** The planets are right. Some stations on it closed long ago, and newer ones are missing.
+- **It shows one way out,** a few stars beyond the settled worlds around Sol. Those worlds are on every map anyway (sec. 8), so this map begins where the others end.
+- **It has notes by hand,** a few words at each place: "good soup", "do not trust the harbor master", "never again". Your AI can read them with you, and compare them with what is there today.
+- **One mark lies where no map shows a star.** He never talked about it. It can lead to the first step of the [relic stories](2026-12-29-relic-stories.md) (sec. 3.1 there).
+- **He may still be alive,** old (B-130), or asleep in a hibernation unit (B-131). So one day you can ask him.
+
+**What makes a common idea our own:** he can be wrong. The map is one person's view, like every other map here, and the player finds out where he erred, or what he left out on purpose.
+
+**What it needs:** the list of what you know (sec. 6) with a second kind of entry, "somebody says so", and a text for each note. Small, a guess. **The mark is harder:** a ship can only jump to a star that the
+game has. So there must be a real, dim star at that place, which the galaxy map leaves out until you find it. That is a change in C++, or the mark sits at a star that everybody thinks is empty.
+
 ## 6. What it costs in the engine
 
 | Piece | Where | Effort (a guess) |
@@ -171,7 +186,8 @@ Still open:
 | # | Question | What Claude thinks |
 | --- | --- | --- |
 | 4 | **How far does "around Sol" reach?** | 50 light years, as a first guess. The three ready starting places lie near Sol, well inside it. Whoever chooses another place to start gets the map around that place |
-| 5 | **Which finds come first?** | The old map and the fuel cache |
+| 5 | **Which finds come first?** | The grandfather's map, as the old map that everybody starts with, and the fuel cache |
+| 6 | **What is at the mark on the grandfather's map?** | The first grain of a relic, at a star that everybody thinks is empty. That needs no change in C++ |
 
 **A possible order:**
 
@@ -195,5 +211,6 @@ Still open:
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | New: sec. 5.1, a map from your grandfather at the start (Chris). |
 | 2026-12-29 | Decided (Chris): what is hidden at the start, r5, and names (sec. 8). New: sec. 4.1. Settled worlds far from Sol are hidden too, so stations now give the map of their neighbors. |
 | 2026-12-29 | First draft (Chris: "Do we want to build out a system about map views and discovery of planets and systems"). |

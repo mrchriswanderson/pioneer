@@ -351,6 +351,8 @@ copilot (Chris, 2026-12-26). How it works is not designed yet. The first step wa
 - [ ] **B-172** **The map shows what somebody has found, not everything** (Chris, 2026-12-29). You find planets with your sensors, different people have different maps, and you find "maps and other items"
   that help you travel. The settled worlds around Sol are on every map, and everything farther out must be found. You name only what is on nobody's map: names that a civilization gave stay (Chris).
   It belongs to research (B-137). The details are a proposal: [draft](2026-12-29-map-discovery.md)
+  - **An idea from Chris** (2026-12-29): the game starts with a map from the player's grandfather. Proposals from Claude: it is 50 years old and partly wrong, has notes by hand, and one mark
+    that no other map explains (sec. 5.1 there)
 
 ### 4.4 Release r6: AI captains
 
@@ -526,6 +528,7 @@ Claude's proposal: the first after r4, the other two with the tracks and station
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | B-172: the game could start with a map from the player's grandfather (Chris). |
 | 2026-12-29 | B-172, the map that you discover, goes to r5. Decided too: what is hidden at the start, and who names things (Chris). |
 | 2026-12-29 | New, with no release yet: B-172, a map that you discover, and finds that help you travel (Chris). A first [design](2026-12-29-map-discovery.md) is a draft. |
 | 2026-12-29 | New release r4.1: drones and connected sensor arrays, B-162. New in r4: B-168, sensor parts, upgrade modules, and a radar screen that shows only what they pick up (Chris). Also new: B-169, a ping scanner, and B-170, cloaking in levels (Chris). |
