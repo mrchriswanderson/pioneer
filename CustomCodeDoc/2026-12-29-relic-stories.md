@@ -2,7 +2,7 @@
 name: relic-stories
 description: Draft back story of the relics -- two stories that both explain relic matter, how they play in the game, how they end, and other ways to carry a message between stars. Read it before you write a mission, a find or a device that has to do with relics.
 metadata:
-  status: draft -- decided by Chris (2026-12-29) are the relic link, the end (both stories are half true) and the four ways to send a message; the names and the details are not, and nothing is built
+  status: draft -- decided by Chris (2026-12-29) are the relic link, the end (both stories are half true, with two layers) and the four ways to send a message; the names and the details are not, and nothing is built
   owner: Chris
   written: 2026-12-29
 ---
@@ -21,7 +21,8 @@ story. Maybe even two different back stores."
 | **Where does it come from?** | Scientists say: from the beginning of the universe. Believers say: somebody left it. Every find fits both a little |
 | **Who is right?** | Both, by half. The player finds out slowly (sec. 3) |
 | **How does the galaxy talk?** | In four steps, found one after another: mail ships, whisper jump, relic link, gate (sec. 5) |
-| **What is open?** | Who "somebody" was, and the name of story two (sec. 6) |
+| **Who was there before us?** | First the lost colony ships, then someone far older (sec. 3.1) |
+| **What is open?** | The name of story two (sec. 6) |
 
 ## 1. Story one: the First Ash (Proposed)
 
@@ -64,9 +65,9 @@ well-known "First Ash", but the game Ashen also has old ash that remembers.
 - **The believers are right about the threads.** Somebody used it before us, to tie their worlds together.
 - **They went quiet because they used it up.** And we are doing the same.
 
-### 3.1 Who was "somebody"? (Proposed, not decided)
+### 3.1 Who was "somebody"? Two layers
 
-On the same day Chris decided that intelligent life exists in this galaxy, as a rare mystery to find (B-159). So the answer can have layers, and each one opens the next:
+**Decided** (Chris, 2026-12-29, form cloud-1229-25e8): first you find the lost colony ships, then someone far older. The steps are **(Proposed)**:
 
 | Step | You find | You think |
 | --- | --- | --- |
@@ -78,6 +79,7 @@ On the same day Chris decided that intelligent life exists in this galaxy, as a 
 
 - **Steps 1 to 4 need no aliens at all.** They can be built first, and they are a whole story of their own.
 - **Step 5 is a door.** Behind it lies the rare intelligent life. How much of it you ever meet is a separate question (B-159).
+- **The way in can be the player's grandfather.** He went looking for this, and sleeps somewhere on the way ([map design](2026-12-29-map-discovery.md) sec. 5.1).
 
 ## 4. How it plays (Proposed)
 
@@ -150,12 +152,11 @@ Mail ships and data pods stay the normal way (B-158). Each carrier below beats t
 
 **We take thoughts, never content.** No names, texts, art or rules from any of them.
 
-## 6. To decide
+## 6. Still open
 
-| # | Question | Options | What Claude thinks |
-| --- | --- | --- | --- |
-| 1 | **Who was "somebody"?** | A. Both, in layers: first the lost colony ships, then someone far older. B. Only the lost ships. C. Only the older ones | A. It has a surprise in the middle, and leads to the rare intelligent life |
-| 2 | **The name of story two** | The Long Quiet, the Cut Threads, or another one | The Cut Threads, because the other name is taken |
+| Question | Options | What Claude thinks |
+| --- | --- | --- |
+| **The name of story two** | The Long Quiet, the Cut Threads, or another one | The Cut Threads, because the other name is taken |
 
 **What the AI may know.** The storyteller's brief says how to hint at other life. Relics are not in the game yet, so no mission should mention them. When they come, captains learn what people believe, and not the end.
 
@@ -165,5 +166,6 @@ Mail ships and data pods stay the normal way (B-158). Each carrier below beats t
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | Decided (Chris): two layers, first the lost colony ships, then someone far older (sec. 3.1). |
 | 2026-12-29 | Decided (Chris): both stories are half true, and the galaxy gets four ways to talk. New: sec. 3.1, who "somebody" was, as a proposal. |
 | 2026-12-29 | First draft (Chris: "Yes we need a relic back story. Maybe even two different back stores"). |
