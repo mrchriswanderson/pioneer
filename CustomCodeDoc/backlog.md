@@ -272,6 +272,8 @@ can think and react in real time, and can take the controls at any moment. What 
   - *Ion drive*: uses very little fuel and is hard to see, but too weak to lift off from a planet, and slow in a fight
   - **Open, for Chris:** can a station swap the type (Claude's suggestion), or does it belong to the ship?
 - [ ] **B-099** **Ghost ships:** a scan shows a ship that is not there. It needs the tracks of real sensors (B-041), and better sensors see through it (Claude)
+- [ ] **B-138** **One strange star**, the first research scene: discoveries feed the tree. You study a star that does not fit, your AI offers explanations, you test one, and
+  stations want the data (Chris, 2026-12-29). The rest of research comes from r5 (B-137, [draft](2026-12-29-technology-tree.md) sec. 10.6)
 
 **A first step (Claude's suggestion):** the first computer flies one practice fight with the program that comes with it ([design](2026-12-29-ship-computer-and-sensors.md) sec. 9).
 A program cannot reach files, the network or the rest of the game.
@@ -298,6 +300,8 @@ copilot (Chris, 2026-12-26). How it works is not designed yet. The first step wa
 - [ ] **B-130** **People have an age**, the crew and the player too, and stories around it (Chris, 2026-12-29). Each person has two clocks: **calendar time**, which
   always runs, and **awake time**, which is how much that person has aged. They differ only after hibernation (B-131). Tracking age comes first, in r3.1 (sec. 4.1.1).
   Old age (B-133) is still being discussed
+- [ ] **B-137** **Research:** explore, learn and find out, and get others to research too. "This game might be more about that then just time and fighting and missions" (Chris,
+  2026-12-29). Decided: the AI offers explanations and the player chooses and tests one, and discoveries and labs set the speed. The rest is a proposal ([draft](2026-12-29-technology-tree.md) sec. 10)
 
 ### 4.4 Release r6: AI captains
 
@@ -378,13 +382,10 @@ Wanted, or only an idea. The label at the end says whose.
 - [ ] **B-115** **Bug, from the original Pioneer:** six more questions and orders of the game's scripts lack the check for an open flight that B-109 added, such as
   `Game.GetDateTime()`. Found by reading the code, not by a crash ([cs21](change-sets/cs21-game-log.md) sec. 3) (Claude)
 
-**Age, time and technology** (Chris, 2026-12-29). They belong to B-130 in r5, and to B-131, B-132 and B-134 in r8, and are **still being discussed**.
+**Age, time and technology** (Chris, 2026-12-29). They belong to B-130 and B-137 in r5, and to B-131, B-132 and B-134 in r8, and are **still being discussed**.
 
 - [ ] **B-133** **Old age:** crew and friends can die of it. The player can retire and go on with a successor, so the game does not end. Decided by Chris.
   Open: the story around it
-- [ ] **B-137** **Research:** explore, learn and find out, and get others to research too. "This game might be more about that then just time and fighting and missions" (Chris,
-  2026-12-29). Decided: the AI offers explanations and the player chooses and tests one, and discoveries and labs set the speed. The rest is a proposal ([draft](2026-12-29-technology-tree.md) sec. 10)
-- [ ] **B-138** **First scene: discoveries feed the tree.** One strange star to study, and stations that want the data. Picked by Chris on 2026-12-29. The release is open ([draft](2026-12-29-technology-tree.md) sec. 10.6)
 - [ ] **B-139** **First scene: trust opens the shelf.** Some parts are sold only to friends. Picked by Chris on 2026-12-29. The release is open ([draft](2026-12-29-technology-tree.md) sec. 10.6)
 - [ ] **B-135** **New parts say which technology they belong to**, from r4 on, so that they fit into the technology tree later
   ([draft](2026-12-29-technology-tree.md) sec. 7) (Claude)
@@ -405,6 +406,7 @@ fly missions too. The details, the order and the releases named in the [draft](2
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | B-138, one strange star, goes to r4, and the rest of research (B-137) to r5 (Chris). |
 | 2026-12-29 | New, no release yet: four tracks that build up the universe, and NPC captains with careers, B-140 to B-144 (Chris). |
 | 2026-12-29 | B-137: the AI's part in research, and what sets the speed of new technology (Chris). |
 | 2026-12-29 | Chris's answers about technology: B-134 goes to r8 and costs only money for now. Military parts do not get easier to build (B-132). New: research (B-137), and two first scenes (B-138, B-139). |

@@ -2,7 +2,7 @@
 name: 2026-12-29-technology-tree
 description: A first draft of the technology tree -- what the game has today, eight branches with steps that build on each other, how technology spreads between the stars and gets lost, what the player and the AI see, and ten mixed ideas, and a proposal for research. Read it before you give a new part a tech level, or work on B-131, B-132 or B-134.
 metadata:
-  status: draft -- the choices in sec. 2 and 9 are decided (Chris, 2026-12-29), research (sec. 10) is a proposal except for two decisions in it; nothing is built
+  status: draft -- the choices in sec. 2 and 9 are decided (Chris, 2026-12-29), research (sec. 10) is a proposal except for three decisions in it; nothing is built
   owner: Chris
   written: 2026-12-29
 ---
@@ -363,8 +363,8 @@ Answered by Chris on 2026-12-29, form cloud-1229-4246:
 
 ## 10. Research (Proposed)
 
-> **This chapter is a proposal, except for two decisions** (Chris, 2026-12-29, form cloud-1229-b33d): the AI offers explanations and you choose and test one (sec. 10.1), and discoveries and labs set
-> the speed, with a shortest time for each step (sec. 10.5). The details and the numbers are still proposals. What is open is in sec. 10.7.
+> **This chapter is a proposal, except for three decisions** (Chris, 2026-12-29): the AI offers explanations and you choose and test one (sec. 10.1), discoveries and labs set
+> the speed, with a shortest time for each step (sec. 10.5), and one strange star comes in r4, with the rest from r5 (sec. 10.7). The details and the numbers are still proposals. What is open is in sec. 10.7.
 
 **The idea in one line:** something out there does not fit, you find out why, and what you learned changes what the galaxy can build.
 
@@ -434,7 +434,7 @@ Fights give no findings of their own. A wreck does, whoever made it.
 
 ### 10.6 The first two scenes
 
-**Scene 1: one strange star** (idea 1). A star near a starting place dims for some hours, on days that nobody can predict. The model is a real one: for
+**Scene 1: one strange star** (idea 1, B-138, r4). A star near a starting place dims for some hours, on days that nobody can predict. The model is a real one: for
 [Tabby's Star](https://arxiv.org/abs/1708.07556) astronomers compared the dimming in several kinds of light, from ultraviolet to infrared. The results point to dust. Fine dust hides some kinds of light more than others, and a solid thing hides them all the same.
 
 | Explanation | What else should be true | The test |
@@ -459,16 +459,17 @@ power the data. A faction's opinion of you is counted from r3 on, and has [no ef
 | --- | --- |
 | **How does your AI take part?** | It offers explanations, and you choose and test one |
 | **What sets the speed?** | Discoveries and labs, with a shortest time for each step |
-| **Which helper comes first?** | Open. Claude would start with a scientist in the crew |
-| **When does research start?** | Open. Claude would put the strange star in r4, and the rest from r5 |
+| **Which helper comes first?** | Open. Scientist in the crew first is only a working assumption |
+| **When does research start?** | A small scene with one strange star in r4 (B-138), and the rest from r5 (B-137) |
 
-**A larger idea came with the second answer:** missions add to four areas in which the universe builds itself up: science, military, trade, and religion or mysticism. Each gets its own stations, and other
-captains fly such missions too. It is being designed on its own. Research as described here would then be the science area, and labs would be a part of its stations.
+**A larger idea came with the second answer:** missions build up four areas of the universe: science, military, trade, and religion or mysticism. The draft is
+[2026-12-29-tracks-and-captains.md](2026-12-29-tracks-and-captains.md). Its sec. 7.1 says how the two fit: research is the science track, and labs are a part of its stations.
 
 ## History
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | One strange star comes in r4, the rest of research from r5 (Chris). Link to the four tracks (sec. 10.7). |
 | 2026-12-29 | Two answers about research: the AI's part, and what sets the speed (sec. 10.7). |
 | 2026-12-29 | Chris answered the six choices (sec. 9). New: sec. 10, a proposal for research. |
 | 2026-12-29 | First version (Chris: "What technology do we have so far that we can map out and provide?", and "start creating a mashup of concepts"). |
