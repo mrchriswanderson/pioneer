@@ -12,7 +12,7 @@ metadata:
 **What this is.** Every change we carry in one of upstream's files. Check each upstream merge against it, because a merge
 can undo a change without any error.
 
-**The next number is cs22.** cs13 was not used here. cs16 is the turning of ships, cs18 the alliances, cs19 the Log Book, cs20 new kinds of story missions, each on a branch of its own. Numbers are never used twice.
+**The next number is cs22.** cs13 was not used here. cs19 is the Log Book, on a branch of its own. Numbers are never used twice.
 
 | # | Change set | Status | Document | Work item |
 | --- | --- | --- | --- | --- |
@@ -25,6 +25,8 @@ can undo a change without any error.
 | cs07 | Missions with a story, and the agent that writes them | `LIVE-VERIFIED` | [cs07-story-missions.md](cs07-story-missions.md) | B-069 |
 | cs08 | Scanning ships, pilots with different skill, the chance of winning | `COMMITTED` | [cs08-scan-and-pilots.md](cs08-scan-and-pilots.md) | B-072, B-075, B-076 |
 | cs21 | The log of the game before is kept, and other ships do not fill the log. No crash when a script asks about hyperspace without a flight, and no error when the game closes during a jump | `IN PROGRESS` | [cs21-game-log.md](cs21-game-log.md) | B-108, B-109, B-110 |
+| cs20 | New kinds of story missions | `COMMITTED` | [cs20-new-story-missions.md](cs20-new-story-missions.md) | B-098 |
+| cs16 | Ships turn like real ships | `COMMITTED` | [cs16-ship-turning.md](cs16-ship-turning.md) | B-093 |
 | cs18 | Alliances: deals with a band of pirates | `COMMITTED` | [cs18-alliances.md](cs18-alliances.md) | B-079 |
 | cs15 | What each group thinks of the player | `COMMITTED` | [cs15-standing.md](cs15-standing.md) | B-079 |
 | cs14 | The mask, a device that deceives a scan | `COMMITTED` | [cs14-mask.md](cs14-mask.md) | B-077 |
@@ -57,6 +59,7 @@ What an upstream merge could break, per change set.
   to save must still go through `SaveGameManager::SaveGame`, or combat practice can replace a save of the player.
 - **cs04:** upstream may fix the same in `TaskGraph`. The two tests in `src/test/TestTaskGraphWaiting.cpp` must pass; then drop ours.
 - **cs05:** upstream may change how `src/Pi.cpp` starts the renderer. `HiddenWindow` must keep working, or a test shows a window.
+- **cs16:** upstream may change how `src/ship/Propulsion.cpp` turns a ship, the fight in `AICmdKill`, or `angular_thrust` in the ship files. Then measure the times again.
 - **cs07:** upstream may change `Mission`, `MissionUtils`, `Character` or the calls of a station's board. Then accept and finish one errand after a merge.
 
 - **cs08:** upstream may give pilots a skill of its own ("should come from AI stats" in `src/ShipAICmd.cpp`). Then set theirs in place of ours. It may also
@@ -70,6 +73,7 @@ What an upstream merge could break, per change set.
 - **cs18:** it changes none of upstream's files. It needs `onShipHit` with the attacker, and `MakeShipNear` of `ShipBuilder.lua`.
 - **cs21:** upstream may open its log elsewhere than in `Pi::App::OnStartup`, or keep an older log itself. Then move our line in `src/Pi.cpp`, or drop it. It may also
   fix `l_game_in_hyperspace` in `src/lua/LuaGame.cpp`, or `destroySystem` in `data/libs/SpaceStation.lua`: then drop ours.
+- **cs20:** it changes none of upstream's files. It needs `Passengers.lua`, and `TravelTime` of `MissionUtils.lua`.
 - **cs14:** upstream may change `displayTargetScannerFor` in `data/pigui/modules/flight-ui/target-scanner.lua`. The panel must read `Scan.look`, or it shows the truth behind every mask.
   A new screen that reads another ship's hull or shields must do the same. It may also rename the `Make...` functions of `ShipBuilder.lua`: then no pirate wears one.
 
@@ -78,6 +82,8 @@ What an upstream merge could break, per change set.
 | When | What |
 | --- | --- |
 | 2026-12-28 | cs21. |
+| 2026-12-28 | cs20. |
+| 2026-12-28 | cs16. |
 | 2026-12-28 | cs18. |
 | 2026-12-28 | cs15. |
 | 2026-12-28 | cs14. |

@@ -64,7 +64,7 @@ problem in the log, and leaves it out.
 
 ## 4. Limits
 
-- Errands only: no passenger, no choice, no other star. Cargo and a pirate only in a dangerous errand, from [cs11](cs11-danger-on-the-way.md). Stories with memory are B-070.
+- Errands only, and no choice. A pirate only in a dangerous errand, from [cs11](cs11-danger-on-the-way.md). Another star, cargo, a passenger and pirates as the client came with [cs20](cs20-new-story-missions.md), which has the new fields. Stories with memory are B-070.
 - The words of an AI are checked for form and facts, not for taste.
 - The words of the files are English. The questions and answers around them can be translated.
 - The Mac's log is the only place where a bad file is named.

@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "id": "core/snow-for-the-school",
+  "author": "Pioneer AI fork",
+  "license": "GPL-3.0",
+  "genre": "comedy",
+  "title": "Eight tons of snow",
+  "client": {
+    "name": "Greta Halloran",
+    "job": "Headteacher",
+    "gender": "female"
+  },
+  "advert": "Real snow for a school that has never seen any. {pay}.",
+  "request": "My class has read a book about winter, and now there is no peace. In these crates is snow, real snow, from a comet. Take it to our sister school at {stop1}. They have the only hall that is cold enough. If something drips, fly faster.",
+  "urgency": "normal",
+  "cargo": "medium",
+  "stops": [
+    {
+      "place": "station:other",
+      "message": "Two hundred children stand in front of the open crates and nobody says a word. Then a small girl asks what it is for. The headteacher thinks about it. The first snowball hits her at the back of the head."
+    }
+  ],
+  "late": "It is eight tons of water now. The children are very polite about it, which is worse."
+}

@@ -29,6 +29,11 @@ public:
 	bool OnCollision(Body *o, Uint32 flags, double relVel) override;
 	vector3d GetAngularMomentum() const;
 	double GetAngularInertia() const { return m_angInertia; }
+	// FORK: cs16 -- CustomCodeDoc/change-sets/cs16-ship-turning.md
+	// A ship is harder to turn around one axis than around another. Without this, a body is a ball, as in upstream.
+	void SetInertiaPerMass(const vector3d &shape) { m_inertiaPerMass = shape; }
+	vector3d GetAngularInertiaAxes() const; // kg m^2, for the body's own x, y and z
+	vector3d GetAngularResponse(const vector3d &torque) const; // the change of the angular velocity, not relative to the body
 	void SetMassDistributionFromModel();
 	void SetMoving(bool isMoving);
 	bool IsMoving() const { return m_isMoving; }
@@ -102,6 +107,7 @@ private:
 	double m_mass;
 	double m_massRadius; // set in a mickey-mouse fashion from the collision mesh and used to calculate m_angInertia
 	double m_angInertia; // always sphere mass distribution
+	vector3d m_inertiaPerMass = vector3d(0.0); // FORK: cs16. Not saved: a ship gets it from its model
 	bool m_isMoving;
 
 	vector3d m_externalForce;

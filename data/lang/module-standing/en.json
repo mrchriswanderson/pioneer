@@ -1,59 +1,11 @@
 {
-  "TITLE": {
-    "description": "Heading of a list: what each group thinks of the player",
-    "message": "What they think of you"
-  },
   "ENEMY": {
     "description": "The worst opinion of a group",
     "message": "Enemy"
   },
-  "UNWELCOME": {
-    "description": "A bad opinion of a group",
-    "message": "Unwelcome"
-  },
-  "STRANGER": {
-    "description": "No opinion of a group",
-    "message": "Stranger"
-  },
-  "KNOWN": {
-    "description": "A good opinion of a group",
-    "message": "Known"
-  },
   "FRIEND": {
     "description": "The best opinion of a group",
     "message": "Friend"
-  },
-  "WHY_PAID": {
-    "description": "Reason for an opinion",
-    "message": "You paid what they asked"
-  },
-  "WHY_SPARED": {
-    "description": "Reason for an opinion",
-    "message": "You let one of theirs go"
-  },
-  "WHY_SHOT": {
-    "description": "Reason for an opinion",
-    "message": "You fired first on one of theirs"
-  },
-  "WHY_DESTROYED": {
-    "description": "Reason for an opinion",
-    "message": "You destroyed one of theirs"
-  },
-  "WHY_RIVAL": {
-    "description": "Reason for an opinion",
-    "message": "You destroyed a ship of their rivals"
-  },
-  "WHY_LAW": {
-    "description": "Reason for an opinion",
-    "message": "You destroyed a pirate in their space"
-  },
-  "WHY_MISSION": {
-    "description": "Reason for an opinion",
-    "message": "You finished a mission in their space"
-  },
-  "WHY_FAILED": {
-    "description": "Reason for an opinion",
-    "message": "You failed a mission in their space"
   },
   "HELLO_1": {
     "description": "A friendly pirate calls. {band} is the name of the group, such as 'the Ash Runners'",
@@ -63,24 +15,80 @@
     "description": "A friendly pirate calls. {band} is the name of the group, such as 'the Ash Runners'",
     "message": "No toll from you, captain. Greetings from {band}."
   },
-  "WHY_HELPED": {
-    "description": "Reason for an opinion",
-    "message": "You came when they called"
+  "KNOWN": {
+    "description": "A good opinion of a group",
+    "message": "Known"
+  },
+  "STRANGER": {
+    "description": "No opinion of a group",
+    "message": "Stranger"
+  },
+  "TITLE": {
+    "description": "Heading of a list: what each group thinks of the player",
+    "message": "What they think of you"
+  },
+  "UNWELCOME": {
+    "description": "A bad opinion of a group",
+    "message": "Unwelcome"
   },
   "WHY_BROKEN": {
     "description": "Reason for an opinion",
     "message": "You broke a deal"
   },
+  "WHY_DESTROYED": {
+    "description": "Reason for an opinion",
+    "message": "You destroyed one of theirs"
+  },
+  "WHY_DROPPED": {
+    "description": "",
+    "message": "You did not do what you had promised"
+  },
+  "WHY_ERRAND": {
+    "description": "",
+    "message": "You did what they asked"
+  },
+  "WHY_FAILED": {
+    "description": "Reason for an opinion",
+    "message": "You failed a mission in their space"
+  },
   "WHY_HEARD": {
     "description": "Reason for an opinion",
     "message": "They heard that you broke a deal with others"
+  },
+  "WHY_HELPED": {
+    "description": "Reason for an opinion",
+    "message": "You came when they called"
   },
   "WHY_IGNORED": {
     "description": "Reason for an opinion",
     "message": "You did not come when they called"
   },
+  "WHY_LAW": {
+    "description": "Reason for an opinion",
+    "message": "You destroyed a pirate in their space"
+  },
+  "WHY_MISSION": {
+    "description": "Reason for an opinion",
+    "message": "You finished a mission in their space"
+  },
+  "WHY_PAID": {
+    "description": "Reason for an opinion",
+    "message": "You paid what they asked"
+  },
+  "WHY_RIVAL": {
+    "description": "Reason for an opinion",
+    "message": "You destroyed a ship of their rivals"
+  },
   "WHY_SEEN": {
     "description": "Reason for an opinion",
     "message": "You were seen with pirates"
+  },
+  "WHY_SHOT": {
+    "description": "Reason for an opinion",
+    "message": "You fired first on one of theirs"
+  },
+  "WHY_SPARED": {
+    "description": "Reason for an opinion",
+    "message": "You let one of theirs go"
   }
 }

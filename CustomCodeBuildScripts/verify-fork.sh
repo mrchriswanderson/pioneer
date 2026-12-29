@@ -3,7 +3,7 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/verify-fork.sh
-# Version: 1.10.0
+# Version: 1.11.0
 # Changed: 2026-12-28 07:19:03 PM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
@@ -163,6 +163,14 @@ check_guards() {
   g "cs15 a pirate gets its band from the template" 1 '== ShipTemplates.GenericPirate and M.band()' data/modules/Standing/Standing.lua
   g "cs18 a deal lets the player pass" 1 '^Standing.passes = M.with' data/modules/Alliances/Alliances.lua
   g "cs18 markers in StoryMissions.lua" 2 'FORK: cs18' data/modules/StoryMissions/StoryMissions.lua
+  g "cs16 every ship gets its shape and the limits of its crew" 1 'm_propulsion->SetTurning(turning);' src/Ship.cpp
+  g "cs16 a turn uses the shape of the body" 1 'GetAngularResponse(m_torque)' src/DynamicBody.cpp
+  g "cs16 the limits bind the flight computer" 1 'rate > m_turning.maxRate' src/ship/Propulsion.cpp
+  g "cs16 the hand controls know them too" 1 'GetTurnAccel(axis) \* thrustPower' src/ship/PlayerShipController.cpp
+  g "cs16 the autopilot turns in time for braking" 1 'sdiff < maxdecel \* turnTime' src/ShipAICmd.cpp
+  g "cs16 a nimble ship uses its turning in a fight" 1 'UseTurning(targpos, targvel, evadethrust);' src/ShipAICmd.cpp
+  g "cs16 a collision uses the shape" 6 'GetAngularResponse' src/Space.cpp
+  g "cs16 scripts can ask for the turn time" 1 '"GetTurnTime", l_ship_get_turn_time' src/lua/LuaShip.cpp
   g "cs17 no head tracking without a setting" 1 'if (port > 0) m_headtrackingManager->Connect' src/ship/ShipViewController.cpp
   g "cs17 off by default, and in the config file" 1 'map\["HeadtrackingPort"\] = "0"' src/GameConfig.cpp
   g "cs17 marker in ShipViewController.cpp" 1 'FORK: cs17' src/ship/ShipViewController.cpp
@@ -216,5 +224,6 @@ echo "Total: $FAILS FAIL, $WARNS WARN"
 # 2026-12-28 - 1.7.0: Guards for cs14.
 # 2026-12-28 - 1.8.0: Guards for cs15.
 # 2026-12-28 - 1.9.0: Guards for cs17, from master, and cs18.
-# 2026-12-28 - 1.10.0: Guards for cs21.
+# 2026-12-28 - 1.10.0: Guards for cs16.
+# 2026-12-28 - 1.11.0: Guards for cs21.
 #-------------------------------------------------------------------------------------/

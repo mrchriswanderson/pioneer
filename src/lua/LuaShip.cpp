@@ -1152,6 +1152,23 @@ static int l_ship_get_thruster_acceleration(lua_State *l)
 	return 1;
 }
 
+/* Method: GetTurnTime
+ *
+ * FORK: cs16 -- CustomCodeDoc/change-sets/cs16-ship-turning.md
+ * Returns how long the ship needs to turn around, from rest to rest, at its mass of now
+ *
+ * Returns:
+ *
+ *   time - number, seconds for 180 degrees
+ *
+ */
+static int l_ship_get_turn_time(lua_State *l)
+{
+	Ship *s = LuaObject<Ship>::CheckFromLua(1);
+	LuaPush(l, s->GetComponent<Propulsion>()->GetTurnTime(M_PI));
+	return 1;
+}
+
 /* Method: GetOrbit
  *
  * Returns current orbital parameters in a table
@@ -1495,6 +1512,7 @@ void LuaObject<Ship>::RegisterClass()
 		{ "GetPosition", l_ship_get_position },
 		{ "GetThrusterState", l_ship_get_thruster_state },
 		{ "GetThrusterAcceleration", l_ship_get_thruster_acceleration },
+		{ "GetTurnTime", l_ship_get_turn_time }, // FORK: cs16
 		{ "GetOrbit", l_ship_get_orbit },
 
 		{ "IsDocked", l_ship_is_docked },

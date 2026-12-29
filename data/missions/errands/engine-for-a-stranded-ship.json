@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "id": "core/engine-for-a-stranded-ship",
+  "author": "Pioneer AI fork",
+  "license": "GPL-3.0",
+  "genre": "rescue",
+  "title": "Twenty tons of somebody's hope",
+  "client": {
+    "name": "Hugo Marchetti",
+    "job": "Shipbuilder",
+    "gender": "male"
+  },
+  "advert": "A heavy engine part to {star}, where a crew is waiting. {pay}.",
+  "request": "A freighter has been stuck at {stop1}, in the {star} system, for five months. The company says that a new part is too expensive. So we made one here, in our free time, all forty of us. It is ugly, it weighs a lot, and it will hold.",
+  "urgency": "normal",
+  "cargo": "large",
+  "stops": [
+    {
+      "place": "star:near",
+      "message": "The crew carries the part in by hand, although there is a crane. On the inside, forty people have scratched their names into the metal. The chief engineer reads all of them aloud, one after the other, before she lets anybody mount it."
+    }
+  ],
+  "late": "The company has sold the ship for scrap. We have asked for the part back. It will hang in our canteen."
+}

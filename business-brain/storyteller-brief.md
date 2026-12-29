@@ -15,15 +15,16 @@ Flying is the job of [the captain](captain-brief.md).
 
 ## 1. What a mission can do today
 
-There is one kind, the **errand**. A client asks the pilot to visit 1 to 3 stations of one star system, one after the other.
+There is one kind, the **errand**. A client asks the pilot to visit 1 to 3 stations, one after the other.
 
 | There is | There is not, yet |
 | --- | --- |
-| A client with a name, a job and a face | Passengers, or cargo of your own choice |
+| A client with a name, a job and a face | Goods of your own choice: cargo is always sealed crates |
 | A line on the board, and what the client says | A choice that changes the story |
-| A message at each stop. The story goes on there | A mission in another star system |
+| A message at each stop. The story goes on there | More than one other star in a mission |
 | Pay after the last stop, and a deadline | A client who remembers the pilot |
 | Danger: a pirate may wait on the way | A pirate whom you name or describe |
+| Another star, cargo, the client as a passenger, or a band of pirates as the client | Orders to kill, rob or smuggle |
 
 Small things that a pilot carries by hand are fine: a letter, a box, a recording. The game shows nothing in the cargo hold.
 
@@ -39,6 +40,15 @@ Small things that a pilot carries by hand are fine: a letter, a box, a recording
 You write why somebody wants the crates. Say "my crates", never how many, and do not promise a pirate, because it does not always come. One stop must be farther
 away than a million kilometers. Dangerous missions are the salt, not the meal: about one in four.
 
+**Four things that a story can have.** `story_context` says under `possible_here` which of them work. Use one where the story needs it.
+
+| Write | What happens |
+| --- | --- |
+| A stop with the place `star:near` | The game picks a station of an inhabited star nearby. `{star}` is its name, and the request must say it. After it comes nothing, or `station:start`: the way home |
+| `"cargo": "small"`, `"medium"` or `"large"` | 2, 8 or 20 t of sealed crates |
+| `"passenger": true` | The client comes along and needs a cabin. `on_the_way` is what they say once during the flight |
+| `"pirates": true` | The client works for the band of pirates of this place. Only a pilot whom they know sees it. `{band}` and `{rival}` are names such as "the Grey Lanterns": put them in the middle of a sentence. Keep it human: a cook, a doctor, a debt |
+
 ## 3. What is true here
 
 - **Humans only.** No aliens, and nothing that proves them. A mystery may stay open.
@@ -48,7 +58,7 @@ away than a million kilometers. Dangerous missions are the salt, not the meal: a
 
 ## 4. The rules that the game checks
 
-- Write `{pay}`, `{deadline}`, `{client}`, `{start}`, `{system}`, `{stop1}`, `{stop2}` and `{stop3}`. The game fills them in. A sum of money in the
+- Write `{pay}`, `{deadline}`, `{client}`, `{start}`, `{system}`, `{stop1}`, `{stop2}` and `{stop3}`, and `{star}`, `{band}` and `{rival}` where they exist. The game fills them in. A sum of money in the
   text is refused, and so is the name of a station that is not a stop.
 - The request must contain `{stop1}`.
 - The texts speak to a pilot in the story. Words such as "copilot" and "player", and orders to an AI, are refused.
