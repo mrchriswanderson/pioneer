@@ -252,7 +252,7 @@ can think and react in real time, and can take the controls at any moment. What 
   missiles or dock. Steering and guns come later (Chris, 2026-12-29). The draft design for B-040 to B-043: [2026-12-29-ship-computer-and-sensors.md](2026-12-29-ship-computer-and-sensors.md)
 - [ ] **B-030** **Flight plans:** the AI writes a list of steps, the game checks it and flies it alone, with a safe stop when a step fails
 - [ ] **B-041** **Sensors as limits:** delay, range and accuracy decide what a program knows, and better sensors improve them. A sensor also shows how visible the player's own ship is to others (Chris)
-- [ ] **B-042** The same sensor limits for the player's ship and the AI ships (Claude)
+- [ ] **B-042** The same sensor limits for the player's ship and the AI ships, pirates too (Claude's idea, decided by Chris on 2026-12-29)
 - [ ] **B-112** **Different types of engines** (Chris asked on 2026-12-28: "Do we want to have different engine type? Let us talk about it and maybe that
   is a later release?"). **A proposal by Claude, still to be discussed.** Today all ships have one kind, in grades that only push harder. Three examples:
   - *Standard hydrogen drive*, today's: a bit of everything
@@ -267,7 +267,8 @@ A program cannot reach files, the network or the rest of the game.
 **kOS is an example, not a source.** It is under GPL-3.0, like Pioneer. We describe the ideas in our own words and write our own code.
 
 **Decided on 2026-12-29 (Chris):** programs in Lua; decisions first, steering later; better computers give speed, memory and ports, not better aim; a slow first computer
-in every new game, with one program. **Still open:** six points in the [design](2026-12-29-ship-computer-and-sensors.md) sec. 10.
+in every new game, with one program. CPU, memory and ports sit in sockets inside the computer. The main sensor uses the sensor slot, and small listening sensors use utility slots.
+Light is real, also in fights. Pirates get the same sensor limits. The AI may change the program during a fight, within limits agreed before the flight. **Still open:** relic matter, in the [design](2026-12-29-ship-computer-and-sensors.md) sec. 10.
 
 ### 4.3 Release r5: living stories
 
@@ -359,6 +360,7 @@ Wanted, or only an idea. The label at the end says whose.
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | B-040 to B-043: sockets inside the computer, places for sensors, real light, equal limits for pirates, and program changes in a fight (Chris). |
 | 2026-12-29 | B-040 and B-043: Lua, a chain of parts, decisions first, and a slow first computer (Chris). One joined design for r4. |
 | 2026-12-29 | B-118, autosave from the start, and B-119, a save every 5 minutes in flight, in r3 (Chris). Ticked: seen by Claude in test copies. |
 | 2026-12-28 | B-114, tuned again after B-117. |

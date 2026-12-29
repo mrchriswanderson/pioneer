@@ -10,7 +10,7 @@ metadata:
 # Sensors and the ship computer
 
 > **Since 2026-12-29 the [joined design](2026-12-29-ship-computer-and-sensors.md) decides for r4.** It replaces sec. 6 (the computer), sec. 9 (the first set) and sec. 10 (the questions) here.
-> Physics, tracks, sensors, relic matter and tricks (sec. 2 to 5 and 7) stay valid.
+> Physics, tracks, sensors, relic matter and tricks (sec. 2 to 5 and 7) stay valid. Of the questions in sec. 10, Chris decided 1 to 3 as recommended. Question 4, relic matter, is open.
 
 **What this is.** A concept for r4 of the [backlog](backlog.md): the sensors a ship can carry (B-041, B-042), the computer that uses their
 data (B-043), and what a combat program sees (B-040). **What this is not:** a specification or code. Every game number here is
