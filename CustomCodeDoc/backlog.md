@@ -33,7 +33,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-114**.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-116**.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
 - **A bug gets a number here too**, and its text starts with **Bug:**. How bugs are handled, and who decides what: [README.md](README.md) sec. 3.
@@ -322,11 +322,14 @@ Wanted, or only an idea. The label at the end says whose.
   start to end yet
 - [ ] **B-068** **Videos on how to play**, on YouTube. **Planned:** [six videos, three with a script](../business-brain/guides/videos/README.md); none is recorded
 - [ ] **B-073** **A star atlas** that records who found each place first (Claude)
+- [ ] **B-115** **Bug, from the original Pioneer:** six more questions and orders of the game's scripts lack the check for an open flight that B-109 added, such as
+  `Game.GetDateTime()`. Found by reading the code, not by a crash ([cs21](change-sets/cs21-game-log.md) sec. 3) (Claude)
 
 ## History
 
 | When | What |
 | --- | --- |
+| 2026-12-28 | B-115, a bug: six neighbours of B-109 with the same missing check. Not fixed, and in no release yet. |
 | 2026-12-28 | The Log Book (B-035) and AI sleep (B-097) are ticked: seen by Claude in test copies. B-113, a bug with saved games, is new and fixed. |
 | 2026-12-28 | B-108, the log of the game before, B-109, a crash in the main menu, and B-110, an error when the game closes during a jump, in r3. Ticked: seen by Claude in test copies. |
 | 2026-12-28 | B-098 ticked: seen by Claude in test copies. |

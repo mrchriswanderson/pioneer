@@ -47,7 +47,7 @@ Chris asked whether the log of a running game showed errors. Two things made tha
 answers false there now. This is a fault of the original Pioneer.
 
 **Some neighbours in `src/lua/LuaGame.cpp` have the same fault** and are not changed here: `GetTimeAcceleration`, `GetRequestedTimeAcceleration`,
-`SetTimeAcceleration`, `GetDateTime`, `SetWorldCamType` and `GetHyperspaceTravelledPercentage`.
+`SetTimeAcceleration`, `GetDateTime`, `SetWorldCamType` and `GetHyperspaceTravelledPercentage`. They are B-115 in the [backlog](../backlog.md).
 
 ## 4. An error when the game closes during a jump (B-110)
 
