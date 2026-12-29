@@ -403,7 +403,7 @@ One number per kilometer does not work: a flight between two planets is hundreds
 - **Flying in circles does not count.** Otherwise a ship in orbit at 10,000 times the speed of time would collect finds in seconds. A port gives at most one find for each arrival and each departure.
 - **A find waits until the ship is slow enough,** under about 10 km/s. Nobody can stop for a box while passing it at a thousand kilometers in a second. So most finds lie near ports, where a flight begins and ends.
 - **A fight is extra.** What a destroyed ship leaves behind is there because of the fight, and is not counted.
-- **One thing to repair first:** traders are meant to drop cargo when they are attacked. In the code, `data/modules/TradeShips/Events.lua:261` does not say how much, and `Ship:Jettison` then does nothing. Read, not run.
+- **One thing to repair first (B-177):** traders are meant to drop cargo when they are attacked. In the code, `data/modules/TradeShips/Events.lua:261` does not say how much, and `Ship:Jettison` then does nothing. Read, not run.
 
 ## 10. An idea to talk about: fines for dumping
 
