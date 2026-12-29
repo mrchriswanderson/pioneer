@@ -302,6 +302,7 @@ protected:
 private:
 	friend struct ReentryGlowSetupVisitor;
 	float GetECMRechargeTime();
+	bool SavedByEscapePod(Body *attacker); // FORK: cs29
 	void DoThrusterSounds() const;
 	void Init();
 	void TestLanded();

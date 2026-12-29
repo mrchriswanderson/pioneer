@@ -12,6 +12,7 @@
 #include "Pi.h"
 #include "SectorView.h"
 #include "Sfx.h"
+#include "Space.h" // FORK: cs29
 #include "SpaceStation.h"
 #include "StringF.h"
 #include "SystemView.h" // for the transfer planner
@@ -53,6 +54,37 @@ void Player::SetShipType(const ShipType::Id &shipId)
 {
 	Ship::SetShipType(shipId);
 	InitCockpit();
+}
+
+// FORK: cs29 -- CustomCodeDoc/change-sets/cs29-escape-pod.md. The ship explodes, and the player flies on in the pod. It is the same
+// body with another ship type, because all of the game holds on to the one player. Not during the physics: only from a script.
+void Player::LaunchEscapePod(const ShipType::Id &podId)
+{
+	SfxManager::AddExplosion(this);
+	Sound::BodyMakeNoise(this, "Explosion_1", 1.0f);
+
+	AIClearInstructions();
+	m_controller->SetFlightControlState(CONTROL_MANUAL);
+	ClearThrusterState();
+	SetNavTarget(0);
+	SetCombatTarget(0);
+	SetFollowTarget(0);
+
+	// For all others the ship is gone: pilots and missiles lose their target, and a docking bay is free again
+	for (Body *b : Pi::game->GetSpace()->GetBodies()) {
+		if (b != this) b->NotifyRemoved(this);
+	}
+
+	// When it was lost in the moment of a jump, the pod arrives in its place
+	if (GetFlightState() != HYPERSPACE) {
+		Ship::AbortHyperjump();
+		SetFlightState(FLYING);
+	}
+	SetShipType(podId);
+	UpdateEquipStats();
+	SetInvulnerable(true); // SetShipType resets it
+	if (GetFlightState() == FLYING)
+		SetVelocity(GetVelocity() + GetOrient().VectorY() * 15.0);
 }
 
 void Player::SaveToJson(Json &jsonObj, Space *space)

@@ -20,6 +20,14 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-29 -- The escape pod
+
+**Work item:** B-121
+**Status:** `IN PROGRESS`, for r3.1
+
+- [cs29](change-sets/cs29-escape-pod.md): losing the ship no longer ends the game. A pod saves everybody, a ship picks it up, and the player starts again at a station with a simple ship.
+  Money, reputation, the Log Book and the AI's memory stay. The ship, its equipment and its cargo are lost.
+
 ## 2026-12-29 -- The game saves by itself
 
 **Work item:** B-118, B-119

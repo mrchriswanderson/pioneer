@@ -22,6 +22,7 @@ copilot that talks with the player and flies the ship.
 | [r2](https://github.com/mrchriswanderson/pioneer/releases/tag/r2) | The copilot at the station: prices, missions, jobs by prompt. Then combat, and jumps to other stars | Published 2026-12-28. Codex is untested (B-014) |
 | [r2.1](https://github.com/mrchriswanderson/pioneer/releases/tag/r2.1) | r2 with three bugs fixed: B-096, B-106, B-107 | Published 2026-12-28 |
 | **r3** | Fly and fight for real: ships that turn like real ships, pirates, friends and deception, new missions, a Log Book | Next, sec. 4.1 |
+| **r3.1** | The escape pod: losing the ship no longer ends the game | After r3, sec. 4.1b |
 | **r4** | The ship computer, its programs and its sensors | Planned, sec. 4.2 |
 | **r5** | Living stories: people, bounty hunters, smugglers | Planned, may change. Sec. 4.3 |
 | **r6** | AI captains with ships and a memory of their own | Planned, may change. Sec. 4.4 |
@@ -238,6 +239,13 @@ the one in `src/Ship.cpp`.
 
   So a fix also needs better aiming or weaker dodging, and then all fights must be measured and tuned again (`measure-fights.sh`)
 
+### 4.1b Release r3.1: the escape pod
+
+A small release right after r3 (Chris, 2026-12-29).
+
+- [ ] **B-121** **An escape pod:** losing the ship no longer ends the game. The ship, its equipment and its cargo are lost, the money is not. Every ship always has a pod
+  (Chris, 2026-12-29). The design: [cs29](change-sets/cs29-escape-pod.md)
+
 ### 4.2 Release r4: the ship computer
 
 Chris wants a ship computer after the example of [kOS](https://github.com/KSP-KOS/KOS), a mod that puts programmable computers into Kerbal Space Program
@@ -352,6 +360,8 @@ Wanted, or only an idea. The label at the end says whose.
   [the steps](../business-brain/guides/set-up-your-captain.md) and [the page](../business-brain/guides/where-we-are-heading.md); nobody has followed the steps from
   start to end yet
 - [ ] **B-068** **Videos on how to play**, on YouTube. **Planned:** [six videos, three with a script](../business-brain/guides/videos/README.md); none is recorded
+- [ ] **B-122** **Insurance for the ship,** once the escape pod works (Chris, 2026-12-29)
+- [ ] **B-123** A pirate or a friend picks up the escape pod, for the story releases (Claude)
 - [ ] **B-073** **A star atlas** that records who found each place first (Claude)
 - [ ] **B-115** **Bug, from the original Pioneer:** six more questions and orders of the game's scripts lack the check for an open flight that B-109 added, such as
   `Game.GetDateTime()`. Found by reading the code, not by a crash ([cs21](change-sets/cs21-game-log.md) sec. 3) (Claude)
@@ -360,6 +370,7 @@ Wanted, or only an idea. The label at the end says whose.
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | New: B-121, the escape pod, in a new release r3.1, and B-122, insurance (Chris). B-123, an idea. |
 | 2026-12-29 | B-040 to B-043: sockets inside the computer, places for sensors, real light, equal limits for pirates, and program changes in a fight (Chris). |
 | 2026-12-29 | B-040 and B-043: Lua, a chain of parts, decisions first, and a slow first computer (Chris). One joined design for r4. |
 | 2026-12-29 | B-118, autosave from the start, and B-119, a save every 5 minutes in flight, in r3 (Chris). Ticked: seen by Claude in test copies. |

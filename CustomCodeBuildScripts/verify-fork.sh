@@ -3,8 +3,8 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/verify-fork.sh
-# Version: 1.17.0
-# Changed: 2026-12-29 06:40:28 AM PST
+# Version: 1.18.0
+# Changed: 2026-12-29 08:45:00 AM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   Is this fork still in order? Run it before every hand-off and during every upstream merge.
@@ -174,6 +174,13 @@ check_guards() {
   g "cs17 no head tracking without a setting" 1 'if (port > 0) m_headtrackingManager->Connect' src/ship/ShipViewController.cpp
   g "cs17 off by default, and in the config file" 1 'map\["HeadtrackingPort"\] = "0"' src/GameConfig.cpp
   g "cs17 marker in ShipViewController.cpp" 1 'FORK: cs17' src/ship/ShipViewController.cpp
+  g "cs29 the pod comes before the player's death, twice" 2 'if (SavedByEscapePod(' src/Ship.cpp
+  g "cs29 scripts can launch the pod" 1 '"LaunchEscapePod", l_player_launch_escape_pod' src/lua/LuaPlayer.cpp
+  g "cs29 the pod has a name" 1 '"ESCAPE_POD": {' data/lang/ships/en.json
+  g "cs29 no pods for sale or parked at stations" 1 "def.id ~= 'escape_pod'" data/modules/BulkShips.lua
+  for mission in CargoRun Taxi FindPerson Scoop SearchRescue; do
+    g "cs29 $mission ends when the ship is lost" 1 'Event.Register("onPlayerShipLost"' "data/modules/$mission/$mission.lua"
+  done
   g "cs27 autosave is on by default" 1 'map\["EnableAutosave"\] = "1"; // FORK: cs27' src/GameConfig.cpp
   g "cs27 Continue also finds a save on the way" 1 "Game.CanLoadGame('_timed1')" data/pigui/views/mainmenu.lua
   g "cs21 the previous log is kept" 1 'Log::KeepPreviousLog("output.txt", "output-previous.txt")' src/Pi.cpp
@@ -249,4 +256,5 @@ echo "Total: $FAILS FAIL, $WARNS WARN"
 # 2026-12-28 - 1.15.0: Guard for cs22.
 # 2026-12-28 - 1.16.0: Guards for cs25.
 # 2026-12-29 - 1.17.0: Guards for cs27.
+# 2026-12-29 - 1.18.0: Guards for cs29.
 #-------------------------------------------------------------------------------------/

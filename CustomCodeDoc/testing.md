@@ -29,6 +29,7 @@ name it: `CustomCodeBuildScripts/test-mac.sh --no-build renderer`.
 | `fork` | Our changes to upstream's files are all there: `verify-fork.sh` | 30 s |
 | `quit-in-jump` | The game quits in the middle of a jump to another star, without an error | 90 s |
 | `autosave` | The game saves at docking, on the way and at the end when nobody chose, and saves nothing when autosave is off | 90 s |
+| `escape-pod` | A lost ship ends in the escape pod and at a station: in a fight, in a crash, without a station, from old saves. Combat practice has no pod | 300 s |
 | `lua-names` | Our game scripts use no name that nothing defines. The game would close at that line | 60 s |
 
 - **A test that hangs is stopped at its limit and fails.** So is everything it started.
@@ -63,6 +64,7 @@ Tried on 2026-12-25 with stand-ins:
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | `escape-pod`. |
 | 2026-12-29 | `autosave`. |
 | 2026-12-28 | `quit-in-jump`, and `game` checks the log of the game before. |
 | 2026-12-26 | `lua-names`. |
