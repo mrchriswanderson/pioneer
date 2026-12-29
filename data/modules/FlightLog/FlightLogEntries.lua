@@ -15,6 +15,7 @@ local Character = require 'Character'
 local ui = require 'pigui'
 local Lang = require 'Lang'
 local l = Lang.GetResource("ui-core")
+local logbook = Lang.GetResource("module-logbook") -- FORK: cs19 -- CustomCodeDoc/change-sets/cs19-log-book.md
 -- end of formating / localisation stuff
 
 FlightLogEntry = {}
@@ -266,8 +267,10 @@ end
 ---@param money		integer		The amount of money the player has
 ---@param location	string[]	A number of string elements that can be compsed to create a localized description of the location.  See composeLocationString
 ---@param entry string The user entered custom test for this entry
-function FlightLogEntry.Custom:Constructor( systemp, time, money, location, entry )
+---@param author string? 'ai' when the AI copilot wrote it, nil for the player
+function FlightLogEntry.Custom:Constructor( systemp, time, money, location, entry, author ) -- FORK: cs19 author
 	FlightLogEntry.Base.Constructor( self, time, entry, true )
+	self.author = author
 
 	self.systemp = systemp
 	self.time = time
@@ -276,30 +279,32 @@ function FlightLogEntry.Custom:Constructor( systemp, time, money, location, entr
 end
 
 function FlightLogEntry.Custom:Serialize()
-	return { systemp = self.systemp, time = self.time, money = self.money, location = self.location, entry = self.entry }
+	return { systemp = self.systemp, time = self.time, money = self.money, location = self.location, entry = self.entry, author = self.author } -- FORK: cs19 author
 end
 
 function FlightLogEntry.Custom.Unserialize( data )
-	return FlightLogEntry.Custom.New( data.systemp, data.time, data.money, data.location, data.entry )
+	return FlightLogEntry.Custom.New( data.systemp, data.time, data.money, data.location, data.entry, data.author ) -- FORK: cs19 author
 end
 
 Serializer:RegisterClass("FlightLogEntry.Custom", FlightLogEntry.Custom)
 
 ---@return string The name for this log entry type
 function FlightLogEntry.Custom:GetLocalizedName()
-	return l.LOG_CUSTOM;
+	return logbook.NOTES; -- FORK: cs19
 end
 
 ---@param earliest_first boolean set to true if your sort order is to show the earlist first dates
 ---@return table<string, string>[] An array of key value pairs, the key being localized and the value being formatted appropriately.
 function FlightLogEntry.Custom:GetDataPairs( earliest_first )
-	return {
+	local o = {
 		{ l.DATE, self.formatDate(self.time) },
 		{ l.LOCATION, self.composeLocationString(self.location) },
 		{ l.IN_SYSTEM, ui.Format.SystemPath(self.systemp) },
 		{ l.ALLEGIANCE, asFaction(self.systemp) },
 		{ l.CASH, Format.Money(self.money) }
 	}
+	if self.author == 'ai' then table.insert( o, 1, { logbook.WRITTEN_BY, logbook.AI_COPILOT } ) end -- FORK: cs19
+	return o
 end
 
 ---@return boolean true if this has a Delete() method

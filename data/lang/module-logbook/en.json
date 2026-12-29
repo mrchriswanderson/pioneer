@@ -1,0 +1,98 @@
+{
+  "TITLE": {
+    "description": "Title of the screen with the log of the ship: travel, missions, events and the captain's notes",
+    "message": "Log Book"
+  },
+  "NOTES": {
+    "description": "Kind of log entry: notes that the player or the AI has written. Also a checkbox that shows or hides them",
+    "message": "Captain's notes"
+  },
+  "MISSIONS": {
+    "description": "Kind of log entry: missions that were accepted or have ended. Also a checkbox that shows or hides them",
+    "message": "Missions"
+  },
+  "EVENTS": {
+    "description": "Kind of log entry: fights, tolls, damage, fines and changed opinions. Also a checkbox that shows or hides them",
+    "message": "Events"
+  },
+  "WRITTEN_BY": {
+    "description": "Label before the name of who wrote a note",
+    "message": "Written by"
+  },
+  "AI_COPILOT": {
+    "description": "The writer of a note, when the AI wrote it",
+    "message": "The AI copilot"
+  },
+  "WHAT": {
+    "description": "Label before the description of what happened",
+    "message": "What happened"
+  },
+  "TAKEN": {
+    "description": "A mission was accepted. {what} is the kind of mission or its title",
+    "message": "Accepted: {what}, for {client}"
+  },
+  "DONE": {
+    "description": "A mission ended well. {what} is the kind of mission or its title",
+    "message": "Finished: {what}, for {client}"
+  },
+  "FAILED": {
+    "description": "A mission failed. {what} is the kind of mission or its title",
+    "message": "Failed: {what}, for {client}"
+  },
+  "ENDED": {
+    "description": "A mission ended, and it is not known how. {what} is the kind of mission or its title",
+    "message": "Ended: {what}, for {client}"
+  },
+  "TO": {
+    "description": "Added to a mission: its destination",
+    "message": "To {place}"
+  },
+  "REWARD": {
+    "description": "Added to an accepted mission",
+    "message": "Reward {cash}"
+  },
+  "DUE": {
+    "description": "Added to an accepted mission",
+    "message": "Due {date}"
+  },
+  "PAID": {
+    "description": "Added to a mission that has ended",
+    "message": "Paid {cash}"
+  },
+  "NOT_PAID": {
+    "description": "Added to a mission that has ended",
+    "message": "Not paid"
+  },
+  "ACCEPTED_ON": {
+    "description": "Added to a mission that has ended",
+    "message": "Accepted on {date}"
+  },
+  "FIGHT": {
+    "description": "A fight has ended. {result} is one of the RESULT texts",
+    "message": "Fight with {enemies}: {result}. Hull lost: {hull}%"
+  },
+  "RESULT_WON": {
+    "description": "How a fight ended",
+    "message": "won"
+  },
+  "RESULT_SOME": {
+    "description": "How a fight ended",
+    "message": "got away, some of them destroyed"
+  },
+  "RESULT_AWAY": {
+    "description": "How a fight ended",
+    "message": "got away"
+  },
+  "TOLL": {
+    "description": "The player dropped cargo that a pirate wanted",
+    "message": "Dropped cargo for {pirate}: {goods}"
+  },
+  "DAMAGE": {
+    "description": "The ship was damaged without a fight",
+    "message": "The hull was damaged: {before}% to {after}%"
+  },
+  "FINE": {
+    "description": "The player got a fine",
+    "message": "Fine of {cash}: {crime}"
+  }
+}

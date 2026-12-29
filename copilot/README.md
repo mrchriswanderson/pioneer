@@ -9,7 +9,7 @@ supported by the Pioneer developers. License: [GPL-3.0](LICENSE), like the game.
 | | |
 | --- | --- |
 | **Needs** | Pioneer from this fork, Node 24 or later, an AI app that speaks MCP. Not on Windows yet |
-| **It can** | See the ship and the star system, look up other stars and jump to them, set a target, fly to a place, orbit, dock, undock, change the time acceleration, chat. At a station: read the prices and the Bulletin Board, with each mission's details. Accept lawful missions in this star system. Refuel, repair, service the hyperdrive, pay fines, buy equipment and goods, up to the amount you allow, and above it only after your Yes in the window. Check the ship before a launch. Scan other ships, guess how good their pilots are, and estimate the chance of winning |
+| **It can** | See the ship and the star system, look up other stars and jump to them, set a target, fly to a place, orbit, dock, undock, change the time acceleration, chat. At a station: read the prices and the Bulletin Board, with each mission's details. Accept lawful missions in this star system. Refuel, repair, service the hyperdrive, pay fines, buy equipment and goods, up to the amount you allow, and above it only after your Yes in the window. Check the ship before a launch. Scan other ships, guess how good their pilots are, and estimate the chance of winning. Read and write the Log Book, and leave a memory for the next captain in the saved game |
 | **It cannot yet** | Buy ships, take equipment out of the ship, fire missiles, or wake up by itself when it has stopped listening |
 | **Your ship needs** | An autopilot. The ships of a new game have one |
 
@@ -94,6 +94,23 @@ Check it with `claude mcp list`. `pioneer` must be there. In a new session, `/mc
    you brought. With five open missions it asks about the next one. Below the box you see what it has spent by itself, and a button to count anew.
 8. `Take care of the ship` is one request for fuel, hull, fine and hyperdrive, with one price. `Are we ready to fly to Earth?` checks the
    ship and your missions, and says about how long the trip takes and how much fuel it needs.
+
+### Stop, and go on another day
+
+1. Press **Sleep** in the AI copilot window, or tell the AI that you want to stop. The AI writes down where things stand, and the game saves and pauses. Then close both.
+2. Next time, press **Continue game** in the main menu.
+3. Open your AI app and write again: `Be my copilot in Pioneer. Keep listening for me in the game.` It can be another AI than before.
+
+The AI gets its notes, tells you where you are, and asks for **Let the AI fly**. That permission never comes back by itself.
+
+- **After a crash or a closed window** the same three steps work. While an AI is on board, the game saves about every five minutes, in two saved games of its own.
+- **The memory belongs to the saved game.** When you load an older one, the AI knows what it knew then.
+- It holds the AI's short notes, the last flight, the standing order, the spending and the last six lines of your talk. If you give a saved game to somebody, they get these too.
+
+### The Log Book
+
+**Log Book** on your ship's information screen shows your missions with their end and pay, fights, tolls, damage, fines, who changed their mind about you, and the places you
+visited. You and the AI both write notes there. The AI reads it too: ask `What have we done so far?`
 
 ### Who your captain is
 

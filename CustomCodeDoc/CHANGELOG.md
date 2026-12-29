@@ -30,6 +30,17 @@ metadata:
 - `Game.InHyperspace()` answers no when no flight is open. Before, the game crashed there.
 - Closing the game during a jump to another star no longer ends in a script error.
 
+## 2026-12-28 -- The Log Book, and an AI captain that remembers
+
+**Work item:** B-035, B-097
+**Status:** `COMMITTED`, for r3
+
+- [cs19](change-sets/cs19-log-book.md): the flight log is now the Log Book. It also shows missions with their end and pay, fights, tolls, damage, fines, and who changed their mind about you.
+- The AI captain has a memory in the saved game. Stop the game and the AI, and go on another day, also with another AI. The permission to fly never comes back by itself.
+- With an AI on board the game saves about every five minutes, and **Continue** takes the newest saved game.
+- The copilot has two new tools, `pioneer_memory` and `pioneer_log`, and its window has a **Sleep** button.
+- A game that was saved after a ship had disappeared in a certain way could not be loaded any more. It loads now, also when it was saved before this change.
+
 ## 2026-12-28 -- New kinds of story missions
 
 **Work item:** B-098

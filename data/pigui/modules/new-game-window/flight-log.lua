@@ -265,6 +265,8 @@ FlightLog.reader = Helpers.versioned {{
 				table.insert(value.System, entryWithSafeSystemPath(entry))
 			elseif entryType == 'FlightLogEntry.Station' then
 				table.insert(value.Station, entryWithSafeSystemPath(entry))
+			elseif entryType == 'LogBook.Entry' then -- FORK: cs19 -- CustomCodeDoc/change-sets/cs19-log-book.md
+				-- missions and events: this window cannot edit them, so a new game made from a saved one starts without them
 			else
 				return nil, lui.UNKNOWN_STATION_LOG_ENTRY_FORMAT
 			end

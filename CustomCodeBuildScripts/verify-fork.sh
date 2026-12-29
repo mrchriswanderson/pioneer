@@ -3,8 +3,8 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/verify-fork.sh
-# Version: 1.11.0
-# Changed: 2026-12-28 07:19:03 PM PST
+# Version: 1.12.0
+# Changed: 2026-12-28 07:36:25 PM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   Is this fork still in order? Run it before every hand-off and during every upstream merge.
@@ -178,6 +178,12 @@ check_guards() {
   g "cs21 only the player's changes of frame are logged" 2 'if (IsType(ObjectType::PLAYER)) // FORK: cs21' src/Body.cpp
   g "cs21 no crash without a flight" 1 'LuaPush(l, Pi::game && (Pi::game->IsHyperspace()' src/lua/LuaGame.cpp
   g "cs21 no system is released during a jump" 1 'if Game.system then Economy.ReleaseCachedSystem(Game.system) end' data/libs/SpaceStation.lua
+  g "cs19 a key that is gone does not spoil a saved game" 1 'if (lua_isnil(l, -2)) // FORK: cs19' src/lua/LuaSerializer.cpp
+  g "cs19 markers in FlightLogEntries.lua" 6 'FORK: cs19' data/modules/FlightLog/FlightLogEntries.lua
+  g "cs19 a note keeps its author" 1 'entry = self.entry, author = self.author }' data/modules/FlightLog/FlightLogEntries.lua
+  g "cs19 the page shows missions and events" 6 'FORK: cs19' data/pigui/modules/info-view/06-flightlog.lua
+  g "cs19 the new game window skips them" 1 "entryType == 'LogBook.Entry'" data/pigui/modules/new-game-window/flight-log.lua
+  g "cs19 Continue takes the newest saved game" 1 'Game.LoadGame(Saves.newest())' data/pigui/views/mainmenu.lua
   g "cs03 its folder is compiled" 1 '^	src/aibridge$' CMakeLists.txt
 }
 
@@ -225,5 +231,6 @@ echo "Total: $FAILS FAIL, $WARNS WARN"
 # 2026-12-28 - 1.8.0: Guards for cs15.
 # 2026-12-28 - 1.9.0: Guards for cs17, from master, and cs18.
 # 2026-12-28 - 1.10.0: Guards for cs16.
-# 2026-12-28 - 1.11.0: Guards for cs21.
+# 2026-12-28 - 1.11.0: Guards for cs19.
+# 2026-12-28 - 1.12.0: Guards for cs21.
 #-------------------------------------------------------------------------------------/
