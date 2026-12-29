@@ -41,7 +41,7 @@ local RENEW_S = 10 * DAY     -- a deal can be made anew in its last days
 -- Their help
 local ABROAD = 0.5           -- how often one of theirs is near outside their own area, once for each arrival
 local AGAIN_S = DAY          -- they come at most once in this time
-local HELP_KM = { 15, 25 }  -- near enough to be there in time
+local HELP_KM = { 5, 8 }      -- the fight autopilot flies slowly up to a far enemy. From 15 km the fight was over before they came
 local HELP_THREAT = { 25, 45 }
 local HELP_PILOT = 'veteran' -- who comes for a friend is not a beginner
 local HELP_HULL = 40         -- percent. A helper leaves below this

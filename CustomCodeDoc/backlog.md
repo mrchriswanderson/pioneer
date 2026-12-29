@@ -34,7 +34,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-117**. B-111, B-112, B-114 and B-115 belong to work that is not merged yet.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-118**. B-111, B-112 and B-115 belong to work that is not merged yet.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
 - **A bug gets a number here too**, and its text starts with **Bug:**. How bugs are handled, and who decides what: [README.md](README.md) sec. 3.
@@ -180,7 +180,7 @@ program after it depends on how fast a ship turns.
   - **Fights are a main goal of it** (Chris, 2026-12-28: "the physics need to be part of the fighter and fighting design"). The fight autopilot turns
     with the same code as the travel autopilot, but it does not think about turning: it points at its target and dodges at random. Now it aims
     and hits with the new turning, and gets behind a heavy ship. Keeping a distance from a nimble one was tried and gained nothing
-  - **Still to tune after it:** the practice fights (B-061) and pilots' skill (B-075); and the mask, the pirate types and the alliances
+  - **Tuned after it** (B-114): the practice fights (B-061) and pilots' skill (B-075); and the mask, the pirate types and the alliances
     (B-077 to B-079), which were balanced on the old turning. The chance of winning (B-072) counts turning now
 
 **Pirates, friends and deception** (Chris, 2026-12-26). The [design](2026-12-26-pirates-alliances-and-deception.md) is a draft
@@ -207,6 +207,21 @@ program after it depends on how fast a ship turns.
 
 **For a possible r2.2:** B-113 and B-116. Both are rare, so there is no release only for them. If r2.2 comes for another reason, both go in: the change in `src/lua/LuaSerializer.cpp` and
 the one in `src/Ship.cpp`.
+
+**Fights**
+
+- [x] **B-114** **Fights are measured by a script, and tuned:** pirates, allies, the mask and the practice fights ([cs22](change-sets/cs22-fight-tuning.md)). A first version for Chris to judge
+- [ ] **B-117** **Bug, also upstream:** at normal speed, the fight autopilot gives thrust only for a moment every few seconds. Ships crawl up to each other (8 km take about two minutes), and
+  hardly any pilot dodges. Upstream's commit 15158c611 (May 2026) switches the thrusters off in every step, and the autopilot (`AICmdKill` in `src/ShipAICmd.cpp`) reads its last choice back
+  from them. The fix goes into r3 (Chris, 2026-12-28), as cs25. Two fixes were tried on 2026-12-28, with 72 fights each and one run per row:
+
+  | The autopilot remembers | Fights without a winner after 5 minutes |
+  | --- | --- |
+  | Nothing, as now | 19 of 72 |
+  | Only forward and back | 33 of 72 |
+  | Its whole choice | 66 of 72. Everybody dodges so well that hardly anybody is hit |
+
+  So a fix also needs better aiming or weaker dodging, and then all fights must be measured and tuned again (`measure-fights.sh`)
 
 ### 4.2 Release r4: the ship computer
 
@@ -325,6 +340,7 @@ Wanted, or only an idea. The label at the end says whose.
 
 | When | What |
 | --- | --- |
+| 2026-12-28 | B-114, fights are measured and tuned, and B-117, a bug in the fight autopilot. |
 | 2026-12-28 | B-113 and B-116, two bugs with ships that burn up. Fixed in master, and noted for a possible r2.2. |
 | 2026-12-28 | r2.1 is published (Chris), with the fixes of B-096, B-106 and B-107. |
 | 2026-12-28 | B-098 ticked: seen by Claude in test copies. |

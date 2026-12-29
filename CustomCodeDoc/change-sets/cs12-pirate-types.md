@@ -28,7 +28,7 @@ Pirates should differ in more than their ships: in what they want, whom they dar
 | **Who** | Alone, in a small ship, a beginner | Two to four, regular pilots |
 | **Comes when** | There is any cargo | There are 4 t or more |
 | **Acts** | Follows at 15 to 40 km. Never calls. Watches for 45 s at least | The first one comes near, then the others join from different sides. All attack, and call for the whole cargo |
-| **Decides by** | Its chance to win: from 60% it attacks, below 10% it leaves at once, between it waits up to 6 minutes for a weak moment | The same chance, for a group: the smallest group that wins with 60% comes. None comes when four have less than 25% (changed by [cs14](cs14-mask.md)) |
+| **Decides by** | Its chance to win: from 60% it attacks, below 10% it leaves at once, between it waits up to 6 minutes for a weak moment | The same chance, for a group: the smallest group that wins with 60% comes. None comes when four have less than 50% (changed by [cs14](cs14-mask.md) and [cs22](cs22-fight-tuning.md)) |
 | **Gives up** | At the first hit while it follows. In a fight when its shields are gone, or without shields below 85% hull | When the hold is empty, or when half of them are destroyed |
 | **Also** | Both give up when you dock or get 200 km away | |
 

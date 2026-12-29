@@ -43,7 +43,7 @@ M.types = {
 	},
 	raider = {
 		share = 0.2, least_t = 4, skill = 'regular', scanner = 2, -- the advanced one
-		enough = 0.6, dare = 0.25, -- as many come as win with this chance, and nobody comes when four have less than that
+		enough = 0.6, dare = 0.5, -- as many come as win with this chance, and nobody comes when four have less than that
 		near_m = 1.5e5,          -- here the others join the first one
 		join_km = { 90, 110 },   -- about where the radar ends, each on a side of its own
 		threat = { 10, 35 },     -- of those that join
@@ -185,6 +185,7 @@ function act.raider(p, t)
 		return
 	end
 	if d > LOST_M then return stop('escaped', 'the pirates are left behind') end
+	for _, ship in ipairs(alive(p)) do if not ship:GetCurrentAICommand() then ship:AIKill(Game.player) end end -- the ally it fought is gone
 	local _, tons = loot()
 	if tons == 0 then
 		Comms.ImportantMessage(p.called and l.PAID or l.NOTHING, first.label)
@@ -279,9 +280,21 @@ function M.pay()
 	return d
 end
 
+-- cs22: a raider that is hit by somebody who helps the player fights that one first, so allies take fire away from the player
+function M.turnsOn(ship, by)
+	if ship:hasprop('turned') then return false end
+	ship:setprop('turned', true)
+	ship:AIKill(by)
+	return true
+end
+
 Event.Register('onShipHit', function(ship, by)
-	if not by or not by:exists() or not by:isa('Ship') or not by:IsPlayer() then return end
+	if not by or not by:exists() or not by:isa('Ship') then return end
 	local p = S.party
+	if not by:IsPlayer() then
+		if p and p.type == 'raider' and p.state == 'attacking' and M.has(ship) and not M.has(by) then M.turnsOn(ship, by) end
+		return
+	end
 	if S.over[ship] == 'paid' then
 		-- they had what they wanted, and now somebody shoots at them
 		S.over[ship] = nil

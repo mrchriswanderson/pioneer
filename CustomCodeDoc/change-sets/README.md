@@ -12,7 +12,7 @@ metadata:
 **What this is.** Every change we carry in one of upstream's files. Check each upstream merge against it, because a merge
 can undo a change without any error.
 
-**The next number is cs22.** cs13 was not used here. cs21 is the log work, on a branch of its own. Numbers are never used twice.
+**The next number is cs25.** cs13 was not used here. cs21 is the log work and cs23 the next step of turning, each on a branch of its own. Numbers are never used twice.
 
 | # | Change set | Status | Document | Work item |
 | --- | --- | --- | --- | --- |
@@ -24,6 +24,7 @@ can undo a change without any error.
 | cs06 | The version on the screen | `COMMITTED` | [cs06-version-on-screen.md](cs06-version-on-screen.md) | B-074 |
 | cs07 | Missions with a story, and the agent that writes them | `LIVE-VERIFIED` | [cs07-story-missions.md](cs07-story-missions.md) | B-069 |
 | cs08 | Scanning ships, pilots with different skill, the chance of winning | `COMMITTED` | [cs08-scan-and-pilots.md](cs08-scan-and-pilots.md) | B-072, B-075, B-076 |
+| cs22 | Fights are measured, and tuned | `COMMITTED` | [cs22-fight-tuning.md](cs22-fight-tuning.md) | B-114 |
 | cs24 | The scripts hear about every ship that is destroyed | `LIVE-VERIFIED` | [cs24-ships-that-vanish.md](cs24-ships-that-vanish.md) | B-116 |
 | cs19 | The Log Book, and the memory of the AI captain | `COMMITTED` | [cs19-log-book.md](cs19-log-book.md) | B-035, B-097 |
 | cs20 | New kinds of story missions | `COMMITTED` | [cs20-new-story-missions.md](cs20-new-story-missions.md) | B-098 |
@@ -71,6 +72,7 @@ What an upstream merge could break, per change set.
 - **cs12:** the same line, and the one in `onShipHit` where a hit pirate attacks. Then no scavenger and no raiders come by themselves, or they fight on when they should run.
 - **cs15:** the same line in `data/modules/Pirates.lua` as cs11 and cs12. Then enemies no longer attack on sight. Upstream may also rename `GenericPirate` or the `Make...` functions of
   `ShipBuilder.lua`: then no pirate has a band, and all are strangers, without an error.
+- **cs22:** upstream may let scripts set a ship's shields. Then use that and drop `SetPercentShields`. After any change of fights, run `measure-fights.sh`.
 - **cs24:** upstream may change `Ship::DoDamage` in `src/Ship.cpp`, or send `onShipDestroyed` there itself. Then drop ours, or the event comes twice.
 - **cs19:** upstream may change `FlightLogEntry.Custom`, how the flight log is saved, or the Continue button in `data/pigui/views/mainmenu.lua`. The author of a note must stay the last
   field. If `Mission.Remove` or `PlayerState.AddMoney` changes, missions show the wrong pay, without an error.
@@ -84,6 +86,7 @@ What an upstream merge could break, per change set.
 
 | When | What |
 | --- | --- |
+| 2026-12-28 | cs22. |
 | 2026-12-28 | cs24. |
 | 2026-12-28 | cs19. |
 | 2026-12-28 | cs20. |

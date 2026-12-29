@@ -20,6 +20,14 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-28 -- Fights are measured, and tuned
+
+**Work item:** B-114
+**Status:** `COMMITTED`, for r3
+
+- [cs22](change-sets/cs22-fight-tuning.md): a script flies test fights and prints who wins. After it, pirates of missions are a little weaker, allies are better and come from nearer, pirates
+  arrive with a gun and full shields, and a mask that looks strong no longer attracts scavengers.
+
 ## 2026-12-28 -- A pirate that burns up no longer stops the game
 
 **Work item:** B-116

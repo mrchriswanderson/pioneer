@@ -43,9 +43,10 @@ There are no dice. Three things add up to the **look**, and the simple mask has 
 | The look is | The scan shows |
 | --- | --- |
 | Less than 2 | False values, no warning |
-| 2 | False values, and "Does not add up". The chance to win then gets a wide range |
+| 2 | False values, and "Does not add up". The chance to win then gets a wide range, in which the false values count 70% ([cs22](cs22-fight-tuning.md)) |
 | 3 or more | The truth, and "Wears a mask" |
 
+- A target scanner cannot see guns and shields. But a "lion" shines so brightly that it guesses them as strong, without being sure (cs22).
 - A captain who has seen through a mask is not fooled by it again. The same holds for a ship that was scanned before it put its mask on.
 - **The same function serves both sides.** `Scan.report` takes the ship that looks. The scavenger has a target scanner, raiders have an advanced one.
 - After a fight you learn the truth: "PIRATE 1 wore a mask that made it look stronger. It really had 1MW pulse cannon, and no shield".
@@ -54,7 +55,7 @@ There are no dice. Three things add up to the **look**, and the simple mask has 
 
 - About one pirate in ten wears one, and up to one in five where there is no law. Weak ones play the lion, strong ones the lamb.
 - **Raiders decide in a new way** (cs12): the first one asks how two, three or four ships like its own would do. The smallest group with a chance of 60% comes. When four
-  have less than 25%, none comes. Before this, a stronger look only brought more of them.
+  have less than 50%, none comes ([cs22](cs22-fight-tuning.md)). Before this, a stronger look only brought more of them.
 - A pirate without a gun no longer becomes a scavenger or a raider. The test found one that could.
 
 ## 5. The screen and the copilot

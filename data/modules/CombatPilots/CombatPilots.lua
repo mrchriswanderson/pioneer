@@ -44,6 +44,14 @@ function M.pick(threat)
 	return 'regular'
 end
 
+-- cs22: a pilot who is better than this becomes one of this level
+function M.atMost(ship, id)
+	for _, level in ipairs(M.levels) do
+		if level.id == id and (ship.pilot_aim_error or 0.5) < level.aim then M.assign(ship, id) end
+	end
+	return ship
+end
+
 -- cs22: for a ship that comes to fight right away. ShipBuilder leaves some without a gun, and every new ship has empty shields, which
 -- need four minutes. This one gets the smallest gun if it has none, and full shields.
 function M.ready(ship)

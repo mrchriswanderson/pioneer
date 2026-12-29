@@ -25,7 +25,7 @@ local StoryMissions = require 'modules.StoryMissions.StoryMissions'
 local Timer = require 'Timer'
 
 local LIMIT_S = 300      -- a fight that is not over by then counts as open
-local SHIPS = 260        -- about how many ships fight at the same time
+local SHIPS = 330        -- about how many ships fight at the same time
 local JUDGES = 60        -- how many pirates look at each ship of the second table
 
 local WILD = { 10, 45 }  -- the threat of those pirates
@@ -70,7 +70,12 @@ end
 
 local raider, scavenger, helper = PirateTypes.types.raider, PirateTypes.types.scavenger, Alliances.helper
 
-local function lone(threat) return function(us) return { pirate(us, threat, 6) } end end
+local function lone(threat, best)
+	return function(us)
+		local ship = pirate(us, threat, 6)
+		return { best and CombatPilots.atMost(ship, best) or ship }
+	end
+end
 local function raiders(n)
 	return function(us)
 		local list = {}
@@ -82,7 +87,7 @@ end
 for _, ours in ipairs { 'starter', 'better' } do
 	for _, d in ipairs { 'low', 'middle', 'high' } do
 		local t = StoryMissions.DANGER[d].threat
-		case(string.format('%s, pirate of danger %s, threat %d-%d', ours, d, t[1], t[2]), ours, lone(t))
+		case(string.format('%s, pirate of danger %s, threat %d-%d', ours, d, t[1], t[2]), ours, lone(t, StoryMissions.DANGER[d].best))
 	end
 	case(ours .. ', pirate where there is no law, threat 45-75', ours, lone { 45, 75 })
 	case(ours .. ', pirate where there is no law, threat 75-110', ours, lone { 75, 110 })
@@ -189,6 +194,7 @@ local function watch(f)
 		aim(f.us, them)
 		for _, h in ipairs(alive(f.helpers)) do aim(h, them) end
 	end
+	for _, s in ipairs(them) do if not s:GetCurrentAICommand() then s:AIKill(f.us) end end
 	for i, h in ipairs(f.helpers) do
 		if h:exists() and h:GetHullPercent() < helper.leaves then h:Explode(); table.remove(f.helpers, i); break end
 	end
@@ -284,6 +290,11 @@ local function update()
 	end
 	for f in pairs(fights) do watch(f) end
 end
+
+Event.Register('onShipHit', function(ship, by)
+	local f = side[ship]
+	if f and f.case.half and by and by:exists() and by ~= f.us and side[by] ~= f then PirateTypes.turnsOn(ship, by) end
+end)
 
 Event.Register('onGameStart', function()
 	anchor = Space.SpawnShip('coronatrix', 4, 5)
