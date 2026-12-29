@@ -14,7 +14,7 @@ metadata:
 | **Change set** | cs21 |
 | **Work item** | B-108, B-109, B-110 |
 | **Release** | r3 |
-| **Status** | `IN PROGRESS` |
+| **Status** | `LIVE-VERIFIED` |
 | **Touches** | `src/Pi.cpp`, `src/Body.cpp`, `src/lua/LuaGame.cpp`, `data/libs/SpaceStation.lua`; new: `src/core/PreviousLog.h`, `src/core/PreviousLog.cpp`, `src/test/TestLuaGame.cpp` |
 | **Related** | [The test suite](../testing.md): `game` checks that the log is kept |
 
@@ -57,3 +57,21 @@ same function has already run when the ship left the system. This too is a fault
 
 ## 5. Tests
 
+2026-12-28, in hidden test copies on a Mac:
+
+| Test | Result |
+| --- | --- |
+| The same flight from Mars to Phobos, about 40 s with time running at 10000x | Before: 4606 lines, 3789 of them about 488 ships. After: 818 lines, one of them about a region, for the player's ship |
+| Warnings in that log | 24 before and after |
+| A second copy started while the first was open | Two logs. The first went on in `output-previous.txt`, and both closed normally |
+| `test-mac.sh`, the test `game` | The log of the game before is in `output-previous.txt` |
+| The unit test `src/test/TestLuaGame.cpp`, and a script while the game loads | `Game.InHyperspace()` answers false without a flight |
+| `test-mac.sh`, the new test `quit-in-jump` | Passes. Without the change in `data/libs/SpaceStation.lua` it fails with the error of sec. 4 |
+
+**Not tested:** Windows and Linux, a third open copy, and leaving a flight for the main menu during a jump. That runs the same `onGameEnd`.
+
+## History
+
+| When | What |
+| --- | --- |
+| 2026-12-28 | First version. |

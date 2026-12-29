@@ -23,7 +23,7 @@ metadata:
 ## 2026-12-28 -- A log that helps to find a problem
 
 **Work item:** B-108, B-109, B-110
-**Status:** `IN PROGRESS`, for r3
+**Status:** `LIVE-VERIFIED` in test copies, for r3
 
 - [cs21](change-sets/cs21-game-log.md): when a new game starts, the log of the game before is kept as `output-previous.txt`. Before, it was lost.
 - Other ships no longer write a line for each region of space that they enter or leave. The player's ship still does.
