@@ -1765,12 +1765,21 @@ local function take(id, req)
 	reply(id, handle(req))
 end
 
+-- Which copy of the game is this? Any AI may ask, also while another one is connected, and asking changes nothing.
+local function hello(id)
+	local P, place = Game.player, measure(nil)
+	AIBridge.Reply(id, encode { ok = true, game = S.game, result = {
+		ship = P.label, ship_type = P.shipId, system = Game.system and Game.system.name or 'hyperspace', docked_with = place.docked_with, near = place.near,
+		practice_game = Practice.active or nil, ai_may_fly = S.allowed, ai_connected = client ~= nil and (#waits > 0 or Engine.nowTime - lastCall < CLIENT_S),
+	} })
+end
+
 local function poll()
 	for _ = 1, 8 do -- a few in one frame, so that the game never stutters
 		local id, req, story = AIBridge.Next()
 		if not id then break end
 		-- FORK: cs07 the AI that writes missions has a place of its own
-		if story then StoryBridge.take(id, req) else take(id, req) end
+		if req.method == 'hello' then hello(id) elseif story then StoryBridge.take(id, req) else take(id, req) end
 	end
 	checkWaits()
 	StoryBridge.update()
@@ -1825,6 +1834,7 @@ local function draw()
 				end
 				ui.sameLine(); ui.text('You have the controls')
 			end
+			ui.textColored(colors.fontDim, 'This is game number ' .. AIBridge.Port()) -- for the AI, when several copies are open
 			if not Practice.active then
 				local labels, at = {}, 1
 				for i, n in ipairs(SPEND_STEPS) do

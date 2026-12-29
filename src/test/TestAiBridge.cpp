@@ -122,6 +122,30 @@ TEST_CASE("AI bridge")
 		}
 	}
 
+	SUBCASE("each copy of the game has a file of its own")
+	{
+		const std::string own = std::string(folder) + "/bridge-" + std::to_string(AiBridge::Port()) + ".json";
+		Json info;
+		std::ifstream(own) >> info;
+		CHECK(info["token"] == token);
+		AiBridge::Stop();
+		CHECK(access(own.c_str(), F_OK) != 0);
+
+		// The first name belongs to another copy that is open: the parent process stands in for it. It keeps its file.
+		std::ofstream(file) << Json({ { "port", 1 }, { "token", "other" }, { "pid", int(getppid()) } });
+		REQUIRE(AiBridge::Start(folder));
+		std::ifstream(file) >> info;
+		CHECK(info["token"] == "other");
+		AiBridge::Stop();
+		CHECK(access(file.c_str(), F_OK) == 0);
+
+		// Left behind by a copy that has crashed: the next one takes the name
+		std::ofstream(file) << Json({ { "port", 1 }, { "token", "crashed" }, { "pid", 99999999 } });
+		REQUIRE(AiBridge::Start(folder));
+		std::ifstream(file) >> info;
+		CHECK(info["token"] != "crashed");
+	}
+
 	SUBCASE("without a flight the AI is told so")
 	{
 		CHECK(Has(Post(order, token), "no flight is open"));
