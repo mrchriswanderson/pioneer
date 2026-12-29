@@ -3,8 +3,8 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/verify-fork.sh
-# Version: 1.21.0
-# Changed: 2026-12-29 03:16:59 PM PST
+# Version: 1.22.0
+# Changed: 2026-12-29 03:27:17 PM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   Is this fork still in order? Run it before every hand-off and during every upstream merge.
@@ -174,6 +174,8 @@ check_guards() {
   g "cs17 no head tracking without a setting" 1 'if (port > 0) m_headtrackingManager->Connect' src/ship/ShipViewController.cpp
   g "cs17 off by default, and in the config file" 1 'map\["HeadtrackingPort"\] = "0"' src/GameConfig.cpp
   g "cs17 marker in ShipViewController.cpp" 1 'FORK: cs17' src/ship/ShipViewController.cpp
+  g "cs37 the radar reaches as far as Sensors.lua says" 1 'MAX_RADAR_SIZE = 1000000000$' data/pigui/modules/radar.lua
+  g "cs37 the labels in space reach as far as Sensors.lua says" 1 'IN_SPACE_INDICATOR_SHIP_MAX_DISTANCE = 1000000 ' data/pigui/views/game.lua
   g "cs36 adverts for lost cargo tell their price and what is illegal" 3 'FORK: cs36' data/modules/Scoop/Scoop.lua
   g "cs32 a saved game knows the shot into the ground" 1 'case CMD_SHOOTGROUND: return new AICmdShootGround' src/ShipAICmd.cpp
   g "cs32 the command has its name" 1 '"CMD_SHOOTGROUND"' src/enum_table.cpp
@@ -268,4 +270,5 @@ echo "Total: $FAILS FAIL, $WARNS WARN"
 # 2026-12-29 - 1.19.0: Guard for cs36.
 # 2026-12-29 - 1.20.0: Guard for cs39.
 # 2026-12-29 - 1.21.0: Guards for cs38.
+# 2026-12-29 - 1.22.0: Guards for cs37.
 #-------------------------------------------------------------------------------------/

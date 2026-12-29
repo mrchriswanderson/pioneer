@@ -14,6 +14,7 @@ How to work
 - After a trip or a mission, write one or two sentences for the Log Book with 'note' in pioneer_log, as a captain would.
 - You may fly only while ai_may_fly is true. The player switches it on with the button 'Let the AI fly' in the game. If it is off, ask for it with pioneer_say, then use pioneer_wait.
 - To fly: pioneer_nearby for a handle, pioneer_fly to start one program, then pioneer_wait. Fly undocks first by itself.
+- pioneer_radar sees every ship that the player's radar screen shows. When they say "that ship at 5,000 km" or name one, look there before you say that you do not see it.
 - Real distances take hours or days. After a program starts, use pioneer_time to speed up (10000x between planets). The game slows down near things by itself, and goes back to 1x when your program ends.
 - "reached" means that the goal was measured. "ended" means only that the autopilot stopped: check before you go on. After fly_to the ship only coasts, so orbit or dock next.
 - After an error, read the reason. Do not send the same order again unchanged.
@@ -72,7 +73,7 @@ function build(): McpServer {
   const act = { readOnlyHint: false, destructiveHint: false, openWorldHint: false };
 
   server.registerTool("pioneer_status", {
-    description: "The ship, where it is, who has the controls, the time and the running program. Call it first. With all: true also the nearest places, the ships within 100 km and the cargo.",
+    description: "The ship, where it is, who has the controls, the time and the running program. Call it first. With all: true also the nearest places, the ten nearest ships, a count of what the radar shows, and the cargo.",
     inputSchema: z.strictObject({ all: z.boolean().optional() }), annotations: look,
   }, (args) => safely(async () => answer(await game.call("status", args))));
 
@@ -120,6 +121,21 @@ function build(): McpServer {
     }), annotations: look,
   }, (args) => safely(async () => answer(await game.call("nearby", args))));
 
+  server.registerTool("pioneer_radar", {
+    description: "What the player's radar screen shows, read only: ships, loose cargo, missiles and hyperspace clouds, nearest first, up to 1,000,000 km. Without a radar, up to 1,000 km. " +
+      "Use it when the player speaks of a ship that you do not know: by name, or by distance_km. bearing_deg is 0 ahead, 90 to the right, 180 behind; above_deg is negative below us. " +
+      "players_target marks the one that the player has selected. on_the_screen counts all; 'next_skip' means that there are more. A far ship is only a name, a type and a place: pioneer_scan needs it near.",
+    inputSchema: z.strictObject({
+      target: z.string().regex(/^ship:\d+$/).optional().describe("One ship again, by its handle"),
+      name: z.string().min(1).max(60).optional().describe("Part of the name or of the type"),
+      kind: z.enum(["ship", "cargo", "missile", "hyperspace_cloud"]).optional(),
+      flying: z.boolean().optional().describe("true: only ships in flight, not those that are docked or landed"),
+      distance_km: z.number().min(0).max(1000000).optional().describe("About how far away it is: the best match comes first"),
+      limit: z.int().min(1).max(40).optional().describe("How many to show. 10 if left out"),
+      skip: z.int().min(0).max(10000).optional().describe("Leave out this many, to read on"),
+    }), annotations: look,
+  }, (args) => safely(async () => answer(await game.call("radar", args))));
+
   server.registerTool("pioneer_station", {
     description: "Read, never change. 'prices': the goods at the station where the ship is docked. 'board': its bulletin board with the missions; with 'ad' the details of one advert, " +
       "with the client's answers about danger, time and load. 'missions': the missions that the player has already accepted, also in flight. 'equipment': what the shop sells that fits in a free place; with 'name' also the rest, and what it does; with 'part' what can take the place of that part, and the cost of the swap. 'installed': the parts in the ship, what the station pays for each, and the empty places; also in flight, then without prices.",
@@ -146,8 +162,8 @@ function build(): McpServer {
 
   server.registerTool("pioneer_scan", {
     description: "What our ship knows about other ships, read only: their hull, shields and guns with how sure each value is, a guess of how good the pilot is, whether we met before, and our chance to win with the combat autopilot, measured in duels. It is a rough number, and leaves out missiles and help from others. " +
-      "Without 'target': all ships that attack us, or else all that fly near. 'log': our last fights instead.",
-    inputSchema: z.strictObject({ target: z.string().regex(/^ship:\d+$/).optional().describe("A handle from ships_near, such as ship:2"), log: z.boolean().optional() }), annotations: look,
+      "Without 'target': all ships that attack us, or else all that fly near. It reaches 100 km with a radar and 10 km without. 'log': our last fights instead.",
+    inputSchema: z.strictObject({ target: z.string().regex(/^ship:\d+$/).optional().describe("A handle from ships_near or pioneer_radar, such as ship:2"), log: z.boolean().optional() }), annotations: look,
   }, (args) => safely(async () => answer(await game.call("scan", args))));
 
   server.registerTool("pioneer_check", {
@@ -200,7 +216,7 @@ function build(): McpServer {
     inputSchema: z.strictObject({
       action: z.enum(["attack", "escape", "jump_away", "drop_cargo", "standing_order", "mask"]),
       mask: z.enum(["off", "lion", "lamb"]).optional().describe("For 'mask', if the ship has one: 'lion' makes scanners see a stronger ship, and our shields fill at half speed. 'lamb' makes them see a weak one, until our first hit. The player is asked before 'lamb'"),
-      target: z.string().regex(/^ship:\d+$/).optional().describe("For 'attack': a handle from ships_near in pioneer_status"),
+      target: z.string().regex(/^ship:\d+$/).optional().describe("For 'attack': a handle from ships_near in pioneer_status, or from pioneer_radar"),
       run_below_hull: z.int().min(0).max(95).optional().describe("For 'attack' and the standing order: run when the hull is below this percentage. 40 if left out"),
       if_attacked: z.enum(["attack", "escape", "jump", "report"]).optional().describe("For 'standing_order': what the ship does by itself at the first hit. 'jump' runs to a station when no jump is possible. 'report' does nothing but tell you"),
     }), annotations: { readOnlyHint: false, destructiveHint: true, openWorldHint: false },

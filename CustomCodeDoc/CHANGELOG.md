@@ -20,6 +20,14 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-29 -- The AI sees what the radar screen shows
+
+**Work item:** B-167
+**Status:** `LIVE-VERIFIED` in a hidden game, for r3.1. Not yet tried with a real AI
+
+- [cs37](change-sets/cs37-ai-sees-radar.md): the copilot has the tool `pioneer_radar`, and sees ships, cargo, missiles and hyperspace clouds up to 1,000,000 km, as the player does. Before, it knew ships
+  up to 100 km. Scans, fights and warnings keep their distances.
+
 ## 2026-12-29 -- Find my ship, on the system map
 
 **Work item:** B-171
