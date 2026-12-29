@@ -239,7 +239,8 @@ station. The AI should know them **before** it acts, so that it can ask.
 | --- | --- | --- | --- |
 | **Mapping** | Choose the scan and the sensor, read the height range and the progress, fly an orbit at that height | `data/modules/Scout/ScanManager.lua:388`, `401`, `440` | No |
 | **Fuel scooping** | Fly fast through a gas giant's upper air. The three orbits are not made for this | `src/Ship.cpp:1344` | No |
-| **Mining, cargo scooping** | Laser on an asteroid, then collect | `data/modules/Scoop/`, mining code | No |
+| **Mining** | Cannon on an asteroid, then collect | [cs32](change-sets/cs32-ai-mining.md) | Yes, in r3 |
+| **Cargo scooping** for a mission | Collect goods that drift in space | `data/modules/Scoop/` | No |
 | **Search and rescue** | Find the ship, then stay within 50 m. The autopilot's approach to a flying ship aims about 1.4 km away | `src/Ship-AI.cpp:102`, `data/modules/SearchRescue/` | No |
 
 These four need **new autopilots**, because no function of the game flies them. That makes them the most expensive part of this list.

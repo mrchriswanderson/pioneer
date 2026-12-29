@@ -11,7 +11,7 @@
 #   Mines one ton on Adrastea, a small moon of Jupiter, in a hidden window, with the ship of a
 #   new game at Mars and a mining cannon. It uses the same scripts and flight commands as the
 #   AI copilot. It fails when a planet or an asteroid with a station is not refused, when no
-#   piece is caught, when the hull is damaged, or when the ship does not stop above the ground.
+#   piece is caught, when rubbish is, when the hull is damaged, or when the ship does not stop above the ground.
 #   Started by CustomCodeBuildScripts/test-mac.sh.
 #
 #   Limit: 180 seconds
@@ -26,7 +26,7 @@ mkdir -p "$MODULES"
 cat > "$MODULES/MiningTest.lua" <<'LUA'
 local Equipment, Event, Game, Space, Timer = require 'Equipment', require 'Event', require 'Game', require 'Space', require 'Timer'
 local ui = require 'pigui'
-local Mining = require 'modules.AIBridge.Mining'
+local Commodities, Mining = require 'Commodities', require 'modules.AIBridge.Mining'
 
 local function say(...) print('MINETEST ' .. string.format(...)) end
 local function place(name) for _, b in ipairs(Space.GetBodies()) do if b.path and b.label == name then return b end end end
@@ -37,6 +37,13 @@ local function install(set, id, slot)
 	local handle = slot and set:GetSlotHandle(slot)
 	if handle and handle.count then e:SetCount(handle.count) end
 	if not set:Install(e, handle) then say('FAIL %s does not fit', id) end
+end
+
+-- The first piece is rubbish, which the ship must leave behind, and the next one is ore
+local pieces = 0
+package.core['Player'].SpawnMiningContainer = function()
+	pieces = pieces + 1
+	return pieces == 1 and Commodities.rubbish or Commodities.metal_ore
 end
 
 local p
@@ -69,7 +76,8 @@ ui.registerModule('game', { id = 'mining-test', draw = function()
 	local state, reason = Mining.update(p)
 	if not state then return end
 	local P, m = Game.player, p.mined
-	say('%s: %s. %d shots, %d t, %d missed', state, reason, m.shots, m.tons, m.missed)
+	say('%s: %s. %d shots, %d t, %d missed, %d rubbish left', state, reason, m.shots, m.tons, m.missed, m.rubbish_left)
+	if m.rubbish_left ~= 1 or m.goods[Commodities.rubbish:GetName()] then say('FAIL rubbish is caught') end
 	if state ~= 'reached' or m.tons ~= 1 or P:GetComponent('CargoManager'):GetFreeSpace() ~= 15 then say('FAIL nothing is mined') end
 	p = nil
 	Mining.hover()

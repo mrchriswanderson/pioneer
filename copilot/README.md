@@ -165,6 +165,11 @@ Pay a toll or let a beaten pirate go, and that band asks for less. Destroy its s
 A band that knows you makes **deals**: free passage for a month, mutual help when one of you is attacked, or a bounty on their rivals. The same list has the buttons, or
 ask `Can we make a deal with the pirates here?` Each deal shows its terms first, and the AI always asks you. Breaking a deal costs you their trust and some of everyone else's.
 
+### Mining
+
+With a **mining cannon** and a **cargo scoop** on board, tell your copilot: `Mine an asteroid until the hold is full.` The ship flies there, shoots pieces out of the ground and
+catches them. Only asteroids break, and not near a station, where weapons are a crime. **Take controls** ends it at any time.
+
 ### A mask
 
 Some stations sell a **mask**, which takes one utility place. Set it in the AI copilot window, or let the AI do it. **Lion** makes your ship look stronger to other

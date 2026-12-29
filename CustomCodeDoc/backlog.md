@@ -21,7 +21,7 @@ copilot that talks with the player and flies the ship.
 | [r1](https://github.com/mrchriswanderson/pioneer/releases/tag/r1) | The Mac game with the AI copilot: it flew to Los Angeles and docked | Published 2026-12-26. B-014 is still open |
 | [r2](https://github.com/mrchriswanderson/pioneer/releases/tag/r2) | The copilot at the station: prices, missions, jobs by prompt. Then combat, and jumps to other stars | Published 2026-12-28. Codex is untested (B-014) |
 | [r2.1](https://github.com/mrchriswanderson/pioneer/releases/tag/r2.1) | r2 with three bugs fixed: B-096, B-106, B-107 | Published 2026-12-28 |
-| **r3** | Fly and fight for real: ships that turn like real ships, pirates, friends and deception, new missions, a Log Book | Next, sec. 4.1 |
+| **r3** | Fly and fight for real: ships that turn like real ships, pirates, friends and deception, new missions, a Log Book, mining | Next, sec. 4.1 |
 | **r3.1** | A small release: an escape pod, and everyone's age | Being built now, sec. 4.1.1 |
 | **r4** | The ship computer, its programs and its sensors | Planned, sec. 4.2 |
 | **r5** | Living stories: people, bounty hunters, smugglers | Planned, may change. Sec. 4.3 |
@@ -35,7 +35,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-156**.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-157**.
   B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -192,6 +192,11 @@ program after it depends on how fast a ship turns.
 - [x] **B-078** **Types of pirates**, which differ in more than their ships: the scavenger and the raider, after the toll taker of r2 (B-089) ([cs12](change-sets/cs12-pirate-types.md))
 - [x] **B-079** **Alliances and making friends**, also with pirates: each group has its own opinion of you, and a friend can become an ally
   ([cs15](change-sets/cs15-standing.md), [cs18](change-sets/cs18-alliances.md))
+
+**Mining**
+
+- [x] **B-156** **The AI mines asteroids** (Chris, 2026-12-29: "Let us allow AI to aim the cannon at the ground and catch the pieces"). One order aims the mining cannon, fires, and
+  catches the pieces with the cargo scoop, until the hold is full. Chris put it in r3, and r3 waits for it ([cs32](change-sets/cs32-ai-mining.md))
 
 **Missions, memory and a bug**
 
@@ -383,7 +388,7 @@ Wanted, or only an idea. The label at the end says whose.
 - [ ] **B-057** The AI knows the law, its fines and its reputation, and hears the messages of stations (Claude)
 - [ ] **B-058** The AI buys equipment and ships, after the player's yes (Claude)
 - [ ] **B-059** The AI hires and manages a crew, after the player's yes (Claude)
-- [ ] **B-060** Mapping, fuel scooping, mining and rescue. The game has no autopilot for these, so each needs a new one (Claude)
+- [ ] **B-060** Mapping, fuel scooping and rescue. The game has no autopilot for these, so each needs a new one (Claude). Mining is done (B-156)
 - [ ] **B-067** **Steps to play and to set up your agent**, and a page about where this project is heading. **Written:**
   [the steps](../business-brain/guides/set-up-your-captain.md) and [the page](../business-brain/guides/where-we-are-heading.md); nobody has followed the steps from
   start to end yet
@@ -434,6 +439,7 @@ Claude's proposal: the first after r4, the other two with the tracks and station
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | B-156, the AI mines asteroids, is new in r3, and r3 waits for it (Chris). Ticked: seen by Claude in test copies. |
 | 2026-12-29 | Where mined ore goes: a price book (B-151) and orders for ore (B-152) in r4. No release yet: refining on board, which takes fuel (B-153), regular customers (B-154), and metal for your own station (B-155) (Chris). |
 | 2026-12-29 | New in r4: B-150, ship computer programs that mine (Chris). |
 | 2026-12-29 | New: exact orbits (B-146, proposed for r4), and building in space, with no release yet: satellites (B-147), a station of your own (B-148) and other things (B-149) (Chris). |

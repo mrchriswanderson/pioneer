@@ -3,8 +3,8 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/verify-fork.sh
-# Version: 1.17.0
-# Changed: 2026-12-29 06:40:28 AM PST
+# Version: 1.18.0
+# Changed: 2026-12-29 09:30:00 AM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   Is this fork still in order? Run it before every hand-off and during every upstream merge.
@@ -174,6 +174,12 @@ check_guards() {
   g "cs17 no head tracking without a setting" 1 'if (port > 0) m_headtrackingManager->Connect' src/ship/ShipViewController.cpp
   g "cs17 off by default, and in the config file" 1 'map\["HeadtrackingPort"\] = "0"' src/GameConfig.cpp
   g "cs17 marker in ShipViewController.cpp" 1 'FORK: cs17' src/ship/ShipViewController.cpp
+  g "cs32 a saved game knows the shot into the ground" 1 'case CMD_SHOOTGROUND: return new AICmdShootGround' src/ShipAICmd.cpp
+  g "cs32 the command has its name" 1 '"CMD_SHOOTGROUND"' src/enum_table.cpp
+  g "cs32 the ship takes the order" 1 'void Ship::AIShootGround' src/Ship-AI.cpp
+  g "cs32 the order is declared" 1 'void AIShootGround' src/Ship.h
+  g "cs32 the command is declared" 1 'class AICmdShootGround' src/ShipAICmd.h
+  g "cs32 scripts can shoot at the ground and catch a piece" 2 '"AIShootGround", l_ship_ai_shoot\|"AICatch", l_ship_ai_catch' src/lua/LuaShip.cpp
   g "cs27 autosave is on by default" 1 'map\["EnableAutosave"\] = "1"; // FORK: cs27' src/GameConfig.cpp
   g "cs27 Continue also finds a save on the way" 1 "Game.CanLoadGame('_timed1')" data/pigui/views/mainmenu.lua
   g "cs21 the previous log is kept" 1 'Log::KeepPreviousLog("output.txt", "output-previous.txt")' src/Pi.cpp
@@ -249,4 +255,5 @@ echo "Total: $FAILS FAIL, $WARNS WARN"
 # 2026-12-28 - 1.15.0: Guard for cs22.
 # 2026-12-28 - 1.16.0: Guards for cs25.
 # 2026-12-29 - 1.17.0: Guards for cs27.
+# 2026-12-29 - 1.18.0: Guards for cs32.
 #-------------------------------------------------------------------------------------/

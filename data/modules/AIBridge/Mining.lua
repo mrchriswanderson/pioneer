@@ -70,7 +70,7 @@ local function choose(p)
 	for _, c in ipairs(Space.GetBodiesNear(P, REACH, 'CargoBody')) do
 		if not p.left[c] then
 			local d = P:DistanceTo(c)
-			if c.label == Commodities.rubbish:GetName() then
+			if c.label == Commodities.rubbish:GetProperName() then
 				p.left[c] = true
 				p.mined.rubbish_left = p.mined.rubbish_left + 1
 			elseif d < distance then best, distance = c, d end
