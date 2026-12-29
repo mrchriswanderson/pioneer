@@ -1,0 +1,110 @@
+{
+  "EMPTY": {
+    "description": "The main tank is nearly empty",
+    "message": "Your main tank is nearly empty. Without fuel the ship can only drift."
+  },
+  "STRANDED": {
+    "description": "No station in this star system, and none in reach",
+    "message": "Your hyperdrive cannot reach a star with a station, and there is none here."
+  },
+  "PUMP": {
+    "description": "The player carries hydrogen",
+    "message": "There is hydrogen in your hold. Pump it into the tank: Ship Information, the page with your cargo."
+  },
+  "RISK": {
+    "description": "Before the call. {risk} is low, middle or high",
+    "message": "Pirates may hear a distress call too. Danger here: {risk}."
+  },
+  "RISK_LOW": {
+    "description": "",
+    "message": "low"
+  },
+  "RISK_MIDDLE": {
+    "description": "",
+    "message": "middle"
+  },
+  "RISK_HIGH": {
+    "description": "",
+    "message": "high"
+  },
+  "CALL": {
+    "description": "Button",
+    "message": "Call for help"
+  },
+  "CALL_TIP": {
+    "description": "Tooltip of the button",
+    "message": "The call costs nothing. Whoever answers names a price, and you choose."
+  },
+  "NOT_NOW": {
+    "description": "Button",
+    "message": "Not now"
+  },
+  "WAITING": {
+    "description": "The call is out and nobody has answered yet",
+    "message": "Your distress call is out. Radio needs its time, so speed up time if you like."
+  },
+  "CHOOSE": {
+    "description": "Above the list of answers",
+    "message": "Who should come? You pay when the fuel is on board."
+  },
+  "OFFER": {
+    "description": "One answer. {who} is a station or a ship",
+    "message": "{who}: {price}, here in about {time}"
+  },
+  "OF_BAND": {
+    "description": "A ship of a band of pirates",
+    "message": "{ship} of {band}"
+  },
+  "ACCEPT": {
+    "description": "Button beside an answer",
+    "message": "Accept"
+  },
+  "POOR": {
+    "description": "Tooltip when the player has less money than the price",
+    "message": "You have less than that. They will take what you have."
+  },
+  "FREE": {
+    "description": "In place of a price",
+    "message": "no money"
+  },
+  "CALL_OFF": {
+    "description": "Button",
+    "message": "Call it off"
+  },
+  "COMING": {
+    "description": "Help is on its way",
+    "message": "{who} is on its way with fuel, for {price}. Here in about {time}. You can speed up time."
+  },
+  "NEAR": {
+    "description": "The ship with the fuel is close",
+    "message": "{ship} comes alongside."
+  },
+  "ANSWER": {
+    "description": "Radio message",
+    "message": "We hear you. Fuel for {price}, and we are there in about {time}. Shall we come?"
+  },
+  "BYE_STATION": {
+    "description": "Radio message after the help",
+    "message": "Your tank is half full. Please look at the gauge more often. Safe flight."
+  },
+  "BYE_TRADER": {
+    "description": "Radio message after the help",
+    "message": "There you go. Next time it may be me who drifts out here."
+  },
+  "BYE_BAND": {
+    "description": "Radio message after the help",
+    "message": "You have fuel, and you never saw us. Fly well."
+  },
+  "LOG_CALLED": {
+    "description": "Entry in the Log Book",
+    "message": "Out of fuel. Sent a distress call"
+  },
+  "LOG_HELPED": {
+    "description": "Entry in the Log Book",
+    "message": "{who} brought {tons} t of fuel. Paid: {price}"
+  },
+  "SHOW": {
+    "description": "Button that opens the window again after 'Not now'",
+    "message": "Distress call"
+  }
+}

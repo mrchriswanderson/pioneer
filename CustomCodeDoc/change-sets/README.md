@@ -12,7 +12,7 @@ metadata:
 **What this is.** Every change we carry in one of upstream's files. Check each upstream merge against it, because a merge
 can undo a change without any error.
 
-**The next number is cs31.** cs28 (the ship computer) and cs30 (age) are being built on their own branches. cs13 was not used here. Numbers are never used twice.
+**The next number is cs34.** cs28 (the ship computer), cs31 and cs32 are on branches of their own. cs13 was not used here. Numbers are never used twice.
 
 | # | Change set | Status | Document | Work item |
 | --- | --- | --- | --- | --- |
@@ -25,6 +25,7 @@ can undo a change without any error.
 | cs07 | Missions with a story, and the agent that writes them | `LIVE-VERIFIED` | [cs07-story-missions.md](cs07-story-missions.md) | B-069 |
 | cs08 | Scanning ships, pilots with different skill, the chance of winning | `COMMITTED` | [cs08-scan-and-pilots.md](cs08-scan-and-pilots.md) | B-072, B-075, B-076 |
 | cs29 | The escape pod: losing the ship no longer ends the game | `COMMITTED` | [cs29-escape-pod.md](cs29-escape-pod.md) | B-121 |
+| cs33 | A distress call for a ship without fuel | `COMMITTED` | [cs33-distress-call.md](cs33-distress-call.md) | B-160 |
 | cs30 | Everybody has an age | `LIVE-VERIFIED` | [cs30-age.md](cs30-age.md) | B-130 |
 | cs27 | Autosave is on from the start, and saves every 5 minutes in flight | `LIVE-VERIFIED` | [cs27-autosave.md](cs27-autosave.md) | B-118, B-119 |
 | cs26 | Pirates and allies, tuned for pilots who dodge | `COMMITTED` | [cs26-fight-tuning-2.md](cs26-fight-tuning-2.md) | B-114 |

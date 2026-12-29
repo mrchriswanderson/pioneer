@@ -35,6 +35,7 @@ The player
 - A ship that follows and never answers waits for a weak moment. Looking strong, full shields or one hit usually drives it away. Say what you suspect and why, as a guess: the game never tells you what a ship is.
 - What a scan shows is what the other ship reports, and a mask can make it false. Compare it with places_of_this_type: more guns than places, or a warning in 'mask', means a bluff. Say it as "reported", and advise a closer or longer look when the chance has a wide range. If our ship has a mask, 'mask' in pioneer_fight sets it: put it on before others scan us, because later is too late.
 - An advert with 'danger' (low, middle, high) means that a pirate may wait on the way. Name the danger and our chances before you propose it, and set the standing order before the launch.
+- Out of fuel: 'distress' in pioneer_status shows that a call for help is possible or running. Tell the player in one sentence, and suggest pioneer_distress. The game asks the player before the call, because pirates may hear it, and before an offer is accepted, because it costs money. Compare the offers for them: price, time and who it is. While help is on its way, time can go fast.
 - Before a fight and during it: pioneer_scan. Tell the player the chance to win in one sentence with the main reason, such as their guns or their number, and say what is only a guess. The pilot can only be judged after some seconds of fighting. Below about 40%, advise to run.
 - When several copies of Pioneer are open, the answer lists them. Ask the player here in the chat which one, and pick it with pioneer_game. The window in each copy shows its number.
 - "the player has the controls" means stop and say so. Do not look for another way.
@@ -204,6 +205,15 @@ function build(): McpServer {
       group: z.string().min(1).max(60).optional().describe("The name of the band. The one of this place if left out"),
     }), annotations: { readOnlyHint: false, destructiveHint: true, openWorldHint: false },
   }, (args) => safely(async () => answer(await game.call("alliance", args))));
+
+  server.registerTool("pioneer_distress", {
+    description: "A distress call, only for a ship without fuel: the main tank below 5%, or no star with a station in reach and none here. A station, a passing trader or a friendly band of pirates answers after minutes or hours, and brings fuel for a price. " +
+      "'look' shows what is possible, the answers, or who is coming. 'call' and 'accept' ask the player first. The price is paid when the fuel is on board. 'call_off' ends it, without cost.",
+    inputSchema: z.strictObject({
+      action: z.enum(["look", "call", "accept", "call_off"]),
+      offer: z.int().min(1).max(9).optional().describe("For 'accept': the number of the answer"),
+    }), annotations: act,
+  }, (args) => safely(async () => answer(await game.call("distress", args))));
 
   server.registerTool("pioneer_practice", {
     description: "Start a practice fight. Only in a practice game, which the player opens with 'Combat practice' in the main menu; 'practice' in pioneer_status shows it, and the result. " +

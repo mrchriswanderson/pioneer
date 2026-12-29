@@ -14,7 +14,7 @@ here, tell the player where it is on the station's screen.
 
 | Need | How often | If you forget it |
 | --- | --- | --- |
-| **Main tank** | Every docking | You cannot brake, and drift |
+| **Main tank** | Every docking | You cannot brake, and drift. Then only a distress call helps (sec. 1) |
 | **Hyperdrive tank** | Every docking | You are stuck in this star system |
 | **Hull** | When damaged | The next hit or hard landing ends the game |
 | **Hyperdrive service** | Before its period ends, one year for a new drive | The drive can be destroyed during a jump |
@@ -29,6 +29,8 @@ here, tell the player where it is on the station's screen.
 - **"Out of range" may only mean "refuel".** The range is worked out from the fuel in the drive now.
 - Fuel is heavy. A lighter ship flies and jumps farther. That is for experts: fill up until you know the route.
 - **Never jump to an empty system without the fuel to come back.** No station there means no fuel.
+- **Out of fuel in space: `pioneer_distress`.** Below 5% in the main tank, or stranded without a star in reach, the ship can call for help. A station, a trader or a friendly band brings
+  fuel to fill the main tank to half. It costs much more than at a station, takes hours or days, and pirates may hear the call. The player decides about the call and about the offer.
 
 ## 2. Repairs
 

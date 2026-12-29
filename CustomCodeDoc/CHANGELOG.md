@@ -20,6 +20,14 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-29 -- A distress call for a ship without fuel
+
+**Work item:** B-160
+**Status:** `COMMITTED` on its branch, for r3.1. Not yet seen in a running game
+
+- [cs33](change-sets/cs33-distress-call.md): a ship that runs dry can call for help. A station, a passing trader or a friendly band of pirates brings hydrogen for a price. Pirates may hear the
+  call too. The copilot has the tool `pioneer_distress`, and the player decides about the call and the price.
+
 ## 2026-12-29 -- The escape pod
 
 **Work item:** B-121
