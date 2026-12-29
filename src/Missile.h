@@ -37,6 +37,8 @@ public:
 	virtual ~Missile();
 
 	void Init();
+	void InitPhysics(); // FORK: cs23
+	void UpdateMass();	// FORK: cs23
 	void StaticUpdate(const float timeStep) override;
 	void TimeStepUpdate(const float timeStep) override;
 	bool OnCollision(Body *o, Uint32 flags, double relVel) override;

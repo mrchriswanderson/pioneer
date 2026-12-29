@@ -33,7 +33,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-111**.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-113**.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
 - **A bug gets a number here too**, and its text starts with **Bug:**. How bugs are handled, and who decides what: [README.md](README.md) sec. 3.
@@ -217,6 +217,12 @@ full speed. What a program knows depends on the ship's sensors.
 - [ ] **B-030** **Flight plans:** the AI writes a list of steps, the game checks it and flies it alone, with a safe stop when a step fails
 - [ ] **B-041** **Sensors as limits:** delay, range and accuracy decide what a program knows, and better sensors improve them. A sensor also shows how visible the player's own ship is to others (Chris)
 - [ ] **B-042** The same sensor limits for the player's ship and the AI ships (Claude)
+- [ ] **B-112** **Different types of engines** (Chris asked on 2026-12-28: "Do we want to have different engine type? Let us talk about it and maybe that
+  is a later release?"). **A proposal by Claude, still to be discussed.** Today all ships have one kind, in grades that only push harder. Three examples:
+  - *Standard hydrogen drive*, today's: a bit of everything
+  - *Fusion torch*: very strong, but thirsty, hot, and easy to see from far away (B-041)
+  - *Ion drive*: uses very little fuel and is hard to see, but too weak to lift off from a planet, and slow in a fight
+  - **Open, for Chris:** can a station swap the type (Claude's suggestion), or does it belong to the ship?
 - [ ] **B-099** **Ghost ships:** a scan shows a ship that is not there. It needs the tracks of real sensors (B-041), and better sensors see through it (Claude)
 
 **A first step (Claude's suggestion):** a small program language of our own that can only read the ship's data and give the ship orders. A
@@ -318,6 +324,7 @@ Wanted, or only an idea. The label at the end says whose.
 
 | When | What |
 | --- | --- |
+| 2026-12-28 | New: B-112, types of engines, a proposal for r4. |
 | 2026-12-28 | B-098 ticked: seen by Claude in test copies. |
 | 2026-12-28 | B-096, a bug in r2 with several open copies. Fixed in master. |
 | 2026-12-28 | B-107, found by the thread that builds the Log Book, and fixed. |

@@ -321,9 +321,9 @@ bool AICmdKamikaze::TimeStepUpdate()
 
 	m_prop->ClearLinThrusterState();
 	m_prop->ClearAngThrusterState();
-	m_prop->AIFaceDirection(faceDir);
-
+	// FORK: cs23 -- the thrust first, because a missile steers with its engine
 	m_prop->AIAccelToModelRelativeVelocity(aimVel * m_dBody->GetOrient());
+	m_prop->AIFaceDirection(faceDir);
 
 	return false;
 }

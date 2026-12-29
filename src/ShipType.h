@@ -53,8 +53,9 @@ struct ShipType {
 	float capacity; // m3
 	int cargo; // cargo units ~ m3
 	int hullMass;
+	float engineGimbal; // FORK: cs23, radians. How far the main engine of a missile tilts
 	float effectiveExhaustVelocity; // velocity at which the propellant escapes the engines
-	int fuelTankMass; //full fuel tank mass, on top of hullMass
+	float fuelTankMass; // FORK: cs23, was an int. //full fuel tank mass, on top of hullMass
 
 	//values for atmospheric flight
 	double topCrossSection;
