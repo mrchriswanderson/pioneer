@@ -60,8 +60,11 @@ the part we look forward to most.
 | This knowledge base and the personalities | First version. An AI has not flown with them yet |
 | A computer in the ship that runs programs | Planned for r4 |
 | Missions and stories made by an AI | Being planned |
-| Captains with ships of their own, an AI explorer | Wanted, no release chosen |
-| Other galaxies, and several players | Ideas |
+| Ships that turn like real ships, pirates who can become friends or be fooled, a Log Book | Being built for r3 |
+| Living stories with people who come back | Planned for r5, may change |
+| Captains with ships of their own, an AI explorer | Planned for r6, may change |
+| Several AIs or players in one universe | Planned for r9 and r10, may change |
+| Other galaxies | An idea |
 
 ## 4. What it is not
 
