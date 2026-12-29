@@ -23,7 +23,7 @@ metadata:
 ## 2026-12-28 -- The Log Book, and an AI captain that remembers
 
 **Work item:** B-035, B-097
-**Status:** `COMMITTED`, for r3. Not in master yet
+**Status:** `COMMITTED`, for r3
 
 - [cs19](change-sets/cs19-log-book.md): the flight log is now the Log Book. It also shows missions with their end and pay, fights, tolls, damage, fines, and who changed their mind about you.
 - The AI captain has a memory in the saved game. Stop the game and the AI, and go on another day, also with another AI. The permission to fly never comes back by itself.
