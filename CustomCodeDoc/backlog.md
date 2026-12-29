@@ -20,8 +20,9 @@ copilot that talks with the player and flies the ship.
 | [mac-20260907-1](https://github.com/mrchriswanderson/pioneer/releases/tag/mac-20260907-1) | The game on a Mac, without the copilot | Published 2026-12-26 |
 | [r1](https://github.com/mrchriswanderson/pioneer/releases/tag/r1) | The Mac game with the AI copilot: it flew to Los Angeles and docked | Published 2026-12-26. B-014 is still open |
 | **r2** | The copilot at the station: prices, missions, jobs by prompt. Then combat, and jumps to other stars | **Being built now** |
-| **r3** | Ships that turn like real ships, then a ship computer that runs combat programs | Next, sec. 4 |
-| After r3 | Wanted or planned, no release chosen | Sec. 5 |
+| **r3** | Ships that turn like real ships, and pirates, friends and deception | Next, sec. 4.1 |
+| **r4** | A ship computer that runs combat programs | After r3, sec. 4.2 |
+| After r4 | Wanted or planned, no release chosen | Sec. 5 |
 | Around r10 | Multiplayer, if we do it (Chris, 2026-12-26) | Sec. 6.2 |
 | Ideas | Not decided | Sec. 6 |
 
@@ -145,10 +146,11 @@ Chris asked for these on 2026-12-26. The order is a suggestion.
 - [ ] **B-027** All tests pass, and each feature above was seen working in the game
 - [ ] **B-028** A branch, a tag, the downloads and the release page
 
-## 4. Release r3: a ship computer
+## 4. The next releases: r3 and r4
 
-The release after r2. Chris wants the ship computer in it (2026-12-26), after the example of [kOS](https://github.com/KSP-KOS/KOS), a mod that
-puts programmable computers into Kerbal Space Program. How it works is not designed yet, so the details below are Claude's suggestions.
+### 4.1 Release r3: real turning, pirates, friends and deception
+
+The release after r2. Chris moved the ship computer from here to r4 (2026-12-28).
 
 **First: how ships turn.** Chris wants this at the top of r3 (2026-12-28), because it changes a lot of setup and testing: every fight, docking and
 program after it depends on how fast a ship turns.
@@ -162,7 +164,17 @@ program after it depends on how fast a ship turns.
   - **To tune again after it:** the chance of winning (B-072), which counts guns, hull, shields, size and skill, but not turning; the practice fights
     (B-061) and pilots' skill (B-075); and the mask, the pirate types and the alliances (B-077 to B-079), which were balanced on the old turning
 
-**The ship computer**
+**Pirates, friends and deception** (Chris, 2026-12-26). The [design](2026-12-26-pirates-alliances-and-deception.md) is a draft. What it holds beyond these is in sec. 5.4
+
+- [ ] **B-077** **Technology that deceives a scan** (B-076): the first mask, with which a ship looks stronger or weaker than it is. Deceiving is fair
+  play, and better technology sees through it, so both sides keep improving
+- [ ] **B-078** **Types of pirates**, which differ in more than their ships: the scavenger and the raider, after the toll taker of r2 (B-089)
+- [ ] **B-079** **Alliances and making friends**, also with pirates: each group has its own opinion of you, and a friend can become an ally
+
+### 4.2 Release r4: a ship computer
+
+Chris wants a ship computer after the example of [kOS](https://github.com/KSP-KOS/KOS), a mod that puts programmable computers into Kerbal Space Program
+(2026-12-26). He moved it from r3 to r4 on 2026-12-28.
 
 - [ ] **B-043** **A computer in the ship**, with a CPU and a memory. The CPU sets how fast programs run, and the memory how large they may
   be. These are hard limits: a program that is too large does not load. Better computers can be bought
@@ -175,14 +187,13 @@ program cannot reach files, the network or the rest of the game. The test flight
 
 **kOS is an example, not a source.** It is under GPL-3.0, like Pioneer. We describe the ideas in our own words and write our own code.
 
-**Pirates, friends and deception** (Chris, 2026-12-26). The [design](2026-12-26-pirates-alliances-and-deception.md) is a draft. What it holds beyond these is in sec. 5.4
+**Open, for Chris to decide in r4** ([design](2026-12-26-ship-computer-design.md) sec. 8). He was asked on 2026-12-28, and moved all three to r4:
 
-- [ ] **B-077** **Technology that deceives a scan** (B-076): the first mask, with which a ship looks stronger or weaker than it is. Deceiving is fair
-  play, and better technology sees through it, so both sides keep improving
-- [ ] **B-078** **Types of pirates**, which differ in more than their ships: the scavenger and the raider, after the toll taker of r2 (B-089)
-- [ ] **B-079** **Alliances and making friends**, also with pirates: each group has its own opinion of you, and a friend can become an ally
+1. How are programs written: rules in plain words, or a full programming language?
+2. What does a better computer give: only faster reactions and more memory, or better aim too?
+3. How do players get their first one: by buying it, or with every new ship?
 
-## 5. After r3: wanted or planned
+## 5. After r4: wanted or planned
 
 These have no release yet.
 
@@ -233,7 +244,7 @@ The first step is the mission agent in r2 (B-069).
 ### 5.4 Pirates, alliances and deception
 
 Chris wants these as part of the tactics of the game (2026-12-26). The first parts have a release: B-089 and B-090 in r2 (sec. 3), and B-077 to B-079 in r3
-(sec. 4). **No release yet**, from the [design](2026-12-26-pirates-alliances-and-deception.md) sec. 8.3: hunters, Druello's Marauders, smugglers and lurers; false names and ghost ships;
+(sec. 4.1). **No release yet**, from the [design](2026-12-26-pirates-alliances-and-deception.md) sec. 8.3: hunters, Druello's Marauders, smugglers and lurers; false names and ghost ships;
 and stories with bands.
 
 ## 6. Ideas
@@ -245,7 +256,7 @@ and stories with bands.
 
 The thought behind them: a language model needs seconds to think, which is too slow for a fight. So it writes programs before the
 fight, and they run in the game at full speed. What a program knows depends on the ship's sensors.
-The programs and the computer that runs them are planned for r3 (sec. 4). These ideas build on them.
+The programs and the computer that runs them are planned for r4 (sec. 4.2). These ideas build on them.
 
 | # | Idea | From |
 | --- | --- | --- |
@@ -298,6 +309,7 @@ Pioneer is a game for one player. Its wiki says that ["actual multiplayer won't 
 
 | When | What |
 | --- | --- |
+| 2026-12-28 | The ship computer (B-040, B-043) moved from r3 to r4, with its three open questions (Chris). |
 | 2026-12-28 | B-093: ships turn like real ships. First in r3 (Chris). |
 | 2026-12-28 | B-014: Chris tries Codex, after the coding of r2. Until then its steps are marked **Untested**. |
 | 2026-12-28 | B-012 is ticked: Chris opened a packed r2 as a download. B-096, a bug with two open copies, is new. |
