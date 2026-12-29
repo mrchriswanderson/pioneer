@@ -1,0 +1,28 @@
+{
+  "format": 1,
+  "id": "core/a-cake-for-the-captain",
+  "author": "Pioneer AI fork",
+  "license": "GPL-3.0",
+  "genre": "comedy",
+  "title": "A cake for somebody dangerous",
+  "client": {
+    "name": "Bram Osei",
+    "job": "Ship's cook",
+    "gender": "male"
+  },
+  "advert": "Cake transport. The person it is for must not shoot. {pay}.",
+  "request": "You are known among {band}, so I dare to ask. Our captain turns sixty, and thinks that we have all forgotten. The cake is baked at {stop1}. Then it has to come back here, in one piece. Our captain has once thrown a cook out over a pudding.",
+  "urgency": "normal",
+  "pirates": true,
+  "stops": [
+    {
+      "place": "station:other",
+      "message": "The baker hands over a box the size of a door. 'For {band}?' he whispers. 'I have written Happy Birthday, and nothing else. They did not tell me what else one says to such people.'"
+    },
+    {
+      "place": "station:start",
+      "message": "It is quiet for a long time after the box is open. Then somebody with a scar across the whole face blows out sixty candles and has something in one eye. You were never here, says the cook. But there is a piece for you."
+    }
+  ],
+  "late": "Too late. Our captain has found out that nobody forgot, and now we all have to sing."
+}

@@ -3,7 +3,7 @@
 
 -- FORK: cs07 -- CustomCodeDoc/change-sets/cs07-story-missions.md
 --
--- Errands: missions with a story, one to three stops at stations of one star system. The words come from files in
+-- Errands: missions with a story, one to three stops at stations, one of them perhaps in another star system (cs20). The words come from files in
 -- data/missions/errands or from an AI (Bridge.lua). The places, the pay and the deadline come from here.
 
 local Character = require 'Character'
@@ -18,6 +18,8 @@ local Json = require 'Json'
 local Lang = require 'Lang'
 local Mission = require 'Mission'
 local MissionUtils = require 'modules.MissionUtils'
+local Passengers = require 'Passengers'
+local PirateTypes = require 'modules.PirateTypes.PirateTypes'
 local PlayerState = require 'PlayerState'
 local Serializer = require 'Serializer'
 local Space = require 'Space'
@@ -50,7 +52,22 @@ local DANGER = {
 local LONG_LEG = 1e9           -- a dangerous errand has a leg of at least this, so that there is open space for the pirate
 local FROM_START = { 3e6, 2e7 } -- the pirate comes this far from the station where the leg begins
 local STATION_NEAR = 1e5       -- and never this near a station
-local TOLL = 0.5               -- how many of these pirates are toll takers
+
+-- FORK: cs20 -- CustomCodeDoc/change-sets/cs20-new-story-missions.md
+-- Who waits on a dangerous way, of 100. 'shoot' only wants to shoot. A scavenger and raiders look at the ship first, so a mask can keep them away
+local WHO = {
+	low = { { 'toll', 50 }, { 'scavenger', 30 }, { 'shoot', 20 } },
+	middle = { { 'toll', 35 }, { 'scavenger', 10 }, { 'raider', 20 }, { 'shoot', 35 } },
+	high = { { 'toll', 20 }, { 'raider', 40 }, { 'shoot', 40 } },
+}
+local START_KM = { toll = { 20, 28 }, scavenger = { 60, 90 }, raider = { 60, 90 }, shoot = { 4, 7 } }
+local FAR_LY = 15                      -- another star is at most this far, and one of the nearest
+local FAR_PAY, FAR_MOST_LY = 750, 30   -- as for parcels to other stars in DeliverPackage.lua
+local AFTER_JUMP = { 120, 900 }        -- seconds after the arrival until the pirate comes
+local CARGO = { small = { tons = 2, pay = 1.1 }, medium = { tons = 8, pay = 1.3 }, large = { tons = 20, pay = 1.7 } }
+local PER_TON = 10
+local PASSENGER = { pay = 1.5, extra = 75 }
+local FOR_PIRATES = 1.25               -- they pay more, because the law must not know
 
 local crates = CommodityType.RegisterCommodity('sealed_crates', { l10n_key = 'SEALED_CRATES', l10n_resource = 'module-storymissions', price = 150, mass = 1, purchasable = false })
 
@@ -118,11 +135,39 @@ local function inReach(from, to)
 	return d >= MIN_M and d <= MAX_M, d
 end
 
+-- The stations of the nearest inhabited stars: { path, ly }
+local near = {}
+local function otherStars()
+	if near.of == Game.system.path then return near.list end
+	local systems, list = {}, {}
+	for _, s in ipairs(Game.system:GetNearbySystems(FAR_LY, function(s) return s.numberOfStations > 0 and s.population > 0 end)) do
+		systems[#systems + 1] = { s, s:DistanceTo(Game.system) }
+	end
+	table.sort(systems, function(a, b) return a[2] < b[2] end)
+	for i = 1, math.min(#systems, NEAREST) do
+		for _, path in ipairs(systems[i][1]:GetStationPaths()) do list[#list + 1] = { path = path, ly = systems[i][2] } end
+	end
+	near = { of = Game.system.path, list = list }
+	return list
+end
+
 -- Picks the stations for an errand whose advert hangs at 'start'. Returns the list, or nil and the reason.
 local function findStops(def, start)
-	local out, used, from = {}, { [start] = true }, start
+	local out, used, from, away = {}, { [start] = true }, start, nil
 	for i, stop in ipairs(def.stops) do
 		local to
+		if stop.place == 'star:near' then
+			if (Game.player.maxHyperspaceRange or 0) <= 0 then return nil, 'this ship cannot jump to another star' end
+			local list = otherStars()
+			if #list == 0 then return nil, 'no inhabited star is near enough' end
+			away = list[Engine.rand:Integer(1, #list)]
+			out[i] = { path = away.path, message = stop.message, ly = away.ly }
+			goto continue
+		elseif away then -- back from there. Check.lua allows nothing else
+			out[i] = { path = start.path, message = stop.message, ly = away.ly }
+			from, away = start, nil
+			goto continue
+		end
 		if stop.place == 'station:start' then
 			to = start
 		elseif stop.place:find('^body:') then
@@ -147,10 +192,11 @@ local function findStops(def, start)
 		if not ok then return nil, string.format('stop %d is %.3f AU from the one before. It must be between 1 km and 20 AU', i, d / AU) end
 		out[i] = { path = to.path, message = stop.message, distance = d }
 		used[to], from = true, to
+		::continue::
 	end
 	if def.dangerous then
 		local longest = 0
-		for _, stop in ipairs(out) do longest = math.max(longest, stop.distance) end
+		for _, stop in ipairs(out) do longest = math.max(longest, stop.ly and math.huge or stop.distance) end
 		if longest < LONG_LEG then return nil, 'the stops are too near each other for a dangerous mission. One way must be longer than a million km', true end
 	end
 	return out
@@ -161,9 +207,17 @@ local function payAndTime(def, stops)
 	local urgency = Check.URGENCY[def.urgency or 'normal']
 	local pay, time = 0, 0
 	for _, stop in ipairs(stops) do
-		pay = pay + 25 + math.max(math.sqrt(stop.distance) / 15000, 8) * (1.5 + urgency)
-		time = time + (18 * 60 * 60 + MissionUtils.TravelTimeLocal(stop.distance)) * (1.5 - urgency)
+		if stop.ly then
+			pay = pay + 25 + stop.ly / FAR_MOST_LY * FAR_PAY * (1.5 + urgency)
+			time = time + MissionUtils.TravelTime(stop.ly, stop.path) * (1.5 - urgency)
+		else
+			pay = pay + 25 + math.max(math.sqrt(stop.distance) / 15000, 8) * (1.5 + urgency)
+			time = time + (18 * 60 * 60 + MissionUtils.TravelTimeLocal(stop.distance)) * (1.5 - urgency)
+		end
 	end
+	if def.cargo then pay = pay * CARGO[def.cargo].pay + CARGO[def.cargo].tons * PER_TON end
+	if def.passenger then pay = pay * PASSENGER.pay + PASSENGER.extra end
+	if def.pirates then pay = pay * FOR_PIRATES end
 	return utils.round(pay, 5), time
 end
 
@@ -176,17 +230,26 @@ local function pickDanger()
 	return 'low'
 end
 
--- Where the pirate comes, or nil when none does. It is on the longest way.
+-- Where the pirate comes, or nil when none does. It is on the longest way, or after a jump.
 local function pickAmbush(danger, stops)
 	local d = DANGER[danger]
 	if Engine.rand:Number(1) > d.pirate then return nil end
 	local leg = 1
-	for i, stop in ipairs(stops) do if stop.distance > stops[leg].distance then leg = i end end
-	return { leg = leg, after = Engine.rand:Number(FROM_START[1], FROM_START[2]), threat = Engine.rand:Number(d.threat[1], d.threat[2]), toll = Engine.rand:Number(1) < TOLL }
+	local function long(stop) return stop.ly and math.huge or stop.distance end
+	for i, stop in ipairs(stops) do if long(stop) > long(stops[leg]) then leg = i end end
+	local kind, roll = 'shoot', Engine.rand:Integer(1, 100)
+	for _, w in ipairs(WHO[danger]) do
+		roll = roll - w[2]
+		if roll <= 0 then kind = w[1]; break end
+	end
+	return { leg = leg, jump = stops[leg].ly and true or nil, after = Engine.rand:Number(FROM_START[1], FROM_START[2]), threat = Engine.rand:Number(d.threat[1], d.threat[2]), kind = kind }
 end
 
+-- The tons of an advert or a mission. Missions of r2 have no 'tons'
+local function tonsOf(e) return e.tons or e.amount or e.danger and DANGER[e.danger].tons end
+
 local function dangerWords(e, key)
-	return string.interp(l[key], { danger = l['DANGER_' .. e.danger:upper()], tons = DANGER[e.danger].tons, goods = crates:GetName():lower() })
+	return string.interp(l[key], { danger = e.danger and l['DANGER_' .. e.danger:upper()], tons = tonsOf(e), goods = crates:GetName():lower() })
 end
 
 local function hold() return Game.player:GetComponent('CargoManager') end
@@ -197,11 +260,21 @@ local function nameOf(path) return path:GetSystemBody().name end
 local function fill(text, e)
 	local gaps = { client = e.client.name, start = nameOf(e.start), system = e.start:GetStarSystem().name,
 		pay = Format.Money(e.reward, false), deadline = Format.Date(e.due) }
-	for i, stop in ipairs(e.stops) do gaps['stop' .. i] = nameOf(stop.path) end
+	for i, stop in ipairs(e.stops) do
+		gaps['stop' .. i] = nameOf(stop.path)
+		if stop.ly and not stop.path:IsSameSystem(e.start) then gaps.star = stop.path:GetStarSystem().name end
+	end
+	if e.band then gaps.band, gaps.rival = Standing.name(e.band), Standing.name(Standing.rival(e.band)) end
 	return (text:gsub('{(%w+)}', gaps))
 end
 
-local function requestOf(e) return fill(e.request, e) .. (e.danger and '\n\n' .. dangerWords(e, 'DANGER_REQUEST') or '') end
+local function requestOf(e)
+	local out = fill(e.request, e)
+	if e.passenger then out = out .. '\n\n' .. l.PASSENGER_REQUEST end
+	if e.danger then out = out .. '\n\n' .. dangerWords(e, 'DANGER_REQUEST')
+	elseif tonsOf(e) then out = out .. '\n\n' .. dangerWords(e, 'CARGO_REQUEST') end
+	return out
+end
 
 -- ---------------------------------------------------------------------------------------------------------------------
 -- The board
@@ -237,8 +310,10 @@ local onChat = function(form, ref, option)
 		form:SetMessage(#ad.stops == 1 and l.ONE_STOP or string.interp(l.SEVERAL_STOPS, { count = #ad.stops }))
 	elseif option == 4 then
 		form:SetMessage(ad.danger and l['DANGER_ANSWER_' .. ad.danger:upper()] or l.NO_DANGER)
-	elseif option == 3 and ad.danger and hold():GetFreeSpace() < DANGER[ad.danger].tons then
+	elseif option == 3 and tonsOf(ad) and hold():GetFreeSpace() < tonsOf(ad) then
 		form:SetMessage(dangerWords(ad, 'NO_ROOM'))
+	elseif option == 3 and ad.passenger and Passengers.CountFreeBerths(Game.player) < 1 then
+		form:SetMessage(l.NO_CABIN)
 	elseif option == 3 then
 		ads[ref] = nil -- first: the copilot's way removes the advert at once, and onDelete would say that nobody took it
 		form:RemoveAdvertOnClose()
@@ -247,11 +322,13 @@ local onChat = function(form, ref, option)
 			type = 'Errand', client = ad.client, title = ad.title, request = ad.request, late = ad.late, by = ad.by,
 			start = ad.start, stops = ad.stops, at = 1, location = ad.stops[1].path, destination = ad.stops[1].path, reward = ad.reward, due = ad.due,
 			danger = ad.danger, ambush = ad.danger and pickAmbush(ad.danger, ad.stops),
+			passenger = ad.passenger, talk = ad.talk, band = ad.band,
 		}
-		if ad.danger then
-			mission.cargotype, mission.amount = crates, DANGER[ad.danger].tons
+		if tonsOf(ad) then
+			mission.cargotype, mission.amount = crates, tonsOf(ad)
 			hold():AddCommodity(crates, mission.amount)
 		end
+		if ad.passenger then Passengers.EmbarkPassenger(Game.player, ad.client) end
 		table.insert(S.missions, mission)
 		MissionUtils.SetupOverdueTimer(mission)
 		if ad.by == 'ai' then M.news("the player accepted '" .. ad.title .. "'") end
@@ -266,7 +343,8 @@ end
 
 local function place(ad)
 	local ref = ad.station:AddAdvert {
-		title = ad.title, description = fill(ad.advert, ad) .. (ad.danger and ' ' .. dangerWords(ad, 'DANGER_ADVERT') or ''), danger = ad.danger, icon = ad.urgent and 'delivery_urgent' or 'delivery', due = ad.due, reward = ad.reward,
+		title = ad.title, description = fill(ad.advert, ad) .. (ad.passenger and ' ' .. l.PASSENGER_ADVERT or '') .. (tonsOf(ad) and ' ' .. dangerWords(ad, 'CARGO_ADVERT') or '')
+			.. (ad.danger and ' ' .. dangerWords(ad, 'DANGER_ADVERT') or ''), danger = ad.danger, band = ad.band, icon = ad.urgent and 'delivery_urgent' or 'delivery', due = ad.due, reward = ad.reward,
 		location = ad.stops[1].path, onChat = onChat, isEnabled = function(r) return ads[r] ~= nil end,
 		onDelete = function(r)
 			local gone = ads[r]
@@ -287,15 +365,26 @@ local function makeClient(c)
 	return out
 end
 
+-- Why the band of this place gives the player no errands, or nil
+local KNOWN = 10
+local function strangers()
+	local band = Standing.band()
+	if not band then return 'no band of pirates rules this place' end
+	if Standing.value(band) < KNOWN then return 'the pirates here do not know the pilot well enough to send word' end
+end
+
 -- Puts an errand on a board. Returns true, or nil, the reason, and whether another board may still work.
 local function advertise(def, by, station)
+	local unknown = def.pirates and strangers()
+	if unknown then return nil, unknown end
 	local stops, why, elsewhere = findStops(def, station)
 	if not stops then return nil, why, elsewhere end
 	local reward, time = payAndTime(def, stops)
 	local danger = def.dangerous and pickDanger() or nil
 	if danger then reward = utils.round(reward * DANGER[danger].pay + DANGER[danger].extra, 5) end
 	place {
-		danger = danger,
+		danger = danger, tons = def.cargo and CARGO[def.cargo].tons or danger and DANGER[danger].tons or nil, passenger = def.passenger or nil, talk = def.on_the_way,
+		band = def.pirates and Standing.band() or nil,
 		title = def.title, advert = def.advert, request = def.request, late = def.late, by = by, urgent = def.urgency == 'high',
 		client = makeClient(def.client), station = station, start = station.path, stops = stops, reward = reward,
 		due = utils.round(Game.time + time, 900), timeout = Game.time + time / 2,
@@ -323,11 +412,13 @@ local function fromCatalog(station, most)
 		end
 	end
 	if #wanted + #fresh == 0 then S.seen = {}; return end  -- all have been offered: they may come again on another board
+	local placed = false
 	while most > 0 and #wanted + #fresh > 0 and onBoard(station) < M.MAX_ON_BOARD do
 		local from = #wanted > 0 and wanted or fresh
 		local def = table.remove(from, Engine.rand:Integer(1, #from))
-		if advertise(def, 'catalog', station) then S.seen[def.id] = true; most = most - 1 end
+		if advertise(def, 'catalog', station) then S.seen[def.id] = true; most, placed = most - 1, true end
 	end
+	if not placed and onBoard(station) < M.MAX_ON_BOARD then S.seen = {} end  -- those that are left do not fit here
 end
 
 local onCreateBB = function(station)
@@ -357,10 +448,15 @@ local function tell(m, text)
 end
 
 local function close(m, i, change)
-	if m.danger then hold():RemoveCommodity(crates, m.amount) end
-	local old = Character.persistent.player.reputation
-	Character.persistent.player.reputation = old + change
-	Event.Queue('onReputationChanged', old, Character.persistent.player.killcount, old + change, Character.persistent.player.killcount)
+	if m.amount then hold():RemoveCommodity(crates, m.amount) end
+	if m.passenger then Passengers.DisembarkPassenger(Game.player, m.client) end
+	if m.band then -- the law does not hear of it, but they do
+		Standing.change(m.band, change > 0 and 'errand' or 'dropped')
+	else
+		local old = Character.persistent.player.reputation
+		Character.persistent.player.reputation = old + change
+		Event.Queue('onReputationChanged', old, Character.persistent.player.killcount, old + change, Character.persistent.player.killcount)
+	end
 	m:Remove()
 	table.remove(S.missions, i)
 end
@@ -373,7 +469,11 @@ local onPlayerDocked = function(_, station)
 				tell(m, m.late and fill(m.late, m) or l.TOO_LATE)
 				close(m, i, -REPUTATION)
 				ended(m.title, m.by, 'the player came too late')
-			elseif m.danger and m.at == #m.stops and hold():CountCommodity(crates) < m.amount then
+			elseif m.passenger and Passengers.CheckEmbarked(Game.player, { m.client }) < 1 then
+				tell(m, l.LEFT_BEHIND)
+				close(m, i, -REPUTATION)
+				ended(m.title, m.by, 'the passenger was not on board')
+			elseif m.amount and m.at == #m.stops and hold():CountCommodity(crates) < m.amount then
 				tell(m, l.LOST_CARGO)
 				close(m, i, -REPUTATION)
 				ended(m.title, m.by, 'a part of the cargo was lost on the way')
@@ -395,6 +495,22 @@ local onPlayerDocked = function(_, station)
 	end
 end
 
+local function openSpace()
+	for _, s in ipairs(stations()) do if Game.player:DistanceTo(s) < STATION_NEAR then return false end end
+	return true
+end
+
+-- What a passenger says on the way, once
+local function talks()
+	if not S or not Game.player or not Game.system or Game.player:GetFlightState() ~= 'FLYING' then return end
+	for _, m in ipairs(S.missions) do
+		if m.talk and openSpace() then
+			tell(m, fill(m.talk, m))
+			m.talk = nil
+		end
+	end
+end
+
 -- The pirate of a dangerous errand (cs11): it comes near the ship, in open space, on the way that was chosen when the errand was accepted
 local function ambushes()
 	local P = Game.player
@@ -403,22 +519,20 @@ local function ambushes()
 		local a = m.ambush
 		if a and m.at == a.leg and m.location:IsSameSystem(Game.system.path) then
 			local from = a.leg == 1 and m.start or m.stops[a.leg - 1].path
-			local start, open = nil, true
-			for _, s in ipairs(stations()) do
-				if s.path == from then start = s end
-				if P:DistanceTo(s) < STATION_NEAR then open = false end
-			end
-			if start and open and P:DistanceTo(start) > a.after then
+			local start, open = nil, openSpace()
+			for _, s in ipairs(stations()) do if s.path == from then start = s end end
+			if a.jump and not a.due then a.due = Game.time + Engine.rand:Number(AFTER_JUMP[1], AFTER_JUMP[2]) end
+			if open and (a.due and Game.time > a.due or not a.jump and start and P:DistanceTo(start) > a.after) then
 				m.ambush = nil
 				Game.SetTimeAcceleration('1x')
 				-- One that only wants to shoot must come near at once: from 20 km a ship under full thrust leaves it behind without a shot
-				local near, far = 4, 7
-				if a.toll then near, far = 20, 28 end
-				local pirate = ShipBuilder.MakeShipNear(P, MissionUtils.ShipTemplates.GenericPirate, a.threat, near, far)
+				local kind = a.kind or a.toll and 'toll' or 'shoot' -- 'toll' is from r2
+				local pirate = ShipBuilder.MakeShipNear(P, MissionUtils.ShipTemplates.GenericPirate, a.threat, START_KM[kind][1], START_KM[kind][2])
+				if m.band then pirate:setprop('band', Standing.rival(m.band)) end
 				if Standing.passes(Standing.of(pirate)) then -- FORK: cs18: a deal with their band holds here too
 					Standing.greet(pirate, true)
 					TollTakers.leave(pirate)
-				elseif not (a.toll and TollTakers.send(pirate)) then
+				elseif not (kind == 'toll' and TollTakers.send(pirate) or START_KM[kind][1] == 60 and PirateTypes.send(kind, { pirate })) then
 					Comms.ImportantMessage(l.AMBUSH, pirate.label)
 					TollTakers.news(pirate.label .. ', a pirate, attacks. The mission was dangerous', 'a pirate attacks')
 					TollTakers.hunt(pirate)
@@ -437,8 +551,10 @@ Mission.RegisterType('Errand', l.ERRAND, function(m)
 		{ l.STOPS_LEFT, tostring(#m.stops - m.at + 1) },
 		{ l.DEADLINE, Format.Date(m.due) },
 	}
+	if m.passenger then details[#details + 1] = { l.PASSENGER, m.client.name } end
+	if m.band then details[#details + 1] = { l.FOR, Standing.title(m.band) } end
+	if m.amount then details[#details + 1] = { l.CARGO, dangerWords(m, 'CARGO_TONS') } end
 	if m.danger then
-		details[#details + 1] = { l.CARGO, dangerWords(m, 'CARGO_TONS') }
 		details[#details + 1] = { l.DANGER, l['DANGER_' .. m.danger:upper()] }
 	end
 	return { description = text, location = m.location, client = m.client, details = details }
@@ -467,7 +583,7 @@ Event.Register('onGameStart', function()
 	for _, ad in pairs(loaded and loaded.ads or {}) do place(ad) end
 	for _, m in ipairs(S.missions) do MissionUtils.SetupOverdueTimer(m) end
 	loaded = nil
-	Timer:CallEvery(2, function() ambushes() end)
+	Timer:CallEvery(2, function() talks(); ambushes() end)
 end)
 Event.Register('onGameEnd', function() S, ads = nil, {} end)
 
@@ -539,10 +655,14 @@ function M.check(def)
 	if #problems > 0 then return { problems = problems } end
 	problems = worldProblems(def)
 	local start = likelyStart()
-	if not start or #stations() < 2 then
-		problems[#problems + 1] = 'this star system has fewer than two stations, so no errand is possible here'
+	local far = false
+	for _, stop in ipairs(def.stops) do far = far or stop.place == 'star:near' end
+	if not start or #stations() < 2 and not far then
+		problems[#problems + 1] = 'this star system has fewer than two stations, so only errands to another star (star:near) are possible here'
 		return { problems = problems }
 	end
+	local unknown = def.pirates and strangers()
+	if unknown then problems[#problems + 1] = unknown end
 	local stops, why, elsewhere = findStops(def, start)
 	if not stops and elsewhere then
 		-- it cannot hang here, but on another board. Try them all
@@ -588,6 +708,13 @@ function M.withdraw(title)
 		end
 	end
 	return false
+end
+
+-- For the storyteller: what is possible here
+function M.possible()
+	local band = Standing.band()
+	return { other_stars = (Game.player.maxHyperspaceRange or 0) > 0 and #otherStars() > 0, free_cabins = Passengers.CountFreeBerths(Game.player), free_hold_t = hold():GetFreeSpace(),
+		pirates = band and { band = Standing.name(band), rival = Standing.name(Standing.rival(band)), would_hire = not strangers() } or nil }
 end
 
 M.stations, M.handleOf, M.catalogSize = stations, handleOf, #catalog

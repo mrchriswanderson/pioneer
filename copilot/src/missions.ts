@@ -15,9 +15,14 @@ How to work
 3. story_wait. When the stock is low or the ship is in a new star system, begin again with 1. Go on until the person in this chat says that it is enough. If the genre is 'off', only wait.
 
 What an errand is
-- A client asks the pilot to visit 1 to 3 stations of this star system, one after the other. That is all the game can do: there is no passenger and no choice, and no cargo or fight except in a dangerous mission. The pilot can carry small things by hand, such as a letter, a box or a recording.
+- A client asks the pilot to visit 1 to 3 stations, one after the other. There is no choice in the story, and no fight except in a dangerous mission. The pilot can carry small things by hand, such as a letter, a box or a recording.
+- It can have more, when story_context says under possible_here that it works. Use it where the story needs it, not everywhere:
+  - Another star: one stop with the place star:near. The game picks a station of an inhabited star nearby. Write {star} for the star, also in the request. After it comes nothing more, or station:start, which is the way home.
+  - 'cargo': small, medium or large. The game puts that many tons of sealed crates on board. Only when free_hold_t has room: 2, 8 or 20 t.
+  - 'passenger': true. The client travels along to the last stop and needs a free cabin. 'on_the_way' is what they say once during the flight.
+  - 'pirates': true. The client works for the band of pirates here, and only pilots whom the band knows see it. {band} and {rival} are the names, such as 'the Grey Lanterns', so put them in the middle of a sentence. Keep it human: a cook, a doctor, a debt. Never ask the pilot to kill or rob somebody.
 - 'advert' is the one line on the board. 'request' is what the client says when the pilot asks. Each stop has a 'message' that appears when the ship docks there: it says what happens, and it is where the story goes on. The last message is the ending. Make it worth the trip.
-- Use {stop1}, {stop2}, {stop3}, {pay}, {deadline}, {client}, {start} and {system} in the texts. The game fills them in. Never write a station's name, a sum of money or a date yourself. The request must say {stop1}.
+- Use {stop1}, {stop2}, {stop3}, {pay}, {deadline}, {client}, {start} and {system} in the texts, and {star}, {band} and {rival} where they exist. The game fills them in. Never write a station's name, a sum of money or a date yourself. The request must say {stop1}.
 - Pick stations that are near each other. A trip across half the system for one letter is no fun.
 
 How to write well
@@ -58,8 +63,12 @@ const mission = z.looseObject({
   urgency: z.enum(["low", "normal", "high"]).optional().describe("High pays a little more and leaves less time"),
   dangerous: z.boolean().optional().describe("A pirate may wait on the way. The game picks the danger, the pay and the pirate, puts sealed crates on board, and says so in the advert"),
   genre: z.enum(["mystery", "intrigue", "rescue", "exploration", "comedy"]).optional(),
+  cargo: z.enum(["small", "medium", "large"]).optional().describe("Sealed crates: 2, 8 or 20 t"),
+  passenger: z.boolean().optional().describe("The client comes along to the last stop, and needs a cabin"),
+  on_the_way: z.string().optional().describe("Only with a passenger: what they say once during the flight. At most 400 characters"),
+  pirates: z.boolean().optional().describe("The client belongs to the band of pirates here"),
   stops: z.array(z.looseObject({
-    place: z.string().describe("A handle from story_context, such as body:12. Or a rule: station:other, station:orbital, station:ground (one nearby), station:start (where the advert was; not as the first stop)"),
+    place: z.string().describe("A handle from story_context, such as body:12. Or a rule: station:other, station:orbital, station:ground (one nearby), station:start (where the advert was; not as the first stop), star:near (a station of another star; after it only station:start or nothing)"),
     message: z.string().describe("What the pilot reads on docking there. At most 400 characters"),
   })).describe("1 to 3"),
   late: z.string().optional().describe("What the client says when the pilot comes too late. At most 300 characters"),
