@@ -1,5 +1,5 @@
 -- Careful fighter: the program that comes with every ship computer. It fights a ship that attacks us, and runs before it is too late.
--- This file is not a part of the game's own scripts. It runs shut in a room, on the computer of the ship (cs28).
+-- This file is not a part of the game's own scripts. It runs shut in a room, on the computer of the ship. FORK: cs28 -- CustomCodeDoc/change-sets/cs28-ship-computer.md
 
 local RUN_BELOW = 30  -- percent of the shields
 

@@ -15,7 +15,7 @@ metadata:
 | **Work item** | B-120 |
 | **Status** | `COMMITTED`. Flown by a script in hidden test copies, not by a person yet |
 | **Touches** | `CMakeLists.txt`, `src/Pi.cpp` |
-| **Files of ours** | `src/shipcomputer/`, `src/test/TestProgramRoom.cpp`, `data/modules/ShipComputer/ShipComputer.lua`, `data/programs/careful-fighter.lua`, `data/modules/AIBridge/AIBridge.lua`, `data/modules/AIBridge/Practice.lua`, `CustomCodeBuildScripts/tests/ship-computer.sh`, `CustomCodeBuildScripts/measure/FlyShipComputer.lua` |
+| **Files of ours** | `src/shipcomputer/ProgramRoom.h`, `src/shipcomputer/ProgramRoom.cpp`, `src/shipcomputer/LuaShipComputer.h`, `src/shipcomputer/LuaShipComputer.cpp`, `src/test/TestProgramRoom.cpp`, `data/modules/ShipComputer/ShipComputer.lua`, `data/programs/careful-fighter.lua`, `data/modules/AIBridge/AIBridge.lua`, `data/modules/AIBridge/Practice.lua`, `CustomCodeBuildScripts/tests/ship-computer.sh`, `CustomCodeBuildScripts/measure/FlyShipComputer.lua` |
 | **Design** | [The ship computer and its sensors](../2026-12-29-ship-computer-and-sensors.md), step 1 of sec. 9 |
 
 ## 1. What it is for
