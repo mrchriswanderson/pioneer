@@ -22,7 +22,7 @@ copilot that talks with the player and flies the ship.
 | [r2](https://github.com/mrchriswanderson/pioneer/releases/tag/r2) | The copilot at the station: prices, missions, jobs by prompt. Then combat, and jumps to other stars | Published 2026-12-28. Codex is untested (B-014) |
 | [r2.1](https://github.com/mrchriswanderson/pioneer/releases/tag/r2.1) | r2 with three bugs fixed: B-096, B-106, B-107 | Published 2026-12-28 |
 | **r3** | Fly and fight for real: ships that turn like real ships, pirates, friends and deception, new missions, a Log Book, mining | Next, sec. 4.1 |
-| **r3.1** | A small release: an escape pod, and everyone's age | Being built now, sec. 4.1.1 |
+| **r3.1** | A small release: an escape pod, everyone's age, and a distress call | Being built now, sec. 4.1.1 |
 | **r4** | The ship computer, its programs and its sensors | Planned, sec. 4.2 |
 | **r5** | Living stories: people, bounty hunters, smugglers | Planned, may change. Sec. 4.3 |
 | **r6** | AI captains with ships and a memory of their own | Planned, may change. Sec. 4.4 |
@@ -35,7 +35,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-160**.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-161**.
   B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -245,13 +245,15 @@ the one in `src/Ship.cpp`.
 
   So a fix also needs better aiming or weaker dodging, and then all fights must be measured and tuned again (`measure-fights.sh`)
 
-#### 4.1.1 Release r3.1: an escape pod, and everyone's age
+#### 4.1.1 Release r3.1: an escape pod, everyone's age, and a distress call
 
-A small release right after r3 (Chris, 2026-12-29). Both parts are being built now, and go into master when r3 is published.
+A small release right after r3 (Chris, 2026-12-29). All parts are being built now, and go into master when r3 is published.
 
 - [ ] **B-121** **An escape pod:** losing the ship is no longer the end of the game. Every ship has a pod. The player loses the ship, its equipment and
   the cargo, but not the money (Chris, 2026-12-29)
 - [ ] **The first part of B-130, tracking age:** everyone has an age, and the game shows it. It changes nothing else yet (Chris, 2026-12-29)
+- [ ] **B-160** **A distress call for a ship without fuel** (Chris, 2026-12-29). Today a ship that runs dry can call nobody. Change set cs33, being built. How it works is Claude's design,
+  for Chris to judge: a station, a passing trader or a friendly band of pirates answers, and brings hydrogen for a price
 
 **After the pod works:** ship insurance (Chris, 2026-12-29). It has no release yet.
 
@@ -492,6 +494,7 @@ Claude's proposal: the first after r4, the other two with the tracks and station
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | New in r3.1: B-160, a distress call for a ship without fuel (Chris). |
 | 2026-12-29 | Decided (Chris): four ways to talk across light years, radio inside a star system first, and how the relic stories end (B-158). Creatures and plants first, intelligent life as a rare mystery (B-159). |
 | 2026-12-29 | B-158: Chris wants a back story for the relics. The [relic stories](2026-12-29-relic-stories.md) are a first draft. |
 | 2026-12-29 | New, with no release yet: B-159, creatures made from a pattern, based on carbon, silicon or another chemistry (Chris). |
