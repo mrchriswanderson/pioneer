@@ -135,6 +135,9 @@ local function inReach(from, to)
 	return d >= MIN_M and d <= MAX_M, d
 end
 
+-- The range is 0 with an empty tank, but a tank can be filled. So this looks for the engine
+local function canJump() return #Game.player:GetComponent('EquipSet'):GetInstalledOfType('hyperdrive') > 0 end
+
 -- The stations of the nearest inhabited stars: { path, ly }
 local near = {}
 local function otherStars()
@@ -157,7 +160,7 @@ local function findStops(def, start)
 	for i, stop in ipairs(def.stops) do
 		local to
 		if stop.place == 'star:near' then
-			if (Game.player.maxHyperspaceRange or 0) <= 0 then return nil, 'this ship cannot jump to another star' end
+			if not canJump() then return nil, 'this ship cannot jump to another star' end
 			local list = otherStars()
 			if #list == 0 then return nil, 'no inhabited star is near enough' end
 			away = list[Engine.rand:Integer(1, #list)]
@@ -713,7 +716,7 @@ end
 -- For the storyteller: what is possible here
 function M.possible()
 	local band = Standing.band()
-	return { other_stars = (Game.player.maxHyperspaceRange or 0) > 0 and #otherStars() > 0, free_cabins = Passengers.CountFreeBerths(Game.player), free_hold_t = hold():GetFreeSpace(),
+	return { other_stars = canJump() and #otherStars() > 0, free_cabins = Passengers.CountFreeBerths(Game.player), free_hold_t = hold():GetFreeSpace(),
 		pirates = band and { band = Standing.name(band), rival = Standing.name(Standing.rival(band)), would_hire = not strangers() } or nil }
 end
 

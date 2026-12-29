@@ -192,7 +192,7 @@ program after it depends on how fast a ship turns.
 
 **Missions, memory and a bug**
 
-- [ ] **B-098** **New kinds of story missions** ([design](2026-12-26-mission-and-story-agent.md) sec. 6.1): to other stars, with cargo, with passengers, and with pirates on the way (Claude)
+- [x] **B-098** **New kinds of story missions** ([design](2026-12-28-new-story-missions.md), [cs20](change-sets/cs20-new-story-missions.md)): to other stars, with cargo, with passengers, and with pirates on the way (Claude)
 - [ ] **B-035** **The Log Book**, one for the player and the AI (Chris, 2026-12-28). It extends the game's own Flight Log with missions, events such as fights, tolls and
   jumps, and the captain's notes. A new AI session reads it and knows what happened before. Before, this was "a log of the flight that the AI can look back at"
 - [ ] **B-097** **AI sleep:** the AI's plans and state are saved with the game, so that it can carry on after the game and the AI were closed (Chris, 2026-12-28)
@@ -318,6 +318,7 @@ Wanted, or only an idea. The label at the end says whose.
 
 | When | What |
 | --- | --- |
+| 2026-12-28 | B-098 ticked: seen by Claude in test copies. |
 | 2026-12-28 | B-107, found by the thread that builds the Log Book, and fixed. |
 | 2026-12-28 | B-077, B-078 and B-079 ticked: seen by Claude in test copies. |
 | 2026-12-28 | The Log Book (B-035) and AI sleep (B-097) are in r3 (Chris). |
