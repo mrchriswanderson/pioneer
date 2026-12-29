@@ -20,6 +20,14 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-29 -- One strange star
+
+**Work item:** B-138
+**Status:** `AWAITING REVIEW`, for r4
+
+- [cs31](change-sets/cs31-strange-star.md): the first research scene. A star near the start dims. You study it, pick an explanation, with an AI or without, test it, and decide which world gets the data.
+- The copilot has a new tool, `pioneer_research`, and its handbook a page about it.
+
 ## 2026-12-29 -- The game saves by itself
 
 **Work item:** B-118, B-119

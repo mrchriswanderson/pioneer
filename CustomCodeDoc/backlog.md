@@ -273,7 +273,8 @@ can think and react in real time, and can take the controls at any moment. What 
   - **Open, for Chris:** can a station swap the type (Claude's suggestion), or does it belong to the ship?
 - [ ] **B-099** **Ghost ships:** a scan shows a ship that is not there. It needs the tracks of real sensors (B-041), and better sensors see through it (Claude)
 - [ ] **B-138** **One strange star**, the first research scene: discoveries feed the tree. You study a star that does not fit, your AI offers explanations, you test one, and
-  stations want the data (Chris, 2026-12-29). The rest of research comes from r5 (B-137, [draft](2026-12-29-technology-tree.md) sec. 10.6)
+  stations want the data (Chris, 2026-12-29). The rest of research comes from r5 (B-137, [draft](2026-12-29-technology-tree.md) sec. 10.6).
+  **Built as [cs31](change-sets/cs31-strange-star.md)** on the branch `cs/31-strange-star`. A test app waits for Chris
 
 **A first step (Claude's suggestion):** the first computer flies one practice fight with the program that comes with it ([design](2026-12-29-ship-computer-and-sensors.md) sec. 9).
 A program cannot reach files, the network or the rest of the game.
@@ -406,6 +407,7 @@ fly missions too. The details, the order and the releases named in the [draft](2
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | B-138: a first version is built, and waits for Chris's test. |
 | 2026-12-29 | B-138, one strange star, goes to r4, and the rest of research (B-137) to r5 (Chris). |
 | 2026-12-29 | New, no release yet: four tracks that build up the universe, and NPC captains with careers, B-140 to B-144 (Chris). |
 | 2026-12-29 | B-137: the AI's part in research, and what sets the speed of new technology (Chris). |

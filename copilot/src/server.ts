@@ -141,6 +141,18 @@ function build(): McpServer {
     inputSchema: z.strictObject({ target: z.string().regex(/^ship:\d+$/).optional().describe("A handle from ships_near, such as ship:2"), log: z.boolean().optional() }), annotations: look,
   }, (args) => safely(async () => answer(await game.call("scan", args))));
 
+  server.registerTool("pioneer_research", {
+    description: "The strange star that our ship may notice in flight. 'look': the readings, the stage, the tests and who wants the data. 'watch': start the instrument for the study or for a test; time may run fast. " +
+      "'explain': after the study, offer the player two or three explanations in your own words, from the readings. The player picks one in the window Research, and also decides who gets the data. Nobody knows the answer: say how sure you are.",
+    inputSchema: z.strictObject({
+      action: z.enum(["look", "watch", "stop", "explain"]),
+      watch: z.enum(["study", "light", "close"]).optional().describe("For 'watch': 'study' comes first. 'light' tests in two kinds of light, 'close' from near the star"),
+      dust: z.string().min(1).max(400).optional().describe("For 'explain': why it could be a cloud of dust"),
+      moon: z.string().min(1).max(400).optional().describe("For 'explain': why it could be a moon that breaks apart"),
+      built: z.string().min(1).max(400).optional().describe("For 'explain': why it could be something that was built"),
+    }), annotations: act,
+  }, (args) => safely(async () => answer(await game.call("research", args))));
+
   server.registerTool("pioneer_check", {
     description: "Before a launch, read only: what stops the ship or spoils the trip. Fuel, hull, fines, crew, radar, and the cargo and deadlines of the missions. With a target also the time and the fuel of the trip, about; the target can be a star too, before a jump.",
     inputSchema: z.strictObject({ target: z.union([target, star]).optional() }), annotations: look,

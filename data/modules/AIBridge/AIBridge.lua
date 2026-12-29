@@ -35,6 +35,7 @@ local TollTakers = require 'modules.TollTakers.TollTakers' -- cs11
 local Alliances = require 'modules.Alliances.Alliances' -- cs18
 local Masks = require 'modules.Masks.Masks' -- cs14
 local PirateTypes = require 'modules.PirateTypes.PirateTypes' -- cs12
+local StrangeStar = require 'modules.StrangeStar.StrangeStar' -- cs31
 
 local QUIET_S = 20       -- after this long without a call the AI counts as idle
 local CLIENT_S = 120    -- after this long without a call another AI may take over
@@ -1696,6 +1697,16 @@ local commands = {
 
 	scan = { args = { target = 'string', log = 'boolean' }, run = scan },
 
+	-- cs31. The AI looks, offers explanations and starts the instrument. The player chooses, and decides who gets the data
+	research = { args = { action = 'string', watch = 'string', dust = 'string', moon = 'string', built = 'string' }, run = function(a)
+		if Practice.active then error('not in a practice game. Nothing was done.', 0) end
+		if a.action == 'explain' then StrangeStar.explain(a)
+		elseif a.action == 'watch' then StrangeStar.watch(a.watch)
+		elseif a.action == 'stop' then StrangeStar.stop()
+		elseif a.action ~= 'look' then error("'action' must be look, watch, stop or explain. Nothing was done.", 0) end
+		return StrangeStar.report(array, Stars.handle, handleOf)
+	end },
+
 	load_cargo = { args = {}, run = function() mayFly(); return loadCargo() end },
 
 	target = { args = { target = 'string' }, run = function(a)
@@ -2088,6 +2099,10 @@ StoryMissions.heard = function(text) if S then event('a client says (part of the
 
 -- cs15
 Standing.news = function(text, wake, keep) if S then event(text, wake); chatLine('note', text) end; if wake or keep then LogBook.event(text) end end
+
+-- cs31
+StrangeStar.news = function(text, wake) if S then event(text, wake); chatLine('note', text) end end
+StrangeStar.aiListens = function() return #waits > 0 or client ~= nil and Engine.nowTime - lastCall < QUIET_S end
 
 -- cs14
 Masks.news = function(text) if S then event(text); chatLine('note', text) end end

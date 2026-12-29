@@ -35,6 +35,18 @@
     "description": "Reason for an opinion",
     "message": "You broke a deal"
   },
+  "WHY_DATA": {
+    "description": "Reason for an opinion",
+    "message": "You gave them your research"
+  },
+  "WHY_DATA_ELSEWHERE": {
+    "description": "Reason for an opinion",
+    "message": "You sold your research to a rival who keeps it secret"
+  },
+  "WHY_DATA_WRONG": {
+    "description": "Reason for an opinion",
+    "message": "Your research was wrong"
+  },
   "WHY_DESTROYED": {
     "description": "Reason for an opinion",
     "message": "You destroyed one of theirs"

@@ -39,7 +39,8 @@ local HOME_SECTORS = 2     -- a band's area is a cube of this many sectors, abou
 
 -- What a deed counts
 local POINTS = { paid = 2, spared = 5, shot = -15, destroyed = -25, rival = 5, law = 2, failed = -3,
-	helped = 10, broken = -40, heard = -5, ignored = -5, seen = -10, errand = 5, dropped = -5 }
+	helped = 10, broken = -40, heard = -5, ignored = -5, seen = -10, errand = 5, dropped = -5,
+	data = 10, data_elsewhere = -5, data_wrong = -8 } -- cs31
 local MOST_PAID = 15       -- tolls count up to here. Money alone never makes a friend
 local MISSION = { 3, 8 }   -- a finished mission counts this much, by how much the game's own reputation rose
 
