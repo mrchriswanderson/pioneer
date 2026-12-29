@@ -314,22 +314,30 @@ lost too. The library stays, so the AI loads the program again as soon as it has
 
 Chris decided on 2026-12-29 that programs mine too: "the AI Agent needs to have it work with it." The details are **(Proposed)**.
 
-**How mining works in the game.** A mining cannon breaks pieces off the ground of an asteroid, and only there. Each piece flies away at 100 to 200 m/s, and a ship with a cargo scoop catches it by touching it. Aiming
-and catching by the AI is being built for r3, as an autopilot that gets one order. **The orders of r4 use that same autopilot**, so there is only one piece of code that flies.
+**How mining works in the game.** A mining cannon breaks pieces off the ground of an asteroid, and only there. Each piece flies away at 100 to 200 m/s, and a ship with a cargo scoop catches it by touching it.
+r3 has two flight commands for it, which decide nothing ([cs32](change-sets/cs32-ai-mining.md)). **The orders of r4 use the same two**, so there is only one piece of code that flies:
+
+| Command of r3 | What it does |
+| --- | --- |
+| `Ship:AIShootGround(asteroid)` | Flies to 1,500 m above the ground, fires **one** shot, and ends when it has hit |
+| `Ship:AICatch(piece)` | Flies into the piece, and ends when it is gone |
+
+In r3 the script `data/modules/AIBridge/Mining.lua` decides. In r4 the program does, and a part of that script stays between the program and the ship:
 
 | Who | Does what |
 | --- | --- |
 | **The program** | Which piece is worth it, when to mine on, when to stop, when to run |
+| **The mining watch**, a script of the game | Fires shot after shot, gives up a piece, and stops when it must |
 | **The autopilot** | Aims at the ground, keeps away from it, flies to a piece and catches it |
 
 This split is needed, not only tidy: in the 1.8 s of the first computer, a piece flies 180 to 360 m.
 
 | New word | What it means |
 | --- | --- |
-| **`order.mine()`** | Shoot at the ground of the asteroid where the ship is, until another order comes. Refused without a mining cannon and a scoop, or away from an asteroid |
-| **`order.collect(id)`** | Fly to this piece and catch it. A piece that cannot be caught leaves the list, so no program chases it for ever |
+| **`order.mine()`** | Shoot at the ground of the asteroid where the ship is, until another order comes. `AIShootGround` fires only once, so the watch calls it again. Before that it waits as long as the ship's chain needs to react, or it would break off pieces that nobody catches. Refused without a mining cannon and a scoop, or away from an asteroid |
+| **`order.collect(id)`** | Fly to this piece and catch it. As in r3, a piece is given up after 60 s, or when it is 20 km away. It then leaves the list, so no program chases it for ever |
 | **`ship.hold_free`** | Free space in the hold, in tonnes. A piece is one tonne |
-| **`pieces`** | The loose pieces near the ship, nearest first, 4 words each on the port. `good` is what it is made of, such as `metal_ore` or `rubbish`. The game shows the player the same as a label |
+| **`pieces`** | The loose pieces within 10 km, nearest first, and the one that the ship is after, 4 words each on the port. `good` is what it is made of, such as `metal_ore` or `rubbish`. The game shows the player the same as a label |
 
 **An example**, for a first computer. It takes the best piece, leaves carbon ore and rubbish, and stops when the hold is full or somebody attacks:
 
@@ -380,9 +388,25 @@ mining, stopped when the hold was full, and ran from an attack. It has not mined
 - **It is one of the five examples in the manual** (sec. 7), and a good first program for an AI. The situation changes slowly, the result is easy to count, and a wrong choice costs ore and seldom the ship.
 - **Memory becomes a choice.** This program and Careful fighter need 5 KB together, and the first computer has 4. So a miner with that computer can run, but not fight, until it buys memory.
 - **The library** (sec. 5.4) records tonnes, their value and the time for a mining program, in place of fights won.
-- **What r3 decides stays true here:** the autopilot's own stops, such as low fuel, work also when a program forgets them. The player's yes is needed as for any program, and **Take controls** ends it.
+- **The player's yes** is needed as for any program, and **Take controls** ends it.
 
-**Not known yet:** what an hour of mining earns. The r3 work measures it. A program never gets tired, so if it earns too much, the game has to change and not the program.
+**Where a program gets its stops.** The two flight commands have none: they do not watch the fuel, the hold or an enemy. In r3 the stops are in `Mining.lua`, together with its decisions. For r4 they move into the
+mining watch, and both use it: the AI's `mine` order of r3, and `order.mine()` and `order.collect()`. So a program that forgets them is still safe. The watch ends the mining, and the ship hovers, when
+
+- the hold is full, or 25% of the fuel is left,
+- there is shooting near the ship, or a station within 60 km, because weapons are a crime within 50,
+- or six shots in a row break nothing.
+
+It also keeps the time at 1x near the ground. The program goes on after such a stop, so it can still run from an attack. The player and the AI are told the reason, and `mine()` is refused until it is gone.
+
+| Different from r3 | r3 | A program in r4 |
+| --- | --- | --- |
+| **Which piece** | Always the nearest | Its own choice. The example takes the most valuable |
+| **Rubbish** | Always left behind | Its own choice. The example leaves it, and carbon ore too |
+| **When the hold is full** | The order ends | The mining ends too, but the program goes on, and can decide what comes next |
+
+**What it earns** (cs32, sec. 3): one hold of 16 t was filled in about 7 minutes, 22 s for each shot, and was worth about $600. By calculation, an hour of pure mining in good ground brings about $17,000 to a ship with
+a large hold. The flights to sell it are not measured. A program never gets tired, so if this is too much, the game has to change and not the program.
 
 ## 6. Is Lua safe enough?
 
@@ -522,6 +546,7 @@ Questions 2 to 5 were the concept's questions 1 to 4.
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | Sec. 5.5 fits the mining of r3 now (cs32): one shot for each command, and the stops in a script of the game, not in the autopilot. |
 | 2026-12-29 | New: programs mine too, sec. 5.5 (Chris). The words and the example are a proposal. |
 | 2026-12-29 | New: the program library, sec. 5.4 (Chris said yes to it for r4). The details are a proposal. |
 | 2026-12-29 | Chris decided five of the six questions in sec. 10. Relic matter stays open. |

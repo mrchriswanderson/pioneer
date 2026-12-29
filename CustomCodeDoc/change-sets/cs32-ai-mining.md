@@ -78,14 +78,17 @@ In hidden test copies, 2026-12-29, with the Coronatrix of a new game at Mars, th
 | **Take controls** on the way to the asteroid | Stopped |
 | The AI's `stop` during the mining | Stopped, and the ship hovered at 1.6 km |
 | A pirate shoots near the ship, on the way to the asteroid | Stopped |
+| **Take controls** in the middle of the mining, close to the ground. In the packed app, after the merge | Stopped, and the ship hovered |
+| An enemy shoots near the ship in the middle of the mining, close to the ground. In the packed app, after the merge | Stopped, and the ship hovered |
 
 The test `mining` in the test suite mines one ton.
 
-**Not tested:** an attack or **Take controls** in the middle of the mining, close to the ground; other ships, above all big and slow ones; the 17 MW cannon; an asteroid with strong gravity or high mountains; a real AI that mines from a player's words; a mining trip with
+**Not tested:** what the standing order does when the ship is hit in the middle of the mining, such as an escape from close to the ground; other ships, above all big and slow ones; the 17 MW cannon; an asteroid with strong gravity or high mountains; a real AI that mines from a player's words; a mining trip with
 the flight there and back; several weapons on one ship.
 
 ## History
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | **Take controls** and an enemy, both close to the ground, are tested (sec. 4). |
 | 2026-12-29 | First version. |
