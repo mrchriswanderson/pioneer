@@ -3,8 +3,8 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/verify-fork.sh
-# Version: 1.15.0
-# Changed: 2026-12-28 09:51:20 PM PST
+# Version: 1.16.0
+# Changed: 2026-12-28 10:42:04 PM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   Is this fork still in order? Run it before every hand-off and during every upstream merge.
@@ -189,6 +189,9 @@ check_guards() {
   g "cs23 turning uses fuel" 1 'double Propulsion::GetTurnFuelUse' src/ship/Propulsion.cpp
   g "cs23 a missile gets its shape" 1 'void Missile::InitPhysics' src/Missile.cpp
   g "cs23 markers in ShipAICmd.cpp" 1 'FORK: cs23' src/ShipAICmd.cpp
+  g "cs25 a pilot keeps its choice" 1 'evadethrust = m_dodge;' src/ShipAICmd.cpp
+  g "cs25 a pilot stops its drift" 1 'Clamp(drift.x \* STOP_DRIFT' src/ShipAICmd.cpp
+  g "cs25 a pilot thrusts while it turns" 1 'm_prop->EndAISequentialThrusters();' src/ShipAICmd.cpp
   g "cs24 heat and pressure tell the scripts too" 1 'LuaEvent::Queue("onShipDestroyed", this, planet' src/Ship.cpp
   g "cs03 its folder is compiled" 1 '^	src/aibridge$' CMakeLists.txt
 }
@@ -242,4 +245,5 @@ echo "Total: $FAILS FAIL, $WARNS WARN"
 # 2026-12-28 - 1.13.0: Guards for cs23.
 # 2026-12-28 - 1.14.0: Guards for cs21.
 # 2026-12-28 - 1.15.0: Guard for cs22.
+# 2026-12-28 - 1.16.0: Guards for cs25.
 #-------------------------------------------------------------------------------------/

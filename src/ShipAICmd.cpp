@@ -393,6 +393,13 @@ AICmdKill::GunStats AICmdKill::GetGunStats()
 static constexpr double TURNS_FASTER = 1.3; // from here on, the difference in turning is worth a tactic
 static constexpr double KNOWS_TACTICS = 1.0; // the dodge error of a pilot who does. Beginners have more
 
+// FORK: cs25 -- CustomCodeDoc/change-sets/cs25-fight-dodging.md
+// How long a dodge lasts, in seconds. With longer ones, fewer shots hit and more fights do not end
+static constexpr double DODGE_MIN = 1.5;
+static constexpr double DODGE_MAX = 3.5;
+static constexpr double IN_VIEW = 0.7;		// the target is within 45 degrees of the bow
+static constexpr double STOP_DRIFT = 0.1; // the thrust for each m/s of drift to the side. Without this, nobody hits anything
+
 // A ship that turns faster flies past the other one, turns around first, and stays behind it as long as it can
 bool AICmdKill::UseTurning(const vector3d &targpos, const vector3d &targvel, vector3d &thrust) const
 {
@@ -478,6 +485,10 @@ bool AICmdKill::TimeStepUpdate()
 		return false;
 	}
 
+	// FORK: cs25 -- CustomCodeDoc/change-sets/cs25-fight-dodging.md
+	// In a fight a pilot thrusts while the ship still turns. Only the flight to the target waits for the turn
+	m_prop->EndAISequentialThrusters();
+
 	// turn towards target lead direction, add inaccuracy
 	// trigger recheck when angular velocity reaches zero or after certain time
 
@@ -513,7 +524,9 @@ bool AICmdKill::TimeStepUpdate()
 	if (m_evadeTime < Pi::game->GetTime()) // evasion time!
 	{
 		double skillEvade = GetPilotError(m_dBody, "pilot_dodge_error"); // FORK: cs08
-		m_evadeTime = Pi::game->GetTime() + Pi::rng.Double(3.0, 10.0) * skillEvade;
+		// FORK: cs25 -- a short burst, then a pause. The better the pilot, the shorter the pause
+		m_dodgeEnd = Pi::game->GetTime() + Pi::rng.Double(DODGE_MIN, DODGE_MAX);
+		m_evadeTime = m_dodgeEnd + Pi::rng.Double(3.0, 10.0) * skillEvade;
 		if (heading.Dot(targdir) < 0.7) skillEvade += 0.5; // not in view
 		skillEvade += Pi::rng.Double(-0.5, 0.5);
 
@@ -543,8 +556,15 @@ bool AICmdKill::TimeStepUpdate()
 			}
 			// else no evade thrust
 		}
-	} else
-		evadethrust = m_prop->GetLinThrusterState();
+		m_dodge = evadethrust;
+	} else if (Pi::game->GetTime() < m_dodgeEnd) {
+		evadethrust = m_dodge; // FORK: cs25
+	} else if (heading.Dot(targdir) > IN_VIEW) {
+		// FORK: cs25 -- between two dodges, stop the drift to the side, for a steady aim
+		const vector3d drift = (targvel - targdir * targvel.Dot(targdir)) * rot;
+		evadethrust.x = Clamp(drift.x * STOP_DRIFT, -1.0, 1.0);
+		evadethrust.y = Clamp(drift.y * STOP_DRIFT, -1.0, 1.0);
+	}
 
 	// todo: some logic behind desired range? pass from higher level
 	if (m_closeTime < Pi::game->GetTime()) {
@@ -553,26 +573,25 @@ bool AICmdKill::TimeStepUpdate()
 
 		m_closeTime = Pi::game->GetTime() + skillEvade * Pi::rng.Double(1.0, 5.0);
 
-		double reqdist = 500.0 + skillEvade * Pi::rng.Double(-500.0, 250);
+		// FORK: cs25 -- decide on a distance, and hold it below
+		m_fightDist = 500.0 + skillEvade * Pi::rng.Double(-500.0, 250);
+		m_coast = skillEvade + Pi::rng.Double() > 1.5;
+	}
+	if (!m_coast && heading.Dot(targdir) > IN_VIEW) {
 		double ispeed;
 		double rearaccel = m_prop->GetAccelRev();
 		rearaccel += targaccel.Dot(targdir);
 		// v = sqrt(2as), positive => towards
-		double as2 = 2.0 * rearaccel * (dist - reqdist);
+		double as2 = 2.0 * rearaccel * (dist - m_fightDist);
 		if (as2 > 0)
 			ispeed = sqrt(as2);
 		else
 			ispeed = -sqrt(-as2);
 		double vdiff = ispeed + targvel.Dot(targdir);
 
-		if (skillEvade + Pi::rng.Double() > 1.5)
-			evadethrust.z = 0.0;
-		else if (vdiff * vdiff < 400.0)
-			evadethrust.z = 0.0;
-		else
+		if (vdiff * vdiff >= 400.0)
 			evadethrust.z = (vdiff > 0.0) ? -1.0 : 1.0;
-	} else
-		evadethrust.z = m_prop->GetLinThrusterState().z;
+	}
 	UseTurning(targpos, targvel, evadethrust); // FORK: cs16
 	m_prop->SetLinThrusterState(evadethrust);
 
