@@ -88,6 +88,7 @@ Check it with `claude mcp list`. `pioneer` must be there. In a new session, `/mc
 3. The window says **AI is listening**. Write there from now on, for instance: `Take us into orbit.`
 4. Press **Let the AI fly**. The game is saved as `_before_ai` before the AI's first flight.
 5. Press **Take controls** when you want the ship back.
+   **-** and **+** in the top right corner of the window make its text smaller or bigger, from 80% to 200%. The game remembers the size.
 6. At a station, write for instance: `Which mission here suits us best?` or `Find us work.`
 7. **AI spends** in the window sets how much the AI may spend without a question, for each stop at a station. At the start it asks you about
    all money, with **Yes, do it** and **No**. It always asks about illegal goods, and before it sells cargo that

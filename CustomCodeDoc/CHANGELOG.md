@@ -20,6 +20,13 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-29 -- The text size of the AI copilot window
+
+**Work item:** B-164
+**Status:** `LIVE-VERIFIED` in a test copy, for r3
+
+- [cs35](change-sets/cs35-copilot-text-size.md): **-** and **+** in the top right corner of the window. The window follows its text, and the game remembers the size.
+
 ## 2026-12-29 -- The AI may take any job
 
 **Work item:** B-163
