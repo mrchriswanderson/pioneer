@@ -447,11 +447,19 @@ above: what you build could count for its track (B-140). **Chris has not chosen 
   - **Data pods** (Chris, 2026-12-29: "pods of data for ship that move around to carry and transmit"). As Claude reads it: a pod rides on any ship, picks up data in each system that the
     ship visits, and sends it on when it arrives
   - **Proposals from Claude, inside a star system:** radio and lasers, at the speed of light, with relays that you can build (B-147)
-  - **A proposal from Claude, for contact without delay:** a rare relic link. One half must be carried there first, and each use spends it
-    ([concept](2026-12-26-sensors-and-ship-computer.md) sec. 5.2 and 5.3)
+  - **The relic link,** rare, for contact without delay (Claude's idea, Chris on 2026-12-29: "Love the Relic link"). One half must be carried there first, and each use spends it
+    ([concept](2026-12-26-sensors-and-ship-computer.md) sec. 5.2 and 5.3). **It needs a story and names of its own:** in EVE Online, two halves of one droplet link two places and wear out with
+    the data sent ([source](https://universe.eveonline.com/scientific-articles/faster-than-light-communication))
+  - **Or another carrier that is discovered or researched** (B-137), and that needs warp ability, or something like a black hole (Chris, 2026-12-29)
+  - **Proposals from Claude, as steps that are found one after another:**
+    1. Mail ships and data pods.
+    2. A *whisper jump*: a hyperdrive opens a tiny hole and pushes a few words through. It costs much fuel, and others see the flash.
+    3. The relic link.
+    4. A gate: two connected black holes, with a station beside each. It is very costly, and whoever holds it controls the news.
+  - **A proposal from Claude:** time runs slower near a black hole, so people there age less (B-130)
   - **Proposals from Claude, for the pods:** a pod can also be a small craft of its own that jumps alone. Carrying one pays a little on trips that you make anyway. What is inside is locked,
     and pirates can steal it
-  - **To decide (Chris):** what comes first
+  - **To decide (Chris):** which of these steps go in, and what comes first
 
 **What to do with the ore** (2026-12-29). Ideas from Claude, and Chris likes them. The price book (B-151) and orders for ore (B-152) are in r4. **Chris has not chosen a release for these three.**
 Claude's proposal: the first after r4, the other two with the tracks and stations that they need.
@@ -465,6 +473,7 @@ Claude's proposal: the first after r4, the other two with the tracks and station
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | B-158: Chris wants the relic link, or another carrier that is discovered or researched. Four steps are proposed (Claude). |
 | 2026-12-29 | New, with no release yet: B-158, a communication network, with mail ships between the stars and data pods that ships carry. A web of drones that keeps watch is part of B-157 (Chris). |
 | 2026-12-29 | Sensor drones, which form an array that you build, are part of B-157 (Chris). |
 | 2026-12-29 | New, with no release yet: B-157, drones with a computer that you can program (Chris). |
