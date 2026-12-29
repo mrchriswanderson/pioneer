@@ -33,7 +33,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-106**.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-107**.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
 - **A bug gets a number here too**, and its text starts with **Bug:**. How bugs are handled, and who decides what: [README.md](README.md) sec. 3.
@@ -195,6 +195,7 @@ program after it depends on how fast a ship turns.
 - [ ] **B-035** **The Log Book**, one for the player and the AI (Chris, 2026-12-28). It extends the game's own Flight Log with missions, events such as fights, tolls and
   jumps, and the captain's notes. A new AI session reads it and knows what happened before. Before, this was "a log of the flight that the AI can look back at"
 - [ ] **B-097** **AI sleep:** the AI's plans and state are saved with the game, so that it can carry on after the game and the AI were closed (Chris, 2026-12-28)
+- [x] **B-106** **Bug, also in r2:** the copilot never used the ship's ECM against missiles. Fixed in master, not in the downloads of r2
 - [ ] **B-096** **Bug:** with two copies of the game open, the copilot reaches the newer one, and when that one closes it reaches none until the game is started again
 
 ### 4.2 Release r4: the ship computer
@@ -319,6 +320,7 @@ Wanted, or only an idea. The label at the end says whose.
 | 2026-12-28 | The ship computer (B-040, B-043) moved from r3 to r4, with its three open questions (Chris). |
 | 2026-12-28 | B-093: ships turn like real ships. First in r3 (Chris). |
 | 2026-12-28 | B-014: Chris tries Codex, after the coding of r2. Until then its steps are marked **Untested**. |
+| 2026-12-28 | B-106, a bug in r2: no ECM against missiles. Fixed in master. |
 | 2026-12-28 | r2 is published (Chris). B-027 and B-028 are ticked. |
 | 2026-12-28 | B-012 is ticked: Chris opened a packed r2 as a download. B-096, a bug with two open copies, is new. |
 | 2026-12-28 | B-095: head tracking, for a later release (Chris). |

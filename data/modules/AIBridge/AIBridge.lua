@@ -309,7 +309,7 @@ local function status(a)
 		last_program = programInfo(S.last),
 	}
 	if a.all then out.places, out.ships_near, out.cargo = nearby({ limit = 10 }).places, contacts(), cargo()
-	elseif P:GetAlertState() ~= 'none' or S.program and S.program.action == 'attack' then out.ships_near = contacts() end
+	elseif P:GetAlertState() or S.program and S.program.action == 'attack' then out.ships_near = contacts() end
 	return out
 end
 
@@ -1029,10 +1029,21 @@ local errors = {
 }
 
 -- Runs in every frame while the AI may fly: ECM is of use only in the seconds before a missile hits.
+-- It reaches 4 km, and the chance to stop a missile grows as the missile comes nearer. So the first try comes when there is just time for a second one.
+local ECM_RANGE = 4000
+
 local function defend()
 	local P = Game.player
-	if P:GetAlertState() ~= 'missile-detected' or (P["ecm_power_cap"] or 0) <= 0 or stationNear() then return end
-	if P:UseECM() then event('ECM used against a missile') end
+	if not P:GetAlertState() or (P["ecm_power_cap"] or 0) <= 0 then return end
+	for _, m in ipairs(Space.GetBodiesNear(P, ECM_RANGE, 'Missile')) do
+		local away = P:GetPositionRelTo(m)
+		local distance = away:length()
+		local closing = -away:dot(P:GetVelocityRelTo(m)) / math.max(distance, 1)
+		if closing > 0 and distance / closing < (P["ecm_recharge_cap"] or 0) + 1 then -- the player's own missiles fly away
+			if not stationNear() and P:UseECM() then event(string.format('ECM used against a missile, %g km away', km(distance))) end
+			return
+		end
+	end
 end
 
 local escape, react
@@ -1108,7 +1119,7 @@ local function watch()
 			slowed.waited = slowed.waited + Engine.frameTime
 			if slowed.waited > ANSWER_S and #waits == 0 then
 				S.slowed = nil
-				if S.allowed and S.program and S.program == slowed.program and P:GetAlertState() ~= 'SHIP_FIRING' and not next(S.attackers) and not TollTakers.demand() then
+				if S.allowed and S.program and S.program == slowed.program and P:GetAlertState() ~= 'ship-firing' and not next(S.attackers) and not TollTakers.demand() then
 					Game.SetTimeAcceleration(slowed.accel)
 					chatLine('note', 'The AI has not answered. Time goes on at ' .. slowed.accel)
 				end

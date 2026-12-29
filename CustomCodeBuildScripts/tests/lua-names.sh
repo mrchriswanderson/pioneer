@@ -3,13 +3,14 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/tests/lua-names.sh
-# Version: 1.0.0
-# Changed: 2026-12-26 12:45:00 PM PST
+# Version: 1.1.0
+# Changed: 2026-12-28 06:45:00 PM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   Finds names in our game scripts that nothing defines: a typing error, or a function that is
 #   used above the line that makes it. The game notices such a name only when it runs that line,
 #   and then it closes. It reads the scripts with the game's own Lua, and does not run them.
+#   It also checks that the alert states our scripts compare with are ones that the game answers.
 #   Started by CustomCodeBuildScripts/test-mac.sh.
 #
 #   Limit: 60 seconds
@@ -35,8 +36,17 @@ if [ -n "$UNKNOWN" ]; then
 fi
 echo "PASS  $(wc -l < "$HOME/names.txt" | tr -d ' ') uses of global names, all known"
 
+# A misspelled alert state is no error in Lua: the comparison is just never true
+STATES=$(grep -oh "GetAlertState() *[~=]= *['\"][^'\"]*" data/modules/AIBridge/*.lua data/modules/CombatPilots/*.lua data/modules/StoryMissions/*.lua data/modules/TollTakers/*.lua |
+  sed "s/.*['\"]//" | sort -u || true)
+for state in $STATES; do
+  grep -q "LuaPush(l, \"$state\")" src/lua/LuaPlayer.cpp || { echo "FAIL  Player:GetAlertState() never answers '$state'"; exit 1; }
+done
+echo "PASS  every alert state in a comparison exists"
+
 #=====================================================================================\
 # Change Log (oldest first; add new entries at the end)
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # 2026-12-26 - 1.0.0: First version, after the game closed because of such a name (B-088).
+# 2026-12-28 - 1.1.0: The alert states, after the copilot never used its ECM (B-106).
 #-------------------------------------------------------------------------------------/
