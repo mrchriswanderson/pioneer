@@ -94,7 +94,7 @@ for _, ours in ipairs { 'starter', 'better' } do
 	case(ours .. ', scavenger', ours, function(us) return { pirate(us, { 10, 40 }, 6, scavenger.skill, scavenger.most_hull_t) } end, { runs = scavenger })
 	for n = 2, 4 do case(string.format('%s, %d raiders', ours, n), ours, raiders(n), { ships = n, half = true }) end
 end
-for n = 1, 3 do case(string.format('starter, 3 raiders, and %d allies', n), 'starter', raiders(3), { ships = 3 + n, half = true, helpers = n }) end
+for n = helper.count[1], helper.count[2] do case(string.format('starter, 3 raiders, and %d allies', n), 'starter', raiders(3), { ships = 3 + n, half = true, helpers = n }) end
 for _, s in ipairs(Practice.scenarios) do
 	if not s.masked and not s.toll then -- the same ships as 'scavenger' and 'strong'
 		case('practice: ' .. s.name, 'practice', function(us)
@@ -166,6 +166,7 @@ local function start(f)
 	f.case.forecast = f.case.forecast + f.forecast
 	aim(f.us, f.them)
 	for _, h in ipairs(f.helpers) do aim(h, f.them) end
+	if #f.helpers > 0 then PirateTypes.draw(f.them, f.helpers) end
 end
 
 local function finish(f, how)

@@ -219,7 +219,7 @@ the one in `src/Ship.cpp`.
 
 **Fights**
 
-- [x] **B-114** **Fights are measured by a script, and tuned:** pirates, allies, the mask and the practice fights ([cs22](change-sets/cs22-fight-tuning.md)). A first version for Chris to judge
+- [x] **B-114** **Fights are measured by a script, and tuned:** pirates, allies, the mask and the practice fights ([cs22](change-sets/cs22-fight-tuning.md)), and again after B-117 ([cs26](change-sets/cs26-fight-tuning-2.md)). For Chris to judge
 - [x] **B-117** **Bug, also upstream. Fixed ([cs25](change-sets/cs25-fight-dodging.md)):** at normal speed, the fight autopilot gives thrust only for a moment every few seconds. Ships crawl up to each other (8 km take about two minutes), and
   hardly any pilot dodges. Upstream's commit 15158c611 (May 2026) switches the thrusters off in every step, and the autopilot (`AICmdKill` in `src/ShipAICmd.cpp`) reads its last choice back
   from them. The fix goes into r3 (Chris, 2026-12-28). Two earlier fixes were tried on 2026-12-28, with 72 fights each and one run per row:
@@ -357,6 +357,7 @@ Wanted, or only an idea. The label at the end says whose.
 
 | When | What |
 | --- | --- |
+| 2026-12-28 | B-114, tuned again after B-117. |
 | 2026-12-28 | B-117 is fixed. |
 | 2026-12-28 | B-114, fights are measured and tuned, and B-117, a bug in the fight autopilot. |
 | 2026-12-28 | New: B-111, turning from the real thrusters (cs23), and the ships that may need a redesign. |

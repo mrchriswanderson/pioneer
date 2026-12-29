@@ -48,8 +48,8 @@ local KEEP_ENDINGS = 12
 -- 'best': no better pilot comes, so that a low danger is a low one (cs22)
 local DANGER = {
 	low = { of = 40, pirate = 0.35, threat = { 10, 18 }, best = 'regular', pay = 1.5, extra = 100, tons = 1 },
-	middle = { of = 35, pirate = 0.6, threat = { 15, 23 }, pay = 2, extra = 250, tons = 2 },
-	high = { of = 25, pirate = 0.85, threat = { 24, 40 }, pay = 3, extra = 500, tons = 4 },
+	middle = { of = 35, pirate = 0.6, threat = { 20, 32 }, pay = 2, extra = 250, tons = 2 },
+	high = { of = 25, pirate = 0.85, threat = { 35, 55 }, pay = 3, extra = 500, tons = 4 },
 }
 M.DANGER = DANGER -- cs22: for measure-fights.sh
 local LONG_LEG = 1e9           -- a dangerous errand has a leg of at least this, so that there is open space for the pirate

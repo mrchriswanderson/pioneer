@@ -16,6 +16,8 @@ metadata:
 | **Status** | `COMMITTED` |
 | **Touches** | `src/Ship.h`, `src/Ship.cpp`, `src/lua/LuaShip.cpp`, `data/meta/CoreObject/Ship.meta.lua` |
 
+> **Newer numbers:** [cs26](cs26-fight-tuning-2.md) changed the strengths again, after pilots learned to dodge. The script of sec. 2 is current.
+
 ## 1. Why
 
 Pirates, allies and masks ([cs11](cs11-danger-on-the-way.md) to [cs18](cs18-alliances.md)) had numbers that nobody had measured, and [cs16](cs16-ship-turning.md) changed how every ship

@@ -23,7 +23,7 @@ local Masks = require 'modules.Masks.Masks' -- cs14
 local PirateTypes = require 'modules.PirateTypes.PirateTypes' -- cs12
 local ui = require 'pigui'
 
-local PILOT_THREAT = 30     -- how good the pilots are on average: CombatPilots.lua picks a level, and nobody is told before the end
+local PILOT_THREAT = 20     -- how good the pilots are on average: CombatPilots.lua picks a level, and nobody is told before the end
 local START_KM = 5          -- how far away the enemies begin
 local AWAY_M = 1e5          -- farther than this from every enemy counts as escaped
 local MISSILE_EVERY_S = 12

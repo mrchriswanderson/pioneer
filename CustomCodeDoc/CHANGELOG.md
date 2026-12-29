@@ -20,6 +20,14 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-28 -- Pirates and allies are tuned again
+
+**Work item:** B-114
+**Status:** `COMMITTED`, for r3
+
+- [cs26](change-sets/cs26-fight-tuning-2.md): pilots dodge now, so pirates of missions and raiders are stronger again. Two or three allies come instead of one to three, from nearer, and
+  raiders turn on them at once.
+
 ## 2026-12-28 -- Pilots that really dodge
 
 **Work item:** B-117
