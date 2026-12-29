@@ -56,11 +56,16 @@ that exchanged two files with the MCP server. A mod cannot open a port, so this 
 | `say` | `text` | A line in the chat window |
 | `wait` | `max_s` | Answered when the player writes, when something happens, or after at most 60 s |
 | `bye` | | Lets another AI connect at once |
+| `hello` | | Which copy of the game this is: ship, place, whether an AI is connected. Any AI may ask, and it changes nothing |
 
 - Each answer has `ok`, `result` or `error`, `game`, `busy`, and the `player_messages` and `events` that the AI has not confirmed
   with `seen`. So nothing is lost when an answer does not arrive.
-- The port is the first free one from 5780 to 5789. Port and token are in `ai-bridge/bridge.json` in the user folder, readable
-  by the user only. This is the only file, and it is written once per start.
+- The port is the first free one from 5780 to 5789. Port and token are in `ai-bridge/bridge-5780.json` in the user folder, readable
+  by the user only. The number is the port, so each open copy of the game has a file of its own, and removes only that one (B-096).
+- `ai-bridge/bridge.json` is the same file for the first copy that is open. A copilot from r2 or before knows only this one.
+  A later copy takes the name only when the process in it is gone. The storyteller's `missions.json` works in the same way.
+- **Several copies:** the copilot stays with the copy whose token it has. Without one, it asks each copy with `hello`, and takes the only one that has a flight.
+  When several have one, it refuses, lists them, and the AI picks one with `pioneer_game` after it has asked the player.
 - Refused: a wrong token, `Origin` or `Sec-Fetch-Site` (a browser), a foreign `Host`, more than 256 KB, more than 16 connections.
 - **A flight starts with the autopilot, then undocks.** Without a running program the game takes the pilot for a human and leaves the
   ship inside the station.
@@ -170,6 +175,8 @@ switches it back. No enemy of the game fires missiles by itself, so the practice
   at 47% hull and got away; it did not win.
 - **ECM (B-106, 2026-12-28),** in the practice fight with four missiles. Before: it was never used, and the hull went down to 48%. After, in two fights: 7 of 8 missiles were
   stopped, one hit the shields, and the hull stayed at 100%. All fights with missiles above are from before this fix.
+- **Several copies (B-096, 2026-12-28),** two hidden copies with one user folder: opened, closed and crashed in turn, one at the main menu, and a copy of r2 beside
+  a new one. The copilot stayed with its copy, or listed them. The copilot of r2 still found the first copy. Not tried: with a real AI, and the storyteller.
 - **r2, the tighter rules,** with a test client: it sold what it had bought and asked for the player's cargo, asked for each riskier order and for no safer one, and
   asked at the sixth mission. The sum was kept in a saved game, and the button set it to zero. A ship that was hit fled and docked, and the log had the fight.
 - **Not tested:** the limit of ten stops when it is reached. Linux, Codex. Windows has no bridge yet.
@@ -188,6 +195,7 @@ switches it back. No enemy of the game fires missiles by itself, so the practice
 
 | When | What |
 | --- | --- |
+| 2026-12-28 | Several copies of the game at the same time (B-096). |
 | 2026-12-28 | ECM really works against missiles (B-106). |
 | 2026-12-28 | r2: the watch for unknown ships (B-092). |
 | 2026-12-26 | r2: the AI asks before it sells the player's cargo, takes a sixth mission or gives a riskier order, and has a limit in all. |
