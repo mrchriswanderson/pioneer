@@ -44,6 +44,36 @@ metadata:
 - [cs30](change-sets/cs30-age.md): every person has a birth date, and time awake is counted apart from calendar time. The player starts at 25. The player's page, the crew list, the hiring
   advert and the AI show the age. It changes nothing else. People in older saved games get an age that then stays.
 
+## 2026-12-29 -- What the AI asks about, in five steps
+
+**Work item:** B-165, B-166
+**Status:** `LIVE-VERIFIED` in a test copy, for r3
+
+- [cs36](change-sets/cs36-full-autonomy.md): the box **AI asks about** replaces **AI takes jobs**: all jobs, risky and illegal jobs, only illegal jobs, no jobs, or nothing (full autonomy).
+- Fixed: the AI could pay a client who wants money first for the place of lost cargo, without a question and above the limit.
+
+## 2026-12-29 -- The text size of the AI copilot window
+
+**Work item:** B-164
+**Status:** `LIVE-VERIFIED` in a test copy, for r3
+
+- [cs35](change-sets/cs35-copilot-text-size.md): **-** and **+** in the top right corner of the window. The window follows its text, and the game remembers the size.
+
+## 2026-12-29 -- The AI may take any job
+
+**Work item:** B-163
+**Status:** `LIVE-VERIFIED` in a test copy, for r3
+
+- [cs34](change-sets/cs34-ai-takes-jobs.md): **AI takes jobs** in the copilot's window lets the AI accept every mission without a question, also risky or illegal ones, and more than five.
+- The mission writer's instructions about life on other worlds now match the storyteller's brief: everybody whom a pilot meets is human, and other intelligent life is only a hint.
+
+## 2026-12-29 -- The AI mines asteroids
+
+**Work item:** B-156
+**Status:** `LIVE-VERIFIED` in test copies, for r3
+
+- [cs32](change-sets/cs32-ai-mining.md): with a mining cannon and a cargo scoop, one order to the copilot aims at the ground of an asteroid, fires, and catches the pieces until the hold is full.
+
 ## 2026-12-29 -- The game saves by itself
 
 **Work item:** B-118, B-119

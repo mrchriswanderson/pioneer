@@ -18,7 +18,7 @@ run does not say that the game looks right.
 CustomCodeBuildScripts/test-mac.sh
 ```
 
-Expected at the end: `Total: 0 FAIL, 6 PASS`. The tests take about a minute; the first build takes a few minutes. For one test,
+Expected at the end: `Total: 0 FAIL, 8 PASS`. The tests take about two minutes; the first build takes a few minutes. For one test,
 name it: `CustomCodeBuildScripts/test-mac.sh --no-build renderer`.
 
 | Test | Checks | Limit |
@@ -29,6 +29,7 @@ name it: `CustomCodeBuildScripts/test-mac.sh --no-build renderer`.
 | `fork` | Our changes to upstream's files are all there: `verify-fork.sh` | 30 s |
 | `quit-in-jump` | The game quits in the middle of a jump to another star, without an error | 90 s |
 | `autosave` | The game saves at docking, on the way and at the end when nobody chose, and saves nothing when autosave is off | 90 s |
+| `mining` | The starter ship with a mining cannon mines a ton on an asteroid without damage, and stops above the ground. A planet and an asteroid with a station are refused | 180 s |
 | `escape-pod` | A lost ship ends in the escape pod and at a station: in a fight, in a crash, without a station, from old saves. Combat practice has no pod | 300 s |
 | `distress-call` | A ship without fuel gets help and pays: from a station, without a station, with too little money, after loading. A pirate may come. Not in combat practice | 400 s |
 | `age` | Everybody has an age, also from a saved game without ages, and keeps it. The screens, the hiring advert and the AI show it. A trip through hyperspace counts | 150 s |
@@ -66,6 +67,7 @@ Tried on 2026-12-25 with stand-ins:
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | `mining`. |
 | 2026-12-29 | `distress-call`. |
 | 2026-12-29 | `escape-pod`. |
 | 2026-12-29 | `age`. |

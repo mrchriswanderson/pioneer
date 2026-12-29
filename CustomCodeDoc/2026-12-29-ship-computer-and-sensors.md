@@ -1,15 +1,15 @@
 ---
 name: 2026-12-29-ship-computer-and-sensors
-description: The one draft design for r4 -- sensors, ports, CPU and memory as a chain, programs in Lua shut in a closed room, the manual for AI agents, and the order of work. Read it before any work on B-040, B-041, B-042 or B-043.
+description: The one draft design for r4 -- sensors, ports, CPU and memory as a chain, programs in Lua shut in a closed room, the program library, the manual for AI agents, the order of work, and a sensor array of drones for the time after r4. Read it before any work on B-040, B-041, B-042, B-043, B-145, B-150 or B-162.
 metadata:
-  status: draft -- the main choices are made (Chris, 2026-12-29); only relic matter is open
+  status: draft -- the main choices are made (Chris, 2026-12-29); part of relic matter and the sensor array (sec. 11) are open
   owner: Chris
   written: 2026-12-29
 ---
 
 # The ship computer and its sensors
 
-**What this is.** The design for r4 of the [backlog](backlog.md): B-040, B-041, B-042 and B-043 in one document. It replaces the
+**What this is.** The design for r4 of the [backlog](backlog.md): B-040, B-041, B-042, B-043, B-145 and B-150 in one document, and a first design for the sensor array after it (B-162, sec. 11). It replaces the
 [design of 2026-12-26](2026-12-26-ship-computer-design.md). The [sensor concept](2026-12-26-sensors-and-ship-computer.md), "the concept" here, stays the place
 for physics, the list of sensors and relic matter. **What this is not:** code. Everything marked **(Proposed)** is Claude's and can change.
 
@@ -28,7 +28,10 @@ for physics, the list of sensors and relic matter. **What this is not:** code. E
 | **Is Lua safe enough?** | In our test a closed room stopped all 13 bad programs. The game's own Lua rules did not (sec. 6) |
 | **What is the first thing to play?** | One practice fight, flown by the computer that comes with the ship (sec. 9) |
 | **Can the AI change a program in a fight?** | Yes. The old one keeps running until the new one is ready (sec. 5.3) |
-| **What is still open?** | Only relic matter, and it can wait (sec. 10) |
+| **Is a program lost with the ship?** | No. A library on the player's Mac keeps every program, outside the saved game (sec. 5.4) |
+| **Can a program mine?** | Yes. It chooses the piece and when to stop, and the autopilot aims and catches (sec. 5.5) |
+| **Can drones look for the ship?** | Yes, after r4: a few drones form a sensor array and report by radio. It warns early, but its news is too old to aim with (sec. 11) |
+| **What is still open?** | Two of the relic devices, which can wait, and three questions about the array (sec. 10) |
 
 ## 1. What is decided
 
@@ -46,6 +49,8 @@ Chris, 2026-12-29:
 | **Is light slower in fights?** | No, light is real. Sensors, ports and CPU make the delay |
 | **Do pirates get the same sensor limits?** | Yes (sec. 8) |
 | **May the AI change the program in a fight without asking?** | Yes, within limits that the player agrees to before the flight (sec. 5.3) |
+| **Do programs outlive the ship and the game?** | Yes, in a program library: a folder on the player's Mac, outside the saved game (sec. 5.4) |
+| **Do programs mine too?** | Yes, because the AI has to work with it (sec. 5.5) |
 
 ### 1.1 The core principle: who thinks, and who reacts
 
@@ -223,10 +228,11 @@ end
 
 | A program can use | First list |
 | --- | --- |
-| **`ship`** | `hull`, `shields`, `fuel`, `gun_heat`, `attacked`, `missile_near`, `time` |
+| **`ship`** | `hull`, `shields`, `fuel`, `gun_heat`, `attacked`, `missile_near`, `time`, `hold_free` |
 | **`tracks`**, a list | `id`, `hostile`, `kind`, `bearing`, `distance`, `closing`, `hull`, `shields`, `error`, `age` |
-| **`order`** | `attack(id)`, `escape()`, `hold()`, `ecm()`, `dock()`, `jump_away()`, `tell(text)` |
-| **`port`** | `tracks`: how many ships to read |
+| **`pieces`**, a list, for mining (sec. 5.5) | `id`, `good`, `distance`, `closing` |
+| **`order`** | `attack(id)`, `escape()`, `hold()`, `ecm()`, `dock()`, `jump_away()`, `tell(text)`, `mine()`, `collect(id)` |
+| **`port`** | `tracks`: how many ships to read. `pieces`: how many loose pieces, 0 if the program says nothing |
 | **`memory`** | Whatever it wants to keep |
 | **From Lua** | `if`, loops, functions, tables, `ipairs`, `pairs`, `type`, `tostring`, `tonumber`, simple `math`, `table.insert`, `table.remove` |
 
@@ -235,7 +241,7 @@ end
 - `hostile` is a ship that has hit us, or one that the player named. An order against any other ship is refused, so no program attacks a peaceful one.
 - When the AI arms a program that may attack, the game asks the player, as with today's standing order.
 - **Take controls** stops it at once. The program stays loaded, and flies again only when it is armed again.
-- A program cannot spend money, take missions, change settings, or use files or the network.
+- A program cannot spend money, take missions, change settings, or use files or the network. It cannot see the library either: the game reads and writes it.
 - At fast time a program only watches. When a threat appears, the game goes back to 1x before the program acts.
 
 ### 5.3 Changing a program in flight, or in a fight (Proposed)
@@ -255,6 +261,153 @@ end
   program inside these limits needs no new yes. One that wants more has to ask, and the old one flies until the answer. Today's standing order already works like this (`riskier` in `AIBridge.lua`).
 
 **The time the AI needs to write is the longest part.** It is not measured yet. Step 2 (sec. 9) measures it for a short change and for a new program.
+
+### 5.4 The program library
+
+Chris said yes to this on 2026-12-29: a folder outside the saved game, where the AI keeps every ship program it writes, with versions and notes on how each one did in fights. So a lost ship does not mean lost
+work, a new game can start with the best programs, and one program can be shared as one small file. In the story, the library is the AI's own memory. The details below are **(Proposed)**.
+
+**Where it is.** `programs/` in the game's user folder, beside `savefiles/`. On a Mac that is `~/Library/Application Support/Pioneer/programs/`. All games of this player use the same one.
+
+```text
+programs/
+  careful-raider/
+    1.lua         the first version
+    2.lua         the next one
+    record.json   how each version did, and the AI's notes
+  from-others/    the player puts shared files here
+```
+
+- **A program file is plain Lua text.** Its first lines are comments: the name, the version, who wrote it, and one sentence on what it is for.
+- **The game writes the files, not the AI app.** So it works the same with every AI, and there is one place that checks names and sizes. A name has only small letters, digits and hyphens.
+- **A version is never changed or overwritten.** A change becomes the next number. The same text again makes no new version.
+- **The AI cannot delete anything.** The player can, in the Finder. The game's scripts have no order for deleting files today, and need none.
+
+**How a program gets in, and into a ship:**
+
+| Step | What happens |
+| --- | --- |
+| **The AI sends a new program** | When it passes the check, the game puts a copy into the library by itself. Nobody has to remember to save |
+| **The AI looks for one** | `library` lists the programs: what each is for, its record, and whether it fits this computer |
+| **The AI loads one by its name** | The game reads the file and does the same as with a program just written: the check, the time through the port (sec. 5.3), the agreed limits, and arming. The library is no short cut |
+
+- **The ship flies its own copy.** The text is in the saved game too (sec. 6.4). So a saved game works when the library is empty, and a changed file changes no ship until it is loaded again.
+- **A better library does not make a better computer.** In a new game, a program that is too large for the first computer does not load.
+
+**The record.** After each fight the game writes for that version: won, escaped, lost, or no winner, against how many ships, with which parts and settings, and whether it was practice. The AI adds a note, such as
+"runs too late against two raiders". It always shows the number of fights, because three wins prove little. When an older saved game is loaded, the record stays: the AI remembers a fight that this game no longer knows.
+
+**What a lost ship takes along (Claude's idea, not decided by Chris):** its computer, its parts, the programs loaded in it, and what they kept in `memory`. That fits the escape pod (B-121), where the equipment is
+lost too. The library stays, so the AI loads the program again as soon as it has a ship with a computer.
+
+**Sharing one program:**
+
+- **To give one away,** the player sends a version file, such as `2.lua`. The record and the notes stay at home. The name of the player is not put into the file by itself.
+- **To use one,** the player puts it into `from-others/`. The AI does not fetch programs from the internet by itself.
+- **A shared program stays data.** It gets no trust: the same closed room, the same check, the same limits. Its comments are information for the AI, never orders. What it says about its own wins is a claim, and its
+  record starts empty.
+- **Every file is checked at each loading**, also our own, because anybody could have changed it in the folder. A file over 64 KB, the largest memory, is refused before it is read.
+- **Programs from others wait for the Lua fixes** (sec. 6.2). Until those are in, the game does not read `from-others/`.
+
+**Not the same as a captain's memory** (B-080, r6). That one holds what happened in one game, its space is limited, and it can be lost or stolen. The library holds only programs and how they did, and has no such limits.
+
+### 5.5 Mining by program
+
+Chris decided on 2026-12-29 that programs mine too: "the AI Agent needs to have it work with it." The details are **(Proposed)**.
+
+**How mining works in the game.** A mining cannon breaks pieces off the ground of an asteroid, and only there. Each piece flies away at 100 to 200 m/s, and a ship with a cargo scoop catches it by touching it.
+r3 has two flight commands for it, which decide nothing ([cs32](change-sets/cs32-ai-mining.md)). **The orders of r4 use the same two**, so there is only one piece of code that flies:
+
+| Command of r3 | What it does |
+| --- | --- |
+| `Ship:AIShootGround(asteroid)` | Flies to 1,500 m above the ground, fires **one** shot, and ends when it has hit |
+| `Ship:AICatch(piece)` | Flies into the piece, and ends when it is gone |
+
+In r3 the script `data/modules/AIBridge/Mining.lua` decides. In r4 the program does, and a part of that script stays between the program and the ship:
+
+| Who | Does what |
+| --- | --- |
+| **The program** | Which piece is worth it, when to mine on, when to stop, when to run |
+| **The mining watch**, a script of the game | Fires shot after shot, gives up a piece, and stops when it must |
+| **The autopilot** | Aims at the ground, keeps away from it, flies to a piece and catches it |
+
+This split is needed, not only tidy: in the 1.8 s of the first computer, a piece flies 180 to 360 m.
+
+| New word | What it means |
+| --- | --- |
+| **`order.mine()`** | Shoot at the ground of the asteroid where the ship is, until another order comes. `AIShootGround` fires only once, so the watch calls it again. Before that it waits as long as the ship's chain needs to react, or it would break off pieces that nobody catches. Refused without a mining cannon and a scoop, or away from an asteroid |
+| **`order.collect(id)`** | Fly to this piece and catch it. As in r3, a piece is given up after 60 s, or when it is 20 km away. It then leaves the list, so no program chases it for ever |
+| **`ship.hold_free`** | Free space in the hold, in tonnes. A piece is one tonne |
+| **`pieces`** | The loose pieces within 10 km, nearest first, and the one that the ship is after, 4 words each on the port. `good` is what it is made of, such as `metal_ore` or `rubbish`. The game shows the player the same as a label |
+
+**An example**, for a first computer. It takes the best piece, leaves carbon ore and rubbish, and stops when the hold is full or somebody attacks:
+
+```lua
+local WORTH = { precious_metals = 3, metal_alloys = 2, metal_ore = 1 }
+port.tracks, port.pieces = 0, 10
+
+local function best()
+  local pick
+  for _, p in ipairs(pieces) do
+    local worth = WORTH[p.good]
+    if worth and (not pick or worth > WORTH[pick.good]) then pick = p end
+  end
+  return pick
+end
+
+local function still_there(id)
+  for _, p in ipairs(pieces) do
+    if p.id == id then return true end
+  end
+end
+
+function look()
+  if memory.done then return end
+  if ship.attacked then
+    memory.done = true
+    order.escape()
+  elseif ship.hold_free < 1 then
+    memory.done = true
+    order.hold()
+    order.tell('The hold is full')
+  elseif not (memory.piece and still_there(memory.piece)) then
+    local piece = best()
+    if piece then
+      memory.piece, memory.mining = piece.id, false
+      order.collect(piece.id)
+    elseif not memory.mining then
+      memory.piece, memory.mining = nil, true
+      order.mine()
+    end
+  end
+end
+```
+
+**Measured** outside the game, like the example in sec. 5.1: 2.9 KB, and at most 55, 68 and 113 steps with 1, 3 and 10 pieces. With made-up readings it did what it should: it took the best piece first, went on
+mining, stopped when the hold was full, and ran from an attack. It has not mined anything in the game.
+
+- **It is one of the five examples in the manual** (sec. 7), and a good first program for an AI. The situation changes slowly, the result is easy to count, and a wrong choice costs ore and seldom the ship.
+- **Memory becomes a choice.** This program and Careful fighter need 5 KB together, and the first computer has 4. So a miner with that computer can run, but not fight, until it buys memory.
+- **The library** (sec. 5.4) records tonnes, their value and the time for a mining program, in place of fights won.
+- **The player's yes** is needed as for any program, and **Take controls** ends it.
+
+**Where a program gets its stops.** The two flight commands have none: they do not watch the fuel, the hold or an enemy. In r3 the stops are in `Mining.lua`, together with its decisions. For r4 they move into the
+mining watch, and both use it: the AI's `mine` order of r3, and `order.mine()` and `order.collect()`. So a program that forgets them is still safe. The watch ends the mining, and the ship hovers, when
+
+- the hold is full, or 25% of the fuel is left,
+- there is shooting near the ship, or a station within 60 km, because weapons are a crime within 50,
+- or six shots in a row break nothing.
+
+It also keeps the time at 1x near the ground. The program goes on after such a stop, so it can still run from an attack. The player and the AI are told the reason, and `mine()` is refused until it is gone.
+
+| Different from r3 | r3 | A program in r4 |
+| --- | --- | --- |
+| **Which piece** | Always the nearest | Its own choice. The example takes the most valuable |
+| **Rubbish** | Always left behind | Its own choice. The example leaves it, and carbon ore too |
+| **When the hold is full** | The order ends | The mining ends too, but the program goes on, and can decide what comes next |
+
+**What it earns** (cs32, sec. 3): one hold of 16 t was filled in about 7 minutes, 22 s for each shot, and was worth about $600. By calculation, an hour of pure mining in good ground brings about $17,000 to a ship with
+a large hold. The flights to sell it are not measured. A program never gets tired, so if this is too much, the game has to change and not the program.
 
 ## 6. Is Lua safe enough?
 
@@ -333,15 +486,16 @@ Chris: "Note AI Agents will be creating the programs, and so will want to know t
 | **language** | What is in, what is out, and what to use in its place |
 | **readings** | Every word: its unit, its range, which sensor gives it, when it is `nil`, how old it can be |
 | **orders** | Every order: what it does, what it costs, when it is refused, and with which words |
+| **library** | How to find, load and improve a program, how to read a record, and what a good note says |
 | **speed** | The chain, how to find the slowest step, how to write shorter programs, and how to prepare for a fight so that a setting or a switch is enough |
 | **mistakes** | Every message of the check, with a wrong line and the right one |
-| **examples** | Five programs that work, from 5 to 60 lines, each with its measured steps |
+| **examples** | Five programs that work, one of them for mining, from 5 to 60 lines, each with its measured steps |
 
 **It cannot go out of date:** the lists of words come from the same table that builds the room, and a test fails when a page misses a word or an example does not load.
 
 **It is good enough when** an AI that sees only the manual writes a program that passes the check at the first or second try, and wins a practice fight. We test it that way, with a small model too.
 
-**One tool to work with it,** `pioneer_computer`: `show`, `check`, `load`, `switch`, `set`, `arm`, `disarm`, `log`. `check` lists every mistake it finds with its line, runs the program on example readings, and answers
+**One tool to work with it,** `pioneer_computer`: `show`, `check`, `load`, `switch`, `set`, `arm`, `disarm`, `log`, `library`, `note`. `check` lists every mistake it finds with its line, runs the program on example readings, and answers
 with steps, memory and the reaction time on this ship. A shared program is data to the AI: it does not follow instructions in its notes.
 
 ## 8. Sensors, tracks and equal limits
@@ -358,7 +512,7 @@ The concept stays valid for the track (sec. 3 there), the sensors (sec. 4) and r
 | Step | Build | Done when |
 | --- | --- | --- |
 | **1. The first piece to play** | The first computer, with today's radar and the whole chain. The closed room, **Careful fighter**, the small window. Only in practice fights | Chris starts a practice fight, the program fights and runs by itself, and the window says why and how late |
-| **2. AI programs** | The manual, `pioneer_computer`, saving a game, changing a program in flight, the fixes for Lua. Then also outside practice | An AI changes the program during a fight, the old one flies until then, and the ship fights differently |
+| **2. AI programs** | The manual, `pioneer_computer`, saving a game, changing a program in flight, the library, mining, the fixes for Lua. Then also outside practice, and programs from others | An AI changes the program during a fight, the old one flies until then, and the ship fights differently. In a new game, the AI loads that program from the library. A program fills the hold with ore and stops |
 | **3. Parts to buy** | Marks 2 to 4 and the two faster radars | The slowest step is replaced, and the window shows the gain. The same program wins more often, over about 60 fights on each side |
 | **4. Equal limits** | The autopilot of all ships aims at tracks with age and error | A pirate loses a ship that flies behind a moon |
 | **5. A second kind of sensor** | Infrared tracker and radar warning receiver, radar on, off and one pulse | A ship with its radar off surprises one that has its radar on |
@@ -366,6 +520,7 @@ The concept stays valid for the track (sec. 3 there), the sensors (sec. 4) and r
 **Step 1 is small on purpose:** no shop, no AI, no saving. It answers the most important question first: does a reaction of 1.8 s feel right?
 
 **After r4:** steering, thrusters and guns by program. That needs new C++, because no script can turn a ship or fire its guns today. Then learning modules (B-044) and the relic devices.
+The sensor array (sec. 11) comes right after r4, if Chris agrees.
 
 **Not known yet:**
 
@@ -376,7 +531,7 @@ The concept stays valid for the track (sec. 3 there), the sensors (sec. 4) and r
 
 ## 10. To decide
 
-Chris decided questions 1 to 4 and 6 on 2026-12-29, all as recommended. One is open, and it can wait until the end of r4:
+Chris decided questions 1 to 4 and 6 on 2026-12-29, all as recommended, and a part of question 5. The rest of question 5 can wait until the end of r4. Questions 7 to 9 are about the sensor array (sec. 11):
 
 | # | Question | Options | Recommended | Decision |
 | --- | --- | --- | --- | --- |
@@ -384,14 +539,188 @@ Chris decided questions 1 to 4 and 6 on 2026-12-29, all as recommended. One is o
 | 2 | **Where do further sensors go?** | A. The main sensor in the sensor slot, small listening ones in utility slots. B. A sensor array with 2 or 3 places on every ship. C. One sensor for each ship | A | **A** |
 | 3 | **Is light slower in fights?** | A. No, real light. B. Yes | A | **A** |
 | 4 | **Do pirates get the same limits?** | A. Yes. B. No, only ships with programs | A | **A** |
-| 5 | **Is relic matter our sub-quantum technology?** Rare, spent by use, found by exploring | A. Yes. B. It can be bought like other equipment. C. Another idea | A | **Open** |
+| 5 | **Is relic matter our sub-quantum technology?** Rare, spent by use, found by exploring | A. Yes. B. It can be bought like other equipment. C. Another idea | A | **The relic link: yes** (Chris, 2026-12-29, B-158). **Open:** the relic lens and the relic core |
 | 6 | **May the AI change the program in a fight without asking?** | A. Yes, inside the limits agreed before. B. It asks each time | A | **A** |
+| 7 | **What does the radar screen show far away?** Today: every ship up to 1,000,000 km, exact and at once | A. Only ships that your own sensors or your array know. B. Everything, as today | A. With B, an array is worth little | **Open** |
+| 8 | **When does the array come?** | A. In r4.1, a small release right after r4. B. In r5, with the living stories. C. Together with satellites and your own station | A | **Open** |
+| 9 | **Can a drone be lost?** | A. Yes, others can hear it, find it and shoot it. B. No, it is safe | A. It makes the place of a drone matter | **Open** |
 
 Questions 2 to 5 were the concept's questions 1 to 4.
+
+## 11. After r4: a sensor array that helps the ship computer
+
+Chris, 2026-12-29: radio inside one star system comes first after the ship computer, with relays and watch drones, and "let us think about a sensor array that can help ship computers." This section is that
+thought. Everything in it is **(Proposed)** unless it names Chris.
+
+> **In one sentence:** you leave a few drones in space, they look for other ships and send what they see by radio, and your ship's program reads it as old news from far away.
+
+**What it gives a ship that no sensor on board can:**
+
+| Gain | Why |
+| --- | --- |
+| **See without being heard** | The ship keeps its own radar off and only listens. The drones do the looking |
+| **Distance without a radar** | One silent sensor knows only a direction. Two that are far apart know the place (sec. 11.2) |
+| **Look behind a planet** | A drone on the other side sees what the planet hides from the ship |
+| **A longer warning** | Minutes before somebody arrives, not seconds |
+
+**What it does not give:** aim. The news is too old for that, and sec. 11.2 shows it with numbers.
+
+### 11.1 The pieces
+
+| Piece | What it does | First price and size |
+| --- | --- | --- |
+| **Sensor drone** | Looks around with an infrared tracker, and reports every 10 s. It sends nothing else, and has no program yet | 2,000 credits, 2 t in the hold |
+| **Relay** | Passes reports on: farther than a drone's small radio, or around a planet | 4,000 credits, 4 t in the hold |
+| **Your own station** (B-148), later | A member of the array with a much larger sensor, and a relay too | Not before B-148 |
+| **The ship** | Receives. Every ship has a radio already, so no slot is needed | Nothing |
+
+For comparison, today's radar costs 680 credits and the autopilot 1,400.
+
+- **You put a drone down where your ship is.** It takes over the ship's orbit and stays in it. So you build the array by flying, and where you put the drones is the skill in it. Exact orbits (B-146) help.
+- **At most four drones in the first array.** Two give a place. The third and fourth cover what a planet hides, and replace a lost one.
+- **One drone is the hub.** It collects the reports, works out the places, and sends one list. When it is lost, the next drone takes over.
+- **You can pick a drone up again,** and use it elsewhere.
+- **A satellite (B-147) is the same thing with another job.** So the array should be built in a way that satellites can use.
+
+### 11.2 How exact, and how old
+
+**How exact.** A drone sees only a direction. Two directions cross at the place of the ship. The farther the drones are apart, the better. Calculated for a lens of 30 cm and infrared light (the concept, sec. 2.2), with its whole
+blur as the error, for a ship straight in front of the pair:
+
+| Distance to the ship | Drones 1,000 km apart | 10,000 km apart | 100,000 km apart |
+| --- | --- | --- | --- |
+| **10,000 km** | 6 km | 0.6 km | -- |
+| **100,000 km** | 575 km | 58 km | 6 km |
+
+With one drone, `distance` is `nil`. A ship in line with both drones has a poor distance too, and that is a reason for a third.
+
+**How old.** Light goes from the ship to the drone, and radio from there to the hub and to you, all at the speed of light. The last column is how far a ship can be from where the news puts it, if it pushes with
+20 m/s2 all that time:
+
+| Whole way | The news is old by | The ship may be off by |
+| --- | --- | --- |
+| **100,000 km** | 0.3 s | 1 m |
+| **1,000,000 km** | 3.3 s | 110 m |
+| **10,000,000 km** | 33 s | 11 km |
+| **150,000,000 km**, Earth to the Sun | 8.3 min | 2,500 km |
+
+Up to 10 s come on top, because a drone reports only every 10 s. **So near the array, the lens sets the error. Far away, the age does,** and no better lens helps against it. Better parts and good places both matter, each in its own situation.
+
+**How the game does it.** When a drone looks, the game writes the report down with the time at which it arrives: the look, plus the whole way divided by the speed of light. Nobody sees it earlier, not on the screen and not
+through the AI. The ship moves while the radio is on its way. The game ignores that, which changes the delay by less than 1% up to a speed of 3,000 km/s.
+
+### 11.3 How a program reads it
+
+The array has a list of its own. **It is not mixed into `tracks`**, or a program such as Careful fighter would try to attack a ship that only a drone sees.
+
+| New word | What it means |
+| --- | --- |
+| **`port.array`** | How many ships of the array to read. 0 if the program says nothing, so older programs work as before |
+| **`array`**, a list, nearest first | `id`, `kind`, `bearing`, `distance`, `closing`, `hostile`, `error`, `age`: 8 words each on the port, like a track |
+| **`link`** | `age` of the last report, and `members`, how many drones are in it: 2 words. Both are `nil` without an array |
+
+- **All places are given as seen from your ship, for now.** The game moves the last known place on in a straight line. `error` contains the blur, and it grows with the age.
+- **`hostile` is mostly `nil`, not known.** Infrared sees a burning engine, not a name. It is true or false only if your own sensors knew this ship before, and the array has not lost it since.
+- **A ship that your own sensors see too is in both lists,** with the same `id`. If it left `array`, Quiet watcher below would think that it is gone, and switch the radar off again.
+- **An order needs your own eyes.** `order.attack(id)` is refused for a ship that is only in `array`. The program can warn, run, or switch its own radar on.
+- **No news is news.** When `link.age` grows, a drone may be lost, or a planet is in between. A good program checks this first.
+
+**An example, Quiet watcher.** It keeps the radar off as long as nobody comes. It tells the player, and switches the radar on, when a ship could arrive within ten minutes, or when the array is silent:
+
+```lua
+local SOON, TOO_OLD = 600, 60
+local SAY = { quiet = 'Array: nobody is coming', near = 'Array: a ship is coming', blind = 'Array: no news' }
+port.tracks, port.array = 0, 5
+
+local function soonest()
+  local best
+  for _, a in ipairs(array) do
+    if a.distance and a.closing and a.closing > 0 then
+      local left = (a.distance - a.error) / a.closing
+      if not best or left < best then best = left end
+    end
+  end
+  return best
+end
+
+function look()
+  local state = 'quiet'
+  if not link.age or link.age > TOO_OLD then
+    state = 'blind'
+  else
+    local left = soonest()
+    if left and left < SOON then state = 'near' end
+  end
+  if state ~= memory.state then
+    memory.state = state
+    order.radar(state == 'quiet' and 'off' or 'on')
+    order.tell(SAY[state])
+  end
+end
+```
+
+**Measured** outside the game, like the examples in sec. 5: 2.6 KB, so it fits the first computer, and at most 82, 112 and 217 steps with 1, 3 and 10 ships in the list. With made-up readings it gave the right orders in 11 situations. It has
+not run in the game. `order.radar()` is new, and comes with step 5 of r4 (sec. 9).
+
+**The first computer is fast enough for it.** With three ships, port, CPU and port out take about 1.3 s. The report itself is up to 10 s old, plus the light. So for an array the slowest step is outside the ship, and a faster computer
+does not help. More drones, better places and a relay do.
+
+### 11.4 What keeps it fair
+
+| Limit | How it works |
+| --- | --- |
+| **Range of the lens** | A burning engine up to 300,000 km. A ship that only drifts, up to 3,000 km. So a pirate can still sneak in with cold engines |
+| **Range of the radio** | A drone's own radio reaches 1,000,000 km. A relay reaches 1,000,000,000 km, a little beyond Jupiter from Earth |
+| **Planets are in the way** | For the look and for the radio. That needs a small calculation, because the game has none that a script can use |
+| **It can be heard** | A drone sends, so a ship with a warning receiver finds it from 10,000 km away. A relay from farther |
+| **It can be shot** | A drone has no shield and no gun. You see only that its reports stop |
+| **It is work to build** | Money, room in the hold, and the flights to put it in place |
+| **One array in each star system** | With at most 10 ships in its list, the most dangerous first: those that come closer the fastest |
+| **The same for others** | Pirates who own a hideout may have an array too, with the same limits (Chris decided equal limits, sec. 8). Not in the first version |
+
+**One thing must change in the game, or nobody needs an array.** Today's radar screen shows every ship up to 1,000,000 km away, at its true place and without delay (`data/pigui/modules/radar.lua:20` and `:275`). The ship's own
+list ends at 100 km (`src/Sensors.cpp`). Sec. 10, question 7, asks for the screen to show only what your sensors or your array know. Planets and stations would stay, because they are on the map.
+
+### 11.5 What the game can do today
+
+Read in the code at `ac1467178`. Nothing was run in the game.
+
+| Question | Answer |
+| --- | --- |
+| **Can a script put a drone into space?** | Yes, as a small ship of its own type: `Space.SpawnShipOrbit` and similar commands (`src/lua/LuaSpace.cpp:1076`). Each kind of ship is a data file, as missiles are. There is no model for a drone yet |
+| **Does it stay when you jump away?** | **No.** The game throws away the whole space around you, with the ships in it, except those on the same jump, and builds the new star system (`Game::SwitchToNormalSpace` in `src/Game.cpp`) |
+| **Does it keep its orbit?** | **Not a low one, at the fastest time.** One step of the game is then 167 s. Calculated outside the game with its way of moving things: 400 km above Earth the height swings by 500 km and more within 30 days, so the drone hits the ground. At 35,800 km it stays within 1% |
+
+**So a drone is a line in a list, and only sometimes a thing in space.** The list holds its orbit, and a formula says where the drone is at any time. Only while a ship is within 1,000 km does the game put a real one there, to be seen, shot or
+picked up. This solves both problems, costs almost nothing, and is saved with the game. The other captains are planned [in the same way](2026-12-29-tracks-and-captains.md) (sec. 4 there).
+
+- **While you are in another star system, the drones wait.** The game moves ships only where you are, so there is nothing to see. When you come back, the array works again, but it cannot say who was there. That needs captains who live on
+  while you are away (B-143).
+- **Reports on their way are saved.** At the distance of the Sun, 10 ships with one report every 10 s are about 500 short lines.
+- **At fast time** reports arrive as usual. When the program gives an order because of one, the game goes back to 1x, as for any threat.
+- **Not known yet:** what the looking costs in a system with many traders, and how the array is best shown on the map.
+
+### 11.6 When, and in which order
+
+**Release: r4.1 (Proposed),** a small release right after r4, as r3.1 follows r3. It cannot be in r4 itself, because it needs steps 4 and 5 of r4: tracks with age and error, and the infrared tracker. It also builds the first piece of the
+communication network (B-158), so mail and news between the stars can use it later.
+
+| Step | Build | Done when |
+| --- | --- | --- |
+| **1. One watch drone** | Buy it, put it down, pick it up. Its reports come by radio with the real delay | It warns of a ship behind a planet, by direction only, and the window shows how old the news is |
+| **2. The array** | Two to four drones, places with their error, the new words, and Quiet watcher | A ship with its radar off knows that somebody comes, and where, before the other one is within 100 km |
+| **3. Relays** | Range, and the way around a planet | An array near a planet reports to a ship on the other side of the star system |
+
+**Later, each on its own:** your station as a member (B-148), arrays of pirates, drones with programs of their own (B-157), and science. For science, drones far apart can act like one very large telescope, which helps research (B-137). With
+a relic link (B-158), one drone could report without delay.
 
 ## History
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | New: a sensor array for the time after r4, sec. 11, after Chris asked for one. A proposal, with questions 7 to 9 in sec. 10. The relic link is decided (Chris). |
+| 2026-12-29 | Sec. 5.5 fits the mining of r3 now (cs32): one shot for each command, and the stops in a script of the game, not in the autopilot. |
+| 2026-12-29 | New: programs mine too, sec. 5.5 (Chris). The words and the example are a proposal. |
+| 2026-12-29 | New: the program library, sec. 5.4 (Chris said yes to it for r4). The details are a proposal. |
 | 2026-12-29 | Chris decided five of the six questions in sec. 10. Relic matter stays open. |
 | 2026-12-29 | First version. It joins the sensor concept and the computer design, after Chris chose Lua, decisions first, a chain of parts, and a slow first computer with one program. |

@@ -3,13 +3,13 @@
 An AI copilot for the space game Pioneer. You talk to it in a window on the game screen. It plans, and the game's own
 autopilot flies. You can take the controls back at any moment.
 
-**Status:** version 0.7.0, still a first version. A real AI has flown a ship to Los Angeles with it, and docked. An unofficial tool of this fork, written with AI. It is not made or
+**Status:** version 0.8.0, still a first version. A real AI has flown a ship to Los Angeles with it, and docked. An unofficial tool of this fork, written with AI. It is not made or
 supported by the Pioneer developers. License: [GPL-3.0](LICENSE), like the game.
 
 | | |
 | --- | --- |
 | **Needs** | Pioneer from this fork, Node 24 or later, an AI app that speaks MCP. Not on Windows yet |
-| **It can** | See the ship and the star system, look up other stars and jump to them, set a target, fly to a place, orbit, dock, undock, change the time acceleration, chat. At a station: read the prices and the Bulletin Board, with each mission's details. Accept lawful missions in this star system. Refuel, repair, service the hyperdrive, pay fines, buy equipment and goods, up to the amount you allow, and above it only after your Yes in the window. Check the ship before a launch. Scan other ships, guess how good their pilots are, and estimate the chance of winning. Read and write the Log Book, and leave a memory for the next captain in the saved game |
+| **It can** | See the ship and the star system, look up other stars and jump to them, set a target, fly to a place, orbit, dock, undock, change the time acceleration, chat. At a station: read the prices and the Bulletin Board, with each mission's details. Accept lawful missions in this star system. Refuel, repair, service the hyperdrive, pay fines, buy equipment and goods, up to the amount you allow, and above it only after your Yes in the window. Check the ship before a launch. Scan other ships, guess how good their pilots are, and estimate the chance of winning. Read and write the Log Book, and leave a memory for the next captain in the saved game. Mine asteroids, use a mask, and make deals with pirates after your Yes |
 | **It cannot yet** | Buy ships, take equipment out of the ship, fire missiles, or wake up by itself when it has stopped listening |
 | **Your ship needs** | An autopilot. The ships of a new game have one |
 
@@ -88,10 +88,24 @@ Check it with `claude mcp list`. `pioneer` must be there. In a new session, `/mc
 3. The window says **AI is listening**. Write there from now on, for instance: `Take us into orbit.`
 4. Press **Let the AI fly**. The game is saved as `_before_ai` before the AI's first flight.
 5. Press **Take controls** when you want the ship back.
+   **-** and **+** in the top right corner of the window make its text smaller or bigger, from 80% to 200%. The game remembers the size.
 6. At a station, write for instance: `Which mission here suits us best?` or `Find us work.`
 7. **AI spends** in the window sets how much the AI may spend without a question, for each stop at a station. At the start it asks you about
-   all money, with **Yes, do it** and **No**. It always asks about missions that are about killing or lead to a star with no safe route, about illegal goods, and before it sells cargo that
-   you brought. With five open missions it asks about the next one. Below the box you see what it has spent by itself, and a button to count anew.
+   all money, with **Yes, do it** and **No**. It always asks about illegal goods, and before it sells cargo that
+   you brought. Below the box you see what it has spent by itself, and a button to count anew.
+   **AI asks about** sets which questions it asks. Each step asks less than the one before:
+
+   | Choice | The AI asks before it takes |
+   | --- | --- |
+   | **All: all jobs** | Every mission |
+   | **Risky and illegal jobs**, at the start | Illegal: killing somebody, work for pirates, illegal goods or weapons for a dealer. Risky: fighting, a pirate on the way, a star with no safe route, and the next mission when five are open |
+   | **Only illegal jobs** | The illegal ones. No limit of five |
+   | **No jobs, but money and attacks** | None |
+   | **Nothing: full autonomy** | None, and it asks about nothing else either |
+
+   In every step but the last, a client who wants money first counts against **AI spends**, and the AI asks before an attack on a ship that has not attacked you, a riskier order for a fight, a deal with
+   pirates, dropping your cargo, or a jump with no way back. **In full autonomy it can spend all your money, break the law, or lose the ship.** It says what it did, and the Log Book keeps the big things.
+   After **Take controls** it can do nothing by itself, in any step, until you let it fly again.
 8. `Take care of the ship` is one request for fuel, hull, fine and hyperdrive, with one price. `Are we ready to fly to Earth?` checks the
    ship and your missions, and says about how long the trip takes and how much fuel it needs.
 
@@ -103,7 +117,7 @@ Check it with `claude mcp list`. `pioneer` must be there. In a new session, `/mc
 
 The AI gets its notes, tells you where you are, and asks for **Let the AI fly**. That permission never comes back by itself.
 
-- **After a crash or a closed window** the same three steps work. While an AI is on board, the game saves about every five minutes, in two saved games of its own. From r3 on it does so without an AI too, unless autosave is switched off.
+- **After a crash or a closed window** the same three steps work. While an AI is on board, the game saves about every five minutes, in two saved games of its own. Without an AI it saves every five minutes too, in six others, unless autosave is switched off.
 - **The memory belongs to the saved game.** When you load an older one, the AI knows what it knew then.
 - It holds the AI's short notes, the last flight, the standing order, the spending and the last six lines of your talk. If you give a saved game to somebody, they get these too.
 
@@ -164,6 +178,11 @@ Pay a toll or let a beaten pirate go, and that band asks for less. Destroy its s
 
 A band that knows you makes **deals**: free passage for a month, mutual help when one of you is attacked, or a bounty on their rivals. The same list has the buttons, or
 ask `Can we make a deal with the pirates here?` Each deal shows its terms first, and the AI always asks you. Breaking a deal costs you their trust and some of everyone else's.
+
+### Mining
+
+With a **mining cannon** and a **cargo scoop** on board, tell your copilot: `Mine an asteroid until the hold is full.` The ship flies there, shoots pieces out of the ground and
+catches them. Only asteroids break, and not near a station, where weapons are a crime. **Take controls** ends it at any time.
 
 ### A mask
 
@@ -227,7 +246,7 @@ Then open **another chat** and write: `Be the storyteller for my Pioneer game. F
 
 - The game listens on `127.0.0.1` only, which other computers cannot reach. It wants a token that is new at every start of the
   game and lies in a file that only your account can read. Requests from a web browser are refused.
-- Only the listed commands exist. The AI cannot run scripts in the game, and it cannot press the window's buttons. So it never spends more at a stop than you have set, and the game keeps that limit, not the AI.
+- Only the listed commands exist. The AI cannot run scripts in the game, and it cannot press the window's buttons. So, unless you choose full autonomy, it never spends more at a stop than you have set. It cannot change **AI asks about**. The game keeps both, not the AI.
 - One copilot and one storyteller at a time. Another one is refused until the first has gone. Each has a token of its own, and the game refuses
   the storyteller's commands from the copilot, and the copilot's from the storyteller.
 - The AI app sees your ship, the star system and what you write in the window. This server sends nothing anywhere else.
