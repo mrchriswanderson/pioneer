@@ -24,7 +24,7 @@ can undo a change without any error.
 | cs06 | The version on the screen | `COMMITTED` | [cs06-version-on-screen.md](cs06-version-on-screen.md) | B-074 |
 | cs07 | Missions with a story, and the agent that writes them | `LIVE-VERIFIED` | [cs07-story-missions.md](cs07-story-missions.md) | B-069 |
 | cs08 | Scanning ships, pilots with different skill, the chance of winning | `COMMITTED` | [cs08-scan-and-pilots.md](cs08-scan-and-pilots.md) | B-072, B-075, B-076 |
-| cs29 | The escape pod: losing the ship no longer ends the game | `IN PROGRESS` | [cs29-escape-pod.md](cs29-escape-pod.md) | B-121 |
+| cs29 | The escape pod: losing the ship no longer ends the game | `COMMITTED` | [cs29-escape-pod.md](cs29-escape-pod.md) | B-121 |
 | cs27 | Autosave is on from the start, and saves every 5 minutes in flight | `LIVE-VERIFIED` | [cs27-autosave.md](cs27-autosave.md) | B-118, B-119 |
 | cs26 | Pirates and allies, tuned for pilots who dodge | `COMMITTED` | [cs26-fight-tuning-2.md](cs26-fight-tuning-2.md) | B-114 |
 | cs25 | Pilots that really dodge | `COMMITTED` | [cs25-fight-dodging.md](cs25-fight-dodging.md) | B-117 |

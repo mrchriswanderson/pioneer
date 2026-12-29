@@ -85,6 +85,13 @@ void Player::LaunchEscapePod(const ShipType::Id &podId)
 	SetInvulnerable(true); // SetShipType resets it
 	if (GetFlightState() == FLYING)
 		SetVelocity(GetVelocity() + GetOrient().VectorY() * 15.0);
+
+	// From outside. The usual distance is 200 m, too far away for the small pod: first as near as it gets, then seven times that
+	ShipViewController *view = Pi::game->GetWorldView()->shipView.get();
+	view->SetCamType(ShipViewController::CAM_EXTERNAL);
+	MoveableCameraController *camera = static_cast<MoveableCameraController *>(view->GetCameraController());
+	camera->ZoomEvent(-1.0f);
+	camera->ZoomEvent(1.2f);
 }
 
 void Player::SaveToJson(Json &jsonObj, Space *space)

@@ -16,6 +16,7 @@ local Game = require 'Game'
 local HullConfig = require 'HullConfig'
 local Lang = require 'Lang'
 local Mission = require 'Mission'
+local ModalWindow = require 'pigui.libs.modal-win'
 local Serializer = require 'Serializer'
 local Ship = require 'Ship'
 local ShipDef = require 'ShipDef'
@@ -130,7 +131,6 @@ Event.Register('onEscapePodLaunch', function(P)
 	dropCargo(P)
 	P:LaunchEscapePod(POD)
 	Game.SetView('WorldView')
-	Game.SetWorldCamType('external')
 	LogBook.event(S.by and say('LOG_LOST', { ship = S.name, by = S.by }) or say('LOG_LOST_ALONE', { ship = S.name }))
 	M.news(say('LOST', { ship = S.name }), 'the ship is lost, and you are in the escape pod')
 end)
@@ -282,21 +282,37 @@ local function lines()
 	return { say('LOST', { ship = S.name }), now }
 end
 
+local function heading(text) ui.withFont(ui.fonts.orbiteer.xlarge, function() ui.text(text) end) end
+
+local function body()
+	ui.withFont(ui.fonts.pionillium.body, function()
+		for _, text in ipairs(lines()) do ui.textWrapped(text); ui.spacing() end
+	end)
+end
+
+-- At the station. The station's own screen would cover a normal window
+local safe = ModalWindow.New('escape-pod-safe', function(self)
+	if not S or S.stage ~= 'safe' then return self:close() end
+	heading(l.SAFE)
+	body()
+	if ui.button(l.OK, Vector2(0, 0)) then S = nil; self:close() end
+end)
+safe.centered = true
+
 local function draw()
 	if not S or not Game.player then return end
-	local safe, width = S.stage == 'safe', ui.screenHeight * 0.55
-	ui.setNextWindowPos(Vector2(ui.screenWidth / 2, ui.screenHeight * (safe and 0.4 or 0.12)), 'Always', Vector2(0.5, safe and 0.5 or 0))
-	ui.setNextWindowSize(Vector2(width, 0), 'Always')
+	local width = Vector2(ui.screenHeight * 0.55, 0)
+	if S.stage == 'safe' then
+		safe.size = width
+		if not safe.isOpen then safe:open() end
+		return
+	end
+	ui.setNextWindowPos(Vector2(ui.screenWidth / 2, ui.screenHeight * 0.12), 'Always', Vector2(0.5, 0))
+	ui.setNextWindowSize(width, 'Always')
 	ui.window('escape-pod', flags, function()
-		ui.withFont(ui.fonts.orbiteer.xlarge, function() ui.text(safe and l.SAFE or l.TITLE) end)
-		ui.withFont(ui.fonts.pionillium.body, function()
-			for _, text in ipairs(lines()) do ui.textWrapped(text); ui.spacing() end
-			if safe then
-				if ui.button(l.OK, Vector2(0, 0)) then S = nil end
-			elseif not S.skip and S.stage ~= 'aboard' and ui.button(l.SKIP, Vector2(0, 0), nil, l.SKIP_TIP) then
-				S.skip = true
-			end
-		end)
+		heading(l.TITLE)
+		body()
+		if not S.skip and S.stage ~= 'aboard' and ui.button(l.SKIP, Vector2(0, 0), nil, l.SKIP_TIP) then S.skip = true end
 	end)
 end
 
