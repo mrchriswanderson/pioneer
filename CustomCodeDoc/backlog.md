@@ -36,8 +36,8 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-171**.
-  B-167 is kept for r3.1: the AI sees what the radar screen shows.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-173**.
+  B-167 and B-171 are kept for r3.1: the AI sees what the radar screen shows, and Find my ship.
   B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -438,6 +438,14 @@ Wanted, or only an idea. The label at the end says whose.
 - [ ] **B-136** **Ten mixed ideas for the technology tree**, after Chris asked to look at Kerbal mods, X4 and other games. Two are picked: B-138 and B-139. Others are, for example: take a part from a
   wreck, and parts that wear out ([draft](2026-12-29-technology-tree.md) sec. 8). Each gets a number of its own when Chris picks it
 
+**A map that you discover** (Chris, 2026-12-29: "Do we want to build out a system about map views and discovery of planets and systems"). It belongs to research (B-137). **No release yet.**
+
+- [ ] **B-172** **The map shows what somebody has found, not everything.** You find planets with your sensors, and different people have different maps (Chris). You also find "maps and other items" that
+  help you travel (Chris). A [draft design](2026-12-29-map-discovery.md), nothing decided
+  - **Proposals from Claude:** settled systems have public maps, and lonely stars show only their large planets. Maps are bought, traded, stolen, old or false. Finds are, for example, a ship's log, half
+    a map, a fuel cache, and a key for one long jump
+  - **To decide (Chris):** how much is hidden at the start, the release of the first part (Claude proposes r5), and whether finders may name things
+
 **Four tracks, and captains with careers** (Chris, 2026-12-29). Missions and events build up the universe in science, military, trade and religion or mysticism, and other captains
 fly missions too. The details, the order and the releases named in the [draft](2026-12-29-tracks-and-captains.md) are Claude's proposal, and **still to be decided**.
 
@@ -523,6 +531,7 @@ Claude's proposal: the first after r4, the other two with the tracks and station
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | New, with no release yet: B-172, a map that you discover, and finds that help you travel (Chris). A first [design](2026-12-29-map-discovery.md) is a draft. |
 | 2026-12-29 | New release r4.1: drones and connected sensor arrays, B-162. New in r4: B-168, sensor parts, upgrade modules, and a radar screen that shows only what they pick up (Chris). Also new: B-169, a ping scanner, and B-170, cloaking in levels (Chris). |
 | 2026-12-29 | New in r3: B-165, what the AI asks about, in five steps (Chris), and the bug B-166. Ticked: seen by Claude in a test copy, not yet flown with a real AI. |
 | 2026-12-29 | New in r3: B-164, the text size of the AI copilot window (Chris). Ticked: seen by Claude in a test copy. |

@@ -399,6 +399,8 @@ A finding belongs to one or two branches, so what you explore decides what gets 
 
 Fights give no findings of their own. A wreck does, whoever made it.
 
+**Maps are findings too.** Chris asked for a map that you discover, planet by planet (B-172). The draft: [2026-12-29-map-discovery.md](2026-12-29-map-discovery.md).
+
 ### 10.3 What you do with the result
 
 | You | You get | The galaxy gets |
@@ -471,6 +473,7 @@ power the data. A faction's opinion of you is counted from r3 on, and has [no ef
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | Link to the [map that you discover](2026-12-29-map-discovery.md) (sec. 10.2). |
 | 2026-12-29 | Four ways to send messages between the stars (sec. 2), and the end of the relic stories (sec. 9) (Chris). |
 | 2026-12-29 | Chris wants the relic link. Link to the [relic stories](2026-12-29-relic-stories.md) (sec. 9). |
 | 2026-12-29 | One strange star comes in r4, the rest of research from r5 (Chris). Link to the four tracks (sec. 10.7). |
