@@ -243,14 +243,13 @@ the one in `src/Ship.cpp`.
 Chris wants a ship computer after the example of [kOS](https://github.com/KSP-KOS/KOS), a mod that puts programmable computers into Kerbal Space Program
 (2026-12-26). He moved it from r3 to r4 on 2026-12-28.
 
-The thought behind it: a language model needs seconds to think, which is too slow for a fight. So it writes programs before the fight, and they run in the game at
-full speed. What a program knows depends on the ship's sensors.
+The thought behind it (Chris, 2026-12-29): the AI is not fast enough to think and fly. So it writes the code, or provides a program almost in real time, and the program reacts. The human
+can think and react in real time, and can take the controls at any moment. What a program knows depends on the ship's sensors.
 
-- [ ] **B-043** **A computer in the ship**, with a CPU and a memory. The CPU sets how fast programs run, and the memory how large they may
-  be. These are hard limits: a program that is too large does not load. Better computers can be bought
-- [ ] **B-040** **Combat programs to load:** the AI or the player writes rules, such as "below 30% shields, turn away and run", loads them
-  into the computer, and the ship follows them at the game's full speed. A draft design for both, not decided:
-  [2026-12-26-ship-computer-design.md](2026-12-26-ship-computer-design.md)
+- [ ] **B-043** **A computer in the ship**, with a CPU, a memory and ports. How fast the ship reacts depends on a chain: sensor, port, CPU, port. Better parts can
+  be bought. A program that is too large does not load. Every new game starts with a slow one, with one short program (Chris, 2026-12-29)
+- [ ] **B-040** **Combat programs to load:** the AI or the player writes them in Lua, shut in a room of their own. In r4 they decide, such as attack, run, jam
+  missiles or dock. Steering and guns come later (Chris, 2026-12-29). The draft design for B-040 to B-043: [2026-12-29-ship-computer-and-sensors.md](2026-12-29-ship-computer-and-sensors.md)
 - [ ] **B-030** **Flight plans:** the AI writes a list of steps, the game checks it and flies it alone, with a safe stop when a step fails
 - [ ] **B-041** **Sensors as limits:** delay, range and accuracy decide what a program knows, and better sensors improve them. A sensor also shows how visible the player's own ship is to others (Chris)
 - [ ] **B-042** The same sensor limits for the player's ship and the AI ships (Claude)
@@ -262,16 +261,13 @@ full speed. What a program knows depends on the ship's sensors.
   - **Open, for Chris:** can a station swap the type (Claude's suggestion), or does it belong to the ship?
 - [ ] **B-099** **Ghost ships:** a scan shows a ship that is not there. It needs the tracks of real sensors (B-041), and better sensors see through it (Claude)
 
-**A first step (Claude's suggestion):** a small program language of our own that can only read the ship's data and give the ship orders. A
-program cannot reach files, the network or the rest of the game. The test flights of B-061 show whether a program fights well.
+**A first step (Claude's suggestion):** the first computer flies one practice fight with the program that comes with it ([design](2026-12-29-ship-computer-and-sensors.md) sec. 9).
+A program cannot reach files, the network or the rest of the game.
 
 **kOS is an example, not a source.** It is under GPL-3.0, like Pioneer. We describe the ideas in our own words and write our own code.
 
-**Open, for Chris to decide in r4** ([design](2026-12-26-ship-computer-design.md) sec. 8). He was asked on 2026-12-28, and moved all three to r4:
-
-1. How are programs written: rules in plain words, or a full programming language?
-2. What does a better computer give: only faster reactions and more memory, or better aim too?
-3. How do players get their first one: by buying it, or with every new ship?
+**Decided on 2026-12-29 (Chris):** programs in Lua; decisions first, steering later; better computers give speed, memory and ports, not better aim; a slow first computer
+in every new game, with one program. **Still open:** six points in the [design](2026-12-29-ship-computer-and-sensors.md) sec. 10.
 
 ### 4.3 Release r5: living stories
 
@@ -363,6 +359,7 @@ Wanted, or only an idea. The label at the end says whose.
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | B-040 and B-043: Lua, a chain of parts, decisions first, and a slow first computer (Chris). One joined design for r4. |
 | 2026-12-29 | B-118, autosave from the start, and B-119, a save every 5 minutes in flight, in r3 (Chris). Ticked: seen by Claude in test copies. |
 | 2026-12-28 | B-114, tuned again after B-117. |
 | 2026-12-28 | B-117 is fixed. |

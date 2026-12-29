@@ -9,6 +9,9 @@ metadata:
 
 # Sensors and the ship computer
 
+> **Since 2026-12-29 the [joined design](2026-12-29-ship-computer-and-sensors.md) decides for r4.** It replaces sec. 6 (the computer), sec. 9 (the first set) and sec. 10 (the questions) here.
+> Physics, tracks, sensors, relic matter and tricks (sec. 2 to 5 and 7) stay valid.
+
 **What this is.** A concept for r4 of the [backlog](backlog.md): the sensors a ship can carry (B-041, B-042), the computer that uses their
 data (B-043), and what a combat program sees (B-040). **What this is not:** a specification or code. Every game number here is
 **(Proposed)** by Claude, to be tuned in the test flights (B-061).
@@ -328,6 +331,7 @@ a [change set](change-sets/README.md). The pirates get the same limits then, or 
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | Sec. 6, 9 and 10 are replaced by [the joined design](2026-12-29-ship-computer-and-sensors.md). |
 | 2026-12-28 | Moved with the ship computer from r3 to r4 (Chris). |
 | 2026-12-26 | Corrected after the [design of the ship computer](2026-12-26-ship-computer-design.md): a second computer for size 1, far fewer steps, smaller learning modules (sec. 1 and 6), and 60 test flights in place of 20 (sec. 9). |
 | 2026-12-26 | First version (Chris: "Part of this computer will be sensor type we can buy and install in the sensor array"). |

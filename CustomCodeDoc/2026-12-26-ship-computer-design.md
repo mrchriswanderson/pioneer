@@ -1,13 +1,16 @@
 ---
 name: 2026-12-26-ship-computer-design
-description: Draft design of the ship computer and its programs for r4 -- the first playable piece, how a program is written, checked and loaded, and how the computer's limits show in play. Read it before any work on B-043 or B-040.
+description: REPLACED by 2026-12-29-ship-computer-and-sensors. Old draft design of the ship computer and its programs for r4 -- the first playable piece, how a program is written, checked and loaded, and how the computer's limits show in play. Read it before any work on B-043 or B-040.
 metadata:
-  status: draft -- moved from r3 to r4 (Chris, 2026-12-28); nothing is built
+  status: replaced by 2026-12-29-ship-computer-and-sensors.md (2026-12-29); nothing was built
   owner: Chris
   written: 2026-12-26
 ---
 
 # The ship computer and its programs
+
+> **Replaced on 2026-12-29 by [the ship computer and its sensors](2026-12-29-ship-computer-and-sensors.md).** Chris chose Lua in place of the rules in sec. 3, and a chain of parts in place of
+> the CPU speed in sec. 5. This text stays as the record of the earlier idea.
 
 **What this is.** A design for B-043 (a computer in the ship) and B-040 (programs to load) of the [backlog](backlog.md). It builds on the
 [concept for sensors and the ship computer](2026-12-26-sensors-and-ship-computer.md), called "the concept" here.
@@ -236,5 +239,6 @@ The concept's four questions stay as they are ([sec. 10 there](2026-12-26-sensor
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | Replaced by [the joined design](2026-12-29-ship-computer-and-sensors.md). |
 | 2026-12-28 | Moved from r3 to r4. Questions 5 to 7 stay open until then (Chris). |
 | 2026-12-26 | First version. |
