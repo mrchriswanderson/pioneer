@@ -28,7 +28,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-091**.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-092**.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 6 to sec. 5 or to a release.
 - **A bug gets a number here too**, and its text starts with **Bug:**. How bugs are handled, and who decides what: [README.md](README.md) sec. 3.
@@ -120,6 +120,7 @@ Chris asked for these on 2026-12-26. The order is a suggestion.
 
 **Bugs**
 
+- [x] **B-091** **Bug:** a pirate that was paid, or left behind at a station, did not fly away when it was in orbit already. It drifted along beside the ship
 - [x] **B-088** **Bug:** the game closed with an error when a fight ended because the ship got away. A new test finds this kind of error in all our scripts
 - [x] **B-082** **Bug:** the checks let through missions whose words give the copilot orders ([cs07](change-sets/cs07-story-missions.md) sec. 6.1). Fixed for the plain
   ways. A real AI followed none of the orders that still pass
@@ -277,6 +278,7 @@ Pioneer is a game for one player. Its wiki says that ["actual multiplayer won't 
 
 | When | What |
 | --- | --- |
+| 2026-12-28 | B-091, a bug: paid pirates did not leave. Fixed in r2. |
 | 2026-12-26 | B-089, the toll taker, and B-090, dangerous missions. Ticked: seen by Claude in test copies. |
 | 2026-12-26 | B-031, jumps to other stars, moved from r3 to r2 (Chris). Ticked: seen by Claude in test copies. |
 | 2026-12-26 | The toll taker (B-089) and dangerous missions (B-090) are in r2. The first mask, two types of pirates, and opinions with alliances (B-077 to B-079) are in r3 (Chris). |

@@ -35,6 +35,8 @@ It flies to the player and calls from 30 km away: "20 t of your computers, and w
 - **It asks for half** of the goods that are worth the most, at most 20 t. Never rubbish or illegal goods: dropping those is a crime. An empty hold makes it leave.
 - **It counts what is on board**, so the game's own cargo list pays it as well as our button does.
 - **Who is one:** about one in three of the game's waiting pirates (`TollTakers.meets`, asked by `Pirates.lua`), at most one per arrival in a star system.
+- **How it leaves:** it flies to the planet, moon or star that lies best on the other side from the player (`TollTakers.leave`). The game's own "enter orbit" ends at
+  once for a ship that is in orbit already.
 - It is saved with the game, also in the middle of the two minutes.
 
 ## 3. Dangerous errands
@@ -87,6 +89,8 @@ In hidden test copies, 2026-12-26:
 | A mission pirate who shoots at once | It fired, fell behind, and came back several times. The ship was not hit |
 | Jump to a lawless system with 11 t of computers, and stay near the planet | A toll taker came by itself, asked for 6 t, and left after **Drop it** |
 | A separate Claude Code as captain Wren, told to look at one of the jobs and to take it if it is worth it | It named the danger, took the job after a Yes, told the player to pay, run or fight with the chance to win, ran twice, delivered in London with 100% hull, and was paid $220 |
+| Pay in orbit around Mars, outside practice (B-091, 2026-12-28) | Before the fix: no order, 2 km away. After it: 111 km away after 90 s |
+| Dock at a ground station with a pirate behind the ship (2026-12-28) | It turned away from 34 km, and was 302 km away after 5 minutes |
 
 **In these tests the mission's pirate was placed by hand**, because it does not always come. **Not tested:** a cargo larger than 40 t, and
 an AI that writes a dangerous mission.
@@ -95,4 +99,5 @@ an AI that writes a dangerous mission.
 
 | When | What |
 | --- | --- |
+| 2026-12-28 | B-091: a paid pirate really leaves. |
 | 2026-12-26 | First version. |
