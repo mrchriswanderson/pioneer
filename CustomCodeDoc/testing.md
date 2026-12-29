@@ -18,15 +18,16 @@ run does not say that the game looks right.
 CustomCodeBuildScripts/test-mac.sh
 ```
 
-Expected at the end: `Total: 0 FAIL, 4 PASS`. The tests take under a minute; the first build takes a few minutes. For one test,
+Expected at the end: `Total: 0 FAIL, 6 PASS`. The tests take about a minute; the first build takes a few minutes. For one test,
 name it: `CustomCodeBuildScripts/test-mac.sh --no-build renderer`.
 
 | Test | Checks | Limit |
 | --- | --- | --- |
 | `unit` | The unit tests in `src/test/`, ten times, because an error between threads shows only now and then | 60 s |
 | `renderer` | Near objects cover far objects, drawn by the Mac's graphics driver | 30 s |
-| `game` | The game starts at Cydonia, runs ten seconds and quits, without an unknown error | 90 s |
+| `game` | The game starts at Cydonia, runs ten seconds and quits, without an unknown error, and the log of the game before is kept | 90 s |
 | `fork` | Our changes to upstream's files are all there: `verify-fork.sh` | 30 s |
+| `quit-in-jump` | The game quits in the middle of a jump to another star, without an error | 90 s |
 | `lua-names` | Our game scripts use no name that nothing defines. The game would close at that line | 60 s |
 
 - **A test that hangs is stopped at its limit and fails.** So is everything it started.
@@ -61,5 +62,6 @@ Tried on 2026-12-25 with stand-ins:
 
 | When | What |
 | --- | --- |
+| 2026-12-28 | `quit-in-jump`, and `game` checks the log of the game before. |
 | 2026-12-26 | `lua-names`. |
 | 2026-12-25 | First version. |

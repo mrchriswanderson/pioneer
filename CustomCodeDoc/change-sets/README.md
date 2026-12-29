@@ -12,7 +12,7 @@ metadata:
 **What this is.** Every change we carry in one of upstream's files. Check each upstream merge against it, because a merge
 can undo a change without any error.
 
-**The next number is cs20.** cs13 was not used here. cs16 is the turning of ships, cs18 the alliances, cs19 the Log Book, each on a branch of its own. Numbers are never used twice.
+**The next number is cs22.** cs13 was not used here. cs16 is the turning of ships, cs18 the alliances, cs19 the Log Book, cs20 new kinds of story missions, each on a branch of its own. Numbers are never used twice.
 
 | # | Change set | Status | Document | Work item |
 | --- | --- | --- | --- | --- |
@@ -24,6 +24,7 @@ can undo a change without any error.
 | cs06 | The version on the screen | `COMMITTED` | [cs06-version-on-screen.md](cs06-version-on-screen.md) | B-074 |
 | cs07 | Missions with a story, and the agent that writes them | `LIVE-VERIFIED` | [cs07-story-missions.md](cs07-story-missions.md) | B-069 |
 | cs08 | Scanning ships, pilots with different skill, the chance of winning | `COMMITTED` | [cs08-scan-and-pilots.md](cs08-scan-and-pilots.md) | B-072, B-075, B-076 |
+| cs21 | The log of the game before is kept, and other ships do not fill the log. No crash when a script asks about hyperspace without a flight, and no error when the game closes during a jump | `IN PROGRESS` | [cs21-game-log.md](cs21-game-log.md) | B-108, B-109, B-110 |
 | cs18 | Alliances: deals with a band of pirates | `COMMITTED` | [cs18-alliances.md](cs18-alliances.md) | B-079 |
 | cs15 | What each group thinks of the player | `COMMITTED` | [cs15-standing.md](cs15-standing.md) | B-079 |
 | cs14 | The mask, a device that deceives a scan | `COMMITTED` | [cs14-mask.md](cs14-mask.md) | B-077 |
@@ -67,6 +68,8 @@ What an upstream merge could break, per change set.
 - **cs15:** the same line in `data/modules/Pirates.lua` as cs11 and cs12. Then enemies no longer attack on sight. Upstream may also rename `GenericPirate` or the `Make...` functions of
   `ShipBuilder.lua`: then no pirate has a band, and all are strangers, without an error.
 - **cs18:** it changes none of upstream's files. It needs `onShipHit` with the attacker, and `MakeShipNear` of `ShipBuilder.lua`.
+- **cs21:** upstream may open its log elsewhere than in `Pi::App::OnStartup`, or keep an older log itself. Then move our line in `src/Pi.cpp`, or drop it. It may also
+  fix `l_game_in_hyperspace` in `src/lua/LuaGame.cpp`, or `destroySystem` in `data/libs/SpaceStation.lua`: then drop ours.
 - **cs14:** upstream may change `displayTargetScannerFor` in `data/pigui/modules/flight-ui/target-scanner.lua`. The panel must read `Scan.look`, or it shows the truth behind every mask.
   A new screen that reads another ship's hull or shields must do the same. It may also rename the `Make...` functions of `ShipBuilder.lua`: then no pirate wears one.
 
@@ -74,6 +77,7 @@ What an upstream merge could break, per change set.
 
 | When | What |
 | --- | --- |
+| 2026-12-28 | cs21. |
 | 2026-12-28 | cs18. |
 | 2026-12-28 | cs15. |
 | 2026-12-28 | cs14. |

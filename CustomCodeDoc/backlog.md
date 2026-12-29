@@ -33,7 +33,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-108**.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-111**.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
 - **A bug gets a number here too**, and its text starts with **Bug:**. How bugs are handled, and who decides what: [README.md](README.md) sec. 3.
@@ -200,6 +200,12 @@ program after it depends on how fast a ship turns.
 - [x] **B-096** **Bug, also in r2** (Chris hit it on 2026-12-28)**:** with two copies of the game open, the copilot reaches the newer one, and when that one closes it reaches none until the game is started again. Fixed: each copy has a file of its own, and the AI asks when it does not know which copy is meant
 - [x] **B-107** **Bug:** a saved game from before a script stopped that script, because the game gives it an empty table and not nothing. Found with a game
   saved in r2, in the opinions. The toll taker of r2 has the same bug with a game saved in r1. Fixed for r3 in all four scripts
+- [ ] **B-108** **A log that helps to find a problem:** the log of the game before is kept when a new game starts, and other ships no longer fill the log with their
+  routine notes (Claude, from a check of Chris's log on 2026-12-28) ([cs21](change-sets/cs21-game-log.md))
+- [ ] **B-109** **Bug, from the original Pioneer:** the game crashes when a script asks whether the ship is in hyperspace while no flight is open, as in the main menu. A test
+  script did that on 2026-12-28; no way was found for a player to reach it ([cs21](change-sets/cs21-game-log.md))
+- [ ] **B-110** **Bug, from the original Pioneer, so r2 probably has it too:** closing the game during a jump to another star ends in a script error. Found by the thread that
+  builds the Log Book ([cs21](change-sets/cs21-game-log.md))
 
 ### 4.2 Release r4: the ship computer
 
@@ -318,6 +324,7 @@ Wanted, or only an idea. The label at the end says whose.
 
 | When | What |
 | --- | --- |
+| 2026-12-28 | B-108, the log of the game before, B-109, a crash in the main menu, and B-110, an error when the game closes during a jump, in r3. |
 | 2026-12-28 | B-096, a bug in r2 with several open copies. Fixed in master. |
 | 2026-12-28 | B-107, found by the thread that builds the Log Book, and fixed. |
 | 2026-12-28 | B-077, B-078 and B-079 ticked: seen by Claude in test copies. |

@@ -3,8 +3,8 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/verify-fork.sh
-# Version: 1.9.0
-# Changed: 2026-12-28 06:30:00 PM PST
+# Version: 1.10.0
+# Changed: 2026-12-28 07:19:03 PM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   Is this fork still in order? Run it before every hand-off and during every upstream merge.
@@ -166,6 +166,10 @@ check_guards() {
   g "cs17 no head tracking without a setting" 1 'if (port > 0) m_headtrackingManager->Connect' src/ship/ShipViewController.cpp
   g "cs17 off by default, and in the config file" 1 'map\["HeadtrackingPort"\] = "0"' src/GameConfig.cpp
   g "cs17 marker in ShipViewController.cpp" 1 'FORK: cs17' src/ship/ShipViewController.cpp
+  g "cs21 the previous log is kept" 1 'Log::KeepPreviousLog("output.txt", "output-previous.txt")' src/Pi.cpp
+  g "cs21 only the player's changes of frame are logged" 2 'if (IsType(ObjectType::PLAYER)) // FORK: cs21' src/Body.cpp
+  g "cs21 no crash without a flight" 1 'LuaPush(l, Pi::game && (Pi::game->IsHyperspace()' src/lua/LuaGame.cpp
+  g "cs21 no system is released during a jump" 1 'if Game.system then Economy.ReleaseCachedSystem(Game.system) end' data/libs/SpaceStation.lua
   g "cs03 its folder is compiled" 1 '^	src/aibridge$' CMakeLists.txt
 }
 
@@ -212,4 +216,5 @@ echo "Total: $FAILS FAIL, $WARNS WARN"
 # 2026-12-28 - 1.7.0: Guards for cs14.
 # 2026-12-28 - 1.8.0: Guards for cs15.
 # 2026-12-28 - 1.9.0: Guards for cs17, from master, and cs18.
+# 2026-12-28 - 1.10.0: Guards for cs21.
 #-------------------------------------------------------------------------------------/
