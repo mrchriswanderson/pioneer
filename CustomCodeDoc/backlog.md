@@ -36,7 +36,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-228**.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-231**.
   B-181, B-215 and B-221 to B-224 are taken by work that is not merged yet, and B-216 to B-219 are kept for the work on mined rocks. B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -325,6 +325,8 @@ can think and react in real time, and can take the controls at any moment. What 
   - **Common things in known space, such as rocks, are in the library from the start. New ones come from the logs and the technology of other ships** (Chris). Learning new ones: r5
   - *r4.1:* the database (B-202) holds every object that was scanned. *r5:* mass and density
   - The draft: [2026-12-29-sensor-parts.md](2026-12-29-sensor-parts.md) sec. 12
+- [ ] **B-228** **Six kinds of loose rock, each with readings of its own** (Chris, 2026-12-30: "different types of rocks and other items that are floating in space"). (Proposed) Plain stone, carbon, metal ore, metal, precious metal, and new:
+  ice from icy asteroids, sold as water. Some look alike to the radar on purpose. r4 is a proposal and waits for Chris: [list](2026-12-29-sensor-parts.md) sec. 12.10
 - [ ] **B-177** **Bug:** traders never drop cargo when they are attacked, although the game means them to. `data/modules/TradeShips/Events.lua:261` does not tell `Ship:Jettison` how much to drop and how long it lasts, so
   nothing happens. Read in the code, not run. It is a small fix of its own, and the lost cargo of B-174 (r5) needs it
 - [ ] **B-112** **Different types of engines** (Chris asked on 2026-12-28: "Do we want to have different engine type? Let us talk about it and maybe that
@@ -401,6 +403,11 @@ copilot (Chris, 2026-12-26). How it works is not designed yet. The first step wa
   explorers (B-193). You find it at a wreck, your AI reads it with you, and the map grows (B-172, B-192)
   - **Programs** go onto it too, to move them to new computers (Chris). The release is open. It does not replace the program library (B-145), and a stranger's program is checked like any other (Claude)
   - **Proposals from Claude:** it also holds backups (B-205) and records of the database (B-202), and it can be bought, given or traded. The words on it are data, never instructions: [design](2026-12-29-ai-box-and-backups.md) sec. 6
+- [ ] **B-229** **Other things to scan:** wrecks, debris and lost boxes (B-174), relics that give "no match", the first creature (B-159), and hollow asteroids (Chris, 2026-12-30; the list and r5 are proposals). Dust clouds (with B-218) and
+  comets have no release yet. Each kind has readings of its own: [list](2026-12-29-sensor-parts.md) sec. 12.10
+- [ ] **B-230** **Elements, each with a use** (Chris, 2026-12-30: "Have a bunch of different elements"). (Proposed) Most are already inside a good of the game: iron, nickel and copper in metal ore, gold and platinum in precious metals, carbon, and water ice.
+  In r4 the laser only shows what a rock holds. New goods in r5, with the workshop (B-186): rare earths, titanium, and uranium with thorium. Later, when something needs them: helium-3 (B-112), silicon (the silicon people),
+  lithium (B-173), and an invented one from relics (B-137). A new good can change every market, so it needs a test first: [list](2026-12-29-sensor-parts.md) sec. 12.11
 - [ ] **B-159** **Creatures made from a pattern:** life based on carbon, silicon or another chemistry, with DNA or something like it (Chris)
   - **Proposals from Claude:** one data file for each creature, its *life code*: what it is built from, where it lives, what it eats, how fast it is, and its traits. Creatures of
     one world share a family code
@@ -692,7 +699,7 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 
 | When | What |
 | --- | --- |
-| 2026-12-30 | New: B-227, sensors that give readings, a guess what a thing is, a radar that links to an object, radar programs, and a library that grows (Chris). The details and releases wait for Chris. |
+| 2026-12-30 | New: B-227, sensors that give readings, a guess what a thing is, a radar that links to an object, radar programs, and a library that grows. Also B-228 and B-229, what there is to scan, and B-230, elements (Chris). The details and releases wait for Chris. |
 | 2026-12-30 | New in r4: B-226, the size of a thing on the radar (Chris). |
 | 2026-12-30 | New in r4: B-225, a mineral scanner (Chris agreed). |
 | 2026-12-30 | New, with no release yet: B-220, realistic tractor beams, to talk about first (Chris). |

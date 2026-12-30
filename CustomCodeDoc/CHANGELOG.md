@@ -22,11 +22,11 @@ metadata:
 
 ## 2026-12-30 -- The radar shows the size of a thing, for r4
 
-**Work item:** B-226, B-227
+**Work item:** B-226 to B-230
 **Status:** `COMMITTED`, documents only
 
 - [2026-12-29-sensor-parts.md](2026-12-29-sensor-parts.md) sec. 5.4: every contact gets a size, estimated from its echo, and the AI reads the same.
-- Sec. 12 there, B-227: a draft for sensors that give readings, and a ship that guesses from them what a thing is. It waits for Chris.
+- Sec. 12 there, B-227: a draft for sensors that give readings, and a ship that guesses from them what a thing is, with a list of objects and elements. It waits for Chris.
 
 ## 2026-12-30 -- A mineral scanner for r4
 

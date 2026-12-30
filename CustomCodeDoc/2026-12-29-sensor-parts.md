@@ -1,6 +1,6 @@
 ---
 name: 2026-12-29-sensor-parts
-description: The catalog for r4 and r5 -- the sensors that a ship can buy, the upgrade modules that go into them, a mineral scanner for mining, the raw readings of each sensor and how the ship guesses from them what a thing is, a ping scanner, four levels of cloaking, their ranges, errors, prices and tech levels, what a new ship starts with, and how each of them shows on the radar screen. Read it before any work on B-041, B-042, B-168, B-169, B-170, B-173, B-174, B-176, B-225, B-226 or B-227, or on what the radar screen shows.
+description: The catalog for r4 and r5 -- the sensors that a ship can buy, the upgrade modules that go into them, a mineral scanner for mining, the raw readings of each sensor and how the ship guesses from them what a thing is, a ping scanner, four levels of cloaking, their ranges, errors, prices and tech levels, what a new ship starts with, and how each of them shows on the radar screen. Read it before any work on B-041, B-042, B-168, B-169, B-170, B-173, B-174, B-176, B-225, B-226 to B-230, or on what the radar screen shows.
 metadata:
   status: draft -- the main choices are made (Chris, 2026-12-29); the parts and numbers are a proposal, nothing is built
   owner: Chris
@@ -694,7 +694,7 @@ Everything here is **(Proposed)** and waits for Chris, except Chris's own words.
 | --- | --- | --- |
 | A ship | 0.02 to 0.1 | Mass and outer size of four ships of the game, without cargo |
 | Ice | 0.9 | Common knowledge |
-| Carbon ore, like coal | 1.2 to 1.8 | [Table](https://engineeringtoolbox.com/mineral-density-d_1555.html) |
+| Carbon ore | 1.6 to 2.1 | Meteorites richest in carbon and water, the [CI kind](https://www.wikipedia.org/wiki/CI_chondrite). Coal is lighter still, 1.2 to 1.8 |
 | Plain stone | 2.6 to 3.0 | [Table](https://www.eoas.ubc.ca/courses/eosc350/content/foundations/properties/density) |
 | Precious metals in quartz | About as plain stone | Nearly all of it is quartz |
 | Metal ore | 4.5 to 5 | [Rocks rich in iron oxide](https://sites.wustl.edu/meteoritesite/items/density-specific-gravity) |
@@ -842,13 +842,85 @@ One reading is easy to fake, all of them together hardly:
 | **False transponder** (B-105) | Name and kind | Everything else, if somebody looks |
 | **A lie in the library** (sec. 12.4) | The guess itself | The raw numbers. That is why the AI reads them |
 
-### 12.10 When, and what it costs
+### 12.10 What there is to scan (B-228, B-229)
+
+Chris, 2026-12-30: "I'm thinking we'll have different types of rocks and other items that are floating in space." Each kind has readings of its own. **Density** counts from r5 on.
+
+| Thing | Density | Echo for its size | Laser and other signs | Release |
+| --- | --- | --- | --- | --- |
+| **Plain stone** | 2.6 to 3.0 | Weak | Gray stone | r4, as the rubbish of today |
+| **Carbon rock** | 1.6 to 2.1 | Weak | Very dark | r4, as carbon ore |
+| **Metal ore rock** | 4.5 to 5 | Strong | Rust and iron | r4 |
+| **Metal rock** | 7 to 8 | Strongest | Bare metal | r4, as metal alloys |
+| **Precious metal rock** | 2.7 to 3 | Weak | **Only the laser tells:** gold in quartz | r4 |
+| **Ice rock** | 0.9 | Weakest | Bright, and it gives off gas near a star | r4 |
+| **Cargo box, escape pod** | About 0.1 | Strong | A clean shape, and maybe a signal | Pods r3.1, lost boxes r5 (B-174) |
+| **Wreck, debris** | Under 0.1 as a whole ship, 3 to 8 as a piece | Strong | Metal, cold, and it tumbles | r5 (B-174) |
+| **Relic** | Does not fit its size | Any | **"No match"** | r5 (B-137) |
+| **A living thing** | About 1, silicon life 2 to 3 | Weak | Warm, or it changes its course without an engine | r5, the first creature (B-159) |
+| **Hollow asteroid** | Under 1.5, too light for its stone | Weak | Stone | r5 or later |
+| **Dust cloud** | Almost 0 | A blur | It hides what is behind it, from the laser more than from radar | No release yet, with B-218 |
+| **Comet** | [0.5](https://www.nature.com/articles/nature16535) | Weak | Ice and dust, and a tail near the star | No release yet: the tail needs new C++ (sec. 9.4) |
+
+**Some look alike on purpose,** so that one reading is not enough:
+
+| These two | Look alike to | What tells them apart |
+| --- | --- | --- |
+| Plain stone and precious metal | Radar and density | The laser |
+| Plain stone and carbon rock | Radar | Density, or the laser |
+| Plain stone and a coated ship | Radar | Temperature, far from the star |
+| A comet far from its star and a hollow asteroid | Radar and density | The laser: ice or stone |
+| Metal rock and a wreck | Radar | Shape, or density |
+| A cold living thing and an ice rock | Radar and density | Patience: only one of them moves by itself |
+
+- **Ice comes from icy asteroids.** Scripts can already read how much ice a body has (`volatileIces`), so it is a small change in `data/modules/Mining.lua`. The good is `water`, which exists: $13.50 a ton. **Making fuel from it is B-185, in r5,**
+  with the refinery ([industry](2026-12-29-industry.md) sec. 3.1). So ice in r4 is only worth a little money.
+- **Rocks that nobody shot loose,** drifting near asteroids and rings, belong to B-174.
+- **The densities** are looked up where a source is named here or in sec. 12.2. Those of boxes, wrecks and relics are calculated or made up.
+
+### 12.11 Elements (B-230)
+
+Chris, 2026-12-30: "Have a bunch of different elements and other things and add into the backlog."
+
+**Most elements are already in a good of the game.** The industry design has a rule for this: only goods that exist, because each new one changes the markets (sec. 2 there). So an element is first of all something that **the laser reads in a rock**, and only a few become goods.
+
+| Element | In which good it is today | Use | A good of its own? |
+| --- | --- | --- | --- |
+| **Iron, nickel** | Metal ore, metal alloys | Hulls, stations | No |
+| **Copper** | Metal ore | Wiring | No |
+| **Gold, platinum** | Precious metals | Sensors, trade | No |
+| **Carbon** | Carbon ore | Plastics, composites | No |
+| **Water ice** | Water | Fuel, air | No |
+| **Ammonia and methane ice** | Chemicals, fertilizer | Fuel, air for farms | No |
+| **Rare earths** | None | Magnets, scanners: the workshop needs them for sensors | **Yes, r5** |
+| **Titanium** | None | Light, strong parts from the workshop | **Yes, r5** |
+| **Uranium, thorium** | None. `Radioactives` is waste, which you pay to get rid of | Power for plants. Police and stations notice it when they scan you | **Yes, r5** |
+| **Helium-3** | None. The game's fuel is hydrogen | Fuel for another kind of engine (B-112) | **Yes,** when there is such an engine |
+| **Silicon** | Computers, robots | Computers, and food for silicon life (B-159) | Later, with the silicon people (r7) |
+| **Lithium** | None | Batteries | Later, with a power limit for ships (B-173) |
+| **Invented ones** | None | Relic matter, research (B-137) | One, r5 or later. The scanner says "no match" |
+
+**What comes when:**
+
+| Release | What |
+| --- | --- |
+| **r4** | No new goods. The laser shows what a rock holds, such as `iron 61%, nickel 8%`. It makes the kinds of rock more real, and shows how good the ground is |
+| **r5** | Three new goods: rare earths, titanium, and uranium with thorium. They come with the workshop (B-186), which is their use |
+| **Later** | Helium-3, silicon, lithium and the invented one, each when something needs it |
+
+- **A good without a use is only another number.** That is why the list is short.
+- **Where they are found:** each in its own place, so that there is a reason to fly there. Helium-3 lies in the dust of old moons without air, put there by the wind of the star: on our Moon about
+  [4 to 10 parts in a billion](https://arxiv.org/pdf/1410.6865), and up to 18 in one set of samples. So a kilogram takes 100,000 t of dust, or a gas giant. The game has to be far kinder.
+- **Not looked up:** in which kind of asteroid titanium, rare earths and uranium are found, and how much.
+- **The danger is in the markets.** Every good in `data/economy/commodities/` gets a price and a stock at every station, also in saved games. The safe way (inferred, not tried) is to sell the new ones only to those who ask: orders on the Bulletin Board (B-152) and plants. That needs a test first.
+
+### 12.12 When, and what it costs
 
 | Release | Part |
 | --- | --- |
-| **r4** | Readings of radar and laser, and of infrared with step 5. The guess, the common library, the link, radar programs, and what the AI reads |
+| **r4** | Readings of radar and laser, and of infrared with step 5. Six kinds of rock, ice among them. What a rock holds. The guess, the common library, the link, radar programs, and what the AI reads |
 | **r4.1** | Records of every object (B-202) |
-| **r5** | Mass and density. Learning from logs, PMUs, parts and own scans |
+| **r5** | Mass and density. Learning from logs, PMUs, parts and own scans. Wrecks, debris, lost boxes, relics and the first creature. Three new goods |
 
 **The work,** a guess: readings and the guess are one change set, in scripts. The page on the screen, the link and the programs are one more each. The library of ships can be worked out from the game's own data, and that of rocks is short. Together it makes r4 clearly larger.
 
@@ -856,13 +928,13 @@ One reading is easy to fake, all of them together hardly:
 
 **Not known yet:** whether the numbers are fun or only work. How often the guess is wrong in real flights: it has to be measured with a few hundred contacts, as the fights were. Whether spin says anything useful about ships.
 
-**Open, for Chris:** is this what you mean, and does the split into r4, r4.1 and r5 fit?
+**Open, for Chris:** is this what you mean, and does the split into r4, r4.1 and r5 fit, also for the objects and elements?
 
 ## History
 
 | When | What |
 | --- | --- |
-| 2026-12-30 | New, sec. 12: sensors give readings, and the ship guesses what a thing is. Also linking the radar to an object, radar programs, records, and a library that grows (Chris's ideas; the details are a proposal). |
+| 2026-12-30 | New, sec. 12: sensors give readings, and the ship guesses what a thing is. Also linking the radar to an object, radar programs, records, a library that grows, a list of objects, and elements (Chris's ideas; the details are a proposal). |
 | 2026-12-30 | Decided (Chris): the type of a ship is free only when its beacon sends it, otherwise a part that you pay for has to find it out (sec. 6.4). |
 | 2026-12-30 | New for r4: the radar shows the size of a thing, sec. 5.4 (Chris's wish; how it works is a proposal). |
 | 2026-12-30 | New for r4: the mineral scanner, sec. 11 (Chris agreed). The three parts, the numbers and the mining without a scanner are a proposal. |
