@@ -37,7 +37,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-292**. B-287 is taken by work that is not merged yet, and so are B-245, B-255, B-232, B-234, B-235, B-283, B-284 and B-295 to B-298.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-319**. B-305 to B-309 and B-312 are taken by work that is not merged yet. B-293, B-294 and B-300 to B-303 are left out, because work that is not merged yet may use them. B-287 is taken by work that is not merged yet, and so are B-245, B-255, B-232, B-234, B-235, B-283, B-284 and B-295 to B-298.
   B-181, B-215 and B-222 to B-224 are taken by work that is not merged yet. B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -309,6 +309,7 @@ A small release between r3.1 and r4 (Chris, 2026-12-30: "Can we make a release r
 - [ ] **B-282** **No name on top of another or on the instruments.** After B-281. r3.2 is a proposal: [issue 214](https://github.com/mrchriswanderson/pioneer/issues/214)
 - [x] **B-232** **Bug: the autopilot flew into a moon** (Chris, 2026-12-30, [issue 146](https://github.com/mrchriswanderson/pioneer/issues/146)). On the way outward from a planet to a moon it braked too late, at any time warp. r3.1 has the same code. Chris asked with it that the
   autopilot slows time down by itself, goes back to the chosen speed, and tells the AI why; the AI may overrule it for one body. The crash is repeated in r3.1, and the same flight now docks ([cs53](change-sets/cs53-autopilot-arrival.md))
+- [ ] **B-292** **Bug:** a hyperdrive that breaks in a system without a station leaves the ship stranded, and no distress call is offered. Read in the code, not seen in use. (Proposed) The helper brings a simple used hyperdrive. r3.2 or r4 is a proposal: [issue 252](https://github.com/mrchriswanderson/pioneer/issues/252)
 
 ### 4.2 Release r4: the ship computer
 
@@ -321,6 +322,8 @@ can think and react in real time, and can take the controls at any moment. What 
 - [ ] **B-275** **The first work of r4: five small repairs from Pioneer** (Chris, 2026-12-30). The autopilot rolls without end, it hangs above the landing pad, an invisible wall when leaving a station, the guns fire while you only turn (B-271),
   and the tank does not fill to 100% by scooping. Each one is tested in our game first. The list with pull requests, authors and licenses: [issue 201](https://github.com/mrchriswanderson/pioneer/issues/201)
 - [ ] **B-274** **Bug:** Saturn's moon Rhea is about 100 times too light. Correct our one number (Chris, 2026-12-30: r4): [issue 200](https://github.com/mrchriswanderson/pioneer/issues/200)
+- [ ] **B-304** **Abandon ship by choice:** the escape pod is always an option (Chris, 2026-12-30). (Proposed) A button with a clear question first; the ship and the cargo stay behind; the AI may only suggest it. r4 is a proposal: [issue 254](https://github.com/mrchriswanderson/pioneer/issues/254),
+  and the [design](2026-12-30-damage-and-towing.md) sec. 7.2
 - [ ] **B-043** **A computer in the ship**, with a CPU, a memory and ports. How fast the ship reacts depends on a chain: sensor, port, CPU, port. Better parts can
   be bought. A program that is too large does not load. Every new game starts with a slow one, with one short program (Chris, 2026-12-29)
 - [ ] **B-040** **Combat programs to load:** the AI or the player writes them in Lua, shut in a room of their own. In r4 they decide, such as attack, run, jam
@@ -448,8 +451,6 @@ copilot (Chris, 2026-12-26). How it works is not designed yet. The first step wa
 - [ ] **B-277** **Stray clouds:** hyperspace clouds as random events in every star system, which lead to a random place anywhere and let you go back and forth while they are open, a random time from 2 to 20 days that the crew can see (Chris, 2026-12-30). r5 is a proposal.
   (Proposed) You find one at about 1 arrival in 13, and nobody gets stuck. Later, story clouds lead to chosen events and systems (Chris). It shares work with B-276. The name is a working name: [draft](2026-12-30-stray-clouds.md), [issue 206](https://github.com/mrchriswanderson/pioneer/issues/206)
 - [ ] **B-122** **Insurance for the ship,** now that the escape pod works (Chris, 2026-12-29)
-- [ ] **B-291** **A tow when the ship cannot move** (Chris, 2026-12-30: "call a tow truck of some sort [...] That would be a cool part of the game"). r5 is a proposal. Three ideas, not decided: a tow to a station through the distress call (B-160), an emergency
-  club with a monthly fee (with B-122), and the player as the tow truck: [draft](2026-12-30-damage-and-towing.md) sec. 7, [issue 245](https://github.com/mrchriswanderson/pioneer/issues/245)
 - [ ] **B-176** **Fines for ships that dump things** or do not clean up after themselves, near a station. Four rules (Chris, 2026-12-29): every ship can be fined, not only the player; there are ten minutes to pick it up before the fine;
   good cargo counts too, with a small fine; and stations pay a little for cleaning up. The AI can do that job too. Amounts and details are a proposal: [catalog](2026-12-29-sensor-parts.md) sec. 10
 - [ ] **B-169** **A ping scanner:** one loud pulse when you want it. It follows nothing, but says that something could be out there. Every mark is real (Chris, 2026-12-29). Others hear it from far away (Claude).
@@ -469,6 +470,7 @@ copilot (Chris, 2026-12-26). How it works is not designed yet. The first step wa
   It belongs to research (B-137). The details are a proposal: [draft](2026-12-29-map-discovery.md)
   - **The game starts with a map from the player's grandfather** (Chris, 2026-12-29). He is asleep in hibernation somewhere, nobody knows, and the player has a part of a map that leads
     toward the place (Chris). The details are Claude's proposal (sec. 5.1 there)
+  - **A stray cloud carries the name of the grandfather's ship, which cannot be** (Chris, 2026-12-30). It is the first story for the clouds of B-277, and is read with the analyzer (B-244). How it can be is still open. The details are Claude's proposal (sec. 5.2 there)
   - **Decided too (Chris, 2026-12-29):** the public maps reach about 50 light years, with some rumors beyond. The old map and the hidden fuel are the first finds
   - **The first pilot to find something has their name beside it on the map** (Chris, 2026-12-29). Proposals from Claude: the date stands there too, and other captains can be first (sec. 4.2 there)
 - [ ] **B-206** **PMU, the Portable Memory Unit:** a small memory that you carry from one computer to another (Chris, 2026-12-29, the name too). **Decided (Chris): a simple one for ship logs and maps comes in r5,** with the lost
@@ -591,6 +593,8 @@ are Claude's proposal: [draft](2026-12-29-industry.md).
     keep illegal content out
   - **Before that:** our own name and pictures, and a finished copyright check
 
+- [ ] **B-318** **The ship computer trades by itself,** with a trading module and a port that you buy (Chris, 2026-12-30: r7). (Proposed) Programs read the network and buy, sell and reserve, up to a sum that the player sets. After B-313 and B-314: [design](2026-12-30-trading-network.md) sec. 5.1
+
 **Factions, wars, and people who belong somewhere** (Chris, 2026-12-29: "I expect that there might be warring and battling factions, and maybe that would also tie into us having different species in the factions").
 Chris chose r7 for now for all of it. Today no faction knows a friend or an enemy, and a border changes nothing. The details are Claude's proposal: [draft](2026-12-29-factions-and-wars.md).
 **Claude proposes** to give people a home and a faction already in r5, because the living map (B-192) and the captains (B-143) need both. Chris has not decided that.
@@ -607,6 +611,9 @@ Chris chose r7 for now for all of it. Today no faction knows a friend or an enem
 
 - [ ] **B-290** **Engines can get weak or fail,** and the ship flies with what is left. **Decided (Chris, 2026-12-30):** hits and crashes break parts first, then age and missed service. (Proposed) An engine is weak before it is out, the other side
   throttles down, a ship without main engines flies backwards, the crew can patch it, and a setting switches it off: [issue 244](https://github.com/mrchriswanderson/pioneer/issues/244)
+  - Other ships lose engines too, as a second step after the player's ship (Chris)
+- [ ] **B-291** **A tow when the ship cannot move** (Chris, 2026-12-30: "call a tow truck of some sort [...] That would be a cool part of the game"). **Decided (Chris):** r7, first a tow to a station through the distress call (B-160), then the player as the
+  tow truck, then an emergency club with a monthly fee (with B-122). (Proposed) What to do when nobody hears the call: [draft](2026-12-30-damage-and-towing.md) sec. 7, [issue 245](https://github.com/mrchriswanderson/pioneer/issues/245)
 
 **Ships for each species, in r7** (Chris, 2026-12-29). Design: [draft](2026-12-29-species-ships.md).
 
@@ -664,7 +671,15 @@ Wanted, or only an idea. The label at the end says whose.
   that came with the original game without a named source. Add a `LICENSE` file, and lead players from the About window and the error message to us. Needed before Steam (B-178)
 - [ ] **B-057** The AI knows the law, its fines and its reputation, and hears the messages of stations (Claude)
 - [ ] **B-058** The AI buys equipment and ships, after the player's yes (Claude)
-- [ ] **B-059** The AI hires and manages a crew, after the player's yes (Claude)
+- [ ] **B-059** **The AI hires and manages a crew,** after the player's yes (Claude, and Chris on 2026-12-30: "AI Copilot should be able to hire"). **r4, with a yes to each person (Chris).** (Proposed) With the hull repair along a time line: [issue 269](https://github.com/mrchriswanderson/pioneer/issues/269), [draft](2026-12-30-crew.md) sec. 2
+- [ ] **B-320** **A job for each crew skill, and a system of variables with reasons** (Chris, 2026-12-30). **Decided (Chris):** everyone on board can repair, a repair has a time line, two engineers do one part twice as fast or work on two parts at once,
+  and a sensor operator can tune a sensor. (Proposed) The hours, tuning for range, detail or speed, five variables and one formula. r5: [issue 270](https://github.com/mrchriswanderson/pioneer/issues/270), [draft](2026-12-30-crew.md) sec. 3 and 4
+- [ ] **B-321** **The crew wait for you after the escape pod.** The pod takes the whole crew (Chris, 2026-12-30). (Proposed) They keep their contract and come when you have room. r4: [issue 271](https://github.com/mrchriswanderson/pioneer/issues/271), [draft](2026-12-30-crew.md) sec. 6
+- [ ] **B-322** **Crew live in passenger cabins** (Claude), so that a Coronatrix can have a crew. **r4 (Chris, 2026-12-30):** [issue 272](https://github.com/mrchriswanderson/pioneer/issues/272), [draft](2026-12-30-crew.md) sec. 5
+- [ ] **B-323** **Where crew come from, their trust and their stories** (Chris asked "from where?" on 2026-12-30). (Proposed) Stations by technology, the trading network, rescued people, passengers and friends in r5, factions in r7: [draft](2026-12-30-crew.md) sec. 7
+- [ ] **B-324** **Bug, from the original Pioneer, also in r2.1, r3 and r3.1:** a dismissed crew member cannot be hired again when nobody else is for hire at the station. Read in the code, not seen: [issue 273](https://github.com/mrchriswanderson/pioneer/issues/273)
+- [ ] **B-325** **Bug, from the original Pioneer, also in r2.1, r3 and r3.1:** somebody hired again within a week gets one wage too many. Read in the code, not seen: [issue 274](https://github.com/mrchriswanderson/pioneer/issues/274)
+- [ ] **B-326** **Tired crew members work worse,** from 16 hours on duty, and the AI plans their rest. **r7 (Chris, 2026-12-30: "yes but add to r7"):** [issue 278](https://github.com/mrchriswanderson/pioneer/issues/278), [draft](2026-12-30-crew.md) sec. 4.1
 - [ ] **B-060** Mapping, fuel scooping and rescue. The game has no autopilot for these, so each needs a new one (Claude). Mining is done (B-156)
 - [ ] **B-067** **Steps to play and to set up your agent**, and a page about where this project is heading. **Written:**
   [the steps](../business-brain/guides/set-up-your-captain.md) and [the page](../business-brain/guides/where-we-are-heading.md); nobody has followed the steps from
@@ -745,6 +760,13 @@ real. These figures and those of the drone are Claude's estimates from usual den
 - [ ] **B-278** **Fuel, parts and technology that may not fit far away,** while scoops and your own processing keep you flying (Chris, 2026-12-30: "engines and fuel that might not be compatible"). (Proposed) Hydrogen always fits. Parts belong to a family, and
   the shop says before you buy whether they fit. First the AI's supply list before a far jump, in r5, then the families in r7, with the ships of other species (B-214). It builds on B-185, B-186 and B-212, and scooping by the AI is B-060: [issue 207](https://github.com/mrchriswanderson/pioneer/issues/207)
 
+**Life support** (Chris, 2026-12-30). The number in r5, parts that break in r7 (Chris). Design: [draft](2026-12-30-life-support.md), and for the rules page: [draft](2026-12-30-game-rules.md).
+
+- [ ] **B-303** **People on board need air, water and food** (Chris, 2026-12-30). **Decided (Chris):** one number, days of life support left, in r5, and a recycler that can break in r7 with the engines (B-290). At 0 days the escape pod leaves by itself with everybody.
+  A game starts with *Full*, an option in the game setup (B-310). Needs B-304 by r5. (Proposed) Rations with hibernation (B-131) in r6: [issue 261](https://github.com/mrchriswanderson/pioneer/issues/261)
+- [ ] **B-310** **A page "Rules" in the New Game window** for how hard the game is (Chris, 2026-12-30: "maybe we make this a config option in the game setup?"). **Decided (Chris):** life support starts with *Full*. (Proposed) Also parts that fail (B-290) and system commands
+  for the AI (B-289); it can be changed later in Options; old saved games get everything off. r5 is a proposal: [issue 264](https://github.com/mrchriswanderson/pioneer/issues/264)
+
 **Tractor beams** (Chris, 2026-12-30). **No release yet.** To talk about first, and there is no design.
 
 - [ ] **B-220** **Realistic tractor beams:** what kind of technology it is, what it can do, and what it needs, in energy and in the work around it (Chris: "At some point, we need to talk about the technology
@@ -812,6 +834,16 @@ real. These figures and those of the drone are Claude's estimates from usual den
   - **Proposals from Claude, for the pods:** a pod can also be a small craft of its own that jumps alone. Carrying one pays a little on trips that you make anyway. What is inside is locked,
     and pirates can steal it
 
+**Trading from afar** (Chris, 2026-12-30: "we should talk about trading computers and ability to find missions on the trading network"). All details and releases are proposals by Claude, except where Chris is named: [issue 265](https://github.com/mrchriswanderson/pioneer/issues/265), [design](2026-12-30-trading-network.md).
+
+- [ ] **B-311** **A trading network inside a star system, look only:** goods, parts, ships and missions at other stations, with real light delay and the age of each entry. **Decided (Chris, 2026-12-30): r4,** and you read it while docked at a connected station; that depends on the technology level. The level is open: Chris said "maybe a level 2", Claude proposes 5.
+  The AI reads the same list. It fills the price book (B-151)
+- [ ] **B-313** **The trading computer:** a part that you buy, which connects to the network from afar, by distance (Chris, 2026-12-30). (Proposed) Three ranges, best trips by profit for each day, and no computer slot, because 11 of 27 ships need theirs for the autopilot. r4 or r5 is a proposal
+- [ ] **B-314** **Reserve and order from afar:** hold a mission, reserve a part, offer a delivery (with B-152 and B-154). Goods and people still change hands at the station. r5 is a proposal
+- [ ] **B-315** **Other systems, other networks** (Chris: "might be something else in anohter system with different technlogy"). (Proposed) Name, fee and rules depend on who rules there. **Decided (Chris):** an account, a fee or trust; only other species need an adapter. (Proposed) The first two in r5, the others with the factions in r7
+- [ ] **B-316** **Old copies of prices and news from other stars,** brought by mail ships, with their date. The first part of the mail ships of B-158. r5 is a proposal
+- [ ] **B-317** **False adverts and traps in the networks,** each with a sign that the player and the AI can see before they fly. With smugglers (B-102). r5 or later is a proposal
+
 **What to do with the ore** (2026-12-29). Ideas from Claude, and Chris likes them. The price book (B-151) and orders for ore (B-152) are in r4.
 Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6. **Chris has not chosen a release for this one.** Claude's proposal: with the tracks.
 
@@ -837,6 +869,15 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 | When | What |
 | --- | --- |
 | 2026-12-30 | New, from the first flight of a real AI with the cleaning: B-283 and B-284, two bugs, for r3.2. |
+| 2026-12-30 | Chris's answers about the crew: B-059 and B-322 in r4, and B-326, tiredness, in r7. |
+| 2026-12-30 | B-172: the name of the grandfather's ship in a stray cloud (B-277), as the first story for these clouds (Chris). |
+| 2026-12-30 | New: B-320 to B-323, the crew, and two bugs, B-324 and B-325. Everyone can repair, repairs take time, and an operator tunes sensors (Chris). B-059 says more; r4 is a proposal. |
+| 2026-12-30 | B-311, the trading network, is in r4: at connected stations, and from afar with a trading computer (B-313). New: B-318, the ship computer trades by itself, r7 (Chris). |
+| 2026-12-30 | New, release open: B-311, B-313 to B-317, a trading network and a trading computer (Chris). r4, r5 and r7 are proposals. |
+| 2026-12-30 | B-303, life support: the number in r5, what breaks in r7, the pod leaves at 0 days, and *Full* at the start (Chris). New: B-310, a page with the rules in the New Game window (Chris). r5 is a proposal. |
+| 2026-12-30 | New: B-304, abandon ship by choice. The escape pod is always an option (Chris). r4 is a proposal. |
+| 2026-12-30 | New: B-303, life support for the people on board, and the escape pod is always an option (Chris). r5 to r7 are proposals. |
+| 2026-12-30 | B-291, the tow, moves to r7: to a station first, then the player as the tow truck, then a club (Chris). New: B-292, a bug: no distress call with a broken hyperdrive. r3.2 or r4 is a proposal. |
 | 2026-12-30 | New: B-299, a station that seems to float on the system map (Chris). The release waits for Chris. |
 | 2026-12-30 | New in r7: B-290, engines that fail, with hits and crashes first, then age and missed service (Chris). New: B-291, a tow when the ship cannot move (Chris). r5 is a proposal. |
 | 2026-12-30 | New, release open: B-289, the AI as a real first officer, and a setting for system commands (Chris). |

@@ -2,7 +2,7 @@
 name: 2026-12-30-damage-and-towing
 description: A draft design for engines that get weak or fail (B-290) and for a tow when the ship cannot move (B-291) -- what damage does today, which ships still fly with an engine lost, with numbers, repair, the autopilot, the ship computer, and how it stays fun. Read it before any work on damage, engine failures, repairs or the distress call.
 metadata:
-  status: draft, partly decided -- Chris chose what breaks parts, and in which order (2026-12-30); the rest is Claude's proposal, and nothing is built
+  status: draft, partly decided -- Chris chose what breaks parts, the order of the tows, r7, and other ships as a second step (2026-12-30); the rest is Claude's proposal, and nothing is built
   owner: Chris
   written: 2026-12-30
 ---
@@ -10,12 +10,15 @@ metadata:
 # Failing engines, and a tow home
 
 **What this is.** Two designs: engines that get weak or fail (sec. 1 to 6 and 8, B-290, [issue 244](https://github.com/mrchriswanderson/pioneer/issues/244)), and a tow for a ship that cannot move (sec. 7, B-291, [issue 245](https://github.com/mrchriswanderson/pioneer/issues/245)).
-**What this is not:** code, or a promise. Everything is **(Proposed)** unless it names Chris. The engines are proposed for r7. Every number is a first guess, except where a calculation is named.
+**What this is not:** code, or a promise. Everything is **(Proposed)** unless it names Chris. Both come in r7 (Chris). Every number is a first guess, except where a calculation is named.
 
 > **What Chris said (2026-12-30):**
 > - "What happens if the ship is damaged and can not move. We should talk about the game and parts failing like an engine. As we have a bunch of engines, we might lose one and so flying will be limited based on the thust and how it works. Maybe a r7 version."
 > - "Do we have the option, if we run out of fuel, to call a tow truck of some sort or contact somebody? That would be a cool part of the game."
 > - **Decided:** all of these can break parts. **Hits and crashes come first,** because the player can see why it happened. **Age and missed service** come after that.
+> - **Decided (form Mac-1230-637e):** first the tow to a station, then you as the tow truck, then the emergency club, all in r7. Other ships lose engines too, as a second step after the player's ship.
+> - "We need to talk about other technology areas that we do not have the ability to call." Sec. 7.1 is a first proposal for that.
+> - **Decided:** "We always have an escape pod option." Sec. 7.2 has the button for it, B-304.
 
 | Question | Answer (Proposed) |
 | --- | --- |
@@ -146,9 +149,11 @@ A weaker ship uses its fuel as well as before, but it speeds up less. A trip in 
 
 | Repair | Where | Cost | Result |
 | --- | --- | --- | --- |
-| **A patch by the crew** | In flight, engines off | Metal alloys: 1 t for a small ship, up to 10 t for the largest, and 2 hours. The player can try it too, as with the hull | From out to weak. A failed try costs the alloys, not the engine |
+| **A patch by the crew** | In flight, engines off | Metal alloys: 1 t for a small ship, up to 10 t for the largest. **Everyone on board can do it, the player too, and it takes time** (Chris): 6 hours for the captain of a small ship, 2.7 for two average engineers, 42 and 19 on the largest | From out to weak. Only somebody with too little skill can fail, and that costs the alloys, not the engine |
 | **Spare parts** | In flight | An engine kit from the shop, which fills hold space | From out to fine, once |
 | **At a station** | Docked | 3% of the ship's price, times the engine's share: $453 for a big engine of a Coronatrix, $390 for a Lunar Shuttle, $19,200 for a Malabar. Half for a weak one | Fine |
+
+**Decided by Chris (2026-12-30):** everyone on board can repair, a repair has a time line, and two engineers do one part twice as fast or work on two parts at once. The hours, the skill that is needed, and what a fight or a jump interrupts are in the [crew design](2026-12-30-crew.md) sec. 3.1, which replaces the fixed "2 hours" that stood here.
 
 **For comparison:** 10% of hull damage on a Coronatrix costs $503 today. The hull repair equipment that exists does not heal engines.
 
@@ -191,16 +196,16 @@ devices.engines[2].place      -- "left"
 
 ## 7. When the ship cannot move: a tow
 
-**Today** the [distress call](change-sets/cs33-distress-call.md) brings fuel only. And there is a gap: **when the hyperdrive breaks in a system without a station, the ship is stranded, but it cannot call** as long as its main tank is not empty. The script asks for a drive that lacks fuel, and a drive that is gone does not count (`stranded` in `DistressCall.lua`). Read in the code, not tried.
+**Today** the [distress call](change-sets/cs33-distress-call.md) brings fuel only. And there is a gap: **when the hyperdrive breaks in a system without a station, the ship is stranded, but it cannot call** as long as its main tank is not empty. The script asks for a drive that lacks fuel, and a drive that is gone does not count (`stranded` in `DistressCall.lua`). Read in the code, not tried. It is a bug of its own, B-292, [issue 252](https://github.com/mrchriswanderson/pioneer/issues/252), with a small way out before r7: the helper brings a simple used hyperdrive.
 
-**Three ideas, offered to Chris on 2026-12-30. Not decided:**
+**Three kinds, all in r7. Decided by Chris on 2026-12-30: first A, then C, then B.** The details are proposed:
 
 | | A. A tow to a station | B. An emergency club | C. You are the tow truck |
 | --- | --- | --- | --- |
 | **What** | The distress call offers "tow" when engines or the hyperdrive are out | A monthly fee. Tows are free or cheap, and come faster | Jobs on the Bulletin Board: find a ship that drifts, and bring it in |
 | **Price** | $150 and 1% of the ship's price: about $650 for a Coronatrix. **Who has less pays what they have,** as with fuel | About $50 a month for a small ship | You earn what a tow costs |
-| **Fits** | cs33: the same window, answers, prices for friends, and pirates who listen | The insurance B-122, r5 | Tractor beams B-220, or a cable |
-| **Work** | Small to medium, mostly scripts | Small, after A | Large: two ships that fly as one need C++ |
+| **Fits** | cs33: the same window, answers, prices for friends, and pirates who listen | The insurance B-122, which comes in r5 | Tractor beams B-220, or a cable |
+| **Work** | Small to medium, mostly scripts | Small, comes last | Large: two ships that fly as one need C++ |
 
 **How a tow goes (A):**
 
@@ -209,13 +214,67 @@ devices.engines[2].place      -- "left"
 3. Ship, cargo and missions stay, but deadlines go on. That is the difference to the escape pod.
 4. **Without a station in the system,** the tow jumps to the nearest one, with a day for each light year, as the rescue of the pod does.
 
-**Claude recommends A first, and before the engines:** it closes the gap above, and engines that fail need it anyway. Then B with the insurance in r5. C is the most fun of the three, but it needs the towing itself.
+**The order fits the work:** C needs the towing of A. Until r7, B-292 has to close the gap for a broken hyperdrive.
 
-**Never a trap:** the call is always answered. Whoever does not want to wait can still take the escape pod.
+### 7.1 When nobody hears the call (Proposed)
+
+Chris: "We need to talk about other technology areas that we do not have the ability to call." **This section reads it as places and situations where a call reaches nobody. Chris has not confirmed that.**
+
+**Today somebody always answers.** In a system without a station, the script lets a trader answer after 1 to 12 hours. That is kind, but far from home it is hard to believe.
+
+**Who can hear a call:**
+
+| Where you are | Who hears it | How fast |
+| --- | --- | --- |
+| **A system with a station** | The station, ships, and pirates | At the speed of light: about 17 minutes there and back over the distance from the Earth to the Sun |
+| **An empty system near inhabited ones** | A ship that passes through, as today | Hours for the answer, days for the help |
+| **An empty system far out,** more than about 50 light years from the next station | **Nobody,** except by chance | There is no radio between the stars. Even light would need years |
+| **Anywhere, with a broken radio** | Nobody. A radio that can break is a part like an engine, and comes after them | Until it is repaired |
+
+**The game says it before you go:** "Nobody will hear you there", on the star map and in the check before a jump. So being alone is a choice, not a trap.
+
+**What you can do when nobody hears:**
+
+| Way out | What it needs | Exists |
+| --- | --- | --- |
+| **Repair it yourself** | Crew, metal alloys or spare parts (sec. 4). A broken hyperdrive can be patched for one last short jump | The hull only |
+| **Make fuel** | A fuel scoop and a gas giant | Yes |
+| **Send a message drone** | A small drone with a hyperdrive for one trip, bought before you leave. It carries the call to the nearest station, and the tow comes days later | No. It fits the drones (B-157) and the mail ships (B-158) |
+| **Sleep and wait** | A hibernation chamber (B-131). The AI keeps calling and wakes you when a ship comes | No |
+| **Give up the ship** | The escape pod, always an option (Chris). The button for it is new, B-304 (sec. 7.2). Today the pod starts only when the hull is lost | Partly |
+
+**Never a trap:** giving up the ship must always work, so nobody needs an old saved game. The button (B-304) has to be there before the first place where nobody answers.
+
+**What technology opens later:**
+
+1. **Relays and satellites** (B-147, B-158) carry a call farther inside a system, and around a planet.
+2. **Mail ships and data pods** (B-158) take a call along when they pass. The news is as old as their trip.
+3. **The whisper jump and the relic link** ([relic stories](2026-12-29-relic-stories.md)) send a few words between the stars at once. The first is researched, the second is found.
+
+### 7.2 Abandon ship: the escape pod by choice
+
+Chris (2026-12-30): "We always have an escape pod option." **Decided:** the pod is always an option. **Today** it starts only when the hull is lost, so the button is new work: B-304, [issue 254](https://github.com/mrchriswanderson/pioneer/issues/254). r4 is a proposal.
+
+The details are (Proposed):
+
+| Question | Answer |
+| --- | --- |
+| **Where is the button?** | "Abandon ship" in the ship's own screen, and in the distress call when the ship is stranded. No key, so that nobody presses it by accident |
+| **What does it ask first?** | It names the ship, the cargo and the missions that would end, says what is kept, and says that there is no way back. "Stay on board" is already selected. The game saves itself just before the pod leaves |
+| **What happens to the ship and the cargo?** | You lose both, as today. But the ship does not explode: it stays behind, empty and dark, and is gone when you leave the system. Once ships can tow (sec. 7 C), you could come back for it |
+| **What is kept?** | As today: money, reputation, the Log Book, and the AI with its memory. A simple ship waits at the station |
+| **May the AI do it?** | It may only suggest it, and open the question. Only the player presses the button, also while the AI flies |
+| **When is it not offered?** | At a station, during a jump, and in combat practice |
+
+**How:** the pod's script can start the same way as after a lost hull (`onPlayerShipLost`). Leaving without an explosion, and the ship that stays behind, need a small change in C++ (`Player::LaunchEscapePod`).
+
+**To watch:** a player with an empty simple ship gets a full one for free, and a rescue inside a system takes no game time. By crashing the ship, that is possible today too. A rescue that takes time would make it fairer.
+
+Life support is a design of its own, B-303, and builds on this.
 
 ## 8. How it stays fun
 
-1. **A setting with three steps:** *Off*, *Hits and crashes*, and *Everything*, which adds service and age. *Hits and crashes* is the start. It can be changed at any time, and *Off* makes all engines fine.
+1. **A setting with three steps:** *Off*, *Hits and crashes*, and *Everything*, which adds service and age. *Hits and crashes* is the start. It can be changed at any time, and *Off* makes all engines fine. It gets a line on the page for the rules of a game (B-310, [draft](2026-12-30-game-rules.md)).
 2. **A warning before each failure.** Weak comes before out, service is announced a month ahead, and only a hard crash is sudden.
 3. **You see why.** Each message names the cause: "hit by the pirate", "service 40 days overdue".
 4. **No hopeless ship.** At least one of these always works: throttling down, flying backwards, a patch, or a tow. **The first simple ship after the escape pod gets a free service,** because the player has little money then.
@@ -226,22 +285,32 @@ devices.engines[2].place      -- "left"
 
 | Step | What | Release | Size |
 | --- | --- | --- | --- |
-| **1** | A tow through the distress call, for a broken hyperdrive too (sec. 7 A) | Open. r5 is a proposal | Small to medium |
+| **1** | A tow through the distress call, for a broken hyperdrive too (sec. 7 A) | r7 (Chris) | Small to medium |
 | **2** | Engine states in C++ with thrust, turning and saving, switched only by a test script. Then measure all ships in the game | r7 | Medium |
 | **3** | Hits, crashes and missiles. The screen, the AI, repairs, the setting | r7 | Medium |
 | **4** | The autopilot: flying past, flying backwards, refusing | r7 | **The largest part,** and the one with the most risk |
 | **5** | Service and age | r7, after step 3 was played | Small |
-| **6** | Other ships lose engines too, with new measurements of fights | r7 or later | Medium |
+| **6** | Other ships lose engines too, with new measurements of fights | After step 3 (Chris) | Medium |
+| **7** | You are the tow truck (sec. 7 C) | r7 (Chris) | Large |
+| **8** | The emergency club (sec. 7 B) | r7 (Chris) | Small |
+| **Before r7** | A way out for a broken hyperdrive, B-292 | r3.2 or r4 is a proposal | Small |
+| **Before r7** | Abandon ship by choice, B-304 (sec. 7.2) | r4 is a proposal | Small |
 
 **Step 2 is done when** a Coronatrix without one big engine flies straight with 60% of its thrust in a hidden game, and docks.
 
-## 10. For Chris to decide
+## 10. What Chris decided
 
-| # | Question | Options | Recommended |
-| --- | --- | --- | --- |
-| 1 | **Which kind of tow first?** | A. A tow to a station. B. The emergency club. C. You are the tow truck | A. The other two build on it |
-| 2 | **When does the tow come?** | A. r5, with the insurance. B. r7, with the engines | A. A ship with a broken hyperdrive can use it at once |
-| 3 | **Do other ships lose engines too?** | A. Yes, as a second step after the player's ship. B. Yes, from the start. C. No | A. It changes every fight, so it should be measured alone |
+On 2026-12-30, form Mac-1230-637e:
+
+| # | Question | Decision |
+| --- | --- | --- |
+| 1 | **Which kind of tow first?** | **A, C, B:** a tow to a station, then you as the tow truck, then the emergency club |
+| 2 | **When does the tow come?** | **r7,** with the engines. Claude had recommended r5 |
+| 3 | **Do other ships lose engines too?** | **Yes,** as a second step after the player's ship |
+
+**Also decided, in the project chat:** the escape pod is always an option (sec. 7.2).
+
+**Still open:** sec. 7.1, the details of sec. 7.2, and the releases for B-292 and B-304.
 
 **Not checked:** nothing here flew in the game. Not looked at: how the models of mods mark their engines, the sound of a rough engine, and whether the weight of the ships really is in line with their engines.
 
@@ -249,4 +318,8 @@ devices.engines[2].place      -- "left"
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | Sec. 4: everyone can repair, with a time line, and two engineers are twice as fast (Chris). The hours are in the crew design. |
+| 2026-12-30 | Sec. 8: the setting gets a place on the rules page of a new game, B-310. |
+| 2026-12-30 | New: sec. 7.2, abandon ship by choice, B-304. The escape pod is always an option (Chris). |
+| 2026-12-30 | Chris's answers: the order of the tows, r7, and other ships as a second step. New: sec. 7.1, when nobody hears the call. Corrected: the escape pod cannot be taken by choice today. |
 | 2026-12-30 | First version. Chris decided what breaks parts: hits and crashes first, then age and missed service. |
