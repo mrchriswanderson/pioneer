@@ -449,22 +449,46 @@ Chris, 2026-12-29: "I like the database in the computer." It is B-202. The reaso
 **Lists and positions.** Chris, 2026-12-30: "What about array? db.put('place', 'Amalthea', { postion = [943.123123,2.123123,1.122134234], ore_left = 943, ore_flag = true })". Yes. Lua writes a list with braces, because square brackets are a mistake there:
 
 ```lua
-db.put('place', 'Good ground', { of = 'Amalthea, Sol', position = { 943.123123, 2.123123, 1.122134234 }, ore_left = 943 })
-db.put('place', 'Where I am', { of = ship.position_of, position = ship.position })
+db.put('place', 'Rich spot', {
+  near = 'Amalthea, Sol',
+  position = { 943.123, 2.123, 1.122 },
+  size = 10,
+  ore_left = 943,
+  ore_flag = true
+})
 ```
 
 - **A list holds 1 to 8 numbers, or 1 to 8 texts.** No list inside a list, and no names inside, such as `{ x = 1 }`. Each entry costs `put` one step.
 - **Numbers come back exactly** as they were written.
 - **`find` looks into lists:** `{ kinds = 'metal_ore' }` finds a record with `kinds = { 'metal_ore', 'rubbish' }`.
-- **`near` needs two agreed names:** `position`, three numbers in km, and `of`, the key of the body from which they are measured. A record without them, or with another body, is left out. So a wrong name such as `postion` is stored, but `near` does not find it. `check` in `pioneer_computer` warns of that.
+- **`db.near` reads three agreed names:** `position`, three numbers in km from the center of the body; `near`, the key of that body (Chris's word for it); and `size`, which may be missing. A record without the first two, or with another body, is left out. So a wrong name such as `postion` is stored, but `near` does not find it. `check` in `pioneer_computer` warns of that.
+
+**`size` is the radius of the spot** (Chris wrote `size = 10000` for a place on 2026-12-30; that it is a radius is Claude's reading, **(Proposed)**). It is in the same unit as the position. `db.near` counts from the edge, so inside the spot the `distance` is 0. Tried outside the game:
+Chris's example came back with the right distance, and it costs no more steps.
+
+**Where a program gets a position.** It never has to calculate one:
+
+| Reading | What it is |
+| --- | --- |
+| **`ship.near`** | The key of the body that we are at, such as `'Amalthea, Sol'` |
+| **`ship.position`** | Our own place, from the center of that body. It works in orbit and in space too |
+| **`ship.ground`** | The spot on the ground straight below us. `nil` when the body has no ground, or is too far away |
+
+```lua
+db.put('place', 'Good ground', { near = ship.near, position = ship.ground, size = 5 })
+```
+
+- **The numbers say where a spot is:** Amalthea has a radius of 83 km. So 83 km from its center is on the ground, and the 943 km of the example is a point in space, 860 km up.
+- **The player gets a button** "Save this place" in the Computer panel, with a name and a size (Proposed). The AI does the same with `pioneer_computer`.
 
 **The position turns with the body.** So a spot on the ground stays the same spot. Amalthea turns once in 12 hours and has a radius of 83 km, so its ground moves with 12 m/s: without the turning, a good place would be wrong by up to 44 km after an hour. The game already measures from a planet or moon in this way, for latitude
 and longitude (read in the code, not tried). Three cases:
 
 | What | How to keep it |
 | --- | --- |
-| **A spot on the ground,** such as good ground or a wreck | `position`, with the moon or planet in `of` |
-| **A spot in open space** | `position`, with the star in `of`. There it does not turn |
+| **A spot on the ground,** such as good ground or a wreck | `ship.ground`, with the moon or planet in `near` |
+| **A spot in open space** | `ship.position`, with the star in `near`. There it does not turn |
+| **A point above a moon** | `ship.position` too, but it turns with the ground. A ship in orbit does not stay there, so an orbit is no place |
 | **A thing that flies,** such as loose ore, a ship or a station in orbit | **Not as a position:** it is somewhere else soon. A station has a key, and loose ore belongs to its moon, as tons in `ore_left` |
 
 **Two examples.** Both ran outside the game, with made-up ships and prices. The first one warns when somebody comes back, in a `guard` module. It also worked when the ship came back with another track:
@@ -513,7 +537,7 @@ end
 | **`find` by a function, nothing fits**, 100 records | 306 | 1.5 s |
 | **The best of 25 prices**, from 100 records | 241 | 1.2 s |
 | **`put`** with two values and a position | 31 | 0.15 s |
-| **`near`**, 25 or 100 records with a position | 73, 223 | 0.4 s, 1.1 s |
+| **`near`**, 25 or 100 records with a position | 66, 216 | 0.3 s, 1.1 s |
 | **The same as `near`, written with `find` and a function**, 25 records | 583 | 2.9 s. With 100 it is stopped at 2,000 steps |
 
 - **So a fight uses `get`.** A test by a function is for quiet moments, and with 700 records it reaches the limit of 2,000 steps in a look.
@@ -525,7 +549,7 @@ end
 - **A record holds numbers, texts, true and false, and short lists,** at most 12 values. No other tables and no functions. So it can be saved, and nothing in it can break a game.
 - **A result is a copy.** Changing it changes no record. Only `put` does.
 - **At most 4 writes in one look,** as with orders. They count only when the look ends without a failure.
-- **Keys of ships and places come from the game:** `t.who` and `ship.place`. The number of a track is new each time, and two stations in different systems can have one name. `t.who` is `nil` until the ship is identified ([catalog](2026-12-29-sensor-parts.md) sec. 6.4).
+- **Keys of ships and places come from the game:** `t.who`, `ship.near` and `ship.docked`, with the star system. The number of a track is new each time, and two stations in different systems can have one name. `t.who` is `nil` until the ship is identified ([catalog](2026-12-29-sensor-parts.md) sec. 6.4).
 - **Only what your side really learned goes in.** A pirate with a mask or a false name (B-105) can fool it, and gets a record of its own.
 - **A record is no permission.** An order to attack a ship that did nothing this time is still refused (sec. 5.2). A program may warn, run or watch.
 - **Words in a record are data,** never orders for the AI.
@@ -562,6 +586,7 @@ data, if it has a backup port."). So the escape pod (B-121) keeps the data only 
 | 1 | **Who writes into the database?** | A. The game notes ships and places by itself, and programs and the AI add to it. B. Only programs and the AI | A. It is useful from the first flight, without a program |
 | 2 | **May programs and the AI make types of their own,** such as `deal` or `wreck`? | A. Yes. B. Only the types of the game | A. It costs nothing, and we cannot guess all that is useful |
 | 3 | **What happens when the storage is full?** | A. The oldest record of the largest type goes, and pinned ones stay. B. Nothing new is written until somebody clears up | A. Nobody has to think of it in a fight |
+| 4 | **Which unit do places use?** | A. Meters, as all other readings of a program. Then `size = 10000` is 10 km. B. Kilometers, as in this section now | A. With two units, a program is soon wrong by a factor of 1,000 |
 
 ### 5.7 A program that watches the warp (B-236)
 
@@ -1016,6 +1041,7 @@ drone 2   working              4 ships are known only through the array
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | Sec. 5.6: a place can have a size (Chris). New as a proposal: `ship.position`, `ship.ground`, and a question about the unit. |
 | 2026-12-30 | Sec. 5.6: records can hold short lists, such as a position (Chris). `db.near` and the rule that a position turns with its body are a proposal. |
 | 2026-12-30 | Chris: the database comes in r4, as a simple store with a type and a key. Sec. 5.6 is new, with measured look-ups and three questions. A program may sell what it mined and buy fuel up to an agreed sum. |
 | 2026-12-30 | New: programs with modules and a Computer panel, sec. 5.8 (Chris asked for it). The details are a proposal, in a [draft](2026-12-30-program-modules.md) of their own. |
