@@ -38,6 +38,7 @@ name it: `CustomCodeBuildScripts/test-mac.sh --no-build renderer`.
 | `ai-radar` | The AI finds ships 50, 5,000 and 900,000 km away, as many as the radar draws, and only near ones without a radar. A far ship cannot be scanned | 120 s |
 | `gone-ships` | Ships that disappear are taken off the lists of our scripts: no warning at saving, and the game loads. A saved game that was damaged before cs47 loads too | 180 s |
 | `autopilot-arrival` | The autopilot flies from Amalthea to Thebe at 100x and brakes in time. Time slows down and comes back, and the AI hears it and overrules it | 420 s |
+| `gone-cloud` | A hyperspace cloud that is selected on the system map becomes empty, or goes away: the game goes on, and nothing stays selected. The cloud of a ship that left shows its details for two days | 120 s |
 | `lua-names` | Our game scripts use no name that nothing defines. The game would close at that line | 60 s |
 
 - **A test that hangs is stopped at its limit and fails.** So is everything it started.
@@ -73,6 +74,7 @@ Tried on 2026-12-25 with stand-ins:
 | When | What |
 | --- | --- |
 | 2026-12-30 | `autopilot-arrival`. |
+| 2026-12-30 | `gone-cloud`. |
 | 2026-12-29 | `gone-ships`. |
 | 2026-12-29 | `distress-call`. |
 | 2026-12-29 | `escape-pod`. |

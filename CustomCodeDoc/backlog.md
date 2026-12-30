@@ -37,7 +37,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-239**.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-247**. B-233 and B-245 are taken by work that is not merged yet.
   B-181, B-215 and B-221 to B-224 are taken by work that is not merged yet, and B-216 to B-219 are kept for the work on mined rocks. B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -333,6 +333,24 @@ can think and react in real time, and can take the controls at any moment. What 
   - The draft: [2026-12-29-sensor-parts.md](2026-12-29-sensor-parts.md) sec. 12
 - [ ] **B-228** **Six kinds of loose rock, each with readings of its own** (Chris, 2026-12-30: "different types of rocks and other items that are floating in space"). (Proposed) Plain stone, carbon, metal ore, metal, precious metal, and new:
   ice from icy asteroids, sold as water. Some look alike to the radar on purpose. r4 is a proposal and waits for Chris: [list](2026-12-29-sensor-parts.md) sec. 12.10
+- [ ] **B-236** **A program of the ship computer watches the warp** (Chris, 2026-12-30: "do we also want the program to have an autopilot watch for warping?"). The autopilot keeps its own slowdown (B-232), and a program adds rules on top,
+  such as slower for an unknown contact or for low fuel. It works without an AI too. r4 and the details are Claude's proposal. A radar that reaches 100 km warns too late at high warp: [design](2026-12-29-ship-computer-and-sensors.md) sec. 5.7
+- [ ] **B-237** **Details of a ship on the system map**, which should become "a go to place to do things" (Chris): a click on the info panel shows more, "like distance speed, mass" (Chris, 2026-12-30). Today it shows the type, and with a target scanner hyperdrive, mass and cargo. (Proposed) Also closing
+  speed, course, time to reach it, hull and shields, how old and how sure each value is, and buttons to target it or fly there. Only what our sensors or its beacon provide. r4 waits for Chris: [design](2026-12-29-sensor-parts.md) sec. 5.5
+- [ ] **B-238** **Scan detectors, for us and for others** (Chris, 2026-12-30: "know what direction a scanner came from and maybe event the soiurce of the scan with a good enough detector"). (Proposed) Three levels: direction and kind of
+  scan, then a rough distance, then which ship it is, if we have met it (r4.1, with B-202). Raiders, veterans and police carry them too, and react when we scan them. r4 waits for Chris: [design](2026-12-29-sensor-parts.md) sec. 6.5
+- [ ] **B-239** **Rocks and other things on the system map:** an "Object Display Mode" with None, All Objects, Large Objects, and Large Objects with Orbits (Chris, 2026-12-30). Today the map shows no loose things at all. (Proposed) Only what our sensors
+  know, a click opens the details of B-237, and the AI gets the same list. r4 waits for Chris. It is worth most with the things of B-174 (r5): [design](2026-12-29-sensor-parts.md) sec. 5.6
+- [ ] **B-240** **The true size of a planet on the system map:** when you zoom in and the planet is larger than its icon, the icon goes away, and the whole planet can be clicked. Cut down by Chris on 2026-12-30: no larger icons when zoomed out, because
+  they would hide ships and names. r4 is a proposal: [issue 148](https://github.com/mrchriswanderson/pioneer/issues/148), [design](2026-12-29-sensor-parts.md) sec. 5.7
+- [ ] **B-241** **Your own ship on the system overview,** the view that lines up the planets (Chris, 2026-12-30: "it would be nice to see your ship"). (Proposed) A small icon beside the body where the ship is, and on a line to the target while it
+  travels. r4 is a proposal: [issue 150](https://github.com/mrchriswanderson/pioneer/issues/150), [design](2026-12-29-sensor-parts.md) sec. 5.8
+- [x] **B-242** **Wiki pages for players** (Chris, 2026-12-30: "Great. Please write up"). In this order: Orbit planner, Your first hour, System map, Autopilot and warp, Playing with your AI, Fighting and staying alive, Making money, Buying ships and parts. They describe r3.1. Autopilot and mining change again with r3.2
+- [ ] **B-243** **Bug:** the info panel of the system map goes blank until the game is started again, when a hyperspace cloud is selected and its ship comes out. The open menu of a ship or cloud that goes away has the same fault, and by the code
+  that closes the game. In the original game too. The fix is for r3.2 (Chris, 2026-12-30), and was seen to work in hidden games: [issue 154](https://github.com/mrchriswanderson/pioneer/issues/154), [cs54](change-sets/cs54-gone-cloud.md)
+- [ ] **B-246** **The AI copilot takes a picture of the game and looks at it, and shows you things on the screen,** through its MCP tools (Chris, 2026-12-30: "it would be good to help out by being able to take screenshots and/or control
+  what's on the screen"). It also helps the back stories and our tests (Chris). **Decided (Chris, 2026-12-30):** pictures come in r4, always allowed, and only of the game window. The system map only with its ships switched off, until it follows the
+  sensors. After r4: showing things on the screen, and pictures in the Log Book. (Proposed) Named actions such as "open the system map", never free clicks, and a switch for each. It takes over the screenshots of B-052: [issue 162](https://github.com/mrchriswanderson/pioneer/issues/162), [design](2026-12-30-ai-pictures-and-screen.md)
 - [ ] **B-177** **Bug:** traders never drop cargo when they are attacked, although the game means them to. `data/modules/TradeShips/Events.lua:261` does not tell `Ship:Jettison` how much to drop and how long it lasts, so
   nothing happens. Read in the code, not run. It is a small fix of its own, and the lost cargo of B-174 (r5) needs it
 - [ ] **B-112** **Different types of engines** (Chris asked on 2026-12-28: "Do we want to have different engine type? Let us talk about it and maybe that
@@ -583,7 +601,7 @@ Wanted, or only an idea. The label at the end says whose.
 - [ ] **B-034** The game can wait while the AI thinks
 - [ ] **B-039** The renderer in the long term: [open-points.md](open-points.md) sec. 1
 - [ ] **B-044** **Machine learning modules**, trained on simulated fights and installed like a program (Chris)
-- [ ] **B-052** More facts about planets and star systems, and screenshots, for the AI (Claude)
+- [ ] **B-052** More facts about planets and star systems for the AI (Claude). The screenshots moved to B-246
 - [ ] **B-054** **A name and a look of our own for the project** (Claude's idea; Chris asked for a recommendation on 2026-12-29). A draft plan:
   [2026-12-29-own-identity.md](2026-12-29-own-identity.md). The name, the pictures and the time are Chris's choice
 - [ ] **B-179** **A clear source for every file:** write the star colors again from the published formula, and replace or confirm six sounds and tracks and three height maps
@@ -665,6 +683,9 @@ above: what you build could count for its track (B-140). A station of your own (
   on your map. The dates follow a timetable (Chris, 2026-12-29: "Yes, that is it. Ships logs to help find scanned parts of the map"). Claude proposes that the AI plays the journeys before a release, and that
   living explorers during a game come later with B-036 and B-037. The first piece is one explorer, one route, one wreck and one log, proposed for r5. It needs one wreck, not all of B-174
   ([draft](2026-12-29-map-discovery.md) sec. 4.4). **Chris has not chosen a release**
+- [ ] **B-244** **The Hypercloud Analyzer becomes part of the story and of mapping:** it reads where a ship jumped to, and that shows you new places and leads you along a story (Chris, 2026-12-30: "So part of the story line and mapping
+  process"). The part is in the game already. (Proposed) A reading puts an unknown system on your map as a rumor (B-172), story ships leave a trail, and the AI reads it too, with the part on board. Later better analyzers, and false trails
+  with cloaking (B-170). Clouds last two days, so a trail tells of ships that fly now. r5 is a proposal, and B-243 must be repaired first: [draft](2026-12-29-map-discovery.md) sec. 4.5. **Chris has not chosen a release**
 
 **Drones** (Chris, 2026-12-29: "I want to add drones at some point with programming computers"). **No release yet.**
 
@@ -715,6 +736,13 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 | When | What |
 | --- | --- |
 | 2026-12-30 | New: B-232, a bug: the autopilot flew into a moon. B-234 and B-235, more for the autopilot and the time warp, with no release yet (Chris asked for B-235). |
+| 2026-12-30 | B-243 is for r3.2 (Chris). Corrected: the info panel goes blank, the game does not close there. |
+| 2026-12-30 | New: B-246, the AI copilot takes a picture of the game and shows things on the screen (Chris). It takes the screenshots over from B-052. Pictures come in r4 (Chris). |
+| 2026-12-30 | New: B-243, the game can close when the ship of a selected hyperspace cloud arrives. Found by reading the code. r4 is a proposal. |
+| 2026-12-30 | New, with no release yet: B-244, the Hypercloud Analyzer as part of the story and of mapping (Chris). r5 is a proposal. |
+| 2026-12-30 | B-240 is cut down: the icon of a planet goes away when its true size is larger, and icons stay small when zoomed out (Chris). |
+| 2026-12-30 | New: B-241, your own ship on the system overview (Chris). r4 is a proposal. |
+| 2026-12-30 | New: B-236, a program that watches the warp, B-237, details of a ship on the system map, B-238, scan detectors, B-239, rocks and other things on that map, and B-240, large bodies that look large there (Chris). r4 is a proposal for all five. |
 | 2026-12-30 | r3.1 is published (Chris). r3.2 is next. |
 | 2026-12-30 | New in r6: B-231, hailing other ships (Chris). |
 | 2026-12-30 | New: B-227, sensors that give readings, a guess what a thing is, a radar that links to an object, radar programs, and a library that grows. Also B-228 and B-229, what there is to scan, and B-230, elements (Chris). The details and releases wait for Chris. |
