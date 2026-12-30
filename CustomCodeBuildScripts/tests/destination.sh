@@ -167,7 +167,8 @@ ask_to_fly() {
   PORT=$(sed -n 's/.*"port": *\([0-9]*\).*/\1/p' "$info")
   sed -n 's/.*"token": *"\([^"]*\)".*/X-Pioneer-Token: \1/p' "$info" > "$HOME/token"
   id=$(call '{"client":"test","method":"status","params":{}}' | sed -n 's/.*"game":"\([^"]*\)".*/\1/p')
-  handle=$(call "{\"client\":\"test\",\"method\":\"nearby\",\"params\":{\"name\":\"Phobos\"},\"game\":\"$id\"}" | grep -o '"handle":"[^"]*"' | head -n 1 | cut -d'"' -f4)
+  handle=$(call "{\"client\":\"test\",\"method\":\"nearby\",\"params\":{\"name\":\"Phobos\"},\"game\":\"$id\"}" |
+    grep -o '{[^{}]*}' | grep '"name":"Phobos"' | sed -n 's/.*"handle":"\([^"]*\)".*/\1/p') # not Phobos Base, which can be nearer
   call "{\"client\":\"test\",\"method\":\"fly\",\"params\":{\"action\":\"fly_to\",\"target\":\"$handle\"},\"game\":\"$id\"}" > "$HOME/answer"
   cut -c1-300 "$HOME/answer"
   echo
