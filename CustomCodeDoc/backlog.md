@@ -414,8 +414,8 @@ copilot (Chris, 2026-12-26). How it works is not designed yet. The first step wa
   On its way the pod may also find another cloud that is not its own (Chris). Random clouds in every system are B-277.
   By the code, the cloud stays for 2 days and the pod is slow, so the hole must be kept open for it. Today's rescue stays as the last way out, so nobody gets stuck. A pirate or a friend
   who picks up the pod (B-123) fits in later: [issue 203](https://github.com/mrchriswanderson/pioneer/issues/203)
-- [ ] **B-277** **Stray clouds:** hyperspace clouds as random events in every star system, which lead to a random place anywhere and let you go back and forth for about 2 days (Chris, 2026-12-30). r5 is a proposal.
-  (Proposed) You find one at about 1 arrival in 13, the 2 days begin when you go through, and nobody gets stuck. It shares work with B-276. The name is open: [draft](2026-12-30-stray-clouds.md), [issue 206](https://github.com/mrchriswanderson/pioneer/issues/206)
+- [ ] **B-277** **Stray clouds:** hyperspace clouds as random events in every star system, which lead to a random place anywhere and let you go back and forth while they are open, a random time from 2 to 20 days that the crew can see (Chris, 2026-12-30). r5 is a proposal.
+  (Proposed) You find one at about 1 arrival in 13, and nobody gets stuck. Later, story clouds lead to chosen events and systems (Chris). It shares work with B-276. The name is a working name: [draft](2026-12-30-stray-clouds.md), [issue 206](https://github.com/mrchriswanderson/pioneer/issues/206)
 - [ ] **B-122** **Insurance for the ship,** now that the escape pod works (Chris, 2026-12-29)
 - [ ] **B-176** **Fines for ships that dump things** or do not clean up after themselves, near a station. Four rules (Chris, 2026-12-29): every ship can be fined, not only the player; there are ten minutes to pick it up before the fine;
   good cargo counts too, with a small fine; and stations pay a little for cleaning up. The AI can do that job too. Amounts and details are a proposal: [catalog](2026-12-29-sensor-parts.md) sec. 10
@@ -773,6 +773,7 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | B-277: stray clouds stay open for a random 2 to 20 days, and lead anywhere with a mix of near and far (Chris). |
 | 2026-12-30 | New: B-277, stray clouds that lead to a random place, and B-278, fuel and parts that may not fit far away (Chris). r5 and r7 are proposals. |
 | 2026-12-30 | B-276, the pod's way home, is confirmed for r5. The pod may also find another hyperspace cloud (Chris). |
 | 2026-12-30 | New: B-276, the escape pod flies back the way the ship came, through the same hyperspace cloud (Chris). r5 is a proposal. |
