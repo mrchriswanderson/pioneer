@@ -20,6 +20,14 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-29 -- The first sensor parts
+
+**Work item:** B-168, the first part
+**Status:** `LIVE-VERIFIED` in hidden games, for r4
+
+- [cs44](change-sets/cs44-sensor-parts.md): pirates are on the radar screen, the map and the AI's list only within the range of your radar. Honest ships say where they are, as before.
+- Three parts to buy: a fast radar, a combat radar and an amplifier. The ship computer reacts sooner with a faster radar.
+
 ## 2026-12-29 -- The AI writes programs for the ship computer
 
 **Work item:** B-181

@@ -18,12 +18,13 @@ local M = {}
 
 -- The parts that come with every ship. Balance, not physics: these are the numbers to change when the reaction feels wrong
 M.parts = {
-	radar_s = 1.0,      -- seconds from one look to the next
 	port_in = 100,      -- words in a second
 	cpu = 200,          -- steps in a second
 	port_out = 20,      -- words in a second
 	memory = 4096,      -- bytes
 }
+-- cs44: how often the radar looks comes from the radar in the ship. A test can still set parts.radar_s
+local function radarSeconds() return M.parts.radar_s or M.ship.radar_s() end
 local OWN_WORDS, TRACK_WORDS, ORDER_WORDS = 8, 8, 4
 local MOST_STEPS = 2000 -- a look that takes more is stopped
 local MOST_FAILS = 3    -- failed looks in a row, then the program is switched off
@@ -169,7 +170,7 @@ local function chain(c, now)
 	if not c.nextScan then c.nextScan = now end
 	if now >= c.nextScan then
 		c.waiting = { at = now, ship = M.ship.readings(), tracks = M.ship.tracks(c.tracks) } -- an older look that still waits is lost
-		c.nextScan = math.max(c.nextScan + parts.radar_s, now)
+		c.nextScan = math.max(c.nextScan + radarSeconds(), now)
 	end
 	if c.waiting and c.portFree <= now and not c.arrived then
 		local s = c.waiting; c.waiting = nil
@@ -217,7 +218,7 @@ function M.hit() if C then C.firstHit = C.firstHit or Game.time end end
 -- What the window shows: the delay of each part, their sum and the slowest one
 function M.delays(c)
 	c = c or C
-	local list = { { 'radar', M.parts.radar_s }, { 'port in', c.most.read }, { 'CPU', c.most.think }, { 'port out', c.most.send } }
+	local list = { { 'radar', radarSeconds() }, { 'port in', c.most.read }, { 'CPU', c.most.think }, { 'port out', c.most.send } }
 	local sum, slowest = 0, list[1]
 	for _, part in ipairs(list) do
 		sum = sum + part[2]
@@ -261,7 +262,7 @@ end
 
 local function reaction(steps, ships)
 	local p = M.parts
-	return round(p.radar_s + (OWN_WORDS + TRACK_WORDS * ships) / p.port_in + steps / p.cpu + ORDER_WORDS / p.port_out, 1)
+	return round(radarSeconds() + (OWN_WORDS + TRACK_WORDS * ships) / p.port_in + steps / p.cpu + ORDER_WORDS / p.port_out, 1)
 end
 
 local function orderText(o) return o.name .. (o.value ~= '' and ' ' .. o.value or '') .. (o.why ~= '' and ': ' .. o.why or '') end
@@ -324,7 +325,7 @@ function M.show(withText)
 	return { flies_the_ship = M.isOn(), program = { name = chosen.name, about = chosen.about, by = chosen.by or 'comes with the ship',
 			text = withText and (chosen.text or ShipComputer.Read(chosen.id)) or nil },
 		loading = coming and coming.program.name or nil,
-		computer = { memory_bytes = p.memory, steps_in_a_second = p.cpu, most_steps_in_one_look = MOST_STEPS, a_look_each_s = p.radar_s, words_in_a_second = p.port_in,
+		computer = { memory_bytes = p.memory, steps_in_a_second = p.cpu, most_steps_in_one_look = MOST_STEPS, a_look_each_s = radarSeconds(), words_in_a_second = p.port_in,
 			words_out_a_second = p.port_out, words = 'own ship 8, each track 8, an order 4', load_s_per_kb = LOAD_S_PER_KB },
 		works = 'only in combat practice yet' }
 end

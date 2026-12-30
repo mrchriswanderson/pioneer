@@ -47,6 +47,7 @@ public:
 	typedef std::list<RadarContact> ContactList;
 
 	static Color IFFColor(IFF);
+	static bool PlayerKnows(const Body *body); // FORK: cs44 -- CustomCodeDoc/change-sets/cs44-sensor-parts.md
 	static bool ContactDistanceSort(const RadarContact &a, const RadarContact &b);
 
 	Sensors(Ship *owner);

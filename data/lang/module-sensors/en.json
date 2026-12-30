@@ -1,0 +1,42 @@
+{
+  "FAST_RADAR": {
+    "description": "Name of a radar",
+    "message": "Fast Radar"
+  },
+  "FAST_RADAR_DESCRIPTION": {
+    "description": "What the fast radar does",
+    "message": "Sees ships up to 100 km away and looks twice a second. The ship computer reacts sooner with it. One socket for a module."
+  },
+  "COMBAT_RADAR": {
+    "description": "Name of a radar",
+    "message": "Combat Radar"
+  },
+  "COMBAT_RADAR_DESCRIPTION": {
+    "description": "What the combat radar does",
+    "message": "Sees ships up to 100 km away and looks four times a second. The ship computer reacts much sooner with it. One socket for a module."
+  },
+  "AMPLIFIER": {
+    "description": "Name of a module that goes into a radar",
+    "message": "Radar Amplifier"
+  },
+  "AMPLIFIER_DESCRIPTION": {
+    "description": "What the amplifier does",
+    "message": "Goes into the socket of a radar. The radar then sees 1.4 times as far: 140 km, not 100 km."
+  },
+  "SOCKET": {
+    "description": "Name of the place inside a radar where a module fits",
+    "message": "Radar socket"
+  },
+  "NO_TRANSPONDER": {
+    "description": "Added to the name of a ship on the radar screen that does not tell by radio who it is",
+    "message": "no transponder"
+  },
+  "RADAR_REACH": {
+    "description": "Beside the radar screen: how far the ship's own radar sees",
+    "message": "Radar {distance}"
+  },
+  "RADAR_REACH_ABOUT": {
+    "description": "Explains the text above",
+    "message": "Your radar sees every ship up to this distance: the ring on the screen. Farther away you see only ships that say by radio where they are. Pirates do not."
+  }
+}

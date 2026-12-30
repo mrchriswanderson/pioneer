@@ -880,6 +880,7 @@ void PlayerShipController::SelectTarget()
 	for (auto it = bodyDistList.begin(); it != bodyDistList.end(); ++it) {
 
 		if (it->body->GetType() == ObjectType::PROJECTILE) continue;
+		if (!Sensors::PlayerKnows(it->body)) continue; // FORK: cs44 -- CustomCodeDoc/change-sets/cs44-sensor-parts.md
 		if ((it->body->GetType() == ObjectType::SHIP || it->body->GetType() == ObjectType::CARGOBODY
 			|| it->body->GetType() == ObjectType::HYPERSPACECLOUD)
 			&& it->dist > ship_detect_dist)

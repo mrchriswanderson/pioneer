@@ -3,7 +3,7 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/verify-fork.sh
-# Version: 1.27.0
+# Version: 1.28.0
 # Changed: 2026-12-29 06:40:00 PM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
@@ -221,6 +221,10 @@ check_guards() {
   g "cs28 the game's scripts can reach the ship computer" 1 'LuaShipComputer::Register(); // FORK: cs28' src/Pi.cpp
   g "cs28 a program sees only our list of words" 1 'lua_rawseti(l, LUA_REGISTRYINDEX, LUA_RIDX_GLOBALS);' src/shipcomputer/ProgramRoom.cpp
   g "cs28 the computer works only in combat practice" 1 "if not Practice.active then return 'it works only in combat practice yet' end" data/modules/AIBridge/AIBridge.lua
+  g "cs44 the radar screen and the marks leave out hidden ships" 2 "Sensors::PlayerKnows" src/lua/LuaPiGui.cpp
+  g "cs44 the map leaves out hidden ships" 1 "Sensors::PlayerKnows" src/SystemView.cpp
+  g "cs44 a hidden ship cannot be chosen" 1 "Sensors::PlayerKnows" src/ship/PlayerShipController.cpp
+  g "cs44 the radar screen shows its range" 1 "ls.RADAR_REACH," data/pigui/modules/radar.lua
   g "cs43 a program is checked before it may fly" 1 "	if not out.passed then" data/modules/ShipComputer/ShipComputer.lua
   g "cs43 the copilot has the tool" 1 'registerTool("pioneer_computer"' copilot/src/server.ts
   g "cs38 scripts can ask for the ship" 1 '"FindPlayerShip", l_systemview_find_player_ship' src/lua/LuaSystemView.cpp
@@ -298,4 +302,5 @@ echo "Total: $FAILS FAIL, $WARNS WARN"
 # 2026-12-29 - 1.25.0: Guards for cs42.
 # 2026-12-29 - 1.26.0: Guards for cs28.
 # 2026-12-29 - 1.27.0: Guards for cs43.
+# 2026-12-29 - 1.28.0: Guards for cs44.
 #-------------------------------------------------------------------------------------/

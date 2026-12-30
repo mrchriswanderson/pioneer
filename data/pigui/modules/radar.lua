@@ -9,6 +9,8 @@ local Lang = require 'Lang'
 local lui = Lang.GetResource("ui-core");
 
 local ui = require 'pigui'
+local Tracks = require 'modules.Sensors.Tracks' -- FORK: cs44 -- CustomCodeDoc/change-sets/cs44-sensor-parts.md
+local ls = Lang.GetResource("module-sensors") -- FORK: cs44
 
 local player = nil
 local pionillium = ui.fonts.pionillium
@@ -222,7 +224,7 @@ radar2d.draw = function(self, center)
 			end
 			local mouse_position = ui.getMousePos()
 			if (mouse_position - position):length() < 4 then
-				table.insert(tooltip, v.label)
+				table.insert(tooltip, Tracks.label(v.body, v.label)) -- FORK: cs44
 				table.insert(mouseTargets, v)
 			end
 		end
@@ -244,7 +246,7 @@ local function drawTarget(target, scale, center, color)
 	ui.addRectFilled(blobPos - blobHalfSize, blobPos + blobHalfSize, color, 0, ui.RoundCornersNone)
 	local mouse_position = ui.getMousePos()
 	if (mouse_position - blobPos):length() < 4 then
-		table.insert(tooltip, target.label)
+		table.insert(tooltip, Tracks.label(target.body, target.label)) -- FORK: cs44
 	end
 	return tooltip
 end
@@ -321,6 +323,18 @@ radar3d.draw = function(self, center)
 	}, function()
 		radar:Draw()
 	end)
+
+	-- FORK: cs44: the ring shows how far our own radar sees, while it is smaller than the screen
+	local reach = Tracks.radar()
+	if reach and reach.range < radar.zoom then
+		local from
+		for i = 0, 64 do
+			local a = i / 64 * 2 * math.pi
+			local to = center + Vector2(math.cos(a) * reach.range * scale.x, math.sin(a) * reach.range * scale.y)
+			if from then ui.addLine(from, to, colors.frame:opacity(0.6), 1.5) end
+			from = to
+		end
+	end
 
 	-- Display landing navaid
 	if navTarget and navTarget:IsStation() and navTarget:GetAssignedBayNumber(Game.player) >= 0 then
@@ -539,6 +553,12 @@ local function displayRadar()
 		local distance = ui.Format.Distance(instrument:getZoom())
 		local textpos = ui.getWindowPos() + Vector2(window_width, window_height)
 		ui.addStyledText(textpos, ui.anchor.right, ui.anchor.bottom, distance, colors.frame, pionillium.small, lui.HUD_RADAR_DISTANCE, colors.lightBlackBackground)
+		-- FORK: cs44
+		local reach = Tracks.radar()
+		if reach then
+			ui.addStyledText(textpos - Vector2(0, pionillium.small.size * 1.4), ui.anchor.right, ui.anchor.bottom, string.interp(ls.RADAR_REACH, { distance = ui.Format.Distance(reach.range) }),
+				colors.frame, pionillium.small, ls.RADAR_REACH_ABOUT, colors.lightBlackBackground)
+		end
 
 	end) -- radar window
 
