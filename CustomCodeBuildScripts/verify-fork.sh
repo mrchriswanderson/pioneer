@@ -3,8 +3,8 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/verify-fork.sh
-# Version: 1.33.0
-# Changed: 2026-12-30 10:40:00 AM PST
+# Version: 1.36.0
+# Changed: 2026-12-30 11:45:00 AM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   Is this fork still in order? Run it before every hand-off and during every upstream merge.
@@ -227,12 +227,22 @@ check_guards() {
   g "cs38 the system map has the button and the rings" 4 'FORK: cs38' data/pigui/modules/system-view-ui.lua
   g "cs38 the galaxy map has the button" 1 "^			FindMyShip.button()" data/pigui/views/map-sector-view.lua
   g "cs53 the autopilot knows that a moon falls too" 1 'BrakingAccel(maxdecel, reldir, shipfall, targfall)' src/ShipAICmd.cpp
-  g "cs53 markers in ShipAICmd.cpp" 6 'FORK: cs53' src/ShipAICmd.cpp
+  g "cs53 markers in ShipAICmd.cpp" 5 'FORK: cs53' src/ShipAICmd.cpp
   g "cs53 the autopilot slows time down" 1 'SlowDownForAutopilot(newTimeAccel);' src/Game.cpp
   g "cs53 scripts can ask why, and overrule it" 2 '}, // FORK: cs53' src/lua/LuaGame.cpp
   g "cs47 the police forget a target that is gone" 2 "dropGoneTarget() -- FORK: cs47" data/modules/PolicePatrol/PolicePatrol.lua
   g "cs54 the map forgets a cloud that is gone" 1 'if (IsBodyGone(\*m_map->GetSelectedObject(), true))' src/SystemView.cpp
   g "cs54 the panel and the menu look first" 2 'FORK: cs54' data/pigui/modules/system-view-ui.lua
+  g "cs57 the autopilot tells where it goes" 1 '"GetAIDestination", l_ship_get_ai_destination' src/lua/LuaShip.cpp
+  g "cs57 each command has its destination" 4 'GetDestination() const override' src/ShipAICmd.h
+  g "cs57 the flight screen draws it" 4 'FORK: cs57' data/pigui/modules/flight-ui/indicators.lua
+  g "cs57 both maps draw it" 5 'FORK: cs57' data/pigui/modules/system-view-ui.lua
+  g "cs57 the copilot says that it flies" 5 '-- cs57' data/modules/AIBridge/AIBridge.lua
+  g "cs56 the speed stands beside the date" 1 'ui.textShadowed(speed)' data/pigui/modules/time-window.lua
+  g "cs56 the button of the current speed" 1 'runningButton(name, who.color), button_size' data/pigui/modules/time-window.lua
+  g "cs56 the distances that time-info.lua repeats" 5 'dist < 1000.0\|dist < std::min(rad + 0.0001 \* AU, rad \* 1.1)\|dist < std::min(rad + 0.001 \* AU, rad \* 2.5)\|dist < std::min(rad + 0.01 \* AU, rad \* 5.0)\|dist < std::min(rad + 0.1 \* AU, rad \* 500.0)' src/Game.cpp
+  g "cs56 the copilot says that it set the speed" 3 "TimeInfo.set('ai')" data/modules/AIBridge/AIBridge.lua
+  g "cs56 the pulse can be switched off" 1 'Engine.SettingsSetInt("SteadyTimeButton"' data/pigui/modules/settings-window.lua
   g "cs42 the bar at the top has the button" 1 "if FindMyShip.barButton()" data/pigui/modules/fx-window.lua
   g "cs42 the bar has room for it" 1 "IsDocked() and 7 or 6" data/pigui/modules/fx-window.lua
   g "cs38 the key has a name" 1 '"BIND_MAP_FIND_MY_SHIP"' data/lang/input-core/en.json
@@ -305,4 +315,7 @@ echo "Total: $FAILS FAIL, $WARNS WARN"
 # 2026-12-30 - 1.29.0: Guard for the escape pod's thruster place.
 # 2026-12-30 - 1.32.0: Guards for cs54.
 # 2026-12-30 - 1.33.0: Guards for cs53.
+# 2026-12-30 - 1.34.0: Guards for cs56.
+# 2026-12-30 - 1.35.0: Guards for cs57.
+# 2026-12-30 - 1.36.0: cs53 and cs57 together.
 #-------------------------------------------------------------------------------------/

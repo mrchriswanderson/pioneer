@@ -394,7 +394,10 @@ void Game::SlowDownForAutopilot(TimeAccel &accel)
 	SlowedFor why;
 	double seconds = INFINITY;
 	bool ignoredIsNear = false;
-	const Body *goal = m_player->GetAICommand() ? m_player->GetAICommand()->GetGoal() : nullptr;
+	// The body of an orbit is no goal: the ship stays near it, and time would never get faster again
+	const AICommand *command = m_player->GetAICommand();
+	const bool arrives = command && (command->GetType() == AICommand::CMD_FLYTO || command->GetType() == AICommand::CMD_DOCK);
+	const Body *goal = arrives ? command->GetDestination() : nullptr; // cs57
 	const vector3d toGoal = goal ? goal->GetPositionRelTo(m_player->GetFrame()) - m_player->GetPosition() : vector3d(0.0);
 	const double thrust = m_player->GetPropulsion()->GetAccelFwd();
 	for (const Body *b : m_space->GetBodies()) {

@@ -53,6 +53,7 @@ The time left is counted in seconds of game time, for a ship that brakes evenly:
 - **A ship that hardly moves counts too.** At 10,000x it gains about 2 km/s in one step of the physics, so beside a station it would be there at once. The time left is therefore the fewest seconds in
   which the ship can speed up and stop again. A body also counts when it is between the ship and its goal, even before the ship flies that way. This is one way to get the crash into station rings
   at 10,000x that the original project has as issue 6169. That crash was not repeated here.
+- **The goal comes from `AICommand::GetDestination`,** which also feeds the marker of [cs57](cs57-destination.md). A port on the ground is a goal too. The body of an orbit is not: the ship stays near it, and time would never get faster again.
 - **What it does not do:** the autopilot does not steer around a station that is not its goal. Slow time gives the AI and the player the chance to act, no more. And with Ctrl, or when the AI overrules it
   for that body, nothing slows time for it.
 - **The numbers are in one place,** `SECONDS_FOR` in `src/AutopilotArrival.h`. Chris agreed to these five steps on 2026-12-30, after the first, longer limits kept time at 1x for too long.

@@ -21,6 +21,8 @@ local SpaceStation = require 'SpaceStation'
 local PlayerState = require 'PlayerState'
 local ShipDef = require 'ShipDef'
 local ui = require 'pigui'
+local TimeInfo = require 'pigui.modules.time-info' -- cs56
+local Destination = require 'pigui.modules.destination' -- cs57
 local Practice = require 'modules.AIBridge.Practice'
 local Scan = require 'modules.AIBridge.Scan'
 local Memory = require 'modules.AIBridge.Memory' -- cs19
@@ -81,6 +83,8 @@ end
 local S
 local client, lastCall   -- the AI that is connected, and the real time of its last call
 local waits = {}         -- the calls of 'wait' that are still open
+
+Destination.aiProgram = function() return S and S.program end -- cs57
 
 local function newState()
 	return {
@@ -1134,7 +1138,7 @@ local function updateJump(p)
 	if P:GetWheelState() == 1 then P:ToggleWheelState() end
 	if p.state == 'leaving' then
 		p.state = 'getting away'
-		if p.accel then Game.SetTimeAcceleration(p.accel) end
+		if p.accel then Game.SetTimeAcceleration(p.accel) TimeInfo.set('ai') end -- cs56
 	end
 	if P:GetWheelState() ~= 0 then return end -- with the landing gear down the game breaks the jump off
 	if not Stars.farEnough() then
@@ -1191,6 +1195,7 @@ local function watch()
 		closing > 0 and 'coming nearer' or 'moving away', math.abs(round(closing)))
 	if accel ~= '1x' then
 		Game.SetTimeAcceleration('1x')
+		TimeInfo.set('game', 'because an unknown ship is near') -- cs56
 		if S.program then S.program.accel = nil end
 		S.slowed = { accel = accel, waited = 0, program = S.program }
 		text = text .. string.format('. Time went from %s down to 1x. Scan the ship with pioneer_scan and tell the player in one sentence what you think. If it looks harmless, %s', accel,
@@ -1245,7 +1250,7 @@ local function updateProgram()
 		if flight ~= 'FLYING' then return end
 		if P:GetWheelState() == 1 then P:ToggleWheelState() end
 		p.state = 'flying'
-		if p.accel then Game.SetTimeAcceleration(p.accel) end
+		if p.accel then Game.SetTimeAcceleration(p.accel) TimeInfo.set('ai') end -- cs56
 		return
 	end
 	if p.action == 'mine' then -- cs32
@@ -1808,6 +1813,7 @@ local commands = {
 		mayFly()
 		local b = findBody(a.target)
 		Game.player:SetNavTarget(b)
+		Destination.setByAI(b) -- cs57
 		return { nav_target = brief(b), distance_km = km(Game.player:DistanceTo(b)) }
 	end },
 
@@ -1845,6 +1851,7 @@ local commands = {
 		local label = ({ fly_to = 'Flight to ', dock = 'Docking at ', orbit = 'Orbit around ', mine = 'Mining on ' })[a.action] .. info.name
 		local p = { action = a.action, orbit = orbit, target = b, targetInfo = info, label = label, state = 'leaving', tons = a.tons }
 		P:SetNavTarget(b)
+		Destination.setByAI(b) -- cs57
 		-- The autopilot comes before the undocking. Without a running program the game takes the pilot for a human,
 		-- and leaves the ship inside the station for them to fly out.
 		startAutopilot(p)
@@ -1897,6 +1904,7 @@ local function handle(req)
 	end
 	local ok, r = pcall(c.run, args)
 	if not ok then return nil, tostring(r) end
+	if req.method == 'time' or args.sleep then TimeInfo.set('ai') end -- cs56
 	return r
 end
 
@@ -2264,6 +2272,7 @@ end)
 
 Event.Register('onGameStart', function()
 	S = newState()
+	Destination.setByAI(nil) -- cs57
 	waits = {}
 	local kept = Practice.carried()
 	if kept then S.allowed, S.orders = kept.allowed, kept.orders end

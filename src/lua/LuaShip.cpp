@@ -1463,6 +1463,19 @@ static int l_ship_get_current_ai_command(lua_State *l)
 	}
 }
 
+// FORK: cs57 -- CustomCodeDoc/change-sets/cs57-destination.md
+// The body that the autopilot flies to, or nil. It can differ from the navigation target, which the player may change during a flight
+static int l_ship_get_ai_destination(lua_State *l)
+{
+	const AICommand *cmd = LuaObject<Ship>::CheckFromLua(1)->GetAICommand();
+	Body *body = cmd ? cmd->GetDestination() : nullptr;
+	if (body)
+		LuaObject<Body>::PushToLua(body);
+	else
+		lua_pushnil(l);
+	return 1;
+}
+
 /*
  * Method: CancelAI
  *
@@ -1590,6 +1603,7 @@ void LuaObject<Ship>::RegisterClass()
 		{ "GetFlightControlState", l_ship_get_flight_control_state },
 		{ "SetFlightControlState", l_ship_set_flight_control_state },
 		{ "GetCurrentAICommand", l_ship_get_current_ai_command },
+		{ "GetAIDestination", l_ship_get_ai_destination }, // FORK: cs57
 
 		{ 0, 0 }
 	};
