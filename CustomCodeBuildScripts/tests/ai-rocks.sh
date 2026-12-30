@@ -96,6 +96,7 @@ LUA
 cd "$ROOT"
 DYLD_INSERT_LIBRARIES="$HOME/boxes.dylib" "$GAME" -sa=0,0,0,0,16 HiddenWindow=1 ScrWidth=800 ScrHeight=600 DetailPlanets=0 DetailCities=0 DisableSound=1 HeadtrackingPort=0 EnableJoystick=0 VSync=0 > "$LOG" 2>&1 &
 game=$!
+trap 'kill -KILL "$game" 2>/dev/null || true' EXIT # also when a line of this script fails
 
 # Function fail - Show the end of the game's log and the reason, and stop the game
 fail() {
