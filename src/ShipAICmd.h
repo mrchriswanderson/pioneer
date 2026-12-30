@@ -66,6 +66,9 @@ public:
 	// FORK: cs57 -- CustomCodeDoc/change-sets/cs57-destination.md
 	// Where it flies to, for the screen and for the time warp (cs53). nullptr when it goes to no place, such as in a fight
 	virtual Body *GetDestination() const { return nullptr; }
+	// FORK: cs59 -- CustomCodeDoc/change-sets/cs59-arrival-time.md
+	// Seconds of game time until it is there. NAN when nobody can say, such as on the way around a planet
+	virtual double GetSecondsToArrival() const { return NAN; }
 
 protected:
 	DynamicBody *m_dBody;
@@ -83,6 +86,7 @@ public:
 	virtual bool TimeStepUpdate();
 	AICmdDock(DynamicBody *dBody, SpaceStation *target);
 	Body *GetDestination() const override; // FORK: cs57
+	double GetSecondsToArrival() const override; // FORK: cs59
 
 	virtual void GetStatusText(char *str);
 	virtual void SaveToJson(Json &jsonObj);
@@ -127,6 +131,7 @@ public:
 	AICmdFlyTo(DynamicBody *dBody, FrameId targframeId, const vector3d &posoff, double endvel, bool tangent);
 	AICmdFlyTo(DynamicBody *dBody, Body *target);
 	Body *GetDestination() const override; // FORK: cs57
+	double GetSecondsToArrival() const override; // FORK: cs59
 
 	virtual void GetStatusText(char *str);
 	virtual void SaveToJson(Json &jsonObj);
@@ -166,6 +171,7 @@ public:
 		// check against obstructor?
 	}
 	Body *GetDestination() const override { return m_obstructor; } // FORK: cs57
+	double GetSecondsToArrival() const override { return m_child ? m_child->GetSecondsToArrival() : NAN; } // FORK: cs59, until it is in the orbit
 	void SetTargPos(const vector3d &targpos)
 	{
 		m_targpos = targpos;

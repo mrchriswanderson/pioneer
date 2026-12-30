@@ -1075,6 +1075,32 @@ Body *AICmdFlyTo::GetDestination() const
 	return frame->GetBody();
 }
 
+// FORK: cs59 -- CustomCodeDoc/change-sets/cs59-arrival-time.md
+// Until it is beside the station. How long the last part takes depends on the port
+double AICmdDock::GetSecondsToArrival() const
+{
+	return m_child && m_state < eDockFlyToStart ? m_child->GetSecondsToArrival() : NAN;
+}
+
+// The same places and speeds as in TimeStepUpdate
+double AICmdFlyTo::GetSecondsToArrival() const
+{
+	if (m_child || (!m_target && !m_targframeId.valid())) return NAN; // with a child it flies around something
+	if (!m_dBody->IsType(ObjectType::SHIP) || static_cast<const Ship *>(m_dBody)->GetFlightState() != Ship::FLYING) return NAN;
+	const FrameId here = m_dBody->GetFrame();
+	const vector3d way = (m_target ? m_target->GetPositionRelTo(here) : GetPosInFrame(here, m_targframeId, m_posoff)) - m_dBody->GetPosition();
+	const vector3d targvel = m_target ? m_target->GetVelocityRelTo(here) : GetVelInFrame(here, m_targframeId, m_posoff);
+	const vector3d dir = way.NormalizedSafe();
+	const double closing = (m_dBody->GetVelocity() - targvel).Dot(dir);
+	const vector3d shipfall = -m_dBody->GetPosition().Normalized() * GetGravityAtPos(here, m_dBody->GetPosition());
+	const vector3d targfall = GetTargetFall(here, m_target ? m_target->GetFrame() : m_targframeId, m_dBody->GetPosition() + way);
+	const double thrust = m_prop->GetAccelFwd();
+	// it stops speeding up at 0.9 times the speed for which it still has fuel, and that gets less on the way
+	const double topSpeed = 0.9 * (m_prop->GetSpeedReachedWithFuel() + std::max(closing, 0.0)) / 1.9;
+	return AutopilotArrival::SecondsToArrive(std::max(way.Length() - (m_target ? m_dist : 0.0), 0.0), closing, thrust,
+		AutopilotArrival::BrakingAccel(thrust, dir, shipfall, targfall), m_endvel, topSpeed, m_prop->GetTurnTime(M_PI));
+}
+
 // Specified pos, endvel should be > 0
 AICmdFlyTo::AICmdFlyTo(DynamicBody *dBody, FrameId targframe, const vector3d &posoff, double endvel, bool tangent) :
 	AICommand(dBody, CMD_FLYTO),

@@ -43,6 +43,27 @@ namespace AutopilotArrival {
 		return (2.0 * sqrt(accel * distance + 0.5 * closing * closing) - closing) / accel;
 	}
 
+	// FORK: cs59 -- CustomCodeDoc/change-sets/cs59-arrival-time.md
+	// How long the autopilot really needs, for the screen. It aims at 0.9 times the highest speed at which it could still stop
+	// (calc_ivel in Propulsion.cpp), so it brakes with 0.9 * 0.9 of what the ship can do.
+	static constexpr double BRAKING_PART = 0.81;
+	// 'thrust' and 'braking' are in m/s2, 'closing' is the speed towards the goal, 'endSpeed' the speed it arrives with, 'topSpeed'
+	// where it stops speeding up to save fuel. 'turnTime' is lost once, when it turns around to brake
+	inline double SecondsToArrive(double distance, double closing, double thrust, double braking, double endSpeed, double topSpeed, double turnTime)
+	{
+		const double brake = BRAKING_PART * braking;
+		if (thrust <= 0.0 || brake <= 0.0) return NAN;
+		const double peak = sqrt(std::max(0.0, (2.0 * distance + closing * closing / thrust + endSpeed * endSpeed / brake) / (1.0 / thrust + 1.0 / brake)));
+		if (closing > 0.0 && closing >= peak) return 2.0 * distance / (closing + endSpeed); // it brakes already
+		if (topSpeed >= peak || topSpeed <= std::max(closing, endSpeed)) {
+			if (topSpeed >= peak) return (peak - closing) / thrust + (peak - endSpeed) / brake + turnTime;
+			topSpeed = std::max(closing, endSpeed); // no fuel to speed up: it coasts
+			if (topSpeed <= 0.0) return NAN;
+		}
+		const double speedingUp = (topSpeed * topSpeed - closing * closing) / (2.0 * thrust), slowingDown = (topSpeed * topSpeed - endSpeed * endSpeed) / (2.0 * brake);
+		return (topSpeed - closing) / thrust + (topSpeed - endSpeed) / brake + (distance - speedingUp - slowingDown) / topSpeed + turnTime;
+	}
+
 	// Is the body on the way in this direction? The way is wide, because the ship can still turn
 	inline bool OnTheWay(const vector3d &toBody, const vector3d &way, double radius)
 	{

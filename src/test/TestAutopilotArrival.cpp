@@ -77,3 +77,40 @@ TEST_CASE("Autopilot arrival: time")
 		CHECK(FastestLevel(29, 4) == 0);
 	}
 }
+
+// FORK: cs59 -- CustomCodeDoc/change-sets/cs59-arrival-time.md
+TEST_CASE("Autopilot arrival: the time on the screen")
+{
+	const double none = INFINITY; // enough fuel
+	// Fly it in small steps, as the autopilot does: speed up to 0.9 times the highest speed at which it can still stop
+	auto fly = [](double distance, double speed, double thrust, double braking, double top) {
+		double seconds = 0.0;
+		while (distance > 1.0 && seconds < 1e7) {
+			const double want = std::min(0.9 * sqrt(2.0 * braking * distance), std::max(top, speed));
+			speed += std::min(std::max(want - speed, -thrust * 0.01), thrust * 0.01);
+			distance -= speed * 0.01;
+			seconds += 0.01;
+		}
+		return seconds;
+	};
+	SUBCASE("it is the time of the flight, from a stand, while it flies away, on the way, and while it brakes")
+	{
+		CHECK(SecondsToArrive(1e6, 0, 20, 20, 0, none, 0) == doctest::Approx(fly(1e6, 0, 20, 20, none)).epsilon(0.01));
+		CHECK(SecondsToArrive(1e6, -2000, 20, 20, 0, none, 0) == doctest::Approx(fly(1e6, -2000, 20, 20, none)).epsilon(0.01));
+		CHECK(SecondsToArrive(1e6, 2000, 20, 16, 0, none, 0) == doctest::Approx(fly(1e6, 2000, 20, 16, none)).epsilon(0.01));
+		const double braking = 0.9 * sqrt(2.0 * 20 * 1e6);
+		CHECK(SecondsToArrive(1e6, braking, 20, 20, 0, none, 9) == doctest::Approx(fly(1e6, braking, 20, 20, none)).epsilon(0.01));
+	}
+	SUBCASE("a ship that saves fuel coasts")
+	{
+		CHECK(SecondsToArrive(1e7, 0, 20, 20, 0, 5000, 0) == doctest::Approx(fly(1e7, 0, 20, 20, 5000)).epsilon(0.01));
+		CHECK(SecondsToArrive(1e7, 5000, 20, 20, 0, 3000, 0) == doctest::Approx(fly(1e7, 5000, 20, 20, 5000)).epsilon(0.01));
+		CHECK(std::isnan(SecondsToArrive(1e7, 0, 20, 20, 0, 0, 0)));
+	}
+	SUBCASE("it always takes longer than the shortest possible time, and a turn takes time")
+	{
+		CHECK(SecondsToArrive(1e6, 500, 20, 20, 0, none, 0) > SecondsToStop(1e6, 500, 20));
+		CHECK(SecondsToArrive(1e6, 500, 20, 20, 0, none, 12) == doctest::Approx(SecondsToArrive(1e6, 500, 20, 20, 0, none, 0) + 12.0));
+		CHECK(std::isnan(SecondsToArrive(1e6, 500, 20, 0, 0, none, 0)));
+	}
+}

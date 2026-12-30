@@ -45,10 +45,20 @@ function Destination.distance(body)
 	return ui.Format.Distance(math.max(Game.player:GetAltitudeRelTo(body), 0))
 end
 
+-- FORK: cs59 -- CustomCodeDoc/change-sets/cs59-arrival-time.md
+-- When the ship is there, in game time. Empty when nobody can say: around a planet, and beside the station while it docks
+function Destination.arrival(body)
+	local player = Game.player
+	local seconds = player:GetAIDestination() == body and player:GetSecondsToArrival()
+	if not seconds then return '' end
+	if seconds < 60 then return ', there in less than a minute' end
+	return ', there in about ' .. ui.Format.Duration(math.floor(seconds / 60 + 0.5) * 60, 2)
+end
+
 -- What stands at a body: one line, its color. Nil when the ship does not go there and it is no target
 function Destination.describe(body)
 	local to, who = Destination.flight()
-	if body == to then return string.format('%s to %s, %s', who.name, body.label, Destination.distance(body)), who.color end
+	if body == to then return string.format('%s to %s, %s%s', who.name, body.label, Destination.distance(body), Destination.arrival(body)), who.color end
 	if body ~= Game.player:GetNavTarget() then return end
 	local whose = ai_target == body and "AI copilot's target" or 'Your target'
 	return string.format('%s: %s, %s', whose, body.label, Destination.distance(body)), Destination.targetColor(body)

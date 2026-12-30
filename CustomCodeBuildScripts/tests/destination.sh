@@ -39,7 +39,7 @@ local drawn, twice = {}, {} -- in this picture; and what one picture had two tim
 local real = { text = ui.addStyledText, icon = ui.addIcon, button = ui.button }
 ui.addStyledText = function(pos, h, v, text, color, ...)
 	if tostring(text):find(' to .+, ') or tostring(text):find('target: ') then
-		lines[text:gsub(', [^,]*$', '')] = color
+		lines[text:gsub(', .*$', '')] = color
 		local key = text .. tostring(color)
 		if drawn[key] then twice[text] = true end
 		drawn[key] = true
