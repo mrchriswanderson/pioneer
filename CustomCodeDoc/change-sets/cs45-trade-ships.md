@@ -58,7 +58,13 @@ After a trade the ship market on the player's screen is read anew. Otherwise it 
 
 `CustomCodeBuildScripts/tests/ship-parts.sh`, with stand-ins for the station and the money. With eight mistakes put into `Ships.lua` on purpose, it failed each time.
 
-@@LIVE@@
+**In the game,** on 2026-12-29: the packed app in a hidden window at Cydonia, with the orders sent through the copilot's own server.
+
+- All 22 types of ship on sale: the price is that of the real market, and the AI's trade leaves the same ship, parts, mass and money as the player's own click on "Buy Ship".
+- A No changed nothing. A cheaper ship brought money.
+- The cargo came along. Too small a crew space and a passenger on board stopped the trade.
+- With the ship market open, the player could buy the old ship back right after it. A trade with the cockpit on the screen worked too.
+- In full autonomy the AI bought a Mola Mola, an autopilot and fuel for the hyperdrive, and launched. A save and a load kept the ship.
 
 **Not tested:** a real AI, the look of the screen, and most of the checks for missions in a real game.
 
