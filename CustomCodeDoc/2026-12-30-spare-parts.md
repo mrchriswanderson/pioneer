@@ -2,7 +2,7 @@
 name: 2026-12-30-spare-parts
 description: A draft design for ship parts that you carry in the hold as spares and fit later, at a yard or by the crew (B-312) -- how much hold real parts take, the tech levels for fitting and repairing, what the crew can do, what the code allows, and the steps. Read it before any work on spares, on who can fit or repair a part, or on parts as cargo.
 metadata:
-  status: draft, partly decided -- Chris wants parts in the hold, fitting by skill or at a yard, space by the size of the part, and a tech level for install and repair (2026-12-30); the rest is Claude's proposal, and nothing is built
+  status: draft, partly decided, step 1 is built on a branch -- Chris wants parts in the hold, fitting by skill or at a yard, space by the size of the part, and a tech level for install and repair (2026-12-30); the rest is Claude's proposal
   owner: Chris
   written: 2026-12-30
 ---
@@ -22,7 +22,7 @@ metadata:
 | **Can one tech level serve for everything?** | The number that parts have today is the base. Repairing needs one level less, fitting three less (sec. 2) |
 | **Who can fit a part?** | Any yard with the level. The crew too, for light parts, when an engineer is good enough (sec. 3) |
 | **Can I earn money with parts?** | No. A part costs the same at every station today, and sells for 80% (sec. 4) |
-| **When?** | Carrying and yards in r4, the crew in r5, damaged parts in r7 (sec. 7) |
+| **When?** | Storing and yards in r4, the rest in four steps (sec. 7) |
 
 ## 1. The space in the hold
 
@@ -118,7 +118,7 @@ spare like the others here.
 | Case | What happens |
 | --- | --- |
 | **Its state** | Each spare is one object of its own, not a count: a used drive keeps its fuel, and later its damage. The game can save such objects already |
-| **Price** | Bought at 100%, sold at 80%, at each station with a level for selling it. **Carrying parts to earn money does not work today:** the game can give each station its own prices for parts (`SetEquipmentPrice`), but nothing ever does. Prices that differ would be an idea of their own |
+| **Price** | Bought at 100%, sold at 80% at every station, as today. **Carrying parts to earn money does not work today:** the game can give each station its own prices for parts (`SetEquipmentPrice`), but nothing ever does. Prices that differ would be an idea of their own |
 | **From the shop** | "Buy into the hold", when there is room. This also works for a part that does not fit the ship |
 | **Trade-in of the ship** | Spares move along like cargo, for free. A part that cannot move to the new ship can go to the hold (cs64) |
 | **Throwing it out** | At first only at a station. In space a part cannot be picked up again: the scoop takes trade goods only (`Ship:OnScoopCargo`) |
@@ -143,18 +143,28 @@ spare like the others here.
 - **Before a jump to a system without a station** it says what would leave the ship stranded, once, with price and space: "We have no spare hyperdrive. Class 1 costs $1,700 and takes 3 of our 16 units."
 - It does not suggest a spare that nobody on board can fit, unless a yard is on the way.
 
-## 7. Steps
+## 7. The plan: four steps
 
-| Step | What | Release (Proposed) | Size |
+**Decided (Chris, 2026-12-30):** equipping, storing, replacing and repairing come before the crew, the trading network and life support. The releases are proposals.
+
+| Step | What | Release | Size |
 | --- | --- | --- | --- |
-| **1** | Spares in the hold; into it and out of it at a yard, with the fitting level. The screen and the AI | **r4, right after cs64,** which has the same rules for what fits | Medium. By reading, scripts only |
-| **2** | The crew fits light parts | r5 | Medium |
-| **3** | Parts that float, are scooped and stolen | r5, with B-174 | Medium, and probably C++ |
-| **4** | Damaged parts, and repair with the repair level | r7, with B-290 | Large |
+| **1. Store** | Buy a part into the hold, take one out into the hold, sell it from there: [cs65](change-sets/cs65-parts-in-the-hold.md) | r4 | Built, not tried in the game yet |
+| **2. Equip and replace at a yard** | Fit a part from the hold, swap it with the one in its place and keep the old one, with the fitting level of sec. 2. Then the trade-in of [cs64](change-sets/cs64-keep-parts.md) | r4, **together with step 1** | Medium |
+| **3. Replace without a yard** | In flight or landed, by the rules of sec. 3: at first by the captain, with a line that shows the time left. Heavy parts need a yard | r4 if there is time, or r5 | Medium |
+| **4. Repair** | The small version below | r5 | Medium |
 
-**The smallest first piece** is step 1 for one part: buy a second radar into the hold, fly, dock, and fit it. **It is done when** mass, space and money add up, a save and a load keep the radar, and an old saved game loads.
+**After that:** a hired engineer does step 3 and 4 better, and parts float in space and are stolen (with B-174).
 
-**A link to B-292:** a hyperdrive that breaks far from a station leaves the ship stranded. A spare drive helps there only with the emergency rule of sec. 3.
+**By sec. 2 and 3 a new captain, level 2, can fit an autopilot or a radar in flight, and a 1 MW pulse cannon on the ground.** So step 3 is of use without a crew. A trade computer, level 6, needs an engineer or a yard.
+
+**A small first version of repair,** without the failing engines of [the damage design](2026-12-30-damage-and-towing.md), which stay in r7:
+
+- **Each part has a condition,** 100% when new. It is kept with the part, also in the hold and in a saved game.
+- **A hard hit on the hull lowers it** for one part, by chance. Thrusters and the drive are left out until r7.
+- **Below 50% it brings less** when it is sold. **At 0% it does not work** until it is repaired, and the first officer says so.
+- **A yard repairs it** to 100%, for its price times what is missing, with the repair level of sec. 2.
+- **The captain or an engineer repairs it** to 75%, with metal alloys from the hold and time.
 
 ## 8. Questions for Chris
 
@@ -162,7 +172,6 @@ spare like the others here.
 | --- | --- | --- |
 | 1 | **Three tech levels from one number:** sell as today, repair one less, fit three less? | Yes |
 | 2 | **May a good engineer fit a spare class 1 or 2 hyperdrive in space?** | Yes. Otherwise a spare drive is of no use where you need it |
-| 3 | **When does carrying spares and fitting them at a yard come?** | r4, after the trade-in. The crew in r5 |
 
 **Not checked:** nothing ran in the game. How the shop and the cargo page would look was not worked out.
 
@@ -170,4 +179,5 @@ spare like the others here.
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | Sec. 7: Chris set the order, so it is a plan of four steps now, with a small first version of repair. Step 1 is cs65. |
 | 2026-12-30 | First version (Chris: parts in the hold, and a tech level for install and repair). |

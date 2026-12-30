@@ -103,6 +103,7 @@ local function dropCargo(P)
 	local cargo, goods = P:GetComponent('CargoManager'), {}
 	for name, count in cargo:Commodities() do goods[name] = count end
 	for name, count in pairs(goods) do cargo:RemoveCommodity(CommodityType.GetCommodity(name), count) end
+	while cargo:GetParts()[1] do cargo:RemovePart(cargo:GetParts()[1]) end -- FORK: cs65
 end
 
 -- The missions that end because of the loss, for the window at the end

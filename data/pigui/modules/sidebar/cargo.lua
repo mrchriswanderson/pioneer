@@ -275,6 +275,12 @@ function module:drawBody()
 			ui.endTable()
 		end
 
+		-- FORK: cs65 -- CustomCodeDoc/change-sets/cs65-parts-in-the-hold.md. The spare parts, so that the sum below can be understood
+		if cargoMgr:GetPartsSpace() > 0 then
+			ui.text(Lang.GetResource("module-spareparts").SPARES .. ": " .. cargoMgr:GetPartsSpace())
+			for _, part in ipairs(cargoMgr:GetParts()) do ui.text("    " .. part:GetName()) end
+		end
+
 	else
 		ui.alignTextToButtonPadding()
 		ui.withStyleColors({ Text = colors.fontDim }, function()

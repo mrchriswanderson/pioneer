@@ -204,6 +204,82 @@ function CargoManager:Commodities()
 	end, self.commodities, nil
 end
 
+-- FORK: cs65 -- CustomCodeDoc/change-sets/cs65-parts-in-the-hold.md. Spare parts lie in the hold beside the goods, in a list of
+-- their own: other scripts read the goods and expect a name and a number. Each spare is one EquipType instance, so it keeps its fuel.
+-- A part takes the larger of its volume and its mass, because some are heavier than their volume, and the sum is rounded up once.
+
+-- The hold that one part takes, not rounded
+---@param part EquipType
+function CargoManager.SpaceOfPart(part)
+	return math.max(part.mass or 0, part.volume or 0)
+end
+
+local function spaceOfParts(parts, more)
+	local sum = more or 0
+	for _, part in ipairs(parts) do sum = sum + CargoManager.SpaceOfPart(part) end
+	return math.ceil(sum - 1e-6)
+end
+
+-- Method: GetParts
+--
+-- The spare parts in the hold. Do not change the list
+---@return EquipType[]
+function CargoManager:GetParts()
+	return self.parts or {} -- a game saved before cs65 has no list
+end
+
+-- Method: GetPartsSpace
+--
+-- The hold that all spare parts take, in whole units
+function CargoManager:GetPartsSpace()
+	return spaceOfParts(self:GetParts())
+end
+
+-- Method: HasRoomForPart
+---@param part EquipType
+function CargoManager:HasRoomForPart(part)
+	local parts = self:GetParts()
+	return spaceOfParts(parts, CargoManager.SpaceOfPart(part)) - spaceOfParts(parts) <= self:GetFreeSpace()
+end
+
+function CargoManager:_PartsChanged(space, mass)
+	self.usedCargoSpace = self.usedCargoSpace + space
+	self.usedCargoMass = self.usedCargoMass + mass
+	self.ship:setprop("usedCargo", self.usedCargoSpace)
+	self.ship:setprop("mass_cap", self.ship.mass_cap + mass)
+	self.ship:UpdateEquipStats()
+end
+
+-- Method: AddPart
+--
+-- Puts a part into the hold. It must be an instance that is installed nowhere. Returns false if there is no room
+---@param part EquipType
+function CargoManager:AddPart(part)
+	assert(part:isInstance())
+	if not self:HasRoomForPart(part) then return false end
+	local before = self:GetPartsSpace()
+	self.parts = self.parts or {}
+	table.insert(self.parts, part)
+	self:_PartsChanged(self:GetPartsSpace() - before, part.mass)
+	return true
+end
+
+-- Method: RemovePart
+--
+-- Takes a part out of the hold. Returns false if it is not there
+---@param part EquipType
+function CargoManager:RemovePart(part)
+	for n, one in ipairs(self:GetParts()) do
+		if one == part then
+			local before = self:GetPartsSpace()
+			table.remove(self.parts, n)
+			self:_PartsChanged(self:GetPartsSpace() - before, -part.mass)
+			return true
+		end
+	end
+	return false
+end
+
 -- Method: DoLifeSupportChecks
 --
 -- Check for commodities on this vessel which would perish under the given

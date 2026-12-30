@@ -43,7 +43,7 @@ stub.Lang = { GetResource = function(name)
 	if not texts[name] then
 		local path, all = 'data/lang/' .. name .. '/en.json', {}
 		local f = io.open(path)
-		if f then f:close(); for key, text in read(path):gmatch('"([%w_]+)"%s*:%s*{[^{}]-"message"%s*:%s*"(.-)"%s*}') do all[key] = text end end
+		if f then f:close(); for key, text in read(path):gmatch('"([%w_]+)"%s*:%s*{%s*"description"%s*:%s*".-"%s*,%s*"message"%s*:%s*"(.-)"%s*}') do all[key] = text end end
 		texts[name] = setmetatable(all, { __index = { get = function(self, key) return rawget(self, key) end } })
 	end
 	return texts[name]
@@ -93,7 +93,8 @@ stub['modules.StoryMissions.Bridge'] = { update = function() end, draw = functio
 for _, name in ipairs { 'TollTakers.TollTakers', 'PirateTypes.PirateTypes' } do stub['modules.' .. name] = { demand = function() end } end
 
 local real = { utils = 'data/libs/utils.lua', HullConfig = 'data/libs/HullConfig.lua', EquipSet = 'data/libs/EquipSet.lua', EquipType = 'data/libs/EquipType.lua', Equipment = 'data/libs/Equipment.lua',
-	['.Types'] = 'data/modules/Equipment/Types.lua', ['modules.AIBridge.Parts'] = 'data/modules/AIBridge/Parts.lua', ['modules.AIBridge.Ships'] = 'data/modules/AIBridge/Ships.lua', Passengers = 'data/libs/Passengers.lua' }
+	['.Types'] = 'data/modules/Equipment/Types.lua', ['modules.AIBridge.Parts'] = 'data/modules/AIBridge/Parts.lua', ['modules.AIBridge.Ships'] = 'data/modules/AIBridge/Ships.lua', Passengers = 'data/libs/Passengers.lua',
+	CargoManager = 'data/libs/CargoManager.lua', SpareParts = 'data/libs/SpareParts.lua' }
 local loaded = {}
 package.core = stub
 function logWarning(text) print('warning: ' .. text) end
@@ -123,7 +124,7 @@ dofile 'data/modules/AIBridge/AIBridge.lua'
 
 local set
 local components = { GunManager = { MountWeapon = function() end, UnmountWeapon = function() end, SetGroupFireWithoutTargeting = function() end },
-	CargoManager = { GetFreeSpace = function() return P.cargo_cap - P.usedCargo end, commodities = {} } }
+	CargoManager = nil }
 P.GetComponent = function(_, name) return name == 'EquipSet' and set or components[name] end
 
 local function install(id, slot)
@@ -147,7 +148,8 @@ local function begin(asks, limit, allowed)
 	P.cargo_cap, P.usedCargo, P.equipVolume, P.totalVolume, P.dock = 16, 0, nil, nil, station
 	stocks, cash, here.parent.surfacePressure = {}, 100000, 0.01
 	for i = #missions, 1, -1 do missions[i] = nil end
-	set = EquipSet.New(P)
+	P.usedCargo = nil
+	set, components.CargoManager = EquipSet.New(P), require 'CargoManager'.New(P)
 	install('thruster.default_s1', 'thruster')
 	install('misc.autopilot', 'computer_1')
 	install('hyperspace.hyperdrive_1', 'hyperdrive')
@@ -462,6 +464,144 @@ has('a cargo to pick up', listed('varada', true).before_you_buy, 'more cargo spa
 check('and a ship with room for it', not listed('natrix', true).before_you_buy:find 'more cargo space')
 missions[1] = nil; mission { type = 'Taxi' }
 check('other missions need nothing', not listed('natrix', true).before_you_buy:find 'JOB')
+
+-- ---------------------------------------------------------------------------------------------------------------------
+-- cs65: spare parts in the hold
+
+local CargoManager, SpareParts, EquipmentAll = require 'CargoManager', require 'SpareParts', Equipment.new
+local function hold() return components.CargoManager end
+local function spare(id) for _, e in ipairs(hold():GetParts()) do if e:GetPrototype() == Equipment.Get(id) then return e end end end
+local function spareHandle(id)
+	for _, p in ipairs(Parts.installed(function(t) return t or {} end).spares_in_the_hold) do if p.name == name(id) then return p.part, p end end
+end
+local function near(a, b) return math.abs(a - b) < 1e-6 end
+
+for id, part in pairs(EquipmentAll) do
+	check(id .. ': a spare has a size, so that it cannot be carried for nothing', SpareParts.never(part) or CargoManager.SpaceOfPart(part) > 0)
+end
+
+-- The space: the larger of volume and mass, and the sum is rounded up once
+begin('full', 0)
+local mass = P.mass_cap
+local function add(id) return hold():AddPart(Equipment.Get(id):Instance()) end
+check('two small ones', add 'misc.autopilot' and add 'misc.trade_computer' and hold():GetPartsSpace() == 1 and P.usedCargo == 1, P.usedCargo)
+check('with their true mass', near(P.mass_cap - mass, 0.4), P.mass_cap - mass)
+check('goods beside them', hold():AddCommodity({ name = 'ore' }, 5) and P.usedCargo == 6 and hold():GetFreeSpace() == 10)
+check('a drive of class 3 has no room', not add 'hyperspace.hyperdrive_3' and P.usedCargo == 6 and #hold():GetParts() == 2)
+check('one of class 2 has', add 'hyperspace.hyperdrive_2' and P.usedCargo == 12)
+check('the goods know nothing of the parts', (function() local n = 0; for _ in hold():Commodities() do n = n + 1 end; return n end)() == 1)
+while hold():GetParts()[1] do hold():RemovePart(hold():GetParts()[1]) end
+hold():RemoveCommodity({ name = 'ore' }, 5)
+check('and all is as before', P.usedCargo == 0 and near(P.mass_cap, mass) and hold():GetPartsSpace() == 0)
+
+-- A saved game, and one from before the spares
+add 'misc.autopilot'
+local kept = hold():Serialize()
+check('a saved game has the spares', kept.parts and #kept.parts == 1)
+kept.parts = nil
+check('an old one loads without', #CargoManager.Unserialize(kept):GetParts() == 0 and kept:AddPart(Equipment.Get 'misc.autopilot':Instance()))
+
+-- The first officer buys one, takes one out, and sells it
+begin('full', 0)
+check('a radar goes into the hold', deal { action = 'buy_spare', name = name 'sensor.radar' } and spare 'sensor.radar' and not installed 'sensor.radar')
+check('for its price', near(cash, 100000 - Equipment.Get 'sensor.radar'.price) and stocks['sensor.radar'] == 4, cash)
+check('the list shows it', select(2, spareHandle 'sensor.radar').hold == 1)
+check('and it is not installed', not handle(name 'sensor.radar'))
+part = handle(name(LASER1))
+ok, why = deal { action = 'store_equipment', part = part }
+check('a loss stops it once', not ok and installed(LASER1)); has('and says why', why, 'no weapon')
+local laser1, ship_mass = installed(LASER1), P.mass_cap
+check('with sure it goes', deal { action = 'store_equipment', part = part, sure = true } and not installed(LASER1) and spare(LASER1) == laser1)
+check('the ship weighs the same', near(P.mass_cap, ship_mass))
+check('nobody can sell it as an installed part', not deal { action = 'sell_equipment', part = part, sure = true } and spare(LASER1))
+local had = cash
+check('it sells for four fifths', deal { action = 'sell_spare', part = spareHandle(LASER1) } and near(cash - had, laser1.price * 0.8) and not spare(LASER1), cash - had)
+check('only once', not deal { action = 'sell_spare', part = part })
+check('one that does not fit the ship can be bought', deal { action = 'buy_spare', name = name 'laser.miningcannon_5mw' } ~= false)
+_, why = deal { action = 'buy_spare', name = name 'hyperspace.hyperdrive_4', size = 4 }
+has('a drive of class 4 is too large', why, 'no room')
+_, why = deal { action = 'store_equipment', part = handle(name 'thruster.default_s1'), sure = true }
+has('thrusters stay', why, 'cannot be without it')
+_, why = deal { action = 'store_equipment', part = handle(name 'misc.cabin_s1'), sure = true }
+has('a cabin is too bulky', why, 'bulky')
+_, why = deal { action = 'buy_spare' }
+has('a name is needed', why, "'name' is needed")
+_, why = deal { action = 'sell_spare' }
+has('a part is needed for a sale', why, "'part' is needed")
+stocks['sensor.radar'] = 0
+_, why = deal { action = 'buy_spare', name = name 'sensor.radar' }
+has('sold out', why, 'sold out')
+cash, stocks['sensor.radar'] = 10, 5
+_, why = deal { action = 'buy_spare', name = name 'sensor.radar' }
+has('too little money', why, 'the player has')
+
+-- The player is asked
+begin('none', 20000)
+has('before a part goes into the hold', deal { action = 'store_equipment', part = handle(name(LASER1)) }, 'asked_the_player')
+check('and nothing happens yet', installed(LASER1) and #hold():GetParts() == 0)
+press 'Yes, do it'
+check('after Yes it does', spare(LASER1) and not installed(LASER1))
+hold():AddCommodity({ name = 'ore' }, 14)
+has('the hold is full', select(2, deal { action = 'buy_spare', name = name 'sensor.radar' }), 'no room')
+
+-- A drive keeps its fuel, and its weight counts
+begin('full', 0)
+local drive = installed(DRIVE1)
+drive:SetFuel(P, drive:GetMaxFuel())
+local fuel, heavy = drive.storedFuel, P.mass_cap
+check('the drive goes into the hold', deal { action = 'store_equipment', part = handle(name(DRIVE1)), sure = true } and spare(DRIVE1) == drive)
+check('with its fuel', fuel > 0 and drive.storedFuel == fuel and near(P.mass_cap, heavy))
+
+-- They move to the new ship like cargo
+market('full', 0)
+add 'sensor.radar'
+check('a trade of the ship keeps the spares', deal { action = 'trade_ship', ship = listed('natrix').ship, sure = true } and P.shipId == 'natrix' and spare 'sensor.radar')
+
+-- The shop on the screen: its real scripts, with the messages that a click sends. Nothing is drawn
+stub['PiGui.Modules.ModelSpinner'] = function() return anything end
+for name, path in pairs { ['pigui.libs.module'] = 'module', ['pigui.libs.item-card'] = 'item-card', ['pigui.libs.equip-card'] = 'equip-card', ['pigui.libs.equipment-outfitter'] = 'equipment-outfitter' } do
+	real[name] = 'data/pigui/libs/' .. path .. '.lua'
+end
+local theme, fonts = stub.pigui.theme, stub.pigui.fonts
+stub.pigui.theme, stub.pigui.fonts = anything, anything
+dofile 'data/modules/Equipment/Stats.lua'
+local widget = dofile('data/pigui/libs/ship-equipment.lua').New('test')
+stub.pigui.theme, stub.pigui.fonts = theme, fonts
+local function click(on, ...) on:message(...); widget:update(); widget.market:update() end
+local function offered(id) for _, data in ipairs(widget.market.equipmentList) do if data.equip:GetPrototype() == Equipment.Get(id) then return data end end end
+
+P.shipId = 'coronatrix'
+begin('full', 0)
+widget.ship, widget.station = P, station
+widget:refresh()
+check('the screen has no spares yet', #widget.spares.items == 0)
+click(widget, 'onSelectSpare', nil)
+check('the shop for the hold has parts of all kinds', offered 'sensor.radar' and offered(DRIVE2) and offered 'laser.miningcannon_17mw' and offered 'misc.trade_computer')
+check('but no cabins, racks and thrusters', not offered 'misc.cabin_s1' and not offered 'misc.cargo_hold_s1' and not offered 'thruster.default_s1')
+check('one that is too large cannot be bought', not offered 'hyperspace.hyperdrive_4'.available and offered 'hyperspace.hyperdrive_4'.noHold == 'NO_ROOM' and offered 'sensor.radar'.available)
+click(widget.market, 'onBuyIntoHold', offered 'sensor.radar'.equip)
+check('a click buys a radar into the hold', spare 'sensor.radar' and #widget.spares.items == 1 and near(cash, 100000 - Equipment.Get 'sensor.radar'.price) and P.usedCargo == 1, cash)
+check('and the shop for the hold stays open', widget.selectionActive and offered 'sensor.radar')
+click(widget.market, 'onBuyIntoHold', offered 'sensor.radar'.equip)
+check('a second one is another part', #hold():GetParts() == 2 and hold():GetParts()[1] ~= hold():GetParts()[2])
+click(widget, 'onSelectSpare', spare 'sensor.radar')
+check('a spare can be sold', widget.market.replaceEquip == spare 'sensor.radar' and widget.market.canSellEquip and #widget.market.equipmentList == 0)
+click(widget.market, 'onSellItem', spare 'sensor.radar')
+check('a click sells one', #hold():GetParts() == 1 and near(cash, 100000 - 1.2 * Equipment.Get 'sensor.radar'.price) and not widget.selectionActive, cash)
+
+local place = set:GetSlotHandle 'laser_front_s2'
+laser1 = installed(LASER1)
+click(widget, 'onSelectSlot', { equip = laser1, slot = place })
+check('a place of the ship shows its own shop again', widget.market.holdMode == nil and offered(LASER2) and not offered 'sensor.radar')
+click(widget.market, 'onTakeOut', laser1)
+check('a click takes the laser out into the hold', spare(LASER1) == laser1 and not set:GetItemInSlot(place) and #widget.spares.items == 2 and widget.market.replaceEquip == nil)
+click(widget.market, 'onBuyItem', offered(LASER2).equip)
+check('and the normal shop still fills the place', set:GetItemInSlot(place) == installed(LASER2))
+had = cash
+click(widget.market, 'onBuyIntoHold', offered(LASER1).equip)
+check('from there a part can go into the hold too', #hold():GetParts() == 3 and near(had - cash, Equipment.Get(LASER1).price) and installed(LASER2))
+click(widget.market, 'onSellItem', installed(LASER2))
+check('and the normal sale still works', not installed(LASER2) and #hold():GetParts() == 3)
 
 print(string.format('%s  %d of %d checks', failed == 0 and 'PASS' or 'FAIL', tests - failed, tests))
 os.exit(failed == 0 and 0 or 1)

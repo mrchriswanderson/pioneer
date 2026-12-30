@@ -275,7 +275,7 @@ local function cargo()
 	local out = array()
 	local manager = Game.player:GetComponent('CargoManager')
 	for name, info in pairs(manager.commodities) do out[#out + 1] = { name = name, count = info.count } end
-	return { carried = out, free_space = manager:GetFreeSpace() }
+	return { carried = out, spare_parts_space = manager:GetPartsSpace() > 0 and manager:GetPartsSpace() or nil, free_space = manager:GetFreeSpace() } -- cs65: the spares
 end
 
 local function nearby(a)
@@ -947,6 +947,7 @@ local function concern(station, a, deal)
 		if a.action == 'sell' and (purse.bought[findGoods(a.name).name] or 0) < a.amount then return "it is the player's cargo" end
 	end
 	if a.action == 'sell_equipment' or a.action == 'swap_equipment' then return "it is a part of the player's ship" end -- cs40
+	if a.action == 'store_equipment' or a.action == 'sell_spare' then return "it is a part of the player's" end -- cs65
 	if a.action == 'trade_ship' then return "it is the player's ship" end -- cs45
 	if deal.cost > 0.005 and purse.spent + deal.cost > purse.limit then
 		return purse.limit == 0 and 'the player decides about money' or 'it is more than the ' .. money(purse.limit) .. ' for one stop'
@@ -973,6 +974,8 @@ local function propose(a)
 	end
 	if (a.action == 'buy_equipment' or a.action == 'swap_equipment') and not a.name then error("'name' is needed. Nothing was done.", 0) end
 	if (a.action == 'sell_equipment' or a.action == 'swap_equipment') and not a.part then error("'part' is needed: a handle from pioneer_station 'installed'. Nothing was done.", 0) end -- cs40
+	if a.action == 'buy_spare' and not a.name then error("'name' is needed. Nothing was done.", 0) end -- cs65
+	if (a.action == 'store_equipment' or a.action == 'sell_spare') and not a.part then error("'part' is needed: a handle from pioneer_station 'installed'. Nothing was done.", 0) end -- cs65
 	if a.action == 'trade_ship' and not a.ship then error("'ship' is needed: a handle from pioneer_station 'ships'. Nothing was done.", 0) end -- cs45
 	if a.action == 'accept_mission' and not a.ad then error("'ad' is needed. Nothing was done.", 0) end
 	local deal = make(station, a)
@@ -1806,7 +1809,7 @@ local commands = {
 		error("'show' must be board, prices, missions, equipment, installed or ships. Nothing was done.", 0)
 	end },
 
-	deal = { args = { action = 'string', ad = 'string', name = 'string', amount = 'number', part = 'string', ship = 'string', sure = 'boolean' }, run = propose },
+	deal = { args = { action = 'string', ad = 'string', name = 'string', amount = 'number', part = 'string', size = 'number', ship = 'string', sure = 'boolean' }, run = propose },
 
 	check = { args = { target = 'string' }, run = check },
 
