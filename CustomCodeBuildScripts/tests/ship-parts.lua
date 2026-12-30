@@ -70,7 +70,8 @@ local station = { label = 'Cydonia', techLevel = 8, exists = function() return t
 local P = setmetatable({ shipId = 'coronatrix', cargo_cap = 16, usedCargo = 0, label = 'TEST', fuel = 100 }, { __index = {
 	setprop = function(self, k, v) rawset(self, k, v) end, unsetprop = function(self, k) rawset(self, k, nil) end, hasprop = function(self, k) return rawget(self, k) ~= nil end,
 	UpdateEquipStats = function() end, IsPlayer = function() return true end, GetFlightState = function(self) return self.dock and 'DOCKED' or 'FLYING' end, GetDockedWith = function(self) return self.dock end,
-	GetAlertState = function() return nil end, GetCurrentAICommand = function() return nil end, GetHullPercent = function() return 100 end,
+	EachCrewMember = function() return function() end end, -- nobody, before the tests of cs67
+	GetAlertState = function() return nil end, GetCurrentAICommand = function() return nil end, GetHullPercent = function() return 100 end, GetCrewInCabins = function() return 0 end,
 } })
 -- The window is drawn only for the buttons: 'pressed' is the one that the player clicks
 local ui = { modules = {}, pressed = nil }
@@ -92,9 +93,17 @@ stub['modules.AIBridge.Memory'] = { start = function() end, update = function() 
 stub['modules.StoryMissions.Bridge'] = { update = function() end, draw = function() end }
 for _, name in ipairs { 'TollTakers.TollTakers', 'PirateTypes.PirateTypes' } do stub['modules.' .. name] = { demand = function() end } end
 
+-- The time line of the crew's work (cs73)
+local ticks, heard, dice, crewSave, crewLoad = {}, {}, 0.9, nil, nil
+stub.Timer = setmetatable({ CallEvery = function(_, every, run) if every == 60 then ticks[1] = run end end }, { __index = anything })
+stub.Comms = setmetatable({ Message = function(text) heard[#heard + 1] = text end }, { __index = anything })
+stub.Engine.rand.Number = function() return dice end
+local register = stub.Serializer.Register
+stub.Serializer = setmetatable({ Register = function(self, name, save, load) if name == 'CrewWork' then crewSave, crewLoad = save, load end return register(self, name, save, load) end }, { __index = function() return function() end end })
 local real = { utils = 'data/libs/utils.lua', HullConfig = 'data/libs/HullConfig.lua', EquipSet = 'data/libs/EquipSet.lua', EquipType = 'data/libs/EquipType.lua', Equipment = 'data/libs/Equipment.lua',
 	['.Types'] = 'data/modules/Equipment/Types.lua', ['modules.AIBridge.Parts'] = 'data/modules/AIBridge/Parts.lua', ['modules.AIBridge.Ships'] = 'data/modules/AIBridge/Ships.lua', Passengers = 'data/libs/Passengers.lua',
-	CargoManager = 'data/libs/CargoManager.lua', SpareParts = 'data/libs/SpareParts.lua', ShipTrade = 'data/libs/ShipTrade.lua', ['pigui.libs.keep-parts'] = 'data/pigui/libs/keep-parts.lua' }
+	CargoManager = 'data/libs/CargoManager.lua', SpareParts = 'data/libs/SpareParts.lua', ShipTrade = 'data/libs/ShipTrade.lua', ['modules.AIBridge.Crew'] = 'data/modules/AIBridge/Crew.lua', ['modules.CrewWork.Rules'] = 'data/modules/CrewWork/Rules.lua', ['modules.CrewWork.CrewWork'] = 'data/modules/CrewWork/CrewWork.lua',
+	['modules.CrewWork.HullRepair'] = 'data/modules/CrewWork/HullRepair.lua', ['modules.CrewWork.PartFit'] = 'data/modules/CrewWork/PartFit.lua', ['pigui.libs.keep-parts'] = 'data/pigui/libs/keep-parts.lua' }
 local loaded = {}
 package.core = stub
 function logWarning(text) print('warning: ' .. text) end
@@ -887,6 +896,166 @@ draw(core.BUY_SHIP)
 check('a part that is gone stops the trade on the screen', P.shipId == 'coronatrix' and cash == 10000000)
 open(); pick 'natrix'; cash = 1; draw(name 'misc.autopilot'); draw(core.BUY_SHIP)
 check('too little money: nothing has changed', P.shipId == 'coronatrix' and cash == 1 and installed 'misc.autopilot')
+
+-- ---------------------------------------------------------------------------------------------------------------------
+-- cs67: people on board fit a part, without a yard
+
+local CrewWork, PartFit = require 'modules.CrewWork.CrewWork', require 'modules.CrewWork.PartFit'
+local captain = { name = 'Captain', engineering = 15, player = true }
+local ana, eve = { name = 'Ana', engineering = 34 }, { name = 'Eve', engineering = 56 }
+local people, thrust = {}, 0
+P.EachCrewMember = function() local i = 0; return function() i = i + 1; return people[i] end end
+P.GetThrusterState = function() return { x = 0, y = 0, z = thrust } end
+for _, c in ipairs { captain, ana, eve } do c.GetAge = function() return 30 end end
+P.shipId, P.GetCrewInCabins = 'coronatrix', function() return 0 end
+local function flight(state, ...)
+	people = { ... }
+	begin('full', 0)
+	CrewWork.guided = function() return false end
+	P.GetFlightState = function() return state end
+	thrust, dice, heard = 0, 0.9, {}
+	if state == 'FLYING' then P.dock = nil end
+end
+local function pass(hours) for _ = 1, math.floor(hours * 60 + 0.5) do stub.Game.time = stub.Game.time + 60; ticks[1]() end end
+local function lastWords() return heard[#heard] end
+-- Everything that must stay the same
+local function all() return string.format('%.6f %.6f %d %.2f %d', P.mass_cap, P.equipVolume, P.usedCargo, cash, #hold():GetParts()) end
+local function radarPlace() for _, slot in pairs(set.slotCache) do if EquipSet.CompatibleWithSlot(Equipment.Get 'sensor.radar', slot) then return slot end end end
+
+flight('FLYING', captain)
+add 'sensor.radar'
+local radar, start = spare 'sensor.radar', all()
+local job = PartFit.plan(radar)
+check('the captain can fit a radar in flight', job and near(job.hours, 0.9 * (2 + 4 * radar.mass)) and not job.may_fail, job and job.hours)
+CrewWork.start(job)
+check('nobody fits it twice', select(2, PartFit.plan(radar)) == lsp.FIT_RUNS)
+pass(job.hours - 0.1)
+check('nothing changes before it is done', all() == start and #CrewWork.jobs() == 1)
+thrust = 1; pass(5)
+check('it waits while the engines burn', #CrewWork.jobs() == 1 and all() == start)
+thrust = 0; pass(0.2)
+check('then the radar is in its place, for no money', installed 'sensor.radar' == radar and #hold():GetParts() == 0 and cash == 100000 and #CrewWork.jobs() == 0)
+has('and the game says so', lastWords(), 'is fitted, and it works')
+
+flight('FLYING', captain)
+add 'sensor.radar'
+CrewWork.start(PartFit.plan(spare 'sensor.radar')); pass(3)
+start = all()
+CrewWork.stop(CrewWork.jobs()[1]); pass(10)
+check('a job that is stopped changes nothing', all() == start and not installed 'sensor.radar')
+
+-- Weight and place
+flight('FLYING', eve)
+add(LASER1); add(LASER2); add(DRIVE1); add(DRIVE2)
+place, l1, l2 = set:GetSlotHandle 'laser_front_s2', installed(LASER1), spare(LASER1)
+local function whyNot(p, old) local plan, why = PartFit.plan(p, old); return plan and 'possible' or why end
+check('nobody works on the hull in flight', whyNot(l2) == lsp.OUTSIDE_IN_FLIGHT, whyNot(l2))
+check('a good engineer fits a class 1 or 2 hyperdrive in flight', whyNot(spare(DRIVE1)) == 'possible' and whyNot(spare(DRIVE2)) == 'possible', whyNot(spare(DRIVE1)))
+P.GetFlightState = function() return 'LANDED' end
+check('on the ground both are possible', whyNot(l2) == 'possible' and whyNot(spare(DRIVE1)) == 'possible', whyNot(l2))
+has('a heavy laser needs a yard', whyNot(spare(LASER2)), 'only a yard'); check('but not a class 2 hyperdrive', whyNot(spare(DRIVE2)) == 'possible', whyNot(spare(DRIVE2)))
+hold():RemovePart(spare(LASER2)); hold():RemovePart(spare(DRIVE2))
+check('the hold has room for the shielding', add 'hull.atmospheric_shielding_s1')
+P.GetFlightState = function() return 'FLYING' end
+check('hull shielding is outside too', whyNot(spare 'hull.atmospheric_shielding_s1') == lsp.OUTSIDE_IN_FLIGHT)
+P.GetFlightState = function() return 'LANDED' end
+job = PartFit.plan(l2)
+check('it knows what comes out', job.old == l1)
+CrewWork.start(job); pass(job.hours + 0.1)
+check('a swap keeps the old part', installed(LASER1) == l2 and spare(LASER1) == l1 and set:GetItemInSlot(place) == l2)
+
+-- A spare hyperdrive in space (Chris)
+flight('FLYING', captain, ana)
+add(DRIVE2)
+local drive, was = spare(DRIVE2), installed(DRIVE1) or installed(DRIVE2)
+local crewPlan = PartFit.plan(drive)
+check('ana can do it', crewPlan and crewPlan.old == was)
+local alone, notAlone = PartFit.plan(drive, nil, { captain })
+check('a new captain alone cannot', not alone and notAlone:find('level 4', 1, true), notAlone)
+CrewWork.start(crewPlan); pass(crewPlan.hours + 0.1)
+check('the spare drive is in, and the old one in the hold', installed(DRIVE2) == drive and #hold():GetParts() == 1 and hold():GetParts()[1] == was)
+flight('LANDED', captain)
+add(DRIVE1)
+CrewWork.start(PartFit.plan(spare(DRIVE1)))
+P.GetFlightState = function() return 'FLYING' end
+start = all(); pass(30)
+has('work of a new captain on the ground waits after the start', CrewWork.waits(CrewWork.jobs()[1]) or 'no wait', 'level 4')
+check('and nothing has changed', all() == start)
+
+-- The skill
+flight('LANDED', captain)
+local light = Equipment.Get(LASER1):Instance()
+hold():AddPart(light)
+light.tech_level = 7 -- to fit: 4
+has('two levels short is refused', whyNot(light), 'level 4')
+light.tech_level = 6
+job = PartFit.plan(light)
+check('one level short takes twice as long, and may fail', job.may_fail and near(job.hours, 20), job.hours)
+local worthNew, before = light.price, installed(LASER1)
+dice = 0.1
+CrewWork.start(job); pass(20.1)
+check('bad luck: it works, and is worth half', installed(LASER1) == light and near(light.price, worthNew / 2) and spare(LASER1) == before)
+has('and the game says so', lastWords(), 'worth half')
+
+-- The ship changes while they work
+flight('FLYING', captain)
+add 'sensor.radar'
+radar = spare 'sensor.radar'
+CrewWork.start(PartFit.plan(radar)); pass(1)
+local other = Equipment.Get 'sensor.radar':Instance()
+set:Install(other, radarPlace())
+start = all(); pass(20)
+check('a place that somebody has filled stops the work', all() == start and installed 'sensor.radar' == other and CrewWork.waits(CrewWork.jobs()[1]) == lsp.NO_PLACE)
+set:Remove(other); hold():RemovePart(radar)
+start = all(); pass(20)
+check('so does a part that is gone', all() == start and CrewWork.waits(CrewWork.jobs()[1]) == lsp.NOT_IN_HOLD)
+
+-- A saved game: afterwards the parts are other objects, with the same fields
+flight('FLYING', captain)
+add 'sensor.radar'
+radar = spare 'sensor.radar'
+CrewWork.start(PartFit.plan(radar)); pass(3)
+local data = crewSave()
+for _, j in ipairs(data.jobs) do for k, v in pairs(j.data) do check('a job saves no part: ' .. k, type(v) == 'string' or type(v) == 'number', type(v)) end end
+local copy = setmetatable({}, getmetatable(radar))
+for k, v in pairs(radar) do rawset(copy, k, v) end
+hold():RemovePart(radar); hold():AddPart(copy)
+happens 'onGameEnd'; crewLoad(data); happens 'onGameStart'
+pass(3.1)
+check('the work goes on after loading, with the part of the saved game', installed 'sensor.radar' == copy)
+
+-- A scoop of another ship
+flight('LANDED', eve)
+local foreign = Equipment.Get(scoop):Instance(); foreign:SpecializeForShip(HullConfig.GetHullConfig 'natrix')
+hold():AddPart(foreign)
+check('a scoop of another ship needs a yard', whyNot(foreign) == lsp.YARD_MAKES_IT, whyNot(foreign))
+
+-- The first officer asks. The captain is always asked, also in full autonomy; the crew say yes by themselves
+local function crewOrder(params) return order('crew', params) end
+flight('FLYING', captain)
+add 'sensor.radar'
+text = order('station', { show = 'installed' })
+has('the list says how long it takes', text, 'crew_can_fit_in_hours')
+text, why = crewOrder { action = 'fit_part', part = spareHandle 'sensor.radar' }
+check('the captain is asked in full autonomy', text and #CrewWork.jobs() == 0, why)
+press 'No'
+check('and may say no', #CrewWork.jobs() == 0)
+crewOrder { action = 'fit_part', part = spareHandle 'sensor.radar' }
+press 'Yes, do it'
+check('after Yes the work starts, and is not done yet', #CrewWork.jobs() == 1 and not installed 'sensor.radar')
+pass(10)
+check('and ends in its time', installed 'sensor.radar' ~= nil)
+flight('FLYING', captain, ana)
+add 'sensor.radar'
+crewOrder { action = 'fit_part', part = spareHandle 'sensor.radar' }
+check('a hired engineer starts without a question', #CrewWork.jobs() == 1 and CrewWork.jobs()[1].people[1] == ana and #CrewWork.jobs()[1].people == 1)
+check('but an order never finishes the work', not installed 'sensor.radar')
+flight('FLYING', eve)
+add(LASER1)
+_, why = crewOrder { action = 'fit_part', part = spareHandle(LASER1) }
+has('the AI hears why not', why, 'on the hull')
+_, why = crewOrder { action = 'fit_part' }
+has('it needs a part', why, "'part' is needed")
 
 print(string.format('%s  %d of %d checks', failed == 0 and 'PASS' or 'FAIL', tests - failed, tests))
 os.exit(failed == 0 and 0 or 1)

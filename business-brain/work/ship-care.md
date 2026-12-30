@@ -47,13 +47,14 @@ One bad landing can cost everything you have. That is the reason to fly carefull
 
 ## 4. Crew
 
-- **Look at the ship first.** The Coronatrix (Mars start) and the Pumpkinseed (New Hope start) have room for one person: the player. There you cannot hire
-  anyone. The Xylophis (Barnard's Star start) has room for two.
+- **Look at the ship first.** The Coronatrix (Mars start) and the Pumpkinseed (New Hope start) have one seat: the player's. A crew member
+  can live in a passenger cabin there, so the ship needs a free one first. That cabin is then not free for passengers. The Xylophis (Barnard's Star start) has room for two.
 - Large ships need a crew. The station refuses the launch with too few or too many people.
-- People for hire are on the Bulletin Board. You can test them and haggle over the wage. Beginners cost from about $10 a week.
+- People for hire are at the station: `pioneer_crew` with `candidates`. You can test each one once and ask once for a lower wage. **The player says yes to each person.** Beginners cost from about $10 a week.
 - **Wages are due every week of game time.** At 10000x, a week passes in one minute.
-- What they really do: a pilot can dock and fight, an engineer can save the hyperdrive, and can repair the hull in flight with **metal alloys** from the hold.
-  A failed repair damages the hull a little.
+- What they really do: a pilot can dock and fight, an engineer can save the hyperdrive.
+- **The hull can be repaired without a yard,** with **metal alloys** from the hold: `pioneer_crew` with `repair_hull`. One ton mends one ton of hull. Everybody can do it, the player too. It takes hours, and an engineer or a second person makes it faster.
+  The work waits while the engines burn, so do it on the ground, at a station or in orbit, not on the way with the autopilot.
 
 Hire when the ship has room and the job pays for it, not before.
 
@@ -96,7 +97,7 @@ Prices are the basic ones. The station's shop shows the real one.
 - **A station pays 65% of the price of the ship,** less for a damaged hull, and 80% for the parts in it. So each trade loses much: do it for a good reason.
 - **All parts go with the old ship,** except those in `keep`. Cargo and crew move over. With passengers on board, wait until they have left.
 - **A new ship has no autopilot and no radar** of its own, and its hyperdrive is empty. Keep money for these. Without an autopilot you cannot fly.
-- **A large ship needs a crew** before it can launch, and wages every week. Only the player can hire.
+- **A large ship needs a crew** before it can launch, and wages every week. You can propose people, and the player says yes.
 
 ## 6. When the ship is lost, and what protects it
 

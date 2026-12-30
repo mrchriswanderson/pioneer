@@ -149,9 +149,11 @@ A weaker ship uses its fuel as well as before, but it speeds up less. A trip in 
 
 | Repair | Where | Cost | Result |
 | --- | --- | --- | --- |
-| **A patch by the crew** | In flight, engines off | Metal alloys: 1 t for a small ship, up to 10 t for the largest, and 2 hours. The player can try it too, as with the hull | From out to weak. A failed try costs the alloys, not the engine |
+| **A patch by the crew** | In flight, engines off | Metal alloys: 1 t for a small ship, up to 10 t for the largest. **Everyone on board can do it, the player too, and it takes time** (Chris): 6 hours for the captain of a small ship, 2.7 for two average engineers, 42 and 19 on the largest | From out to weak. Only somebody with too little skill can fail, and that costs the alloys, not the engine |
 | **Spare parts** | In flight | An engine kit from the shop, which fills hold space | From out to fine, once |
 | **At a station** | Docked | 3% of the ship's price, times the engine's share: $453 for a big engine of a Coronatrix, $390 for a Lunar Shuttle, $19,200 for a Malabar. Half for a weak one | Fine |
+
+**Decided by Chris (2026-12-30):** everyone on board can repair, a repair has a time line, and two engineers do one part twice as fast or work on two parts at once. The hours, the skill that is needed, and what a fight or a jump interrupts are in the [crew design](2026-12-30-crew.md) sec. 3.1, which replaces the fixed "2 hours" that stood here.
 
 **For comparison:** 10% of hull damage on a Coronatrix costs $503 today. The hull repair equipment that exists does not heal engines.
 
@@ -272,7 +274,7 @@ Life support is a design of its own, B-303, and builds on this.
 
 ## 8. How it stays fun
 
-1. **A setting with three steps:** *Off*, *Hits and crashes*, and *Everything*, which adds service and age. *Hits and crashes* is the start. It can be changed at any time, and *Off* makes all engines fine. It gets a line on the page for the rules of a game (B-310, [draft](2026-12-30-game-rules.md)).
+1. **A setting with three steps:** *Off*, *Hits and crashes*, and *Everything*, which adds service and age. *Hits and crashes* is the start (Chris, 2026-12-30). It can be changed at any time, and *Off* makes all engines fine. It gets a line on the page for the rules of a game (B-310, [draft](2026-12-30-game-rules.md)).
 2. **A warning before each failure.** Weak comes before out, service is announced a month ahead, and only a hard crash is sudden.
 3. **You see why.** Each message names the cause: "hit by the pirate", "service 40 days overdue".
 4. **No hopeless ship.** At least one of these always works: throttling down, flying backwards, a patch, or a tow. **The first simple ship after the escape pod gets a free service,** because the player has little money then.
@@ -316,6 +318,7 @@ On 2026-12-30, form Mac-1230-637e:
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | Sec. 4: everyone can repair, with a time line, and two engineers are twice as fast (Chris). The hours are in the crew design. |
 | 2026-12-30 | Sec. 8: the setting gets a place on the rules page of a new game, B-310. |
 | 2026-12-30 | New: sec. 7.2, abandon ship by choice, B-304. The escape pod is always an option (Chris). |
 | 2026-12-30 | Chris's answers: the order of the tows, r7, and other ships as a second step. New: sec. 7.1, when nobody hears the call. Corrected: the escape pod cannot be taken by choice today. |

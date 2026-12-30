@@ -92,7 +92,7 @@ end
 -- Does what the plan says. If the part does not go in, everything is as before, and nothing is paid
 function SpareParts.fit(ship, plan)
 	local set, hold = ship:GetComponent('EquipSet'), ship:GetComponent('CargoManager')
-	if plan.why or PlayerState.GetMoney() < plan.cost or not hold:RemovePart(plan.part) then return false end
+	if plan.why or plan.cost > 0 and PlayerState.GetMoney() < plan.cost or not hold:RemovePart(plan.part) then return false end
 	if plan.old and not set:Remove(plan.old) then
 		assert(hold:AddPart(plan.part))
 		return false

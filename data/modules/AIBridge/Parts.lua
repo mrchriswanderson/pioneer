@@ -15,6 +15,7 @@ local Format = require 'Format'
 local Game = require 'Game'
 local Lang = require 'Lang'
 local PlayerState = require 'PlayerState'
+local PartFit = require 'modules.CrewWork.PartFit' -- cs67
 local ShipDef = require 'ShipDef'
 local SpareParts = require 'SpareParts' -- cs65
 
@@ -266,7 +267,7 @@ local function refreshScreen()
 	if tab and (tab.id == 'equipmentMarketView' or tab.id == 'shipMarketView') then view:refreshTab(view.currentTab) end
 end
 Parts.refreshScreen = refreshScreen
-Parts.handleOf, Parts.find = handleOf, find -- cs64
+Parts.handleOf, Parts.find, Parts.findSpare = handleOf, find, findSpare -- cs64, cs67
 
 local function instance(equip) return equip:isProto() and equip:Instance() or equip end
 
@@ -403,12 +404,14 @@ function Parts.installed(array)
 	table.sort(parts, function(x, y) return x.place < y.place or x.place == y.place and tonumber(x.part:sub(6)) < tonumber(y.part:sub(6)) end)
 	local spares = array() -- cs65
 	for _, part in ipairs(hold():GetParts()) do
+		local plan, why = PartFit.plan(part) -- cs67
 		spares[#spares + 1] = { part = handleOf(part), name = part:GetName(), size = sizeOf(part), mass_t = round(part.mass, 2), hold = round(hold().SpaceOfPart(part), 1), sells_for = station and round(sellPrice(station, part)) or nil,
-			fits_this_ship = part.slot == nil or set():HasCompatibleSlotForEquipment(part), yard_level_to_fit = SpareParts.fitLevel(part) } -- cs66
+			fits_this_ship = part.slot == nil or set():HasCompatibleSlotForEquipment(part), yard_level_to_fit = SpareParts.fitLevel(part),
+			crew_can_fit_in_hours = plan and round(plan.hours, 1) or nil, crew_cannot_fit_because = why } -- cs66
 	end
 	return { yard_level = station and station.techLevel or nil, station = station and station.label or nil, installed = parts, spares_in_the_hold = spares, hold_of_all_spares = hold():GetPartsSpace(), free_hold = round(hold():GetFreeSpace(), 1), empty_places = empty, free_volume_m3 = round(set():GetFreeVolume(), 1), money = round(PlayerState.GetMoney()),
 		note = (station and '' or 'the ship is not docked, so there are no prices. ') .. "'ship_loses' is what the ship or a mission misses without the part. pioneer_station 'equipment' with a 'part' shows what can take its place, "
-			.. "and pioneer_deal has 'sell_equipment', 'swap_equipment', and 'store_equipment', which takes a part out into the hold. A spare in the hold does nothing for the ship until 'fit_spare' puts it in, at a yard with the level for it" }
+			.. "and pioneer_deal has 'sell_equipment', 'swap_equipment', and 'store_equipment', which takes a part out into the hold. A spare in the hold does nothing for the ship until 'fit_spare' puts it in, at a yard with the level for it, or people on board do: pioneer_crew 'fit_part'" }
 end
 
 -- What the shop sells. With a.part: what can take the place of that part, and the cost after the old one is sold

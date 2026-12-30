@@ -2,7 +2,7 @@
 name: 2026-12-30-game-rules
 description: A draft design for one small page "Rules" in the New Game window (B-310) -- how hard life support is, which parts can fail, and what the AI may do with the game itself; where each choice is kept, how to change it later, and what an old saved game gets. Read it before you add a setting that changes how hard the game is.
 metadata:
-  status: draft -- Chris asked for the option in the game setup and chose Full life support at the start (2026-12-30); the rest is Claude's proposal, and nothing is built
+  status: draft -- Chris asked for the option in the game setup and chose what life support and failing parts start with (2026-12-30); the rest is Claude's proposal, and nothing is built
   owner: Chris
   written: 2026-12-30
 ---
@@ -13,6 +13,8 @@ metadata:
 **What this is not:** code, or a promise. Everything is **(Proposed)** unless it names Chris.
 
 > **What Chris said (2026-12-30),** when he chose *Full* life support for the start: "but maybe we make this a config option in the game setup?"
+>
+> **Decided (form cloud-1230-b0cd):** "Parts that fail" starts with *Hits and crashes*.
 
 | Question | Answer (Proposed) |
 | --- | --- |
@@ -62,7 +64,7 @@ Read in the code at `5ac92c9a0`. **Nothing was run in the game.**
 | Rule | Choices | At the start | Comes with |
 | --- | --- | --- | --- |
 | **Life support** ([design](2026-12-30-life-support.md)) | Off, Simple, Full | **Full (Chris)** | r5, B-303 |
-| **Parts that fail** ([design](2026-12-30-damage-and-towing.md) sec. 8) | Off, Hits and crashes, Everything | Hits and crashes | r7, B-290 |
+| **Parts that fail** ([design](2026-12-30-damage-and-towing.md) sec. 8) | Off, Hits and crashes, Everything | **Hits and crashes (Chris)** | r7, B-290 |
 | **AI and the game** ([design](2026-12-30-first-officer-in-the-world.md) sec. 2) | Off, Ask first, On for testing | Off. **Still an open question to Chris** | B-289, no release yet |
 
 - **A line appears only when its feature is in the game.** In r5 the page may have one or two lines. That is fine.
@@ -108,13 +110,13 @@ Read in the code at `5ac92c9a0`. **Nothing was run in the game.**
 
 **Step 1 is done when,** in hidden games: a new game keeps its choice after saving and loading, two games keep different choices, a change in Options works at once, a game saved in r3.1 loads with life support off and shows the message once, and a broken save can still be repaired in the window.
 
-## 7. Questions for Chris
+## 7. Decided and still open
 
-| # | Question | Claude recommends |
+| # | Question | Answer |
 | --- | --- | --- |
-| 1 | **When does the page come?** | r5, with life support |
-| 2 | **What do failing parts start with?** | *Hits and crashes*: you see why something broke |
-| 3 | **What do old saved games get?** | *Off*, with one message |
+| 1 | **When does the page come?** | **Working assumption, not decided:** r5, with life support |
+| 2 | **What do failing parts start with?** | ***Hits and crashes*** (Chris, 2026-12-30, form cloud-1230-b0cd): you always see why something broke |
+| 3 | **What do old saved games get?** | **Working assumption, not decided:** *Off*, with one message |
 
 **Not checked:** whether six tabs fit in the window at every text size. A picture from the running game will show it.
 
@@ -122,4 +124,5 @@ Read in the code at `5ac92c9a0`. **Nothing was run in the game.**
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | Chris: failing parts start with *Hits and crashes*. The release and old saved games are marked as working assumptions. |
 | 2026-12-30 | First version, after Chris's answer about life support. |

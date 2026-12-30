@@ -20,24 +20,77 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-30 -- Unique ids, and programs outside the game, two drafts
+
+**Work item:** B-330, [issue 293](https://github.com/mrchriswanderson/pioneer/issues/293), and B-331, [issue 292](https://github.com/mrchriswanderson/pioneer/issues/292)
+**Status:** `COMMITTED`, documents only
+
+- [2026-12-30-ids-for-everything.md](2026-12-30-ids-for-everything.md): a UUID for every object, `UNKNOWN` for what we do not know, and mapped rocks (Chris). How they are made and kept is a proposal.
+- [2026-12-30-outside-programs.md](2026-12-30-outside-programs.md): reading the ship's data from other programs on the same computer. Nothing is built.
+
+## 2026-12-30 -- The hull repair takes time (cs73)
+
+**Work item:** B-059, [issue 269](https://github.com/mrchriswanderson/pioneer/issues/269)
+**Status:** `AWAITING REVIEW`, for r4
+
+- Everybody on board can mend the hull with metal alloys. It takes hours of game time, with a bar on the crew page. Two are twice as fast.
+- It waits during a fight, a jump, and while the engines burn.
+- The AI can ask for it. `CrewWork.lua` is the common script for more jobs, such as fitting parts.
+- Tested without the game only: [cs73](change-sets/cs73-hull-repair-takes-time.md).
+
+## 2026-12-30 -- Crew in passenger cabins (cs71)
+
+**Work item:** B-322, [issue 272](https://github.com/mrchriswanderson/pioneer/issues/272)
+**Status:** `AWAITING REVIEW`, for r4
+
+- A crew member lives in a passenger cabin when all seats are taken, so a Coronatrix can have a crew of two beside the player.
+- After the escape pod, those who find a seat or a cabin in the new ship stay.
+- Tested without the game only: [cs71](change-sets/cs71-crew-in-cabins.md).
+
+## 2026-12-30 -- The AI hires crew (cs70)
+
+**Work item:** B-059, [issue 269](https://github.com/mrchriswanderson/pioneer/issues/269)
+**Status:** `AWAITING REVIEW`, for r4
+
+- A new tool of the copilot, `pioneer_crew`: list, candidates, test, haggle, hire, dismiss. The player says yes to each person.
+- The advert's window, the crew page and the AI share the same steps in `CrewContracts.lua`.
+- Tested without the game only: [cs70](change-sets/cs70-ai-hires-crew.md).
+
+## 2026-12-30 -- The crew: hiring, jobs, and reasons, a draft
+
+**Work item:** B-059, [issue 269](https://github.com/mrchriswanderson/pioneer/issues/269), and B-320 to B-322, [issue 270](https://github.com/mrchriswanderson/pioneer/issues/270), [issue 271](https://github.com/mrchriswanderson/pioneer/issues/271) and [issue 272](https://github.com/mrchriswanderson/pioneer/issues/272)
+**Status:** `COMMITTED`, documents only
+
+- [2026-12-30-crew.md](2026-12-30-crew.md): hiring today and by the AI, a job for each skill, repair times, tuned sensors, five variables with reasons, cabins for crew, and the crew after the escape pod. Nothing is built.
+- [2026-12-30-damage-and-towing.md](2026-12-30-damage-and-towing.md) sec. 4: everyone can repair, along a time line (Chris). The fixed 2 hours are gone.
+- Chris's answers (form Mac-1230-3fd2): hiring by the AI and crew in cabins in r4, tired people work worse in r7 (B-326, [issue 278](https://github.com/mrchriswanderson/pioneer/issues/278)).
+- Two bugs of the original Pioneer, found by reading: B-324, [issue 273](https://github.com/mrchriswanderson/pioneer/issues/273), and B-325, [issue 274](https://github.com/mrchriswanderson/pioneer/issues/274).
+
+## 2026-12-30 -- The crew fits a part without a yard (cs67)
+
+**Work item:** B-312, step 3, [issue 266](https://github.com/mrchriswanderson/pioneer/issues/266)
+**Status:** `COMMITTED`, seen to work in a hidden game
+
+- The player and the crew fit light parts from the hold: up to 1 t in flight, up to 2 t on the ground. It takes hours of game time, on the time line of the hull repair. A good engineer can fit a class 1 or 2 hyperdrive in space (Chris). The first officer can only ask for it.
+
 ## 2026-12-30 -- Keep your parts when you trade in your ship (cs64)
 
 **Work item:** B-309, [issue 260](https://github.com/mrchriswanderson/pioneer/issues/260)
-**Status:** `COMMITTED`, not tried in the game yet
+**Status:** `COMMITTED`, seen to work in a hidden game
 
 - In the ship market you tick the parts to keep. The yard moves them into the new ship for 10% of their price, or into its hold when they do not fit. The first officer can order it too.
 
 ## 2026-12-30 -- Fit a part from the hold (cs66)
 
 **Work item:** B-312, step 2, [issue 266](https://github.com/mrchriswanderson/pioneer/issues/266)
-**Status:** `COMMITTED`, not tried in the game yet
+**Status:** `COMMITTED`, seen to work in a hidden game
 
 - A yard with the tech level for it fits a part from the hold, for 10% of its price. The part in that place can go into the hold. The first officer can order it too.
 
 ## 2026-12-30 -- Spare parts in the hold (cs65)
 
 **Work item:** B-312, step 1, [issue 266](https://github.com/mrchriswanderson/pioneer/issues/266)
-**Status:** `COMMITTED`, not tried in the game yet
+**Status:** `COMMITTED`, seen to work in a hidden game
 
 - A ship part can be bought into the hold, taken out of the ship into the hold, and sold from there, by the player and by the first officer. It takes the larger of its volume and its mass.
 - [The design](2026-12-30-spare-parts.md) is a plan of four steps now: store, replace at a yard, replace without a yard, repair.
@@ -57,7 +110,7 @@ metadata:
 **Status:** `COMMITTED`, documents only
 
 - [2026-12-30-trading-network.md](2026-12-30-trading-network.md): what the player and the AI see today, goods, parts, ships and missions at other stations with light delay, networks that differ by faction, old copies by mail ship, trust and lies, and a small first step. Nothing is built.
-- Three questions wait for Chris (form Mac-1230-a81c).
+- Chris's answers (form Mac-1230-a81c): the first step in r4, reading at connected stations, a trading computer with a range, no adapters among humans. New: B-318, the ship computer trades by itself, r7.
 
 ## 2026-12-30 -- The rules of a game, a draft
 

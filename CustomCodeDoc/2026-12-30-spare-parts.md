@@ -101,11 +101,14 @@ The shares are worked out from the dice in `SpaceStation.lua`. Homeworlds and la
 | Where | What fits | Examples |
 | --- | --- | --- |
 | **In flight,** engines off, nobody attacks | Inside the ship, up to 1 t | Autopilot, computers, radar, small shield |
-| **On the ground or docked** | Also outside the hull, up to 2 t | 1 MW pulse cannon, cargo scoop |
-| **Only at a yard** | All the rest | Mining cannons, large shields, hyperdrives |
-| **In an emergency** (question 2) | A class 1 or 2 hyperdrive, up to 4 t, with an engineer of level 4 | So that a spare drive helps where no yard is |
+| **On the ground or docked** | Also outside the hull, up to 2 t | 1 MW pulse cannon, hull shielding, a cargo scoop made for this ship, a class 1 hyperdrive (1.4 t) |
+| **Only at a yard** | All the rest | Mining cannons, large shields, larger hyperdrives |
+| **Also in flight. Decided (Chris, 2026-12-30)** | A class 1 or 2 hyperdrive, with a good engineer. (Proposed) Good means level 4, whatever the drive weighs. It replaces another small one, or goes into a free place | So that a spare drive helps where no yard is |
 
-- **Time:** 2 hours, and 4 more for each ton. The part does not work until it is done. A yard needs no time, as today.
+**The hull** can be mended with metal alloys by anybody of level 1, in flight and on the ground ([cs73](change-sets/cs73-hull-repair-takes-time.md)). In the code all these limits are one table, `data/modules/CrewWork/Rules.lua`.
+
+- **Nothing changes before the work is done.** The old part stays in its place and works until then. So a job that is interrupted, or given up, leaves the ship as it was, and only the time is lost.
+- **Time:** 2 hours, and 4 more for each ton, on the time line that all work of the crew shares ([cs73](change-sets/cs73-hull-repair-takes-time.md)). A better engineer is faster, and two are twice as fast. A yard needs no time, as today.
 - **Level reached:** it always works. No dice, so a good engineer is worth the wage.
 - **One level short:** it takes twice as long, and in 1 of 4 tries the new part is damaged. The game says so before. **The ship is never damaged.** Until damaged parts exist (r7), the part is worth half and works.
 - **Two or more short:** the game refuses, and names the level that is needed.
@@ -156,9 +159,9 @@ spare like the others here.
 
 | Step | What | Release | Size |
 | --- | --- | --- | --- |
-| **1. Store** | Buy a part into the hold, take one out into the hold, sell it from there: [cs65](change-sets/cs65-parts-in-the-hold.md) | r4 | Built, not tried in the game yet |
-| **2. Equip and replace at a yard** | Fit a part from the hold, swap it with the one in its place and keep the old one, with the fitting level of sec. 2: [cs66](change-sets/cs66-fit-from-the-hold.md). Then the trade-in of [cs64](change-sets/cs64-keep-parts.md) | r4, **together with step 1** | Both are built, not tried in the game yet |
-| **3. Replace without a yard** | In flight or landed, by the rules of sec. 3: at first by the captain, with a line that shows the time left. Heavy parts need a yard | r4 if there is time, or r5 | Medium |
+| **1. Store** | Buy a part into the hold, take one out into the hold, sell it from there: [cs65](change-sets/cs65-parts-in-the-hold.md) | r4 | Built, and it works in the game |
+| **2. Equip and replace at a yard** | Fit a part from the hold, swap it with the one in its place and keep the old one, with the fitting level of sec. 2: [cs66](change-sets/cs66-fit-from-the-hold.md). Then the trade-in of [cs64](change-sets/cs64-keep-parts.md) | r4, **together with step 1** | Both are built, and work in the game |
+| **3. Replace without a yard** | In flight or landed, by the rules of sec. 3, by the captain or the crew, over some hours: [cs67](change-sets/cs67-fit-in-flight.md) | r4 | Built. Tried in the game while docked, not in flight |
 | **4. Repair** | The small version below | r5 | Medium |
 
 **After that:** a hired engineer does step 3 and 4 better, and parts float in space and are stolen (with B-174).
@@ -173,19 +176,22 @@ spare like the others here.
 - **A yard repairs it** to 100%, for its price times what is missing, with the repair level of sec. 2.
 - **The captain or an engineer repairs it** to 75%, with metal alloys from the hold and time.
 
+**Later, in r8 (Chris, 2026-12-30):** we look again at what can be replaced where and how. "Maybe we need to land to do some repairs." It depends on levels, with luck: a try can break the spare. Until then the table of sec. 3 holds. This is B-332 in the [backlog](backlog.md).
+
 ## 8. Questions for Chris
 
 | # | Question | Claude recommends |
 | --- | --- | --- |
 | 1 | **Three tech levels from one number:** sell as today, repair one less, fit three less? | Yes |
-| 2 | **May a good engineer fit a spare class 1 or 2 hyperdrive in space?** | Yes. Otherwise a spare drive is of no use where you need it |
+| 2 | **May a good engineer fit a spare class 1 or 2 hyperdrive in space?** | **Decided: yes** (Chris, 2026-12-30) |
 
-**Not checked:** nothing ran in the game. How the shop and the cargo page would look was not worked out.
+**Not checked:** work in flight in the real game, and the pictures of the cargo page and the crew page.
 
 ## History
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | Decided (Chris): a good engineer may fit a class 1 or 2 hyperdrive in space. What can be replaced where is looked at again in r8 (B-332). |
 | 2026-12-30 | Sec. 6: the AI has no hands, and asks the yard, the crew or the captain (Chris). |
 | 2026-12-30 | Sec. 7: Chris set the order, so it is a plan of four steps now, with a small first version of repair. Step 1 is cs65. |
 | 2026-12-30 | First version (Chris: parts in the hold, and a tech level for install and repair). |
