@@ -16,12 +16,16 @@ AI to the game. That is the [copilot](../copilot/README.md).
 The language model comes from outside the game, and we do not control it. What we can give it is knowledge, habits and a character. This is
 an unofficial project of this fork. The Pioneer developers have no part in it.
 
+**Who is who on board** (Chris, 2026-12-29): you, the player, are the **captain** and give the orders. Your AI is the **first officer**: it plans, flies and talks with you.
+From r4 on there is also the **ship computer**, the machine that runs programs. Other ships have captains of their own, and later some of those are AIs. Some file names and
+the setting `PIONEER_CAPTAIN` still say "captain" for your AI, so that links and settings go on working.
+
 | You are... | Open |
 | --- | --- |
-| **A player** who wants to start | [Set up your AI captain](guides/set-up-your-captain.md) |
-| **A player** who wants a captain with character | [Personalities](personalities/README.md) |
+| **A player** who wants to start | [Set up your first officer](guides/set-up-your-captain.md) |
+| **A player** who wants a first officer with character | [Personalities](personalities/README.md) |
 | **Curious** what this project is about | [Where we are heading](guides/where-we-are-heading.md) |
-| **An AI** that is about to fly | [The captain's brief](captain-brief.md) |
+| **An AI** that is about to fly | [The first officer's brief](captain-brief.md) |
 | **An AI** that writes missions | [The storyteller's brief](storyteller-brief.md) |
 | **Making videos** | [Video plan and scripts](guides/videos/README.md) |
 | **A developer** of the copilot or of the story engine | [How agents get this](guides/for-developers.md) |
@@ -31,7 +35,7 @@ an unofficial project of this fork. The Pioneer developers have no part in it.
 | Folder | Holds | Read it |
 | --- | --- | --- |
 | [captain-brief.md](captain-brief.md) | The job on one page | **Always, first** |
-| [personalities/](personalities/README.md) | Six captains, and a blank one to fill in | One of them, second |
+| [personalities/](personalities/README.md) | Six first officers, and a blank one to fill in | One of them, second |
 | [work/ship-care.md](work/ship-care.md) | Fuel, repairs, hyperdrive service, crew, and what happens when the ship is lost | At a station |
 | [work/money-and-missions.md](work/money-and-missions.md) | Jobs, reputation, trade | Before choosing a job |
 | [work/law-and-danger.md](work/law-and-danger.md) | Crimes, fines, pirates, fights | Before carrying cargo or shooting |

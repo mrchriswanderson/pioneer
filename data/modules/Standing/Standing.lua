@@ -13,6 +13,7 @@ local Engine = require 'Engine'
 local Event = require 'Event'
 local Format = require 'Format'
 local Game = require 'Game'
+local GoneShips = require 'GoneShips' -- cs47
 local Lang = require 'Lang'
 local Serializer = require 'Serializer'
 local ShipBuilder = require 'modules.MissionUtils.ShipBuilder'
@@ -291,14 +292,16 @@ Event.Register('onShipDestroyed', function(ship, by)
 	elseif isPolice(ship) then change(faction(), 'destroyed', POINTS.destroyed) end
 end)
 
+local function clean() GoneShips.drop(S.hostile, S.shot, S.runs) end
+
 local function update()
 	if not Game.player or not Game.system then return end
+	clean()
 	for _, ship in ipairs(Space.GetBodies('Ship')) do
 		if M.of(ship) and ship:GetCurrentAICommand() == 'CMD_KILL' then S.hostile[ship] = true end
 	end
 	for ship, at in pairs(S.runs) do
-		if not ship:exists() then S.runs[ship] = nil
-		elseif Game.time - at > GO_S then
+		if Game.time - at > GO_S then
 			S.runs[ship] = nil
 			change(M.of(ship), 'spared', POINTS.spared)
 		end
@@ -320,6 +323,6 @@ Event.Register('onGameStart', function()
 end)
 Event.Register('onGameEnd', function() S = fresh() end)
 
-Serializer:Register('Standing', function() return S end, function(data) loaded = next(data) and data or nil end) -- a save from before this script gives an empty table
+Serializer:Register('Standing', function() clean() return S end, function(data) loaded = next(data) and data or nil end) -- a save from before this script gives an empty table
 
 return M

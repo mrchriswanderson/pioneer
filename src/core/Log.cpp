@@ -18,6 +18,23 @@
 namespace Log {
 	Logger s_defaultLog;
 
+	// FORK: cs05 -- CustomCodeDoc/change-sets/cs05-test-suite.md
+	// Every box with an error or a warning opens here. A test game has no window, so its boxes only go to the log
+	static bool s_boxesHidden = false;
+
+	void HideBoxes() { s_boxesHidden = true; }
+
+	bool ShowBox(uint32_t flags, const char *title, const char *message)
+	{
+		if (s_boxesHidden) {
+			fmt::print(stdout, "BOX {}: {}\n", title, message);
+			fflush(stdout);
+			return false;
+		}
+		SDL_ShowSimpleMessageBox(flags, title, message, 0);
+		return true;
+	}
+
 	std::map<Severity, std::string> s_severityNames = {
 		{ Severity::Fatal, "Fatal:" },
 		{ Severity::Error, "Error:" },
@@ -126,7 +143,7 @@ void Log::Logger::WriteLog(Time::DateTime time, Severity sv, std::string_view ms
 			flags = SDL_MESSAGEBOX_INFORMATION;
 
 		// convert to std::string since we're going to be pausing the program here for the message box anyways
-		SDL_ShowSimpleMessageBox(flags, "Pioneer Warning", std::string(msg).c_str(), 0);
+		ShowBox(flags, "Pioneer Warning", std::string(msg).c_str());
 	}
 }
 
@@ -160,7 +177,7 @@ void Log::LogFatalInternal(const char *message, fmt::format_args args)
 {
 	std::string buffer = fmt::vformat(message, args);
 	GetLog()->LogLevel(Severity::Fatal, buffer);
-	SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "Fatal Error", buffer.c_str(), 0);
+	ShowBox(SDL_MESSAGEBOX_ERROR, "Fatal Error", buffer.c_str());
 	exit(1);
 }
 
@@ -169,7 +186,7 @@ void Log::LogOld(Severity sv, const char *message, fmt::printf_args args)
 	std::string out_message = fmt::vsprintf(fmt::string_view(message), args);
 	GetLog()->LogLevel(sv, out_message);
 	if (sv == Severity::Warning) {
-		SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_WARNING, "Pioneer warning", out_message.c_str(), 0);
+		ShowBox(SDL_MESSAGEBOX_WARNING, "Pioneer warning", out_message.c_str());
 	}
 }
 
@@ -177,7 +194,7 @@ void Log::LogOld(Severity sv, const char *message, fmt::printf_args args)
 {
 	std::string out_message = fmt::vsprintf(fmt::string_view(message), args);
 	GetLog()->LogLevel(Severity::Fatal, out_message);
-	SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "Pioneer error", out_message.c_str(), 0);
+	ShowBox(SDL_MESSAGEBOX_ERROR, "Pioneer error", out_message.c_str());
 
 	exit(1);
 }

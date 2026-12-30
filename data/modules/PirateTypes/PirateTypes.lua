@@ -14,6 +14,7 @@ local CommodityType = require 'CommodityType'
 local Engine = require 'Engine'
 local Event = require 'Event'
 local Game = require 'Game'
+local GoneShips = require 'GoneShips' -- cs47
 local Lang = require 'Lang'
 local MissionUtils = require 'modules.MissionUtils'
 local Scan = require 'modules.AIBridge.Scan'
@@ -79,7 +80,7 @@ end
 
 local function alive(p)
 	local out = {}
-	for _, ship in ipairs(p.ships) do if ship:exists() then out[#out + 1] = ship end end
+	for _, ship in pairs(p.ships) do if ship:exists() then out[#out + 1] = ship end end -- pairs: a damaged saved game has gaps in this list
 	return out
 end
 
@@ -200,7 +201,13 @@ function act.raider(p, t)
 	end
 end
 
+local function clean()
+	GoneShips.drop(S.over)
+	if S.party then S.party.ships = alive(S.party) end
+end
+
 local function update()
+	clean()
 	local p = S.party
 	if not p or not Game.player or not Game.system then return end
 	if not nearest(p) then S.party = nil; return end
@@ -343,10 +350,11 @@ Event.Register('onLeaveSystem', function(ship) if ship:IsPlayer() then forget() 
 Event.Register('onGameStart', function()
 	if loaded then S = loaded end
 	loaded = nil
+	clean()
 	Timer:CallEvery(1, function() update() end)
 end)
 Event.Register('onGameEnd', forget)
 
-Serializer:Register('PirateTypes', function() return S end, function(data) loaded = next(data) and data or nil end) -- a save from before this script gives an empty table
+Serializer:Register('PirateTypes', function() clean() return S end, function(data) loaded = next(data) and data or nil end) -- a save from before this script gives an empty table
 
 return M

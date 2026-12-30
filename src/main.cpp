@@ -4,6 +4,7 @@
 #include "Game.h"
 #include "Pi.h"
 #include "buildopts.h"
+#include "core/Log.h" // FORK: cs05
 #include "core/OS.h"
 #include "galaxy/Galaxy.h"
 #include "galaxy/GalaxyGenerator.h"
@@ -28,6 +29,11 @@ enum RunMode {
 
 extern "C" int main(int argc, char **argv)
 {
+	// FORK: cs05 -- CustomCodeDoc/change-sets/cs05-test-suite.md
+	// Before anything can go wrong: a test game must not open a box on the player's screen
+	for (int i = 1; i < argc; i++)
+		if (std::string(argv[i]) == "HiddenWindow=1") Log::HideBoxes();
+
 #ifdef PIONEER_PROFILER
 	Profiler::detect(argc, argv);
 #endif

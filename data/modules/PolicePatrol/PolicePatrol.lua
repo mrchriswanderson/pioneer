@@ -43,6 +43,9 @@ local showMercy = true
 local piracy = false
 local target = nil
 
+-- FORK: cs47 -- CustomCodeDoc/change-sets/cs47-gone-ships.md. A target that jumped away sends no onShipDestroyed, and the police waited for it forever
+local dropGoneTarget = function () if target and not target:exists() then target = nil end end
+
 local attackShip = function (ship)
 	for i = 1, #patrol do
 		patrol[i]:AIKill(ship)
@@ -238,6 +241,7 @@ local onEnterSystem = function (player)
 	local policeId = system.faction.policeShip
 	Timer:CallEvery(15, function ()
 		if not Game.system or #patrol == 0 then return true end
+		dropGoneTarget() -- FORK: cs47
 		if target then return false end
 
 		local ships = Space.GetBodiesNear(patrol[1], lawEnforcedRange, "Ship")
@@ -295,6 +299,7 @@ local onGameEnd = function ()
 end
 
 local serialize = function ()
+	dropGoneTarget() -- FORK: cs47: a ship that is gone cannot be saved
 	return { patrol = patrol, showMercy = showMercy, piracy = piracy, target = target }
 end
 

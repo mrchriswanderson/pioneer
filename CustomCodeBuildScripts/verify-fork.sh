@@ -3,8 +3,8 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/verify-fork.sh
-# Version: 1.27.0
-# Changed: 2026-12-29 06:40:00 PM PST
+# Version: 1.29.0
+# Changed: 2026-12-29 09:02:44 PM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   Is this fork still in order? Run it before every hand-off and during every upstream merge.
@@ -141,6 +141,8 @@ check_guards() {
   g "cs04 markers in TaskGraph.cpp" 3 'FORK: cs04' src/core/TaskGraph.cpp
   g "cs04 markers in TaskGraph.h" 2 'FORK: cs04' src/core/TaskGraph.h
   g "cs04 a finished set is read with acquire" 1 'm_dependants.load(std::memory_order_acquire) == 0' src/core/TaskGraph.h
+  g "cs05 a hidden game opens no box" 1 '"HiddenWindow=1") Log::HideBoxes();' src/main.cpp
+  g "cs05 no other place opens a box" 1 'SDL_ShowSimpleMessageBox(' src/core/Log.cpp
   g "cs05 the hidden window" 1 'config->Int("HiddenWindow", 0) != 0' src/Pi.cpp
   g "cs03 markers in Pi.cpp" 3 'FORK: cs03' src/Pi.cpp
   g "cs03 the bridge starts and stops with the game" 2 'AiBridge::St[ao][rp]t*(' src/Pi.cpp
@@ -229,6 +231,7 @@ check_guards() {
   g "cs38 markers in SystemView.h" 4 'FORK: cs38' src/SystemView.h
   g "cs38 the system map has the button and the rings" 4 'FORK: cs38' data/pigui/modules/system-view-ui.lua
   g "cs38 the galaxy map has the button" 1 "^			FindMyShip.button()" data/pigui/views/map-sector-view.lua
+  g "cs47 the police forget a target that is gone" 2 "dropGoneTarget() -- FORK: cs47" data/modules/PolicePatrol/PolicePatrol.lua
   g "cs42 the bar at the top has the button" 1 "if FindMyShip.barButton()" data/pigui/modules/fx-window.lua
   g "cs42 the bar has room for it" 1 "IsDocked() and 7 or 6" data/pigui/modules/fx-window.lua
   g "cs38 the key has a name" 1 '"BIND_MAP_FIND_MY_SHIP"' data/lang/input-core/en.json
@@ -296,6 +299,8 @@ echo "Total: $FAILS FAIL, $WARNS WARN"
 # 2026-12-29 - 1.23.0: Guards for cs29 and cs30.
 # 2026-12-29 - 1.24.0: Guard for cs41.
 # 2026-12-29 - 1.25.0: Guards for cs42.
-# 2026-12-29 - 1.26.0: Guards for cs28.
-# 2026-12-29 - 1.27.0: Guards for cs43.
+# 2026-12-29 - 1.26.0: Guard for cs47.
+# 2026-12-29 - 1.27.0: Guards for the message boxes of cs05.
+# 2026-12-29 - 1.28.0: Guards for cs28.
+# 2026-12-29 - 1.29.0: Guards for cs43.
 #-------------------------------------------------------------------------------------/

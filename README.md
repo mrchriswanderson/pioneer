@@ -5,7 +5,7 @@
 > **This is an independent, changed version of [Pioneer](https://pioneerspacesim.net), made with AI, for the Mac first.** It has been changed since December 2026.
 > The Pioneer developers did not make it, do not check it and do not support it. **Please do not report problems with this version to them.**
 
-An open-ended space game with real distances, real orbits and a whole galaxy to visit. Fly, trade, take missions or fight. New here: **an AI can be your copilot.** You talk with it in
+An open-ended space game with real distances, real orbits and a whole galaxy to visit. Fly, trade, take missions or fight. New here: **an AI can be your first officer.** You are the captain. You talk with it in
 a window on the game screen, it plans, and the game's own autopilot flies. You can take the controls back at any moment, and you can play without it.
 
 **Where we want to go:** a universe in which AIs travel and discover, together with players, one galaxy at a time. More in [where we are heading](business-brain/guides/where-we-are-heading.md).

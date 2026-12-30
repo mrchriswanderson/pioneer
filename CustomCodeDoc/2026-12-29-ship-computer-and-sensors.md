@@ -1,6 +1,6 @@
 ---
 name: 2026-12-29-ship-computer-and-sensors
-description: The one draft design for r4 -- sensors, ports, CPU and memory as a chain, programs in Lua shut in a closed room, the program library, the manual for AI agents, the order of work, and a sensor array of drones for the time after r4. Read it before any work on B-040, B-041, B-042, B-043, B-145, B-150 or B-162. The catalog of sensors to buy is in 2026-12-29-sensor-parts.
+description: The one draft design for r4 -- sensors, ports, CPU and memory as a chain, programs in Lua shut in a closed room, the program library, the manual for AI agents, the order of work, and a sensor array of drones for the time after r4. Read it before any work on B-040, B-041, B-042, B-043, B-145, B-150, B-162 or B-202. The catalog of sensors to buy is in 2026-12-29-sensor-parts.
 metadata:
   status: draft -- the main choices are made (Chris, 2026-12-29); only a part of relic matter is open
   owner: Chris
@@ -31,6 +31,7 @@ for physics, the list of sensors and relic matter. **What this is not:** code. E
 | **Can the AI change a program in a fight?** | Yes. The old one keeps running until the new one is ready (sec. 5.3) |
 | **Is a program lost with the ship?** | No. A library on the player's Mac keeps every program, outside the saved game (sec. 5.4) |
 | **Can a program mine?** | Yes. It chooses the piece and when to stop, and the autopilot aims and catches (sec. 5.5) |
+| **Can the computer remember whom we met?** | Later: a database in the ship computer, which programs read in real time (sec. 5.6, proposed for r4.1) |
 | **What does the radar screen show?** | From r4 on, only what the ship's sensors, drones and arrays pick up. The [catalog](2026-12-29-sensor-parts.md) has the parts |
 | **Can drones look for the ship?** | Yes, in r4.1: a few drones form a sensor array and report by radio. It warns early, but its news is too old to aim with (sec. 11) |
 | **What is still open?** | Two of the relic devices, and they can wait (sec. 10) |
@@ -315,7 +316,7 @@ lost too. The library stays, so the AI loads the program again as soon as it has
 - **Every file is checked at each loading**, also our own, because anybody could have changed it in the folder. A file over 64 KB, the largest memory, is refused before it is read.
 - **Programs from others wait for the Lua fixes** (sec. 6.2). Until those are in, the game does not read `from-others/`.
 
-**Not the same as a captain's memory** (B-080, r6). That one holds what happened in one game, its space is limited, and it can be lost or stolen. The library holds only programs and how they did, and has no such limits.
+**Not the same as the first officer's memory** (B-080, r6). That one holds what happened in one game, its space is limited, and it can be lost or stolen. The library holds only programs and how they did, and has no such limits.
 
 ### 5.5 Mining by program
 
@@ -414,6 +415,68 @@ It also keeps the time at 1x near the ground. The program goes on after such a s
 
 **What it earns** (cs32, sec. 3): one hold of 16 t was filled in about 7 minutes, 22 s for each shot, and was worth about $600. By calculation, an hour of pure mining in good ground brings about $17,000 to a ship with
 a large hold. The flights to sell it are not measured. A program never gets tired, so if this is too much, the game has to change and not the program.
+
+### 5.6 A database in the computer
+
+Chris, 2026-12-29: "I like the database in the computer." It is B-202. The reason is the core principle (sec. 1.1): a program can look something up in the middle of a fight, and a language model is too slow for that.
+Everything below is **(Proposed)**, also the release, r4.1.
+
+**What it is:** a list of records about ships that you met. Each one says who it was, where and when, what they flew, and what happened. It is saved with the game, and needs no database program from outside.
+
+| Who | How fast | Does what |
+| --- | --- | --- |
+| **A program** | In real time, within its look | Looks a ship up, and adds a few words |
+| **The AI** | Slowly, between fights | Reads all records, tidies them, writes notes, deletes what is not worth the space, and writes programs that use them |
+| **The player** | -- | Reads the same list on the screen of the ship computer |
+
+**Two new words for programs:**
+
+| Word | What it does |
+| --- | --- |
+| **`records.about(t)`** | The record of the ship in track `t`, or `nil` when there is none, or when nobody knows yet who that ship is |
+| **`records.note(t, {...})`** | Writes into the record of that ship, and makes one if needed. The game adds name, kind, place and date by itself, as far as the ship knows them |
+
+**An example:** it remembers who attacked, and warns when that ship comes back.
+
+```lua
+memory.seen = memory.seen or {}
+
+function look()
+  for _, t in ipairs(tracks) do
+    local old = records.about(t)
+    if t.hostile and ship.attacked and not memory.seen[t.id] then
+      memory.seen[t.id] = true
+      records.note(t, { attacked = true })
+    elseif old and old.attacked and not memory.seen[t.id] then
+      memory.seen[t.id] = true
+      order.tell('This ship attacked us before')
+      if ship.shields < 50 then order.escape() end
+    end
+  end
+end
+```
+
+It was run on 2026-12-29 with the game's own Lua, outside the game, with a stand-in for the two words. The steps are not measured.
+
+**The rules:**
+
+- **Only what your side really learned goes in,** from sensors, a scanner, the radio or your own eyes. So a pirate with a mask or a false name (B-105) can fool it, and gets a record of its own.
+- **A known name is needed.** `about` works only for a ship that is identified ([catalog](2026-12-29-sensor-parts.md) sec. 6.4). A better scanner therefore makes the database worth more.
+- **A record is no permission.** An order to attack a ship that did nothing this time is still refused (sec. 5.2). A program may warn, run or watch.
+- **A record holds numbers and words, never the ship itself.** So a ship that is long gone cannot break a saved game.
+- **Space is limited, and a part to buy:** a fifth socket, for storage. First guesses: 2 KB in the first computer, about 20 records, and modules with 16 KB and 64 KB. When it is full, `note` makes no new record, and the AI is told.
+- **Looking up costs steps,** like everything that a program does. How many is a question for a test.
+
+| Not the same as | Because |
+| --- | --- |
+| **`memory`** (sec. 5.2) | It belongs to one program and is small. The records belong to the ship, and all programs read them |
+| **The library** (sec. 5.4) | It holds programs, outside the saved game |
+| **The first officer's memory** (B-080, r6) | It is what the AI learned, in its own words, and too slow for a fight. It belongs to the first officer, not to the ship |
+
+**When the ship is lost, the records are lost too, unless there is a backup** (Chris, 2026-12-29: "We should also have systems we can do backups to like real computers. So if a ship is destroyed the life pod could keep the
+data, if it has a backup port."). So the escape pod (B-121) keeps the data only when it has a backup port. How backups work gets a design and a backlog entry of its own.
+
+**Open, for Chris:** the release.
 
 ## 6. Is Lua safe enough?
 
@@ -782,6 +845,8 @@ drone 2   working              4 ships are known only through the array
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | Sec. 5.6: the records are lost with the ship, unless there is a backup. An escape pod with a backup port keeps them (Chris). |
+| 2026-12-29 | New: a database in the ship computer, sec. 5.6 (Chris wants it). The details and the release are a proposal. |
 | 2026-12-29 | Chris decided question 10: your own array with drones and satellites, a station's for a fee, and a friendly band's by a deal. |
 | 2026-12-29 | Chris decided questions 7 to 9: the radar screen shows only what sensors pick up, arrays come in r4.1, and drones can be shot. New: linking into an array (sec. 11.7), its state (sec. 11.8), and the [catalog of sensor parts](2026-12-29-sensor-parts.md), with a ping scanner and cloaks. |
 | 2026-12-29 | New: a sensor array for the time after r4, sec. 11, after Chris asked for one. A proposal, with questions 7 to 9 in sec. 10. The relic link is decided (Chris). |

@@ -144,6 +144,18 @@ end
 -- The air that the ship stands in, or that waits at the place of a mission. In atmospheres
 local function airAt(body) return body and body.parent and body.type == 'STARPORT_SURFACE' and body.parent.surfacePressure or 0 end
 
+-- Tells about the first accepted mission for which 'test' is true
+local function mission(lose, why, test)
+	for _, m in pairs(Character.persistent.player.missions) do
+		-- the place of some missions is no path, and asking it for a star system is an error: then nothing is known about it
+		local ok, needs = pcall(test, m)
+		if ok and needs then return lose('the mission ' .. (m:GetTypeDescription() or m.type) .. ' needs ' .. why) end
+	end
+end
+
+-- For Ships.lua, which asks the same about a whole ship (cs45)
+Parts.missionNeeds, Parts.elsewhere, Parts.airAt = mission, elsewhere, airAt
+
 local function losses(old, new)
 	local P, out = Game.player, {}
 	local function lose(text) out[#out + 1] = text end
@@ -154,14 +166,7 @@ local function losses(old, new)
 		if not isA(old, kind) or isA(new, kind) then return false end
 		return #set():GetInstalledOfType(kind) <= 1
 	end
-	local missions = Character.persistent.player.missions
-	local function mission(why, test)
-		for _, m in pairs(missions) do
-			-- the place of some missions is no path, and asking it for a star system is an error: then nothing is known about it
-			local ok, needs = pcall(test, m)
-			if ok and needs then return lose('the mission ' .. (m:GetTypeDescription() or m.type) .. ' needs ' .. why) end
-		end
-	end
+	local function mission(why, test) return Parts.missionNeeds(lose, why, test) end
 
 	if gone('autopilot') then lose('without an autopilot the AI cannot fly the ship') end
 	if isA(old, 'hyperdrive') then
@@ -216,12 +221,13 @@ end
 -- The deals. Each returns the same as those in AIBridge.lua: what it costs, a text for the player, and the deed itself. 'loses' is what
 -- the player must hear before it.
 
--- The shop on the player's screen keeps its own list, and would sell a part that is gone
+-- The shops on the player's screen keep lists of their own, and would sell a part or a ship that is gone
 local function refreshScreen()
 	local view = require 'pigui.views.station-view'
 	local tab = view.tabs[view.currentTab]
-	if tab and tab.id == 'equipmentMarketView' then view:refreshTab(view.currentTab) end
+	if tab and (tab.id == 'equipmentMarketView' or tab.id == 'shipMarketView') then view:refreshTab(view.currentTab) end
 end
+Parts.refreshScreen = refreshScreen
 
 local function instance(equip) return equip:isProto() and equip:Instance() or equip end
 
