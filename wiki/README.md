@@ -27,7 +27,7 @@ reviews code and design. **What this is not:** our own documents. Those are in `
 - **License:** [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), as the wiki states for its content. The
   full text is in [licenses/CC-BY-SA-3.0.txt](../licenses/CC-BY-SA-3.0.txt). Keep this license on these files and on
   anything adapted from them.
-- **Added by our fork:** the pages under "Our fork" in sec. 3, the page [Thrusters](thrusters.md), the note about the Orbit planner in the [Manual](manual.md#orbital-map-f6), and the section "Thrusters and turning" on each ship page.
+- **Added by our fork:** the pages under "Our fork" in sec. 3, the page [Thrusters](thrusters.md), the notes at the top of [Tutorials](tutorials.md) and in the [Manual](manual.md#orbital-map-f6), and the section "Thrusters and turning" on each ship page.
 - **Credit:** the contributors of the Pioneer wiki. Each page's history is behind its `source` link.
 - **Copied on** 2026-12-25: 228 pages, with redirects followed.
 - **Changed from the original:** converted to Markdown, front matter added, links between pages made relative, and the
@@ -60,6 +60,9 @@ reviews code and design. **What this is not:** our own documents. Those are in `
 | Page | Last edit | Wiki's mark | Starts with |
 | --- | --- | --- | --- |
 | [Manual](manual.md) | 2024 |  | Pioneer is a space adventure game set in the Milky-way galaxy at the turn of the 31st century. The game is... |
+| [Your first hour](your-first-hour.md) | 2026 | our own page | From the main menu to the first money: a job, take-off, autopilot, docking, pay. |
+| [System map](system-map.md) | 2026 | our own page | Every button of the system map, its two clocks, finding your ship, L4 and L5, and the hyperspace clouds. |
+| [Autopilot and warp](autopilot-and-warp.md) | 2026 | our own page | How to give orders to the autopilot, where it is not safe, and when to slow down. |
 | [Orbit planner](orbit-planner.md) | 2026 | our own page | What the Orbit planner on the system map is for, what each of its rows does, and one example. |
 | [Basic flight](basic-flight.md) | 2021 |  | Space flight could feel quite different for someone who was born on a planet and used to driving a car or... |
 | [How to start](how-to-start.md) | 2025 |  | You have found a game called Pioneer? Great!Pioneer is a space adventure game, and the best is: it is... |
