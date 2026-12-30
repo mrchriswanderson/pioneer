@@ -2,7 +2,7 @@
 name: 2026-12-29-species-file
 description: A draft of the file that describes a creature or plant -- its body first, for r5 -- with the rule that decides which planet it can live on, life codes and families, three example files tried on the game's own worlds, and what a pilot notices. Read it before any work on B-159.
 metadata:
-  status: draft -- Chris chose the body part for r5 first (2026-12-29); the fields, rules, numbers and examples are Claude's proposal; nothing is built
+  status: draft -- Chris chose the body part for r5 first, the first creature, how to take a sample and where strange life is (2026-12-29, sec. 10); the fields, rules, numbers and examples are Claude's proposal; nothing is built
   owner: Chris
   written: 2026-12-29
 ---
@@ -13,7 +13,7 @@ metadata:
 Everything is Claude's proposal, unless it says Chris. Every number is a first guess, to be tuned in play.
 
 > **What Chris decided (2026-12-29):** creatures made from a pattern, based on carbon, silicon or another chemistry, with DNA or something like it. Creatures and plants first, with intelligent life as a rare
-> mystery. r5 brings creatures, plants, samples and traces. **The body part of the file comes first** (form Mac-1229-a024).
+> mystery. r5 brings creatures, plants, samples and traces. **The body part of the file comes first** (form Mac-1229-a024). Three more answers are in sec. 10.
 
 | Question | Answer |
 | --- | --- |
@@ -85,8 +85,8 @@ One JSON file for each pattern, in a new folder such as `data/creatures/`. No fi
 
 **Two rules for the story:**
 
-- **No strange life on the public maps,** which reach about 50 light years (B-172). Somebody would have seen it long ago. There, only life like ours exists.
-- **None where many people live.** They would have built on it.
+- **No strange life on the public maps,** which reach about 50 light years (B-172) (decided, Chris). Somebody would have seen it long ago. There, only life like ours exists.
+- **None where many people live.** They would have built on it (Claude).
 
 ## 4. Life codes and families
 
@@ -120,6 +120,7 @@ A small script outside the game applied steps 1 and 2 of sec. 3 to the 199 rocky
 
 - **The rule works with values that the game has.** No new data for planets is needed.
 - **Titan has no liquid in the game's data,** although the real one has lakes. So the cold pattern asks for thick air and not for liquid.
+- **Strange life near Sol is out** (sec. 10), so Titan and Mercury stay empty in the game. They only show that the rule works. The slow stone needs worlds from the generator, farther out.
 - **Not known yet:** how many of the galaxy's other planets would fit. They come from the generator, and only the game can count them. That is the first step in sec. 9.
 
 **A grazer,** life like ours:
@@ -203,7 +204,7 @@ A small script outside the game applied steps 1 and 2 of sec. 3 to the 199 rocky
 | --- | --- | --- |
 | **1. From orbit** | A reading does not fit: a warm spot that moves, a line in the rock that was not there last week | The planet scanner, which works for missions only today (B-138 needs the same change) |
 | **2. A closer look** | Your AI suggests what could explain it. You choose what to test | Research (B-137) |
-| **3. A sample** | The ship lands near the place and takes one | A new part for the ship, or a drone (r4.1) |
+| **3. A sample** | The ship lands near the place and takes one | A new part for the ship (decided, Chris) |
 | **4. The code** | One group of letters, then more from a lab | A page for finds in the Log Book |
 | **5. What you do with it** | Publish, sell or keep it. Name the creature | B-137 and B-172 |
 
@@ -248,16 +249,19 @@ The same file gets a second part when aliens can talk. Chris has not confirmed t
 
 Steps 1 and 2 can be written with scripts alone, by what was read.
 
-## 10. Open choices for Chris
+## 10. Decided by Chris
 
-| No. | Question | Claude recommends |
-| --- | --- | --- |
-| 1 | **Which creature comes first?** | The slow stone. It needs no moving animal on the screen, and nothing else in the game is like it |
-| 2 | **How do you take a sample?** | The ship lands and uses a new part. A drone can do it later, where landing is too dangerous |
-| 3 | **Strange life only beyond the public maps, about 50 light years?** | Yes. It rewards the long trip |
+Form Mac-1229-6d5a, 2026-12-29:
+
+| Question | Answer |
+| --- | --- |
+| **Which creature comes first?** | The slow stone. It needs no moving animal on the screen, and nothing else in the game is like it |
+| **How do you take a sample?** | The ship lands and uses a new part. A drone can follow later, where landing is too dangerous (Claude) |
+| **Where is strange life?** | Only beyond the public maps, about 50 light years out |
 
 ## History
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | Chris answered the three open choices (sec. 10, form Mac-1229-6d5a). |
 | 2026-12-29 | First version (Chris: the body part for r5 first, form Mac-1229-a024). |
