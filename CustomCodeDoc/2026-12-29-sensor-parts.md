@@ -1037,7 +1037,7 @@ It was run on 2026-12-30 with the game's own Lua, outside the game, with a stand
 
 ### 12.7 Records of what was scanned
 
-It is the database of the ship computer (B-202, proposed for r4.1), and it then holds **every object and not only ships:**
+The database of the ship computer (B-202) comes in r4 and has types of records ([design](2026-12-29-ship-computer-and-sensors.md) sec. 5.6). In r4.1 the type `object` is added, and it then holds **every object and not only ships:**
 
 | In a record | Example |
 | --- | --- |
@@ -1047,7 +1047,7 @@ It is the database of the ship computer (B-202, proposed for r4.1), and it then 
 | **Names**, all of them | "MV Dorothea", before that "Kestrel" |
 
 - **A ship with a new name can be recognized** by its readings, but only as "could be the same". Two ships of one kind look alike. A coating or another load changes them.
-- **So the rule of the database changes a little.** Today's design finds a record only for a ship that is identified. A contact without a name would get `records.like(t)`: the most similar records, with a percentage.
+- **So the rule of the database changes a little.** In r4 it finds a ship only when that is identified. A contact without a name would get `db.like(t)`: the most similar records, with a percentage.
 - **Rocks and boxes are gone after a jump,** as the game deletes them. A record of one is a note about a place and not a thing to return to. Asteroids and stations stay.
 - **Records can move on a PMU, and be sold:** stations want data on strange things (B-138).
 
@@ -1162,7 +1162,7 @@ Chris, 2026-12-30: "Have a bunch of different elements and other things and add 
 | Release | Part |
 | --- | --- |
 | **r4** | Readings of radar and laser, and of infrared with step 5. Six kinds of rock, ice among them. What a rock holds. The guess, the common library, the link, radar programs, and what the AI reads |
-| **r4.1** | Records of every object (B-202) |
+| **r4.1** | Records of every object, in the database of r4 (B-202) |
 | **r5** | Mass and density. Learning from logs, PMUs, parts and own scans. Wrecks, debris, lost boxes, relics and the first creature. Three new goods |
 
 **The work,** a guess: readings and the guess are one change set, in scripts. The page on the screen, the link and the programs are one more each. The library of ships can be worked out from the game's own data, and that of rocks is short. Together it makes r4 clearly larger.
