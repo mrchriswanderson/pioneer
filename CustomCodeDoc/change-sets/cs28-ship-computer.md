@@ -15,7 +15,7 @@ metadata:
 | **Work item** | B-120 |
 | **Status** | `COMMITTED`. Flown by a script in hidden test copies, not by a person yet |
 | **Touches** | `CMakeLists.txt`, `src/Pi.cpp` |
-| **Files of ours** | `src/shipcomputer/ProgramRoom.h`, `src/shipcomputer/ProgramRoom.cpp`, `src/shipcomputer/LuaShipComputer.h`, `src/shipcomputer/LuaShipComputer.cpp`, `src/test/TestProgramRoom.cpp`, `data/modules/ShipComputer/ShipComputer.lua`, `data/programs/careful-fighter.lua`, `data/modules/AIBridge/AIBridge.lua`, `data/modules/AIBridge/Practice.lua`, `CustomCodeBuildScripts/tests/ship-computer.sh`, `CustomCodeBuildScripts/measure/FlyShipComputer.lua` |
+| **Files of ours** | `src/shipcomputer/ProgramRoom.h`, `src/shipcomputer/ProgramRoom.cpp`, `src/shipcomputer/LuaShipComputer.h`, `src/shipcomputer/LuaShipComputer.cpp`, `src/test/TestProgramRoom.cpp`, `data/modules/ShipComputer/ShipComputer.lua`, `data/programs/careful-fighter.lua`, `data/modules/AIBridge/AIBridge.lua`, `data/modules/AIBridge/Practice.lua`, `CustomCodeBuildScripts/tests/ship-computer.sh`, `CustomCodeBuildScripts/measure/FlyShipComputer.lua`, `CustomCodeBuildScripts/measure/MeasurePrograms.lua` |
 | **Design** | [The ship computer and its sensors](../2026-12-29-ship-computer-and-sensors.md), step 1 of sec. 9 |
 
 ## 1. What it is for
@@ -55,10 +55,10 @@ Everything is in `ShipComputer.lua`. **The numbers to change are in `M.parts`.**
 - The autopilot still flies and aims with perfect eyes, as the pirates do. That is step 4 of the design.
 
 **Different from the design:** an order may carry a reason, such as `order.escape('shields 28%, below 30%')`. The window shows it. It costs no time on the port. With the reasons, and one change that allows for a
-ship without shields, **Careful fighter** needs 3.2 KB and at most 55, 75 and 145 steps with one, three and ten ships. The design measured 2.1 KB and 45, 57 and 96.
+ship without shields, **Careful fighter** needs 3.6 KB and at most 64, 84 and 154 steps with one, three and ten ships. The design measured 2.1 KB and 45, 57 and 96.
 So the first computer reacts within 1.9 s with three ships around, not 1.8 s.
 
-**Not in this piece:** the orders `dock` and `jump_away`, `ship.gun_heat`, more than one program, and changing a program in flight.
+**Not in this piece:** the orders `dock` and `jump_away`, `ship.gun_heat`, more than one program, and changing a program in flight. The AI can do the last one since [cs43](cs43-ai-programs.md).
 
 ## 4. The closed room
 
@@ -104,8 +104,23 @@ step each, and so is a full clear-up when the memory is nearly used up. The limi
 
 The first attack came 0.61 to 1.69 s after the first hit.
 
-**Is the delay the reason that it loses to the strong pirate?** Three more fights ran with almost no delay. Two were lost after 24 and 26 s, and in the third the ship was still alive after 100 s with 14% hull.
-There it began to run at 25 to 28% shields. So the rule "run below 30%" seems too late against this pirate at any speed. **The program matters here at least as much as the speed.**
+These fights were flown with the first version of **Careful fighter**, which ran at shields below 30%.
+
+**When should it run?** `measure-fights.sh --programs` flies many fights at once with a copy of each rule, as late as the first computer. With 100 fights for each rule against the strong pirate, and 40 against three weak ones:
+
+| The ship runs | Strong pirate: won | lost | Three weak: won | lost |
+| --- | --- | --- | --- | --- |
+| At shields below 30% (first version) | 0% | 90% | 35% | 23% |
+| At shields below 60% | 1% | 80% | 45% | 38% |
+| Never | 18% | 82% | 58% | 8% |
+| At hull below 70%, and 30 points behind (now) | 17% | 81% | 45% | 8% |
+
+The rest got away, or was still open after 120 seconds.
+
+- **Running earlier does not help.** The strong pirate is as fast as we are and has twice the gun. A ship that turns away stops shooting.
+- **So Careful fighter now runs only when its hull is below 70% and it is worse off than the enemy.** Against the strong pirate, most fights are still lost. That is the gun, not the program.
+- In real practice fights the new one won 2 of 4 against the strong pirate, lost one and was still alive after 90 s in the last one. It won 2 of 2 against three weak ones.
+- **An earlier test with almost no delay** also lost 2 of 3 with the old rule. So the program mattered more than the speed.
 
 **Taking the controls**, each flown once by the script:
 
@@ -123,4 +138,5 @@ There it began to run at 25 to 28% shields. So the rule "run below 30%" seems to
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | Careful fighter runs only when it is losing, after 820 measured fights. |
 | 2026-12-29 | First version. |

@@ -3,8 +3,8 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/measure-fights.sh
-# Version: 1.0.0
-# Changed: 2026-12-28 07:40:00 PM PST
+# Version: 1.1.0
+# Changed: 2026-12-29 07:00:00 PM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   Flies test fights in a hidden copy of the game and prints the results as tables: how often
@@ -16,6 +16,7 @@
 #     --rounds N     how often each fight is flown (10)
 #     --only TEXT    only fights with this text in their name, such as "scavenger", or "decisions"
 #     --details      also one line for each fight
+#     --programs     in place of that: when should a program of the ship computer run away (cs28)
 #
 #   It needs a built game (build-mac.sh). It changes nothing in the repository, and does not
 #   touch your saved games.
@@ -28,6 +29,7 @@ usage() { sed -n '/^# Notes:/,/^#---/p' "${BASH_SOURCE[0]}" | sed -e '1d;$d' -e 
 ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 ROUNDS=10
 ONLY=nil
+SCRIPT=MeasureFights
 HIDE="PROGRESS\|END\|DETAIL"
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -35,6 +37,7 @@ while [ $# -gt 0 ]; do
     --rounds)  ROUNDS=${2:-}; shift ;;
     --only)    ONLY="[==[${2:-}]==]"; shift ;;
     --details) HIDE="PROGRESS\|END" ;;
+    --programs) SCRIPT=MeasurePrograms ;;
     *)         echo "[measure-fights] Error: unknown option '$1'. Nothing was run." >&2; exit 2 ;;
   esac
   shift
@@ -51,7 +54,7 @@ trap 'exit 130' INT TERM
 # -c: on a Mac disk the copy shares its content with the original, so it takes no space
 cp -Rc "$ROOT/data" "$WORK/data" 2>/dev/null || cp -R "$ROOT/data" "$WORK/data"
 mkdir -p "$WORK/data/modules/MeasureFights" "$WORK/home/Library/Application Support"
-cp "$ROOT/CustomCodeBuildScripts/measure/MeasureFights.lua" "$WORK/data/modules/MeasureFights/"
+cp "$ROOT/CustomCodeBuildScripts/measure/$SCRIPT.lua" "$WORK/data/modules/MeasureFights/"
 echo "return { rounds = $ROUNDS, only = $ONLY }" > "$WORK/data/modules/MeasureFights/Plan.lua"
 
 LOG="$WORK/log.txt"
@@ -76,4 +79,5 @@ grep '\[MEASURE\] ' "$LOG" | grep -v "\] \($HIDE\)" | sed 's/.*\[MEASURE\] //'
 # Change Log (oldest first; add new entries at the end)
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # 2026-12-28 - 1.0.0: First version (cs22).
+# 2026-12-29 - 1.1.0: --programs (cs28).
 #-------------------------------------------------------------------------------------/
