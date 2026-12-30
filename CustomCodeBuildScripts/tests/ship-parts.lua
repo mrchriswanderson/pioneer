@@ -94,7 +94,7 @@ for _, name in ipairs { 'TollTakers.TollTakers', 'PirateTypes.PirateTypes' } do 
 
 local real = { utils = 'data/libs/utils.lua', HullConfig = 'data/libs/HullConfig.lua', EquipSet = 'data/libs/EquipSet.lua', EquipType = 'data/libs/EquipType.lua', Equipment = 'data/libs/Equipment.lua',
 	['.Types'] = 'data/modules/Equipment/Types.lua', ['modules.AIBridge.Parts'] = 'data/modules/AIBridge/Parts.lua', ['modules.AIBridge.Ships'] = 'data/modules/AIBridge/Ships.lua', Passengers = 'data/libs/Passengers.lua',
-	CargoManager = 'data/libs/CargoManager.lua', SpareParts = 'data/libs/SpareParts.lua', ShipTrade = 'data/libs/ShipTrade.lua', ['pigui.libs.keep-parts'] = 'data/pigui/libs/keep-parts.lua' }
+	CargoManager = 'data/libs/CargoManager.lua', SpareParts = 'data/libs/SpareParts.lua', ShipTrade = 'data/libs/ShipTrade.lua', FieldFit = 'data/libs/FieldFit.lua', ['pigui.libs.keep-parts'] = 'data/pigui/libs/keep-parts.lua' }
 local loaded = {}
 package.core = stub
 function logWarning(text) print('warning: ' .. text) end
@@ -887,6 +887,92 @@ draw(core.BUY_SHIP)
 check('a part that is gone stops the trade on the screen', P.shipId == 'coronatrix' and cash == 10000000)
 open(); pick 'natrix'; cash = 1; draw(name 'misc.autopilot'); draw(core.BUY_SHIP)
 check('too little money: nothing has changed', P.shipId == 'coronatrix' and cash == 1 and installed 'misc.autopilot')
+
+-- ---------------------------------------------------------------------------------------------------------------------
+-- cs67: somebody on board fits a part, without a yard
+
+local FieldFit = require 'FieldFit'
+local captain, expert = { engineering = 15 }, { engineering = 56 }
+P.shipId = 'coronatrix'
+local function flight(state)
+	begin('full', 0)
+	P.GetFlightState = function() return state end
+end
+-- What a place holds now, and everything that must stay the same
+local function all() return string.format('%.6f %.6f %d %.2f %d', P.mass_cap, P.equipVolume, P.usedCargo, cash, #hold():GetParts()) end
+check('a new captain has level 2', FieldFit.level(captain) == 2 and FieldFit.level(expert) == 8 and FieldFit.level({ engineering = 34 }) == 4)
+
+flight 'FLYING'
+add 'sensor.radar'
+local radar = spare 'sensor.radar'
+local radarSlot = set:GetFreeSlotForEquip(radar)
+local job = FieldFit.plan(P, captain, radar, radarSlot)
+check('the captain can fit a radar in flight', not job.why and job.risk == 0 and near(job.hours, 2 + 4 * radar.mass), job.why)
+check('planning changes nothing', spare 'sensor.radar' == radar and not set:GetItemInSlot(radarSlot))
+local had2 = cash
+check('at the end it is in, for no money', FieldFit.finish(job, 0) and installed 'sensor.radar' == radar and #hold():GetParts() == 0 and cash == had2)
+local ok2, again = FieldFit.finish(job, 0)
+check('it cannot end twice', not ok2 and again.why == 'NOT_IN_HOLD', again.why)
+
+-- Outside, and heavy parts
+flight 'FLYING'
+add(LASER1); add(LASER2); add(DRIVE1); add(DRIVE2)
+place, l1, l2 = set:GetSlotHandle 'laser_front_s2', installed(LASER1), spare(LASER1)
+local driveSlot, heavy = set:GetSlotHandle 'hyperdrive', spare(LASER2)
+check('nobody works on the hull in flight', FieldFit.plan(P, expert, l2, place, l1).why == 'OUTSIDE_IN_FLIGHT')
+P.GetFlightState = function() return 'LANDED' end
+job = FieldFit.plan(P, expert, l2, place, l1)
+check('on the ground they do', not job.why and near(job.hours, 10), job.why)
+check('a heavy laser needs a yard', FieldFit.plan(P, expert, heavy, place, l1).why == 'YARD_ONLY')
+check('so does a class 2 hyperdrive', FieldFit.plan(P, expert, spare(DRIVE2), driveSlot, installed(DRIVE1)).why == 'YARD_ONLY')
+check('a class 1 is light enough on the ground', not FieldFit.plan(P, expert, spare(DRIVE1), driveSlot, installed(DRIVE1)).why)
+P.GetFlightState = function() return 'FLYING' end
+check('and not in flight', FieldFit.plan(P, expert, spare(DRIVE1), driveSlot, installed(DRIVE1)).why == 'GROUND_ONLY')
+hold():RemovePart(heavy); hold():RemovePart(spare(DRIVE2))
+check('the hold has room for the shielding', add 'hull.atmospheric_shielding_s1')
+local shell = spare 'hull.atmospheric_shielding_s1'
+check('hull shielding is outside too', FieldFit.plan(P, expert, shell, set:GetSlotHandle 'hull_1').why == 'OUTSIDE_IN_FLIGHT', FieldFit.plan(P, expert, shell, set:GetSlotHandle 'hull_1').why)
+
+-- The skill: enough, one short, two short. The part gets a level for the test
+flight 'LANDED'
+local light = Equipment.Get(LASER1):Instance()
+hold():AddPart(light)
+light.tech_level = 6 -- to fit: 3
+job = FieldFit.plan(P, captain, light, place and set:GetSlotHandle 'laser_front_s2', installed(LASER1))
+check('one level short takes twice as long, with a risk', not job.why and near(job.hours, 2 * (2 + 4 * light.mass)) and job.risk == 0.25, job.why)
+light.tech_level = 7
+job = FieldFit.plan(P, captain, light, job.slot, installed(LASER1))
+check('two short is refused', job.why == 'SKILL' and job.about.level == 4 and job.about.has == 2, job.why)
+light.tech_level = 6
+local worthNew, oldLaser = light.price, installed(LASER1)
+job = FieldFit.plan(P, captain, light, job.slot, oldLaser)
+local fine, broken = FieldFit.finish(job, 0.1)
+check('bad luck: it works, and is worth half', fine and broken and installed(LASER1) == light and near(light.price, worthNew / 2) and spare(LASER1) == oldLaser)
+job = FieldFit.plan(P, expert, oldLaser, job.slot, light)
+fine, broken = FieldFit.finish(job, 0)
+check('an expert never damages a part', fine and not broken and near(oldLaser.price, worthNew) and installed(LASER1) == oldLaser)
+
+-- The ship changes while they work
+flight 'FLYING'
+add 'sensor.radar'
+radar = spare 'sensor.radar'; radarSlot = set:GetFreeSlotForEquip(radar)
+job = FieldFit.plan(P, captain, radar, radarSlot)
+local other = Equipment.Get 'sensor.radar':Instance()
+set:Install(other, radarSlot)
+local before = all()
+fine, again = FieldFit.finish(job, 0)
+check('a place that was filled in the meantime stops it', not fine and again.why == 'NO_PLACE' and all() == before)
+set:Remove(other); hold():RemovePart(radar)
+before = all()
+fine, again = FieldFit.finish(job, 0)
+check('a part that is gone stops it', not fine and again.why == 'NOT_IN_HOLD' and all() == before)
+
+-- A scoop of another ship
+flight 'LANDED'
+local foreign = Equipment.Get(scoop):Instance(); foreign:SpecializeForShip(HullConfig.GetHullConfig 'natrix')
+hold():AddPart(foreign)
+check('a scoop of another ship needs a yard', FieldFit.plan(P, expert, foreign, nil).why == 'YARD_MAKES_IT')
+for _, why in ipairs { 'NOT_IN_HOLD', 'YARD_MAKES_IT', 'YARD_ONLY', 'GROUND_ONLY', 'OUTSIDE_IN_FLIGHT', 'SKILL' } do check(why .. ' has a text', rawget(lsp, why)) end
 
 print(string.format('%s  %d of %d checks', failed == 0 and 'PASS' or 'FAIL', tests - failed, tests))
 os.exit(failed == 0 and 0 or 1)

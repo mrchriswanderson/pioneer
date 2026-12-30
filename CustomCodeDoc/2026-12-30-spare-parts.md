@@ -101,11 +101,12 @@ The shares are worked out from the dice in `SpaceStation.lua`. Homeworlds and la
 | Where | What fits | Examples |
 | --- | --- | --- |
 | **In flight,** engines off, nobody attacks | Inside the ship, up to 1 t | Autopilot, computers, radar, small shield |
-| **On the ground or docked** | Also outside the hull, up to 2 t | 1 MW pulse cannon, cargo scoop |
-| **Only at a yard** | All the rest | Mining cannons, large shields, hyperdrives |
+| **On the ground or docked** | Also outside the hull, up to 2 t | 1 MW pulse cannon, hull shielding, a cargo scoop made for this ship, a class 1 hyperdrive (1.4 t) |
+| **Only at a yard** | All the rest | Mining cannons, large shields, larger hyperdrives |
 | **In an emergency** (question 2) | A class 1 or 2 hyperdrive, up to 4 t, with an engineer of level 4 | So that a spare drive helps where no yard is |
 
-- **Time:** 2 hours, and 4 more for each ton. The part does not work until it is done. A yard needs no time, as today.
+- **Nothing changes before the work is done.** The old part stays in its place and works until then. So a job that is interrupted, or given up, leaves the ship as it was, and only the time is lost.
+- **Time:** 2 hours, and 4 more for each ton. A yard needs no time, as today.
 - **Level reached:** it always works. No dice, so a good engineer is worth the wage.
 - **One level short:** it takes twice as long, and in 1 of 4 tries the new part is damaged. The game says so before. **The ship is never damaged.** Until damaged parts exist (r7), the part is worth half and works.
 - **Two or more short:** the game refuses, and names the level that is needed.

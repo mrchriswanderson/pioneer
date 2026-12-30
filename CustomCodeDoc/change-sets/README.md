@@ -12,7 +12,7 @@ metadata:
 **What this is.** Every change we carry in one of upstream's files. Check each upstream merge against it, because a merge
 can undo a change without any error.
 
-**The next number is cs67.** cs13 was not used here. cs28, cs31, cs43, cs44, cs46, cs48 to cs50, cs53, cs55, cs57 and cs59 to cs63 are on branches of their own. Numbers are never used twice.
+**The next number is cs72:** cs67 is here, and cs70 and cs71 are for the crew. cs13 was not used here. cs28, cs31, cs43, cs44, cs46, cs48 to cs50, cs53, cs55, cs57 and cs59 to cs63 are on branches of their own. Numbers are never used twice.
 
 | # | Change set | Status | Document | Work item |
 | --- | --- | --- | --- | --- |
@@ -24,6 +24,7 @@ can undo a change without any error.
 | cs06 | The version on the screen | `COMMITTED` | [cs06-version-on-screen.md](cs06-version-on-screen.md) | B-074 |
 | cs07 | Missions with a story, and the agent that writes them | `LIVE-VERIFIED` | [cs07-story-missions.md](cs07-story-missions.md) | B-069 |
 | cs08 | Scanning ships, pilots with different skill, the chance of winning | `COMMITTED` | [cs08-scan-and-pilots.md](cs08-scan-and-pilots.md) | B-072, B-075, B-076 |
+| cs67 | The crew fits a part without a yard | The rules only, on a branch | [cs67-fit-in-flight.md](cs67-fit-in-flight.md) | B-312 |
 | cs66 | Fit a part from the hold, and keep the old one | On a branch, not tried in the game yet | [cs66-fit-from-the-hold.md](cs66-fit-from-the-hold.md) | B-312 |
 | cs65 | Spare parts in the hold: buy, take out, sell | On a branch, not tried in the game yet | [cs65-parts-in-the-hold.md](cs65-parts-in-the-hold.md) | B-312 |
 | cs64 | Keep your parts when you trade in your ship | On a branch, not tried in the game yet | [cs64-keep-parts.md](cs64-keep-parts.md) | B-309 |
