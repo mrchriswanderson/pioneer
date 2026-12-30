@@ -1238,3 +1238,9 @@ void Space::EnsureFrameHierarchyContainment()
 {
 	EnsureFrameContainmentRecursive(m_rootFrameId);
 }
+
+//====================================================================================\
+// Change Log (oldest first; add new entries at the end)
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+// 2026-12-28 - cs16: A collision uses the shape of the bodies.
+//------------------------------------------------------------------------------------/

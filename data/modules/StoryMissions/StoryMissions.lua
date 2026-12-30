@@ -741,3 +741,18 @@ end
 M.stations, M.handleOf, M.catalogSize = stations, handleOf, #catalog
 
 return M
+
+--====================================================================================\
+-- Change Log (oldest first; add new entries at the end)
+--++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+-- 2026-12-26 - cs07: First version: missions with a story, from files or from an AI that writes them.
+-- 2026-12-26 - cs07: An accepted errand no longer counts as not taken.
+-- 2026-12-26 - cs11: Dangerous missions, with a pirate on the way.
+-- 2026-12-28 - cs18: A deal with a band also holds for its pirates in a mission.
+-- 2026-12-28 - cs20: New kinds of story missions: another star, cargo, a passenger, pirates as the client.
+-- 2026-12-28 - cs20: A ship with an empty tank still counts as one that can jump.
+-- 2026-12-28 - cs22: Weaker pirates in dangerous missions, but with full shields.
+-- 2026-12-28 - cs22: No very good pilots at a low danger.
+-- 2026-12-28 - cs26: Stronger pirates at a middle and a high danger.
+-- 2026-12-29 - cs29: The mission ends when the ship is lost and the player is in the escape pod.
+--------------------------------------------------------------------------------------/

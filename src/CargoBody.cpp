@@ -209,3 +209,10 @@ void CargoBody::SetLabel(const std::string &label)
 	GetModel()->SetLabel(label);
 	Body::SetLabel(label);
 }
+
+//====================================================================================\
+// Change Log (oldest first; add new entries at the end)
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+// 2026-12-30 - cs52: Loose cargo has its real weight, and big rocks break.
+// 2026-12-30 - cs52: Small rubbish turns into dust, and a rock can hold something of value.
+//------------------------------------------------------------------------------------/

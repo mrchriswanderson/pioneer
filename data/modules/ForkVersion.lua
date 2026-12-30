@@ -31,3 +31,9 @@ ui.registerModule('mainMenu', { id = 'fork-version', draw = draw })
 ui.registerModule('game', { id = 'fork-version', draw = draw })
 
 return { text = text }
+
+--====================================================================================\
+-- Change Log (oldest first; add new entries at the end)
+--++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+-- 2026-12-26 - cs06: First version: the version is always on the screen.
+--------------------------------------------------------------------------------------/

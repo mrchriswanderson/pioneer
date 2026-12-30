@@ -52,3 +52,10 @@ constexpr double SIDE_EXHAUST_VELOCITY = 10000.0;
 double GetTurnTime(double angle, double accel, double maxRate);
 
 #endif /* SHIPTURNING_H */
+
+//====================================================================================\
+// Change Log (oldest first; add new entries at the end)
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+// 2026-12-28 - cs16: First version: how fast a ship turns, from its size and its crew.
+// 2026-12-28 - cs23: Ships turn by the place and size of their thrusters.
+//------------------------------------------------------------------------------------/

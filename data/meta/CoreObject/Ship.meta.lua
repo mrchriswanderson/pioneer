@@ -145,3 +145,9 @@ function Ship:GetOrbit() end
 ---@param target Body? Optional body to target with the missile
 ---@return Body? missile The spawned missile if valid
 function Ship:SpawnMissile(stats, target) end
+
+--====================================================================================\
+-- Change Log (oldest first; add new entries at the end)
+--++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+-- 2026-12-28 - cs22: SetShieldsPercent, which charges the shields.
+--------------------------------------------------------------------------------------/

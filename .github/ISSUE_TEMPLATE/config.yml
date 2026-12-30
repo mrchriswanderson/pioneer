@@ -7,3 +7,9 @@ contact_links:
   - name: How to fly
     url: https://github.com/mrchriswanderson/pioneer/blob/master/wiki/basic-flight.md
     about: The flight manual, copied from Pioneer's wiki.
+
+#=====================================================================================\
+# Change Log (oldest first; add new entries at the end)
+#+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+# 2026-12-29 - cs39: Links to our own pages.
+#-------------------------------------------------------------------------------------/

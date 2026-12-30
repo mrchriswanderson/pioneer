@@ -223,3 +223,9 @@ InfoView:registerView({
 	end,
 	windows = flightlogWindowsLayout
 })
+
+--====================================================================================\
+-- Change Log (oldest first; add new entries at the end)
+--++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+-- 2026-12-28 - cs19: The Log Book page shows notes, missions and events.
+--------------------------------------------------------------------------------------/

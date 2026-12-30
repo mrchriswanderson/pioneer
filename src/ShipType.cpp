@@ -261,3 +261,9 @@ void ShipType::Init()
 	if (ShipType::player_ships.empty())
 		Error("No playable ships have been defined! The game cannot run.");
 }
+
+//====================================================================================\
+// Change Log (oldest first; add new entries at the end)
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+// 2026-12-28 - cs23: How far the main engine of a missile tilts. The fuel tank mass may have decimals.
+//------------------------------------------------------------------------------------/

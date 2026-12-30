@@ -343,3 +343,12 @@ Serializer:Register('EscapePod', function()
 end, function(data) loaded = next(data) and data or nil end)
 
 return M
+
+--====================================================================================\
+-- Change Log (oldest first; add new entries at the end)
+--++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+-- 2026-12-29 - cs29: First version: losing the ship no longer ends the game.
+-- 2026-12-29 - cs29: Tells the player first when all stations are full.
+-- 2026-12-29 - cs29: The camera shows the pod from near, and the last window stands before the station's screen.
+-- 2026-12-29 - cs47: Ships that are gone are taken off the lists, and are not saved.
+--------------------------------------------------------------------------------------/

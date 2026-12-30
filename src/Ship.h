@@ -401,3 +401,12 @@ public:
 };
 
 #endif /* _SHIP_H */
+
+//====================================================================================\
+// Change Log (oldest first; add new entries at the end)
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+// 2026-12-28 - cs22: Scripts can charge shields.
+// 2026-12-29 - cs29: The escape pod comes before the player's death.
+// 2026-12-29 - cs32: The command that shoots at the ground of an asteroid.
+// 2026-12-30 - cs52: The command that catches or breaks a rock.
+//------------------------------------------------------------------------------------/

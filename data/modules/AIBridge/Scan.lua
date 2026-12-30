@@ -282,3 +282,12 @@ function M.chance(ship, reports, seen, count)
 end
 
 return M
+
+--====================================================================================\
+-- Change Log (oldest first; add new entries at the end)
+--++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+-- 2026-12-26 - cs08: First version: what the ship knows about another ship, and the chance of winning.
+-- 2026-12-28 - cs14: A mask can deceive a scan.
+-- 2026-12-28 - cs16: A scan tells how fast a ship turns, and the chance of winning counts it.
+-- 2026-12-28 - cs22: A mining cannon counts as a gun, and a ship that poses as stronger is seen as strong.
+--------------------------------------------------------------------------------------/

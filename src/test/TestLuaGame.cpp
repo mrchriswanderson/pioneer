@@ -30,3 +30,9 @@ TEST_CASE("Game.InHyperspace without a flight")
 	lua_settop(l, top);
 	Lua::Uninit();
 }
+
+//====================================================================================\
+// Change Log (oldest first; add new entries at the end)
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+// 2026-12-28 - cs21: First version: no crash when a script asks about hyperspace without a flight.
+//------------------------------------------------------------------------------------/

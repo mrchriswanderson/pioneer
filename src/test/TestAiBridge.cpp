@@ -170,3 +170,11 @@ TEST_CASE("AI bridge")
 }
 
 #endif
+
+//====================================================================================\
+// Change Log (oldest first; add new entries at the end)
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+// 2026-12-26 - cs03: First version: the copilot's web server, tested without a game.
+// 2026-12-26 - cs07: The two tokens are told apart.
+// 2026-12-28 - B-096: Each copy of the game has a file of its own.
+//------------------------------------------------------------------------------------/

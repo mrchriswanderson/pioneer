@@ -333,3 +333,9 @@ inline std::string stringf(const char *fmt, const T0 &p0, const T1 &p1, const T2
 }
 
 #endif
+
+//====================================================================================\
+// Change Log (oldest first; add new entries at the end)
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+// 2026-12-25 - cs01: to_string for long and unsigned long, which are types of their own on a Mac.
+//------------------------------------------------------------------------------------/

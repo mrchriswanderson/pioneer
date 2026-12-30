@@ -43,3 +43,11 @@ function M.save(slots)
 end
 
 return M
+
+--====================================================================================\
+-- Change Log (oldest first; add new entries at the end)
+--++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+-- 2026-12-28 - cs19: First version: the saved games of the AI copilot, and the one that Continue loads.
+-- 2026-12-28 - cs19: The two saved games of the AI take turns.
+-- 2026-12-29 - cs27: The saved games on the way.
+--------------------------------------------------------------------------------------/

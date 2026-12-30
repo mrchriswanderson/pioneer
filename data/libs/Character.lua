@@ -980,3 +980,9 @@ Serializer:Register("Characters", serialize, unserialize)
 Serializer:RegisterClass("Character", Character)
 
 return Character
+
+--====================================================================================\
+-- Change Log (oldest first; add new entries at the end)
+--++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+-- 2026-12-29 - cs30: Everybody has an age, also in a saved game from before.
+--------------------------------------------------------------------------------------/

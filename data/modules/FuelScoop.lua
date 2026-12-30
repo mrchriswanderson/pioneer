@@ -48,3 +48,10 @@ Event.Register("onPlayerCatchTooFast", function (piece, speed, limit)
 	told = Game.time
 	Game.AddCommsLogLine(lm.TOO_FAST:interp { item = piece:GetLabel(), speed = string.format('%d', speed), limit = string.format('%d', limit) })
 end)
+
+--====================================================================================\
+-- Change Log (oldest first; add new entries at the end)
+--++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+-- 2026-12-30 - cs52: Tells the tons of a catch, and when a piece is too fast for it.
+-- 2026-12-30 - cs52: Tells when something of value was in a rubbish rock.
+--------------------------------------------------------------------------------------/

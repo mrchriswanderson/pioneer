@@ -3,15 +3,16 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/verify-fork.sh
-# Version: 1.36.0
-# Changed: 2026-12-30 11:23:13 AM PST
+# Version: 1.39.0
+# Changed: 2026-12-30 01:06:13 PM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   Is this fork still in order? Run it before every hand-off and during every upstream merge.
 #   Read-only and offline: it changes nothing and fetches nothing.
 #   It checks the remotes, the branch, that we carry the recorded upstream commit, that the
 #   license files are upstream's, that every upstream file we changed is in a change set, the
-#   guards, and that our own files are ASCII.
+#   guards, that our own files are ASCII, and that each file of ours, and each upstream file that
+#   we changed, has a change log at its end (CustomCodeDoc/README.md sec. 2).
 #
 #   Usage:
 #     CustomCodeBuildScripts/verify-fork.sh            # check everything
@@ -262,6 +263,82 @@ check_ascii() {
   if [ -z "$files" ]; then report PASS "our files are ASCII"; else report FAIL "not ASCII: $(printf '%s' "$files" | tr '\n' ' ')"; fi
 }
 
+# Files that had no change log on 2026-12-30, because open pull requests change them. Add the log when the last of
+# those is merged, and take the file off this list. Never add a file here.
+LOG_LATER='
+CMakeLists.txt
+CustomCodeBuildScripts/measure/MeasureFights.lua
+CustomCodeBuildScripts/tests/ship-parts.lua
+copilot/src/handbook.ts
+copilot/src/server.ts
+copilot/test/handbook.test.ts
+copilot/test/memory.test.ts
+data/libs/Rocks.lua
+data/libs/Ship.lua
+data/modules/AIBridge/AIBridge.lua
+data/modules/AIBridge/Memory.lua
+data/modules/AIBridge/Mining.lua
+data/modules/AIBridge/Practice.lua
+data/modules/AIBridge/Sensors.lua
+data/modules/LogBook/LogBook.lua
+data/modules/PirateTypes/PirateTypes.lua
+data/modules/Pirates.lua
+data/modules/StoryMissions/Check.lua
+data/modules/TollTakers/TollTakers.lua
+data/pigui/modules/radar.lua
+data/pigui/modules/system-view-ui.lua
+data/pigui/modules/time-window.lua
+data/pigui/views/game.lua
+data/pigui/views/map-sector-view.lua
+src/MinedPiece.cpp
+src/MinedPiece.h
+src/Pi.cpp
+src/ShipAICmd.cpp
+src/ShipAICmd.h
+src/ShipAICmdMine.cpp
+src/SystemView.cpp
+src/lua/LuaGame.cpp
+src/lua/LuaShip.cpp
+src/lua/LuaSystemView.cpp
+src/ship/PlayerShipController.cpp
+src/ship/Propulsion.cpp
+src/ship/Propulsion.h
+src/test/TestStoryMissions.cpp
+'
+
+# Function without_log - Print each of the given files that does not end with a change log that has an entry
+without_log() {
+  awk '
+    function finish() { if (file != "" && !(log_seen && entry && last ~ /^(#|\/\/|--)-+\/$/)) print file }
+    FNR == 1 { finish(); file = FILENAME; log_seen = 0; entry = 0 }
+    /^(#|\/\/|--) Change Log \(oldest first; add new entries at the end\)$/ { log_seen = 1; entry = 0 }
+    log_seen && /^(#|\/\/|--) 20[0-9][0-9]-[0-9][0-9]-[0-9][0-9] - / { entry = 1 }
+    { last = $0 }
+    END { finish() }' "$@"
+}
+
+# Function check_logs - Check that our files, and the upstream files we changed, have a change log at the end
+check_logs() {
+  local file files=() fails=0 later=0
+  # New files count before they are committed. Not here: files that cannot hold a comment, generated files, documents, and
+  # shaders, because the lines of the log end in a backslash, which joins lines there on some drivers and is an error on others.
+  while IFS= read -r file; do
+    if [ -s "$file" ]; then files+=("$file"); fi
+  done < <({ git -c core.quotePath=false diff --name-only --no-renames "$UPSTREAM_NOW"; git -c core.quotePath=false ls-files --others --exclude-standard; } |
+    grep -E '(\.(lua|cpp|h|c|ts|mjs|js|py|sh|yml|yaml)|(^|/)CMakeLists\.txt)$' | sort -u)
+  if [ "${#files[@]}" -eq 0 ]; then report FAIL "no file of ours was found, so no change log was checked"; return; fi
+  while IFS= read -r file; do
+    case "$LOG_LATER" in
+      *"
+$file
+"*) later=$((later + 1)) ;;
+      *) fails=$((fails + 1)); report FAIL "$file has no change log at its end: CustomCodeDoc/README.md sec. 2" ;;
+    esac
+  done < <(without_log "${files[@]}")
+  if [ "$fails" -eq 0 ]; then report PASS "our files and the ones we changed have a change log at the end ($((${#files[@]} - later)) files)"; fi
+  if [ "$later" -gt 0 ]; then report WARN "$later files get their change log after the open pull requests that change them: LOG_LATER in this script"; fi
+}
+
 check_remotes
 check_branch
 if ! git cat-file -e "$UPSTREAM_NOW^{commit}" 2>/dev/null; then
@@ -274,6 +351,7 @@ else
   report PASS "carries $UPSTREAM_REPO at $(git log -1 --format='%h (%cs)' "$UPSTREAM_NOW")"
   check_licenses
   check_changes
+  check_logs
 fi
 check_guards
 check_ascii
@@ -322,4 +400,5 @@ echo "Total: $FAILS FAIL, $WARNS WARN"
 # 2026-12-30 - 1.32.0: Guards for cs54.
 # 2026-12-30 - 1.34.0: Guards for cs56.
 # 2026-12-30 - 1.36.0: Guards for cs58.
+# 2026-12-30 - 1.39.0: Each file of ours, and each upstream file that we changed, needs a change log at its end.
 #-------------------------------------------------------------------------------------/

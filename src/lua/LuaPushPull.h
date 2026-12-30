@@ -185,3 +185,9 @@ inline std::tuple<std::remove_reference_t<Types>...> pi_lua_multiple_pull(lua_St
 }
 
 #endif
+
+//====================================================================================\
+// Change Log (oldest first; add new entries at the end)
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+// 2026-12-25 - cs01: pi_lua_generic_push for size_t, which is a type of its own on a Mac.
+//------------------------------------------------------------------------------------/

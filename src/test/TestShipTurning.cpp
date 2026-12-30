@@ -79,3 +79,10 @@ TEST_CASE("Ship turning: from the place of the thrusters")
 	noseOnly.UseNozzles({ { vector3d(0, 0, -8), vector3d(0, 1, 0), 1000.0 } });
 	CHECK(noseOnly.nozzleTorque.x == 0.0);
 }
+
+//====================================================================================\
+// Change Log (oldest first; add new entries at the end)
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+// 2026-12-28 - cs16: First version: how fast ships turn.
+// 2026-12-28 - cs23: Ships turn by the place and size of their thrusters.
+//------------------------------------------------------------------------------------/

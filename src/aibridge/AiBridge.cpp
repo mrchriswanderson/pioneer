@@ -544,3 +544,11 @@ namespace AiBridge {
 } // namespace AiBridge
 
 #endif // _WIN32
+
+//====================================================================================\
+// Change Log (oldest first; add new entries at the end)
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+// 2026-12-26 - cs03: First version: an AI copilot can fly the player's ship.
+// 2026-12-26 - cs07: A second token, for the AI that writes missions.
+// 2026-12-28 - B-096: Each copy of the game has a file of its own.
+//------------------------------------------------------------------------------------/

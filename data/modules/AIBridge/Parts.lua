@@ -340,3 +340,10 @@ function Parts.shop(station, a, array, radar)
 end
 
 return Parts
+
+--====================================================================================\
+-- Change Log (oldest first; add new entries at the end)
+--++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+-- 2026-12-29 - cs40: First version: the AI sells, buys and swaps the parts of the ship.
+-- 2026-12-29 - cs45: Shares its work with Ships.lua.
+--------------------------------------------------------------------------------------/

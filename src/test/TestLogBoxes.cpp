@@ -12,3 +12,9 @@ TEST_CASE("Message boxes of a game without a window go to the log")
 	Log::HideBoxes();
 	CHECK_FALSE(Log::ShowBox(0, "Test", "This is a test and not an error"));
 }
+
+//====================================================================================\
+// Change Log (oldest first; add new entries at the end)
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+// 2026-12-29 - cs05: First version: a hidden test game opens no message box.
+//------------------------------------------------------------------------------------/

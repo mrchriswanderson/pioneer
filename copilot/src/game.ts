@@ -216,3 +216,12 @@ function withNews(text: string, reply: Reply): string {
   const extra = news(reply);
   return Object.keys(extra).length ? `${text}\n${JSON.stringify(extra)}` : text;
 }
+
+//====================================================================================\
+// Change Log (oldest first; add new entries at the end)
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+// 2026-12-26 - cs03: First version: the link to the game.
+// 2026-12-26 - cs07: The link can also belong to the AI that writes missions.
+// 2026-12-28 - cs19: Hands over the memory of the AI captain.
+// 2026-12-28 - B-096: Works with several copies of the game at the same time.
+//------------------------------------------------------------------------------------/

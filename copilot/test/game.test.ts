@@ -105,3 +105,10 @@ test("another copy that opens or closes does not take the AI away", async (t) =>
   assert.deepEqual((await game.call("status")).events, []);
   assert.deepEqual((await game.copies()).map((c) => c.number), [a!.port]); // the file of a crashed copy is no copy
 });
+
+//====================================================================================\
+// Change Log (oldest first; add new entries at the end)
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+// 2026-12-26 - cs03: First version: the link to the game, against a stand-in for it.
+// 2026-12-28 - B-096: Works with several copies of the game at the same time.
+//------------------------------------------------------------------------------------/

@@ -499,3 +499,9 @@ local unserialize = function (data)
 end
 
 Serializer:Register('CrewContracts',serialize,unserialize)
+
+--====================================================================================\
+-- Change Log (oldest first; add new entries at the end)
+--++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+-- 2026-12-29 - cs30: Shows the age.
+--------------------------------------------------------------------------------------/

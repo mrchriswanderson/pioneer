@@ -378,3 +378,11 @@ void Projectile::Add(Body *parent, const ProjectileData &prData, const vector3d 
 	Projectile *p = new Projectile(parent, prData, pos, baseVel, dirVel);
 	Pi::game->GetSpace()->AddBody(p);
 }
+
+//====================================================================================\
+// Change Log (oldest first; add new entries at the end)
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+// 2026-12-30 - cs51: What a mining laser shoots loose looks like a rock.
+// 2026-12-30 - cs52: One shot can give several rocks with a real weight.
+// 2026-12-30 - cs52: A rock can hold something of value.
+//------------------------------------------------------------------------------------/

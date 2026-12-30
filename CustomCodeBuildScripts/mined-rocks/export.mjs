@@ -102,3 +102,11 @@ lod ${pixels} {
 }
 `).join('')}`));
 }
+
+//====================================================================================\
+// Change Log (oldest first; add new entries at the end)
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+// 2026-12-30 - cs51: First version: writes the rocks as models for the game.
+// 2026-12-30 - cs51: Makes the kinds of rock at the same time.
+// 2026-12-30 - cs52: Every shape has a volume of one cubic meter.
+//------------------------------------------------------------------------------------/

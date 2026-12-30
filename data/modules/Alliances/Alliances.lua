@@ -349,3 +349,16 @@ Event.Register('onGameEnd', function() S = fresh() end)
 Serializer:Register('Alliances', function() clean() return S end, function(data) loaded = next(data) and data or nil end) -- a save from before this script gives an empty table
 
 return M
+
+--====================================================================================\
+-- Change Log (oldest first; add new entries at the end)
+--++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+-- 2026-12-28 - cs18: First version: deals with a band of pirates.
+-- 2026-12-28 - cs18: Helpers start 15 to 25 km away.
+-- 2026-12-28 - B-106: A game saved before this script existed loads.
+-- 2026-12-28 - cs19: Deals go into the Log Book.
+-- 2026-12-28 - cs22: Stronger helpers, with full shields.
+-- 2026-12-28 - cs22: Helpers start nearer to the fight.
+-- 2026-12-28 - cs26: Two or three helpers, stronger and nearer.
+-- 2026-12-29 - cs47: Ships that are gone are taken off the lists, and are not saved.
+--------------------------------------------------------------------------------------/

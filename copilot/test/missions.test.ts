@@ -58,3 +58,10 @@ test("the storyteller uses its own token and only its own commands", async () =>
     rmSync(home, { recursive: true, force: true });
   }
 });
+
+//====================================================================================\
+// Change Log (oldest first; add new entries at the end)
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+// 2026-12-26 - cs07: First version: the mission server, against a stand-in for the game.
+// 2026-12-28 - B-096: Works with several copies of the game at the same time.
+//------------------------------------------------------------------------------------/

@@ -414,3 +414,9 @@ Event.Register("onGameEnd", onGameEnd)
 Serializer:Register("FlightLog", serialize, unserialize)
 
 return FlightLog
+
+--====================================================================================\
+-- Change Log (oldest first; add new entries at the end)
+--++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+-- 2026-12-28 - cs19: A note keeps its author, the player or the AI.
+--------------------------------------------------------------------------------------/

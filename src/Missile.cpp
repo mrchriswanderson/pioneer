@@ -390,3 +390,9 @@ void Missile::AIKamikaze(Body *target)
 		delete m_curAICmd;
 	m_curAICmd = new AICmdKamikaze(this, target);
 }
+
+//====================================================================================\
+// Change Log (oldest first; add new entries at the end)
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+// 2026-12-28 - cs23: A missile turns by its real length and weight, and its engine tilts.
+//------------------------------------------------------------------------------------/

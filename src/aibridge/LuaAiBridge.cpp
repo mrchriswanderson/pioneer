@@ -79,3 +79,11 @@ void LuaAiBridge::Register()
 
 	LUA_DEBUG_END(l, 0);
 }
+
+//====================================================================================\
+// Change Log (oldest first; add new entries at the end)
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+// 2026-12-26 - cs03: First version: an AI copilot can fly the player's ship.
+// 2026-12-26 - cs03: A practice game cannot replace a save of the player.
+// 2026-12-26 - cs07: Tells the scripts whether a call comes from the AI that writes missions.
+//------------------------------------------------------------------------------------/

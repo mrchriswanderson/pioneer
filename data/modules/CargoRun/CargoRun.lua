@@ -907,3 +907,9 @@ Event.Register("onReputationChanged", onReputationChanged)
 Mission.RegisterType('CargoRun',l.CARGORUN, buildMissionDescription)
 
 Serializer:Register("CargoRun", serialize, unserialize)
+
+--====================================================================================\
+-- Change Log (oldest first; add new entries at the end)
+--++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+-- 2026-12-29 - cs29: The mission ends when the ship is lost and the player is in the escape pod.
+--------------------------------------------------------------------------------------/

@@ -81,3 +81,11 @@ for name, at in pairs { MakeShipNear = 2, MakeShipOrbit = 2, MakeShipLanded = 2,
 end
 
 return M
+
+--====================================================================================\
+-- Change Log (oldest first; add new entries at the end)
+--++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+-- 2026-12-26 - cs08: First version: pilots with different skill.
+-- 2026-12-28 - cs22: A ship that comes to fight has a gun and full shields.
+-- 2026-12-28 - cs22: atMost: a limit for the skill of a pilot.
+--------------------------------------------------------------------------------------/

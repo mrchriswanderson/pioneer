@@ -48,3 +48,9 @@ body:
       description: >-
         A picture helps. After a crash, the file output.txt helps too. It is in the folder Library/Application Support/Pioneer
         in your home folder. Copy it before you start the game again.
+
+#=====================================================================================\
+# Change Log (oldest first; add new entries at the end)
+#+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+# 2026-12-29 - cs39: First version: our own bug page.
+#-------------------------------------------------------------------------------------/

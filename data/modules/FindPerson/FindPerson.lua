@@ -604,3 +604,9 @@ Event.Register("onReputationChanged", onReputationChanged)
 Mission.RegisterType("FindPerson", l.FIND_PERSON, buildMissionDescription)
 
 Serializer:Register("FindPerson", serialize, unserialize)
+
+--====================================================================================\
+-- Change Log (oldest first; add new entries at the end)
+--++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+-- 2026-12-29 - cs29: The mission ends when the ship is lost and the player is in the escape pod.
+--------------------------------------------------------------------------------------/

@@ -368,3 +368,9 @@ Orbit DynamicBody::ComputeOrbit() const
 
 	return Orbit::FromBodyState(pos, vel, mass);
 }
+
+//====================================================================================\
+// Change Log (oldest first; add new entries at the end)
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+// 2026-12-28 - cs16: A body can be harder to turn around one axis than around another.
+//------------------------------------------------------------------------------------/

@@ -346,3 +346,9 @@ void ModelBody::TimeStepUpdate(const float timestep)
 
 	m_model->UpdateAnimations();
 }
+
+//====================================================================================\
+// Change Log (oldest first; add new entries at the end)
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+// 2026-12-30 - cs52: A model can be drawn larger or smaller.
+//------------------------------------------------------------------------------------/

@@ -311,3 +311,9 @@ void RenderStateCache::ClearBuffers(bool colorBuffer, bool depthBuffer, Color cl
 	if (m_activeRenderState.scissorTest)
 		glEnable(GL_SCISSOR_TEST);
 }
+
+//====================================================================================\
+// Change Log (oldest first; add new entries at the end)
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+// 2026-12-25 - cs02: GetVertexFormatDescForVAO, for BindVertexBufferToVAO.
+//------------------------------------------------------------------------------------/

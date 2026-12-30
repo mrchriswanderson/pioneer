@@ -17,3 +17,9 @@ bool Log::KeepPreviousLog(const std::string &filename, const std::string &previo
 	std::filesystem::rename(path(filename), path(previous), error);
 	return !error;
 }
+
+//====================================================================================\
+// Change Log (oldest first; add new entries at the end)
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+// 2026-12-28 - cs21: First version: the log of the game before is kept.
+//------------------------------------------------------------------------------------/

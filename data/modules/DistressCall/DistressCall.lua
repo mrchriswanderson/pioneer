@@ -392,3 +392,10 @@ Serializer:Register('DistressCall', function()
 end, function(data) loaded = next(data) and data or nil end) -- a save from before this script gives an empty table
 
 return M
+
+--====================================================================================\
+-- Change Log (oldest first; add new entries at the end)
+--++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+-- 2026-12-29 - cs33: First version: a distress call for a ship without fuel.
+-- 2026-12-29 - cs47: Ships that are gone are taken off the lists, and are not saved.
+--------------------------------------------------------------------------------------/
