@@ -50,6 +50,7 @@ Calculated, not flown, with the flights, for a hold of 32 t: about $41,000 an ho
 - `Sites.lua` has the tons, the turns and the numbers. It looks every 10 seconds of game time for rocks that are left behind.
 - New for scripts: `Space.SpawnRock` and `Space.TakeRock`. A new rock is found by the game one step later, so the program waits a second.
 - The ship stops below 1,500 m before it collects, because the autopilot fires while it still comes down. While it stops or waits for rocks, no autopilot is on, and `holding` tells `AIBridge.lua` that nobody switched it off.
+- Lua allows 200 local names at the top of a file. Together with cs53, cs57 and cs74, `AIBridge.lua` had 201, and the game could not have loaded it. Two `do` blocks, around `concern` and around the window's `draw`, now keep their helpers to themselves. Merge this change set before the last of those.
 - `Mining.lua`: `goOn` asks for remembered rocks before a new shot, and `wanted` follows the turn.
 
 ## 5. Tests
