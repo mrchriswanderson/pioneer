@@ -220,7 +220,7 @@ For comparison, measured from the collision shapes: `coronatrix` 11.3 m, `sinona
 
 **One species, three ships: the slow stone's people.** A small scout, a trader and a big old one.
 
-- **Why this one?** Stone is what a simple generator can do well. Nothing else in the game looks like it. No window, no cabin and no face is needed. And the backlog already proposes a slow silicon people as the first (B-159).
+- **Why this one?** Stone is what a simple generator can do well. Nothing else in the game looks like it. No window, no cabin and no face is needed. And the slow stone is the first creature in the game (Chris, 2026-12-29, B-159), so its people would be no stranger.
 - **Why three ships?** One could be luck. Three show whether the family look works.
 
 | Step | What | Done when | Who judges |
@@ -244,7 +244,7 @@ For comparison, measured from the collision shapes: `coronatrix` 11.3 m, `sinona
 | When | What | Number | Why then |
 | --- | --- | --- | --- |
 | **Any time after r4** | Steps 1 to 3: pictures and the model viewer. Nothing in the game | B-209, B-210 | It needs no aliens, and tells us early whether the way works |
-| **r5** | **One old, empty ship of the slow people, as a find.** No one is on board | B-209 | r5 brings traces of other life, and Chris wants intelligent life as a rare mystery |
+| **r5** | **One old, empty ship of the slow people, as a find,** more than 50 light years out, where strange life is (Chris, B-159). No one is on board | B-209 | r5 brings traces of other life, and Chris wants intelligent life as a rare mystery |
 | **r7** | They fly: 12 ships, the filter by species, the first link and the first mixed ship as a clue | B-209, B-211 | Species in factions are in r7 (B-201). That design expects ships that look like ours there, and this would change it |
 | **r7 or r8** | Hybrid parts: first one from history, as equipment. Then one from research | B-212 | Research is in r5, but trust between two peoples needs peoples. New technology appears in shops from r8 (B-132) |
 | **r8 or later** | More species, one at a time. Choosing parts for your own ship | B-209, B-213 | |

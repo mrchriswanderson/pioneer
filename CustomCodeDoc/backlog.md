@@ -346,8 +346,8 @@ A small release right after r4 (Chris, 2026-12-29). It needs the tracks and the 
 - [ ] **B-202** **A database in the ship computer:** whom you met, where, what they flew and what happened (Chris, 2026-12-29: "I like the database in the computer"). A program looks things up in real
   time, such as "this ship attacked us before", which a language model cannot do. The AI reads and tidies the same records between fights. Storage is limited, and a part to buy. It is not the first officer's
   memory (B-080). It is lost with the ship unless there is a backup, and an escape pod with a backup port keeps the data (Chris, 2026-12-29). r4.1 and the other details are Claude's proposal: [design](2026-12-29-ship-computer-and-sensors.md) sec. 5.6
-- [ ] **B-205** **Backups, as on real computers:** the escape pod keeps the data of a lost ship, if it has a backup port (Chris, 2026-12-29). It covers the AI's memory, the database (B-202) and the programs in the
-  ship computer. A station keeps a free copy from each docking too (Chris). Proposals from Claude: a copy has an age, and the AI in the new ship says what it last remembers. This is the first piece of the smart box.
+- [ ] **B-205** **Backups, as on real computers:** the escape pod keeps the data of a lost ship, if it has a backup port (Chris, 2026-12-29). It covers the database (B-202) and the programs in the
+  ship computer. The AI and its memory need none, because they are in the captain (B-204). A station keeps a free copy from each docking too (Chris). Proposals from Claude: a copy has an age, and the AI says what the computer lost. A page with the AI's memory comes with it.
   **In r4.1, with the database** (Chris, 2026-12-29): [design](2026-12-29-ai-box-and-backups.md) sec. 5
 
 ### 4.3 Release r5: living stories
@@ -395,6 +395,7 @@ copilot (Chris, 2026-12-26). How it works is not designed yet. The first step wa
   - **A proposal from Claude:** the planet decides what can live there. The game already has the values, and scripts can read them: life, average temperature, liquids, air and metals
   - **A proposal from Claude:** scans, samples and comparing codes are research (B-137)
   - **Decided (Chris, 2026-12-29): the file for the body comes first, for r5.** The part for a people comes later. The fields, the rule for planets and three examples are Claude's proposal: [draft](2026-12-29-species-file.md)
+  - **Decided too (Chris, 2026-12-29):** the slow silicon creature comes first. The ship lands and takes a sample with a new part. Strange life exists only beyond the public maps, about 50 light years out
   - **Decided (Chris, 2026-12-29):** creatures and plants first, with intelligent life as a rare mystery to find. The [storyteller's brief](../business-brain/storyteller-brief.md) sec. 3
     says what a mission may tell
   - **Aliens whom you meet, trade with and fight:** Chris asked how much of it we can build, and in which release. **From Claude's proposal, Chris
@@ -406,7 +407,7 @@ copilot (Chris, 2026-12-26). How it works is not designed yet. The first step wa
     | **r6** | Talking, trading and fighting, together with the AI captains. At first in ships that look like ours |
     | **r8 or later** | Faces, ships and stations of their own, one species at a time, because each needs new art |
 
-    It starts with one species that is really strange, perhaps a slow one based on silicon. Nobody walks on foot, because the game cannot do that
+    It starts with the slow one based on silicon (decided). Nobody walks on foot, because the game cannot do that
 
 **Industry in r5** (Chris, 2026-12-29: "a way to refine and create parts in space or on a planet. With fuel and everything needed", and refineries on planets, "that can be built and purchased").
 Decided (Chris, 2026-12-29): the refinery in the ship comes first, your own plants come in r5, and a plant earns only from goods that somebody brought. That B-184 to B-186 and B-189 are in r5 too, and all details,
@@ -427,14 +428,13 @@ are Claude's proposal: [draft](2026-12-29-industry.md).
 - [ ] **B-037** **An AI explorer** that travels from system to system by itself and keeps a logbook
 - [ ] **B-045** **Memory:** a ship's log, saved with the game, that a new session or another model can read. Its space is limited, so the AI has to choose what to keep (Chris)
 - [ ] **B-080** **The first officer's memory** that can be saved and moved to another ship or another AI, and perhaps lost, traded or stolen. Described below (Chris)
-- [ ] **B-204** **The AI agent as a smart box:** it is a part of the ship, its memory is saved, and it starts up from that memory, also with another model. It connects to the ship, to the ship computer and to other
-  systems (Chris, 2026-12-29: "like a Robot"). It grows out of B-080. r6 and the details are Claude's proposal: [2026-12-29-ai-box-and-backups.md](2026-12-29-ai-box-and-backups.md). Backups (B-205) come earlier
-  - **Decided (Chris, 2026-12-29):** the box is the AI copilot. It moves with you when you buy another ship, and takes no slot
-  - **An idea from Chris, not decided:** "Maybe we can think about an implant in us". Claude proposes both: the AI thinks in the box, and an implant keeps the bond when the ship is lost (sec. 2.1 there)
-- [ ] **B-207** **What the box can be plugged into:** a station, a drone, your second ship, an ally's ship, each with a key that somebody gives and can take back (Chris: "it can connect to other systems as a box". The keys
+- [ ] **B-204** **The AI agent is an implant in you:** all of it is in the captain, and nothing of it is ever lost. Its memory is saved, and it starts up from that memory, also with another model. It connects to the ship, to the
+  ship computer and to other systems (Chris, 2026-12-29). It began as a smart box in the ship, "like a Robot". It grows out of B-080. r6 and the details are Claude's proposal: [design](2026-12-29-ai-box-and-backups.md)
+- [ ] **B-207** **What the AI can connect to:** a station, a drone, your second ship, an ally's ship, each with a key that somebody gives and can take back (Chris: "it can connect to other systems as a box". The keys
   are Claude's proposal, sec. 7 there)
-- [ ] **B-208** **Boxes of strangers, and what can go wrong:** a box in a wreck with a story in it, and a box that is copied, stolen or tampered with. For the real AI, a stranger's box is data, never instructions (Claude, sec. 9
-  there). **Decided (Chris, 2026-12-29):** pirates may copy, steal or change your box in a later release, with a sign beforehand and a switch to turn it off. The first box in a wreck could come in r5, with the explorers (B-193)
+- [ ] **B-208** **Boxes of strangers, and pirates who want your data:** a box in a wreck with a story in it, because another AI may still live in a box. For the real AI, a stranger's box is data, never instructions (Claude, sec. 9
+  there). The first one could come in r5, with the explorers (B-193)
+  - **Open:** Chris said yes to pirates who copy, steal or change your AI box, later, with a sign beforehand and a switch. Now there is no box of yours. Claude proposes that they go for the ship computer's data and never for the AI
 - [ ] **B-046** **The context window as part of the game:** a gauge shows how full it is. The game can only estimate it, from what it sends and receives (Chris)
 - [ ] **B-105** **False names:** a ship that you know comes back under another name, and a first officer with a memory can notice it (Claude)
 - [ ] **B-183** **A shipyard where you pay to store a ship** (Chris, 2026-12-29). It means that you can own more than one ship. Today you own exactly one: when you buy a ship, the
@@ -447,6 +447,8 @@ are Claude's proposal: [draft](2026-12-29-industry.md).
     tells you what happened, from the Log Book. Waking takes a moment, so a late call is a danger
   - The game already counts the time that somebody sleeps, but nothing adds to it yet ([cs30](change-sets/cs30-age.md)). The need for a watch is also in the
     [technology tree](2026-12-29-technology-tree.md)
+
+**Newer than this text:** the AI is an implant in the captain, and its memory is never lost with the ship (Chris, 2026-12-29, B-204).
 
 **The first officer's memory as part of the game (B-080).** Chris likes the idea of storing an agent's memory and making it part of the play
 (2026-12-26). The details are Claude's suggestions:
@@ -660,8 +662,10 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 | When | What |
 | --- | --- |
 | 2026-12-29 | New, with no release yet: ships for each species, B-209 to B-213. Parts of two species do not mix without a shared history, and hybrid parts can come from history or research (Chris). It has a [draft](2026-12-29-species-ships.md). |
+| 2026-12-29 | B-204: the AI is only an implant in the captain, and is never lost (Chris). So B-205 backs up the ship computer, and what pirates can do in B-208 is open again. |
 | 2026-12-29 | New in r3.1: B-203, a bug: ships that are gone stayed on lists and were saved. |
 | 2026-12-29 | B-205: a station keeps a free backup from each docking. B-208: pirates may copy, steal or change the AI box, in a later release (Chris). |
+| 2026-12-29 | B-159: the slow silicon creature first, samples by landing, and strange life only beyond the public maps (Chris). |
 | 2026-12-29 | B-159: the file for the body of a creature comes first, in r5 (Chris). It has a [draft](2026-12-29-species-file.md). |
 | 2026-12-29 | B-205, backups, is decided for r4.1. B-204: the AI box moves with you and takes no slot, and perhaps there is an implant too (Chris). |
 | 2026-12-29 | New: the AI as a smart box, B-204, B-207 and B-208 in r6, and backups, B-205 in r4.1 (Chris's ideas, these releases are Claude's proposal). B-206, the PMU: a simple one for ship logs and maps is in r5 (decided by Chris). |

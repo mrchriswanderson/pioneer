@@ -41,7 +41,7 @@ metadata:
 **Status:** `COMMITTED`, documents only
 
 - [2026-12-29-species-file.md](2026-12-29-species-file.md): one file for each pattern of creature or plant, the rule that decides which planet it can live on, life codes and families, and what a pilot notices in r5. Chris chose the body first,
-  and the rest is a proposal. The rule was tried on the 199 rocky worlds that are described by hand, with a script outside the game.
+  and then the slow silicon creature, samples by landing, and strange life only beyond the public maps. The rest is a proposal. The rule was tried on the 199 rocky worlds that are described by hand, with a script outside the game.
 
 ## 2026-12-29 -- A draft for the AI as a smart box, with backups
 
@@ -49,7 +49,7 @@ metadata:
 **Status:** `COMMITTED`, documents only
 
 - [2026-12-29-ai-box-and-backups.md](2026-12-29-ai-box-and-backups.md): who does what between the captain, the AI and the ship computer, the AI's memory, backups in the escape pod and at stations, the Portable Memory Unit (PMU) for programs, logs and maps,
-  what the box can connect to, and boxes of strangers. Most of it is a proposal, and nothing was run in the game.
+  what the AI can connect to, and boxes of strangers. **Changed the same evening (Chris):** the AI is an implant in the captain, not a box in the ship. Most of it is a proposal, and nothing was run in the game.
 
 ## 2026-12-29 -- The AI trades the ship for another one
 
