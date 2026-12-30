@@ -20,6 +20,14 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-29 -- A draft for ships of each species
+
+**Work item:** B-209 to B-213
+**Status:** `COMMITTED`, documents only
+
+- [2026-12-29-species-ships.md](2026-12-29-species-ships.md): what the game can do with ship models today, ways to make shapes, rules from the body to the ship, and the first three ships to look at. Decided by Chris: parts of two species
+  do not mix without a shared history, and hybrid parts. The rest is a proposal. The code was read and sizes were measured with a script; the game was not run.
+
 ## 2026-12-29 -- Ships that are gone are not saved
 
 **Work item:** B-203
