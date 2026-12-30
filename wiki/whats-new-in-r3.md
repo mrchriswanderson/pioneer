@@ -35,7 +35,7 @@ Release r3 is about flying and fighting for real. The original game has none of 
 - **Ships turn more slowly.** Before, a small ship turned around in one or two seconds. Now most small ships need several seconds, and big or full ones longer.
 - **Turning uses fuel.** With an empty tank, a ship can no longer turn.
 - **Pilots dodge in a fight.** They move aside in short bursts, so they are harder to hit.
-- **The game saves more often.** Losing your ship still ends the game, but in flight it now saves by itself every five minutes.
+- **The game saves more often.** In flight it now saves by itself every five minutes. In r3, losing your ship still ends the game. Since [r3.1](whats-new-in-r3.1.md), an escape pod saves you.
 
 ## Do you need the AI copilot?
 
