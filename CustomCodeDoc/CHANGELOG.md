@@ -20,6 +20,13 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-30 -- Life support for the people on board, a draft
+
+**Work item:** B-303, [issue 261](https://github.com/mrchriswanderson/pioneer/issues/261)
+**Status:** `COMMITTED`, documents only
+
+- [2026-12-30-life-support.md](2026-12-30-life-support.md): what the game has today, what a person needs per day by NASA's numbers, one number for the player, what can fail, and the ways out. For discussion. Nothing is built.
+
 ## 2026-12-30 -- Engines that fail, and a tow, a draft
 
 **Work item:** B-290, [issue 244](https://github.com/mrchriswanderson/pioneer/issues/244), and B-291, [issue 245](https://github.com/mrchriswanderson/pioneer/issues/245)

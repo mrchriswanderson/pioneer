@@ -744,6 +744,11 @@ real. These figures and those of the drone are Claude's estimates from usual den
 - [ ] **B-278** **Fuel, parts and technology that may not fit far away,** while scoops and your own processing keep you flying (Chris, 2026-12-30: "engines and fuel that might not be compatible"). (Proposed) Hydrogen always fits. Parts belong to a family, and
   the shop says before you buy whether they fit. First the AI's supply list before a far jump, in r5, then the families in r7, with the ships of other species (B-214). It builds on B-185, B-186 and B-212, and scooping by the AI is B-060: [issue 207](https://github.com/mrchriswanderson/pioneer/issues/207)
 
+**Life support** (Chris, 2026-12-30). **Chris has not chosen a release.** Design: [draft](2026-12-30-life-support.md).
+
+- [ ] **B-303** **People on board need air, water and food** (Chris, 2026-12-30: "We have not talked about life support systems for the game yet"). **Decided (Chris):** the escape pod is always an option (B-304). (Proposed) One number, days of life support left,
+  which matters only far from home, when stranded, when something breaks or with many passengers. Nobody dies of it. The number in r5, rations with hibernation (B-131) in r6, a recycler that can break in r7 with the engines (B-290): [issue 261](https://github.com/mrchriswanderson/pioneer/issues/261)
+
 **Tractor beams** (Chris, 2026-12-30). **No release yet.** To talk about first, and there is no design.
 
 - [ ] **B-220** **Realistic tractor beams:** what kind of technology it is, what it can do, and what it needs, in energy and in the work around it (Chris: "At some point, we need to talk about the technology
@@ -830,6 +835,7 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 | When | What |
 | --- | --- |
 | 2026-12-30 | New: B-304, abandon ship by choice. The escape pod is always an option (Chris). r4 is a proposal. |
+| 2026-12-30 | New: B-303, life support for the people on board, and the escape pod is always an option (Chris). r5 to r7 are proposals. |
 | 2026-12-30 | B-291, the tow, moves to r7: to a station first, then the player as the tow truck, then a club (Chris). New: B-292, a bug: no distress call with a broken hyperdrive. r3.2 or r4 is a proposal. |
 | 2026-12-30 | New: B-299, a station that seems to float on the system map (Chris). The release waits for Chris. |
 | 2026-12-30 | New in r7: B-290, engines that fail, with hits and crashes first, then age and missed service (Chris). New: B-291, a tow when the ship cannot move (Chris). r5 is a proposal. |
