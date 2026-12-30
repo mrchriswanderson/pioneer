@@ -20,12 +20,13 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
-## 2026-12-30 -- A program that watches the warp, for r4
+## 2026-12-30 -- A program that watches the warp, and details of a ship on the map, for r4
 
-**Work item:** B-236
+**Work item:** B-236, B-237
 **Status:** `COMMITTED`, documents only
 
 - [Design](2026-12-29-ship-computer-and-sensors.md) sec. 5.7: a program slows time down by rules of its own, on top of the autopilot (B-232). The timing is calculated. Nothing is built.
+- [Sensor parts](2026-12-29-sensor-parts.md) sec. 5.5: a click on the info panel of the system map shows more about a ship. Nothing is built.
 
 ## 2026-12-30 -- r3.1 is published
 

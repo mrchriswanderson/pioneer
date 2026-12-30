@@ -1,6 +1,6 @@
 ---
 name: 2026-12-29-sensor-parts
-description: The catalog for r4 and r5 -- the sensors that a ship can buy, the upgrade modules that go into them, a mineral scanner for mining, the raw readings of each sensor and how the ship guesses from them what a thing is, a ping scanner, four levels of cloaking, their ranges, errors, prices and tech levels, what a new ship starts with, and how each of them shows on the radar screen. Read it before any work on B-041, B-042, B-168, B-169, B-170, B-173, B-174, B-176, B-225, B-226 to B-230, or on what the radar screen shows.
+description: The catalog for r4 and r5 -- the sensors that a ship can buy, the upgrade modules that go into them, a mineral scanner for mining, the raw readings of each sensor and how the ship guesses from them what a thing is, a ping scanner, four levels of cloaking, their ranges, errors, prices and tech levels, what a new ship starts with, and how each of them shows on the radar screen. Read it before any work on B-041, B-042, B-168, B-169, B-170, B-173, B-174, B-176, B-225, B-226 to B-230, B-237, or on what the radar screen shows.
 metadata:
   status: draft -- the main choices are made (Chris, 2026-12-29); the parts and numbers are a proposal, nothing is built
   owner: Chris
@@ -256,6 +256,43 @@ The lengths are read from the collision models of the ships. With an error of 50
 - **Pirates guess our size too,** by the same rules (B-042). A pirate may leave a large ship alone, or look for one.
 
 **Done when:** each contact of the radar has a size on the screen, the AI reads the same number, the same ship has a smaller error with a combat radar than with today's, and a rock of metal looks larger than a stone of the same size at 15 km.
+
+### 5.5 Details of a ship on the system map (B-237)
+
+Chris, 2026-12-30: "Can we have the ability to click on the info panel and get more details, like distance speed, mass extra... What meta data does the scanner get?"
+
+**What the game shows today** (read in the code):
+
+| Place | Without a target scanner | With one |
+| --- | --- | --- |
+| **The info panel of the system map** | The type | Hyperdrive, mass and cargo too |
+| **The target scanner on the flight screen** | Nothing | Name, type, hyperdrive, mass, cargo, shields and hull |
+
+- **Distance and speed are in neither.** They are on the flight screen, next to the ship that you have chosen.
+- **It works at any distance,** and the values are exact. Only a mask can make shields and hull false (cs14).
+- **The advanced target scanner shows nothing more** than the simple one. All places in the code only ask whether there is a scanner at all.
+
+**The new view (Proposed, r4).** A click on the info panel opens it, and a second click closes it. Each line shows only what our own sensors or the other ship's beacon provide:
+
+| Line | Comes from | Without it |
+| --- | --- | --- |
+| **Distance, speed, closing speed** | A track of our own radar, or of an array | "Not known" |
+| **Course or orbit** | The same track. For an orbit: the highest and the lowest point, and around what | "Not known" |
+| **Time to reach it** | Calculated for our own ship, so only a guess: the other one can turn | No line |
+| **Name and type** | Beacon, target scanner, or nearer than 10 km (sec. 6.4) | The guess of sec. 12.3: "small ship, 15 m" |
+| **Size** | Radar (sec. 5.4) | No line |
+| **Hyperdrive, mass, cargo** | A target scanner | "Needs a target scanner" |
+| **Hull and shields** | A target scanner. A mask can make them false | "Needs a target scanner" |
+| **How old, and how sure** | With each reading (sec. 12.1) | |
+
+- **Two buttons:** set it as target, and fly there with the autopilot.
+- **A missing line says what it needs.** So you see what a better sensor would give you.
+- **A use for the advanced target scanner:** hyperdrive, mass and cargo could need that one, and the simple one keeps hull, shields and type. That takes something away from today's simple scanner, so it is for Chris to decide.
+- **The map can show another time.** Its buttons move the planets and ships forward. The view then says "now" for all its values, because sensors see no future.
+- **The AI reads the same lines,** and no more, by the same way as the radar (`pioneer_radar`).
+- **Without the sensor work** a small version is possible earlier: distance, speed and closing speed of any ship on the map, exact as everything there is today.
+
+**Done when:** a click opens the view for a ship with its beacon on, for a silent one and for one that is out of reach, each with the right lines, and the AI reads the same three.
 
 ## 6. Being seen, and hiding
 
@@ -934,6 +971,7 @@ Chris, 2026-12-30: "Have a bunch of different elements and other things and add 
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | New, sec. 5.5: details of a ship on the system map (Chris asked for it). What it shows and the release are a proposal. |
 | 2026-12-30 | New, sec. 12: sensors give readings, and the ship guesses what a thing is. Also linking the radar to an object, radar programs, records, a library that grows, a list of objects, and elements (Chris's ideas; the details are a proposal). |
 | 2026-12-30 | Decided (Chris): the type of a ship is free only when its beacon sends it, otherwise a part that you pay for has to find it out (sec. 6.4). |
 | 2026-12-30 | New for r4: the radar shows the size of a thing, sec. 5.4 (Chris's wish; how it works is a proposal). |
