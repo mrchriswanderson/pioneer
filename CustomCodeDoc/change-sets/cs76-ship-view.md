@@ -64,6 +64,29 @@ A draft. Nothing is built or decided.
 
 One way (Proposed): the model takes a second model as a child of the tag, as `src/NavLights.cpp` does with the lights. A part then moves and turns with the ship by itself.
 
+### 5.1 Scoops (Proposed)
+
+Chris, 2026-12-30: "What do you think about the scoop design and that needing to be attached?" Everything below is Claude's proposal, nothing is decided or built.
+
+**Today,** read in the code:
+
+| Scoop | Its place on the ship | How it works |
+| --- | --- | --- |
+| **Cargo scoop** (`misc.cargo_scoop`) | None: no slot, no place on the hull. It is only an ability of the ship | Any part of the hull that touches a piece gently catches it (`Ship::OnCollision` in `src/Ship.cpp`, [cs52](cs52-real-rocks.md)) |
+| **Fuel scoop** | A slot on the outside, in 19 ship files. No model has its tag | It fills while the ship flies nose first, fast enough, through dense enough gas (`src/Ship.cpp`). The place does not matter |
+
+**Proposal: a scoop is a part at a fixed place on the hull,** and you can see it.
+
+1. **The cargo scoop gets a mouth,** with a place, a direction and a size. Only a gentle piece that comes in there is caught. A piece that hits elsewhere bounces off, as a fast one does today.
+2. **A ship without a mouth keeps today's rule,** so no ship and no saved game stops working. The new mining ship is the first with a real mouth. Others follow when their models have one.
+3. **The fuel scoop is only drawn at its place.** Nose first already fits a scoop that opens to the front, so its rule stays.
+4. **The autopilot must aim the mouth.** `AICmdCatch` (`src/ShipAICmdMine.cpp`) now flies the middle of the ship to the piece. It must turn the mouth to the piece and bring that place to it. This comes in the same
+   change, or the AI could no longer mine with such a ship.
+5. **The player needs help on the screen,** such as a mark for the mouth, because hitting one place by hand is harder than touching a rock with any side.
+
+**To find out first:** how wide the mouth must be for the largest piece, whether a catch by hand is still fun, and what a mouth does when a rock is larger than it. **To decide:** whether the cargo scoop then needs a slot
+on the outside, which today's ships do not have.
+
 ## 6. Tests
 
 `CustomCodeBuildScripts/tests/ship-view.sh` presses the button in the main menu of a hidden game, and draws every ship with each of its slots chosen, all engines, the landing gear and the tour.
@@ -74,4 +97,5 @@ One way (Proposed): the model takes a second model as a child of the tag, as `sr
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | Sec. 5.1, scoops, a proposal (Chris asked). |
 | 2026-12-30 | First version (Chris). |
