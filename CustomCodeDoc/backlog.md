@@ -22,7 +22,7 @@ copilot that talks with the player and flies the ship.
 | [r2](https://github.com/mrchriswanderson/pioneer/releases/tag/r2) | The copilot at the station: prices, missions, jobs by prompt. Then combat, and jumps to other stars | Published 2026-12-28. Codex is untested (B-014) |
 | [r2.1](https://github.com/mrchriswanderson/pioneer/releases/tag/r2.1) | r2 with three bugs fixed: B-096, B-106, B-107 | Published 2026-12-28 |
 | [r3](https://github.com/mrchriswanderson/pioneer/releases/tag/r3) | Fly and fight for real: ships that turn like real ships, pirates, friends and deception, new missions, a Log Book, mining, and an AI that changes ship parts | Published 2026-12-29. Still open: B-111, sec. 4.1 |
-| **r3.1** | A small release: an escape pod, everyone's age, and a distress call | Next, being built now, sec. 4.1.1 |
+| [r3.1](https://github.com/mrchriswanderson/pioneer/releases/tag/r3.1) | A small release: an escape pod, everyone's age, a distress call, find my ship, and an AI that sees the radar and trades ships | Published 2026-12-30. Still open: B-167 and B-171, sec. 4.1.1 |
 | **r3.2** | A small release: realistic mining (Chris, 2026-12-30) | Being built, sec. 4.1.2 |
 | **r4** | The ship computer, its programs and its sensors | Planned, sec. 4.2 |
 | **r4.1** | A small release: drones and connected sensor arrays (Chris, 2026-12-29) | Planned, sec. 4.2.1 |
@@ -732,6 +732,7 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 | When | What |
 | --- | --- |
 | 2026-12-30 | New release r3.2, realistic mining: B-216 and B-217 (Chris). New, with no release yet: B-218, dust and rubbish, B-219, collector drones, and B-221, parts for the mining cannon (Chris's ideas; the details are proposals). |
+| 2026-12-30 | r3.1 is published (Chris). r3.2 is next. |
 | 2026-12-30 | New in r6: B-231, hailing other ships (Chris). |
 | 2026-12-30 | New: B-227, sensors that give readings, a guess what a thing is, a radar that links to an object, radar programs, and a library that grows. Also B-228 and B-229, what there is to scan, and B-230, elements (Chris). The details and releases wait for Chris. |
 | 2026-12-30 | New in r4: B-226, the size of a thing on the radar (Chris). |
