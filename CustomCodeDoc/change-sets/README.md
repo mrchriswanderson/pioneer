@@ -12,7 +12,7 @@ metadata:
 **What this is.** Every change we carry in one of upstream's files. Check each upstream merge against it, because a merge
 can undo a change without any error.
 
-**The next number is cs57.** cs13 was not used here. cs28, cs31, cs43, cs44, cs46, cs48 to cs53 and cs55 are on branches of their own. Numbers are never used twice.
+**The next number is cs59.** cs13 was not used here. cs28, cs31, cs43, cs44, cs46, cs48 to cs53, cs55 and cs57 are on branches of their own. Numbers are never used twice.
 
 | # | Change set | Status | Document | Work item |
 | --- | --- | --- | --- | --- |
@@ -24,6 +24,7 @@ can undo a change without any error.
 | cs06 | The version on the screen | `COMMITTED` | [cs06-version-on-screen.md](cs06-version-on-screen.md) | B-074 |
 | cs07 | Missions with a story, and the agent that writes them | `LIVE-VERIFIED` | [cs07-story-missions.md](cs07-story-missions.md) | B-069 |
 | cs08 | Scanning ships, pilots with different skill, the chance of winning | `COMMITTED` | [cs08-scan-and-pilots.md](cs08-scan-and-pilots.md) | B-072, B-075, B-076 |
+| cs58 | A game that is saved while a beam laser fires can be opened again | `AWAITING REVIEW` | [cs58-beam-saves.md](cs58-beam-saves.md) | B-262 |
 | cs56 | How fast time runs, who set the speed, and why | `LIVE-VERIFIED` | [cs56-time-speed.md](cs56-time-speed.md) | B-249 |
 | cs54 | A hyperspace cloud that is empty or gone does not stay selected on the system map | `AWAITING REVIEW` | [cs54-gone-cloud.md](cs54-gone-cloud.md) | B-243 |
 | cs47 | Ships that are gone are taken off the lists of the scripts, and are not saved | `LIVE-VERIFIED` | [cs47-gone-ships.md](cs47-gone-ships.md) | B-203 |
@@ -92,6 +93,7 @@ What an upstream merge could break, per change set.
 - **cs08:** upstream may give pilots a skill of its own ("should come from AI stats" in `src/ShipAICmd.cpp`). Then set theirs in place of ours. It may also
   rename the `Make...` functions of `ShipBuilder.lua`: then all pilots are alike again, without an error.
 - **cs09:** upstream may fix the same line in `src/Beam.cpp`. Then drop ours.
+- **cs58:** upstream may give the beam a type of its own (pioneerspacesim/pioneer#6496). Take it, and keep our check in `Body::FromJson`: saved games from before still need it. Then run the test `beam-saves`.
 - **cs17:** upstream may add a switch for head tracking, or change the lines in `src/ship/ShipViewController.cpp`. Then drop ours, or move it.
 - **cs11:** upstream may change the line in `data/modules/Pirates.lua` where a waiting pirate attacks. Then no toll taker comes by itself, without an error.
 - **cs12:** the same line, and the one in `onShipHit` where a hit pirate attacks. Then no scavenger and no raiders come by themselves, or they fight on when they should run.
@@ -134,6 +136,7 @@ What an upstream merge could break, per change set.
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | cs58. |
 | 2026-12-30 | cs56. |
 | 2026-12-29 | cs47. |
 | 2026-12-29 | cs45. |
