@@ -1,0 +1,110 @@
+{
+  "ADVERT": {
+    "description": "",
+    "message": "{station} needs {tons} t of {goods}. {price} for each ton, until {deadline}."
+  },
+  "AGREED": {
+    "description": "",
+    "message": "Good. The price is fixed. Dock at {station} with the ore, and we take it from your hold."
+  },
+  "CAN_IT_COME_IN_PARTS": {
+    "description": "",
+    "message": "Can I bring it in parts?"
+  },
+  "COULD_YOU_REPEAT_THE_REQUEST": {
+    "description": "",
+    "message": "Could you repeat the original request?"
+  },
+  "DEADLINE": {
+    "description": "",
+    "message": "Deadline:"
+  },
+  "DEADLINE_ANSWER": {
+    "description": "",
+    "message": "All of it must be here by {deadline}. After that we buy elsewhere."
+  },
+  "GOODS": {
+    "description": "",
+    "message": "Goods:"
+  },
+  "HOW_SOON_MUST_IT_BE_DELIVERED": {
+    "description": "",
+    "message": "How soon must it be delivered?"
+  },
+  "LEFT_OF": {
+    "description": "On the mission screen: tons still to deliver, of all",
+    "message": "{left} of {tons} t"
+  },
+  "OK_AGREED": {
+    "description": "",
+    "message": "Ok, agreed."
+  },
+  "ORE_ORDER": {
+    "description": "The kind of mission, in the list",
+    "message": "Ore order"
+  },
+  "PARTS_ANSWER": {
+    "description": "",
+    "message": "Yes. Each time you dock here, we take what you have and pay for it at once."
+  },
+  "PRICE_PER_TON": {
+    "description": "",
+    "message": "Price per ton:"
+  },
+  "REQUEST_1": {
+    "description": "",
+    "message": "I am {client}, and I run the smelter at {station}. Our supplier has let us down, and the furnace must not go cold."
+  },
+  "REQUEST_2": {
+    "description": "",
+    "message": "{client}, purchasing, {station}. We are building a new dock, and our stores of {goods} are empty."
+  },
+  "REQUEST_3": {
+    "description": "",
+    "message": "My name is {client}. My workshop at {station} has more work than material, and the big traders do not come for a small load."
+  },
+  "STATION": {
+    "description": "",
+    "message": "Station:"
+  },
+  "STILL_TO_DELIVER": {
+    "description": "",
+    "message": "Still to deliver:"
+  },
+  "SYSTEM": {
+    "description": "",
+    "message": "System:"
+  },
+  "TERMS": {
+    "description": "Added to what the client says",
+    "message": "We need {tons} t of {goods} by {deadline}, and pay {price} for each ton. That is {total} for all of it."
+  },
+  "TITLE": {
+    "description": "Title of an advert",
+    "message": "ORE WANTED: {tons} t of {goods}"
+  },
+  "TOOK_ALL": {
+    "description": "",
+    "message": "{tons} t of {goods}, and the order is complete. {cash} is yours. Thank you!"
+  },
+  "TOOK_PART": {
+    "description": "",
+    "message": "We took {tons} t of {goods} and paid {cash}. We still need {left} t by {deadline}."
+  },
+  "TOO_LATE": {
+    "description": "",
+    "message": "The date has passed, and we have seen no {goods}. We bought it elsewhere."
+  },
+  "TOO_LATE_PART": {
+    "description": "",
+    "message": "The date has passed, and {left} t of {goods} are missing. We bought the rest elsewhere."
+  },
+  "WHERE_ANSWER": {
+    "description": "",
+    "message": "The nearest asteroid is {asteroid}. You need a mining cannon and a cargo scoop. Ore that you buy somewhere else is as good to us."
+  },
+  "WHERE_DO_I_FIND_IT": {
+    "description": "",
+    "message": "Where do I find it?"
+  }
+}

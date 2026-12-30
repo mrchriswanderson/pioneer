@@ -467,6 +467,7 @@ local QUESTIONS = {
 		'DO_I_NEED_SPECIAL_EQUIPMENT' },
 	['module-deliverpackage'] = { 'WHY_SO_MUCH_MONEY', 'HOW_SOON_MUST_IT_BE_DELIVERED', 'WILL_I_BE_IN_ANY_DANGER' },
 	['module-findperson'] = { 'HOW_CAN_I_FIND_HER', 'HOW_CAN_I_FIND_HIM', 'IS_THERE_A_RISK', 'HOW_MUCH_TIME' },
+	['module-oreorders'] = { 'HOW_SOON_MUST_IT_BE_DELIVERED', 'CAN_IT_COME_IN_PARTS', 'WHERE_DO_I_FIND_IT' }, -- FORK: cs50
 	['module-scoop'] = { 'WHY_NOT_YOURSELF', 'HOW_MUCH_TIME' },
 	['module-scout'] = { 'WHY_SO_MUCH_MONEY', 'WHEN_DO_YOU_NEED_THE_DATA', 'WHAT_DATA_DO_YOU_NEED', 'HOW_DOES_IT_WORK' },
 	['module-searchrescue'] = { 'WHERE_IS_THE_TARGET', 'TYPE_OF_HELP', 'HOW_MUCH_TIME' },

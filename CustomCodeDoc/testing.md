@@ -18,7 +18,7 @@ run does not say that the game looks right.
 CustomCodeBuildScripts/test-mac.sh
 ```
 
-Expected at the end: `Total: 0 FAIL, 19 PASS`. The tests take about two minutes; the first build takes a few minutes. For one test,
+Expected at the end: `Total: 0 FAIL, 21 PASS`. The tests take about two minutes; the first build takes a few minutes. For one test,
 name it: `CustomCodeBuildScripts/test-mac.sh --no-build renderer`.
 
 | Test | Checks | Limit |
@@ -40,6 +40,8 @@ name it: `CustomCodeBuildScripts/test-mac.sh --no-build renderer`.
 | `loose-cargo-flight` | The same in a hidden game: a trader drops a container, and the ship picks it up | 120 s |
 | `price-book` | The first officer's price book: what is written down, the best buyers, the limit, saving. It starts no game | 60 s |
 | `price-book-game` | The first officer's orders for prices at a real station, and the book after saving and loading, in a hidden game | 120 s |
+| `ore-orders` | Orders for ore on the Bulletin Board: the offer, the answers, deliveries in parts, the date, saving, and the texts. It starts no game | 60 s |
+| `ore-orders-game` | An order at a real station: read, accepted, saved, loaded and completed, in a hidden game | 120 s |
 | `gone-ships` | Ships that disappear are taken off the lists of our scripts: no warning at saving, and the game loads. A saved game that was damaged before cs47 loads too | 180 s |
 | `lua-names` | Our game scripts use no name that nothing defines. The game would close at that line | 60 s |
 
@@ -77,6 +79,7 @@ Tried on 2026-12-25 with stand-ins:
 | --- | --- |
 | 2026-12-29 | `loose-cargo` and `loose-cargo-flight`. |
 | 2026-12-29 | `price-book` and `price-book-game`. |
+| 2026-12-29 | `ore-orders` and `ore-orders-game`. |
 | 2026-12-29 | `gone-ships`. |
 | 2026-12-29 | `distress-call`. |
 | 2026-12-29 | `escape-pod`. |

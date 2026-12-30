@@ -27,6 +27,8 @@ Both cannons break one piece with each shot. The big one only shoots a little sl
 - `pioneer_nearby` marks asteroids with `asteroid: true`. Planets and other moons do not break.
 - **Not near a station.** Weapons are a crime within 50 km of one, so asteroids with a base, such as Phobos, are refused.
 - Nobody can see from far away how much metal is in the ground. **Look at the first five pieces.** Mostly carbon ore or rubbish means little metal: go somewhere else.
+- **Look for an order first.** Some stations ask on the Bulletin Board for ore, "ORE WANTED", at a fixed price of 1.5 to 2.2 times the usual one. Accept it, mine, and dock there: they take the ore and pay. It may come in
+  parts, but it must be complete by the date.
 - Choose one near a station that buys ore. The flight takes far longer than the mining.
 
 ## 3. What comes out
