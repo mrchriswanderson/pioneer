@@ -440,6 +440,11 @@ copilot (Chris, 2026-12-26). How it works is not designed yet. The first step wa
   **Before this one, Chris has to decide** on its cost, the accounts and what content is allowed
 - [ ] **B-131** **A hibernation unit for long-distance travel** (Chris, 2026-12-29). Someone who slept through a long trip is younger than their date of birth
   says. The AI captains from r6 can watch over the ship meanwhile
+  - **A chamber for when we warp** (Chris, 2026-12-29). You can get in and out of it, and the AI agent can wake you (Chris). As Claude reads it, "warp" is the time acceleration of the game
+  - **Proposals from Claude:** the AI keeps watch while you sleep. It wakes you for reasons that you agreed on before, such as an unknown ship, damage, low fuel or the arrival. Then it
+    tells you what happened, from the Log Book. Waking takes a moment, so a late call is a danger
+  - The game already counts the time that somebody sleeps, but nothing adds to it yet ([cs30](change-sets/cs30-age.md)). The need for a watch is also in the
+    [technology tree](2026-12-29-technology-tree.md)
 - [ ] **B-132** **New technology appears in the shops as the years pass**, with a technology map that changes. It makes a long sleep exciting, and gives old ships a reason to be
   upgraded. It spreads from a few leading worlds along the trade routes, and war or disaster can make a world lose it, so old parts become treasure (Chris, 2026-12-29).
   Old technology gets easier to build, but not the military kind. Why it moves now: AI captains carry knowledge across closed borders. Discoveries and labs set the speed, with a
@@ -596,6 +601,7 @@ station of your own (B-148, B-155). The details are Claude's proposal: [draft](2
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | B-131, hibernation (r8): a chamber for when we warp, which you can get in and out of, and the AI can wake you (Chris). |
 | 2026-12-29 | New: B-192, the living map, and B-193, explorers and the logs of their ships (Chris). The designs are in the map draft, and the release is open. |
 | 2026-12-29 | New, with no release yet: B-191, through a black hole into a new galaxy. B-172: the first finder's name stands beside a discovery (Chris). |
 | 2026-12-29 | New, with no release yet: industry, B-184 to B-189 (Chris's idea, with a [draft](2026-12-29-industry.md)), and the bug B-190. |
