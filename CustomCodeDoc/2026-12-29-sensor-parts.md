@@ -1,6 +1,6 @@
 ---
 name: 2026-12-29-sensor-parts
-description: The catalog for r4 and r5 -- the sensors that a ship can buy, the upgrade modules that go into them, a ping scanner, four levels of cloaking, their ranges, errors, prices and tech levels, what a new ship starts with, and how each of them shows on the radar screen. Read it before any work on B-041, B-042, B-168, B-169, B-170, B-173, B-174 or B-176, or on what the radar screen shows.
+description: The catalog for r4 and r5 -- the sensors that a ship can buy, the upgrade modules that go into them, a mineral scanner for mining, the raw readings of each sensor and how the ship guesses from them what a thing is, a ping scanner, four levels of cloaking, their ranges, errors, prices and tech levels, what a new ship starts with, and how each of them shows on the radar screen. Read it before any work on B-041, B-042, B-168, B-169, B-170, B-173, B-174, B-176, B-225, B-226 to B-230, or on what the radar screen shows.
 metadata:
   status: draft -- the main choices are made (Chris, 2026-12-29); the parts and numbers are a proposal, nothing is built
   owner: Chris
@@ -16,15 +16,18 @@ metadata:
 
 | Question | Answer |
 | --- | --- |
-| **What can I buy?** | Five radars, two silent sensors, and five modules that upgrade a sensor. Two ping scanners come in r5 (sec. 2 and 3) |
+| **What can I buy?** | Five radars, two silent sensors, three mineral scanners, and five modules that upgrade a sensor. Two ping scanners come in r5 (sec. 2, 3 and 11) |
 | **What does a ping do?** | One loud shout. The answer is blurred marks: something is there, and you find out what. It follows nothing (sec. 2.3) |
+| **How do I know what a loose rock is made of?** | With a mineral scanner, or by eye when it is close. The radar shows only that metal is a bit brighter (sec. 11) |
+| **Does the radar show how large a thing is?** | From r4 on, yes, as an estimate from its echo. Metal looks larger, a coated ship smaller (sec. 5.4) |
+| **How does the ship know what a thing is?** | It does not know, it guesses. The sensors give readings, and the ship computer compares them with a library (sec. 12, waits for Chris) |
 | **Can others see me?** | Yes, by the same rules, and better sensors see you earlier (sec. 6.1) |
 | **Can I hide?** | Yes, from r5, in four levels, from "quiet" to a rare relic cloak. None hides you from everything (sec. 6.2) |
 | **What does a new ship have?** | Today's radar. It sees ships up to 100 km away (sec. 4) |
 | **Is the screen empty then?** | No. Planets and stations stay, and honest ships say by radio who and where they are (sec. 4.2) |
 | **What is the price of a strong radar, besides money?** | Others hear it from ten times as far as it sees (sec. 1) |
 | **How does the screen show what is uncertain?** | A solid mark, a fading one, a line without an end, or a hollow mark in a circle (sec. 5) |
-| **What is still open?** | No question for Chris. The numbers wait for the test flights. What is decided: sec. 8, 9.6 and 10.3 |
+| **What is still open?** | Whether sec. 12 is right, and its releases. The numbers wait for the test flights. What is decided: sec. 8, 9.6, 10.3 and 11.1 |
 
 ## 1. Three rules behind the numbers
 
@@ -94,6 +97,10 @@ A radar follows ships. A ping scanner does not. You press a button, it shouts on
 
 Later, as in the concept: lidar, telescope, jammer, and the sensors for worlds.
 
+### 2.5 The mineral scanner, for a utility slot
+
+**It comes in r4** (Chris, 2026-12-30). It tells what a loose rock is made of. The three scanners and how mining changes are in sec. 11.
+
 ## 3. The upgrade modules (Proposed)
 
 **A sensor has one or two sockets, and a module goes into a socket.** The game can do this already: a missile rack brings slots for its missiles, and the parts of the ship computer use the same way (the design, sec. 4.1). So an upgrade takes no
@@ -102,7 +109,7 @@ slot of the ship, and a cheap radar with a module can be better for you than an 
 | Module | Goes into | What it does | What it costs besides money | Price | Tech level |
 | --- | --- | --- | --- | --- | --- |
 | **Amplifier** | A radar | Range x 1.4, so 100 km become 140 | Heard from twice as far | 1,500 | 5 |
-| **Track filter** | A radar | Half the error, and a lost ship stays on the screen for 20 s, not 10 | -- | 2,000 | 6 |
+| **Track filter** | A radar | Half the error, and a lost ship stays on the screen for 20 s, not 10. It may also link the radar to one object (sec. 12.5) | -- | 2,000 | 6 |
 | **Quiet pulse** | A radar | Heard from only half as far | Range x 0.8 | 3,500 | 8 |
 | **Sun shade** | An infrared tracker | Blind only within 3 degrees of the star | -- | 800 | 5 |
 | **Cooled eye** | An infrared tracker | Sees a drifting ship from twice as far, 6,000 km | -- | 2,500 | 8 |
@@ -166,7 +173,7 @@ the sensors are worth nothing, because everybody looks there.
 
 | Known by | On the radar screen | Example of its label |
 | --- | --- | --- |
-| **Your radar** | A solid square, as today | `small ship, 42 km`. With a target scanner: `Pumpkinseed, 42 km` |
+| **Your radar** | A solid square, as today | `small ship, about 15 m, 42 km` (sec. 5.4). With a target scanner: `Pumpkinseed, 42 km` |
 | **A transponder** | A solid square, smaller | `MV Dorothea, 80,000 km, says so itself` |
 | **Your radar, some seconds ago** | The square fades, and a circle around it grows: the ship is somewhere in it. Gone after 10 s, or 20 s with a track filter | `42 km +/- 1 km, 6 s ago` |
 | **Infrared or the warning receiver alone** | A line from the middle to the rim, without an end: the direction is known, the distance is not | `burning engine, distance unknown` |
@@ -185,13 +192,70 @@ Radar 100 km, heard from 1,000 km  |  Infrared  |  Array 3 of 3, 12 s
 Radar OFF                          |  Infrared  |  Array WEAK, 2 of 3, 14 s
 ```
 
-**What the AI reads** is the same: for each ship `seen_by`, `distance`, `error` and `age`, and for each sensor its range, its state, its modules, and from how far it is heard. It cannot know more than the screen.
+**What the AI reads** is the same: for each ship `seen_by`, `distance`, `error`, `age` and the size (sec. 5.4), and for each sensor its range, its state, its modules, and from how far it is heard. It cannot know more than the screen.
 
 ### 5.3 What could break
 
 - **Jobs that need a far ship.** Some missions send you to a ship. If its transponder is off, the job has to say where it was last seen. Each kind of mission has to be checked before the screen changes.
 - **Pirates.** They must live by the same list, or they have perfect eyes and you do not (B-042). That is why the screen changes in the same step.
 - **Upstream's files.** The radar screen, the marks and the map belong to upstream, so this needs a [change set](change-sets/README.md).
+
+### 5.4 The size of a thing
+
+It is B-226, for r4. Chris, 2026-12-30: "For real radar, we should provide a size of an object, what does the radar provide today?" That there is a size is Chris's wish. How it works is **(Proposed)**.
+
+**Today there is none.** Read in the code, not run: the screen shows where a thing is, a color for its kind (ship, cargo, missile, station), and its name under the mouse. All marks are equally large. The AI gets no size either, but it gets the exact type
+of every ship, which is more than a radar could know. r3.2 adds a size for mined rocks (B-217).
+
+**From r4 on, every contact of the radar has a size:** ships, rocks, cargo and missiles.
+
+1. **Far away it is an estimate from the strength of the echo.** So the material counts as well as the size:
+
+   | Thing | Looks as large as |
+   | --- | --- |
+   | A ship, a box, a missile, a rock of metal ore or metal alloys | It is |
+   | A rock of plain stone, of carbon ore or with precious metals | Half its size |
+   | A ship with a coating (sec. 6.2) | A quarter of its size. This follows from its range: found from half as far means a sixteenth of the echo |
+
+2. **Nearer than 10 km the radar also measures the length itself,** as good radars really do. The size is then right within 10% for everything. A strong echo for its length means metal: that is the brighter dot of sec. 11. Farther away, nobody can
+   tell a small metal rock from a large stone.
+3. **A better radar guesses more exactly:**
+
+   | Radar | Error of the size, far away |
+   | --- | --- |
+   | **Radar**, today's | 50% either way |
+   | **Fast radar** | 35% |
+   | **Long radar** | 25% |
+   | **Combat and survey radar** | 20% |
+   | **With a track filter** | Half of that |
+
+4. **The error stays the same for one contact,** as long as it is on the screen, unless the radar is linked to it (sec. 12.5). A number that jumps with each look would be hard to read, and an average over many looks would make a cheap radar exact.
+
+**On the screen** it is a word and a number in the label: `small ship, about 15 m, 42 km`. The square does not change, because a smaller square already means a transponder.
+
+| Word | Length | Ships, for example |
+| --- | --- | --- |
+| **Small** | Up to 20 m | Kanara 8 m, Pumpkinseed 16 m, Coronatrix 18 m |
+| **Medium** | 20 to 40 m | Sinonatrix 22 m, Wave 23 m, Natrix 38 m |
+| **Large** | More than 40 m | Bluenose 43 m, Lodos 59 m, Malabar 67 m |
+
+The lengths are read from the collision models of the ships. With an error of 50%, a medium ship can be called small or large. So "large" is a reason to look closer, not a fact.
+
+**What other sensors say about the size:**
+
+| Known by | Size |
+| --- | --- |
+| **A transponder** | It names the kind of ship, and so the size. It is only what the ship says |
+| **A target scanner, or nearer than 10 km** | The real one |
+| **Infrared or the warning receiver alone, or a ping** (r5) | None |
+| **An array** (r4.1) | As from the best radar that sees the thing |
+
+- **What this adds to the game:** a raider with a coating looks like a harmless small ship until it is near. And a mask changes what the target scanner says, but not the echo: a "strong" ship that looks 8 m long is worth a doubt.
+- **The AI reads the same,** and no more: `size_m`, `size_error_percent` and the word. Programs get the size in `tracks`. **The exact type of a silent ship has to go** from `pioneer_radar`, and from the estimate of a fight, until the ship is identified
+  (sec. 6.4). Before that, the estimate has to use what ships of that size usually carry. Chris confirmed this rule on 2026-12-30 (sec. 6.4).
+- **Pirates guess our size too,** by the same rules (B-042). A pirate may leave a large ship alone, or look for one.
+
+**Done when:** each contact of the radar has a size on the screen, the AI reads the same number, the same ship has a smaller error with a combat radar than with today's, and a rock of metal looks larger than a stone of the same size at 15 km.
 
 ## 6. Being seen, and hiding
 
@@ -262,10 +326,22 @@ What the screen, the AI and the programs know about a ship grows in steps (the p
 | Level | You know | Comes from |
 | --- | --- | --- |
 | **1. Something is there** | A direction, perhaps a rough distance. It may be a ship or a thing that floats | Ping, warning receiver, infrared alone |
-| **2. Known** | Place, speed and size: small, medium or large | Radar, infrared together with a radar, an array of two or more |
+| **2. Known** | Place, speed and an estimated size (sec. 5.4) | Radar, infrared together with a radar, an array of two or more |
 | **3. Identified** | The kind of ship, its name, and its state | A target scanner, or nearer than 10 km. A transponder says name and kind too, but that is only what the ship says |
 
 A mask makes level 3 false. A cloak keeps you from level 1.
+
+**The type of a ship is free only when its beacon sends it** (Chris, 2026-12-30): "So ships and type would be a scanner and radar capability that would be paid for if the information isn't sent from a beacon inside the ship." The beacon is the
+transponder of sec. 4.2. How the type is found without it is **(Proposed)**:
+
+| With the beacon off | You learn |
+| --- | --- |
+| **Today's radar** | The rough size, and no type |
+| **A combat or survey radar,** or a track filter | A closer size, and so a short list: "Natrix or Deneb" |
+| **A target scanner** (in the shop today, 900 credits, tech level 9) | The type and its state |
+| **Your eyes,** nearer than 10 km | The type. This costs no money, but you have to go there |
+
+**A beacon can lie** (B-105). A size or a scan that does not fit gives it away: it says "Lodos", 59 m long, and the echo says 15 m.
 
 ### 6.5 For programs and the AI
 
@@ -450,10 +526,418 @@ On 2026-12-29 Chris said yes to all four rules, and later moved them from r4 to 
 
 **Your AI can clean up as well (Proposed):** it finds the things with the ship's sensors, flies there and scoops them up, like any other job that you give it.
 
+## 11. The mineral scanner
+
+It is B-225, for r4.
+
+### 11.1 What is decided
+
+Claude proposed it on 2026-12-30, and Chris agreed: "Yes that sounds great for the scanner."
+
+| # | Decision |
+| --- | --- |
+| 1 | **In r3.2 everybody sees a color for each kind of rock** on the radar screen |
+| 2 | **From r4 on, the colors need a mineral scanner,** a part that you buy |
+| 3 | **Without it, all loose rocks are the same dot,** and metal is a bit brighter |
+| 4 | **It works first for rocks close by,** and better ones reach farther |
+
+The rest of this section is **(Proposed)**.
+
+### 11.2 Why a radar cannot tell
+
+- **Radar** gives distance, speed and rough size. Metal sends back a stronger echo, so it is brighter. Coal and plain stone look alike.
+- **A laser analyzer** heats a tiny spot, and the color of the flash shows what is in it. NASA's Mars rovers do this from a few meters away. That it works over kilometers is our step into the future (PLAUSIBLE).
+
+### 11.3 The three scanners
+
+| Scanner | Slot | Tells the kind of a rock up to | Weight | Price | Tech level |
+| --- | --- | --- | --- | --- | --- |
+| **Mineral scanner** | 1 | 2 km | 0.5 t | 1,800 | 5 |
+| **Long mineral scanner** | 1 | 5 km | 0.5 t | 4,500 | 7 |
+| **Deep mineral scanner** | 2 | 10 km | 1 t | 9,000 | 8 |
+
+- **Why these ranges:** the mining autopilot shoots from 1.5 km above the ground, so the first one reads a rock soon after it breaks off. 10 km is as far as the autopilot goes for a piece, so more would be of no use.
+- **Why these tech levels:** 5 is the level of the small mining cannon and of the cargo scoop, and 8 that of the big cannon. So a station of that level can sell the whole set.
+- **Why this price:** the first one costs less than the average load of 16 t in good ground, about 2,400 ([cs32](change-sets/cs32-ai-mining.md) sec. 3).
+- **Which ships:** 24 of 27 have a utility slot, and 15 have one of size 2. Both Kanaras and the Varada have none and mine by eye. A small ship has to choose: the scanner, or a mask, a target scanner or an infrared tracker.
+- **It needs a radar,** which shows where the rock is. It reads all rocks in range at once, but not through the ground.
+- **What was read stays known** as long as the rock is on the screen, also when it flies out of range.
+- **It is silent.** Nobody hears it.
+
+### 11.4 What you know about a rock
+
+| You have | On the radar screen | Its label |
+| --- | --- | --- |
+| **Radar only** | A dot. Metal ore and metal alloys are a bit brighter, everything else is plain | `rock, about 2 m, 3.2 km` or `rock, about 2 m, bright echo, 3.2 km` |
+| **A mineral scanner, and the rock is in range** | The color of its kind, as in r3.2 | `metal ore, about 2 m, 1.4 km` |
+| **Your eyes, nearer than 200 m** | The color too, from then on | `metal ore, 150 m` |
+
+- **Precious metals look plain,** because they are thin veins of gold in quartz: nearly all of the rock is stone. So the best find hides among the rubbish, and the scanner is worth its money. The other choice is that they are bright as well. Then
+  the radar alone sorts out nearly everything, and the scanner is worth little.
+- **By eye:** from r3.2 on, each kind has its own stone, so a player sees through the window what it is. The label and the AI learn it at the same moment, at 200 m. That number has to be tried in the game.
+- **A color never says it alone:** the label names the kind.
+- **Boxes are not rocks.** Cargo that ships drop is shown as before. So are pieces in a saved game from before r3.2, which are boxes.
+- **What is in the hold is known,** of course.
+
+### 11.5 The AI knows no more than the screen
+
+Today it does. All of these read the true kind of a piece, and from r4 they must ask one function, which answers "unknown" for a rock that nobody has read or seen up close:
+
+| Place | What it gives away today |
+| --- | --- |
+| `data/modules/AIBridge/Mining.lua`, `choose` | The autopilot leaves rubbish alone from 10 km away |
+| `data/modules/AIBridge/Sensors.lua`, `M.seen` | The list for the AI has the name of each piece |
+| `pieces` for programs, in the design, sec. 5.5 | `good`. It becomes empty for an unknown rock, and a new word `bright` is true or false. The example program there must be able to deal with that |
+| The radar screen, the marks in space and the name of a chosen target | The label. For the player, but it is the same rule |
+| The new mining tools of r3.2 (B-217) | To be checked when r3.2 is published |
+
+### 11.6 Mining without a scanner
+
+**The autopilot works, but it has to go and look.**
+
+1. After a shot it flies to the nearest rock, whatever it is.
+2. At 200 m it sees the kind, as the player does. If it is wanted, the ship catches it.
+3. **If not, the ship turns away,** marks the rock as left, and takes the next one. Rubbish is never wanted.
+4. **If the ship is too fast to turn away,** the rock lands in the hold. The AI says so, and it counts as `caught_unwanted`.
+
+**When it was told what to keep,** the echo helps to choose, and nothing more:
+
+| Keep | It flies to |
+| --- | --- |
+| Everything but rubbish | Every rock, nearest first |
+| Metal ore or metal alloys | Only bright rocks |
+| Precious metals or carbon ore | Only plain rocks |
+
+**With a scanner** it flies only to rocks that it wants. Rocks out of the scanner's range are treated as above.
+
+**What that costs,** calculated from the chances in `data/modules/Mining.lua`, not measured:
+
+| Of 100 rocks | Good ground (metallicity 0.7) | Poor ground (0.2) |
+| --- | --- | --- |
+| **Bright:** metal ore and alloys | 66 | 19 |
+| **Plain, and worth money:** precious metals, carbon ore | 4 (all precious) | 31 (1 precious) |
+| **Rubbish:** a way for nothing without a scanner | 30 | 50 |
+
+- **So the scanner saves about 3 to 5 of 10 ways.** It does not make the ore worth more.
+- **It is worth more when one shot breaks off several rocks** (B-217): they fly apart, and only the scanner shows which one to take first.
+- **For the AI:** its tools say whether a scanner is on board and how far it reaches, and a rock says `unknown` and not "rubbish". The handbook page about mining gets a line about it.
+
+### 11.7 Rich spots on an asteroid (an idea)
+
+**(Proposed)** by Claude, not decided: the scanner could show good spots on the ground before you shoot. **The ground has no such spots today:** one number, the metallicity, counts for the whole asteroid. So the ground has to change first.
+
+### 11.8 When, and how to test it
+
+**After r3.2 is published,** because the colors and the stones come from there.
+
+**Done when:** without a scanner all rocks have one color, with the metal ones brighter, and neither the label nor the AI knows more. With one, a rock gets its color at 2 km. The autopilot fills a hold without a scanner and takes no rubbish
+that it could have avoided. With one it needs less time for the same load.
+
+**Not known yet:** whether the ship can turn away at 200 m, which depends on how fast rocks fly in r3.2. Whether "a bit brighter" can be seen on the small radar screen. What a player says whose colors are gone after the change from
+r3.2 to r4: a message in the game should explain it once.
+
+## 12. Readings, and what a thing might be
+
+Everything here is **(Proposed)** and waits for Chris, except Chris's own words. It is B-227. Chris, 2026-12-30:
+
+> "I am thinking that scanning and radar should be like a system today that we an take the data feed and understand what the object might be. Density and other details that would be part of a radar and scanner."
+>
+> "We can have modules upgrades to link the radar to an object. Or maybe even have coding for the radar like we do for ships, with databases and link to objects we scanned."
+>
+> "Also when we get logs and tech from ships we could get the scanning info for new items, but things like rock in known space that would be available."
+
+**In short:** a sensor measures, and never says what a thing is. The ship computer compares the readings with a library and names a guess with a percentage. Your AI reads the readings themselves and notices what does not fit. You decide.
+
+### 12.1 What each sensor measures
+
+| Sensor | Reading | Error | How far | Label | Release |
+| --- | --- | --- | --- | --- | --- |
+| **Radar** | Distance | 20 m | Its range | REAL | r4 |
+| | Speed toward us, and from it the acceleration | 1 m/s | Its range | REAL | r4 |
+| | Size | Sec. 5.4 | Its range | REAL | r4 |
+| | **Echo for its size:** 1 is bare metal, 0.5 plain stone, 0.25 a coated ship | 0.05 | 10 km, where the length is measured too | REAL | r4 |
+| | Spin: one turn in how many seconds | 10% | 10 km | REAL | r4 |
+| **Infrared** | Temperature of the surface | 5 degrees | As in sec. 2.2: a drifting ship up to 3,000 km | REAL | r4, step 5 |
+| | Engine: off or burning, and its power | 30% | 300,000 km | REAL | r4, step 5 |
+| **Laser scanner** (sec. 11) | Shape, and so the volume | 10% | 2, 5 or 10 km | REAL | r4 |
+| | Material of the surface | Right, but only the surface | 2, 5 or 10 km | PLAUSIBLE | r4 |
+| **Mass, in three ways** (sec. 12.2) | Mass | 20 to 30% | Depends on the way | REAL to FICTION | r5 |
+| **Worked out** | **Density** = mass / volume | About 25%, with the laser's volume | As the mass | -- | r5 |
+
+- **The laser scanner is the mineral scanner of sec. 11,** which then also gives the shape, and works on ships and wrecks too.
+- **Without the laser there is no useful density.** An error of 10% in the length is an error of about 30% in the volume, and 50% in the length makes the volume worthless.
+- **Each reading has its error and its age,** and a reading that nobody made is missing. It is never 0.
+
+**What is real about it:**
+
+- **Metal and radar.** The metal-rich asteroid Psyche reflects [0.34 to 0.37 of a radar pulse](https://authors.library.caltech.edu/94929), and asteroids of its class [0.28 on average, more than every other class](https://ui.adsabs.harvard.edu/abs/2010Icar..208..221S/abstract).
+  So a strong echo does hint at metal. The classes overlap, so it is a hint and no proof. The numbers 1, 0.5 and 0.25 are ours.
+- **The laser.** The rover Curiosity reads rocks from [1.3 to 7 m](https://pubs.usgs.gov/publication/70044375). Kilometers are our step into the future.
+- **Temperature.** A dark rock in sunlight settles at about 278 kelvin (5 degrees C) as far from the Sun as Earth, 225 at Mars, and 122 at Jupiter: the warmth falls with the root of the distance. A ship with people in it stays near 290. **So near Earth a rock is almost as warm as a ship,
+  and farther out it is not.** The computer knows the star and the distance, and so what to expect.
+
+### 12.2 Mass and density (r5)
+
+**No sensor can feel the mass of a ship or a small rock today.** In the quantity that such an instrument measures, a ship of 1,000 t at 1 km is about 75 times weaker than the noise of ESA's satellite GOCE, taken as
+[10 mE](https://www.gis.uni-stuttgart.de/forschung/doc/Knabe_2019.pdf). The [concept](2026-12-26-sensors-and-ship-computer.md) says the same in sec. 4.1: a gravity sensor finds worlds, not ships. So there are three ways:
+
+| Way | Works for | Error | Needs | Label |
+| --- | --- | --- | --- | --- |
+| **Watch it fly.** The power of its engine and its acceleration give its mass | Ships with burning engines | 30% | Radar and infrared | REAL |
+| **Push it and watch.** A shot of the mining cannon, and the radar sees how much faster it moves | Rocks, wrecks, boxes. On a ship it is an attack | 20% | Radar and a cannon | REAL. NASA's [DART](https://www.nature.com/articles/s41586-023-05878-z) changed the path of an asteroid by 2.7 mm/s, and that was measured |
+| **Mass scanner,** a new part | Everything within 1 km | 20% | Utility slot, size 2. 12,000 credits, tech level 10 | FICTION |
+
+- **"Watch it fly" shows who is loaded.** A freighter of a known kind that speeds up slowly has a full hold. Pirates can see that too.
+- **For an asteroid** the way of a ship around it gives the mass. That is how the density of [Bennu](https://pmc.ncbi.nlm.nih.gov/articles/PMC6557581) was found: 1.19, so light that about half of it must be holes.
+
+| Thing | Density, water is 1 | Where from |
+| --- | --- | --- |
+| A ship | 0.02 to 0.1 | Mass and outer size of four ships of the game, without cargo |
+| Ice | 0.9 | Common knowledge |
+| Carbon ore | 1.6 to 2.1 | Meteorites richest in carbon and water, the [CI kind](https://www.wikipedia.org/wiki/CI_chondrite). Coal is lighter still, 1.2 to 1.8 |
+| Plain stone | 2.6 to 3.0 | [Table](https://www.eoas.ubc.ca/courses/eosc350/content/foundations/properties/density) |
+| Precious metals in quartz | About as plain stone | Nearly all of it is quartz |
+| Metal ore | 4.5 to 5 | [Rocks rich in iron oxide](https://sites.wustl.edu/meteoritesite/items/density-specific-gravity) |
+| Metal alloys, like iron meteorites | 7 to 8 | The same page |
+
+- **Density tells carbon ore from rubbish,** which radar cannot. It does not find gold: for that you need the laser.
+- **A thing that is too light for its material is hollow.** A stone with a density of 1 is a pile of rubble, or somebody lives in it.
+- **The real weights of mined rocks** (B-217, r3.2) should use the same numbers.
+
+### 12.3 How the guess is made
+
+**The ship computer does it, not the AI,** because it has to be there in a fight. It is part of the game's own code and needs no program.
+
+1. **The library** has an entry for each kind of thing: which reading to expect, how much it varies, and how common the kind is here. A temperature is worked out from the star and the distance.
+2. **Each reading is compared with each entry.** The better it fits, the more points. The error of the sensor counts, so a bad sensor decides little.
+3. **The points of all readings are multiplied,** together with how common the kind is, and shared out as percentages. A missing reading changes nothing.
+4. **"No match"** is the answer when the best entry is far off in any reading. The nearest kind is then named as a comparison only.
+5. **Never above 95%** before the thing is identified (sec. 6.4). Under 60% the screen shows the two best.
+
+**An example, calculated:** something 8 km away near Mars, without a transponder. The four entries are made up for this example.
+
+| Known so far | Stone | Coated ship | Ordinary ship | Bare metal |
+| --- | --- | --- | --- | --- |
+| **Nothing:** how common they are | 60% | 5% | 25% | 10% |
+| **Radar:** echo for its size 0.27 | 51% | 49% | 0% | 0% |
+| **And infrared:** 292 kelvin, where a rock would have 225 | 2% | 98%, shown as 95% | 0% | 0% |
+
+With 230 kelvin and an echo of 0.3 it would be a stone, with 99.9%. **So one more kind of sensor is worth more than a better one of the same kind.**
+
+- **No dice.** The errors are drawn once for each contact, as in sec. 5.4, so the guess does not jump.
+- **The guess reads only the readings,** never the real thing behind them. Otherwise it could not be wrong.
+- **Pirates guess with the same code** (B-042).
+
+### 12.4 The library
+
+**The rule is Chris's:** common things in known space, such as rocks, are there from the start. New things come from the logs and the technology of other ships.
+
+| Entry | From | Release |
+| --- | --- | --- |
+| **Common rocks, ores, metals, boxes, and the usual human ships** | In the library from the start | r4 |
+| **What a log or a PMU holds** (B-193, B-206) | A lost explorer, a wreck, a friend, a trader | r5 |
+| **A part that you studied** (B-137) | A wreck or a deal | r5 |
+| **A thing that you scanned yourself,** several times and from near | Your own work: three good scans make an entry, and you name it | r5 |
+
+- **Everything else gives numbers and "no match".** That is not a failure but the best moment of a flight: here is something that nobody has in a book.
+- **An entry says where it is from.** A stranger's entry can be wrong, or a lie: a pirate sells a record that calls its own ship a harmless stone. So the screen shows `(from a stranger)`, and your own scans can prove it false.
+- **A record from others is data and never an order,** as everything on a PMU ([design](2026-12-29-ai-box-and-backups.md) sec. 9).
+
+### 12.5 Linking the radar to one object
+
+**It extends the track filter of sec. 3,** which so far halves the error and keeps a lost ship for 20 s. A second part is not needed, only a better one:
+
+| Module | Links to | Error of a linked object | Finds it again | Price | Tech level |
+| --- | --- | --- | --- | --- | --- |
+| **Track filter** (sec. 3) | 1 object | Falls to half after 30 s, and to a quarter after 2 minutes | Within 1 minute | 2,000 | 6 |
+| **Large track filter** | 4 objects | The same | Within 5 minutes | 6,000 | 9 |
+
+- **More exact** counts for direction, size, echo and spin. A radar without a link does not get better by waiting (sec. 5.4), so the link is a choice: which one do I want to know?
+- **Finds it again:** the thing was hidden behind a moon, or left the range. When something comes up where it should be, with the same readings, it gets its old name back. After a hard turn in hiding it does not.
+- **It can be wrong.** Two alike rocks can be mixed up. The label says `probably the same`.
+- **The other one notices.** A ship with a warning receiver reads that a radar follows it (sec. 2.2). Whoever looks closely shows interest.
+
+### 12.6 Radar programs
+
+**The same language and the same computer as for flying** ([design](2026-12-29-ship-computer-and-sensors.md) sec. 5). The AI writes them, and they go into the library of programs. A radar program watches, filters and warns, and it cannot steer:
+
+| New word | What it means |
+| --- | --- |
+| **`t.size`, `t.echo`, `t.spin`, `t.temperature`** | The readings, `nil` when there is none. `mass` and `density` come in r5 |
+| **`t.guess`, `t.sure`** | The best kind, and its percentage |
+| **`order.link(t.id)`** | Links the radar to this object. When all links are taken, the oldest one ends |
+| **`order.tell(text)`** | Exists. The AI and the player read it |
+
+An example: it links to whatever may be a coated ship, and warns when it is fairly sure.
+
+```lua
+memory.told = memory.told or {}
+
+function look()
+  for _, t in ipairs(tracks) do
+    if not memory.told[t.id] and t.guess == 'coated ship' and t.sure >= 50 then
+      order.link(t.id)
+      if t.sure >= 80 then
+        memory.told[t.id] = true
+        order.tell('It looks like a stone, but it is as warm as a ship')
+      end
+    end
+  end
+end
+```
+
+It was run on 2026-12-30 with the game's own Lua, outside the game, with a stand-in for the new words.
+
+- **Room:** the first computer holds one short program, so it flies or it watches. From a Mark 2 on, both run beside each other and share the CPU: a clever watch makes the pilot slower.
+- **More words through the port** for each object, so a slow port reads fewer of them. A program chooses which readings it wants.
+- **No permission to fly is needed,** because it cannot fly, shoot or spend money.
+
+### 12.7 Records of what was scanned
+
+It is the database of the ship computer (B-202, proposed for r4.1), and it then holds **every object and not only ships:**
+
+| In a record | Example |
+| --- | --- |
+| **The readings**, with errors, and when they were made | Size 14 m, echo 0.27, 292 kelvin |
+| **The guess** at that time, and what it turned out to be | Stone 51%. It was a coated ship |
+| **Where and when** | Near Mars, 3 January 3201 |
+| **Names**, all of them | "MV Dorothea", before that "Kestrel" |
+
+- **A ship with a new name can be recognized** by its readings, but only as "could be the same". Two ships of one kind look alike. A coating or another load changes them.
+- **So the rule of the database changes a little.** Today's design finds a record only for a ship that is identified. A contact without a name would get `records.like(t)`: the most similar records, with a percentage.
+- **Rocks and boxes are gone after a jump,** as the game deletes them. A record of one is a note about a place and not a thing to return to. Asteroids and stations stay.
+- **Records can move on a PMU, and be sold:** stations want data on strange things (B-138).
+
+### 12.8 What the AI reads
+
+For one contact on request, not for all at once, so that the list stays short:
+
+```text
+contact T7, 8.0 km, no transponder
+  size         14 m  +/- 1.4     radar        2 s old
+  echo         0.27  +/- 0.05    radar        2 s old
+  spin         none seen         radar
+  temperature  292 K +/- 5       infrared     1 s old
+  engine       off               infrared     1 s old
+  shape, material                NOT MEASURED: no laser scanner on board
+  guess        coated ship 95%, stone 2%
+  odd          for a stone: 67 K too warm here
+```
+
+- **The readings, the guess, and what is odd,** and what is missing with the part that would measure it. So the AI can say "fly nearer" or "buy a laser scanner", and why.
+- **The AI may think differently from the computer,** and says so as its own opinion. It knows stories, places and what happened before, and the computer does not.
+- **It never gets the truth,** not even as a hint in an error message. The player's screen shows the same readings on a page of the target.
+- **You decide.** Neither the guess nor the AI's opinion allows an attack: the rule about ships that did nothing stays.
+
+### 12.9 Fooling it
+
+One reading is easy to fake, all of them together hardly:
+
+| Trick | Fakes | What still tells |
+| --- | --- | --- |
+| **Coating** (sec. 6.2) | A small, weak echo | Temperature. Within 10 km the length does not fit the echo |
+| **Balloon with a metal skin** | A large, strong echo | Its density is almost nothing, and it has no engine |
+| **Mask** ([cs14](change-sets/cs14-mask.md)) | What the target scanner says | Size, shape, and how fast it speeds up |
+| **Cold ship:** engine off, heat stored | Temperature, for 2 minutes | Echo and shape |
+| **False transponder** (B-105) | Name and kind | Everything else, if somebody looks |
+| **A lie in the library** (sec. 12.4) | The guess itself | The raw numbers. That is why the AI reads them |
+
+### 12.10 What there is to scan (B-228, B-229)
+
+Chris, 2026-12-30: "I'm thinking we'll have different types of rocks and other items that are floating in space." Each kind has readings of its own. **Density** counts from r5 on.
+
+| Thing | Density | Echo for its size | Laser and other signs | Release |
+| --- | --- | --- | --- | --- |
+| **Plain stone** | 2.6 to 3.0 | Weak | Gray stone | r4, as the rubbish of today |
+| **Carbon rock** | 1.6 to 2.1 | Weak | Very dark | r4, as carbon ore |
+| **Metal ore rock** | 4.5 to 5 | Strong | Rust and iron | r4 |
+| **Metal rock** | 7 to 8 | Strongest | Bare metal | r4, as metal alloys |
+| **Precious metal rock** | 2.7 to 3 | Weak | **Only the laser tells:** gold in quartz | r4 |
+| **Ice rock** | 0.9 | Weakest | Bright, and it gives off gas near a star | r4 |
+| **Cargo box, escape pod** | About 0.1 | Strong | A clean shape, and maybe a signal | Pods r3.1, lost boxes r5 (B-174) |
+| **Wreck, debris** | Under 0.1 as a whole ship, 3 to 8 as a piece | Strong | Metal, cold, and it tumbles | r5 (B-174) |
+| **Relic** | Does not fit its size | Any | **"No match"** | r5 (B-137) |
+| **A living thing** | About 1, silicon life 2 to 3 | Weak | Warm, or it changes its course without an engine | r5, the first creature (B-159) |
+| **Hollow asteroid** | Under 1.5, too light for its stone | Weak | Stone | r5 or later |
+| **Dust cloud** | Almost 0 | A blur | It hides what is behind it, from the laser more than from radar | No release yet, with B-218 |
+| **Comet** | [0.5](https://www.nature.com/articles/nature16535) | Weak | Ice and dust, and a tail near the star | No release yet: the tail needs new C++ (sec. 9.4) |
+
+**Some look alike on purpose,** so that one reading is not enough:
+
+| These two | Look alike to | What tells them apart |
+| --- | --- | --- |
+| Plain stone and precious metal | Radar and density | The laser |
+| Plain stone and carbon rock | Radar | Density, or the laser |
+| Plain stone and a coated ship | Radar | Temperature, far from the star |
+| A comet far from its star and a hollow asteroid | Radar and density | The laser: ice or stone |
+| Metal rock and a wreck | Radar | Shape, or density |
+| A cold living thing and an ice rock | Radar and density | Patience: only one of them moves by itself |
+
+- **Ice comes from icy asteroids.** Scripts can already read how much ice a body has (`volatileIces`), so it is a small change in `data/modules/Mining.lua`. The good is `water`, which exists: $13.50 a ton. **Making fuel from it is B-185, in r5,**
+  with the refinery ([industry](2026-12-29-industry.md) sec. 3.1). So ice in r4 is only worth a little money.
+- **Rocks that nobody shot loose,** drifting near asteroids and rings, belong to B-174.
+- **The densities** are looked up where a source is named here or in sec. 12.2. Those of boxes, wrecks and relics are calculated or made up.
+
+### 12.11 Elements (B-230)
+
+Chris, 2026-12-30: "Have a bunch of different elements and other things and add into the backlog."
+
+**Most elements are already in a good of the game.** The industry design has a rule for this: only goods that exist, because each new one changes the markets (sec. 2 there). So an element is first of all something that **the laser reads in a rock**, and only a few become goods.
+
+| Element | In which good it is today | Use | A good of its own? |
+| --- | --- | --- | --- |
+| **Iron, nickel** | Metal ore, metal alloys | Hulls, stations | No |
+| **Copper** | Metal ore | Wiring | No |
+| **Gold, platinum** | Precious metals | Sensors, trade | No |
+| **Carbon** | Carbon ore | Plastics, composites | No |
+| **Water ice** | Water | Fuel, air | No |
+| **Ammonia and methane ice** | Chemicals, fertilizer | Fuel, air for farms | No |
+| **Rare earths** | None | Magnets, scanners: the workshop needs them for sensors | **Yes, r5** |
+| **Titanium** | None | Light, strong parts from the workshop | **Yes, r5** |
+| **Uranium, thorium** | None. `Radioactives` is waste, which you pay to get rid of | Power for plants. Police and stations notice it when they scan you | **Yes, r5** |
+| **Helium-3** | None. The game's fuel is hydrogen | Fuel for another kind of engine (B-112) | **Yes,** when there is such an engine |
+| **Silicon** | Computers, robots | Computers, and food for silicon life (B-159) | Later, with the silicon people (r7) |
+| **Lithium** | None | Batteries | Later, with a power limit for ships (B-173) |
+| **Invented ones** | None | Relic matter, research (B-137) | One, r5 or later. The scanner says "no match" |
+
+**What comes when:**
+
+| Release | What |
+| --- | --- |
+| **r4** | No new goods. The laser shows what a rock holds, such as `iron 61%, nickel 8%`. It makes the kinds of rock more real, and shows how good the ground is |
+| **r5** | Three new goods: rare earths, titanium, and uranium with thorium. They come with the workshop (B-186), which is their use |
+| **Later** | Helium-3, silicon, lithium and the invented one, each when something needs it |
+
+- **A good without a use is only another number.** That is why the list is short.
+- **Where they are found:** each in its own place, so that there is a reason to fly there. Helium-3 lies in the dust of old moons without air, put there by the wind of the star: on our Moon about
+  [4 to 10 parts in a billion](https://arxiv.org/pdf/1410.6865), and up to 18 in one set of samples. So a kilogram takes 100,000 t of dust, or a gas giant. The game has to be far kinder.
+- **Not looked up:** in which kind of asteroid titanium, rare earths and uranium are found, and how much.
+- **The danger is in the markets.** Every good in `data/economy/commodities/` gets a price and a stock at every station, also in saved games. The safe way (inferred, not tried) is to sell the new ones only to those who ask: orders on the Bulletin Board (B-152) and plants. That needs a test first.
+
+### 12.12 When, and what it costs
+
+| Release | Part |
+| --- | --- |
+| **r4** | Readings of radar and laser, and of infrared with step 5. Six kinds of rock, ice among them. What a rock holds. The guess, the common library, the link, radar programs, and what the AI reads |
+| **r4.1** | Records of every object (B-202) |
+| **r5** | Mass and density. Learning from logs, PMUs, parts and own scans. Wrecks, debris, lost boxes, relics and the first creature. Three new goods |
+
+**The work,** a guess: readings and the guess are one change set, in scripts. The page on the screen, the link and the programs are one more each. The library of ships can be worked out from the game's own data, and that of rocks is short. Together it makes r4 clearly larger.
+
+**The smallest piece to try:** size, echo and temperature with the guess, for stones, ships and boxes, on the page of the target. Then a coated practice pirate between stones.
+
+**Not known yet:** whether the numbers are fun or only work. How often the guess is wrong in real flights: it has to be measured with a few hundred contacts, as the fights were. Whether spin says anything useful about ships.
+
+**Open, for Chris:** is this what you mean, and does the split into r4, r4.1 and r5 fit, also for the objects and elements?
+
 ## History
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | New, sec. 12: sensors give readings, and the ship guesses what a thing is. Also linking the radar to an object, radar programs, records, a library that grows, a list of objects, and elements (Chris's ideas; the details are a proposal). |
+| 2026-12-30 | Decided (Chris): the type of a ship is free only when its beacon sends it, otherwise a part that you pay for has to find it out (sec. 6.4). |
+| 2026-12-30 | New for r4: the radar shows the size of a thing, sec. 5.4 (Chris's wish; how it works is a proposal). |
+| 2026-12-30 | New for r4: the mineral scanner, sec. 11 (Chris agreed). The three parts, the numbers and the mining without a scanner are a proposal. |
 | 2026-12-29 | Chris moved debris and lost cargo to r5 too, together with the ping scanner. |
 | 2026-12-29 | Chris moved the ping scanner, cloaking and the fines for dumping to r5. Debris and lost cargo stay in r4. |
 | 2026-12-29 | Chris decided the rules for dumping, for r4: every ship can be fined, ten minutes to clean up, good cargo counts too, and stations pay for cleaning (sec. 10.3). |

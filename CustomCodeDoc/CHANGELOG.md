@@ -28,6 +28,29 @@ metadata:
 - [cs51](change-sets/cs51-mined-rocks.md): five shapes, and a stone of its own for each of the five kinds. Rubbish has a dim gray dot on the radar.
 - The [backlog](backlog.md) has the new release r3.2, realistic mining (Chris), and ideas for dust, collector drones and parts for the cannon.
 
+## 2026-12-30 -- No warning on the start screen
+
+**Work item:** none, for r3.1
+**Status:** `COMMITTED`
+
+- The game showed "Validation Issues Found. 0 errors, 1 warnings generated" on the main menu, because the ship file of our escape pod had no place for thrusters. Now it has one.
+  See [cs29](change-sets/cs29-escape-pod.md) sec. 4.
+
+## 2026-12-30 -- The radar shows the size of a thing, for r4
+
+**Work item:** B-226 to B-230
+**Status:** `COMMITTED`, documents only
+
+- [2026-12-29-sensor-parts.md](2026-12-29-sensor-parts.md) sec. 5.4: every contact gets a size, estimated from its echo, and the AI reads the same.
+- Sec. 12 there, B-227: a draft for sensors that give readings, and a ship that guesses from them what a thing is, with a list of objects and elements. It waits for Chris.
+
+## 2026-12-30 -- A mineral scanner for r4
+
+**Work item:** B-225
+**Status:** `COMMITTED`, documents only
+
+- [2026-12-29-sensor-parts.md](2026-12-29-sensor-parts.md) sec. 11: three scanners that tell what a loose rock is made of, what the radar shows without one, and how the autopilot then mines.
+
 ## 2026-12-29 -- Chris's choices for ships of each species
 
 **Work item:** B-209 to B-214

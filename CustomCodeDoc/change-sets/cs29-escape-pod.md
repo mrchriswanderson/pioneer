@@ -71,6 +71,7 @@ earn money by losing ships.
 - **`EscapePod.lua`** does the rest, once per second. Its state is in the saved game.
 - **Order.** Our script hears `onPlayerShipLost` first, then the missions, while the ship is still as it was. The pod starts with the next event, `onEscapePodLaunch`.
 - **For a new mission script:** when something of the mission is on board, listen to `onPlayerShipLost` and end the mission there.
+- **The pod's ship file has a place for thrusters.** Without one, the game's check of the ship files gives a warning, and the main menu shows a box about it.
 - At the station the script sends `onShipDocked` and `onPlayerDocked` itself, because the engine does so only for a real landing.
 
 ## 5. Tests (2026-12-29, hidden test copies)
