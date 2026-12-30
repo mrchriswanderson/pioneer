@@ -90,6 +90,9 @@ A fight can be over in half a minute, which is faster than you think. **Decide b
 | No shields | Run, always |
 | Winning, and they flee | Let them go |
 
+**Loose cargo.** Traders throw some out when they are attacked. With a cargo scoop, `pioneer_fly` with `collect` picks up what floats within 50 km. Taking it is no crime, but shooting at the trader is
+piracy. Do not suggest it to earn money unless the player wants that life.
+
 A lost cargo is a bad day. A lost ship is the end of the game.
 
 ## 5. Places that are dangerous by themselves

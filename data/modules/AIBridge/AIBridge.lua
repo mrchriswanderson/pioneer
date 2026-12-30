@@ -25,6 +25,7 @@ local Practice = require 'modules.AIBridge.Practice'
 local Scan = require 'modules.AIBridge.Scan'
 local Memory = require 'modules.AIBridge.Memory' -- cs19
 local Mining = require 'modules.AIBridge.Mining' -- cs32
+local Collect = require 'modules.AIBridge.Collect' -- cs48
 local Parts = require 'modules.AIBridge.Parts' -- cs40
 local Ships = require 'modules.AIBridge.Ships' -- cs45
 local Sensors = require 'modules.AIBridge.Sensors' -- cs37
@@ -163,7 +164,7 @@ end
 
 local function programInfo(p)
 	if not p then return nil end
-	return { action = p.action, orbit = p.orbit, target = p.targetInfo, state = p.state, reason = p.reason, mined = p.mined, now = p.step, -- cs32
+	return { action = p.action, orbit = p.orbit, target = p.targetInfo, state = p.state, reason = p.reason, mined = p.mined, now = p.step, picked_up = p.picked, -- cs32, cs48
 		measured = p.measured or p.target and p.target:exists() and { distance_km = km(Game.player:DistanceTo(p.target)), relative_speed_m_s = round(Game.player:GetVelocityRelTo(p.target):length()) } or nil }
 end
 
@@ -1207,6 +1208,14 @@ local function updateProgram()
 	local p, P = S.program, Game.player
 	if not p then return end
 	if p.action == 'jump' then return updateJump(p) end
+	if p.action == 'collect' then -- cs48
+		local state, reason = Collect.update(p)
+		if state then
+			finish(state, reason)
+			if P:GetFlightState() == 'FLYING' then P:SetFlightControlState('CONTROL_FIXSPEED') end
+		end
+		return
+	end
 	if not p.target:exists() then
 		if p.action ~= 'attack' then return finish('failed', 'the target is gone') end
 		finish(p.destroyed and 'reached' or 'ended', p.destroyed and 'the other ship is destroyed' or 'the other ship is gone')
@@ -1679,6 +1688,19 @@ function jump(a)
 	return ask('Jump to ' .. about.name .. ', where there is no fuel and no way back', function() go() end)
 end
 
+-- cs48: loose cargo near the ship, one container after the other
+local function collect()
+	if Practice.active then error('not in a practice game. Nothing was done.', 0) end
+	local why = Collect.why()
+	if why then error(why .. '. Nothing was done.', 0) end
+	local _, replaced = readyToGo()
+	local p = { action = 'collect', targetInfo = { name = 'loose cargo', kind = 'cargo' }, label = 'Picking up loose cargo', state = 'flying' }
+	Collect.start(p)
+	S.program = p
+	chatLine('note', p.label .. ' started')
+	return { started = programInfo(p), replaced = replaced, next = "use pioneer_wait. 'picked_up' in the program shows what is on board" }
+end
+
 local accels = { paused = true, ['1x'] = true, ['10x'] = true, ['100x'] = true, ['1000x'] = true, ['10000x'] = true }
 
 -- ---------------------------------------------------------------------------------------------------------------------
@@ -1801,6 +1823,7 @@ local commands = {
 			return { stopped = stopped, note = stopped and 'the ship holds its speed' or 'no program of yours was running' }
 		end
 		mayFly()
+		if a.action == 'collect' then return collect() end -- cs48
 		if a.action ~= 'fly_to' and a.action ~= 'orbit' and a.action ~= 'dock' and a.action ~= 'mine' then error('unknown action. Nothing was done.', 0) end
 		if not a.target then error('a target is needed. Nothing was done.', 0) end
 		local b = findBody(a.target)
@@ -2214,7 +2237,7 @@ Event.Register('onShipHit', function(ship, by)
 end)
 Event.Register('onShipCollided', function(ship, o)
 	if not S or not ship:IsPlayer() then return end
-	if S.program and S.program.action == 'mine' and o and o:isa('CargoBody') then return end -- cs32: that is how a piece is caught
+	if S.program and (S.program.action == 'mine' or S.program.action == 'collect') and o and o:isa('CargoBody') then return end -- cs32, cs48: that is how a piece is caught
 	event('the ship bumped into ' .. (o and o.label or 'something'), true)
 end)
 playerEvent('onEnterSystem', function() Stars.forget(); return 'arrived in ' .. Game.system.name end)
@@ -2253,6 +2276,7 @@ end)
 -- cs32
 Event.Register('onShipScoopCargo', function(ship, success, goods)
 	if S and S.program and S.program.action == 'mine' and ship:IsPlayer() then Mining.scooped(S.program, success, goods) end
+	if S and S.program and S.program.action == 'collect' and ship:IsPlayer() then Collect.scooped(S.program, success, goods) end -- cs48
 end)
 
 -- FORK: cs07

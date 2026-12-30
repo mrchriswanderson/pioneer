@@ -245,7 +245,7 @@ local onShipHit = function (ship, attacker)
 
 	-- maybe jettison a bit of cargo
 	if Engine.rand:Number(1) < trader.chance then
-		local cargo_type = nil
+		local cargo_type, cargo_tons = nil, 0
 		local max_cap = ShipDef[ship.shipId].equipCapacity
 
 		---@type CargoManager
@@ -253,12 +253,15 @@ local onShipHit = function (ship, attacker)
 
 		for name, info in pairs(cargoMgr.commodities) do
 			if info.count > 1 and Engine.rand:Number(1) < (info.count / max_cap) then
-				cargo_type = CommodityType.GetCommodity(name)
+				cargo_type, cargo_tons = CommodityType.GetCommodity(name), info.count
 				break
 			end
 		end
 
-		if cargo_type and ship:Jettison(cargo_type) then
+		-- FORK: cs48 -- CustomCodeDoc/change-sets/cs48-traders-drop-cargo.md
+		-- How much, and for how long. One container goes into a hold as a whole, so it is small enough for a small ship
+		local tons = math.max(1, math.min(math.floor(cargo_tons / 20), 5))
+		if cargo_type and ship.flightState == 'FLYING' and ship:Jettison(cargo_type, tons, 1800) then
 			Comms.ImportantMessage(attacker.label..', take this and leave us be, you filthy pirate!', ship.label)
 			trader['chance'] = trader.chance - 0.1
 		end

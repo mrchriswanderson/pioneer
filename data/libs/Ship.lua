@@ -386,6 +386,7 @@ function Ship:Jettison(cargoType, quantity, lifetime)
 	elseif self.flightState == "LANDED" then
 		Event.Queue("onCargoUnload", self.frameBody, cargoType)
 	end
+	return true -- FORK: cs48 -- CustomCodeDoc/change-sets/cs48-traders-drop-cargo.md. As described above
 end
 
 --
