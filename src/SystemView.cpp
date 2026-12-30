@@ -147,6 +147,19 @@ void SystemView::RefreshShips(void)
 	}
 }
 
+// FORK: cs54
+// Is this an object in space, but not a ship, that no longer exists? The pointer may be invalid, so it is only compared.
+bool SystemView::IsBodyGone(const Projectable &p, bool orEmptyCloud) const
+{
+	if (p.type == Projectable::NONE || p.base != Projectable::BODY)
+		return false;
+	for (Body *body : m_game->GetSpace()->GetBodies()) {
+		if (body == p.ref.body)
+			return orEmptyCloud && body->GetType() == ObjectType::HYPERSPACECLOUD && !static_cast<HyperspaceCloud *>(body)->GetShip();
+	}
+	return true;
+}
+
 void SystemView::RefreshClouds(void)
 {
 	m_clouds.clear();
@@ -252,6 +265,13 @@ void SystemView::Update()
 				selected->type = Projectable::NONE;
 		}
 	}
+
+	// FORK: cs54 -- CustomCodeDoc/change-sets/cs54-gone-cloud.md
+	// The same for hyperspace clouds, also while the map does not show them: an empty one leaves the map, and later it is deleted.
+	if (IsBodyGone(*m_map->GetViewedObject(), false))
+		m_map->ResetViewpoint();
+	if (IsBodyGone(*m_map->GetSelectedObject(), true))
+		m_map->ClearSelectedObject();
 
 	if (m_map->GetCloudDrawing() != CLOUD_OFF) {
 		RefreshClouds();

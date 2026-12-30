@@ -28,6 +28,39 @@ metadata:
 - [2026-12-30-more-than-one-window.md](2026-12-30-more-than-one-window.md): a second screen in a web browser, and pull-out panels. Nothing is built.
 - [2026-12-30-ai-pictures-and-screen.md](2026-12-30-ai-pictures-and-screen.md) sec. 8.1: a lock with three steps for an AI that changes the screen. Nothing is built.
 
+## 2026-12-30 -- Rocks with real weight, and a gentle catch
+
+**Work item:** B-217
+**Status:** `LIVE-VERIFIED` in hidden games, for r3.2
+
+- [cs52](change-sets/cs52-real-rocks.md): most rocks weigh 2 to 5 t, and size, speed and crashes follow from that. A shot gives 1 to 3 rocks, or 3 to 6 with the big cannon. Big ones must be broken.
+  The ship catches what touches it below 20 m/s. The radar has a color for each kind, and shows size, tons and distance.
+- The AI can catch or break one rock, and choose what the mining keeps.
+- Rubbish turns into dust when it is shot, and the mining program cleans up after itself (B-254). Rarely, something of value is inside. Seen to work in hidden games.
+- The screen shows r3.2, and a test copy its number: `TEST_NUMBER` for `package-mac-app.sh`.
+
+## 2026-12-30 -- Mined pieces look like rocks
+
+**Work item:** B-216
+**Status:** `LIVE-VERIFIED` in hidden games, for r3.2
+
+- [cs51](change-sets/cs51-mined-rocks.md): five shapes, and a stone of its own for each of the five kinds. Rubbish has a dim gray dot on the radar.
+- The [backlog](backlog.md) has the new release r3.2, realistic mining (Chris), and ideas for dust, collector drones and parts for the cannon.
+
+## 2026-12-30 -- Saved games with a beam in them open again
+
+**Work item:** B-262, [issue 181](https://github.com/mrchriswanderson/pioneer/issues/181)
+**Status:** `AWAITING REVIEW`, for r3.2
+
+- [cs58](change-sets/cs58-beam-saves.md): a game that is saved while a beam laser fires can be opened again, also one saved by an older release. A new test, `beam-saves`.
+
+## 2026-12-30 -- How fast time runs, at a glance
+
+**Work item:** B-249, [issue 168](https://github.com/mrchriswanderson/pioneer/issues/168)
+**Status:** `LIVE-VERIFIED` in hidden games. r3.2 is a proposal
+
+- [cs56](change-sets/cs56-time-speed.md): the speed stands beside the date. The button of the current speed is much lighter, and pulses softly when time is not at 1x. A game option switches the pulse off. When time runs slower than what was asked for, both show. The color of the button and a line above say who set the speed, and why.
+
 ## 2026-12-30 -- The AI sees the screen, a draft
 
 **Work item:** B-246, [issue 162](https://github.com/mrchriswanderson/pioneer/issues/162)
@@ -46,6 +79,13 @@ metadata:
 - Sec. 5.7 there: on the system map, a planet's icon goes away when its true size is larger. Nothing is built.
 - Sec. 5.8 there: your own ship on the system overview. Nothing is built.
 - Sec. 6.5 there: detectors that tell who scans us, and from where. Other ships have them too. Nothing is built.
+
+## 2026-12-30 -- The info panel of the system map survives an empty cloud
+
+**Work item:** B-243
+**Status:** `AWAITING REVIEW`, for r3.2, seen to work in hidden games
+
+- [cs54](change-sets/cs54-gone-cloud.md): a hyperspace cloud does not stay selected on the system map when its ship has come out or the cloud is gone. Before, the info panel went blank until the game was started again. An open menu of a ship or cloud that is gone closes.
 
 ## 2026-12-30 -- r3.1 is published
 

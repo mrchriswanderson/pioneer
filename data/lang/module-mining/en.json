@@ -1,0 +1,30 @@
+{
+  "ROCK_CAUGHT": {
+    "description": "In the ship's log, after the cargo scoop has caught something",
+    "message": "Cargo scoop active. Collected {tons} t of {item}."
+  },
+  "ROCK_NAME": {
+    "description": "The label of a mined rock on the radar and in space",
+    "message": "{item}, {size} m, {tons} t"
+  },
+  "ROCK_ON_RADAR": {
+    "description": "The tooltip of a mined rock on the radar",
+    "message": "{rock}, {distance} away"
+  },
+  "TOO_BIG": {
+    "description": "After the name of a rock that has more tons than the room in the hold",
+    "message": "{rock} (too heavy for the hold)"
+  },
+  "UNKNOWN_ROCK": {
+    "description": "The name of a rock when the ship cannot tell what it is made of",
+    "message": "Unknown rock"
+  },
+  "FOUND_INSIDE": {
+    "description": "In the ship's log, after a shot at a rubbish rock that had something of value in it",
+    "message": "{item} was inside the rubbish: {tons} t"
+  },
+  "TOO_FAST": {
+    "description": "In the ship's log, after a piece of cargo has hit the hull",
+    "message": "Too fast for the cargo scoop: {item} hit the ship at {speed} m/s. It catches below {limit} m/s."
+  }
+}

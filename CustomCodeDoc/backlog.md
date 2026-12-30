@@ -23,7 +23,7 @@ copilot that talks with the player and flies the ship.
 | [r2.1](https://github.com/mrchriswanderson/pioneer/releases/tag/r2.1) | r2 with three bugs fixed: B-096, B-106, B-107 | Published 2026-12-28 |
 | [r3](https://github.com/mrchriswanderson/pioneer/releases/tag/r3) | Fly and fight for real: ships that turn like real ships, pirates, friends and deception, new missions, a Log Book, mining, and an AI that changes ship parts | Published 2026-12-29. Still open: B-111, sec. 4.1 |
 | [r3.1](https://github.com/mrchriswanderson/pioneer/releases/tag/r3.1) | A small release: an escape pod, everyone's age, a distress call, find my ship, and an AI that sees the radar and trades ships | Published 2026-12-30. Still open: B-167 and B-171, sec. 4.1.1 |
-| **r3.2** | A small release: mined pieces look like rocks | Next, being built now |
+| **r3.2** | A small release: realistic mining (Chris, 2026-12-30) | Being built, sec. 4.1.2 |
 | **r4** | The ship computer, its programs and its sensors | Planned, sec. 4.2 |
 | **r4.1** | A small release: drones and connected sensor arrays (Chris, 2026-12-29) | Planned, sec. 4.2.1 |
 | **r5** | Living stories: people, bounty hunters, smugglers | Planned, may change. Sec. 4.3 |
@@ -37,8 +37,8 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-249**. B-245 and B-232 to B-235 are taken by work that is not merged yet.
-  B-181, B-215 and B-221 to B-224 are taken by work that is not merged yet, and B-216 to B-219 are kept for the work on mined rocks. B-120 to B-129 are kept for work that is under way.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-286**. B-245, B-255, B-232, B-234, B-235, B-279, B-283 and B-284 are taken by work that is not merged yet.
+  B-181, B-215 and B-222 to B-224 are taken by work that is not merged yet. B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
 - **A bug gets a number here too**, and its text starts with **Bug:**. How bugs are handled, and who decides what: [README.md](README.md) sec. 3.
@@ -288,6 +288,24 @@ A small release right after r3 (Chris, 2026-12-29). The parts go into master one
 
 **After the pod works:** ship insurance (B-122) comes in r5 (Chris, 2026-12-29).
 
+#### 4.1.2 Release r3.2: realistic mining
+
+A small release between r3.1 and r4 (Chris, 2026-12-30: "Can we make a release r3.2 for this as I am mining now?").
+
+- [ ] **B-216** **Mined pieces look like rocks,** with a stone for each kind, and rubbish has a dim dot on the radar (Chris). Built, and seen in hidden games ([cs51](change-sets/cs51-mined-rocks.md)). Open: Chris
+  looks at it in the test app
+- [ ] **B-217** **Real weights and physics for mined rocks.** Built, and flown in hidden games ([cs52](change-sets/cs52-real-rocks.md)). Open: Chris flies it in the second test app (Chris: "Let us adjust the weight for the rock to match the true size, and also we need to match the physics of the rock and the Velocity and inertia"):
+  - The weight follows the size and the kind. Big rocks leave the ground slowly and small ones fast, and heavy ones tumble slowly
+  - Several rocks for each shot, and more from the 17 MW cannon (Chris)
+  - **A gentle catch:** the scoop takes a rock that comes slowly, and a fast one hits the hull
+  - A rock that is too big for the hold is shot again, and breaks
+  - The AI lists the rocks, catches a chosen one, breaks a big one, and is told what to keep
+- [ ] **B-250** **Bug** ([issue 169](https://github.com/mrchriswanderson/pioneer/issues/169)): after mining, the game tells the AI that a stopped ship keeps its speed, and the status shows no speed. The fix is in [cs52](change-sets/cs52-real-rocks.md), and works in a hidden game
+- [ ] **B-254** **Shoot rubbish to clean it up** ([issue 173](https://github.com/mrchriswanderson/pioneer/issues/173); Chris, 2026-12-30). Rubbish up to 5 t turns into dust, and bigger rubbish breaks first. The mining program always cleans up, and the AI can skip it. Rarely something of value is inside: 1 in 100 small ones, 1 in 10 big ones. In [cs52](change-sets/cs52-real-rocks.md) sec. 5.1
+- [ ] **B-280** **Mining in turns: one hold of the ore that floats there, then one hold of the best goods** (Chris, 2026-12-30). The game keeps the ore at the moon while you are away. For r3.2, on a branch of its own: [issue 212](https://github.com/mrchriswanderson/pioneer/issues/212)
+- [ ] **B-281** **Names only for the rocks that matter,** and dots for the others (from Chris's picture of 2026-12-30). r3.2 is a proposal: [issue 213](https://github.com/mrchriswanderson/pioneer/issues/213)
+- [ ] **B-282** **No name on top of another or on the instruments.** After B-281. r3.2 is a proposal: [issue 214](https://github.com/mrchriswanderson/pioneer/issues/214)
+
 ### 4.2 Release r4: the ship computer
 
 Chris wants a ship computer after the example of [kOS](https://github.com/KSP-KOS/KOS), a mod that puts programmable computers into Kerbal Space Program
@@ -296,6 +314,9 @@ Chris wants a ship computer after the example of [kOS](https://github.com/KSP-KO
 The thought behind it (Chris, 2026-12-29): the AI is not fast enough to think and fly. So it writes the code, or provides a program almost in real time, and the program reacts. The human
 can think and react in real time, and can take the controls at any moment. What a program knows depends on the ship's sensors.
 
+- [ ] **B-275** **The first work of r4: five small repairs from Pioneer** (Chris, 2026-12-30). The autopilot rolls without end, it hangs above the landing pad, an invisible wall when leaving a station, the guns fire while you only turn (B-271),
+  and the tank does not fill to 100% by scooping. Each one is tested in our game first. The list with pull requests, authors and licenses: [issue 201](https://github.com/mrchriswanderson/pioneer/issues/201)
+- [ ] **B-274** **Bug:** Saturn's moon Rhea is about 100 times too light. Correct our one number (Chris, 2026-12-30: r4): [issue 200](https://github.com/mrchriswanderson/pioneer/issues/200)
 - [ ] **B-043** **A computer in the ship**, with a CPU, a memory and ports. How fast the ship reacts depends on a chain: sensor, port, CPU, port. Better parts can
   be bought. A program that is too large does not load. Every new game starts with a slow one, with one short program (Chris, 2026-12-29)
 - [ ] **B-040** **Combat programs to load:** the AI or the player writes them in Lua, shut in a room of their own. In r4 they decide, such as attack, run, jam
@@ -328,6 +349,8 @@ can think and react in real time, and can take the controls at any moment. What 
   - The draft: [2026-12-29-sensor-parts.md](2026-12-29-sensor-parts.md) sec. 12
 - [ ] **B-228** **Six kinds of loose rock, each with readings of its own** (Chris, 2026-12-30: "different types of rocks and other items that are floating in space"). (Proposed) Plain stone, carbon, metal ore, metal, precious metal, and new:
   ice from icy asteroids, sold as water. Some look alike to the radar on purpose. r4 is a proposal and waits for Chris: [list](2026-12-29-sensor-parts.md) sec. 12.10
+- [ ] **B-233** **Bug, suspected** ([issue 147](https://github.com/mrchriswanderson/pioneer/issues/147)): at normal time the autopilot turns one axis after the other, and the engines wait. When the goal is behind the ship and exactly to its side, the first axis has nothing to do, and the
+  turn never ends. The mining autopilot hung that way, and now turns all axes at once ([cs52](change-sets/cs52-real-rocks.md)). Other flights use the same turn in `Propulsion::AIFaceDirection`, as in the original game. Not seen there
 - [ ] **B-236** **A program of the ship computer watches the warp** (Chris, 2026-12-30: "do we also want the program to have an autopilot watch for warping?"). The autopilot keeps its own slowdown (B-232), and a program adds rules on top,
   such as slower for an unknown contact or for low fuel. It works without an AI too. r4 and the details are Claude's proposal. A radar that reaches 100 km warns too late at high warp: [design](2026-12-29-ship-computer-and-sensors.md) sec. 5.7
 - [ ] **B-237** **Details of a ship on the system map**, which should become "a go to place to do things" (Chris): a click on the info panel shows more, "like distance speed, mass" (Chris, 2026-12-30). Today it shows the type, and with a target scanner hyperdrive, mass and cargo. (Proposed) Also closing
@@ -340,12 +363,18 @@ can think and react in real time, and can take the controls at any moment. What 
   they would hide ships and names. r4 is a proposal: [issue 148](https://github.com/mrchriswanderson/pioneer/issues/148), [design](2026-12-29-sensor-parts.md) sec. 5.7
 - [ ] **B-241** **Your own ship on the system overview,** the view that lines up the planets (Chris, 2026-12-30: "it would be nice to see your ship"). (Proposed) A small icon beside the body where the ship is, and on a line to the target while it
   travels. r4 is a proposal: [issue 150](https://github.com/mrchriswanderson/pioneer/issues/150), [design](2026-12-29-sensor-parts.md) sec. 5.8
+- [ ] **B-256** **Show where the autopilot or the AI copilot is heading** (Chris, 2026-12-30: "I'm not sure where the Copilot or Autopilot is heading"): an icon at the destination, the time until arrival, and possibly a marker that the AI places itself (Chris).
+  (Proposed) Three parts: a marker with name, distance and who is flying, on the maps and the flight screen; the time until arrival, with no number when it cannot be known well; and a marker of the AI for plans, which looks different. The
+  releases wait for Chris: [issue 176](https://github.com/mrchriswanderson/pioneer/issues/176)
+- [ ] **B-285** **"Show in System Map"** in the right-click menu of the system overview: it opens the system map with that body selected and in the middle (Chris, 2026-12-30). It is small. The release waits for Chris: [issue 220](https://github.com/mrchriswanderson/pioneer/issues/220)
 - [x] **B-242** **Wiki pages for players** (Chris, 2026-12-30: "Great. Please write up"). In this order: Orbit planner, Your first hour, System map, Autopilot and warp, Playing with your AI, Fighting and staying alive, Making money, Buying ships and parts. They describe r3.1. Autopilot and mining change again with r3.2
-- [ ] **B-243** **Bug:** the game can close with an error on the system map, when a hyperspace cloud is selected and its ship comes out. `getObjectData` in `system-view-ui.lua` reads the ship before it checks that there is one. Found by reading
-  the code on 2026-12-30, not seen in use. In the original game too. r4 is a proposal: [issue 154](https://github.com/mrchriswanderson/pioneer/issues/154)
+- [ ] **B-243** **Bug:** the info panel of the system map goes blank until the game is started again, when a hyperspace cloud is selected and its ship comes out. The open menu of a ship or cloud that goes away has the same fault, and by the code
+  that closes the game. In the original game too. The fix is for r3.2 (Chris, 2026-12-30), and was seen to work in hidden games: [issue 154](https://github.com/mrchriswanderson/pioneer/issues/154), [cs54](change-sets/cs54-gone-cloud.md)
 - [ ] **B-246** **The AI copilot takes a picture of the game and looks at it, and shows you things on the screen,** through its MCP tools (Chris, 2026-12-30: "it would be good to help out by being able to take screenshots and/or control
   what's on the screen"). It also helps the back stories and our tests (Chris). **Decided (Chris, 2026-12-30):** pictures come in r4, always allowed, and only of the game window. The system map only with its ships switched off, until it follows the
   sensors. After r4: showing things on the screen, and pictures in the Log Book. (Proposed) Named actions such as "open the system map", never free clicks, a switch for pictures, and a lock for the screen with three steps: Locked, Ask first, Free. It starts on Ask first (both decided by Chris, 2026-12-30). It takes over the screenshots of B-052: [issue 162](https://github.com/mrchriswanderson/pioneer/issues/162), [design](2026-12-30-ai-pictures-and-screen.md)
+- [ ] **B-249** **How fast time runs, at a glance:** the speed as text beside the date, and a button of the current speed that is much lighter and pulses softly when time is not at 1x (Chris, 2026-12-30: "Right now I can not tell how fast we are
+  going"). When time runs slower than what was asked for, both show. A color for who set the speed (the player, the AI copilot, the autopilot, the game, and in r4 the ship computer), and a line that says why (Chris). Chris likes the colors and the messages (2026-12-30). The autopilot's reason shows when cs53 is merged too. r3.2 is a proposal: [issue 168](https://github.com/mrchriswanderson/pioneer/issues/168), [cs56](change-sets/cs56-time-speed.md)
 - [ ] **B-177** **Bug:** traders never drop cargo when they are attacked, although the game means them to. `data/modules/TradeShips/Events.lua:261` does not tell `Ship:Jettison` how much to drop and how long it lasts, so
   nothing happens. Read in the code, not run. It is a small fix of its own, and the lost cargo of B-174 (r5) needs it
 - [ ] **B-112** **Different types of engines** (Chris asked on 2026-12-28: "Do we want to have different engine type? Let us talk about it and maybe that
@@ -390,6 +419,11 @@ The copilot flies a ship. The storybook agent fills the universe. It has an MCP 
 copilot (Chris, 2026-12-26). How it works is not designed yet. The first step was the mission agent in r2 (B-069).
 **The game controls what is real**, such as ships, scans, money and the law. The agent picks from that and writes the people and the plot.
 
+- [ ] **B-266** **Points on the flight line** where the autopilot turns around, brakes and arrives, with countdowns (Chris, 2026-12-30: "Let us put them into r5", for this one and the next four). It is his idea from Kerbal Space Program, and builds on B-256: [issue 195](https://github.com/mrchriswanderson/pioneer/issues/195)
+- [ ] **B-267** **Sort and filter** the Bulletin Board, the goods and your missions (Chris, 2026-12-30): [issue 196](https://github.com/mrchriswanderson/pioneer/issues/196)
+- [ ] **B-268** **The time of each message, and how many are unread** (Chris, 2026-12-30): [issue 197](https://github.com/mrchriswanderson/pioneer/issues/197)
+- [ ] **B-269** **How fast you climb or sink near a planet,** in the panel about it (Chris, 2026-12-30): [issue 198](https://github.com/mrchriswanderson/pioneer/issues/198)
+- [ ] **B-273** **Give up a mission, at a cost** (Chris, 2026-12-30). The cost is open: [issue 199](https://github.com/mrchriswanderson/pioneer/issues/199)
 - [ ] **B-070** **A storybook agent:** it makes stories, backstories, characters and other beings for the open star systems. The player can pick
   a genre. The agent checks what it makes against a knowledge base of its own before it goes into the game
 - [ ] **B-100** **Bounty hunters:** a band whose ships you destroyed hires one, with a name and a past. You fight, hide, pay, or find out who sent the hunter (Claude)
@@ -397,6 +431,12 @@ copilot (Chris, 2026-12-26). How it works is not designed yet. The first step wa
 - [ ] **B-102** **Smugglers:** a sealed box for a friendly captain, a police scan, and a choice that changes who trusts you (Claude)
 - [ ] **B-103** **Lurers:** pirates with a fake call for help (Claude)
 - [ ] **B-104** **Stories with bands:** a chapter can wait for a standing, and a choice can change two of them (Claude)
+- [ ] **B-276** **The escape pod flies back the way the ship came,** through the same hyperspace cloud, until a ship or a station saves the pilot (Chris, 2026-12-30, and yes to r5).
+  On its way the pod may also find another cloud that is not its own (Chris). Random clouds in every system are B-277.
+  By the code, the cloud stays for 2 days and the pod is slow, so the hole must be kept open for it. Today's rescue stays as the last way out, so nobody gets stuck. A pirate or a friend
+  who picks up the pod (B-123) fits in later: [issue 203](https://github.com/mrchriswanderson/pioneer/issues/203)
+- [ ] **B-277** **Stray clouds:** hyperspace clouds as random events in every star system, which lead to a random place anywhere and let you go back and forth while they are open, a random time from 2 to 20 days that the crew can see (Chris, 2026-12-30). r5 is a proposal.
+  (Proposed) You find one at about 1 arrival in 13, and nobody gets stuck. Later, story clouds lead to chosen events and systems (Chris). It shares work with B-276. The name is a working name: [draft](2026-12-30-stray-clouds.md), [issue 206](https://github.com/mrchriswanderson/pioneer/issues/206)
 - [ ] **B-122** **Insurance for the ship,** now that the escape pod works (Chris, 2026-12-29)
 - [ ] **B-176** **Fines for ships that dump things** or do not clean up after themselves, near a station. Four rules (Chris, 2026-12-29): every ship can be fined, not only the player; there are ten minutes to pick it up before the fine;
   good cargo counts too, with a small fine; and stations pay a little for cleaning up. The AI can do that job too. Amounts and details are a proposal: [catalog](2026-12-29-sensor-parts.md) sec. 10
@@ -618,6 +658,18 @@ Wanted, or only an idea. The label at the end says whose.
 - [ ] **B-115** **Bug, from the original Pioneer:** six more questions and orders of the game's scripts lack the check for an open flight that B-109 added, such as
   `Game.GetDateTime()`. Found by reading the code, not by a crash ([cs21](change-sets/cs21-game-log.md) sec. 3) (Claude)
 
+**From Pioneer's own lists** (Chris, 2026-12-30: "we can review these items as part of our backlog also"). Chris chooses what we take. A chosen item gets a number of its own, or joins one that fits.
+
+- [ ] **B-257** **Pioneer's wishes for the screens,** pioneerspacesim/pioneer#5319: 37 items, of which 9 are done, 3 planned by us, 14 new and worth it, and 11 not for us: [issue 183](https://github.com/mrchriswanderson/pioneer/issues/183).
+  Five of the new ones are in r5: B-266 to B-269 and B-273 (Chris, 2026-12-30). (Proposed, later) Burns of your own that you place and pull on the line, and that the autopilot or the copilot flies, with the real burn time counted (with B-030). The others wait
+- [ ] **B-261** **Pioneer's 12 planned and started issues:** one is repaired here (B-081) and one in part. For ten our code is the same, read and not tried. Each has an open pull request there. Five repairs (B-275) and Rhea (B-274) are in r4 (Chris, 2026-12-30). The others wait:
+  [issue 182](https://github.com/mrchriswanderson/pioneer/issues/182)
+- [x] **B-262** **Bug, from the original Pioneer, also in r2.1, r3 and r3.1:** a game that is saved while a beam laser fires could not be opened again. Seen in a hidden game. The repair is for r3.2, because the player loses
+  the game, and it opens games that are already broken too: [issue 181](https://github.com/mrchriswanderson/pioneer/issues/181), [cs58](change-sets/cs58-beam-saves.md)
+- [ ] **B-263** **Bug, from the original Pioneer, also in r2.1, r3 and r3.1:** the game stops when you jump to another star soon after a search and rescue mission. Read in the code, not seen by us. Two players of the original game saw it: [issue 191](https://github.com/mrchriswanderson/pioneer/issues/191)
+- [ ] **B-264** **Bug, from the original Pioneer, also in r2.1, r3 and r3.1:** a save that fails, such as on a full disk, destroys the older save with the same name. Read in the code, not seen by us: [issue 192](https://github.com/mrchriswanderson/pioneer/issues/192)
+- [ ] **B-265** **Bug, from the original Pioneer, also in r2.1, r3 and r3.1:** in the list of missions, setting the way back from a finished mission can crash the game. Read in the code, not seen by us, and probably rare: [issue 193](https://github.com/mrchriswanderson/pioneer/issues/193)
+
 **Age, time and technology** (Chris, 2026-12-29). They belong to B-130 and B-137 in r5, to B-131 in r6, and to B-132, B-134 and B-194 in r8, and are **still being discussed**.
 
 - [ ] **B-133** **Old age:** crew and friends can die of it. The player can retire and go on with a successor, so the game does not end. Decided by Chris.
@@ -655,6 +707,24 @@ above: what you build could count for its track (B-140). A station of your own (
 
 - [ ] **B-212** **Hybrid parts:** made by two species together, with something of each (Chris, 2026-12-29). They come from a shared history, or maybe from research into the technologies of both (Chris). That research uses the
   steps of B-137 and the trust of B-139. Claude proposes that each has one strength and one price that neither parent has, and is sold only where both live (sec. 5)
+
+**More for mining** (Chris, 2026-12-30). **No release yet.** To talk about first.
+
+- [ ] **B-218** **Dust and rubbish around a mined place** (Proposed). A shot throws up a cloud of dust, which hangs above the ground for a while on a small asteroid. Rubbish that nobody takes gathers there: a danger
+  for a fast ship, and in the way of a scanner. Small moons with so little gravity lose the fast pieces to space. Also: a spot that is mined for long gets poorer. Today a piece disappears after 24 hours, and a spot never runs out
+- [ ] **B-251** **Bug** ([issue 170](https://github.com/mrchriswanderson/pioneer/issues/170)): the autopilot used 1.5% of the fuel in 28 seconds while it went into an orbit. Seen once. The guess: it turns the ship back and forth
+- [ ] **B-252** **The AI can save the game without pausing it** ([issue 171](https://github.com/mrchriswanderson/pioneer/issues/171); missed by the AI copilot in a flight, 2026-12-30)
+- [ ] **B-253** **The AI can order the ship to stop and stay in one place** ([issue 172](https://github.com/mrchriswanderson/pioneer/issues/172); missed by the AI copilot in a flight, 2026-12-30)
+- [ ] **B-219** **Collector drones** (Chris: "we could have drones that can collect, but what size would a drone need to be to collect a ton of rocks?"). (Proposed) For a rock of 1 t: a drone of about 0.5 t, 1.5 to 2 m long, with
+  folding arms. A rock that leaves at 150 m/s costs it over 100 kg of fuel, so it waits for slow ones or starts at once. The drone takes cargo room. It builds on the drones of r4.1 (B-162) and on drones that you program (B-157)
+- [ ] **B-221** **Better parts for the mining cannon** (Chris: "upgrades on the cannon to have more rocks"). (Proposed) A lens that breaks bigger rocks, a pulse control that breaks more small ones, and a scanner for the
+  ground that shows where the metal is
+
+**How much room rocks need.** The game counts 1 t as 1 cubic meter of hold (`data/libs/CargoManager.lua`). Loose rock needs roughly 0.6 cubic meters for a ton, and carbon ore about 1.2, so a hold of 16 t is close to
+real. These figures and those of the drone are Claude's estimates from usual densities.
+**Far from home** (Chris, 2026-12-30). **Chris has not chosen a release.** Design: [draft](2026-12-30-stray-clouds.md) sec. 8.
+- [ ] **B-278** **Fuel, parts and technology that may not fit far away,** while scoops and your own processing keep you flying (Chris, 2026-12-30: "engines and fuel that might not be compatible"). (Proposed) Hydrogen always fits. Parts belong to a family, and
+  the shop says before you buy whether they fit. First the AI's supply list before a far jump, in r5, then the families in r7, with the ships of other species (B-214). It builds on B-185, B-186 and B-212, and scooping by the AI is B-060: [issue 207](https://github.com/mrchriswanderson/pioneer/issues/207)
 
 **Tractor beams** (Chris, 2026-12-30). **No release yet.** To talk about first, and there is no design.
 
@@ -727,11 +797,38 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 - [ ] **B-190** **Bug, from the original Pioneer:** the refinery for precious metals never appears at any station. It needs the condition `airless`, and the game knows only `atmos_airless`
   (`data/economy/industries/high_tech.json:37`). A correction changes the industries of stations, also in saved games. Read in the code, not run (Claude)
 
+**Bugs that the original Pioneer has too** (Chris asked on 2026-12-30 which of its open bugs we have). All read in the code, not run. **Chris has not chosen a release**
+
+- [ ] **B-258** **Bug:** from the cockpit, the hull of your own ship does not show its colors and pattern. Only with the cockpit switched on, in the Coronatrix, Natrix and Sinonatrix:
+  [issue 178](https://github.com/mrchriswanderson/pioneer/issues/178)
+- [ ] **B-259** **Bug:** in the system editor, copying or editing a number loses its last decimals. The editor is not in our r3.1 download: [issue 179](https://github.com/mrchriswanderson/pioneer/issues/179)
+- [ ] **B-260** **Bug:** side, reverse and lift thrusters burn as much fuel as the main engine, for less push. It does not explain B-251: [issue 185](https://github.com/mrchriswanderson/pioneer/issues/185)
+- [ ] **B-270** **Bug:** at 10,000x time, the autopilot can fly into a station. The work on B-232 repairs most of it, but not for a ship that starts nearly at rest: [issue 186](https://github.com/mrchriswanderson/pioneer/issues/186)
+- [ ] **B-271** **Bug:** turning the ship can fire the lasers, after a mouse button was let go over a window: [issue 187](https://github.com/mrchriswanderson/pioneer/issues/187)
+- [ ] **B-272** **Bug:** buying goods and selling them back at the same station can make endless money, also for the AI copilot: [issue 188](https://github.com/mrchriswanderson/pioneer/issues/188)
+
 ## History
 
 | When | What |
 | --- | --- |
 | 2026-12-30 | New, with no release yet: B-247, a second screen in a web browser, and B-248, pull-out panels (Chris). B-246 gets a lock for the screen with three steps (Chris). |
+| 2026-12-30 | New: B-285, "Show in System Map" in the system overview (Chris). The release waits for Chris. |
+| 2026-12-30 | New, from a flight that kept only precious metals: B-280, mining in turns, B-281 and B-282, fewer names on the flight screen. The release waits for Chris. |
+| 2026-12-30 | From the first mining flight with a real AI: B-250 and B-251, two bugs, and B-252 and B-253, two wishes. New in r3.2: B-254, shoot rubbish to clean it up, with a small chance of a find (Chris). |
+| 2026-12-30 | B-217 is built. New: B-233, a turn of the autopilot that may never end. |
+| 2026-12-30 | New release r3.2, realistic mining: B-216 and B-217 (Chris). New, with no release yet: B-218, dust and rubbish, B-219, collector drones, and B-221, parts for the mining cannon (Chris's ideas; the details are proposals). |
+| 2026-12-30 | B-277: stray clouds stay open for a random 2 to 20 days, and lead anywhere with a mix of near and far (Chris). |
+| 2026-12-30 | New: B-277, stray clouds that lead to a random place, and B-278, fuel and parts that may not fit far away (Chris). r5 and r7 are proposals. |
+| 2026-12-30 | B-276, the pod's way home, is confirmed for r5. The pod may also find another hyperspace cloud (Chris). |
+| 2026-12-30 | New: B-276, the escape pod flies back the way the ship came, through the same hyperspace cloud (Chris). r5 is a proposal. |
+| 2026-12-30 | Chris chose from Pioneer's two short lists: B-274 and B-275 for r4, and B-266 to B-269 and B-273 for r5. |
+| 2026-12-30 | New, with no release yet: the bugs B-263 to B-265, found while we read [Pioneer's 293 open issues](2026-12-30-pioneer-open-issues.md) (Chris). |
+| 2026-12-30 | New, with no release yet: the bugs B-260, fuel of the side thrusters, B-270, the autopilot and stations at 10,000x, B-271, lasers that fire on a turn, and B-272, endless money. The original Pioneer has all four. |
+| 2026-12-30 | New, with no release yet: B-257 and B-261, two lists of Pioneer that we go through (Chris), and the bug B-262, a saved game that cannot be opened again. |
+| 2026-12-30 | New, with no release yet: the bugs B-258, colors of the ship from the cockpit, and B-259, decimals in the system editor. The original Pioneer has both. |
+| 2026-12-30 | New: B-256, a marker where the autopilot or the AI copilot is heading, with the time until arrival (Chris). The releases wait for Chris. |
+| 2026-12-30 | New: B-249, how fast time runs, at a glance (Chris). r3.2 is a proposal. |
+| 2026-12-30 | B-243 is for r3.2 (Chris). Corrected: the info panel goes blank, the game does not close there. |
 | 2026-12-30 | New: B-246, the AI copilot takes a picture of the game and shows things on the screen (Chris). It takes the screenshots over from B-052. Pictures come in r4 (Chris). |
 | 2026-12-30 | New: B-243, the game can close when the ship of a selected hyperspace cloud arrives. Found by reading the code. r4 is a proposal. |
 | 2026-12-30 | New, with no release yet: B-244, the Hypercloud Analyzer as part of the story and of mapping (Chris). r5 is a proposal. |

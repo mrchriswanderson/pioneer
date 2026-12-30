@@ -89,6 +89,7 @@ function gameView:updateModules()
 end
 
 local getBodyIcon = require 'pigui.modules.flight-ui.body-icons'
+local Rocks = require 'Rocks' -- FORK: cs52
 
 local function setTarget(body)
 	if body:IsShip() or body:IsMissile() then
@@ -123,7 +124,7 @@ local function displayOnScreenObjects()
 		ui.addIcon(mainCoords, getBodyIcon(mainBody, true), colors.frame, iconsize, ui.anchor.center, ui.anchor.center)
 
 		if should_show_label then
-			local label = mainBody:GetLabel()
+			local label = Rocks.label(mainBody) -- FORK: cs52 -- CustomCodeDoc/change-sets/cs52-real-rocks.md
 			if group.multiple then
 				label = label .. " (" .. #group.bodies .. ")"
 			end
@@ -166,7 +167,7 @@ local function displayOnScreenObjects()
 				ui.icon(getBodyIcon(b, true), small_iconsize, colors.frame)
 				ui.sameLine()
 				ui.alignTextToLineHeight(small_iconsize.y)
-				if ui.selectable(b:GetLabel() .. "##" .. tostring(b), b == navTarget, {}) then
+				if ui.selectable(Rocks.label(b) .. "##" .. tostring(b), b == navTarget, {}) then
 					if b:IsShip() then
 						player:SetCombatTarget(b)
 					else

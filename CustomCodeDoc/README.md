@@ -49,6 +49,8 @@ the `CustomCode*` folders, `wiki/` and `business-brain/`. **What this is not:** 
 | Read the draft for the AI agent as an implant in the captain: its memory, backups of the ship computer, the Portable Memory Unit (PMU), and what it can connect to. Partly decided | [2026-12-29-ai-box-and-backups.md](2026-12-29-ai-box-and-backups.md) |
 | Read the draft for an AI that takes a picture of the game and shows you things on the screen: fairness, privacy, the Log Book, tests. Partly decided | [2026-12-30-ai-pictures-and-screen.md](2026-12-30-ai-pictures-and-screen.md) |
 | Read the draft for more than one window: a second screen in a browser, a split screen, panels on another monitor. Partly decided | [2026-12-30-more-than-one-window.md](2026-12-30-more-than-one-window.md) |
+| Read the draft for stray clouds, hyperspace clouds that lead to a random place, and for fuel, parts and technology that may not fit far from home. Partly decided | [2026-12-30-stray-clouds.md](2026-12-30-stray-clouds.md) |
+| See what the 293 open issues of the original Pioneer mean for our game: problems we share, wishes worth taking, and the ten best. Nothing decided | [2026-12-30-pioneer-open-issues.md](2026-12-30-pioneer-open-issues.md) |
 | Switch on head tracking, or read what a later release could add | [head-tracking.md](head-tracking.md) |
 | Know how the game makes missions and stories today | [how-missions-work.md](how-missions-work.md) |
 | Read the plan for an AI that makes missions and stories | [2026-12-26-mission-and-story-agent.md](2026-12-26-mission-and-story-agent.md) |
@@ -107,6 +109,8 @@ steps marked **(operator)** in [upstream-merge-and-review.md](upstream-merge-and
 | When | What |
 | --- | --- |
 | 2026-12-30 | The draft for more than one window joins the index. |
+| 2026-12-30 | The draft for stray clouds and living far from home joins the index. |
+| 2026-12-30 | The list of Pioneer's 293 open issues joins the index. |
 | 2026-12-30 | The draft for pictures and screen control by the AI joins the index. |
 | 2026-12-29 | The draft for ships of each species joins the index. |
 | 2026-12-29 | The draft for the species file joins the index. |

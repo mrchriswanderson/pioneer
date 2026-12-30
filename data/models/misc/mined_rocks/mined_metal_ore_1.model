@@ -1,0 +1,23 @@
+version 2
+# Made by CustomCodeBuildScripts/mined-rocks/export.mjs
+
+material "rock" {
+	shader "multi"
+	texture diffuse  "metal_ore_diff.dds"
+	texture specular "metal_ore_spec.dds"
+	texture normal   "metal_ore_norm.dds"
+	specular 1.0 1.0 1.0
+	shininess 18
+}
+
+lod 40 {
+	mesh "rock_1_far.obj"
+}
+
+lod 150 {
+	mesh "rock_1_middle.obj"
+}
+
+lod 1000 {
+	mesh "rock_1_near.obj"
+}
