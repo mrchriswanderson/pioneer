@@ -117,14 +117,18 @@ local function displayOnScreenObjects()
 
 	local bodies_grouped = ui.getProjectedBodiesGrouped(cluster_size, IN_SPACE_INDICATOR_SHIP_MAX_DISTANCE)
 
+	local names = should_show_label and Rocks.names(bodies_grouped, combatTarget) -- FORK: cs59 -- CustomCodeDoc/change-sets/cs59-rock-names.md
+
 	for _,group in ipairs(bodies_grouped) do
 		local mainBody = group.mainBody
 		local mainCoords = group.screenCoordinates
 
 		ui.addIcon(mainCoords, getBodyIcon(mainBody, true), colors.frame, iconsize, ui.anchor.center, ui.anchor.center)
 
-		if should_show_label then
-			local label = Rocks.label(mainBody) -- FORK: cs52 -- CustomCodeDoc/change-sets/cs52-real-rocks.md
+		-- FORK: cs59: a rock without a name shows it under the mouse
+		local named = names and (names[group] or (ui.getMousePos() - mainCoords):length() < click_radius and ui.isWindowHovered() and mainBody)
+		if named then
+			local label = Rocks.label(named) -- FORK: cs52 -- CustomCodeDoc/change-sets/cs52-real-rocks.md
 			if group.multiple then
 				label = label .. " (" .. #group.bodies .. ")"
 			end

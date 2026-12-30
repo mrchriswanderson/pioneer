@@ -32,6 +32,43 @@ function Rocks.label(body)
 	return Rocks.tooHeavy(body) and l.TOO_BIG:interp { rock = label } or label
 end
 
+-- FORK: cs59 -- CustomCodeDoc/change-sets/cs59-rock-names.md
+Rocks.NAMED_NEAREST = 5     -- so many of the nearest rocks show their names on the flight screen
+Rocks.NAMED_VALUABLE = 5    -- and so many of the nearest valuable ones
+Rocks.VALUABLE_PRICE = 1000 -- dollars a ton, the usual price. Of what can be mined, only precious metals cost more
+
+function Rocks.isValuable(body)
+	local kind = Rocks.kindOf(body)
+	return kind ~= nil and kind.price >= Rocks.VALUABLE_PRICE
+end
+
+local function isRock(body) return body:exists() and body:IsCargoContainer() and body:IsRock() end
+
+-- Which names the flight screen shows. groups: from ui.getProjectedBodiesGrouped. Returns a table with the body that gives the name, by
+-- group. A group without an entry is only a dot. Everything that is not a rock, and both targets, always have a name
+function Rocks.names(groups, combatTarget)
+	local names, rocks, valuable = {}, {}, {}
+	for _, group in ipairs(groups) do
+		local main = group.mainBody
+		if group.hasNavTarget or main == combatTarget or not isRock(main) then
+			names[group] = main
+		else
+			local entry = { group = group, body = main, distance = Game.player:DistanceTo(main) }
+			for _, b in ipairs(group.bodies) do -- a valuable rock gives its name to the dot that it shares
+				if isRock(b) and Rocks.isValuable(b) then entry.body, entry.valuable = b, true; break end
+			end
+			table.insert(entry.valuable and valuable or rocks, entry)
+		end
+	end
+	local function nearest(list, most)
+		table.sort(list, function(a, b) return a.distance < b.distance end)
+		for i = 1, math.min(most, #list) do names[list[i].group] = list[i].body end
+	end
+	nearest(valuable, Rocks.NAMED_VALUABLE)
+	nearest(rocks, Rocks.NAMED_NEAREST)
+	return names
+end
+
 -- For the radar's tooltip: with the distance, and other bodies as always
 function Rocks.onRadar(body)
 	if not body:exists() or not body:IsCargoContainer() or not body:IsRock() then return body:GetLabel() end

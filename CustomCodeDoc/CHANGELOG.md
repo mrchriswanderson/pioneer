@@ -20,6 +20,13 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-30 -- Names only for the rocks that matter
+
+**Work item:** B-281
+**Status:** `COMMITTED`, for r3.2 (Proposed), not run in a game yet
+
+- [cs59](change-sets/cs59-rock-names.md): the target, the 5 nearest rocks and the 5 nearest valuable ones show their names on the flight screen. The others are dots, with the name under the mouse.
+
 ## 2026-12-30 -- Rocks with real weight, and a gentle catch
 
 **Work item:** B-217

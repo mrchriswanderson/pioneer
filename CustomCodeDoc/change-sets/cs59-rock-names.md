@@ -1,0 +1,42 @@
+---
+name: cs59-rock-names
+description: Change set cs59 -- on the flight screen only the target, the nearest few rocks and the valuable ones show their names, the others are dots. Read it before you change the names on the flight screen.
+metadata:
+  status: draft -- for Chris to review
+  owner: Chris
+  written: 2026-12-30
+---
+
+# cs59: names only for the rocks that matter
+
+| | |
+| --- | --- |
+| **Change set** | cs59 |
+| **Work item** | B-281, [issue 213](https://github.com/mrchriswanderson/pioneer/issues/213) |
+| **Status** | `COMMITTED`, not run in a game yet. For r3.2 (Proposed), after [cs52](cs52-real-rocks.md) |
+| **Touches, upstream's** | `data/pigui/views/game.lua` |
+| **Files of ours** | `data/libs/Rocks.lua` (cs52), `CustomCodeBuildScripts/tests/rock-names.sh` |
+
+## 1. Why
+
+In a picture from Chris (2026-12-30), more than a hundred loose rocks lay around the ship after mining. Each one had its kind, size and tons beside it, and together they covered the view and the instruments.
+
+## 2. What the player sees
+
+These show their names (the numbers are proposed):
+
+- the target, and everything that is not a mined rock, as before
+- the 5 nearest rocks
+- the 5 nearest valuable rocks: $1,000 a ton or more at the usual price. Of what can be mined, those are only precious metals
+
+**Every other rock is a dot.** Its name shows while the mouse is over it. A click works as before. When a valuable rock shares a dot with others, the dot has the name of the valuable one.
+
+Not in here: names that lie on each other or on the instruments (B-282).
+
+## 3. How
+
+`Rocks.names` in `data/libs/Rocks.lua` chooses, once for each picture, and has the three numbers. `displayOnScreenObjects` draws. Kinds come from `Rocks.kindOf`, so a rock that the ship cannot tell apart is never valuable.
+
+## 4. Tests
+
+`CustomCodeBuildScripts/tests/rock-names.sh` lets a cloud grow and counts the names that the flight screen writes. It has not run yet. The mouse is not tested.
