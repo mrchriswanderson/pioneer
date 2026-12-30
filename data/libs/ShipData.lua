@@ -1,7 +1,7 @@
 -- Copyright © 2008-2026 Pioneer Developers. See AUTHORS.txt for details
 -- Licensed under the terms of the GPL v3. See licenses/GPL-3.txt
 
--- FORK: cs73 -- CustomCodeDoc/change-sets/cs73-flight-recorder.md
+-- FORK: cs74 -- CustomCodeDoc/change-sets/cs74-flight-recorder.md
 --
 -- The one source of what the player's ship does: now, and in the last 60 seconds. The AI copilot reads it through AIBridge.lua. Later the
 -- programs of the ship computer and programs outside the game read the same names, so a name or a unit never changes without a new version.
@@ -362,4 +362,4 @@ end
 return M
 
 -- Change log (oldest first)
--- 2026-12-30 - cs73: First version. What the ship does now, the last 60 seconds, and three warnings.
+-- 2026-12-30 - cs74: First version. What the ship does now, the last 60 seconds, and three warnings.

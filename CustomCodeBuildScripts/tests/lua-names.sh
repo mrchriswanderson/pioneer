@@ -57,5 +57,5 @@ echo "PASS  every alert state in a comparison exists"
 # 2026-12-29 - 1.5.0: Also the script of the distress call.
 # 2026-12-29 - 1.6.0: Also the script for ships that are gone (cs47).
 # 2026-12-30 - 1.7.0: Also the script that says who set the speed of time (cs56).
-# 2026-12-30 - 1.8.0: Also the flight recorder (cs73).
+# 2026-12-30 - 1.8.0: Also the flight recorder (cs74).
 #-------------------------------------------------------------------------------------/

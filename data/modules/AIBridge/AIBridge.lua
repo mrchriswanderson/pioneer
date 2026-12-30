@@ -22,7 +22,7 @@ local PlayerState = require 'PlayerState'
 local ShipDef = require 'ShipDef'
 local ui = require 'pigui'
 local TimeInfo = require 'pigui.modules.time-info' -- cs56
-local ShipData = require 'ShipData' -- cs73
+local ShipData = require 'ShipData' -- cs74
 local Practice = require 'modules.AIBridge.Practice'
 local Scan = require 'modules.AIBridge.Scan'
 local Memory = require 'modules.AIBridge.Memory' -- cs19
@@ -84,7 +84,7 @@ local S
 local client, lastCall   -- the AI that is connected, and the real time of its last call
 local waits = {}         -- the calls of 'wait' that are still open
 
-ShipData.program = function() if S and S.program then return S.program.action, S.program.target end end -- cs73
+ShipData.program = function() if S and S.program then return S.program.action, S.program.target end end -- cs74
 
 local function newState()
 	return {
@@ -386,7 +386,7 @@ local function status(a)
 			money = round(PlayerState.GetMoney()),
 		},
 		place = measure(nil),
-		motion = ShipData.short(), -- cs73
+		motion = ShipData.short(), -- cs74
 		nav_target = brief(P:GetNavTarget()),
 		program = programInfo(S.program),
 		standing_order = S.orders,
@@ -1043,7 +1043,7 @@ end
 local function finish(state, reason)
 	local p = S.program
 	if not p then return end
-	if state ~= 'reached' then ShipData.keep(p.label .. ' ' .. state .. ': ' .. reason) end -- cs73
+	if state ~= 'reached' then ShipData.keep(p.label .. ' ' .. state .. ': ' .. reason) end -- cs74
 	S.program = nil
 	p.state, p.reason, p.measured = state, reason, measure(p.target)
 	S.last = p
@@ -1277,7 +1277,7 @@ local function updateProgram()
 	end
 end
 
--- cs73: a warning about the flight wakes a waiting AI. The ship flies on: what to do is for the AI and the player to say
+-- cs74: a warning about the flight wakes a waiting AI. The ship flies on: what to do is for the AI and the player to say
 local function tellMotion()
 	local text, why = ShipData.update()
 	if not text then return end
@@ -1802,7 +1802,7 @@ local commands = {
 
 	nearby = { args = { name = 'string', kind = 'string', limit = 'number' }, run = nearby },
 
-	radar = { args = { target = 'string', name = 'string', kind = 'string', flying = 'boolean', distance_km = 'number', limit = 'number', skip = 'number', fixed = 'boolean' }, run = function(a) -- cs37, cs73: fixed
+	radar = { args = { target = 'string', name = 'string', kind = 'string', flying = 'boolean', distance_km = 'number', limit = 'number', skip = 'number', fixed = 'boolean' }, run = function(a) -- cs37, cs74: fixed
 		local one = a.target and findShip(a.target)
 		local out = onRadar({ body = one, name = a.name, kind = a.kind, flying = a.flying, distance_km = a.distance_km, limit = a.limit, skip = a.skip, fixed = a.fixed })
 		if one and out.found == 0 then error(one.label .. ' is out of sight now. Nothing was done.', 0) end
@@ -1884,7 +1884,7 @@ local commands = {
 		return { started = programInfo(p), replaced = replaced, next = 'use pioneer_wait; pioneer_time makes a long trip shorter' }
 	end },
 
-	-- cs73: only looks, so it needs no permission
+	-- cs74: only looks, so it needs no permission
 	telemetry = { args = { last_s = 'number' }, run = function(a)
 		local s = math.max(0, math.min(a.last_s or 10, 60))
 		local now, rows = ShipData.now(), array()
@@ -2291,7 +2291,7 @@ end)
 
 Event.Register('onGameStart', function()
 	S = newState()
-	ShipData.reset() -- cs73
+	ShipData.reset() -- cs74
 	waits = {}
 	local kept = Practice.carried()
 	if kept then S.allowed, S.orders = kept.allowed, kept.orders end
@@ -2343,7 +2343,7 @@ Masks.news = function(text) if S then event(text); chatLine('note', text) end en
 EscapePod.news = function(text, wake) if S then event(text, wake); chatLine('note', text) end end
 Event.Register('onPlayerShipLost', function()
 	if not S then return end
-	ShipData.keep('the ship is lost') -- cs73
+	ShipData.keep('the ship is lost') -- cs74
 	finish('failed', 'the ship is lost')
 	S.react, S.offer = nil, nil
 	endFight('lost the ship')
@@ -2364,7 +2364,7 @@ Practice.orders = function() return S.allowed and S.orders.if_attacked .. ' ' ..
 ui.registerModule('game', { id = 'ai-bridge', showInHyperspace = true, draw = function()
 	if not S or not Game.player or not AIBridge.Port() then return end
 	updateProgram()
-	tellMotion() -- cs73
+	tellMotion() -- cs74
 	watchFight()
 	watch()
 	Practice.update()

@@ -7,7 +7,7 @@
 # Changed: 2026-12-30 03:20:00 PM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
-#   FORK: cs73 -- CustomCodeDoc/change-sets/cs73-flight-recorder.md
+#   FORK: cs74 -- CustomCodeDoc/change-sets/cs74-flight-recorder.md
 #   Asks a hidden game how the ship moves, as the AI copilot does, over the game's local web server: docked, on a
 #   flight of the autopilot, and while the test turns the ship on and on at 1800 m/s. Then a call that waits must be
 #   woken by the warning, and another call must be answered while it waits. At the end the hull is damaged, and the
@@ -156,5 +156,5 @@ echo "The AI can ask how the ship moves at any time, and hears when it keeps tur
 #=====================================================================================\
 # Change Log (oldest first; add new entries at the end)
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
-# 2026-12-30 - 1.0.0: First version, for cs73.
+# 2026-12-30 - 1.0.0: First version, for cs74.
 #-------------------------------------------------------------------------------------/

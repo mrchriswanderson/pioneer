@@ -1,17 +1,17 @@
 ---
-name: cs73-flight-recorder
-description: Change set cs73 -- the AI copilot can ask how the ship moves now and in the last 60 seconds, and is woken when the ship keeps turning, cannot stop, or burns fuel for nothing. Read it before you change ShipData.lua, or read the ship's motion from anywhere.
+name: cs74-flight-recorder
+description: Change set cs74 -- the AI copilot can ask how the ship moves now and in the last 60 seconds, and is woken when the ship keeps turning, cannot stop, or burns fuel for nothing. Read it before you change ShipData.lua, or read the ship's motion from anywhere.
 metadata:
   status: draft -- for Chris to review
   owner: Chris
   written: 2026-12-30
 ---
 
-# cs73: a flight recorder for the AI copilot
+# cs74: a flight recorder for the AI copilot
 
 | | |
 | --- | --- |
-| **Change set** | cs73 |
+| **Change set** | cs74 |
 | **Work item** | B-329, [issue 289](https://github.com/mrchriswanderson/pioneer/issues/289). For r3.2 |
 | **Status** | `AWAITING REVIEW`. Not seen in the game yet |
 | **Touches** | `src/lua/LuaShip.cpp`, `data/meta/CoreObject/Ship.meta.lua` |

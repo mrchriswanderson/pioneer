@@ -136,7 +136,7 @@ function Ship:IsLanded() end
 ---@return SpaceStation?
 function Ship:GetDockedWith() end
 
--- FORK: cs73, how the ship turns (radians per second), how hard its thrusters turn it (-1 to 1) and the push of its engines (m/s/s), along its own axes
+-- FORK: cs74, how the ship turns (radians per second), how hard its thrusters turn it (-1 to 1) and the push of its engines (m/s/s), along its own axes
 ---@return Vector3 turning
 ---@return Vector3 turnThrusters
 ---@return Vector3 push
