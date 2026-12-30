@@ -14,7 +14,7 @@ metadata:
 | **Change set** | cs49 |
 | **Work item** | B-151 |
 | **Release** | r4 |
-| **Status** | `COMMITTED` on its branch. Checked without the game; the test in the game is written and not run yet |
+| **Status** | `COMMITTED` on its branch. The tests pass, also in a hidden game. Nobody has played with it yet |
 | **Touches** | New: `data/modules/AIBridge/PriceBook.lua`. Ours: `data/modules/AIBridge/AIBridge.lua`, `copilot/src/server.ts`. Nothing of upstream |
 | **Related** | [cs32](cs32-ai-mining.md), whose ore has to be sold somewhere, and [cs47](cs47-gone-ships.md) for why only plain values are saved |
 
@@ -39,7 +39,7 @@ A practice game writes nothing.
 | Test | Checks | Result |
 | --- | --- | --- |
 | `price-book` | The script with stand-ins: the order, the fee, the age, illegal goods, plain values only, saving and loading, the limit | 27 of 27 |
-| `price-book-game` | A hidden game: the first officer's orders at a real station, saving and loading | **Not run yet** |
+| `price-book-game` | A hidden game: the first officer's orders at a real station, saving and loading | Passed: the same price in the market, in the book, and after loading |
 
 **Not tried:** a real first officer that sells a load with it.
 
