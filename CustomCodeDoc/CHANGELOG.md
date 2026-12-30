@@ -27,6 +27,7 @@ metadata:
 
 - [2026-12-30-damage-and-towing.md](2026-12-30-damage-and-towing.md): what damage does today, which ships still fly with an engine lost, repair, the autopilot, and a tow. Numbers were calculated outside the game. Nothing is built.
 - Chris chose the order of the tows, r7, and other ships as a second step. New in the draft: when nobody hears a call. New bug: B-292, [issue 252](https://github.com/mrchriswanderson/pioneer/issues/252).
+- The escape pod is always an option (Chris). New in the draft: abandon ship by choice, B-304, [issue 254](https://github.com/mrchriswanderson/pioneer/issues/254).
 
 ## 2026-12-30 -- More than one window, and a lock for the screen, two drafts
 

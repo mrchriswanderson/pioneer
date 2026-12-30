@@ -18,6 +18,7 @@ metadata:
 > - **Decided:** all of these can break parts. **Hits and crashes come first,** because the player can see why it happened. **Age and missed service** come after that.
 > - **Decided (form Mac-1230-637e):** first the tow to a station, then you as the tow truck, then the emergency club, all in r7. Other ships lose engines too, as a second step after the player's ship.
 > - "We need to talk about other technology areas that we do not have the ability to call." Sec. 7.1 is a first proposal for that.
+> - **Decided:** "We always have an escape pod option." Sec. 7.2 has the button for it, B-304.
 
 | Question | Answer (Proposed) |
 | --- | --- |
@@ -238,15 +239,36 @@ Chris: "We need to talk about other technology areas that we do not have the abi
 | **Make fuel** | A fuel scoop and a gas giant | Yes |
 | **Send a message drone** | A small drone with a hyperdrive for one trip, bought before you leave. It carries the call to the nearest station, and the tow comes days later | No. It fits the drones (B-157) and the mail ships (B-158) |
 | **Sleep and wait** | A hibernation chamber (B-131). The AI keeps calling and wakes you when a ship comes | No |
-| **Give up the ship** | The escape pod. **Today it starts only when the hull is lost,** so leaving a whole ship by choice would be new | Partly |
+| **Give up the ship** | The escape pod, always an option (Chris). The button for it is new, B-304 (sec. 7.2). Today the pod starts only when the hull is lost | Partly |
 
-**Never a trap:** giving up the ship must always work, so nobody needs an old saved game. This has to be there before the first place where nobody answers.
+**Never a trap:** giving up the ship must always work, so nobody needs an old saved game. The button (B-304) has to be there before the first place where nobody answers.
 
 **What technology opens later:**
 
 1. **Relays and satellites** (B-147, B-158) carry a call farther inside a system, and around a planet.
 2. **Mail ships and data pods** (B-158) take a call along when they pass. The news is as old as their trip.
 3. **The whisper jump and the relic link** ([relic stories](2026-12-29-relic-stories.md)) send a few words between the stars at once. The first is researched, the second is found.
+
+### 7.2 Abandon ship: the escape pod by choice
+
+Chris (2026-12-30): "We always have an escape pod option." **Decided:** the pod is always an option. **Today** it starts only when the hull is lost, so the button is new work: B-304, [issue 254](https://github.com/mrchriswanderson/pioneer/issues/254). r4 is a proposal.
+
+The details are (Proposed):
+
+| Question | Answer |
+| --- | --- |
+| **Where is the button?** | "Abandon ship" in the ship's own screen, and in the distress call when the ship is stranded. No key, so that nobody presses it by accident |
+| **What does it ask first?** | It names the ship, the cargo and the missions that would end, says what is kept, and says that there is no way back. "Stay on board" is already selected. The game saves itself just before the pod leaves |
+| **What happens to the ship and the cargo?** | You lose both, as today. But the ship does not explode: it stays behind, empty and dark, and is gone when you leave the system. Once ships can tow (sec. 7 C), you could come back for it |
+| **What is kept?** | As today: money, reputation, the Log Book, and the AI with its memory. A simple ship waits at the station |
+| **May the AI do it?** | It may only suggest it, and open the question. Only the player presses the button, also while the AI flies |
+| **When is it not offered?** | At a station, during a jump, and in combat practice |
+
+**How:** the pod's script can start the same way as after a lost hull (`onPlayerShipLost`). Leaving without an explosion, and the ship that stays behind, need a small change in C++ (`Player::LaunchEscapePod`).
+
+**To watch:** a player with an empty simple ship gets a full one for free, and a rescue inside a system takes no game time. By crashing the ship, that is possible today too. A rescue that takes time would make it fairer.
+
+Life support is a design of its own, B-303, and builds on this.
 
 ## 8. How it stays fun
 
@@ -270,6 +292,7 @@ Chris: "We need to talk about other technology areas that we do not have the abi
 | **7** | You are the tow truck (sec. 7 C) | r7 (Chris) | Large |
 | **8** | The emergency club (sec. 7 B) | r7 (Chris) | Small |
 | **Before r7** | A way out for a broken hyperdrive, B-292 | r3.2 or r4 is a proposal | Small |
+| **Before r7** | Abandon ship by choice, B-304 (sec. 7.2) | r4 is a proposal | Small |
 
 **Step 2 is done when** a Coronatrix without one big engine flies straight with 60% of its thrust in a hidden game, and docks.
 
@@ -283,7 +306,9 @@ On 2026-12-30, form Mac-1230-637e:
 | 2 | **When does the tow come?** | **r7,** with the engines. Claude had recommended r5 |
 | 3 | **Do other ships lose engines too?** | **Yes,** as a second step after the player's ship |
 
-**Still open:** sec. 7.1, and the release for B-292.
+**Also decided, in the project chat:** the escape pod is always an option (sec. 7.2).
+
+**Still open:** sec. 7.1, the details of sec. 7.2, and the releases for B-292 and B-304.
 
 **Not checked:** nothing here flew in the game. Not looked at: how the models of mods mark their engines, the sound of a rough engine, and whether the weight of the ships really is in line with their engines.
 
@@ -291,5 +316,6 @@ On 2026-12-30, form Mac-1230-637e:
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | New: sec. 7.2, abandon ship by choice, B-304. The escape pod is always an option (Chris). |
 | 2026-12-30 | Chris's answers: the order of the tows, r7, and other ships as a second step. New: sec. 7.1, when nobody hears the call. Corrected: the escape pod cannot be taken by choice today. |
 | 2026-12-30 | First version. Chris decided what breaks parts: hits and crashes first, then age and missed service. |
