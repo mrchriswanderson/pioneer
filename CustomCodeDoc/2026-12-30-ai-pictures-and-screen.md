@@ -2,7 +2,7 @@
 name: 2026-12-30-ai-pictures-and-screen
 description: Draft design for an AI copilot that can take a picture of the game and look at it, and that can open a map or select a thing on the screen (B-246). What the picture holds, how it reaches the AI, what it costs, fairness, the Log Book, tests, privacy and the switches. Read it before you add a tool that sees or changes the player's screen.
 metadata:
-  status: draft -- the wish is Chris's (2026-12-30), everything marked (Proposed) waits for Chris; nothing is built or tested
+  status: draft -- decided by Chris (2026-12-30) are the wish and the three answers in sec. 11; the rest is a proposal; nothing is built or tested
   owner: Chris
   written: 2026-12-30
 ---
@@ -16,13 +16,13 @@ metadata:
 | Question | Answer (Proposed) |
 | --- | --- |
 | **What can the AI do then?** | See what you see when you ask "what is this?", and open the right map to show you something |
-| **What is in a picture?** | Only what the game draws in its own window. Never the desktop or another program (sec. 2) |
-| **When?** | When you ask, or when the AI asks and you agree. Never all the time (sec. 2.2) |
+| **What is in a picture?** | Only what the game draws in its own window. Never the desktop or another program (decided, sec. 2) |
+| **When?** | Whenever you ask or the AI needs one, without a question to you (decided). Never a series (sec. 2.2) |
 | **Does the AI click with a mouse?** | No. It has a short list of named actions, such as "open the system map" (sec. 4) |
 | **Does it learn more than its sensors know?** | No decision may come from a picture alone (sec. 5) |
 | **What does a picture cost?** | About 1,560 tokens at the usual size (sec. 3.2) |
 | **Can I switch it off?** | Yes, with two switches: one for seeing, one for changing the screen (sec. 8) |
-| **What comes first?** | A picture on request, proposed for r4. The rest later (sec. 9) |
+| **What comes first?** | A picture on request, in r4. The rest later (decided, sec. 10) |
 
 ## 1. What exists today
 
@@ -40,7 +40,7 @@ KSP AI Bridge, our model, has a tool for pictures too: [its features](ksp-ai-bri
 
 ### 2.1 What is in it
 
-- **Only the game's own finished picture (Proposed).** It is taken inside the game, not from the desktop.
+- **Only the game's own picture. Decided (Chris, 2026-12-30): "only the game screen, nothing else outside the game window".** So it is taken inside the game, not from the desktop.
 - **Not with today's function as it is.** `RendererOGL::Screendump` reads the front buffer, which is what the window shows. OpenGL does not define what is there when another window covers the game, and a hidden test window may have
   the same problem. So the new code reads the picture that the game has just drawn, before it goes to the window (`RendererOGL::SwapBuffers`). Then nothing foreign can be in it.
 - **With everything that you see (Proposed):** panels, labels and the chat with the AI.
@@ -51,7 +51,7 @@ KSP AI Bridge, our model, has a tool for pictures too: [its features](ksp-ai-bri
 | Moment | Who starts it |
 | --- | --- |
 | "What is that?", "Look at this" | You, in the chat. The AI then calls the tool |
-| The AI wants to check something | The AI. The game asks you first, unless you have allowed it (sec. 8) |
+| The AI wants to check something | The AI, without asking you first (decided). The switch in sec. 8 stops it |
 | A moment for the Log Book | The game itself (sec. 6). The AI does not see that picture unless it asks |
 
 - **No series and no video.** At most one picture in 10 seconds. A fight is too fast for pictures anyway, so there the AI uses `pioneer_scan`.
@@ -136,7 +136,7 @@ The rule of the project: what the sensors do not know, the AI does not act on. A
 | --- | --- | --- |
 | Radar and labels in space | Yes, since [cs37](change-sets/cs37-ai-sees-radar.md) | Free |
 | Planets and stations | Yes, they are on the chart | Free |
-| **Every ship of the star system, on the system map** | **No.** cs37 left it out on purpose | **No picture of that map while ships are shown on it.** With the ships switched off it is free. From r4 on the map shows only what the sensors picked up (B-168), and this limit goes away |
+| **Every ship of the star system, on the system map** | **No.** cs37 left it out on purpose | **No picture of that map while ships are shown on it.** With the ships switched off it is free. From r4 on the map shows only what the sensors picked up (B-168), and this limit goes away. **Decided (Chris, 2026-12-30)** |
 | A dot or a shape in the window, without a label | No | The AI may speak about it as "something out there", as a person at the window would. It is not a contact |
 
 - **The game enforces the main part already.** Orders against a ship need a handle such as `ship:2`, and the game gives one only for a ship that the sensors have shown, that has hit us, or that calls us. A ship that is only in a picture cannot be attacked or scanned.
@@ -173,10 +173,11 @@ Both are settings of the player in the window of the copilot, in `config.ini` an
 
 | Switch | Choices | At the start |
 | --- | --- | --- |
-| **AI sees the screen** | Off, Ask me, Always | **Ask me.** The question has Yes, No and Always |
+| **AI sees the screen** | On, Off | **On. Decided (Chris, 2026-12-30):** "Always" |
 | **AI changes the screen** | Off, Ask me, Always | **Ask me** |
 
-- **Full autonomy does not switch them on.** It is about the ship and the money, and this is about your screen.
+- **Full autonomy does not change them.** It is about the ship and the money, and this is about your screen.
+- **Because seeing is on from the start,** the chat line "The AI took a picture" and the words about privacy (sec. 7) belong to the first version.
 - **They do not need Let the AI fly,** because they do not move the ship.
 - With **Off**, the tool answers that the player has switched it off, and the AI does not ask again.
 
@@ -190,7 +191,9 @@ Today a test in a hidden window can tell that a panel ran without an error, but 
 - **The usual set:** each main screen at 1280 x 720 and 1920 x 1080, and the copilot window at 80% and 200%.
 - It replaces no flight by a person.
 
-## 10. The order of the work (Proposed)
+## 10. The order of the work
+
+**Decided (Chris, 2026-12-30):** looking comes in r4, showing and the Log Book later. The rest is (Proposed).
 
 | Step | What | Release |
 | --- | --- | --- |
@@ -206,16 +209,19 @@ Today a test in a hidden window can tell that a panel ran without an error, but 
 - an app that shows no images gets a useful answer;
 - the size, the tokens and the jerk were measured.
 
-## 11. For Chris to decide
+## 11. Decided by Chris
 
-| | Question | Choices | Recommended |
+On 2026-12-30, form Mac-1230-fa69. The recommendation for question 1 was A.
+
+| | Question | Choices | Decided |
 | --- | --- | --- | --- |
-| **1** | When may the AI take a picture? | A. The game asks, until you press Always. B. Always, from the start. C. Off, until you switch it on | **A.** You stay in control, and one click ends the questions |
-| **2** | Which release? | A. Looking in r4, showing and the Log Book later. B. Looking and showing in r4. C. All after r4 | **A.** It is the smallest part, and helps our tests at once |
-| **3** | The system map shows ships that the sensors do not know. May the AI see that map? | A. Only with the ships switched off, until the map follows the sensors. B. Yes, as you see it | **A.** It keeps "no sensor data, no decision" |
+| **1** | When may the AI take a picture? | A. The game asks, until you press Always. B. Always, from the start. C. Off, until you switch it on | **B.** "Always, but only the game screen, nothing else outside the game window." |
+| **2** | Which release? | A. Looking in r4, showing and the Log Book later. B. Looking and showing in r4. C. All after r4 | **A** |
+| **3** | The system map shows ships that the sensors do not know. May the AI see that map? | A. Only with the ships switched off, until the map follows the sensors. B. Yes, as you see it | **A** |
 
 ## History
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | Chris decided the three questions of sec. 11. |
 | 2026-12-30 | Written (Chris: "let's write this up"). |
