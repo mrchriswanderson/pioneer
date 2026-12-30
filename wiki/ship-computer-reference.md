@@ -26,9 +26,9 @@ A value that the sensors do not know is **`nil`**. Always ask first.
 | `attacked`, `missile_near` | `true` or `false` |
 | `time` | The clock of the game, in seconds |
 | `hold_free` | Free space in the hold, in tons |
-| `near`, `docked` | The place where the ship is, and the station where it is docked |
-| `place` | The key of the place for the database |
-| `position`, `position_of` | Where the ship is, in km, and the body from which that is measured |
+| `near`, `docked` | The body where the ship is, and the station where it is docked, with the system: `'Amalthea, Sol'`. Also the keys for the database |
+| `position` | Where the ship is: three numbers in meters, from the center of `near` |
+| `ground` | The spot on the ground straight below the ship, in the same way. `nil` without ground, or too far away |
 
 **`tracks`: a list of the ships that the sensors see**
 
@@ -104,12 +104,12 @@ Orders leave when the computer and its port are done. The program sees what they
 | `db.put(type, key, values)` | Write. Only the named values change | 10, and 1 for each value |
 | `db.get(type, key)` | One record, or `nil` | 5 |
 | `db.find(type, values, most)` | A list, the newest first, 10 if you leave out `most`. `values` can also be a function | 1 for each record it looks at |
-| `db.near(type, km, most)` | Records with a position within so many km, the nearest first, with `distance` in km | 2 for each record |
+| `db.near(type, meters, most)` | Records with a position within so many meters, the nearest first, with `distance` in meters from the edge of the spot | 2 for each record |
 | `db.remove(type, key)` | Take it away | 5 |
 
 - **Values:** numbers, texts, `true` and `false`, and lists of 1 to 8 numbers or 1 to 8 texts. At most 12 values in a record. An entry of a list costs `put` one step more.
 - **By itself:** `key`, `at` and `by`.
-- **For `near`:** `position`, three numbers in km, and `of`, the key of the body.
+- **For `db.near`:** `near`, the key of the body, and `position`, three numbers in meters from its center. `size` is the radius of the spot, and may be missing.
 - **At most 4 writes in one look.** They count only when the look ends without a mistake.
 - **In a fight use `get`.** `find` with a function is slow: about 1 second for 100 records in the first computer.
 

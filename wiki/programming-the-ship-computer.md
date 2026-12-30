@@ -279,22 +279,40 @@ db.remove('place', 'Good ground')
 
 ### Keep a place, and find it again
 
-A place needs **two agreed names**: `position`, three numbers in km, and `of`, the planet or moon from which they are measured. The fifth word, `db.near`, finds places around the ship:
+A place has **three agreed names**. All lengths are in **meters**, as everywhere in a program:
+
+| Name | Meaning |
+| --- | --- |
+| `near` | The planet or moon, with its system: `'Amalthea, Sol'` |
+| `position` | Three numbers, measured from the **center** of that body |
+| `size` | How large the spot is, as a radius. You may leave it out |
+
+**You never have to calculate a position.** The ship tells you:
+
+| Reading | Meaning |
+| --- | --- |
+| `ship.near` | The body where the ship is, ready for `near` |
+| `ship.position` | Where the ship is |
+| `ship.ground` | The spot on the ground straight below the ship. `nil` if there is no ground, or it is too far away |
+
+The fifth word, `db.near`, finds the places around the ship:
 
 ```lua
--- remember where the ship is now
-db.put('place', 'Where I am', { of = ship.position_of, position = ship.position })
+-- remember the ground below the ship, 5 km around
+if ship.ground then
+  db.put('place', 'Good ground', { near = ship.near, position = ship.ground, size = 5000 })
+end
 
 -- all places within 50 km, the nearest first
-for _, r in ipairs(db.near('place', 50)) do
-  order.tell(r.key .. ' is ' .. math.floor(r.distance) .. ' km away')
+for _, r in ipairs(db.near('place', 50000)) do
+  order.tell(r.key .. ' is ' .. math.floor(r.distance / 1000) .. ' km away')
 end
 ```
 
+- **The distance counts from the edge of the spot.** Inside it, `distance` is 0.
 - **The position turns with the moon or planet.** So a good spot on the ground stays the same spot.
 - **Do not keep the position of things that fly**, such as loose ore, ships or stations. They are somewhere else soon.
 - **Write the names exactly.** With `postion`, the card is stored, but `db.near` does not find it.
-- **Still being designed:** a `size` for places, so that a card can say how large a place is.
 
 ### Example: warn me about old enemies
 
