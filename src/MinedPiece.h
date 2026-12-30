@@ -29,6 +29,8 @@ namespace MinedPiece {
 	// Makes a rock of this kind and lets it fly from pos, which is just above the ground
 	// hidden: what a rubbish rock holds inside, or nil, and how many tons of it
 	void Launch(const LuaRef &commodity, const LuaRef &hidden, int hiddenTons, const Piece &piece, FrameId frame, const vector3d &pos);
+	// FORK: cs60. Puts a rock of so many tons there, with this speed
+	CargoBody *Place(const LuaRef &commodity, int tons, FrameId frame, const vector3d &pos, const vector3d &vel);
 	// Puts smaller rocks in the place of a big one, with the same tons in all, and with what was hidden in it. Of a rock that turns to dust
 	// only that is left. The caller removes the big one
 	void Break(const CargoBody *rock, double damage);

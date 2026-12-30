@@ -51,6 +51,9 @@ A rock of 1 to 12 t (up to 28 t with the big cannon) that is as wide as it is he
 4. It stops by itself when the hold is full, at 25% fuel, when somebody shoots near the ship, or when the player takes the controls. The ship then hovers above the ground.
 5. Fly to a station that buys it. **The ore belongs to the player,** so the game asks before you sell it, except in full autonomy.
 
+**What you leave stays there.** Ore that you do not catch waits at the asteroid until you leave the star system, up to 1,000 t. `floating_ore_t` in `pioneer_nearby` shows how much. When you come back to mine, the ship collects it
+before it shoots new rocks. With `keep` the visits take turns: one hold of that ore, then one hold of what you keep (`turn` in `mined`). `floating: false` leaves the ore. That pays more for each hour, so ask the captain which they want.
+
 **One rock at a time.** `pioneer_radar` with kind `cargo` lists what floats around: handle, kind, tons, size, speed and distance. `pioneer_fly` with `catch` flies gently into the one you choose, and `break` shoots a big one
 into 2 to 4 smaller ones, and rubbish up to 5 t into dust. The scoop takes only what touches the ship below 20 m/s. **Faster, it is a crash,** and a rock of 7 t at 80 m/s costs a small ship 2.5% of its hull. So never steer into rocks by other ways.
 

@@ -285,7 +285,7 @@ local function nearby(a)
 		local kind = kindOf(b)
 		if (not want or b.label:lower():find(want, 1, true)) and (not a.kind or kind == a.kind) then
 			local parent = b:GetSystemBody() and b:GetSystemBody().parent
-			found[#found + 1] = { handle = handleOf(b), name = b.label, kind = kind, asteroid = Mining.isAsteroid(b) or nil, d = P:DistanceTo(b), at = parent and parent.name or nil }
+			found[#found + 1] = { handle = handleOf(b), name = b.label, kind = kind, asteroid = Mining.isAsteroid(b) or nil, floating_ore_t = Mining.isAsteroid(b) and Mining.floating(b) or nil, d = P:DistanceTo(b), at = parent and parent.name or nil }
 		end
 	end
 	table.sort(found, function(x, y) return x.d < y.d end)
@@ -1833,7 +1833,7 @@ local commands = {
 
 	fight = { args = { action = 'string', target = 'string', run_below_hull = 'number', if_attacked = 'string', mask = 'string' }, run = fight },
 
-	fly = { args = { action = 'string', target = 'string', orbit = 'string', tons = 'number', keep = 'string', max_tons = 'number', clean = 'boolean' }, run = function(a)
+	fly = { args = { action = 'string', target = 'string', orbit = 'string', tons = 'number', keep = 'string', max_tons = 'number', clean = 'boolean', floating = 'boolean' }, run = function(a)
 		local P = Game.player
 		if a.action == 'stop' then
 			if Game.InHyperspace() then error('the ship is in hyperspace. It cannot stop there. Nothing was done.', 0) end
@@ -1860,7 +1860,7 @@ local commands = {
 		local state, replaced = readyToGo()
 		local orbit = a.action == 'orbit' and (a.orbit or 'low') or nil
 		local label = ({ fly_to = 'Flight to ', dock = 'Docking at ', orbit = 'Orbit around ', mine = 'Mining on ' })[a.action] .. info.name
-		local p = { action = a.action, orbit = orbit, target = b, targetInfo = info, label = label, state = 'leaving', tons = a.tons, keep = a.keep, max_tons = a.max_tons, clean = a.clean ~= false } -- cs52: keep, max_tons, clean
+		local p = { action = a.action, orbit = orbit, target = b, targetInfo = info, label = label, state = 'leaving', tons = a.tons, keep = a.keep, max_tons = a.max_tons, clean = a.clean ~= false, floating = a.floating ~= false } -- cs52: keep, max_tons, clean. cs60: floating
 		P:SetNavTarget(b)
 		-- The autopilot comes before the undocking. Without a running program the game takes the pilot for a human,
 		-- and leaves the ship inside the station for them to fly out.

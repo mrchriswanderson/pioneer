@@ -4,6 +4,7 @@
 #include "LuaSpace.h"
 #include "Body.h"
 #include "CargoBody.h"
+#include "MinedPiece.h" // FORK: cs60
 #include "EnumStrings.h"
 #include "Frame.h"
 #include "Game.h"
@@ -794,6 +795,62 @@ static int l_space_spawn_cargo_near(lua_State *l)
 }
 
 /*
+ * FORK: cs60 -- CustomCodeDoc/change-sets/cs60-loose-ore.md
+ *
+ * Function: SpawnRock
+ *
+ * Put a mined rock near a ship that floats low above an asteroid. It is never lower than the ship
+ *
+ * > body = Space.SpawnRock(item, tons, ship, min, max, rise)
+ *
+ * Parameters:
+ *
+ *   item - the <CommodityType>
+ *   tons - 1 to 200
+ *   ship - the <Body> to put it near
+ *   min, max - the distance in meters
+ *   rise - its speed away from the ground, in m/s, compared to the ship
+ */
+static int l_space_spawn_rock(lua_State *l)
+{
+	if (!Pi::game)
+		return luaL_error(l, "Game is not started");
+	const int tons = luaL_checkinteger(l, 2);
+	const Body *ship = LuaObject<Body>::CheckFromLua(3);
+	const double min_dist = luaL_checknumber(l, 4);
+	const double max_dist = luaL_checknumber(l, 5);
+	const double rise = luaL_checknumber(l, 6);
+	if (tons < 1 || tons > 200)
+		return luaL_error(l, "tons must be 1 to 200");
+	if (min_dist > max_dist)
+		return luaL_error(l, "min_dist must not be larger than max_dist");
+
+	const vector3d up = ship->GetPosition().NormalizedSafe();
+	vector3d away = MathUtil::RandomPointOnSphere(min_dist, max_dist);
+	if (away.Dot(up) < 0.0) away -= 2.0 * away.Dot(up) * up;
+	LuaObject<CargoBody>::PushToLua(MinedPiece::Place(LuaRef(l, 1), tons, ship->GetFrame(), ship->GetPosition() + away, ship->GetVelocity() + rise * up));
+	return 1;
+}
+
+/*
+ * FORK: cs60
+ *
+ * Function: TakeRock
+ *
+ * Remove a mined rock, without an event and without an explosion
+ *
+ * > Space.TakeRock(body)
+ */
+static int l_space_take_rock(lua_State *l)
+{
+	CargoBody *rock = LuaObject<CargoBody>::CheckFromLua(1);
+	if (!rock->IsRock())
+		return luaL_error(l, "this is not a mined rock");
+	Pi::game->GetSpace()->KillBody(rock);
+	return 0;
+}
+
+/*
  * Function: SpawnShipOrbit
  *
  * Create a ship and place it in orbit near the given <Body>.
@@ -1080,6 +1137,8 @@ void LuaSpace::Register()
 		{ "SpawnShipLanded", l_space_spawn_ship_landed },
 		{ "SpawnShipLandedNear", l_space_spawn_ship_landed_near },
 		{ "SpawnCargoNear", l_space_spawn_cargo_near },
+		{ "SpawnRock", l_space_spawn_rock }, // FORK: cs60
+		{ "TakeRock", l_space_take_rock },	 // FORK: cs60
 		{ "SpawnShipOrbit", l_space_spawn_ship_orbit },
 		{ "PutShipOnRoute", l_space_put_ship_on_route },
 		{ "PutShipIntoOrbit", l_put_ship_into_orbit },
