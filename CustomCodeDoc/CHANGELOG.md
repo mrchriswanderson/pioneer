@@ -27,6 +27,14 @@ metadata:
 
 - [cs47](change-sets/cs47-gone-ships.md): seven scripts take ships that no longer exist off their lists, so saving shows no warning about an invalid object. Damaged saved games load.
 
+## 2026-12-29 -- A draft for the AI as a smart box, with backups
+
+**Work item:** B-204 to B-208, and B-080
+**Status:** `COMMITTED`, documents only
+
+- [2026-12-29-ai-box-and-backups.md](2026-12-29-ai-box-and-backups.md): who does what between the captain, the AI and the ship computer, the AI's memory, backups in the escape pod and at stations, the Portable Memory Unit (PMU) for programs, logs and maps,
+  what the box can connect to, and boxes of strangers. Most of it is a proposal, and nothing was run in the game.
+
 ## 2026-12-29 -- The AI trades the ship for another one
 
 **Work item:** B-182
@@ -39,7 +47,7 @@ metadata:
 **Work item:** B-184 to B-190, and B-153, B-155
 **Status:** `COMMITTED`, documents only
 
-- [2026-12-29-industry.md](2026-12-29-industry.md): refining, fuel from ice, parts, and plants that you build or buy, up to a station of your own. Nothing is decided, and nothing was run in the game.
+- [2026-12-29-industry.md](2026-12-29-industry.md): refining, fuel from ice, parts, and plants that you build or buy, up to a station of your own. Chris decided what comes first, the releases r5 and r6, and that no plant earns by itself. Nothing was run in the game.
 
 ## 2026-12-29 -- Find my ship, while flying
 
