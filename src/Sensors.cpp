@@ -48,6 +48,13 @@ Color Sensors::IFFColor(IFF iff)
 	}
 }
 
+// FORK: cs44 -- CustomCodeDoc/change-sets/cs44-sensor-parts.md
+// Tracks.lua decides it, and marks a ship that our own sensors do not pick up and that does not say where it is
+bool Sensors::PlayerKnows(const Body *body)
+{
+	return !body->IsType(ObjectType::SHIP) || body->Properties().Get("not_seen").get_number() == 0.0;
+}
+
 bool Sensors::ContactDistanceSort(const RadarContact &a, const RadarContact &b)
 {
 	return a.distance < b.distance;
@@ -125,6 +132,7 @@ void Sensors::Update(float time)
 	for (Body *body : nearby) {
 		if (body == m_owner || !body->IsType(ObjectType::SHIP)) continue;
 		if (body->IsDead()) continue;
+		if (!PlayerKnows(body)) continue; // FORK: cs44
 
 		auto cit = m_radarContacts.begin();
 		while (cit != m_radarContacts.end()) {

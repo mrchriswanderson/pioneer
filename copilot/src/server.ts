@@ -126,7 +126,7 @@ function build(): McpServer {
   }, (args) => safely(async () => answer(await game.call("nearby", args))));
 
   server.registerTool("pioneer_radar", {
-    description: "What the player's radar screen shows, read only: ships, loose cargo, missiles and hyperspace clouds, nearest first, up to 1,000,000 km. Without a radar, up to 1,000 km. " +
+    description: "What the player's radar screen shows, read only: ships, loose cargo, missiles and hyperspace clouds, nearest first, up to 1,000,000 km. Without a radar, up to 1,000 km. A pirate does not say where it is ('no_transponder'): it is in the list only within the range of our radar, see 'our_radar'. " +
       "Use it when the player speaks of a ship that you do not know: by name, or by distance_km. bearing_deg is 0 ahead, 90 to the right, 180 behind; above_deg is negative below us. " +
       "players_target marks the one that the player has selected. on_the_screen counts all; 'next_skip' means that there are more. A far ship is only a name, a type and a place: pioneer_scan needs it near.",
     inputSchema: z.strictObject({
@@ -168,7 +168,7 @@ function build(): McpServer {
 
   server.registerTool("pioneer_scan", {
     description: "What our ship knows about other ships, read only: their hull, shields and guns with how sure each value is, a guess of how good the pilot is, whether we met before, and our chance to win with the combat autopilot, measured in duels. It is a rough number, and leaves out missiles and help from others. " +
-      "Without 'target': all ships that attack us, or else all that fly near. It reaches 100 km with a radar and 10 km without. 'log': our last fights instead.",
+      "Without 'target': all ships that attack us, or else all that fly near. It reaches as far as our radar, 100 km or 140 km, and 10 km without one. 'log': our last fights instead.",
     inputSchema: z.strictObject({ target: z.string().regex(/^ship:\d+$/).optional().describe("A handle from ships_near or pioneer_radar, such as ship:2"), log: z.boolean().optional() }), annotations: look,
   }, (args) => safely(async () => answer(await game.call("scan", args))));
 

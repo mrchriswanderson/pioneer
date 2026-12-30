@@ -22,6 +22,7 @@ local TollTakers = require 'modules.TollTakers.TollTakers' -- cs11
 local Masks = require 'modules.Masks.Masks' -- cs14
 local PirateTypes = require 'modules.PirateTypes.PirateTypes' -- cs12
 local ShipComputer = require 'modules.ShipComputer.ShipComputer' -- cs28
+local Tracks = require 'modules.Sensors.Tracks' -- cs44
 local ui = require 'pigui'
 
 local PILOT_THREAT = 20     -- how good the pilots are on average: CombatPilots.lua picks a level, and nobody is told before the end
@@ -63,7 +64,10 @@ end
 local PLAYER = { 'misc.autopilot', 'laser.pulsecannon_1mw', 'shield.basic_s1', 'shield.basic_s1', 'sensor.radar',
 	'misc.ecm_basic', 'misc.target_scanner', 'hyperspace.hyperdrive_2', 'thruster.default_s1' }
 
-local M = { active = false, results = {}, scenarios = scenarios, PLAYER = PLAYER, PILOT_THREAT = PILOT_THREAT }
+-- cs44: the radars that one can try here. The ship of a practice game costs nothing
+local RADARS = { 'sensor.radar', 'sensor.radar_fast', 'sensor.radar_combat' }
+
+local M = { active = false, radar = 1, results = {}, scenarios = scenarios, PLAYER = PLAYER, PILOT_THREAT = PILOT_THREAT }
 local wanted           -- the next practice game: { scenario, carry }
 local round            -- the fight that runs now
 local fresh = false    -- no fight yet in this game
@@ -78,6 +82,18 @@ local function install(ship, list)
 		if slot and not set:Install(e, slot) or not slot then print('[Practice] ' .. ship.shipId .. ' has no place for ' .. id) end
 	end
 	ship:UpdateEquipStats()
+end
+
+-- cs44
+local function fitRadar()
+	local set = Game.player:GetComponent('EquipSet')
+	for _, old in ipairs(set:GetInstalledOfType('sensor.radar')) do set:Remove(old) end
+	install(Game.player, { RADARS[M.radar] })
+end
+
+function M.nextRadar()
+	M.radar = M.radar % #RADARS + 1
+	fitRadar()
 end
 
 M.install = install -- cs22: measure-fights.sh uses the same ships
@@ -99,6 +115,7 @@ local function newGame()
 	Character.persistent = { player = me }
 	P:Enroll(me)
 	install(P, PLAYER)
+	fitRadar()
 end
 
 local function begin(s)
@@ -225,6 +242,8 @@ function M.draw()
 		if i % 2 == 0 then ui.sameLine() end
 		if ui.button(s.name, Vector2(0, 0), nil, s.about) then M.start(s.id) end
 	end
+	local radar = Tracks.radar()
+	if radar and ui.button(string.format('Radar: %s, %g looks a second', radar.name, 1 / radar.every), Vector2(0, 0), nil, 'Another radar for your ship. The ship computer reacts as fast as its radar looks') then M.nextRadar() end
 	local r = M.results[#M.results]
 	if r then ui.text(string.format('Last: %s, %s after %d s, hull %d%%', find(r.scenario).name, r.result, r.seconds, r.hull_percent)) end
 end

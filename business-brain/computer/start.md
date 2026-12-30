@@ -28,7 +28,7 @@ function look()
 end
 ```
 
-- **The game calls `look()` after each look of the radar,** about once a second. It runs to its end. It cannot wait or sleep.
+- **The game calls `look()` after each look of the radar,** once a second with the plain radar, up to four times a second with a combat radar. It runs to its end. It cannot wait or sleep.
 - **`ship` and `tracks` hold what the sensors know,** and they are already a little old. All words are on the page `computer/words`.
 - **Only `memory` stays** from one look to the next. This program notes its target there, because an order goes on by itself. Do not send the same one at each look.
 - **Give each order a reason,** as short as this one. The player reads it in the game, and you read it in the log.

@@ -75,7 +75,7 @@ At most 4 orders in one look. The last text of each is the reason. It costs no t
 | Steps | 200 in a second. A look with more than 2,000 is stopped |
 | Text | 16 KB. A single text in the program: about 1,000 characters |
 
-A look takes this long: up to 1.0 s until the radar looks, 0.08 s to read our ship and 0.08 s for each track, the steps, and 0.2 s for an order. `reacts_within_s` in the check is the sum with up to three ships.
+A look takes this long: up to 1.0 s until the radar looks (0.5 s with a fast radar, 0.25 s with a combat radar), 0.08 s to read our ship and 0.08 s for each track, the steps, and 0.2 s for an order. `reacts_within_s` in the check is the sum with up to three ships.
 
 ## 6. Messages
 

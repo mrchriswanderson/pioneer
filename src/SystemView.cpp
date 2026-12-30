@@ -11,6 +11,7 @@
 #include "Pi.h"
 #include "Player.h"
 #include "SectorView.h"
+#include "Sensors.h" // FORK: cs44
 #include "Space.h"
 #include "SpaceStation.h"
 #include "gameconsts.h"
@@ -139,7 +140,7 @@ void SystemView::RefreshShips(void)
 	auto bs = m_game->GetSpace()->GetBodies();
 	for (auto s = bs.begin(); s != bs.end(); s++) {
 		if ((*s) != Pi::player &&
-			(*s)->GetType() == ObjectType::SHIP) {
+			(*s)->GetType() == ObjectType::SHIP && Sensors::PlayerKnows(*s)) { // FORK: cs44 -- CustomCodeDoc/change-sets/cs44-sensor-parts.md
 
 			const auto c = static_cast<Ship *>(*s);
 			m_contacts.push_back(std::make_pair(c, c->ComputeOrbit()));

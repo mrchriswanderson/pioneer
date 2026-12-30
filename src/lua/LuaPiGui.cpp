@@ -16,6 +16,7 @@
 #include "LuaVector2.h"
 #include "Pi.h"
 #include "Player.h"
+#include "Sensors.h" // FORK: cs44
 #include <SDL_keycode.h>
 #include <SDL_scancode.h>
 #include "Space.h"
@@ -2569,6 +2570,7 @@ static int l_pigui_get_projected_bodies_grouped(lua_State *l)
 	for (Body *body : Pi::game->GetSpace()->GetBodies()) {
 		if (body == Pi::game->GetPlayer()) continue;
 		if (body->GetType() == ObjectType::PROJECTILE) continue;
+		if (!Sensors::PlayerKnows(body)) continue; // FORK: cs44 -- CustomCodeDoc/change-sets/cs44-sensor-parts.md
 		if ((body->GetType() == ObjectType::SHIP || body->GetType() == ObjectType::CARGOBODY || body->GetType() == ObjectType::HYPERSPACECLOUD) &&
 			body->GetPositionRelTo(Pi::player).Length() > ship_max_distance) continue;
 		const PiGui::TScreenSpace res = lua_world_space_to_screen_space(body); // defined in LuaPiGui.cpp
@@ -2706,6 +2708,7 @@ static int l_pigui_get_targets_nearby(lua_State *l)
 	for (Body *body : nearby) {
 		if (body == Pi::player) continue;
 		if (body->GetType() == ObjectType::PROJECTILE) continue;
+		if (!Sensors::PlayerKnows(body)) continue; // FORK: cs44
 		filtered.push_back(body);
 	};
 

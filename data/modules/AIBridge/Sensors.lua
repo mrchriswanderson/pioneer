@@ -3,11 +3,11 @@
 
 -- FORK: cs37 -- CustomCodeDoc/change-sets/cs37-ai-sees-radar.md
 --
--- What the AI sees around the ship: the same as the player's screen. M.seen is the ONLY place that decides it. When real sensors
--- limit both one day, it changes there. How far a scan, a fight and the warnings reach is not decided here, but in AIBridge.lua.
+-- What the AI sees around the ship: the same as the player's screen. Which ships our sensors know is decided in modules/Sensors/Tracks.lua (cs44).
 
 local Game = require 'Game'
 local Space = require 'Space'
+local Tracks = require 'modules.Sensors.Tracks' -- cs44
 local ui = require 'pigui'
 
 local M = {}
@@ -29,6 +29,7 @@ function M.seen()
 	for _, t in pairs(ui.getTargetsNearby(range)) do at[t.body] = t.rel_position end
 	for _, b in ipairs(Space.GetBodies()) do
 		local kind = b ~= P and kindOf(b)
+		if kind == 'ship' and not Tracks.isKnown(b) then kind = nil end -- cs44
 		local d = kind and P:DistanceTo(b)
 		if d and d < range then out[#out + 1] = { body = b, kind = kind, name = b:GetLabel(), d = d, at = at[b] } end
 	end
@@ -65,11 +66,13 @@ function M.list(a, array, row)
 			r.bearing_deg = degrees(math.atan2(t.at.x, -t.at.z)) % 360
 			r.above_deg = degrees(math.asin(math.max(-1, math.min(t.at.y / math.max(t.d, 1), 1))))
 		end
+		if t.kind == 'ship' then r.seen_by = Tracks.how(t.body) or 'radar, some seconds ago'; r.no_transponder = Tracks.isSilent(t.body) or nil end -- cs44
 		r.players_target = (t.body == P:GetCombatTarget() or t.body == P:GetNavTarget()) and true or nil
 		out[#out + 1] = r
 	end
-	local last = first + #out
+	local last, radar = first + #out, Tracks.radar()
 	return { seen = out, found = #found, next_skip = last < #found and #out > 0 and last or nil, on_the_screen = counts, reach_km = range / 1000,
+		our_radar = radar and { name = radar.name, sees_every_ship_up_to_km = radar.range / 1000, a_look_each_s = radar.every } or nil,
 		note = not M.hasRadar() and 'no radar on board: only what has a label in space, up to 1000 km' or nil }
 end
 
