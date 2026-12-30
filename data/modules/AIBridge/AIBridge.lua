@@ -446,7 +446,7 @@ end
 local function prices(a)
 	local station, out = dockedStation(), array()
 	local hold = Game.player:GetComponent('CargoManager')
-	local fee, want = Economy.TradeFeeSplit * 0.01, a.name and a.name:lower()
+	local fee, want = Economy.TradeFeeSplit * 0.01, a.name and a.name:lower():gsub('_', ' ') -- cs61: as in 'keep' and the cargo
 	local found = 0
 	for id, item in pairs(Commodities) do
 		local label = item:GetName()
@@ -640,7 +640,7 @@ end
 local function money(x) return Format.Money(x, true) end
 
 local function findGoods(name)
-	local want, part = name:lower(), {}
+	local want, part = name:lower():gsub('_', ' '), {} -- cs61: "precious_metals", as in 'keep' and the cargo
 	for id, item in pairs(Commodities) do
 		if item.purchasable and Game.system:IsCommodityLegal(id) then
 			local label = item:GetName():lower()

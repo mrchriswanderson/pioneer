@@ -55,7 +55,8 @@ end
 function Mining.kinds(text)
 	if not text then return end
 	local set = {}
-	for name in text:gmatch('[%w_]+') do
+	for part in text:gmatch('[^,]+') do -- cs61: "precious metals" is the same as "precious_metals"
+		local name = part:lower():match('^%s*(.-)%s*$'):gsub('%s+', '_')
 		if not Commodities[name] then return nil, "there are no goods '" .. name .. "'. Mining gives metal_ore, carbon_ore, precious_metals, metal_alloys and rubbish" end
 		set[name] = true
 	end
@@ -63,7 +64,7 @@ function Mining.kinds(text)
 end
 
 function Mining.start(p)
-	p.mined = p.mined or { tons = 0, goods = {}, shots = 0, missed = 0, broken = 0, rubbish_left = 0, cleaned_t = 0 }
+	p.mined = p.mined or { tons = 0, goods = {}, shots = 0, missed = 0, broken = 0, rubbish_left = 0, other_goods_left = 0, cleaning_shots = 0, cleaned_t = 0 }
 	p.left, p.dry, p.piece = {}, 0, nil
 	p.turn = p.floating == false and 'best' or Sites.turn(p.target, p.keep) -- cs61
 	Sites.start(p.target, p.turn)
@@ -117,11 +118,12 @@ local function choose(p)
 	for _, c in ipairs(Space.GetBodiesNear(P, REACH, 'CargoBody')) do
 		if c:exists() and not p.left[c] then
 			local d = P:DistanceTo(c)
-			if p.clean ~= false and c:IsRock() and Rocks.isRubbish(c) and not wanted(p, c) and d < CLEAN_REACH then
-				if not near or d < near then rubbish, near = c, d end
+			if p.clean ~= false and c:IsRock() and Rocks.isRubbish(c) and not wanted(p, c) then
+				if d < CLEAN_REACH and (not near or d < near) then rubbish, near = c, d end -- cs61: one that is farther away can come nearer
 			elseif not wanted(p, c) then
 				p.left[c] = true
-				p.mined.rubbish_left = p.mined.rubbish_left + 1
+				local what = Rocks.isRubbish(c) and 'rubbish_left' or 'other_goods_left' -- cs61: each piece counts once
+				p.mined[what] = p.mined[what] + 1
 			elseif not p.ended then
 				if c:GetTons() > limit(p) then d = d + REACH end
 				if d < distance then best, distance = c, d end
@@ -139,6 +141,7 @@ local function take(p, piece, rubbish)
 		p.dust_t = piece:TurnsToDust() and tons or 0
 		P:SetFlightControlState('CONTROL_AUTOPILOT')
 		P:AIBreak(piece)
+		p.mined.cleaning_shots = p.mined.cleaning_shots + 1 -- cs61
 		return true
 	end
 	local break_it = tons > limit(p) and tons > 1
@@ -329,9 +332,9 @@ function Mining.update(p)
 	if not p.done then return end
 	if p.done ~= 'NONE' then return 'failed', 'the autopilot gave up: ' .. p.done end
 	p.mined.shots, p.done = p.mined.shots + 1, nil
-	local left = p.mined.rubbish_left
+	local left = p.mined.rubbish_left + p.mined.other_goods_left
 	if goOn(p) then return end
-	p.dry = p.mined.rubbish_left > left and 0 or p.dry + 1
+	p.dry = p.mined.rubbish_left + p.mined.other_goods_left > left and 0 or p.dry + 1
 	if p.dry >= DRY_SHOTS then return 'failed', 'the shots break nothing out of the ground here' end
 end
 

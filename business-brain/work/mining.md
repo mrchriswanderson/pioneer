@@ -45,7 +45,7 @@ A rock of 1 to 12 t (up to 28 t with the big cannon) that is as wide as it is he
 
 1. A standing order for an attack: your cannon is slow, so `escape` or `jump`.
 2. `pioneer_fly` with `mine` and the asteroid. With `tons` it stops earlier. Speed up time for the flight there. While it mines, time goes at 1x.
-3. `pioneer_wait` with a long time. `mined` in the program shows the goods in tons, the shots, and the rocks that were missed or broken.
+3. `pioneer_wait` with a long time. `mined` in the program shows the goods in tons, the shots, and the rocks that were missed or broken. `shots` are those at the ground, `cleaning_shots` those at rubbish.
    After the good rocks the ship shoots the rubbish, so that the place stays clean. `clean: false` skips that and saves time.
    With `keep` you choose the kinds, such as `precious_metals, metal_alloys`, and with `max_tons` what must be broken first.
 4. It stops by itself when the hold is full, at 25% fuel, when somebody shoots near the ship, or when the player takes the controls. The ship then hovers above the ground.

@@ -12,7 +12,7 @@ metadata:
 | | |
 | --- | --- |
 | **Change set** | cs61 |
-| **Work item** | B-280, [issue 212](https://github.com/mrchriswanderson/pioneer/issues/212) |
+| **Work item** | B-280, [issue 212](https://github.com/mrchriswanderson/pioneer/issues/212), and the bugs B-283, [issue 218](https://github.com/mrchriswanderson/pioneer/issues/218), and B-284, [issue 219](https://github.com/mrchriswanderson/pioneer/issues/219) |
 | **Status** | `COMMITTED`, compiled, not run in a game yet. For r3.2, in the test copy after test 3 (Chris) |
 | **Touches, upstream's** | `src/lua/LuaSpace.cpp` |
 | **Files of ours** | `data/modules/AIBridge/Sites.lua`, and additions to `Mining.lua` and `AIBridge.lua` there, `src/MinedPiece.h`, `src/MinedPiece.cpp`, `copilot/src/server.ts`, `business-brain/work/mining.md`, the test `loose-ore` |
@@ -34,6 +34,12 @@ Loose rocks stay for 24 hours, but they drift. Two hours after that flight, half
 
 **Limits (Proposed):** 1,000 t for each asteroid, and more is lost. It is forgotten when the ship leaves the star system, like all loose cargo. The remembered ore belongs to the whole asteroid and not to one spot on it. It is in the
 saved game. An older save opens as before. Only the mining program brings the rocks back, so a player who mines by hand does not see them.
+
+**Also corrected here,** after the first flight of a real AI with the cleaning (2026-12-30):
+
+- `rubbish_left` counts only rubbish, and `other_goods_left` the goods that the miner does not keep. `cleaning_shots` counts the shots at rubbish, and `shots` only those at the ground (B-283).
+- Rubbish more than 2 km away is cleaned when it comes nearer (B-283).
+- The AI can write `precious_metals` or "precious metals" at the market and for `keep` (B-284).
 
 ## 3. What it earns
 

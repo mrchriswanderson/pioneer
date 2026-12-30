@@ -22,10 +22,10 @@ metadata:
 
 ## 2026-12-30 -- The ore that you leave waits for you, and mining takes turns
 
-**Work item:** B-280
+**Work item:** B-280, B-283, B-284
 **Status:** `COMMITTED`, for r3.2, not run in a game yet
 
-- [cs61](change-sets/cs61-loose-ore.md): ore that a miner leaves waits at the asteroid. On the next visit the mining program collects it first. When you keep only the best goods, the visits take turns: a hold of ore, then a hold of the best goods.
+- [cs61](change-sets/cs61-loose-ore.md): ore that a miner leaves waits at the asteroid. On the next visit the mining program collects it first. When you keep only the best goods, the visits take turns: a hold of ore, then a hold of the best goods. The counts of the mining are right, and the AI can write the names of goods in both ways.
 
 ## 2026-12-30 -- Names only for the rocks that matter
 

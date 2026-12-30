@@ -104,6 +104,9 @@ end
 Event.Register('onGameStart', function()
 	local P = Game.player
 	moon = place('Adrastea')
+	-- both spellings, and a wrong one (B-284)
+	local set = Mining.kinds('precious metals, metal_ore')
+	if not set or not set.precious_metals or not set.metal_ore or Mining.kinds('gold') then say('FAIL the names of the goods') end
 	if WHAT ~= 'shoot' then
 		say('loaded: %d t wait there', (Sites.floating(moon)))
 		Timer:CallAt(Game.time + 1, function() mine('second visit') end)
