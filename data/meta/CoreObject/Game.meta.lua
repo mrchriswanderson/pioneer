@@ -101,6 +101,7 @@ function Game.GetSlowedFor() end
 ---@return number? distance in metres
 ---@return number? seconds until the ship is there
 ---@return boolean? hits the ship is on course to hit it
+---@return boolean? refused it is the goal of the autopilot and too near to be ignored
 function Game.IgnoreSlowdown() end
 
 ---@return boolean

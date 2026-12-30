@@ -43,7 +43,7 @@ cat > "$USER_FOLDER/data/modules/ArrivalTest.lua" <<'LUA'
 local Event, Game, Space, Timer = require 'Event', require 'Game', require 'Space', require 'Timer'
 local function say(...) print('ARRIVALTEST ' .. string.format(...)) end
 local function find(name) for _, b in ipairs(Space.GetBodies()) do if b.label == name then return b end end end
-local flying, last, back
+local flying, last, back, away
 local ended = false
 
 -- The player's button 'Let the AI fly'
@@ -88,6 +88,7 @@ Event.Register('onGameStart', function()
 		local d, v = P:DistanceTo(thebe), P:GetVelocityRelTo(thebe)
 		local now = Game.GetTimeAcceleration()
 		if now ~= last then last = now; say('%s at %.0f km, %.0f m/s, %s', now, d / 1000, v:length(), tostring((Game.GetSlowedFor()))) end
+		if now == '100x' and not away and P:DistanceTo(amalthea) > 3e6 then away = true; say('under way') end
 		if now == '10x' and not back and d < 2e7 and d > 2.2e5 then
 			-- fly slowly for a moment: the way is long again, so the old speed comes back
 			back = P:GetVelocity()
@@ -142,14 +143,21 @@ ask() {
 has() { grep -Eq "$1" "$HOME/ai.txt" || fail "the AI did not hear: $1"; }
 
 GAME_ID=
+until_log 'under way'
+ask time '{"acceleration":"1000x"}'
+sleep 0.3
+ask time '{"acceleration":"1000x","ignore_slowdown":"the test asks for it"}'
+ask time '{"acceleration":"100x"}'
+has '"ignored":"Thebe'
 until_log 'slowly'
 ask status '{}';       has 'slowed time from 100x to 10x'
 until_log 'fast again'
 sleep 1
 ask status '{}';       has 'no longer in the way. Time goes at 100x again'
 until_log 'slow again'
-ask time '{"acceleration":"100x","ignore_slowdown":"the test asks for it"}'
-has '"ignored":"Thebe'
+# near the goal the AI cannot overrule it. When time is slow for the moon beside it, it can, but the goal keeps time slow
+ask time '{"acceleration":"100x","ignore_slowdown":"the test asks again"}'
+grep -Eq 'less than 5 minutes away|"ignored":"Thebe"' <<< "$ANSWER" || fail "the AI could overrule the slowdown for the goal"
 until_log done
 grep 'ARRIVALTEST' "$LOG" | sed 's/^.*ARRIVALTEST/ /'
 ! grep -q 'ARRIVALTEST FAIL' "$LOG" || fail "the flight failed"

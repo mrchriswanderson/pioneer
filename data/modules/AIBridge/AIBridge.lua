@@ -1858,8 +1858,9 @@ local commands = {
 		mayFly()
 		if not accels[a.acceleration] then error('unknown time acceleration. Nothing was done.', 0) end
 		if a.ignore_slowdown then -- cs53: the AI may overrule the autopilot, for this one body only (Chris)
-			local name, distance, seconds, hits = Game.IgnoreSlowdown()
+			local name, distance, seconds, hits, refused = Game.IgnoreSlowdown()
 			if not name then error('the autopilot is not slowing time down now. Nothing was done.', 0) end
+			if refused then error(name .. ' is where the autopilot takes the ship, and it is less than 5 minutes away. Time stays slow until the ship is there, or it could crash into it. Nothing was done.', 0) end
 			S.warp = nil
 			Game.SetTimeAcceleration(a.acceleration)
 			local reason = a.ignore_slowdown:sub(1, 200)

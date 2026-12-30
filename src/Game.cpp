@@ -411,13 +411,14 @@ void Game::SlowDownForAutopilot(TimeAccel &accel)
 		const vector3d vel = m_player->GetVelocity() - b->GetVelocityRelTo(m_player->GetFrame());
 		const double reach = b == goal ? AutopilotArrival::SecondsToGoal(toBody, vel, radius, thrust) :
 										  AutopilotArrival::SecondsToReach(toBody, vel, radius, thrust, toGoal);
-		if (!m_ignoredBody.empty() && b->GetLabel() == m_ignoredBody) {
+		const bool last = b == goal && reach < AutopilotArrival::LAST_SECONDS;
+		if (!last && !m_ignoredBody.empty() && b->GetLabel() == m_ignoredBody) {
 			ignoredIsNear = std::isfinite(reach);
 			continue;
 		}
 		if (reach < seconds) {
 			seconds = reach;
-			why = { b->GetLabel(), std::max(toBody.Length() - radius, 0.0), reach, AutopilotArrival::OnCourseToHit(toBody, vel, radius) };
+			why = { b->GetLabel(), std::max(toBody.Length() - radius, 0.0), reach, AutopilotArrival::OnCourseToHit(toBody, vel, radius), last };
 		}
 	}
 	if (!ignoredIsNear) m_ignoredBody.clear(); // it is behind the ship. The next one slows time down again
@@ -427,7 +428,7 @@ void Game::SlowDownForAutopilot(TimeAccel &accel)
 
 Game::SlowedFor Game::IgnoreSlowdown()
 {
-	m_ignoredBody = m_slowedFor.name;
+	if (!m_slowedFor.last) m_ignoredBody = m_slowedFor.name;
 	return m_slowedFor;
 }
 

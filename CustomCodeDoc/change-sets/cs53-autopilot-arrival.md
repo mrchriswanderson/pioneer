@@ -70,7 +70,8 @@ The time left is counted in seconds of game time, for a ship that brakes evenly:
 
 - The AI and the player are told what is in the way, how far it is, the old and the new speed, and which speed comes back. The first step down and the way back end the AI's wait.
 - The AI may overrule a slowdown (Chris: "I am also good to have the AI Overwrite the warp change for that event/object"): `pioneer_time` with `ignore_slowdown` and a short reason. It counts for
-  that one body, until the ship has passed it. The reason is in the chat window and the game's log. The AI is warned when the ship is on course to hit the body, but it is not stopped.
+  that one body, until the ship has passed it. **The goal itself cannot be overruled in the last 5 minutes,** and the AI is told so (Proposed): at 10,000x the ship would fly through the station.
+  The reason is in the chat window and the game's log. The AI is warned when the ship is on course to hit the body, but it is not stopped.
 
 ## 5. Tests
 

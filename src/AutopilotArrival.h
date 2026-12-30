@@ -17,6 +17,8 @@ namespace AutopilotArrival {
 	// Seconds of game time that must be left for 10x, 100x, 1000x and 10000x. About 3 real seconds, or 200 physics steps, are left at each limit.
 	// THESE ARE THE NUMBERS TO CHANGE when the autopilot should slow time down earlier or later.
 	static constexpr double SECONDS_FOR[4] = { 30.0, 300.0, 3600.0, 36000.0 };
+	// The AI cannot overrule the slowdown for the goal itself when it is nearer than this: at 10000x the ship would fly through the station
+	static constexpr double LAST_SECONDS = SECONDS_FOR[1];
 	// Time speeds up again only when there is this much more, or it would jump up and down at a limit
 	static constexpr double MARGIN_UP = 1.25;
 	// Something is in the way when the ship passes it within its radius and this part of the distance, because the ship can still turn

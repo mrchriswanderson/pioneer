@@ -521,7 +521,8 @@ static int l_game_get_slowed_for(lua_State *l)
 	return 3;
 }
 
-// FORK: cs53 -- do not slow down for this one. Returns its name, distance and seconds as above, and whether the ship is on course to hit it
+// FORK: cs53 -- do not slow down for this one. Returns its name, distance and seconds as above, whether the ship is on course to hit it,
+// and true when it is the goal and too near to be ignored. Then nothing has changed
 static int l_game_ignore_slowdown(lua_State *l)
 {
 	const Game::SlowedFor why = Pi::game->IgnoreSlowdown();
@@ -530,7 +531,8 @@ static int l_game_ignore_slowdown(lua_State *l)
 	LuaPush(l, why.distance);
 	LuaPush(l, why.seconds);
 	LuaPush(l, why.hits);
-	return 4;
+	LuaPush(l, why.last);
+	return 5;
 }
 
 static int l_game_set_time_acceleration(lua_State *l)
