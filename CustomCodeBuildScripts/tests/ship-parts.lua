@@ -64,7 +64,7 @@ stub['pigui.views.station-view'] = { currentTab = 1, tabs = { { id = 'equipmentM
 -- The station: it has everything, at the usual price
 local stocks = {}
 local here = { type = 'STARPORT_SURFACE', parent = { surfacePressure = 0.01 } }
-local station = { label = 'Cydonia', exists = function() return true end, GetSystemBody = function() return here end,
+local station = { label = 'Cydonia', techLevel = 8, exists = function() return true end, GetSystemBody = function() return here end,
 	GetEquipmentStock = function(_, e) return stocks[e.id] or 5 end, AddEquipmentStock = function(_, e, n) stocks[e.id] = (stocks[e.id] or 5) + n end, GetEquipmentPrice = function(_, e) return e.price end }
 
 local P = setmetatable({ shipId = 'coronatrix', cargo_cap = 16, usedCargo = 0, label = 'TEST', fuel = 100 }, { __index = {
@@ -602,6 +602,109 @@ click(widget.market, 'onBuyIntoHold', offered(LASER1).equip)
 check('from there a part can go into the hold too', #hold():GetParts() == 3 and near(had - cash, Equipment.Get(LASER1).price) and installed(LASER2))
 click(widget.market, 'onSellItem', installed(LASER2))
 check('and the normal sale still works', not installed(LASER2) and #hold():GetParts() == 3)
+
+-- ---------------------------------------------------------------------------------------------------------------------
+-- cs66: from the hold into the ship
+
+local function money() return cash end
+-- The first officer: a swap keeps both parts
+begin('full', 0)
+station.techLevel = 8
+hold():AddPart(Equipment.Get(LASER2):Instance())
+local l1, l2, m0, v0 = installed(LASER1), spare(LASER2), P.mass_cap, P.equipVolume
+text = deal { action = 'fit_spare', part = spareHandle(LASER2), instead_of = handle(name(LASER1)) }
+check('a swap from the hold', text and installed(LASER2) == l2 and spare(LASER1) == l1)
+has('the yard does it, and not the AI', text, 'The yard fits'); has('and the AI hears that it has to say so', text, 'I asked the yard')
+P.dock = nil
+check('in flight no order of the AI moves a part', not deal { action = 'fit_spare', part = spareHandle(LASER1), instead_of = handle(name(LASER2)), sure = true }
+	and not deal { action = 'store_equipment', part = handle(name(LASER2)), sure = true } and installed(LASER2) == l2 and spare(LASER1) == l1)
+P.dock = station
+check('the same place', set:GetItemInSlot(set:GetSlotHandle 'laser_front_s2') == l2)
+check('for a tenth of the price', near(money(), 100000 - 0.1 * l2.price), money())
+check('and the ship weighs the same', near(P.mass_cap, m0) and near(P.equipVolume - v0, l2.volume - l1.volume))
+check('nothing is there twice', #hold():GetParts() == 1 and P.usedCargo == hold():GetPartsSpace())
+check('and back again', deal { action = 'fit_spare', part = spareHandle(LASER1), instead_of = handle(name(LASER2)), sure = true } and installed(LASER1) == l1 and spare(LASER2) == l2)
+_, why = deal { action = 'fit_spare', part = spareHandle(LASER2), instead_of = handle(name(DRIVE1)), sure = true }
+has('a laser does not go in the place of a drive', why, 'no free place')
+
+-- Out, and in again: a drive with its fuel, and a part without a place of its own
+begin('full', 0)
+drive = installed(DRIVE1); drive:SetFuel(P, drive:GetMaxFuel()); fuel = drive.storedFuel
+deal { action = 'store_equipment', part = handle(name(DRIVE1)), sure = true }
+check('the drive comes back with its fuel', deal { action = 'fit_spare', part = spareHandle(DRIVE1) } and installed(DRIVE1) == drive and drive.storedFuel == fuel)
+local loose = 'misc.laser_cooling_booster'
+check('the test has a part without a place', Equipment.Get(loose) and not Equipment.Get(loose).slot)
+hold():AddPart(Equipment.Get(loose):Instance())
+check('it goes in too', deal { action = 'fit_spare', part = spareHandle(loose) } and installed(loose) and #hold():GetParts() == 0)
+
+-- What is refused, with nothing changed
+begin('full', 0)
+add(DRIVE2)
+station.techLevel = 0
+_, why = deal { action = 'fit_spare', part = spareHandle(DRIVE2), instead_of = handle(name(DRIVE1)) }
+has('a yard without the level', why, 'tech level 0'); has('says which it needs', why, 'needs 1')
+station.techLevel = 8
+hold():AddCommodity({ name = 'ore' }, 10)
+check('the hold is full, and the swap still goes, because the new part makes room', P.usedCargo == 16 and deal { action = 'fit_spare', part = spareHandle(DRIVE2), instead_of = handle(name(DRIVE1)) } and P.usedCargo == 13, P.usedCargo)
+hold():AddCommodity({ name = 'ore' }, 3)
+_, why = deal { action = 'fit_spare', part = spareHandle(DRIVE1), instead_of = handle(name(DRIVE2)), sure = true }
+has('a larger old one has no room', why, 'no room for the part in its place')
+check('and nothing has changed', installed(DRIVE2) and spare(DRIVE1) and P.usedCargo == 16)
+hold():RemoveCommodity({ name = 'ore' }, 13)
+cash = 1
+_, why = deal { action = 'fit_spare', part = spareHandle(DRIVE1), instead_of = handle(name(DRIVE2)), sure = true }
+has('too little money', why, 'not enough money')
+cash = 100000
+_, why = deal { action = 'fit_spare' }
+has('a part is needed', why, "'part' is needed")
+
+-- It breaks half way: all is as before
+for _, how in ipairs { function() return false end, function() error('broken') end } do
+	begin('full', 0)
+	add(LASER2)
+	local before, new, mass0, used = installed(LASER1), spare(LASER2), P.mass_cap, P.usedCargo
+	local good = set.Install
+	set.Install = function(self, e, slot) if e == new then return how() end return good(self, e, slot) end
+	_, why = deal { action = 'fit_spare', part = spareHandle(LASER2), instead_of = handle(name(LASER1)), sure = true }
+	set.Install = nil
+	has('a failed fitting says so', why, 'All is as before')
+	check('and it is true', installed(LASER1) == before and spare(LASER2) == new and #hold():GetParts() == 1 and near(P.mass_cap, mass0) and P.usedCargo == used and cash == 100000)
+end
+
+-- A cargo scoop is made for its ship. Moving it brings no money, and it is not made twice
+local scoop
+for id, e in pairs(Equipment.new) do if e.SpecializeForShip then scoop = id end end
+market('full', 0)
+check('a scoop for the small ship', deal { action = 'buy_spare', name = name(scoop) })
+local small = spare(scoop).price
+deal { action = 'trade_ship', ship = listed('natrix').ship, sure = true }
+local big = Equipment.Get(scoop):Instance(); big:SpecializeForShip(set.config)
+had = cash
+check('goes into the large ship', big.price > small and deal { action = 'fit_spare', part = spareHandle(scoop) } and near(installed(scoop).price, big.price) and near(installed(scoop).mass, big.mass))
+check('and the player pays the difference and the fee', near(had - cash, big.price - small + 0.1 * big.price), had - cash)
+deal { action = 'store_equipment', part = handle(name(scoop)), sure = true }
+deal { action = 'fit_spare', part = spareHandle(scoop) }
+check('out and in again it is the same', near(installed(scoop).price, big.price) and near(installed(scoop).mass, big.mass) and near(installed(scoop).volume, big.volume))
+
+-- On the screen
+P.shipId = 'coronatrix'
+begin('full', 0)
+widget.ship, widget.station = P, station
+widget:refresh()
+add(LASER2); add 'misc.autopilot'
+place, l1, l2 = set:GetSlotHandle 'laser_front_s2', installed(LASER1), spare(LASER2)
+click(widget, 'onSelectSlot', { equip = l1, slot = place })
+local first = widget.market.equipmentList[1]
+check('what lies in the hold comes first', first.equip == l2 and first.plan and first.available and first.plan.old == l1)
+check('and the shop has it too', #widget.market.equipmentList > 3 and not widget.market.equipmentList[2].plan)
+click(widget.market, 'onFitSpare', first)
+check('a click swaps them', installed(LASER2) == l2 and spare(LASER1) == l1 and near(cash, 100000 - 0.1 * l2.price) and widget.selectedEquip == l2 and widget.market.replaceEquip == l2)
+click(widget.market, 'onFitSpare', first)
+check('an old click does nothing', installed(LASER2) == l2 and spare(LASER1) == l1 and near(cash, 100000 - 0.1 * l2.price))
+for _, sort in ipairs(widget.market.SortKeys) do for _, way in ipairs { 1, -1 } do
+	widget.market:onSetSort(sort.id, way)
+	check('in every order the hold is first: ' .. sort.id, widget.market.equipmentList[1].plan)
+end end
 
 print(string.format('%s  %d of %d checks', failed == 0 and 'PASS' or 'FAIL', tests - failed, tests))
 os.exit(failed == 0 and 0 or 1)

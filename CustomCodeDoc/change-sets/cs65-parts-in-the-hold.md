@@ -22,7 +22,7 @@ metadata:
 
 "we should be able to put a part into a cargo bay, and carry around extras." And on the order of work: "Let us first start with equipoing, storing, and replacing, repairing, etc."
 
-> **A spare cannot be installed from the hold yet.** That is step 2, and it must be in the same release, or a part that is taken out can only be sold.
+> **To install a spare is step 2,** [cs66](cs66-fit-from-the-hold.md). It must be in the same release, or a part that is taken out can only be sold.
 
 ## 2. What the player sees
 

@@ -77,6 +77,7 @@ Prices are the basic ones. The station's shop shows the real one.
 3. `pioneer_deal` with `swap_equipment`. If the new part does not go in, the old one stays. `buy_equipment` is for an empty place, `sell_equipment` for a part
    that nobody needs any more.
 
+- **To keep a part, put it into the hold** with `store_equipment`, or swap it with `fit_spare` and `instead_of`. Fitting a part from the hold costs 10% of its price.
 - **A station pays 80% of the price.** Selling a part and buying it back costs a fifth of it, so do not try things out.
 - **A larger part needs room,** and it is heavier: the ship flies and jumps less far.
 - **A new hyperdrive has an empty tank.** Fill it before you leave.

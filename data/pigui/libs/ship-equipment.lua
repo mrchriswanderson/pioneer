@@ -140,6 +140,19 @@ function EquipmentWidget:Constructor(id)
 		self.market:refresh()
 	end)
 
+	-- FORK: cs66 -- CustomCodeDoc/change-sets/cs66-fit-from-the-hold.md
+	self.market:hookMessage("onFitSpare", function(_, data)
+		local plan = data.plan
+		if self.selectedEquip == plan.old and self.selectedSlot == plan.slot and SpareParts.fit(self.ship, plan) then
+			self.selectedEquip = plan.slot and plan.new or nil
+			self.market.canReplaceEquip = self.selectedEquip ~= nil and self.selectedEquip:CanBeSold(self.ship)
+			self.market.canSellEquip = self.market.canReplaceEquip and not self.selectedSlot.required
+		end
+		self:buildSections()
+		self.market.replaceEquip = self.selectedEquip
+		self.market:refresh()
+	end)
+
 	self.market:hookMessage("onTakeOut", function(_, item)
 		if self.selectedEquip == item and SpareParts.store(self.ship, item) then self.selectedEquip = nil end
 		self:buildSections()

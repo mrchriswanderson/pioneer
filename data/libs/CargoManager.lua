@@ -236,10 +236,14 @@ function CargoManager:GetPartsSpace()
 end
 
 -- Method: HasRoomForPart
+--
+-- 'leaving' is a part of the hold that makes room for it
 ---@param part EquipType
-function CargoManager:HasRoomForPart(part)
+---@param leaving EquipType?
+function CargoManager:HasRoomForPart(part, leaving)
 	local parts = self:GetParts()
-	return spaceOfParts(parts, CargoManager.SpaceOfPart(part)) - spaceOfParts(parts) <= self:GetFreeSpace()
+	local more = CargoManager.SpaceOfPart(part) - (leaving and CargoManager.SpaceOfPart(leaving) or 0)
+	return spaceOfParts(parts, more) - spaceOfParts(parts) <= self:GetFreeSpace()
 end
 
 function CargoManager:_PartsChanged(space, mass)

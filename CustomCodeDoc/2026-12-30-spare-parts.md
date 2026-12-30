@@ -2,7 +2,7 @@
 name: 2026-12-30-spare-parts
 description: A draft design for ship parts that you carry in the hold as spares and fit later, at a yard or by the crew (B-312) -- how much hold real parts take, the tech levels for fitting and repairing, what the crew can do, what the code allows, and the steps. Read it before any work on spares, on who can fit or repair a part, or on parts as cargo.
 metadata:
-  status: draft, partly decided, step 1 is built on a branch -- Chris wants parts in the hold, fitting by skill or at a yard, space by the size of the part, and a tech level for install and repair (2026-12-30); the rest is Claude's proposal
+  status: draft, partly decided, step 1 and half of step 2 are built on branches -- Chris wants parts in the hold, fitting by skill or at a yard, space by the size of the part, and a tech level for install and repair (2026-12-30); the rest is Claude's proposal
   owner: Chris
   written: 2026-12-30
 ---
@@ -138,6 +138,13 @@ spare like the others here.
 
 ## 6. The AI
 
+> **The AI has no hands. It asks people to do the work** (after Chris, 2026-12-30: "How can the AI Copilot do this today, it would need to ask the crew to do it, no?").
+
+- **At a station** it gives the job to the yard, and says so: "I asked the yard to fit the radar."
+- **In flight** it asks the captain or a member of the crew: "Captain, could you fit the spare radar? It takes about 6 hours." Somebody has to say yes, and then does it over the time that is shown.
+- **In flight an order of the AI never finishes a job by itself,** also not in full autonomy. It can only ask. (Proposed) In full autonomy a hired engineer says yes at once, and still needs the time. The captain is always asked.
+- The same holds for a repair (step 4).
+
 - `pioneer_station`, `installed`: a list `spares`, with the hold that each takes, and who can fit it: `yard`, `crew` or `nobody`, with the reason.
 - `pioneer_deal`: buy into the hold, take out into the hold, and fit from the hold, with the same questions to the player as for other parts.
 - **Before a jump to a system without a station** it says what would leave the ship stranded, once, with price and space: "We have no spare hyperdrive. Class 1 costs $1,700 and takes 3 of our 16 units."
@@ -150,7 +157,7 @@ spare like the others here.
 | Step | What | Release | Size |
 | --- | --- | --- | --- |
 | **1. Store** | Buy a part into the hold, take one out into the hold, sell it from there: [cs65](change-sets/cs65-parts-in-the-hold.md) | r4 | Built, not tried in the game yet |
-| **2. Equip and replace at a yard** | Fit a part from the hold, swap it with the one in its place and keep the old one, with the fitting level of sec. 2. Then the trade-in of [cs64](change-sets/cs64-keep-parts.md) | r4, **together with step 1** | Medium |
+| **2. Equip and replace at a yard** | Fit a part from the hold, swap it with the one in its place and keep the old one, with the fitting level of sec. 2: [cs66](change-sets/cs66-fit-from-the-hold.md). Then the trade-in of [cs64](change-sets/cs64-keep-parts.md) | r4, **together with step 1** | cs66 is built, not tried in the game yet. The trade-in: medium |
 | **3. Replace without a yard** | In flight or landed, by the rules of sec. 3: at first by the captain, with a line that shows the time left. Heavy parts need a yard | r4 if there is time, or r5 | Medium |
 | **4. Repair** | The small version below | r5 | Medium |
 
@@ -179,5 +186,6 @@ spare like the others here.
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | Sec. 6: the AI has no hands, and asks the yard, the crew or the captain (Chris). |
 | 2026-12-30 | Sec. 7: Chris set the order, so it is a plan of four steps now, with a small first version of repair. Step 1 is cs65. |
 | 2026-12-30 | First version (Chris: parts in the hold, and a tech level for install and repair). |

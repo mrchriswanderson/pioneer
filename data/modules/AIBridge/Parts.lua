@@ -323,7 +323,8 @@ Parts.deals = {
 		end }
 	end,
 
-	-- cs65: into the hold, out of the ship into the hold, and from the hold to the shop
+	-- cs65: into the hold, out of the ship into the hold, and from the hold to the shop. The AI has no hands (Chris, 2026-12-30): it asks people
+	-- to do the work, and the texts say who does it. Here that is the yard
 	buy_spare = function(station, a)
 		local part = chooseSpare(station, a.name, a.size)
 		local why = SpareParts.cannotCarry(Game.player, part)
@@ -340,8 +341,29 @@ Parts.deals = {
 		local why = stuck(part, placeOf(part)) or SpareParts.cannotCarry(Game.player, part)
 		if why then error(part:GetName() .. ' cannot be taken out into the hold: ' .. (Lang.GetResource('module-spareparts')[why] or why) .. '. Nothing was done.', 0) end
 		local loses = losses(part)
-		return { cost = 0, loses = loses, text = warned(string.format('Take out into the hold: %s, it takes %.1f of the hold', part:GetName(), hold().SpaceOfPart(part)), loses), run = function()
+		return { yard = true, cost = 0, loses = loses, text = warned(string.format('The yard takes out %s and puts it into the hold, where it takes %.1f', part:GetName(), hold().SpaceOfPart(part)), loses), run = function()
 			if not SpareParts.store(Game.player, part) then error('it could not be put into the hold', 0) end
+			refreshScreen()
+		end }
+	end,
+
+	-- cs66: from the hold into the ship. With 'instead_of' that part goes into the hold
+	fit_spare = function(station, a)
+		local part, old = findSpare(a.part), a.instead_of and find(a.instead_of) or nil
+		local slot = old and placeOf(old)
+		if old then
+			local why = stuck(old, slot, true)
+			if why then error(old:GetName() .. ' cannot be taken out: ' .. why .. '. Nothing was done.', 0) end
+		elseif part.slot then
+			slot = set():GetFreeSlotForEquip(part)
+			if not slot then error(part:GetName() .. " has no free place in this ship, or there is no room. To put it in the place of another part, give that one as 'instead_of'. Nothing was done.", 0) end
+		end
+		local plan = SpareParts.plan(Game.player, station, part, slot, old, function(e) return buyPrice(station, e) end)
+		if plan.why then error(part:GetName() .. ' cannot be fitted: ' .. Lang.GetResource('module-spareparts')[plan.why]:interp(plan.about or {}) .. '. Nothing was done.', 0) end
+		local loses = old and losses(old, plan.new) or nil
+		local text = 'The yard fits ' .. part:GetName() .. ' from the hold' .. (old and ', and puts ' .. old:GetName() .. ' into the hold' or '')
+		return { yard = true, cost = plan.cost, loses = loses, text = warned(text, loses), run = function()
+			if not SpareParts.fit(Game.player, plan) then error('it could not be fitted. All is as before', 0) end
 			refreshScreen()
 		end }
 	end,
@@ -380,11 +402,12 @@ function Parts.installed(array)
 	table.sort(parts, function(x, y) return x.place < y.place or x.place == y.place and tonumber(x.part:sub(6)) < tonumber(y.part:sub(6)) end)
 	local spares = array() -- cs65
 	for _, part in ipairs(hold():GetParts()) do
-		spares[#spares + 1] = { part = handleOf(part), name = part:GetName(), size = sizeOf(part), mass_t = round(part.mass, 2), hold = round(hold().SpaceOfPart(part), 1), sells_for = station and round(sellPrice(station, part)) or nil }
+		spares[#spares + 1] = { part = handleOf(part), name = part:GetName(), size = sizeOf(part), mass_t = round(part.mass, 2), hold = round(hold().SpaceOfPart(part), 1), sells_for = station and round(sellPrice(station, part)) or nil,
+			fits_this_ship = part.slot == nil or set():HasCompatibleSlotForEquipment(part), yard_level_to_fit = SpareParts.fitLevel(part) } -- cs66
 	end
-	return { station = station and station.label or nil, installed = parts, spares_in_the_hold = spares, hold_of_all_spares = hold():GetPartsSpace(), free_hold = round(hold():GetFreeSpace(), 1), empty_places = empty, free_volume_m3 = round(set():GetFreeVolume(), 1), money = round(PlayerState.GetMoney()),
+	return { yard_level = station and station.techLevel or nil, station = station and station.label or nil, installed = parts, spares_in_the_hold = spares, hold_of_all_spares = hold():GetPartsSpace(), free_hold = round(hold():GetFreeSpace(), 1), empty_places = empty, free_volume_m3 = round(set():GetFreeVolume(), 1), money = round(PlayerState.GetMoney()),
 		note = (station and '' or 'the ship is not docked, so there are no prices. ') .. "'ship_loses' is what the ship or a mission misses without the part. pioneer_station 'equipment' with a 'part' shows what can take its place, "
-			.. "and pioneer_deal has 'sell_equipment', 'swap_equipment', and 'store_equipment', which takes a part out into the hold. A spare in the hold does nothing for the ship" }
+			.. "and pioneer_deal has 'sell_equipment', 'swap_equipment', and 'store_equipment', which takes a part out into the hold. A spare in the hold does nothing for the ship until 'fit_spare' puts it in, at a yard with the level for it" }
 end
 
 -- What the shop sells. With a.part: what can take the place of that part, and the cost after the old one is sold
