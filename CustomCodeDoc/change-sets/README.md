@@ -12,7 +12,7 @@ metadata:
 **What this is.** Every change we carry in one of upstream's files. Check each upstream merge against it, because a merge
 can undo a change without any error.
 
-**The next number is cs64.** cs13 was not used here. cs28, cs31, cs43, cs44, cs46, cs48 to cs53 and cs55 are on branches of their own. Numbers are never used twice.
+**The next number is cs73.** cs13 was not used here. cs28, cs31, cs43, cs44, cs46, cs48 to cs53 and cs55 are on branches of their own. Numbers are never used twice.
 
 | # | Change set | Status | Document | Work item |
 | --- | --- | --- | --- | --- |
@@ -25,12 +25,12 @@ can undo a change without any error.
 | cs07 | Missions with a story, and the agent that writes them | `LIVE-VERIFIED` | [cs07-story-missions.md](cs07-story-missions.md) | B-069 |
 | cs08 | Scanning ships, pilots with different skill, the chance of winning | `COMMITTED` | [cs08-scan-and-pilots.md](cs08-scan-and-pilots.md) | B-072, B-075, B-076 |
 | cs61 | Ore that you leave waits at the asteroid, and mining takes turns | `COMMITTED` | [cs61-loose-ore.md](cs61-loose-ore.md) | B-280 |
-| cs59 | Only the rocks that matter show their names on the flight screen | `COMMITTED` | [cs59-rock-names.md](cs59-rock-names.md) | B-281 |
 | cs59 | Only the rocks that matter show their names on the flight screen | `LIVE-VERIFIED` | [cs59-rock-names.md](cs59-rock-names.md) | B-281 |
 | cs53 | The autopilot brakes in time for a moon, and slows time down by itself | `LIVE-VERIFIED` | [cs53-autopilot-arrival.md](cs53-autopilot-arrival.md) | B-232 |
 | cs52 | Rocks with real weight | `LIVE-VERIFIED` | [cs52-real-rocks.md](cs52-real-rocks.md) | B-217 |
 | cs51 | Mined pieces look like rocks | `LIVE-VERIFIED` | [cs51-mined-rocks.md](cs51-mined-rocks.md) | B-216 |
 | cs58 | A game that is saved while a beam laser fires can be opened again | `AWAITING REVIEW` | [cs58-beam-saves.md](cs58-beam-saves.md) | B-262 |
+| cs72 | A clear color for the target on the flight screen, and a line that says what was targeted | `AWAITING REVIEW` | [cs72-clear-target.md](cs72-clear-target.md) | B-319 |
 | cs63 | How fast the ship gets closer to its destination | `AWAITING REVIEW` | [cs63-closing-speed.md](cs63-closing-speed.md) | B-295 |
 | cs57 | Where the ship is going, and who flies it | `AWAITING REVIEW` | [cs57-destination.md](cs57-destination.md) | B-256 |
 | cs56 | How fast time runs, who set the speed, and why | `LIVE-VERIFIED` | [cs56-time-speed.md](cs56-time-speed.md) | B-249 |
@@ -158,6 +158,7 @@ What an upstream merge could break, per change set.
 | 2026-12-30 | cs51, cs52. |
 | 2026-12-30 | cs51. |
 | 2026-12-30 | cs58. |
+| 2026-12-30 | cs72. |
 | 2026-12-30 | cs63. |
 | 2026-12-30 | cs57. |
 | 2026-12-30 | cs56. |

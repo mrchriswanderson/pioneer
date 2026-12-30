@@ -50,7 +50,7 @@ function Rocks.names(groups, combatTarget)
 	local names, rocks, valuable = {}, {}, {}
 	for _, group in ipairs(groups) do
 		local main = group.mainBody
-		if group.hasNavTarget or main == combatTarget or not isRock(main) then
+		if group.hasNavTarget or group.target_color or main == combatTarget or not isRock(main) then -- target_color: cs72, where the ship flies to
 			names[group] = main
 		else
 			local entry = { group = group, body = main, distance = Game.player:DistanceTo(main) }

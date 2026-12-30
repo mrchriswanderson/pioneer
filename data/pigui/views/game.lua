@@ -90,6 +90,7 @@ end
 
 local getBodyIcon = require 'pigui.modules.flight-ui.body-icons'
 local Rocks = require 'Rocks' -- FORK: cs52
+local Destination = require 'pigui.modules.destination' -- FORK: cs72 -- CustomCodeDoc/change-sets/cs72-clear-target.md
 
 local function setTarget(body)
 	if body:IsShip() or body:IsMissile() then
@@ -115,7 +116,7 @@ local function displayOnScreenObjects()
 	-- make click_radius sufficiently smaller than the cluster size
 	-- to prevent overlap of selection regions
 
-	local bodies_grouped = ui.getProjectedBodiesGrouped(cluster_size, IN_SPACE_INDICATOR_SHIP_MAX_DISTANCE)
+	local bodies_grouped = Destination.markGroups(ui.getProjectedBodiesGrouped(cluster_size, IN_SPACE_INDICATOR_SHIP_MAX_DISTANCE)) -- FORK: cs72
 
 	local names = should_show_label and Rocks.names(bodies_grouped, combatTarget) -- FORK: cs59 -- CustomCodeDoc/change-sets/cs59-rock-names.md
 
@@ -123,7 +124,8 @@ local function displayOnScreenObjects()
 		local mainBody = group.mainBody
 		local mainCoords = group.screenCoordinates
 
-		ui.addIcon(mainCoords, getBodyIcon(mainBody, true), colors.frame, iconsize, ui.anchor.center, ui.anchor.center)
+		local draw, color = group.target_color and Destination or ui, group.target_color or colors.frame -- FORK: cs72
+		draw.addIcon(mainCoords, getBodyIcon(mainBody, true), color, iconsize, ui.anchor.center, ui.anchor.center)
 
 		-- FORK: cs59: a rock without a name shows it under the mouse
 		local named = names and (names[group] or (ui.getMousePos() - mainCoords):length() < click_radius and ui.isWindowHovered() and mainBody)
@@ -132,7 +134,7 @@ local function displayOnScreenObjects()
 			if group.multiple then
 				label = label .. " (" .. #group.bodies .. ")"
 			end
-			ui.addStyledText(mainCoords + Vector2(label_offset,0), ui.anchor.left, ui.anchor.center, label , colors.frame, pionillium.small)
+			draw.addStyledText(mainCoords + Vector2(label_offset,0), ui.anchor.left, ui.anchor.center, label , color, pionillium.small)
 		end
 		local mp = ui.getMousePos()
 		-- mouse release handler for radial menu
