@@ -12,7 +12,7 @@ metadata:
 **What this is.** Every change we carry in one of upstream's files. Check each upstream merge against it, because a merge
 can undo a change without any error.
 
-**The next number is cs42.** cs13 was not used here. cs28, cs31 and cs41 are on branches of their own. Numbers are never used twice.
+**The next number is cs42.** cs13 was not used here. cs28 and cs31 are on branches of their own. Numbers are never used twice.
 
 | # | Change set | Status | Document | Work item |
 | --- | --- | --- | --- | --- |
@@ -24,6 +24,7 @@ can undo a change without any error.
 | cs06 | The version on the screen | `COMMITTED` | [cs06-version-on-screen.md](cs06-version-on-screen.md) | B-074 |
 | cs07 | Missions with a story, and the agent that writes them | `LIVE-VERIFIED` | [cs07-story-missions.md](cs07-story-missions.md) | B-069 |
 | cs08 | Scanning ships, pilots with different skill, the chance of winning | `COMMITTED` | [cs08-scan-and-pilots.md](cs08-scan-and-pilots.md) | B-072, B-075, B-076 |
+| cs41 | Star colors of our own | `LIVE-VERIFIED` | [cs41-star-colors.md](cs41-star-colors.md) | B-179 |
 | cs29 | The escape pod: losing the ship no longer ends the game | `LIVE-VERIFIED` | [cs29-escape-pod.md](cs29-escape-pod.md) | B-121 |
 | cs33 | A distress call for a ship without fuel | `LIVE-VERIFIED` | [cs33-distress-call.md](cs33-distress-call.md) | B-160 |
 | cs30 | Everybody has an age | `LIVE-VERIFIED` | [cs30-age.md](cs30-age.md) | B-130 |
@@ -79,6 +80,7 @@ What an upstream merge could break, per change set.
 - **cs05:** upstream may change how `src/Pi.cpp` starts the renderer. `HiddenWindow` must keep working, or a test shows a window.
 - **cs16:** upstream may change how `src/ship/Propulsion.cpp` turns a ship, the fight in `AICmdKill`, or `angular_thrust` in the ship files. Then measure the times again.
 - **cs23:** upstream may change `src/Missile.cpp`, `AICmdKamikaze`, the fuel in `Propulsion`, the missile files, or the thrusters of a ship model. Then measure the times again, and fire missiles.
+- **cs41:** upstream may change `GenerateStarColor` in `src/galaxy/SystemBody.cpp`. Keep ours: the old function has no clear license.
 - **cs39:** upstream's `README.md` conflicts with ours. Keep ours, and look for a new license or rule in theirs. Leave upstream's `bug_report.md` out.
 - **cs07:** upstream may change `Mission`, `MissionUtils`, `Character` or the calls of a station's board. Then accept and finish one errand after a merge.
 

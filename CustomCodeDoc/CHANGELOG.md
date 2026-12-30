@@ -20,6 +20,13 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-29 -- Star colors of our own
+
+**Work item:** B-179
+**Status:** `LIVE-VERIFIED` in hidden games, for r3.1. Chris has not judged the look yet
+
+- [cs41](change-sets/cs41-star-colors.md): the color of a star comes from published physics, in code of our own, in place of code with no clear license. Stars look paler and closer to nature.
+
 ## 2026-12-29 -- A distress call for a ship without fuel
 
 **Work item:** B-160
