@@ -321,6 +321,8 @@ lost too. The library stays, so the AI loads the program again as soon as it has
 
 ### 5.5 Mining by program
 
+> **Newer:** r3.2 mines with several heavy rocks for each shot, and cleans up. The example for that is in [program modules](2026-12-30-program-modules.md) sec. 5. There `order.mine()` is one shot, and `order.crack(id)` is new. The stops of the mining watch below stay.
+
 Chris decided on 2026-12-29 that programs mine too: "the AI Agent needs to have it work with it." The details are **(Proposed)**.
 
 **How mining works in the game.** A mining cannon breaks pieces off the ground of an asteroid, and only there. Each piece flies away at 100 to 200 m/s, and a ship with a cargo scoop catches it by touching it.
@@ -559,6 +561,11 @@ The last column is for a radar that reaches 100 km, as all three do, and it leav
 - **When a program fails,** the autopilot and the game still slow down. So a bad program costs time, not the ship. Only `pass` could do harm, and that is why it is refused for a thing on our course.
 
 **Order of work:** after B-232, because it uses the same slowdown, and after programs may fly outside practice (step 2 in sec. 9). **Done when** a program without an AI slows down for a new contact at 1000x, and the old speed comes back.
+
+### 5.8 Programs with modules, and a panel to choose them (B-286)
+
+Chris, 2026-12-30: "we can have a full program and a menu for the modules so we do not need to load up each time." A program gets named parts that start each other with `run`, `done` and `switch`. The ones that do not run wait in a storage, so the memory needs room only for what runs. The player chooses them
+in a Computer panel, and the AI with `pioneer_computer`. The draft, with a mining program of ten modules and three questions for Chris: [2026-12-30-program-modules.md](2026-12-30-program-modules.md).
 
 ## 6. Is Lua safe enough?
 
@@ -927,6 +934,7 @@ drone 2   working              4 ships are known only through the array
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | New: programs with modules and a Computer panel, sec. 5.8 (Chris asked for it). The details are a proposal, in a [draft](2026-12-30-program-modules.md) of their own. |
 | 2026-12-30 | New: a program that watches the warp, sec. 5.7 (Chris asked for it). The details and the release are a proposal. |
 | 2026-12-29 | Sec. 5.6: the records are lost with the ship, unless there is a backup. An escape pod with a backup port keeps them (Chris). |
 | 2026-12-29 | New: a database in the ship computer, sec. 5.6 (Chris wants it). The details and the release are a proposal. |
