@@ -391,6 +391,7 @@ copilot (Chris, 2026-12-26). How it works is not designed yet. The first step wa
     one world share a family code
   - **A proposal from Claude:** the planet decides what can live there. The game already has the values, and scripts can read them: life, average temperature, liquids, air and metals
   - **A proposal from Claude:** scans, samples and comparing codes are research (B-137)
+  - **Decided (Chris, 2026-12-29): the file for the body comes first, for r5.** The part for a people comes later. The fields, the rule for planets and three examples are Claude's proposal: [draft](2026-12-29-species-file.md)
   - **Decided (Chris, 2026-12-29):** creatures and plants first, with intelligent life as a rare mystery to find. The [storyteller's brief](../business-brain/storyteller-brief.md) sec. 3
     says what a mission may tell
   - **Aliens whom you meet, trade with and fight:** Chris asked how much of it we can build, and in which release. **From Claude's proposal, Chris
@@ -642,6 +643,7 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | B-159: the file for the body of a creature comes first, in r5 (Chris). It has a [draft](2026-12-29-species-file.md). |
 | 2026-12-29 | New: the AI as a smart box, B-204, B-207 and B-208 in r6, and backups, B-205 in r4.1 (Chris's ideas, these releases are Claude's proposal). B-206, the PMU: a simple one for ship logs and maps is in r5 (decided by Chris). |
 | 2026-12-29 | Industry: the refinery in the ship first (B-153), and your own plants (B-187), in r5. A station of your own in r6 (B-148, B-155). A plant earns only from goods that somebody brought (Chris, form cloud-1229-e561). Moved with them, as Claude's proposal: B-184 to B-186 and B-189 to r5, B-188 to r6. |
 | 2026-12-29 | B-202: the database is lost with the ship unless there is a backup. An escape pod with a backup port keeps it (Chris). |
