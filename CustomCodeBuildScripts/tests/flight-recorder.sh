@@ -81,7 +81,7 @@ game=$!
 
 # Function fail - Show the end of the game's log and the reason, and stop the game
 fail() {
-  grep -v '^\[ShipData\]' "$LOG" | tail -n 25
+  grep -v 'Created shader\|model\|Collision\|Fractal' "$LOG" | tail -n 90 # with the rows of the flight recorder
   echo "[flight-recorder] Error: $*" >&2
   kill -KILL "$game" 2>/dev/null || true
   exit 1
@@ -96,7 +96,7 @@ ask() {
   port=$(sed -n 's/.*"port": *\([0-9]*\).*/\1/p' "$info")
   sed -n 's/.*"token": *"\([^"]*\)".*/X-Pioneer-Token: \1/p' "$info" > "$HOME/token"
   curl -s -m 70 -H 'Content-Type: application/json' -H "@$HOME/token" -H 'User-Agent:' \
-    -d "{\"client\":\"test\",\"method\":\"$1\",\"params\":$2${GAME_ID:+,\"game\":\"$GAME_ID\"}${SEEN:+,\"seen\":$SEEN}}" "http://127.0.0.1:$port/rpc"
+    -d "{\"client\":\"test\",\"method\":\"$1\",\"params\":$2,\"timeout\":60${GAME_ID:+,\"game\":\"$GAME_ID\"}${SEEN:+,\"seen\":$SEEN}}" "http://127.0.0.1:$port/rpc"
 }
 
 # Function check - The answer in this file must be true for a line of Python. Arguments: the file, what it is, the line
@@ -137,8 +137,8 @@ ask telemetry '{"last_s":3}' > "$A"
 kill -0 "$waiting" 2>/dev/null || fail "the waiting call had ended before the other one"
 check "$A" "answered while another call waits, and the ship turns at 40 degrees a second" '39 < ship["turning"] < 41.5'
 wait "$waiting" || fail "the waiting call got no answer"
-check "$W" "the warning wakes the waiting call" '"turning" in r["ended_because"] or "braking" in r["ended_because"]'
-check "$W" "the warning says what is wrong" 'any("has turned" in e["text"] or "too fast to stop" in e["text"] for e in a["events"])'
+check "$W" "the warning wakes the waiting call" '"keeps turning" in r.get("ended_because", "")'
+check "$W" "the warning says what is wrong" 'any("has turned" in e["text"] for e in a["events"])'
 
 until_log damaged; sleep 2
 rows=$(grep -c '^\[ShipData\] [0-9]' "$LOG" || true)

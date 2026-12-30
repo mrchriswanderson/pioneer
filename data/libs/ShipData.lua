@@ -25,6 +25,7 @@ local LONG_STEP = 8      -- game seconds. With longer steps between two samples 
 local NEAR = 30000       -- metres. Nearer than this the autopilot makes its final approach
 local STOP = 15000       -- metres. VICINITY_MIN in src/ShipAICmd.cpp: the autopilot flies to this distance first
 local SPIN = 360         -- degrees within a minute are too much for a turn towards the target or for braking
+local SAME = 0.1         -- a smaller part of the speed counts as no change
 local AGAIN = 60         -- real seconds before the same warning can come again
 
 local THRUSTERS = { 'REVERSE', 'FORWARD', 'UP', 'DOWN', 'LEFT', 'RIGHT' }
@@ -317,9 +318,16 @@ local function check()
 		if s.time - samples[i].time > 60 or samples[i].to ~= s.to or samples[i].doing ~= s.doing then break end
 		table.insert(list, 1, samples[i])
 	end
-	local degrees, first = turned(list), list[1]
-	if degrees and degrees >= SPIN and s.turning > 2 and s.distance > NEAR and first.speed and math.abs(s.speed - first.speed) < 0.05 * math.max(first.speed, 20) then
-		local text, why = warn('spin', string.format('the ship has turned %d degrees in %d s, and its speed has not changed: %d m/s, %g km from %s%s', round(degrees), round(s.time - first.time),
+	-- only the last full turn counts: before it the ship may have braked or sped up as it should
+	local degrees, first = 0, nil
+	for i = #list - 1, 1, -1 do
+		local step = list[i + 1].time - list[i].time
+		if step > LONG_STEP or step < 0 then break end
+		degrees = degrees + step * ((list[i].turning or 0) + (list[i + 1].turning or 0)) / 2
+		if degrees >= SPIN then first = list[i] break end
+	end
+	if first and s.turning > 2 and s.distance > NEAR and first.speed and math.abs(s.speed - first.speed) < SAME * math.max(first.speed, 20) then
+		local text, why = warn('spin', string.format('the ship has turned %d degrees in %d s, and its speed has hardly changed: %d m/s, %g km from %s%s', round(degrees), round(s.time - first.time),
 			round(s.speed), round(s.distance / 1000, 1), s.to, s.reserve and s.reserve < 20 and '. It should be braking now' or ''), 'the ship keeps turning without braking')
 		if text then return text, why end
 	end

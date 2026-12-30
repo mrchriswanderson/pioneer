@@ -35,7 +35,7 @@ The line for the ship of sec. 1, from made-up numbers: "last 10 s, speed unchang
 
 | Warning | When |
 | --- | --- |
-| **It keeps turning** | 360 degrees or more within a minute of game time, with the same speed, more than 30 km from the goal |
+| **It keeps turning** | A full turn within a minute of game time, while the speed changed by less than 10%, more than 30 km from the goal |
 | **Too fast to stop** | At a station, more than 30 km away: even full braking is not enough, and for 2 seconds the ship has not braked |
 | **Fuel for nothing** | 5% of the tank used in 5 minutes of game time or more, and no nearer to the goal. It can be right on the way around a planet, and the text says so |
 
@@ -60,7 +60,8 @@ The line for the ship of sec. 1, from made-up numbers: "last 10 s, speed unchang
 | What | Result |
 | --- | --- |
 | `ShipData.lua` outside the game, with made-up flights | The ship of sec. 1 gives the warning after 11 seconds. A turn and braking as usual gives none. Coasting too fast, and burning fuel for nothing, give theirs |
-| `flight-recorder`, a hidden game | **Not run yet** |
+| `flight-recorder`, a hidden game, first run on 2026-12-30 | The numbers were right: docked, on a trip, and while the ship turned at 40 degrees a second. A second call was answered while one waited. **The warning did not come:** it compared the speed with a minute ago, when the ship still sped up. Corrected: it looks at the last full turn only |
+| `flight-recorder` with the correction | **Not run yet** |
 
 ## History
 
