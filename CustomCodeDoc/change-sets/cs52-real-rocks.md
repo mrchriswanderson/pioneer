@@ -103,7 +103,11 @@ In hidden games, 2026-12-30:
 | Copies of two saved games of Chris, with 44 and 83 loose pieces, 17 of them rocks of cs51 | Load, and each piece keeps 1 t |
 | All 18 tests, on this version with the published r3.1 in it | Pass |
 
-**Not tested:** a real AI; the tooltip with the mouse; `keep` and `max_tons` in a whole mining trip; an asteroid with strong gravity; a rock that hits a ship of somebody else; a saved game of this version in an older one.
+| A real AI in the packed app, at Amalthea | It listed the rocks, caught 5 t in about 10 seconds with no damage, broke a rock of 10 t, and mined with `keep`. It thought that the 10 t became 20 t, but two of the four rocks came from an earlier shot |
+
+**Not run in the game yet:** the answer after a stop, the speed in the status, and the tons of the parts in the answer after a break (B-250).
+
+**Not tested:** the tooltip with the mouse; `keep` and `max_tons` in a whole mining trip; a rock too heavy for the hold with a real AI; an asteroid with strong gravity; a rock that hits a ship of somebody else; a saved game of this version in an older one.
 
 ## History
 

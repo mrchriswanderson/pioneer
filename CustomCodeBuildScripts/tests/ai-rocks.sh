@@ -3,7 +3,7 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/tests/ai-rocks.sh
-# Version: 1.0.0
+# Version: 1.1.0
 # Changed: 2026-12-30 07:10:00 AM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
@@ -148,13 +148,25 @@ done | sort -n | awk '$1 > 1 && $1 <= 16 { r = $2 } END { print r }')
 [ -n "$big" ] || fail "no ore of more than a ton"
 ask fly '{"action":"catch","target":"cargo:999"}';                                has 'no loose cargo'
 ask fly '{"action":"mine","target":"body:1","keep":"gold"}';                      has '"ok":false'
+tons=$(grep -o '{[^{}]*"goods":"metal_ore"[^{}]*}' <<< "$ANSWER" | grep "\"$big\"" | grep -o '"tons":[0-9]*' | cut -d: -f2)
 ask fly "{\"action\":\"break\",\"target\":\"$big\"}";                            has '"started"'
 until_done reached
+# The parts that the AI is told have the tons of the rock together
+parts=$(grep -o 'broken into [0-9]*: [0-9t, ]*' <<< "$ANSWER" | head -n 1 | sed 's/.*: //' | grep -o '[0-9]*' | awk '{ s += $1 } END { print s + 0 }')
+[ "$parts" = "$tons" ] || fail "a rock of $tons t broke into parts of $parts t"
 ask radar '{"kind":"cargo","name":"ore","limit":30}'
 small=$(grep -o 'cargo:[0-9]*' <<< "$ANSWER" | head -n 1)
 ask fly "{\"action\":\"catch\",\"target\":\"$small\"}";                          has '"started"'
 until_done reached
 ask fly "{\"action\":\"catch\",\"target\":\"$small\"}";                          has 'no loose cargo'
+# A stop of the mining brakes, and the status shows the speed also without a program
+ask radar '{"kind":"cargo","limit":30}'
+other=$(grep -o 'cargo:[0-9]*' <<< "$ANSWER" | tail -n 1)
+ask fly "{\"action\":\"catch\",\"target\":\"$other\"}";                          has '"started"'
+sleep 3
+ask fly '{"action":"stop"}';                                                      has 'the ship brakes'
+sleep 12
+ask status '{}';                                                                  has '"speed_m_s":[01](\.[0-9])?[,}]'
 
 kill -TERM "$game"
 status=0
@@ -167,4 +179,5 @@ echo "The AI sees the rocks, and breaks and catches the ones it chooses."
 # Change Log (oldest first; add new entries at the end)
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # 2026-12-30 - 1.0.0: First version, for cs52.
+# 2026-12-30 - 1.1.0: The parts of a broken rock have its tons, and a stop brakes (B-250).
 #-------------------------------------------------------------------------------------/

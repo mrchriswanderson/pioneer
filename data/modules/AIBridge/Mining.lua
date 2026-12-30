@@ -167,6 +167,7 @@ end
 
 function Mining.startOne(p)
 	p.mined, p.until_s, p.idle = { tons = 0, goods = {} }, Game.time + LONE_S, 0
+	p.before, p.label = rocksNear(), p.target.label
 	Game.player:SetFlightControlState('CONTROL_AUTOPILOT')
 	if p.action == 'catch' then Game.player:AICatch(p.target) else Game.player:AIBreak(p.target) end
 end
@@ -176,17 +177,33 @@ local function slow(near)
 	if near and Game.GetRequestedTimeAcceleration() ~= '1x' and not Game.paused then Game.SetTimeAcceleration('1x') end
 end
 
+-- The rocks near the ship, and after a break the new ones of that kind: a shot at the ground makes rocks too, so the AI is told which are parts
+local function rocksNear()
+	local out = {}
+	for _, c in ipairs(Space.GetBodiesNear(Game.player, REACH, 'CargoBody')) do out[c] = true end
+	return out
+end
+local function parts(p)
+	local tons = {}
+	for c in pairs(rocksNear()) do
+		if not p.before[c] and c:exists() and c.label == p.label then tons[#tons + 1] = c:GetTons() .. ' t' end
+	end
+	table.sort(tons)
+	return #tons > 0 and ' into ' .. #tons .. ': ' .. table.concat(tons, ', ') or ''
+end
+
 -- cs52: runs in every frame while one chosen piece is caught or broken. Returns how it ended and why, or nothing
 function Mining.updateOne(p)
 	local P = Game.player
 	if P:GetFlightState() ~= 'FLYING' then return 'stopped', 'the ship is not in open space any more' end
 	if p.caught then return 'reached', 'it is on board' end
 	if not p.target:exists() then
-		if p.action == 'break' then return 'reached', 'the rock is broken' end
+		if p.action == 'break' then return 'reached', 'the rock is broken' .. parts(p) end
 		p.gone = (p.gone or 0) + 1 -- the event of the scoop can come a frame later
 		if p.gone > 3 then return 'failed', 'the piece is gone' end
 		return
 	end
+	if p.action == 'break' then p.before, p.label = rocksNear(), p.target.label end
 	if p.refused then return 'failed', 'it does not fit into the hold' end
 	if P.fuel <= Mining.STOP_FUEL then return 'stopped', 'the fuel is low' end
 	if P:GetAlertState() == 'ship-firing' then return 'stopped', 'there is shooting near the ship' end

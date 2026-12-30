@@ -179,6 +179,7 @@ local function measure(target)
 	end
 	if P.frameBody and P:GetFlightState() == 'FLYING' then
 		m.near = P.frameBody.label
+		m.speed_m_s = round(P:GetVelocityRelTo(P.frameBody):length(), 1) -- cs52: also without a program
 		m.altitude_km = km(P:GetAltitudeRelTo(P.frameBody))
 		local o = P:GetOrbit()
 		if o and o.eccentricity >= 0 and o.eccentricity < 1 then
@@ -1834,8 +1835,9 @@ local commands = {
 		local P = Game.player
 		if a.action == 'stop' then
 			if Game.InHyperspace() then error('the ship is in hyperspace. It cannot stop there. Nothing was done.', 0) end
+			local mining = S.program and (S.program.action == 'mine' or S.program.action == 'catch' or S.program.action == 'break') -- cs52: B-250
 			local stopped = stopProgram('stopped by the AI')
-			return { stopped = stopped, note = stopped and 'the ship holds its speed' or 'no program of yours was running' }
+			return { stopped = stopped, note = not stopped and 'no program of yours was running' or mining and 'the ship brakes, and then stays where it is' or 'the ship holds its speed' }
 		end
 		mayFly()
 		if a.action == 'catch' or a.action == 'break' then return oneRock(a) end -- cs52
