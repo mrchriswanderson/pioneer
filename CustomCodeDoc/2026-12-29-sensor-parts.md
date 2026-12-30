@@ -1,6 +1,6 @@
 ---
 name: 2026-12-29-sensor-parts
-description: The catalog for r4 and r5 -- the sensors that a ship can buy, the upgrade modules that go into them, a mineral scanner for mining, the raw readings of each sensor and how the ship guesses from them what a thing is, a ping scanner, four levels of cloaking, their ranges, errors, prices and tech levels, what a new ship starts with, and how each of them shows on the radar screen. Read it before any work on B-041, B-042, B-168, B-169, B-170, B-173, B-174, B-176, B-225, B-226 to B-230, B-237, or on what the radar screen shows.
+description: The catalog for r4 and r5 -- the sensors that a ship can buy, the upgrade modules that go into them, a mineral scanner for mining, the raw readings of each sensor and how the ship guesses from them what a thing is, a ping scanner, four levels of cloaking, their ranges, errors, prices and tech levels, what a new ship starts with, and how each of them shows on the radar screen. Read it before any work on B-041, B-042, B-168, B-169, B-170, B-173, B-174, B-176, B-225, B-226 to B-230, B-237, B-238, or on what the radar screen shows.
 metadata:
   status: draft -- the main choices are made (Chris, 2026-12-29); the parts and numbers are a proposal, nothing is built
   owner: Chris
@@ -67,6 +67,7 @@ They send nothing, so nobody hears them. **They give a direction, and no distanc
 | **Radar warning receiver** | 1 | A ship whose radar is on, as far as that radar is heard. Says which kind of radar, and whether it follows you | With each pulse | 5 degrees | Ships with their radar off | 0 | 1,200 | 7 |
 
 - **Each weighs 0.5 t** and needs almost no room.
+- **The radar warning receiver is the first of three scan detectors.** The better ones also find the source. They are in sec. 6.5.
 - **Radar and infrared together** make the best track: the exact distance of one, and the exact direction of the other.
 - **Three of 27 ships have no utility slot:** both Kanaras and the Varada. They stay with a radar.
 - **The target scanners stay as they are.** They need a fresh track of your own sensors: today they work at any distance.
@@ -403,6 +404,61 @@ Chris decided on 2026-12-29 that the ping scanner and cloaking come in r5. As Cl
 | **r5** | Ping scanner, levels 1 to 3 | They fit smugglers (B-102) and bounty hunters (B-100). They use "radar on, off and one pulse" from step 5 of r4 |
 | **After research** (B-137), no release yet | Level 4 | It needs relic matter |
 
+### 6.5 Scan detectors: who looks at us, and from where (B-238)
+
+Chris, 2026-12-30: "we also can purchase scanner detectors, and other ships might have them, and know what direction a scanner came from and maybe event the soiurce of the scan with a good enough detector." The details are **(Proposed)**.
+
+**Three levels,** each for a utility slot of size 1:
+
+| Detector | Tells | Error of the direction | Price | Tech level | Release | Label |
+| --- | --- | --- | --- | --- | --- | --- |
+| **1. Radar warning receiver** (sec. 2.2) | The direction, the kind of scan, and whether it follows us | 5 degrees | 1,200 | 7 | r4, step 5 | REAL |
+| **2. Scan locator** | Also how far away the source is, roughly | 1 degree | 3,500 | 8 | r4, step 5 | REAL |
+| **3. Scan analyzer** | Also **which ship** it is, if we have met it before | 1 degree | 8,000 | 10 | r4.1, with the database (B-202) | REAL |
+
+**How level 2 gets a distance.** One direction alone never gives one. There are three ways:
+
+| Way | How | How good |
+| --- | --- | --- |
+| **How loud it is** | Each kind of radar has a known power, and a signal gets weaker with the square of the distance. Real receivers do [the same](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/9753123), and only roughly | At once, about 40% off. **A module fools it:** a radar with an amplifier sounds as if it were at half its distance, one with a quiet pulse as if at twice |
+| **Fly sideways** | Two directions from two places cross where the source is. We have to change our own course for it, and the other one must fly straight on meanwhile | 12% off at 100 km, after 20 km sideways. That takes 45 s at 20 m/s2. At 1,000 km the same 20 km are useless |
+| **Two ears** | A drone of our array hears it too (r4.1), and the two directions cross at once | The farther apart, the better |
+
+**How level 3 knows a ship.** No two transmitters are quite alike, and small flaws in the signal [tell one from another](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9003364/). The detector compares them with our records (sec. 12.7) and says "probably the Kestrel, 85%".
+
+- **It must have heard that radar before,** from a ship that was identified. The first time, it can only write it down.
+- **It knows the radar and not the ship.** A new name does not help the other one (B-105), but a new radar does. And a radar that was sold or stolen leads to the wrong ship.
+
+**What each scan gives away:**
+
+| Scan | Who notices it | From how far |
+| --- | --- | --- |
+| **A radar that searches** | Any detector | Ten times its own range |
+| **A radar that follows one ship** (also the link of sec. 12.5) | Any detector on that ship, and it says "follows us" | The same |
+| **A ping** (r5) | Everybody, also without a detector. A detector gives the better direction | Ten times its range |
+| **A target scanner** | Any detector on the ship that is scanned, and nobody else | Wherever it works |
+| **A mineral or laser scanner** | Level 2 and 3, on a ship that the laser hits. On a rock, nobody notices | Its range |
+| **Infrared, a detector, eyes** | Nobody. They only listen or look | -- |
+
+**Others have detectors too,** by the same rules (B-042). They react only to what their own detector has heard:
+
+| Who | Detector | What they do when we scan them |
+| --- | --- | --- |
+| **Weak pirates** | None | Nothing, they do not know |
+| **Raiders** | Level 1 | They know they are seen. They come at once, or turn away if they wanted to surprise us |
+| **Veterans** | Level 2 | They switch their radar off and come from another side |
+| **Leaders of a band** | Level 3 | They know us again, and what we did to the band |
+| **Police** | Level 2, and 3 in rich systems | Nothing for a radar. When a target scanner is used on them, they ask what we want. A radar that follows a trader for long is a reason to come and look |
+| **Traders** | Some have level 1 | They keep away from a ship that follows them, or call for help |
+
+- **It changes how a fight begins.** Whoever looks first knows more, but the other one knows that somebody looked. With the radar off, infrared alone, nobody is warned.
+- **It helps at high warp.** Today's radar sees 100 km, but a detector hears that same radar from 1,000 km. So a program gets the warning ten times as early ([design](2026-12-29-ship-computer-and-sensors.md) sec. 5.7), if the other one has its radar on.
+- **On the screen:** a line from the middle to the rim for level 1 (sec. 5.2). With a distance, the line gets an end, as long as the error is large.
+- **The AI and the programs read the same:** the kind of scan, direction, distance with its error, whether it follows us, and the most similar record. The AI is told once for each source, not at each pulse.
+- **An open question:** a target scanner works silently today. If others notice it, a look at a pirate has a price.
+
+**Done when:** a ship that looks at us gives a line in the right direction, level 2 gives a distance that gets better when we fly sideways, and a raider reacts to our radar only when it carries a detector.
+
 ## 7. The order of work
 
 The steps are those of the design, sec. 9:
@@ -599,7 +655,7 @@ The rest of this section is **(Proposed)**.
 - **Which ships:** 24 of 27 have a utility slot, and 15 have one of size 2. Both Kanaras and the Varada have none and mine by eye. A small ship has to choose: the scanner, or a mask, a target scanner or an infrared tracker.
 - **It needs a radar,** which shows where the rock is. It reads all rocks in range at once, but not through the ground.
 - **What was read stays known** as long as the rock is on the screen, also when it flies out of range.
-- **It is silent.** Nobody hears it.
+- **It is silent.** Nobody hears it. Only a ship that its laser hits can notice that, with a good detector (sec. 6.5).
 
 ### 11.4 What you know about a rock
 
@@ -971,6 +1027,7 @@ Chris, 2026-12-30: "Have a bunch of different elements and other things and add 
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | New, sec. 6.5: scan detectors in three levels, and others have them too (Chris's idea). The levels, prices and reactions are a proposal. |
 | 2026-12-30 | New, sec. 5.5: details of a ship on the system map (Chris asked for it). What it shows and the release are a proposal. |
 | 2026-12-30 | New, sec. 12: sensors give readings, and the ship guesses what a thing is. Also linking the radar to an object, radar programs, records, a library that grows, a list of objects, and elements (Chris's ideas; the details are a proposal). |
 | 2026-12-30 | Decided (Chris): the type of a ship is free only when its beacon sends it, otherwise a part that you pay for has to find it out (sec. 6.4). |
