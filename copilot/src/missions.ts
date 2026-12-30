@@ -147,3 +147,13 @@ async function leave() {
 process.stdin.on("end", leave);
 process.on("SIGTERM", leave);
 process.on("SIGINT", leave);
+
+//====================================================================================\
+// Change Log (oldest first; add new entries at the end)
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+// 2026-12-26 - cs07: First version: the server of the AI that writes missions.
+// 2026-12-26 - cs11: Dangerous missions, with a pirate on the way.
+// 2026-12-28 - cs20: New kinds of story missions: another star, cargo, a passenger, pirates as the client.
+// 2026-12-28 - B-096: Works with several copies of the game at the same time.
+// 2026-12-29 - cs34: What the mission writer is told about other life.
+//------------------------------------------------------------------------------------/

@@ -900,3 +900,10 @@ Event.Register("onReputationChanged", onReputationChanged)
 Mission.RegisterType("Scoop", l.SCOOP, buildMissionDescription)
 
 Serializer:Register("Scoop", serialize, unserialize)
+
+--====================================================================================\
+-- Change Log (oldest first; add new entries at the end)
+--++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+-- 2026-12-29 - cs29: The mission ends when the ship is lost and the player is in the escape pod.
+-- 2026-12-29 - cs36: An advert tells its price, and what is illegal about it.
+--------------------------------------------------------------------------------------/

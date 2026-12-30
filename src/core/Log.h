@@ -164,3 +164,9 @@ inline void DebugMsg(const char *message, Args... args)
 {
 	Log::LogOld(Log::Severity::Debug, message, fmt::make_printf_args(args...));
 }
+
+//====================================================================================\
+// Change Log (oldest first; add new entries at the end)
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+// 2026-12-29 - cs05: A hidden test game opens no message box.
+//------------------------------------------------------------------------------------/

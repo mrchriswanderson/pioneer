@@ -199,3 +199,12 @@ Event.Register('onGameEnd', function()
 end)
 
 return M
+
+--====================================================================================\
+-- Change Log (oldest first; add new entries at the end)
+--++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+-- 2026-12-26 - cs07: First version: missions with a story, from files or from an AI that writes them.
+-- 2026-12-26 - cs07: The menu line says how many missions wait.
+-- 2026-12-28 - cs20: Tells the AI which kinds of missions are possible.
+-- 2026-12-29 - cs35: The list of story kinds takes the rest of the line.
+--------------------------------------------------------------------------------------/

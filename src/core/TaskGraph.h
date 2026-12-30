@@ -222,3 +222,9 @@ private:
 	// Not a Semaphore: any thread can wait in WaitForTaskSet, and each must see every finished task.
 	WakeAllSignal m_finishedTasksSignal;
 };
+
+//====================================================================================\
+// Change Log (oldest first; add new entries at the end)
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+// 2026-12-26 - cs04: A waiting thread is always woken: WakeAllSignal in place of the semaphore. A finished set is read with acquire.
+//------------------------------------------------------------------------------------/

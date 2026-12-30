@@ -42,3 +42,10 @@ namespace AiBridge {
 } // namespace AiBridge
 
 #endif
+
+//====================================================================================\
+// Change Log (oldest first; add new entries at the end)
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+// 2026-12-26 - cs03: First version: an AI copilot can fly the player's ship.
+// 2026-12-26 - cs07: A second token, for the AI that writes missions.
+//------------------------------------------------------------------------------------/

@@ -70,3 +70,10 @@ GameConfig::GameConfig(const map_string &override_)
 		map[key] = val;
 	}
 }
+
+//====================================================================================\
+// Change Log (oldest first; add new entries at the end)
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+// 2026-12-28 - cs17: Head tracking is off until the player sets it up.
+// 2026-12-29 - cs27: Autosave is on by default.
+//------------------------------------------------------------------------------------/

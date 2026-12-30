@@ -70,7 +70,8 @@ can undo a change without any error.
 2. Take the next number. Work on the branch `cs/<NN>-<slug>`.
 3. Write `csNN-<slug>.md` in this folder: a summary table (change set, work item, status, files touched, related), then why,
    the design, the tests and the history. **Name each changed file with its full path.** `verify-fork.sh` looks for it.
-4. Mark each spot in the code: `// FORK: csNN -- CustomCodeDoc/change-sets/csNN-<slug>.md`.
+4. Mark each spot in the code: `// FORK: csNN -- CustomCodeDoc/change-sets/csNN-<slug>.md`. Add a line to the change log at the end of the file:
+   [README.md](../README.md) sec. 2.
 5. Add a guard for each spot in `CustomCodeBuildScripts/verify-fork.sh`, under `check_guards`.
 6. Add the row above, a collision note in sec. 2, and a CHANGELOG entry.
 

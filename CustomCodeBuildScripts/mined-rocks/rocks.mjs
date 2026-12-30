@@ -190,3 +190,10 @@ export function surface(kind) {
 	}
 	return { w, h, color, shine, bumps, shininess: kind.shininess };
 }
+
+//====================================================================================\
+// Change Log (oldest first; add new entries at the end)
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+// 2026-12-30 - cs51: First version: the shapes and the stone surfaces of the mined rocks.
+// 2026-12-30 - cs51: Finer steps for the normals of a coarse shape.
+//------------------------------------------------------------------------------------/

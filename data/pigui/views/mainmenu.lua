@@ -200,3 +200,10 @@ local function showMainMenu()
 end -- showMainMenu
 
 ui.registerHandler('mainMenu', showMainMenu)
+
+--====================================================================================\
+-- Change Log (oldest first; add new entries at the end)
+--++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+-- 2026-12-28 - cs19: Continue takes the newest saved game.
+-- 2026-12-29 - cs27: Continue also finds a save on the way.
+--------------------------------------------------------------------------------------/

@@ -93,3 +93,9 @@ namespace Graphics {
 
 	} // namespace OGL
 } // namespace Graphics
+
+//====================================================================================\
+// Change Log (oldest first; add new entries at the end)
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+// 2026-12-25 - cs02: BindVertexBufferToVAO, which also works without GL_ARB_vertex_attrib_binding.
+//------------------------------------------------------------------------------------/

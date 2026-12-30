@@ -102,3 +102,9 @@ Event.Register('onShipDocked', function(ship) if M.has(ship) then restore(ship) 
 Event.Register('onShipUndocked', function(ship) if M.has(ship) then burden(ship) end end)
 
 return M
+
+--====================================================================================\
+-- Change Log (oldest first; add new entries at the end)
+--++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+-- 2026-12-28 - cs14: First version: a device that deceives a scan.
+--------------------------------------------------------------------------------------/

@@ -86,3 +86,9 @@ Color StarColor::FromTemperature(double kelvin)
 	const double most = std::max({ r, g, b });
 	return Color(ToScreen(r / most), ToScreen(g / most), ToScreen(b / most), 255);
 }
+
+//====================================================================================\
+// Change Log (oldest first; add new entries at the end)
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+// 2026-12-29 - cs41: First version: star colors of our own, from published physics.
+//------------------------------------------------------------------------------------/

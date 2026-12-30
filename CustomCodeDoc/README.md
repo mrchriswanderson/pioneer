@@ -73,6 +73,21 @@ the `CustomCode*` folders, `wiki/` and `business-brain/`. **What this is not:** 
 - **This repository is public.** Put nothing in `CustomCodeDoc/` that should not be read by everyone.
 - **The Mac build runs on the Mac, not in Docker.** A container runs Linux and cannot make a Mac program. The build still
   installs nothing on the Mac: it stays in `out/` and `build/`, which Git ignores.
+- **Every code file of ours, and every upstream file that we changed, ends with a change log** (the operator, 2026-12-30). It stands at the
+  end, so it is easy to leave aside in a merge. `verify-fork.sh` fails without it.
+  - The form, with `--` in Lua and `#` in scripts and YAML. The rule lines are 87 characters:
+
+    ```text
+    //====================================================================================\
+    // Change Log (oldest first; add new entries at the end)
+    //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+    // 2026-12-30 - cs58: A beam saves how it moves.
+    //------------------------------------------------------------------------------------/
+    ```
+  - One line for each change: the date, the change set (or the backlog item, such as `B-096`), and what changed in this file. A file with a
+    `Version:` in its header has the version in place of the change set.
+  - In an upstream file it holds only our changes, and the `FORK: csNN` marks stay.
+  - Not in JSON, Markdown, generated files and shaders. The rule line ends in a backslash, which not every graphics driver accepts in a shader.
 - Upstream's `.gitignore` ignores `lib/`, `bin/`, `build/`, `Makefile`, `compile` and `*.sgm` anywhere. A file of ours with such
   a name would silently not be committed.
 
@@ -107,6 +122,7 @@ steps marked **(operator)** in [upstream-merge-and-review.md](upstream-merge-and
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | Sec. 2: a change log at the end of every code file of ours and every upstream file that we changed (the operator). |
 | 2026-12-30 | The draft for stray clouds and living far from home joins the index. |
 | 2026-12-30 | The list of Pioneer's 293 open issues joins the index. |
 | 2026-12-30 | The draft for pictures and screen control by the AI joins the index. |

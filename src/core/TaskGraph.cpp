@@ -459,3 +459,9 @@ void TaskGraph::WakeForFinishedTasks()
 	// FORK: cs04 -- CustomCodeDoc/change-sets/cs04-task-graph-waiting.md
 	m_finishedTasksSignal.NotifyAll();
 }
+
+//====================================================================================\
+// Change Log (oldest first; add new entries at the end)
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+// 2026-12-26 - cs04: A waiting thread is always woken: WakeAllSignal in place of the semaphore.
+//------------------------------------------------------------------------------------/

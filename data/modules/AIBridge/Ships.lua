@@ -243,3 +243,10 @@ function Ships.onSale(station, a, array)
 end
 
 return Ships
+
+--====================================================================================\
+-- Change Log (oldest first; add new entries at the end)
+--++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+-- 2026-12-29 - cs45: First version: the AI trades the ship for another one.
+-- 2026-12-29 - cs45: Shorter words about crew and cargo.
+--------------------------------------------------------------------------------------/

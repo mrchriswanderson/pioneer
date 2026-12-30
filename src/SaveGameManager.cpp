@@ -188,3 +188,9 @@ std::vector<FileSystem::FileInfo> SaveGameManager::ListSaves()
 	}
 	return saves;
 }
+
+//====================================================================================\
+// Change Log (oldest first; add new entries at the end)
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+// 2026-12-26 - cs03: A practice game cannot replace a save of the player.
+//------------------------------------------------------------------------------------/

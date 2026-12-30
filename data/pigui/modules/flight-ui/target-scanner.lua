@@ -201,3 +201,9 @@ gameView.registerHudModule('hyperspacecloud-scanner', {
 		displayCloudScanner(min, max)
 	end
 })
+
+--====================================================================================\
+-- Change Log (oldest first; add new entries at the end)
+--++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+-- 2026-12-28 - cs14: Shows what the scan reports, which a mask can make false.
+--------------------------------------------------------------------------------------/

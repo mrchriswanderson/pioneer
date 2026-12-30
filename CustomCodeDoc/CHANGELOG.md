@@ -20,6 +20,16 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-30 -- A change log at the end of our code files
+
+**Work item:** none
+**Status:** `AWAITING REVIEW`
+
+- Asked by the operator: our style guide wants the changes at the end of each file. 114 files have it now: our own, and Pioneer's that we changed, with
+  only our changes in it. The lines come from the Git history. Comments only, no code.
+- 38 more files wait, because open pull requests change them. `LOG_LATER` in `verify-fork.sh` names them.
+- `verify-fork.sh` fails when another file has no change log. The rule is in [README.md](README.md) sec. 2.
+
 ## 2026-12-30 -- Rocks with real weight, and a gentle catch
 
 **Work item:** B-217

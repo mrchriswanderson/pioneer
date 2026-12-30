@@ -376,3 +376,13 @@ void Beam::Add(Body *parent, const ProjectileData &prData, const vector3d &pos, 
 	Beam *p = new Beam(parent, prData, pos, baseVel, dir);
 	Pi::game->GetSpace()->AddBody(p);
 }
+
+//====================================================================================\
+// Change Log (oldest first; add new entries at the end)
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+// 2026-12-26 - cs09: No crash when a beam laser outlives the ship that fired it.
+// 2026-12-30 - cs51: What a mining laser shoots loose looks like a rock.
+// 2026-12-30 - cs52: One shot can give several rocks with a real weight.
+// 2026-12-30 - cs52: A rock can hold something of value.
+// 2026-12-30 - cs58: A beam saves how it moves.
+//------------------------------------------------------------------------------------/

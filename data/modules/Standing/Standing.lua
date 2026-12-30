@@ -326,3 +326,14 @@ Event.Register('onGameEnd', function() S = fresh() end)
 Serializer:Register('Standing', function() clean() return S end, function(data) loaded = next(data) and data or nil end) -- a save from before this script gives an empty table
 
 return M
+
+--====================================================================================\
+-- Change Log (oldest first; add new entries at the end)
+--++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+-- 2026-12-28 - cs15: First version: what each group thinks of the player.
+-- 2026-12-28 - cs18: What deals change: helping, breaking a deal, and passing freely.
+-- 2026-12-28 - cs19: A game saved before this script existed loads.
+-- 2026-12-28 - B-106: A game saved before this script existed loads.
+-- 2026-12-28 - cs20: An errand for a band counts, and so does a dropped one.
+-- 2026-12-29 - cs47: Ships that are gone are taken off the lists, and are not saved.
+--------------------------------------------------------------------------------------/

@@ -21,3 +21,9 @@ namespace StarColor {
 } // namespace StarColor
 
 #endif /* _STARCOLOR_H */
+
+//====================================================================================\
+// Change Log (oldest first; add new entries at the end)
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+// 2026-12-29 - cs41: First version: star colors of our own, from published physics.
+//------------------------------------------------------------------------------------/

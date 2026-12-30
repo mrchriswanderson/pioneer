@@ -117,3 +117,9 @@ body = [text(40, 68, 'How large should a piece be?', 44, WHITE, BOLD), text(40, 
 	image(draw(small, skins.rubbish, turned(31), Math.round(FIT*M*.36*1.5), FIT), 960-FIT*M*.18, floor-.4*M-FIT*M*.18, FIT*M*.36)];
 [[110, 'Person', '1.8 m'], [190+1.25*M, 'Box', '2.5 m'], [700, 'A. Like the box', '2.5 m, easy to see'], [955, 'B. Real size', '0.9 m, solid rock']].forEach(([x, a, b]) => body.push(text(x, floor+50, a, 27, WHITE, MID+' '+BOLD), text(x, floor+82, b, 22, '#b9bec8', MID)));
 page('4-size', 640, body, folder);
+
+//====================================================================================\
+// Change Log (oldest first; add new entries at the end)
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+// 2026-12-30 - cs51: First version: pictures of the mined rocks.
+//------------------------------------------------------------------------------------/

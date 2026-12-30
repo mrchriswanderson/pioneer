@@ -409,3 +409,10 @@ const struct EnumTable ENUM_TABLES_PUBLIC[] = {
 	{ "ShipControllerFlightControlState", ENUM_ShipControllerFlightControlState },
 	{ 0, 0 },
 };
+
+//====================================================================================\
+// Change Log (oldest first; add new entries at the end)
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+// 2026-12-29 - cs32: The command that shoots at the ground of an asteroid.
+// 2026-12-30 - cs52: The name of the command that catches a rock.
+//------------------------------------------------------------------------------------/

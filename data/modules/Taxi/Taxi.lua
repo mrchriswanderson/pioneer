@@ -525,3 +525,9 @@ Event.Register("onReputationChanged", onReputationChanged)
 Mission.RegisterType('Taxi',l.TAXI, buildMissionDescription)
 
 Serializer:Register("Taxi", serialize, unserialize)
+
+--====================================================================================\
+-- Change Log (oldest first; add new entries at the end)
+--++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+-- 2026-12-29 - cs29: The mission ends when the ship is lost and the player is in the escape pod.
+--------------------------------------------------------------------------------------/

@@ -11,3 +11,9 @@ namespace Log {
 	// Returns false when there was no log or it could not be renamed. The game can go on in both cases.
 	bool KeepPreviousLog(const std::string &filename, const std::string &previous);
 } // namespace Log
+
+//====================================================================================\
+// Change Log (oldest first; add new entries at the end)
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+// 2026-12-28 - cs21: First version: the log of the game before is kept.
+//------------------------------------------------------------------------------------/

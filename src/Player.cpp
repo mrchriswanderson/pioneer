@@ -423,3 +423,10 @@ void Player::DoFixspeedTakeoff(SpaceStation *from)
 		SetVelocity(tangent + radial);
 	}
 }
+
+//====================================================================================\
+// Change Log (oldest first; add new entries at the end)
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+// 2026-12-29 - cs29: The player can fly on in the escape pod.
+// 2026-12-29 - cs29: The camera shows the pod from near.
+//------------------------------------------------------------------------------------/

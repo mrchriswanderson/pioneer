@@ -44,3 +44,9 @@ Event.Register('onGameStart', function() savedAt = nil end)
 ui.registerModule('game', { id = 'timed-save', showInHyperspace = true, draw = update })
 
 return M
+
+--====================================================================================\
+-- Change Log (oldest first; add new entries at the end)
+--++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+-- 2026-12-29 - cs27: First version: saves every 5 minutes in flight.
+--------------------------------------------------------------------------------------/

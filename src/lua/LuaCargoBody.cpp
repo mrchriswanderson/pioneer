@@ -92,3 +92,10 @@ void LuaObject<CargoBody>::RegisterClass()
 	LuaObjectBase::CreateClass(s_type, l_parent, l_methods, 0, 0);
 	LuaObjectBase::RegisterPromotion(l_parent, s_type, LuaObject<CargoBody>::DynamicCastPromotionTest);
 }
+
+//====================================================================================\
+// Change Log (oldest first; add new entries at the end)
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+// 2026-12-30 - cs52: Scripts can ask for the tons, the kind and the size of loose cargo.
+// 2026-12-30 - cs52: Scripts can ask whether a rock is only dust after one shot.
+//------------------------------------------------------------------------------------/

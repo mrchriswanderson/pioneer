@@ -365,3 +365,9 @@ function FlightLogEntry.Station:GetDataPairs( earliest_first )
 end
 
 return FlightLogEntry
+
+--====================================================================================\
+-- Change Log (oldest first; add new entries at the end)
+--++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+-- 2026-12-28 - cs19: A note keeps its author, the player or the AI.
+--------------------------------------------------------------------------------------/

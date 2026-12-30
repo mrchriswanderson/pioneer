@@ -422,3 +422,9 @@ void CommandList::ExecuteBlitRenderTargetCmd(const BlitRenderTargetCmd &cmd)
 	CHECKERRORS();
 
 }
+
+//====================================================================================\
+// Change Log (oldest first; add new entries at the end)
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+// 2026-12-25 - cs02: Vertex buffers are attached with BindVertexBufferToVAO, which works on OpenGL 4.1.
+//------------------------------------------------------------------------------------/

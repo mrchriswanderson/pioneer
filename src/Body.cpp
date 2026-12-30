@@ -366,3 +366,10 @@ void Body::SetLabel(const std::string &label)
 	m_label = label;
 	Properties().Set("label", label);
 }
+
+//====================================================================================\
+// Change Log (oldest first; add new entries at the end)
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+// 2026-12-28 - cs21: Only the player's changes of frame are logged.
+// 2026-12-30 - cs58: A game saved while a beam laser fires opens again.
+//------------------------------------------------------------------------------------/

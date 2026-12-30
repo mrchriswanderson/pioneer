@@ -312,3 +312,9 @@ void ShipViewController::MouseWheel(bool up)
 	else
 		cam->ZoomEvent(-ZOOM_SPEED * WHEEL_SENSITIVITY);
 }
+
+//====================================================================================\
+// Change Log (oldest first; add new entries at the end)
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+// 2026-12-28 - cs17: Head tracking is off until the player sets it up.
+//------------------------------------------------------------------------------------/

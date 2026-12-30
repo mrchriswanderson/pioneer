@@ -49,3 +49,9 @@ function Player:SpawnMiningContainer(body, tons)
 	if goods == Commodities.rubbish then return goods, inside(tons, m) end
 	return goods
 end
+
+--====================================================================================\
+-- Change Log (oldest first; add new entries at the end)
+--++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+-- 2026-12-30 - cs52: Rubbish can hold something of value.
+--------------------------------------------------------------------------------------/

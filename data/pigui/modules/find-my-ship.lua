@@ -106,3 +106,11 @@ function FindMyShip.mark(center, radius)
 end
 
 return FindMyShip
+
+--====================================================================================\
+-- Change Log (oldest first; add new entries at the end)
+--++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+-- 2026-12-29 - cs38: First version: a button and a key that find the ship on the system map.
+-- 2026-12-29 - cs38: The button and the key work on the galaxy map too.
+-- 2026-12-29 - cs42: The button on the bar at the top, which opens the map with the ship in the middle.
+--------------------------------------------------------------------------------------/

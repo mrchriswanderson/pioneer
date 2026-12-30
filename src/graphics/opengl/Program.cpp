@@ -345,3 +345,9 @@ namespace Graphics {
 	} // namespace OGL
 
 } // namespace Graphics
+
+//====================================================================================\
+// Change Log (oldest first; add new entries at the end)
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+// 2026-12-25 - cs02: GLSL 150 on a Mac, and shaders write the depth where the driver has no clip control.
+//------------------------------------------------------------------------------------/
