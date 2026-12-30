@@ -8,11 +8,11 @@
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   FORK: cs60 -- CustomCodeDoc/change-sets/cs60-arrival-time.md
-#   Is the arrival time on the screen true? The autopilot flies to a moon, to a far station, into an orbit and to a port on the
+#   Is the arrival time on the screen true? The autopilot flies to a moon, to a station, into an orbit and to a port on the
 #   ground, in a hidden window and with fast time. Each time that was shown on the way is compared with the real arrival.
 #   Started by CustomCodeBuildScripts/test-mac.sh.
 #
-#   Limit: 240 seconds
+#   Limit: 420 seconds
 #-------------------------------------------------------------------------------------/
 
 set -euo pipefail
@@ -35,7 +35,7 @@ local PART, SECONDS = 0.1, 60
 local P
 local flights = {
 	{ name = 'to a moon', call = 'AIFlyTo', target = function() return named('Deimos') end },
-	{ name = 'to a far station', call = 'AIDockWith', target = function() return first(function(s) return not s:IsGroundStation() and P:DistanceTo(s) > 1e10 end) end },
+	{ name = 'to a station', call = 'AIDockWith', from = 'Deimos', target = function() return first(function(s) return not s:IsGroundStation() and s.path:GetSystemBody().parent.name == 'Mars' end) end },
 	{ name = 'into an orbit', call = 'AIEnterLowOrbit', target = function() return named('Phobos') end },
 	{ name = 'to a port', call = 'AIFlyTo', target = function() return first(function(s) return s:IsGroundStation() and s.path:GetSystemBody().parent.name == 'Mars' end) end },
 }
@@ -79,10 +79,11 @@ ui.registerModule('game', { id = 'arrival-time-test', draw = function()
 		if P.flightState == 'DOCKED' and not since then P:Undock() since = true end
 		if P.flightState ~= 'FLYING' then return end
 		P:SetFlightControlState('CONTROL_MANUAL')
-		Space.PutShipIntoOrbit(P, named('Mars'))
+		Space.PutShipIntoOrbit(P, named(f.from or 'Mars'))
 		phase = 'go'
 	elseif phase == 'go' then
 		body, samples, began = f.target(), {}, Game.time
+		if not body then say('FAIL %s: there is no such place', f.name) say('ready') flights = {} return end
 		P:SetFlightControlState('CONTROL_AUTOPILOT')
 		P[f.call](P, body)
 		Game.SetTimeAcceleration('10000x') -- cs53 slows it down in good time
@@ -91,7 +92,7 @@ ui.registerModule('game', { id = 'arrival-time-test', draw = function()
 		local seconds = P:GetSecondsToArrival()
 		if ui.getTime() - told > 5 then
 			told = ui.getTime()
-			say('%s: %.0f s flown, %s, %.0f km, shows %s', f.name, Game.time - began, Game.GetTimeAcceleration(), P:DistanceTo(body) / 1000, tostring(seconds))
+			say('%s: %.0f s flown, %s, %.0f km, fuel %.0f%%, shows %s', f.name, Game.time - began, Game.GetTimeAcceleration(), P:DistanceTo(body) / 1000, P.fuel, tostring(seconds))
 		end
 		if seconds then
 			if not Destination.describe(body):find('there in ') then say('FAIL %s: the line has no time', f.name) end

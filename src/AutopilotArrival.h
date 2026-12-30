@@ -47,6 +47,7 @@ namespace AutopilotArrival {
 	// How long the autopilot really needs, for the screen. It aims at 0.9 times the highest speed at which it could still stop
 	// (calc_ivel in Propulsion.cpp), so it brakes with 0.9 * 0.9 of what the ship can do.
 	static constexpr double BRAKING_PART = 0.81;
+	static constexpr double HARDLY_ANY_FUEL = 0.1;
 	// 'thrust' and 'braking' are in m/s2, 'closing' is the speed towards the goal, 'endSpeed' the speed it arrives with, 'topSpeed'
 	// where it stops speeding up to save fuel. 'turnTime' is lost once, when it turns around to brake
 	inline double SecondsToArrive(double distance, double closing, double thrust, double braking, double endSpeed, double topSpeed, double turnTime)
@@ -55,6 +56,7 @@ namespace AutopilotArrival {
 		if (thrust <= 0.0 || brake <= 0.0) return NAN;
 		const double peak = sqrt(std::max(0.0, (2.0 * distance + closing * closing / thrust + endSpeed * endSpeed / brake) / (1.0 / thrust + 1.0 / brake)));
 		if (closing > 0.0 && closing >= peak) return 2.0 * distance / (closing + endSpeed); // it brakes already
+		if (topSpeed < HARDLY_ANY_FUEL * peak && closing < HARDLY_ANY_FUEL * peak) return NAN; // it only drifts, and no number would be right
 		if (topSpeed >= peak || topSpeed <= std::max(closing, endSpeed)) {
 			if (topSpeed >= peak) return (peak - closing) / thrust + (peak - endSpeed) / brake + turnTime;
 			topSpeed = std::max(closing, endSpeed); // no fuel to speed up: it coasts

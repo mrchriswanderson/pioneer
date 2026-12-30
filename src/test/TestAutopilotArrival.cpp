@@ -106,6 +106,7 @@ TEST_CASE("Autopilot arrival: the time on the screen")
 		CHECK(SecondsToArrive(1e7, 0, 20, 20, 0, 5000, 0) == doctest::Approx(fly(1e7, 0, 20, 20, 5000)).epsilon(0.01));
 		CHECK(SecondsToArrive(1e7, 5000, 20, 20, 0, 3000, 0) == doctest::Approx(fly(1e7, 5000, 20, 20, 5000)).epsilon(0.01));
 		CHECK(std::isnan(SecondsToArrive(1e7, 0, 20, 20, 0, 0, 0)));
+		CHECK(std::isnan(SecondsToArrive(4e6, 5, 20, 20, 0, 20, 0))); // hardly any fuel: it drifts
 	}
 	SUBCASE("it always takes longer than the shortest possible time, and a turn takes time")
 	{

@@ -1095,10 +1095,12 @@ double AICmdFlyTo::GetSecondsToArrival() const
 	const vector3d shipfall = -m_dBody->GetPosition().Normalized() * GetGravityAtPos(here, m_dBody->GetPosition());
 	const vector3d targfall = GetTargetFall(here, m_target ? m_target->GetFrame() : m_targframeId, m_dBody->GetPosition() + way);
 	const double thrust = m_prop->GetAccelFwd();
+	// on a short way it does not turn around, and brakes with the weaker thrusters at the front
+	const bool turns = m_state > 0 || (m_state < 0 && way.Length() > 10000000.0);
 	// it stops speeding up at 0.9 times the speed for which it still has fuel, and that gets less on the way
 	const double topSpeed = 0.9 * (m_prop->GetSpeedReachedWithFuel() + std::max(closing, 0.0)) / 1.9;
 	return AutopilotArrival::SecondsToArrive(std::max(way.Length() - (m_target ? m_dist : 0.0), 0.0), closing, thrust,
-		AutopilotArrival::BrakingAccel(thrust, dir, shipfall, targfall), m_endvel, topSpeed, m_prop->GetTurnTime(M_PI));
+		AutopilotArrival::BrakingAccel(turns ? thrust : m_prop->GetAccelRev(), dir, shipfall, targfall), m_endvel, topSpeed, turns ? m_prop->GetTurnTime(M_PI) : 0.0);
 }
 
 // Specified pos, endvel should be > 0
