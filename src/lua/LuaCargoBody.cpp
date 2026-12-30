@@ -59,6 +59,19 @@ static int l_cargobody_get_diameter(lua_State *l)
 	return 1;
 }
 
+/*
+ * Method: TurnsToDust
+ *
+ * True for a rock that one good shot destroys. A heavier one breaks into smaller rocks first
+ *
+ * > dust = cargobody:TurnsToDust()
+ */
+static int l_cargobody_turns_to_dust(lua_State *l)
+{
+	lua_pushboolean(l, LuaObject<CargoBody>::CheckFromLua(1)->TurnsToDust());
+	return 1;
+}
+
 template <>
 const char *LuaObject<CargoBody>::s_type = "CargoBody";
 
@@ -72,6 +85,7 @@ void LuaObject<CargoBody>::RegisterClass()
 		{ "GetCargoType", l_cargobody_get_cargo_type },
 		{ "IsRock", l_cargobody_is_rock },
 		{ "GetDiameter", l_cargobody_get_diameter },
+		{ "TurnsToDust", l_cargobody_turns_to_dust },
 		{ 0, 0 }
 	};
 

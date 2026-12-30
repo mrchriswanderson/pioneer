@@ -39,19 +39,22 @@ A rock of 1 to 12 t (up to 28 t with the big cannon) that is as wide as it is he
 | **Metal alloys** | $75 | About one in 20 |
 | **Metal ore** | $43 | Most of them, in good ground |
 | **Carbon ore** | $21 | In poor ground |
-| **Rubbish** | You pay to get rid of it | The ship leaves it behind |
+| **Rubbish** | You pay to get rid of it | The ship shoots it into dust. Rarely, something of value was inside |
 
 ## 4. How to do it
 
 1. A standing order for an attack: your cannon is slow, so `escape` or `jump`.
 2. `pioneer_fly` with `mine` and the asteroid. With `tons` it stops earlier. Speed up time for the flight there. While it mines, time goes at 1x.
 3. `pioneer_wait` with a long time. `mined` in the program shows the goods in tons, the shots, and the rocks that were missed or broken.
+   After the good rocks the ship shoots the rubbish, so that the place stays clean. `clean: false` skips that and saves time.
    With `keep` you choose the kinds, such as `precious_metals, metal_alloys`, and with `max_tons` what must be broken first.
 4. It stops by itself when the hold is full, at 25% fuel, when somebody shoots near the ship, or when the player takes the controls. The ship then hovers above the ground.
 5. Fly to a station that buys it. **The ore belongs to the player,** so the game asks before you sell it, except in full autonomy.
 
 **One rock at a time.** `pioneer_radar` with kind `cargo` lists what floats around: handle, kind, tons, size, speed and distance. `pioneer_fly` with `catch` flies gently into the one you choose, and `break` shoots a big one
-into 2 to 4 smaller ones. The scoop takes only what touches the ship below 20 m/s. **Faster, it is a crash,** and a rock of 7 t at 80 m/s costs a small ship 2.5% of its hull. So never steer into rocks by other ways.
+into 2 to 4 smaller ones, and rubbish up to 5 t into dust. The scoop takes only what touches the ship below 20 m/s. **Faster, it is a crash,** and a rock of 7 t at 80 m/s costs a small ship 2.5% of its hull. So never steer into rocks by other ways.
+
+**Rubbish can hold a surprise.** One small piece in 100 is precious metals inside, and one big piece in 10 (5 t or more) holds 1 or 2 t of what the ground gives. You see it only after the shot, and an event tells you.
 
 **A small hold is soon full.** With 16 t it is worth more to be choosy: leave carbon ore, and first catch gold and alloys.
 

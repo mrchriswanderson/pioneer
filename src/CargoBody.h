@@ -27,6 +27,13 @@ public:
 	bool IsRock() const;
 	double GetTons() const; // the real weight, which SetMass gets in kg
 	double GetDiameter() const; // meters
+	static constexpr int DUST_TONS = 5; // rubbish up to so many tons turns into dust when it is shot. Heavier, it breaks into smaller rocks first
+	bool IsRubbish() const;				// a rock that nobody buys
+	bool TurnsToDust() const;			// one good shot, and it is gone
+	// Something of value inside a rubbish rock. Chosen once, and saved, so that loading a game gives no second try. No script can see it
+	void Hide(const LuaRef &cargo, int tons) { m_hidden = cargo, m_hiddenTons = tons; }
+	const LuaRef &GetHidden() const { return m_hidden; }
+	int GetHiddenTons() const { return m_hiddenTons; }
 	void SetLabel(const std::string &label) override;
 	void Render(Graphics::Renderer *r, const Camera *camera, const vector3d &viewCoords, const matrix4x4d &viewTransform) override;
 	void TimeStepUpdate(const float timeStep) override;
@@ -45,6 +52,8 @@ private:
 	float m_hitpoints;
 	float m_selfdestructTimer;
 	uint8_t m_quantity; // how many instaces of the cargo does this contain
+	LuaRef m_hidden;	  // FORK: cs52
+	int m_hiddenTons = 0; // FORK: cs52
 	float m_breakDamage = 0.0f; // FORK: cs52. Above 0, this rock breaks in the next step
 };
 

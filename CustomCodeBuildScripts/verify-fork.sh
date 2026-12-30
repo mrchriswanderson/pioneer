@@ -235,6 +235,9 @@ check_guards() {
   g "cs52 a fast piece is not caught" 1 'pull.Length() <= CargoBody::CATCH_SPEED' src/Ship.cpp
   g "cs52 loose cargo has its real weight" 1 'void CargoBody::ApplyTons' src/CargoBody.cpp
   g "cs52 the catch is gentle" 1 'new AICmdCatch(' src/Ship-AI.cpp
+  g "cs52 small rubbish turns into dust" 1 'bool CargoBody::TurnsToDust' src/CargoBody.cpp
+  g "cs52 the ship looks before it shoots at a rock" 1 'static bool LineIsFree' src/ShipAICmdMine.cpp
+  g "cs52 rubbish can hold something" 1 'local function inside' data/modules/Mining.lua
   g "cs52 rocks on the radar have a size" 1 'local function getSizeFor' data/pigui/modules/radar.lua
   g "cs52 rocks in space have a label with tons" 1 'Rocks.label(mainBody)' data/pigui/views/game.lua
   g "cs38 the key has a name" 1 '"BIND_MAP_FIND_MY_SHIP"' data/lang/input-core/en.json

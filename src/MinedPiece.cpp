@@ -10,6 +10,7 @@
 #include "MathUtil.h"
 #include "Pi.h"
 #include "Space.h"
+#include "lua/LuaEvent.h"
 #include "lua/LuaTable.h"
 
 static constexpr int SHAPES = 5;				  // the files data/models/misc/mined_rocks/mined_<kind>_1 to _5
@@ -98,10 +99,12 @@ static void Fly(CargoBody *piece, FrameId frame, const vector3d &pos, const vect
 	Pi::game->GetSpace()->AddBody(piece);
 }
 
-void MinedPiece::Launch(const LuaRef &commodity, const Piece &piece, FrameId frame, const vector3d &pos)
+void MinedPiece::Launch(const LuaRef &commodity, const LuaRef &hidden, int hiddenTons, const Piece &piece, FrameId frame, const vector3d &pos)
 {
 	// Precious metals come in small rocks only, so that a shot does not become worth many times more
 	CargoBody *rock = Make(commodity, KindOf(commodity) == "precious_metals" ? 1 : piece.tons);
+	// the chances are in data/modules/Mining.lua. Never more than the rock itself has
+	if (hiddenTons > 0 && !hidden.IsNil() && rock->IsRubbish()) rock->Hide(hidden, std::min(hiddenTons, int(rock->GetCargoQuantity())));
 	const vector3d up = pos.Normalized();
 	const vector3d side = up.Cross(std::abs(up.y) < 0.9 ? vector3d(0, 1, 0) : vector3d(1, 0, 0)).Normalized();
 	const vector3d away = side * cos(piece.sideways) + up.Cross(side) * sin(piece.sideways);
@@ -113,10 +116,14 @@ void MinedPiece::Launch(const LuaRef &commodity, const Piece &piece, FrameId fra
 void MinedPiece::Break(const CargoBody *rock, double damage)
 {
 	const int tons = rock->GetCargoQuantity();
-	const int count = std::min(tons, int(Pi::rng.Int32(2, 4)));
-	std::vector<int> parts(count, 1);
-	for (int left = tons - count; left > 0; left--)
-		parts[Pi::rng.Int32(0, count - 1)]++;
+	const int hidden = rock->GetHiddenTons(); // the last part, when there is one
+	const int others = rock->TurnsToDust() ? 0 : std::min(tons - hidden, int(Pi::rng.Int32(2, 4)) - (hidden > 0 ? 1 : 0));
+	std::vector<int> parts(others, 1);
+	for (int left = tons - hidden - others; left > 0 && others > 0; left--)
+		parts[Pi::rng.Int32(0, others - 1)]++;
+	if (hidden > 0) parts.push_back(hidden);
+	const int count = int(parts.size());
+	if (count == 0) return;
 
 	const double energy = damage * SHOT_SECONDS * 1000.0 * SHARE_THROWN / count;
 	const vector3d axis = MathUtil::RandomPointOnSphere(1.0);
@@ -130,8 +137,10 @@ void MinedPiece::Break(const CargoBody *rock, double damage)
 		drift += speeds[i] * (double(parts[i]) / tons);
 	}
 	for (int i = 0; i < count; i++) {
-		CargoBody *part = Make(rock->GetCargoType(), parts[i]);
+		const bool found = i >= others;
+		CargoBody *part = Make(found ? rock->GetHidden() : rock->GetCargoType(), parts[i]);
 		const vector3d vel = speeds[i] - drift;
 		Fly(part, rock->GetFrame(), rock->GetPosition() + dirs[i] * (rock->GetPhysRadius() + part->GetPhysRadius()), rock->GetVelocity() + vel, vel.Length());
+		if (found) LuaEvent::Queue("onFoundInRubbish", part);
 	}
 }

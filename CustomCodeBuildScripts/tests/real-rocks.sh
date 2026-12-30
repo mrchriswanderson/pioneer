@@ -3,7 +3,7 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/tests/real-rocks.sh
-# Version: 1.0.0
+# Version: 1.1.0
 # Changed: 2026-12-30 06:40:00 AM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
@@ -25,7 +25,7 @@ MODULES="$HOME/Library/Application Support/Pioneer/data/modules"
 ERRORS='^(Error|Fatal|BOX)|[.]lua:[0-9]+: |REALTEST FAIL'
 mkdir -p "$MODULES"
 cat > "$MODULES/RealRocksSetup.lua" <<LUA
-return { cannon = ${ROCKS_CANNON:-5}, tons = ${ROCKS_TONS:-12} }
+return { cannon = ${ROCKS_CANNON:-5}, tons = ${ROCKS_TONS:-12}, clean = ${ROCKS_CLEAN:-true} }
 LUA
 cat > "$MODULES/RealRocksTest.lua" <<'LUA'
 local Equipment, Event, Game, Space, Timer = require 'Equipment', require 'Event', require 'Game', require 'Space', require 'Timer'
@@ -85,7 +85,7 @@ Event.Register('onGameStart', function()
 		if why then return say('FAIL %s', why) end
 		Space.PutShipIntoOrbit(P, moon)
 		P:SetFlightControlState('CONTROL_AUTOPILOT')
-		p = { target = moon, tons = SETUP.tons }
+		p = { target = moon, tons = SETUP.tons, clean = SETUP.clean }
 		Mining.start(p)
 	end)
 end)
@@ -93,7 +93,7 @@ Event.Register('onAICompleted', function(ship, err) if p and ship:IsPlayer() the
 Event.Register('onShipScoopCargo', function(ship, success, goods, t) if p and ship:IsPlayer() then say('%s %d t of %s', success and 'caught' or 'refused', t, goods.name); Mining.scooped(p, success, goods, t) end end)
 Event.Register('onPlayerCatchTooFast', function(piece, speed) say('too fast: %s at %.1f m/s', piece.label, speed) end)
 
-local steps, step = 0, nil
+local steps, step, last, cleaning = 0, nil, nil, 0
 ui.registerModule('game', { id = 'real-rocks-test', draw = function()
 	if not p then return end
 	if p.mined.shots > 0 then began = began or Game.time; look() end
@@ -102,6 +102,8 @@ ui.registerModule('game', { id = 'real-rocks-test', draw = function()
 		say('%.0f s: %.0f m to %d t of %s, %.1f m/s, %s', Game.time - began, Game.player:DistanceTo(p.piece), p.piece:GetTons(), p.piece.label, p.piece:GetVelocityRelTo(Game.player):length(), tostring(Game.player:GetCurrentAICommand()))
 	end
 	if p.step ~= step then step = p.step; say('%.0f s: %s', Game.time - (began or Game.time), tostring(step)) end
+	if p.step == 'cleaning' then cleaning = cleaning + Game.time - (last or Game.time) end
+	last = Game.time
 	local state, reason = Mining.update(p)
 	if not state then return end
 	local P, m = Game.player, p.mined
@@ -110,6 +112,8 @@ ui.registerModule('game', { id = 'real-rocks-test', draw = function()
 	for name, n in pairs(m.goods) do say('goods: %s %d t', name, n) end
 	say('%s: %s. %d shots, %d t, %d missed, %d broken, %d left behind', state, reason, m.shots, m.tons, m.missed, m.broken, m.rubbish_left)
 	say('%d rocks of %.1f t, the heaviest %d t, up to %d at once. %.0f s since the first shot. Fuel %.1f%%, hull %.3f%%', count, tons / count, heaviest, most, Game.time - began, P.fuel, P:GetHullPercent())
+	say('cleaned %d t in %.0f s, %d finds', m.cleaned_t, cleaning, m.found or 0)
+	if not SETUP.clean and cleaning > 0 then say('FAIL it cleaned') end
 	if state ~= 'reached' or m.tons ~= free then say('FAIL %d t in the hold', free) end
 	if most < 2 then say('FAIL never more than one rock') end
 	if P:GetHullPercent() < 99 then say('FAIL the hull') end
@@ -146,4 +150,5 @@ echo "The rocks have the size and the speed that fit their weight, and the ship 
 # Change Log (oldest first; add new entries at the end)
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # 2026-12-30 - 1.0.0: First version, for cs52.
+# 2026-12-30 - 1.1.0: The time for the rubbish, and ROCKS_CLEAN=false (B-254).
 #-------------------------------------------------------------------------------------/

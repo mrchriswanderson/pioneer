@@ -18,6 +18,9 @@ local REACH = 10e3       -- metres: a piece farther away is not worth the fuel
 local PATIENCE_S = 120   -- after so many seconds of game time a piece is given up
 local LONE_S = 900       -- the same for one piece that the AI has chosen, which can be far away
 local DRY_SHOTS = 6      -- so many shots without a piece in a row, and something is wrong
+local CLEAN_REACH = 2e3  -- cs52: metres. Rubbish farther away stays, because the flight there costs more time than it is worth
+local CLEAN_S = 45       -- so many seconds for one piece of rubbish
+local LAST_CLEAN_S = 180 -- and so many for all that is left when the hold is full
 local LAW = 60e3         -- metres to a station: weapons are a crime within 50 km
 Mining.STOP_FUEL = 25    -- percent. AICmdFlyTo keeps a quarter back too
 
@@ -59,7 +62,7 @@ function Mining.kinds(text)
 end
 
 function Mining.start(p)
-	p.mined = p.mined or { tons = 0, goods = {}, shots = 0, missed = 0, broken = 0, rubbish_left = 0 }
+	p.mined = p.mined or { tons = 0, goods = {}, shots = 0, missed = 0, broken = 0, rubbish_left = 0, cleaned_t = 0 }
 	p.left, p.dry, p.piece = {}, 0, nil
 	Game.player:AIShootGround(p.target)
 end
@@ -89,27 +92,38 @@ end
 -- cs52: the heaviest piece that is caught whole
 local function limit(p) return math.min(hold():GetFreeSpace(), p.max_tons or math.huge) end
 
--- The nearest piece that is worth catching. One that must be broken first counts as farther away than all that fit
+-- The nearest piece that is worth catching. One that must be broken first counts as farther away than all that fit.
+-- When there is none: the nearest rubbish, to clean it up (Chris). The second value says that it is rubbish. p.clean == false leaves it
 local function choose(p)
 	local P, best, distance = Game.player, nil, 2 * REACH
+	local rubbish, near
 	for _, c in ipairs(Space.GetBodiesNear(P, REACH, 'CargoBody')) do
 		if c:exists() and not p.left[c] then
 			local d = P:DistanceTo(c)
-			if not wanted(p, c) then
+			if p.clean ~= false and c:IsRock() and Rocks.isRubbish(c) and not wanted(p, c) and d < CLEAN_REACH then
+				if not near or d < near then rubbish, near = c, d end
+			elseif not wanted(p, c) then
 				p.left[c] = true
 				p.mined.rubbish_left = p.mined.rubbish_left + 1
-			else
+			elseif not p.ended then
 				if c:GetTons() > limit(p) then d = d + REACH end
 				if d < distance then best, distance = c, d end
 			end
 		end
 	end
-	return best
+	return best or rubbish, not best and rubbish ~= nil
 end
 
 -- cs52: catches a piece, or breaks it when it is too big for the hold or for the AI's limit
-local function take(p, piece)
+local function take(p, piece, rubbish)
 	local P, tons = Game.player, piece:GetTons()
+	if rubbish then
+		p.dry, p.piece, p.step, p.caught, p.done, p.until_s = 0, piece, 'cleaning', nil, nil, Game.time + CLEAN_S
+		p.dust_t = piece:TurnsToDust() and tons or 0
+		P:SetFlightControlState('CONTROL_AUTOPILOT')
+		P:AIBreak(piece)
+		return true
+	end
 	local break_it = tons > limit(p) and tons > 1
 	if break_it and not piece:IsRock() then return false end -- a box does not break
 	p.dry, p.piece, p.step, p.caught, p.done, p.until_s = 0, piece, break_it and 'breaking' or 'catching', nil, nil, Game.time + PATIENCE_S
@@ -118,14 +132,15 @@ local function take(p, piece)
 	return true
 end
 
--- cs52: all good pieces of a shot come first, and then the next shot
+-- cs52: all good pieces of a shot come first, then its rubbish, and then the next shot. When the hold is full, only the rubbish
 local function goOn(p)
-	local piece = choose(p)
-	while piece and not take(p, piece) do
+	local piece, rubbish = choose(p)
+	while piece and not take(p, piece, rubbish) do
 		p.left[piece] = true
-		piece = choose(p)
+		piece, rubbish = choose(p)
 	end
-	return piece ~= nil or shoot(p)
+	if piece then return true end
+	if p.ended then p.clean_until = 0 else shoot(p) end
 end
 
 -- The scoop has taken something, or could not because it does not fit
@@ -134,6 +149,12 @@ function Mining.scooped(p, success, goods, tons)
 	local name, m = goods:GetName(), p.mined
 	m.tons, m.goods[name] = m.tons + tons, (m.goods[name] or 0) + tons
 	p.caught = true
+end
+
+-- cs52: what was in the rubbish did not turn into dust
+function Mining.found(p, piece)
+	if p.step == 'cleaning' and p.dust_t > 0 then p.dust_t = math.max(0, p.dust_t - piece:GetTons()) end
+	p.mined.found = (p.mined.found or 0) + 1
 end
 
 -- cs52: one piece for the AI's list of what is on the radar
@@ -160,21 +181,9 @@ function Mining.whyNot(piece, action)
 	end
 	if #P:GetComponent('EquipSet'):GetInstalledOfType('weapon.mining') == 0 then return 'this ship has no mining cannon' end
 	if not piece:IsRock() then return 'it is a box, and does not break' end
-	if piece:GetTons() < 2 then return 'a rock of 1 t would be destroyed' end
+	if piece:GetTons() < 2 and not Rocks.isRubbish(piece) then return 'a rock of 1 t would be destroyed' end
 	local station = stationNear(P)
 	if station then return station .. ' is too near, where weapons are a crime' end
-end
-
-function Mining.startOne(p)
-	p.mined, p.until_s, p.idle = { tons = 0, goods = {} }, Game.time + LONE_S, 0
-	p.before, p.label = rocksNear(), p.target.label
-	Game.player:SetFlightControlState('CONTROL_AUTOPILOT')
-	if p.action == 'catch' then Game.player:AICatch(p.target) else Game.player:AIBreak(p.target) end
-end
-
--- At more than 1x a step is longer than a ship, and the pieces fly through it
-local function slow(near)
-	if near and Game.GetRequestedTimeAcceleration() ~= '1x' and not Game.paused then Game.SetTimeAcceleration('1x') end
 end
 
 -- The rocks near the ship, and after a break the new ones of that kind: a shot at the ground makes rocks too, so the AI is told which are parts
@@ -192,13 +201,26 @@ local function parts(p)
 	return #tons > 0 and ' into ' .. #tons .. ': ' .. table.concat(tons, ', ') or ''
 end
 
+function Mining.startOne(p)
+	p.mined, p.until_s, p.idle = { tons = 0, goods = {} }, Game.time + LONE_S, 0
+	p.before, p.label = rocksNear(), p.target.label
+	p.dust = p.action == 'break' and p.target:TurnsToDust()
+	Game.player:SetFlightControlState('CONTROL_AUTOPILOT')
+	if p.action == 'catch' then Game.player:AICatch(p.target) else Game.player:AIBreak(p.target) end
+end
+
+-- At more than 1x a step is longer than a ship, and the pieces fly through it
+local function slow(near)
+	if near and Game.GetRequestedTimeAcceleration() ~= '1x' and not Game.paused then Game.SetTimeAcceleration('1x') end
+end
+
 -- cs52: runs in every frame while one chosen piece is caught or broken. Returns how it ended and why, or nothing
 function Mining.updateOne(p)
 	local P = Game.player
 	if P:GetFlightState() ~= 'FLYING' then return 'stopped', 'the ship is not in open space any more' end
 	if p.caught then return 'reached', 'it is on board' end
 	if not p.target:exists() then
-		if p.action == 'break' then return 'reached', 'the rock is broken' .. parts(p) end
+		if p.action == 'break' then return 'reached', p.dust and 'it is dust now' or 'the rock is broken' .. parts(p) end
 		p.gone = (p.gone or 0) + 1 -- the event of the scoop can come a frame later
 		if p.gone > 3 then return 'failed', 'the piece is gone' end
 		return
@@ -219,10 +241,15 @@ function Mining.update(p)
 	local working = P.frameBody == p.target and P:GetAltitudeRelTo(p.target) < 6e3
 	slow(working)
 
-	if hold():GetFreeSpace() < 1 then return 'reached', 'the hold is full' end
-	if p.tons and p.mined.tons >= p.tons then return 'reached', 'enough is mined' end
-	if P.fuel <= Mining.STOP_FUEL then return 'stopped', 'the fuel is low' end
-	if P:GetAlertState() == 'ship-firing' then return 'stopped', 'there is shooting near the ship' end
+	local ended = p.ended or hold():GetFreeSpace() < 1 and 'the hold is full' or p.tons and p.mined.tons >= p.tons and 'enough is mined' or nil
+	if ended and p.clean == false then return 'reached', ended end
+	if ended and not p.ended then -- the last rubbish, and then it is done
+		p.ended, p.caught, p.clean_until = ended, nil, Game.time + LAST_CLEAN_S
+		goOn(p)
+	end
+	if ended and Game.time > p.clean_until then return 'reached', ended end
+	if P.fuel <= Mining.STOP_FUEL then return ended and 'reached' or 'stopped', ended or 'the fuel is low' end
+	if P:GetAlertState() == 'ship-firing' then return ended and 'reached' or 'stopped', (ended and ended .. ', and ' or '') .. 'there is shooting near the ship' end
 	local station = working and stationNear(P)
 	if station then return 'stopped', station .. ' is near, where weapons are a crime' end
 
@@ -232,6 +259,16 @@ function Mining.update(p)
 		if not there and p.step == 'breaking' then -- its parts are there in this frame
 			p.mined.broken = p.mined.broken + 1
 			goOn(p)
+			return
+		end
+		if p.step == 'cleaning' then
+			if not there then
+				p.mined.cleaned_t = p.mined.cleaned_t + p.dust_t
+				goOn(p)
+			elseif p.done or Game.time > p.until_s then
+				p.left[p.piece], p.mined.rubbish_left = true, p.mined.rubbish_left + 1
+				goOn(p)
+			end
 			return
 		end
 		-- done: the piece is too low, and falls. The event of a catch can come in the frame after the piece is gone

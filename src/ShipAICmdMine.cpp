@@ -229,6 +229,24 @@ void AICmdCatch::HoldFire()
 	m_oldAim = nullptr;
 }
 
+// Is nothing but the target, and rubbish, in the way of the shot or behind it? A shot that misses flies on
+static bool LineIsFree(const Ship *ship, const Body *target, double range)
+{
+	const vector3d dir = target->GetPositionRelTo(ship).NormalizedSafe();
+	for (const Body *b : Pi::game->GetSpace()->GetBodies()) {
+		if (b == ship || b == target || b->IsDead()) continue;
+		const bool cargo = b->IsType(ObjectType::CARGOBODY);
+		if (!cargo && !b->IsType(ObjectType::SHIP) && !b->IsType(ObjectType::SPACESTATION)) continue;
+		if (cargo && static_cast<const CargoBody *>(b)->IsRubbish()) continue;
+		const vector3d pos = b->GetPositionRelTo(ship);
+		const double along = pos.Dot(dir);
+		if (along < 0.0 || along > range + b->GetPhysRadius()) continue;
+		// room for the size of the body, the guns' error, and its own movement until the shot is there
+		if ((pos - along * dir).Length() < b->GetPhysRadius() + 5.0 + 0.02 * along) return false;
+	}
+	return true;
+}
+
 bool AICmdCatch::TimeStepUpdate()
 {
 	if (!m_target || m_target->IsDead() || !m_dBody->IsType(ObjectType::SHIP)) return true;
@@ -278,7 +296,8 @@ bool AICmdCatch::TimeStepUpdate()
 		size_t index;
 		const GunManager::WeaponState *cannon = FindMiningCannon(guns, index);
 		if (!cannon) return true;
-		const bool ready = dist < 2.0 * SHOOT_FROM && dist > 0.5 * SHOOT_FROM && std::abs(closing) < 20.0;
+		const bool ready = dist < 2.0 * SHOOT_FROM && dist > 0.5 * SHOOT_FROM && std::abs(closing) < 20.0 &&
+			LineIsFree(ship, m_target, cannon->data.projectile.speed * cannon->data.projectile.lifespan);
 		if (ready && !m_firing) {
 			m_group = cannon->group;
 			m_oldAim = guns->GetGroupTarget(m_group);

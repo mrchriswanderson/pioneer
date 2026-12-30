@@ -34,6 +34,7 @@ name it: `CustomCodeBuildScripts/test-mac.sh --no-build renderer`.
 | `age` | Everybody has an age, also from a saved game without ages, and keeps it. The screens, the hiring advert and the AI show it. A trip through hyperspace counts | 150 s |
 | `mining` | The starter ship with a mining cannon mines a ton on an asteroid without damage, and stops above the ground. A planet and an asteroid with a station are refused | 180 s |
 | `real-rocks` | Rocks of a mining cannon have the size and the speed that fit their tons, a shot gives several, and the ship fills its hold without damage. `ROCKS_CANNON=17` takes the big cannon | 420 s |
+| `rubbish` | Rubbish turns into dust or breaks, what was inside comes out with the right tons, also after loading, the chances are right, and the mining program leaves the place clean | 420 s |
 | `ai-rocks` | The AI sees the rocks with tons, size and speed, breaks one and catches one. Wrong requests are refused | 300 s |
 | `mined-rocks` | Mined pieces are rocks, one stone for each kind. Cargo from a hold is a box. Both stay the same after saving and loading | 240 s |
 | `find-my-ship` | The system map centers on the ship: docked, in orbit, in the flat atlas, when it showed another star, and with the button on the bar at the top of the screen | 90 s |
@@ -74,7 +75,7 @@ Tried on 2026-12-25 with stand-ins:
 
 | When | What |
 | --- | --- |
-| 2026-12-30 | `mined-rocks`, `real-rocks`, `ai-rocks`. |
+| 2026-12-30 | `mined-rocks`, `real-rocks`, `ai-rocks`, `rubbish`. |
 | 2026-12-29 | `gone-ships`. |
 | 2026-12-29 | `distress-call`. |
 | 2026-12-29 | `escape-pod`. |

@@ -19,6 +19,10 @@
     "description": "The name of a rock when the ship cannot tell what it is made of",
     "message": "Unknown rock"
   },
+  "FOUND_INSIDE": {
+    "description": "In the ship's log, after a shot at a rubbish rock that had something of value in it",
+    "message": "{item} was inside the rubbish: {tons} t"
+  },
   "TOO_FAST": {
     "description": "In the ship's log, after a piece of cargo has hit the hull",
     "message": "Too fast for the cargo scoop: {item} hit the ship at {speed} m/s. It catches below {limit} m/s."

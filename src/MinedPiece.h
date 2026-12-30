@@ -27,8 +27,10 @@ namespace MinedPiece {
 	// What one shot breaks loose. damage: that of the weapon. The mining cannon of 5 MW has 5000
 	std::vector<Piece> Shot(double damage);
 	// Makes a rock of this kind and lets it fly from pos, which is just above the ground
-	void Launch(const LuaRef &commodity, const Piece &piece, FrameId frame, const vector3d &pos);
-	// Puts smaller rocks in the place of a big one, with the same tons in all. The caller removes the big one
+	// hidden: what a rubbish rock holds inside, or nil, and how many tons of it
+	void Launch(const LuaRef &commodity, const LuaRef &hidden, int hiddenTons, const Piece &piece, FrameId frame, const vector3d &pos);
+	// Puts smaller rocks in the place of a big one, with the same tons in all, and with what was hidden in it. Of a rock that turns to dust
+	// only that is left. The caller removes the big one
 	void Break(const CargoBody *rock, double damage);
 
 	bool IsRock(const std::string &modelName);

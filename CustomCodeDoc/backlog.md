@@ -301,6 +301,7 @@ A small release between r3.1 and r4 (Chris, 2026-12-30: "Can we make a release r
   - A rock that is too big for the hold is shot again, and breaks
   - The AI lists the rocks, catches a chosen one, breaks a big one, and is told what to keep
 - [ ] **B-250** **Bug** ([issue 169](https://github.com/mrchriswanderson/pioneer/issues/169)): after mining, the game tells the AI that a stopped ship keeps its speed, and the status shows no speed. The fix is in [cs52](change-sets/cs52-real-rocks.md), and still has to run in a test game
+- [ ] **B-254** **Shoot rubbish to clean it up** ([issue 173](https://github.com/mrchriswanderson/pioneer/issues/173); Chris, 2026-12-30). Rubbish up to 5 t turns into dust, and bigger rubbish breaks first. The mining program always cleans up, and the AI can skip it. Rarely something of value is inside: 1 in 100 small ones, 1 in 10 big ones. In [cs52](change-sets/cs52-real-rocks.md) sec. 5.1
 
 ### 4.2 Release r4: the ship computer
 
@@ -654,7 +655,6 @@ above: what you build could count for its track (B-140). A station of your own (
 
 - [ ] **B-218** **Dust and rubbish around a mined place** (Proposed). A shot throws up a cloud of dust, which hangs above the ground for a while on a small asteroid. Rubbish that nobody takes gathers there: a danger
   for a fast ship, and in the way of a scanner. Small moons with so little gravity lose the fast pieces to space. Also: a spot that is mined for long gets poorer. Today a piece disappears after 24 hours, and a spot never runs out
-- [ ] **B-254** **Shoot rubbish to clean it up** ([issue 173](https://github.com/mrchriswanderson/pioneer/issues/173); Chris, 2026-12-30; the details are Proposed). A big piece breaks into smaller ones, and small rubbish turns into a puff of dust and is gone. Today a shot destroys only rocks of 1 t
 - [ ] **B-251** **Bug** ([issue 170](https://github.com/mrchriswanderson/pioneer/issues/170)): the autopilot used 1.5% of the fuel in 28 seconds while it went into an orbit. Seen once. The guess: it turns the ship back and forth
 - [ ] **B-252** **The AI can save the game without pausing it** ([issue 171](https://github.com/mrchriswanderson/pioneer/issues/171); missed by the AI copilot in a flight, 2026-12-30)
 - [ ] **B-253** **The AI can order the ship to stop and stay in one place** ([issue 172](https://github.com/mrchriswanderson/pioneer/issues/172); missed by the AI copilot in a flight, 2026-12-30)
@@ -738,7 +738,7 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 
 | When | What |
 | --- | --- |
-| 2026-12-30 | From the first mining flight with a real AI: B-250 and B-251, two bugs, and B-252 and B-253, two wishes. New: B-254, shoot rubbish to clean it up (Chris). |
+| 2026-12-30 | From the first mining flight with a real AI: B-250 and B-251, two bugs, and B-252 and B-253, two wishes. New in r3.2: B-254, shoot rubbish to clean it up, with a small chance of a find (Chris). |
 | 2026-12-30 | B-217 is built. New: B-233, a turn of the autopilot that may never end. |
 | 2026-12-30 | New release r3.2, realistic mining: B-216 and B-217 (Chris). New, with no release yet: B-218, dust and rubbish, B-219, collector drones, and B-221, parts for the mining cannon (Chris's ideas; the details are proposals). |
 | 2026-12-30 | r3.1 is published (Chris). r3.2 is next. |

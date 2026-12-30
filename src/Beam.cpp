@@ -248,10 +248,11 @@ static void MiningLaserSpawnTastyStuff(FrameId fId, const SystemBody *asteroid, 
 	lua_pushvalue(l, -2);
 	lua_remove(l, -3);
 	LuaObject<SystemBody>::PushToLua(liveasteroid);
-	pi_lua_protected_call(l, 2, 1);
+	lua_pushinteger(l, piece.tons);
+	pi_lua_protected_call(l, 3, 3); // FORK: cs52: the goods, what is hidden inside or nil, and the tons of that
 
-	MinedPiece::Launch(LuaRef(l, -1), piece, fId, pos); // FORK: cs51, cs52 -- CustomCodeDoc/change-sets/cs52-real-rocks.md
-	lua_pop(l, 1);
+	MinedPiece::Launch(LuaRef(l, -3), LuaRef(l, -2), int(lua_tointeger(l, -1)), piece, fId, pos); // FORK: cs51, cs52 -- CustomCodeDoc/change-sets/cs52-real-rocks.md
+	lua_pop(l, 3);
 	LUA_DEBUG_END(l, 0);
 }
 

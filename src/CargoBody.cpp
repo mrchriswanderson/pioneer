@@ -47,6 +47,8 @@ CargoBody::CargoBody(const Json &jsonObj, Space *space) :
 		m_hitpoints = cargoBodyObj["hit_points"];
 		m_selfdestructTimer = cargoBodyObj["self_destruct_timer"];
 		m_quantity = cargoBodyObj.value("quantity", 1); // SAVEBUMP
+		m_hiddenTons = cargoBodyObj.value("hidden_tons", 0); // FORK: cs52
+		if (m_hiddenTons > 0) m_hidden.LoadFromJson(cargoBodyObj["hidden"]);
 		ApplyTons(); // FORK: cs52. In games saved before this, each piece had a mass of 1 kg
 	} catch (Json::type_error &) {
 		throw SavedGameCorruptException();
@@ -63,6 +65,12 @@ void CargoBody::SaveToJson(Json &jsonObj, Space *space)
 	cargoBodyObj["hit_points"] = m_hitpoints;
 	cargoBodyObj["self_destruct_timer"] = m_selfdestructTimer;
 	cargoBodyObj["quantity"] = m_quantity;
+	if (m_hiddenTons > 0) { // FORK: cs52
+		Json hidden = Json::object();
+		m_hidden.SaveToJson(hidden);
+		cargoBodyObj["hidden"] = hidden;
+		cargoBodyObj["hidden_tons"] = m_hiddenTons;
+	}
 
 	jsonObj["cargo_body"] = cargoBodyObj; // Add cargo body object to supplied object.
 }
@@ -91,6 +99,16 @@ void CargoBody::Init()
 bool CargoBody::IsRock() const
 {
 	return MinedPiece::IsRock(GetModel()->GetName());
+}
+
+bool CargoBody::IsRubbish() const
+{
+	return IsRock() && ScopedTable(m_cargo).Get<std::string>("name", "") == "rubbish";
+}
+
+bool CargoBody::TurnsToDust() const
+{
+	return IsRock() && (m_quantity <= 1 || (m_quantity <= DUST_TONS && IsRubbish()));
 }
 
 double CargoBody::GetTons() const
@@ -122,7 +140,7 @@ void CargoBody::TimeStepUpdate(const float timeStep)
 		MinedPiece::Break(this, m_breakDamage);
 		LuaEvent::Queue("onCargoDestroyed", this);
 		Pi::game->GetSpace()->KillBody(this);
-		SfxManager::Add(this, TYPE_EXPLOSION);
+		SfxManager::AddDust(this, 0.5 * GetDiameter());
 		return;
 	}
 
@@ -146,8 +164,8 @@ void CargoBody::TimeStepUpdate(const float timeStep)
 bool CargoBody::OnDamage(Body *attacker, float kgDamage, const CollisionContact &contactData)
 {
 	m_hitpoints -= kgDamage * 0.001f;
-	// FORK: cs52. A rock of several tons breaks into smaller ones
-	if (m_hitpoints < 0 && IsRock() && m_quantity > 1) {
+	// FORK: cs52. A rock of several tons breaks into smaller ones, but small rubbish is only dust
+	if (m_hitpoints < 0 && IsRock() && (!TurnsToDust() || m_hiddenTons > 0)) {
 		m_breakDamage = std::max(1.0f, kgDamage);
 		return true;
 	}
@@ -157,7 +175,10 @@ bool CargoBody::OnDamage(Body *attacker, float kgDamage, const CollisionContact 
 		else
 			LuaEvent::Queue("onCargoDestroyed", this);
 		Pi::game->GetSpace()->KillBody(this);
-		SfxManager::Add(this, TYPE_EXPLOSION);
+		if (IsRock()) // FORK: cs52
+			SfxManager::AddDust(this, 0.5 * GetDiameter());
+		else
+			SfxManager::Add(this, TYPE_EXPLOSION);
 	}
 	return true;
 }

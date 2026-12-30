@@ -35,6 +35,12 @@ Event.Register("onShipScoopCargo", function (ship, success, cargoType, tons) -- 
 	end
 end)
 
+-- FORK: cs52. From C++, when a rubbish rock breaks and something of value was in it
+Event.Register("onFoundInRubbish", function (piece)
+	if not piece:exists() then return end
+	Game.AddCommsLogLine(lm.FOUND_INSIDE:interp { item = piece:GetLabel(), tons = string.format('%d', piece:GetTons()) })
+end)
+
 -- FORK: cs52. From C++, when a piece is too fast for the scoop of the player's ship
 local told = -10
 Event.Register("onPlayerCatchTooFast", function (piece, speed, limit)

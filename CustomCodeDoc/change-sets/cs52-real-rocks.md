@@ -66,8 +66,23 @@ A shot at a rock of more than 1 t breaks it into 2 to 4 smaller ones, which fly 
   a catch at any time and distance with `ship:CancelAI()`.
 - **The engines work while the ship turns** (`EndAISequentialThrusters`, as in fights). Before that a big ship turned so long that the next rock drifted away.
 - **All good rocks of a shot are caught before the next shot.** Rocks that fit come first. One that is too heavy is broken.
-- `mine` in `pioneer_fly` knows `keep` (kinds) and `max_tons` (break what is heavier).
+- `mine` in `pioneer_fly` knows `keep` (kinds), `max_tons` (break what is heavier) and `clean` (sec. 5.1).
 - `pioneer_radar` gives each loose piece a handle, its tons, size, speed and distance, and `catch` and `break` in `pioneer_fly` take that handle.
+
+## 5.1 Rubbish: shoot it, and sometimes find something (B-254, Chris, 2026-12-30)
+
+| What is shot | What happens |
+| --- | --- |
+| Rubbish up to 5 t (`DUST_TONS` in `src/CargoBody.h`), or any rock of 1 t | A puff of gray dust, and it is gone |
+| Heavier rubbish | It breaks into 2 to 4 smaller ones, with the same tons together |
+| Rubbish of less than 5 t, **1 in 100** | All of it is precious metals, with the weight that the rock had. In any ground |
+| Rubbish of 5 t or more, **1 in 10** | It holds 1 to 2 t of what this ground gives. Precious metals: always 1 t |
+
+- **Chosen once,** when the rock leaves the ground (`inside` in `data/modules/Mining.lua`, where all the chances are), and saved with the rock. Loading a game or shooting the parts gives no second try. The radar, the labels and the scripts
+  see plain rubbish until it breaks. Then the ship's log and the AI are told.
+- **The mining program cleans up:** first the good rocks of a shot, then the rubbish within 2 km, then the next shot. At most 45 seconds for one piece. When the hold is full, it cleans for at most 3 more minutes. `clean: false` in
+  `pioneer_fly` skips it. `cleaned_t` in the status counts the tons.
+- **It holds its fire** while a ship, a station, a box or a good rock is in the line, also behind the target, as far as the shot flies (`LineIsFree` in `src/ShipAICmdMine.cpp`). That holds for `break` too. A player who shoots by hand has to look.
 
 ## 6. What it earns
 

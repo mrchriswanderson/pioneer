@@ -1831,7 +1831,7 @@ local commands = {
 
 	fight = { args = { action = 'string', target = 'string', run_below_hull = 'number', if_attacked = 'string', mask = 'string' }, run = fight },
 
-	fly = { args = { action = 'string', target = 'string', orbit = 'string', tons = 'number', keep = 'string', max_tons = 'number' }, run = function(a)
+	fly = { args = { action = 'string', target = 'string', orbit = 'string', tons = 'number', keep = 'string', max_tons = 'number', clean = 'boolean' }, run = function(a)
 		local P = Game.player
 		if a.action == 'stop' then
 			if Game.InHyperspace() then error('the ship is in hyperspace. It cannot stop there. Nothing was done.', 0) end
@@ -1858,7 +1858,7 @@ local commands = {
 		local state, replaced = readyToGo()
 		local orbit = a.action == 'orbit' and (a.orbit or 'low') or nil
 		local label = ({ fly_to = 'Flight to ', dock = 'Docking at ', orbit = 'Orbit around ', mine = 'Mining on ' })[a.action] .. info.name
-		local p = { action = a.action, orbit = orbit, target = b, targetInfo = info, label = label, state = 'leaving', tons = a.tons, keep = a.keep, max_tons = a.max_tons } -- cs52: keep, max_tons
+		local p = { action = a.action, orbit = orbit, target = b, targetInfo = info, label = label, state = 'leaving', tons = a.tons, keep = a.keep, max_tons = a.max_tons, clean = a.clean ~= false } -- cs52: keep, max_tons, clean
 		P:SetNavTarget(b)
 		-- The autopilot comes before the undocking. Without a running program the game takes the pilot for a human,
 		-- and leaves the ship inside the station for them to fly out.
@@ -2294,6 +2294,13 @@ end)
 -- cs32
 Event.Register('onShipScoopCargo', function(ship, success, goods, tons)
 	if S and S.program and S.program.mined and ship:IsPlayer() then Mining.scooped(S.program, success, goods, tons) end -- cs52: tons, and a single catch
+end)
+
+-- cs52: something of value was in a rubbish rock. The mining program catches it by itself, like every good rock
+Event.Register('onFoundInRubbish', function(piece)
+	if not S or not piece:exists() then return end
+	event(string.format('found %s inside the rubbish: %d t', piece.label:lower(), piece:GetTons()))
+	if S.program and S.program.mined then Mining.found(S.program, piece) end
 end)
 
 -- FORK: cs07
