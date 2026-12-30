@@ -42,11 +42,12 @@ the `CustomCode*` folders, `wiki/` and `business-brain/`. **What this is not:** 
 | Read the draft for four tracks (science, military, trade, faith) that build up the universe, and for NPC captains with careers. Not decided | [2026-12-29-tracks-and-captains.md](2026-12-29-tracks-and-captains.md) |
 | Read the draft for industry: refining, fuel from planets, making parts, and plants that you build or buy, up to a station of your own. Partly decided | [2026-12-29-industry.md](2026-12-29-industry.md) |
 | Read the draft of the relics' back story: two stories, how they play and end, and four ways to send a message between stars, and the way into a new galaxy. Partly decided | [2026-12-29-relic-stories.md](2026-12-29-relic-stories.md) |
-| Read the draft of a map that you discover: what is hidden, how planets are found, maps to trade, who names things and who found them, the living map, explorers and their logs, finds that help you travel. Partly decided | [2026-12-29-map-discovery.md](2026-12-29-map-discovery.md) |
+| Read the draft of a map that you discover: what is hidden, how planets are found, maps to trade, who names things and who found them, the living map, explorers and their logs, trails read with the Hypercloud Analyzer, finds that help you travel. Partly decided | [2026-12-29-map-discovery.md](2026-12-29-map-discovery.md) |
 | Read the draft for r7: factions with friends and enemies, wars at the borders, peace that pays, and people who belong somewhere. Not decided | [2026-12-29-factions-and-wars.md](2026-12-29-factions-and-wars.md) |
 | Read the draft of the file that describes a creature or plant: its body, which planet it can live on, life codes, and three examples. Partly decided | [2026-12-29-species-file.md](2026-12-29-species-file.md) |
 | Read the draft for ships of each species: what the game can do with ship models, rules from the body to the ship, no mixing without a shared history, hybrid parts, and the first three ships. Partly decided | [2026-12-29-species-ships.md](2026-12-29-species-ships.md) |
 | Read the draft for the AI agent as an implant in the captain: its memory, backups of the ship computer, the Portable Memory Unit (PMU), and what it can connect to. Partly decided | [2026-12-29-ai-box-and-backups.md](2026-12-29-ai-box-and-backups.md) |
+| Read the draft for an AI that takes a picture of the game and shows you things on the screen: fairness, privacy, the Log Book, tests. Partly decided | [2026-12-30-ai-pictures-and-screen.md](2026-12-30-ai-pictures-and-screen.md) |
 | Switch on head tracking, or read what a later release could add | [head-tracking.md](head-tracking.md) |
 | Know how the game makes missions and stories today | [how-missions-work.md](how-missions-work.md) |
 | Read the plan for an AI that makes missions and stories | [2026-12-26-mission-and-story-agent.md](2026-12-26-mission-and-story-agent.md) |
@@ -104,6 +105,7 @@ steps marked **(operator)** in [upstream-merge-and-review.md](upstream-merge-and
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | The draft for pictures and screen control by the AI joins the index. |
 | 2026-12-29 | The draft for ships of each species joins the index. |
 | 2026-12-29 | The draft for the species file joins the index. |
 | 2026-12-29 | The draft for the AI as a smart box joins the index. |
