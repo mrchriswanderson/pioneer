@@ -28,6 +28,7 @@ metadata:
 - [cs52](change-sets/cs52-real-rocks.md): most rocks weigh 2 to 5 t, and size, speed and crashes follow from that. A shot gives 1 to 3 rocks, or 3 to 6 with the big cannon. Big ones must be broken.
   The ship catches what touches it below 20 m/s. The radar has a color for each kind, and shows size, tons and distance.
 - The AI can catch or break one rock, and choose what the mining keeps.
+- Rubbish turns into dust when it is shot, and the mining program cleans up after itself (B-254). Rarely, something of value is inside. Not run in the game yet.
 - The screen shows r3.2, and a test copy its number: `TEST_NUMBER` for `package-mac-app.sh`.
 
 ## 2026-12-30 -- Mined pieces look like rocks
