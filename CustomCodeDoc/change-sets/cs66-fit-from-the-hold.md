@@ -43,6 +43,7 @@ A new part from the shop is fitted for free, as always.
 ## 3. How it works
 
 - `SpareParts.plan` changes nothing. It returns what will happen, the cost, or the reason why not. `SpareParts.fit` does it. The screen and the AI use both.
+- **The AI has no hands** (Chris): the yard does the work, and the texts and the AI say so. In flight none of these orders work.
 - **The first officer** has the order `fit_spare` in `pioneer_deal`, with `instead_of` for the part that goes into the hold. The player is asked first when a part leaves its place. `installed` says for each spare whether this ship has a place
   for it, and which level a yard needs.
 

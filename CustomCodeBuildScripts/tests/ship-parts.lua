@@ -612,7 +612,13 @@ begin('full', 0)
 station.techLevel = 8
 hold():AddPart(Equipment.Get(LASER2):Instance())
 local l1, l2, m0, v0 = installed(LASER1), spare(LASER2), P.mass_cap, P.equipVolume
-check('a swap from the hold', deal { action = 'fit_spare', part = spareHandle(LASER2), instead_of = handle(name(LASER1)) } and installed(LASER2) == l2 and spare(LASER1) == l1)
+text = deal { action = 'fit_spare', part = spareHandle(LASER2), instead_of = handle(name(LASER1)) }
+check('a swap from the hold', text and installed(LASER2) == l2 and spare(LASER1) == l1)
+has('the yard does it, and not the AI', text, 'The yard fits'); has('and the AI hears that it has to say so', text, 'I asked the yard')
+P.dock = nil
+check('in flight no order of the AI moves a part', not deal { action = 'fit_spare', part = spareHandle(LASER1), instead_of = handle(name(LASER2)), sure = true }
+	and not deal { action = 'store_equipment', part = handle(name(LASER2)), sure = true } and installed(LASER2) == l2 and spare(LASER1) == l1)
+P.dock = station
 check('the same place', set:GetItemInSlot(set:GetSlotHandle 'laser_front_s2') == l2)
 check('for a tenth of the price', near(money(), 100000 - 0.1 * l2.price), money())
 check('and the ship weighs the same', near(P.mass_cap, m0) and near(P.equipVolume - v0, l2.volume - l1.volume))

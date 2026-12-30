@@ -323,7 +323,8 @@ Parts.deals = {
 		end }
 	end,
 
-	-- cs65: into the hold, out of the ship into the hold, and from the hold to the shop
+	-- cs65: into the hold, out of the ship into the hold, and from the hold to the shop. The AI has no hands (Chris, 2026-12-30): it asks people
+	-- to do the work, and the texts say who does it. Here that is the yard
 	buy_spare = function(station, a)
 		local part = chooseSpare(station, a.name, a.size)
 		local why = SpareParts.cannotCarry(Game.player, part)
@@ -340,7 +341,7 @@ Parts.deals = {
 		local why = stuck(part, placeOf(part)) or SpareParts.cannotCarry(Game.player, part)
 		if why then error(part:GetName() .. ' cannot be taken out into the hold: ' .. (Lang.GetResource('module-spareparts')[why] or why) .. '. Nothing was done.', 0) end
 		local loses = losses(part)
-		return { cost = 0, loses = loses, text = warned(string.format('Take out into the hold: %s, it takes %.1f of the hold', part:GetName(), hold().SpaceOfPart(part)), loses), run = function()
+		return { yard = true, cost = 0, loses = loses, text = warned(string.format('The yard takes out %s and puts it into the hold, where it takes %.1f', part:GetName(), hold().SpaceOfPart(part)), loses), run = function()
 			if not SpareParts.store(Game.player, part) then error('it could not be put into the hold', 0) end
 			refreshScreen()
 		end }
@@ -360,8 +361,8 @@ Parts.deals = {
 		local plan = SpareParts.plan(Game.player, station, part, slot, old, function(e) return buyPrice(station, e) end)
 		if plan.why then error(part:GetName() .. ' cannot be fitted: ' .. Lang.GetResource('module-spareparts')[plan.why]:interp(plan.about or {}) .. '. Nothing was done.', 0) end
 		local loses = old and losses(old, plan.new) or nil
-		local text = 'Fit from the hold: ' .. part:GetName() .. (old and ', and keep ' .. old:GetName() .. ' in the hold' or '')
-		return { cost = plan.cost, loses = loses, text = warned(text, loses), run = function()
+		local text = 'The yard fits ' .. part:GetName() .. ' from the hold' .. (old and ', and puts ' .. old:GetName() .. ' into the hold' or '')
+		return { yard = true, cost = plan.cost, loses = loses, text = warned(text, loses), run = function()
 			if not SpareParts.fit(Game.player, plan) then error('it could not be fitted. All is as before', 0) end
 			refreshScreen()
 		end }

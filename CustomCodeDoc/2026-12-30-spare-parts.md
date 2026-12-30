@@ -138,6 +138,13 @@ spare like the others here.
 
 ## 6. The AI
 
+> **The AI has no hands. It asks people to do the work** (after Chris, 2026-12-30: "How can the AI Copilot do this today, it would need to ask the crew to do it, no?").
+
+- **At a station** it gives the job to the yard, and says so: "I asked the yard to fit the radar."
+- **In flight** it asks the captain or a member of the crew: "Captain, could you fit the spare radar? It takes about 6 hours." Somebody has to say yes, and then does it over the time that is shown.
+- **In flight an order of the AI never finishes a job by itself,** also not in full autonomy. It can only ask. (Proposed) In full autonomy a hired engineer says yes at once, and still needs the time. The captain is always asked.
+- The same holds for a repair (step 4).
+
 - `pioneer_station`, `installed`: a list `spares`, with the hold that each takes, and who can fit it: `yard`, `crew` or `nobody`, with the reason.
 - `pioneer_deal`: buy into the hold, take out into the hold, and fit from the hold, with the same questions to the player as for other parts.
 - **Before a jump to a system without a station** it says what would leave the ship stranded, once, with price and space: "We have no spare hyperdrive. Class 1 costs $1,700 and takes 3 of our 16 units."
@@ -179,5 +186,6 @@ spare like the others here.
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | Sec. 6: the AI has no hands, and asks the yard, the crew or the captain (Chris). |
 | 2026-12-30 | Sec. 7: Chris set the order, so it is a plan of four steps now, with a small first version of repair. Step 1 is cs65. |
 | 2026-12-30 | First version (Chris: parts in the hold, and a tech level for install and repair). |

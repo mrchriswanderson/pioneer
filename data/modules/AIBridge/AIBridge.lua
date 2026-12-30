@@ -1007,7 +1007,8 @@ local function propose(a)
 	chatLine('note', 'The AI did: ' .. text)
 	if fullAutonomy() and math.abs(paid) >= BIG_DEAL then LogBook.event('The AI decided: ' .. text) end -- cs36
 	Memory.touch() -- cs19
-	return { done = text, paid = round(paid, 2), answer = a.action ~= 'accept_mission' and said or nil, client_says = a.action == 'accept_mission' and said or nil, spending = spending(), next = 'it is done, without a question. Tell the player in one sentence' }
+	return { done = text, paid = round(paid, 2), answer = a.action ~= 'accept_mission' and said or nil, client_says = a.action == 'accept_mission' and said or nil, spending = spending(), next = 'it is done, without a question. Tell the player in one sentence'
+		.. (deal.yard and ". You have no hands: the yard did the work, so say 'I asked the yard to ...'" or '') } -- cs66
 end
 
 local function answerOffer(yes)
