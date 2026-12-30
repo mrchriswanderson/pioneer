@@ -36,7 +36,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-227**.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-228**.
   B-181, B-215 and B-221 to B-224 are taken by work that is not merged yet, and B-216 to B-219 are kept for the work on mined rocks. B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -317,7 +317,14 @@ can think and react in real time, and can take the controls at any moment. What 
   need the scanner: without it all rocks are the same dot, with metal a bit brighter. It works for rocks close by, and better ones reach farther. The AI and the mining autopilot know no more than the screen, so without a
   scanner the autopilot flies to a rock and looks. After r3.2. Three parts with prices, and the details (Proposed): [2026-12-29-sensor-parts.md](2026-12-29-sensor-parts.md) sec. 11
 - [ ] **B-226** **The radar shows how large a thing is,** ships too, and the AI reads the same (Chris, 2026-12-30: "For real radar, we should provide a size of an object"). Today it shows no size. (Proposed) It is an estimate from the
-  echo: metal looks larger, a ship with a coating smaller, and a better radar guesses more exactly. r3.2 has a size for mined rocks only (B-217). After r3.2: [2026-12-29-sensor-parts.md](2026-12-29-sensor-parts.md) sec. 5.4
+  echo: metal looks larger, a ship with a coating smaller, and a better radar guesses more exactly. r3.2 has a size for mined rocks only (B-217). After r3.2: [2026-12-29-sensor-parts.md](2026-12-29-sensor-parts.md) sec. 5.4.
+  **Decided (Chris, 2026-12-30):** the type of a ship is free only when its beacon sends it. Otherwise a scanner or radar that you pay for has to find it out, for the AI too (sec. 6.4 there)
+- [ ] **B-227** **Sensors give readings, and the ship guesses what a thing is** (Chris, 2026-12-30: "take the data feed and understand what the object might be"). **The details and the releases are Claude's proposal and wait for Chris:**
+  - *r4:* size, echo, spin, temperature, shape and material, each with its error. The ship computer compares them with a library and names a guess with a percentage. The AI reads the readings and what does not fit
+  - *r4:* a better track filter links the radar to one object (Chris), and the AI writes programs for the radar as it does for flying (Chris)
+  - **Common things in known space, such as rocks, are in the library from the start. New ones come from the logs and the technology of other ships** (Chris). Learning new ones: r5
+  - *r4.1:* the database (B-202) holds every object that was scanned. *r5:* mass and density
+  - The draft: [2026-12-29-sensor-parts.md](2026-12-29-sensor-parts.md) sec. 12
 - [ ] **B-177** **Bug:** traders never drop cargo when they are attacked, although the game means them to. `data/modules/TradeShips/Events.lua:261` does not tell `Ship:Jettison` how much to drop and how long it lasts, so
   nothing happens. Read in the code, not run. It is a small fix of its own, and the lost cargo of B-174 (r5) needs it
 - [ ] **B-112** **Different types of engines** (Chris asked on 2026-12-28: "Do we want to have different engine type? Let us talk about it and maybe that
@@ -685,6 +692,7 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | New: B-227, sensors that give readings, a guess what a thing is, a radar that links to an object, radar programs, and a library that grows (Chris). The details and releases wait for Chris. |
 | 2026-12-30 | New in r4: B-226, the size of a thing on the radar (Chris). |
 | 2026-12-30 | New in r4: B-225, a mineral scanner (Chris agreed). |
 | 2026-12-30 | New, with no release yet: B-220, realistic tractor beams, to talk about first (Chris). |
