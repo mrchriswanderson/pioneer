@@ -13,7 +13,7 @@ metadata:
 | --- | --- |
 | **Change set** | cs53 |
 | **Work item** | B-232, [issue 146](https://github.com/mrchriswanderson/pioneer/issues/146) |
-| **Status** | `COMMITTED`, and flown in the game: sec. 5 |
+| **Status** | `LIVE-VERIFIED` in hidden games: sec. 5 |
 | **Touches** | `src/ShipAICmd.cpp`, `src/ShipAICmd.h`, `src/Game.cpp`, `src/Game.h`, `src/lua/LuaGame.cpp`, `data/meta/CoreObject/Game.meta.lua` |
 | **Files of ours** | `src/AutopilotArrival.h`, `src/test/TestAutopilotArrival.cpp`, `CustomCodeBuildScripts/tests/autopilot-arrival.sh`, and small additions to `data/modules/AIBridge/AIBridge.lua` and `copilot/src/server.ts` |
 | **Related** | [Ships turn like real ships](cs16-ship-turning.md), [the escape pod](cs29-escape-pod.md) |
@@ -99,10 +99,13 @@ The time left is counted in seconds of game time, for a ship that brakes evenly:
   | Docking from a low orbit of Thebe, 131 t | Docked, needed 7.2 m/s2 at most | The same |
   | Down to 2 km above Amalthea, as for mining, 131 t, from its orbit and from Thebe | Not flown | Stopped there at 70 m/s |
   | Mercury to Earth, 0.59 AU, up to 10,000x, tank kept full | Not flown | Docked, 40 hours in 1.9 real minutes |
+  | At rest 462 km from an orbital station, 10,000x asked | Up to 1,000x beside the station | 10x at most, docked |
+  | Mars, Cydonia, from a low orbit, tank kept full | Not flown | Docked, 4.0 real minutes |
+  | Earth, London, from a low orbit, tank kept full | Not flown | Docked, 2.6 real minutes |
 
-  10,000x past a planet near the path has not been flown.
+  10,000x past a planet near the path has not been flown. The second and third flight and those to Amalthea and from Mercury were flown before a ship that hardly moves counted, and before the faster docking.
 
-- **The test `autopilot-arrival`** flies a similar trip with another ship. It also checks that the old speed comes back, that the AI hears both, and that the AI can overrule the slowdown for one body.
+- **The test `autopilot-arrival`** flies a similar trip with a ship of 81 t. With the old braking it fails: 6.0 km/s at 200 km from Thebe, now 1.2. It also checks that the old speed comes back, that the AI hears both, and that the AI can overrule the slowdown for one body.
 
 ## 6. Later
 

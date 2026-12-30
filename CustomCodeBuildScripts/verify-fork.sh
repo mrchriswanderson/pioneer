@@ -117,7 +117,7 @@ check_changes() {
     else
       report PASS "$file is in a change set"
     fi
-  done < <(git -c core.quotePath=false diff --name-only --no-renames "$UPSTREAM_NOW" -- . ':(exclude)CustomCode*' ':(exclude)wiki' ':(exclude)business-brain')
+  done < <(git -c core.quotePath=false diff --name-only --no-renames "$UPSTREAM_NOW" -- . ':(exclude)CustomCode*' ':(exclude)wiki' ':(exclude)business-brain' ':(exclude)data/models/misc/mined_rocks')
   report INFO "upstream files we changed: $count"
 }
 
@@ -242,6 +242,17 @@ check_guards() {
   g "cs56 the pulse can be switched off" 1 'Engine.SettingsSetInt("SteadyTimeButton"' data/pigui/modules/settings-window.lua
   g "cs42 the bar at the top has the button" 1 "if FindMyShip.barButton()" data/pigui/modules/fx-window.lua
   g "cs42 the bar has room for it" 1 "IsDocked() and 7 or 6" data/pigui/modules/fx-window.lua
+  g "cs51 a pulse of the cannon gives rocks" 1 'MinedPiece::Shot(' src/Projectile.cpp
+  g "cs51 a beam gives rocks" 1 'MinedPiece::Shot(' src/Beam.cpp
+  g "cs51 rubbish is dim on the radar" 1 'rubbish = colors.radarRubbish' data/pigui/modules/radar.lua
+  g "cs52 a fast piece is not caught" 1 'pull.Length() <= CargoBody::CATCH_SPEED' src/Ship.cpp
+  g "cs52 loose cargo has its real weight" 1 'void CargoBody::ApplyTons' src/CargoBody.cpp
+  g "cs52 the catch is gentle" 1 'new AICmdCatch(' src/Ship-AI.cpp
+  g "cs52 small rubbish turns into dust" 1 'bool CargoBody::TurnsToDust' src/CargoBody.cpp
+  g "cs52 the ship looks before it shoots at a rock" 1 'static bool LineIsFree' src/ShipAICmdMine.cpp
+  g "cs52 rubbish can hold something" 1 'local function inside' data/modules/Mining.lua
+  g "cs52 rocks on the radar have a size" 1 'local function getSizeFor' data/pigui/modules/radar.lua
+  g "cs52 rocks in space have a label with tons" 1 'Rocks.label(mainBody)' data/pigui/views/game.lua
   g "cs38 the key has a name" 1 '"BIND_MAP_FIND_MY_SHIP"' data/lang/input-core/en.json
   g "cs39 the front page says that this is a changed version" 1 'This is an independent, changed version of' README.md
   g "cs41 star colors are our own" 1 'm_starColor = StarColor::FromTemperature(m_averageTemp);' src/galaxy/SystemBody.cpp
@@ -309,7 +320,9 @@ echo "Total: $FAILS FAIL, $WARNS WARN"
 # 2026-12-29 - 1.25.0: Guards for cs42.
 # 2026-12-29 - 1.26.0: Guard for cs47.
 # 2026-12-29 - 1.27.0: Guards for the message boxes of cs05.
+# 2026-12-30 - 1.28.0: Guards for cs51. Its folder of generated models is not checked file by file.
 # 2026-12-30 - 1.29.0: Guard for the escape pod's thruster place.
+# 2026-12-30 - 1.31.0: Guards for cs52.
 # 2026-12-30 - 1.32.0: Guards for cs54.
 # 2026-12-30 - 1.34.0: Guards for cs56.
 # 2026-12-30 - 1.36.0: Guards for cs58.

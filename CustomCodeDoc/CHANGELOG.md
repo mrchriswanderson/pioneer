@@ -23,12 +23,31 @@ metadata:
 ## 2026-12-30 -- The autopilot no longer crashes into a moon
 
 **Work item:** B-232
-**Status:** `COMMITTED`
+**Status:** `LIVE-VERIFIED` in hidden games, for r3.2
 
 - **The bug:** on the way outward from Jupiter to a moon, the autopilot counted on Jupiter's gravity for braking, and arrived several km/s too fast. Chris's ship was lost that way. r3.1 has the same code.
 - **Time slows down by itself** while the autopilot flies, before the ship reaches something, and the chosen speed comes back afterwards (Chris). The AI and the player hear why, and the AI may
   overrule it for one body. See [cs53](change-sets/cs53-autopilot-arrival.md).
 - **Each bug now gets an issue on GitHub** (Chris): [README](README.md) sec. 3.
+
+## 2026-12-30 -- Rocks with real weight, and a gentle catch
+
+**Work item:** B-217
+**Status:** `LIVE-VERIFIED` in hidden games, for r3.2
+
+- [cs52](change-sets/cs52-real-rocks.md): most rocks weigh 2 to 5 t, and size, speed and crashes follow from that. A shot gives 1 to 3 rocks, or 3 to 6 with the big cannon. Big ones must be broken.
+  The ship catches what touches it below 20 m/s. The radar has a color for each kind, and shows size, tons and distance.
+- The AI can catch or break one rock, and choose what the mining keeps.
+- Rubbish turns into dust when it is shot, and the mining program cleans up after itself (B-254). Rarely, something of value is inside. Seen to work in hidden games.
+- The screen shows r3.2, and a test copy its number: `TEST_NUMBER` for `package-mac-app.sh`.
+
+## 2026-12-30 -- Mined pieces look like rocks
+
+**Work item:** B-216
+**Status:** `LIVE-VERIFIED` in hidden games, for r3.2
+
+- [cs51](change-sets/cs51-mined-rocks.md): five shapes, and a stone of its own for each of the five kinds. Rubbish has a dim gray dot on the radar.
+- The [backlog](backlog.md) has the new release r3.2, realistic mining (Chris), and ideas for dust, collector drones and parts for the cannon.
 
 ## 2026-12-30 -- Saved games with a beam in them open again
 

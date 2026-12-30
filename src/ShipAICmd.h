@@ -29,7 +29,8 @@ public:
 		CMD_KAMIKAZE,
 		CMD_HOLDPOSITION,
 		CMD_FORMATION,
-		CMD_SHOOTGROUND // FORK: cs32
+		CMD_SHOOTGROUND, // FORK: cs32
+		CMD_CATCH // FORK: cs52
 	};
 
 	AICommand(DynamicBody *dBody, CmdName name) :
@@ -285,6 +286,31 @@ private:
 	Planet *m_target = nullptr;
 	double m_hitTime = 0.0; // when the shot reaches the ground, 0 before the shot
 	bool m_firing = false;	// not saved: after loading, the ship aims again
+	uint32_t m_group = 0;
+	const Body *m_oldAim = nullptr;
+
+	int m_targetIndex; // used during deserialisation
+};
+
+// FORK: cs52 -- CustomCodeDoc/change-sets/cs52-real-rocks.md, in src/ShipAICmdMine.cpp
+// Takes loose cargo gently with the scoop. With shoot: stays away from it and fires the mining cannon until it breaks
+class AICmdCatch : public AICommand {
+public:
+	virtual bool TimeStepUpdate();
+	AICmdCatch(DynamicBody *dBody, Body *target, bool shoot);
+	AICmdCatch(const Json &jsonObj);
+	~AICmdCatch();
+
+	virtual void SaveToJson(Json &jsonObj);
+	virtual void PostLoadFixup(Space *space);
+	virtual void OnDeleted(const Body *body);
+
+private:
+	void HoldFire();
+
+	Body *m_target = nullptr;
+	bool m_shoot = false;
+	bool m_firing = false; // not saved
 	uint32_t m_group = 0;
 	const Body *m_oldAim = nullptr;
 
