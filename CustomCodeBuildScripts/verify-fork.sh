@@ -3,7 +3,7 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/verify-fork.sh
-# Version: 1.36.0
+# Version: 1.37.0
 # Changed: 2026-12-30 11:23:13 AM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
@@ -231,6 +231,8 @@ check_guards() {
   g "cs54 the panel and the menu look first" 2 'FORK: cs54' data/pigui/modules/system-view-ui.lua
   g "cs58 a beam in a saved game is loaded as a beam" 1 '!jsonObj\["projectile"\].count("life_span")' src/Body.cpp
   g "cs58 a beam saves how it moves" 2 '"base_vel"' src/Beam.cpp
+  g "cs73 scripts can read how the ship turns and pushes" 1 '"GetMotion", l_ship_get_motion' src/lua/LuaShip.cpp
+  g "cs73 the autopilot still flies to 15 km first, as ShipData.lua says" 1 'VICINITY_MIN = 15000.0;' src/ShipAICmd.cpp
   g "cs56 the speed stands beside the date" 1 'ui.textShadowed(speed)' data/pigui/modules/time-window.lua
   g "cs56 the button of the current speed" 1 'runningButton(name, who.color), button_size' data/pigui/modules/time-window.lua
   g "cs56 the distances that time-info.lua repeats" 5 'dist < 1000.0\|dist < std::min(rad + 0.0001 \* AU, rad \* 1.1)\|dist < std::min(rad + 0.001 \* AU, rad \* 2.5)\|dist < std::min(rad + 0.01 \* AU, rad \* 5.0)\|dist < std::min(rad + 0.1 \* AU, rad \* 500.0)' src/Game.cpp
@@ -322,4 +324,5 @@ echo "Total: $FAILS FAIL, $WARNS WARN"
 # 2026-12-30 - 1.32.0: Guards for cs54.
 # 2026-12-30 - 1.34.0: Guards for cs56.
 # 2026-12-30 - 1.36.0: Guards for cs58.
+# 2026-12-30 - 1.37.0: Guards for cs73.
 #-------------------------------------------------------------------------------------/

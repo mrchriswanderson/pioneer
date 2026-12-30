@@ -742,6 +742,11 @@ autopilot.time_left               -- about 1200 seconds
 | **`ship.speed`, `ship.climb`** | Meters in a second, seen from the body that we are at (`ship.near`). `climb` is below 0 when we sink |
 | **`ship.altitude`** | Meters above its ground |
 | **`ship.heading`, `ship.pitch`** | Degrees. North is 0, and the horizon is 0 |
+| **`ship.turning`** | Degrees in a second, around any axis |
+| **`ship.nose_to_flight`** | Degrees between the nose and the direction of flight: 180 for braking with the main engine |
+| **`ship.phase`** | What the engines do: `speeding`, `coasting`, `turning`, `steering`, `braking` |
+
+**The names come from one place:** `data/libs/ShipData.lua` ([cs73](change-sets/cs73-flight-recorder.md), B-329), which the AI copilot reads too. There `distance` and `closing` stand under `target`.
 
 **What costs time on the port:**
 

@@ -136,6 +136,12 @@ function Ship:IsLanded() end
 ---@return SpaceStation?
 function Ship:GetDockedWith() end
 
+-- FORK: cs73, how the ship turns (radians per second), how hard its thrusters turn it (-1 to 1) and the push of its engines (m/s/s), along its own axes
+---@return Vector3 turning
+---@return Vector3 turnThrusters
+---@return Vector3 push
+function Ship:GetMotion() end
+
 -- Get the orbital parameters of the current ship
 ---@return { apogee: number, perigee: number, inclination: number, eccentricity: number, period: number }
 function Ship:GetOrbit() end

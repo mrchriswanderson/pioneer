@@ -20,6 +20,14 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-30 -- A flight recorder for the AI copilot
+
+**Work item:** B-329, [issue 289](https://github.com/mrchriswanderson/pioneer/issues/289)
+**Status:** `AWAITING REVIEW`
+
+- [cs73](change-sets/cs73-flight-recorder.md): the AI can ask at any time how the ship turns, where the nose points and what the engines do, and look back up to 60 seconds. Three warnings wake a waiting AI.
+- The radar list gives places and speeds as x, y, z too.
+
 ## 2026-12-30 -- The crew: hiring, jobs, and reasons, a draft
 
 **Work item:** B-059, [issue 269](https://github.com/mrchriswanderson/pioneer/issues/269), and B-320 to B-322, [issue 270](https://github.com/mrchriswanderson/pioneer/issues/270), [issue 271](https://github.com/mrchriswanderson/pioneer/issues/271) and [issue 272](https://github.com/mrchriswanderson/pioneer/issues/272)

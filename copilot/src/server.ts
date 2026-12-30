@@ -128,6 +128,7 @@ function build(): McpServer {
     description: "What the player's radar screen shows, read only: ships, loose cargo, missiles and hyperspace clouds, nearest first, up to 1,000,000 km. Without a radar, up to 1,000 km. " +
       "Loose cargo has a handle, its tons, and for a mined rock its size and its speed towards or from us. " +
       "Use it when the player speaks of a ship that you do not know: by name, or by distance_km. bearing_deg is 0 ahead, 90 to the right, 180 behind; above_deg is negative below us. " +
+      "position and velocity are [x, y, z] in metres and m/s from our ship: x to the right, y up, z to the back, so ahead is below 0. They change when our ship turns. fixed_position and fixed_velocity do not: they are measured from the body in 'near'. " +
       "players_target marks the one that the player has selected. on_the_screen counts all; 'next_skip' means that there are more. A far ship is only a name, a type and a place: pioneer_scan needs it near.",
     inputSchema: z.strictObject({
       target: z.string().regex(/^ship:\d+$/).optional().describe("One ship again, by its handle"),
@@ -137,6 +138,7 @@ function build(): McpServer {
       distance_km: z.number().min(0).max(1000000).optional().describe("About how far away it is: the best match comes first"),
       limit: z.int().min(1).max(40).optional().describe("How many to show. 10 if left out"),
       skip: z.int().min(0).max(10000).optional().describe("Leave out this many, to read on"),
+      fixed: z.boolean().optional().describe("Also give fixed_position and fixed_velocity. With target they always come"),
     }), annotations: look,
   }, (args) => safely(async () => answer(await game.call("radar", args))));
 
@@ -256,6 +258,13 @@ function build(): McpServer {
       "Set the standing order first. A second fight loads a new game and keeps the order and the player's permission.",
     inputSchema: z.strictObject({ scenario: z.enum(["weak", "strong", "group", "missiles", "toll", "scavenger", "raiders", "stranger", "mask"]) }), annotations: act,
   }, (args) => safely(async () => answer(await game.call("practice", args))));
+
+  server.registerTool("pioneer_telemetry", {
+    description: "The flight recorder: everything about how the ship moves now, and the last seconds as a table, two samples a second. It only looks, so use it whenever something about the flight seems odd, also between two waits. " +
+      "Metres, seconds, m/s, degrees, tons and percent; right, up and ahead as the pilot sees them. 'phase' is speeding, coasting, turning, steering or braking. nose_to_flight 0 means the nose points where the ship flies, 180 means it points back, as for braking with the main engine. " +
+      "brake_reserve: how much of the possible braking is left over before a station; below 0 the ship cannot stop in time. In the table 'ago' is in real seconds, 'game_s' in game time, and false means not known.",
+    inputSchema: z.strictObject({ last_s: z.int().min(0).max(60).optional().describe("Real seconds to look back. 10 if left out; 0 for only now") }), annotations: look,
+  }, (args) => safely(async () => answer(await game.call("telemetry", args))));
 
   server.registerTool("pioneer_time", {
     description: "Speed up time, or pause the game. The game goes slower than asked near ships, stations and planets.",
