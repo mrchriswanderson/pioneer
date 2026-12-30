@@ -134,8 +134,10 @@ ask() {
   local info="$USER_FOLDER/ai-bridge/bridge.json" port token
   port=$(sed -n 's/.*"port": *\([0-9]*\).*/\1/p' "$info"); token=$(sed -n 's/.*"token": *"\([^"]*\)".*/\1/p' "$info")
   ANSWER=$(curl -s -m 20 -H 'Content-Type: application/json' -H "X-Pioneer-Token: $token" -H 'User-Agent:' \
-    -d "{\"client\":\"test\",\"method\":\"$1\",\"params\":$2${GAME_ID:+,\"game\":\"$GAME_ID\"}}" "http://127.0.0.1:$port/rpc") || fail "$1: no answer"
+    -d "{\"client\":\"test\",\"method\":\"$1\",\"params\":$2${GAME_ID:+,\"game\":\"$GAME_ID\"},\"seen\":$SEEN}" "http://127.0.0.1:$port/rpc") || fail "$1: no answer"
   GAME_ID=$(sed -n 's/.*"game":"\([^"]*\)".*/\1/p' <<< "$ANSWER")
+  # as the server does: news that the AI has had does not come again, and does not end the next wait
+  local id; for id in $(grep -Eo '"id":[0-9]+' <<< "$ANSWER" | cut -d: -f2); do [ "$id" -le "$SEEN" ] || SEEN=$id; done
   echo "$ANSWER" >> "$HOME/ai.txt" # all of it: the news can stand at the end
   echo "$1 $2: ${ANSWER:0:900}"
 }
@@ -144,6 +146,7 @@ ask() {
 has() { grep -Eq "$1" "$HOME/ai.txt" || fail "the AI did not hear: $1"; }
 
 GAME_ID=
+SEEN=0
 until_log 'under way'
 ask time '{"acceleration":"1000x"}'
 sleep 0.3
@@ -161,7 +164,7 @@ ask time '{"acceleration":"100x","ignore_slowdown":"the test asks again"}'
 grep -Eq 'less than 5 minutes away|"ignored":"Thebe"' <<< "$ANSWER" || fail "the AI could overrule the slowdown for the goal"
 # an AI that waits must wake when time goes down to 1x near the goal. Other news can end a wait too, so wait again
 for i in 1 2 3 4 5 6; do
-  ask wait '{"seconds":15}'
+  ask wait '{"max_s":15}'
   ! grep -q '"ended_because":"the autopilot slowed time to 1x"' <<< "$ANSWER" || break
 done
 has '"ended_because":"the autopilot slowed time to 1x"'
