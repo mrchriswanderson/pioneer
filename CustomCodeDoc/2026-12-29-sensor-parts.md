@@ -1,6 +1,6 @@
 ---
 name: 2026-12-29-sensor-parts
-description: The catalog for r4 and r5 -- the sensors that a ship can buy, the upgrade modules that go into them, a mineral scanner for mining, the raw readings of each sensor and how the ship guesses from them what a thing is, a ping scanner, four levels of cloaking, their ranges, errors, prices and tech levels, what a new ship starts with, and how each of them shows on the radar screen. Read it before any work on B-041, B-042, B-168, B-169, B-170, B-173, B-174, B-176, B-225, B-226 to B-230, B-237 to B-239, or on what the radar screen shows.
+description: The catalog for r4 and r5 -- the sensors that a ship can buy, the upgrade modules that go into them, a mineral scanner for mining, the raw readings of each sensor and how the ship guesses from them what a thing is, a ping scanner, four levels of cloaking, their ranges, errors, prices and tech levels, what a new ship starts with, and how each of them shows on the radar screen. Read it before any work on B-041, B-042, B-168, B-169, B-170, B-173, B-174, B-176, B-225, B-226 to B-230, B-237 to B-240, or on what the radar screen shows.
 metadata:
   status: draft -- the main choices are made (Chris, 2026-12-29); the parts and numbers are a proposal, nothing is built
   owner: Chris
@@ -260,7 +260,7 @@ The lengths are read from the collision models of the ships. With an error of 50
 
 ### 5.5 Details of a ship on the system map (B-237)
 
-**The direction for the system map** (Chris, 2026-12-30): "I love the system Map and think it would be a go to place to do things." So what you find there, you should also be able to act on there. This holds for sec. 5.5 and 5.6.
+**The direction for the system map** (Chris, 2026-12-30): "I love the system Map and think it would be a go to place to do things." So what you find there, you should also be able to act on there. This holds for sec. 5.5 to 5.7.
 
 Chris, 2026-12-30: "Can we have the ability to click on the info panel and get more details, like distance speed, mass extra... What meta data does the scanner get?"
 
@@ -331,6 +331,47 @@ A few dozen rocks are no problem (a guess). For hundreds, the list needs a limit
 radar does. **But it gives little yet:** the only loose things are the rocks that you have just shot off and dropped boxes, and they lie so close to the ship that they become one icon until you zoom in far. So r3.2 should not wait for it. It gets its worth with things to find: rocks that nobody shot loose, lost boxes and wrecks (B-174, r5).
 
 **Done when:** each option shows the right things, a line meets the place where the rock really is a minute later, a rock out of reach is not on the map, and 200 rocks do not make the map jerk.
+
+### 5.7 Large bodies look large on the system map (B-240)
+
+Chris, 2026-12-30: "In star map view, does it make any sense to have the circle of the object be at least bigger for very large object like the planets, so wehn you zoom in it show this?" As Claude reads it, this is the system map with the orbits.
+
+**What the map does today** (read in the code, not looked at in a game):
+
+- **Each icon has the same size,** 18 x 18 pixels: a star, a gas giant and a station (`bodyIconSize` in `data/pigui/modules/system-view-ui.lua`).
+- **The true size is drawn already,** as a flat disk in one color for all bodies (`RenderBody` in `src/SystemView.cpp`). It is hidden behind the icon until you are very near. The icon never goes away: it stays in the middle of the disk.
+- **Only the middle can be clicked,** 13 pixels around the center, however large the disk is.
+- **The other view, the atlas,** has sizes that fit: they grow slowly with the radius (`get_body_radius`).
+
+**When the disk becomes larger than its icon,** calculated for a window with 1,080 lines:
+
+| Body | When the window shows less than |
+| --- | --- |
+| **The Sun** | 84 million km from top to bottom, 0.56 AU |
+| **Jupiter** | 8.4 million km |
+| **Earth** | 760,000 km, about the whole orbit of the Moon |
+| **The Moon** | 210,000 km |
+
+So in most views you see only icons, and Chris is right: nothing tells a giant from a small moon but the picture on the icon.
+
+**The change (Proposed):**
+
+| Body | Icon |
+| --- | --- |
+| **Star** | 30 pixels |
+| **Gas giant** | 26 |
+| **Planet** | 22 |
+| **Moon, station** | 18, as today |
+| **Asteroid** | 14 |
+
+- **The steps are gentle on purpose.** True proportions cannot work: the Sun is 109 times as wide as Earth.
+- **When you zoom in, the true size takes over.** As soon as the disk is larger than the icon, the icon fades out and the disk stays, in a color for the kind of body.
+- **The whole disk can be clicked,** and never less than today, also for small icons.
+- **Small things win.** A moon or a station in front of a large icon or disk is drawn on top, and a click takes the smaller one. Otherwise the bigger icons would hide the moons.
+- **What it needs:** a few lines in C++, because the map does not yet tell the scripts how large a disk is on the screen (`AddProjected` gets no size in this view), and the drawing in `system-view-ui.lua`.
+- **It needs no sensors,** because planets are on the chart. So it can come before the rest of this section. r4 is the proposal.
+
+**Done when:** the Sun, Jupiter, Earth and the Moon can be told apart by size in the view of the whole system, the change from icon to disk does not jump, and each moon of Jupiter can still be clicked.
 
 ## 6. Being seen, and hiding
 
@@ -1064,6 +1105,7 @@ Chris, 2026-12-30: "Have a bunch of different elements and other things and add 
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | New, sec. 5.7: large bodies look large on the system map (Chris's idea). The sizes are a proposal. |
 | 2026-12-30 | New, sec. 5.6: rocks and other things on the system map, with the four options that Chris named. For Chris, the map could be "a go to place to do things". The rest is a proposal. |
 | 2026-12-30 | New, sec. 6.5: scan detectors in three levels, and others have them too (Chris's idea). The levels, prices and reactions are a proposal. |
 | 2026-12-30 | New, sec. 5.5: details of a ship on the system map (Chris asked for it). What it shows and the release are a proposal. |
