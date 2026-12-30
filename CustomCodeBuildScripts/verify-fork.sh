@@ -3,7 +3,7 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/verify-fork.sh
-# Version: 1.29.0
+# Version: 1.30.0
 # Changed: 2026-12-30 06:32:00 AM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
@@ -226,6 +226,10 @@ check_guards() {
   g "cs38 markers in SystemView.h" 4 'FORK: cs38' src/SystemView.h
   g "cs38 the system map has the button and the rings" 4 'FORK: cs38' data/pigui/modules/system-view-ui.lua
   g "cs38 the galaxy map has the button" 1 "^			FindMyShip.button()" data/pigui/views/map-sector-view.lua
+  g "cs53 the autopilot knows that a moon falls too" 1 'BrakingAccel(maxdecel, reldir, shipfall, targfall)' src/ShipAICmd.cpp
+  g "cs53 markers in ShipAICmd.cpp" 5 'FORK: cs53' src/ShipAICmd.cpp
+  g "cs53 the autopilot slows time down" 1 'SlowDownForAutopilot(newTimeAccel);' src/Game.cpp
+  g "cs53 scripts can ask why, and overrule it" 2 '}, // FORK: cs53' src/lua/LuaGame.cpp
   g "cs47 the police forget a target that is gone" 2 "dropGoneTarget() -- FORK: cs47" data/modules/PolicePatrol/PolicePatrol.lua
   g "cs42 the bar at the top has the button" 1 "if FindMyShip.barButton()" data/pigui/modules/fx-window.lua
   g "cs42 the bar has room for it" 1 "IsDocked() and 7 or 6" data/pigui/modules/fx-window.lua
@@ -297,4 +301,5 @@ echo "Total: $FAILS FAIL, $WARNS WARN"
 # 2026-12-29 - 1.26.0: Guard for cs47.
 # 2026-12-29 - 1.27.0: Guards for the message boxes of cs05.
 # 2026-12-30 - 1.29.0: Guard for the escape pod's thruster place.
+# 2026-12-30 - 1.30.0: Guards for cs53.
 #-------------------------------------------------------------------------------------/

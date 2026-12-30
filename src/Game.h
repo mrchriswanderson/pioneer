@@ -98,6 +98,16 @@ public:
 
 	TimeAccel GetTimeAccel() const { return m_timeAccel; }
 	TimeAccel GetRequestedTimeAccel() const { return m_requestedTimeAccel; }
+	// FORK: cs53 -- what the autopilot slows time down for. Empty when time runs as asked
+	struct SlowedFor {
+		std::string name;
+		double distance = 0.0; // metres to its surface
+		double seconds = 0.0;  // of game time until the ship is there
+		bool hits = false;	   // the ship is on course to hit it, when it does not brake or turn
+	};
+	const SlowedFor &GetSlowedFor() const { return m_slowedFor; }
+	// Time does not slow down for this one any more, until the ship has passed it or the autopilot ends
+	SlowedFor IgnoreSlowdown();
 	bool IsPaused() const { return m_timeAccel == TIMEACCEL_PAUSED; }
 
 	float GetTimeAccelRate() const { return s_timeAccelRates[m_timeAccel]; }
@@ -144,6 +154,9 @@ private:
 
 	static void EmitPauseState(bool paused);
 
+	void SlowDownFor(TimeAccel &accel, TimeAccel most, const SlowedFor &why); // FORK: cs53
+	void SlowDownForAutopilot(TimeAccel &accel); // FORK: cs53
+
 	void SwitchToHyperspace();
 	void SwitchToNormalSpace();
 
@@ -175,6 +188,8 @@ private:
 	TimeAccel m_timeAccel;
 	TimeAccel m_requestedTimeAccel;
 	bool m_forceTimeAccel;
+	std::string m_ignoredBody; // FORK: cs53, not saved either
+	SlowedFor m_slowedFor; // FORK: cs53, not saved: it is found again in the next frame
 	static const float s_timeAccelRates[];
 	static const float s_timeInvAccelRates[];
 };

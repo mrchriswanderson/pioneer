@@ -24,6 +24,7 @@ can undo a change without any error.
 | cs06 | The version on the screen | `COMMITTED` | [cs06-version-on-screen.md](cs06-version-on-screen.md) | B-074 |
 | cs07 | Missions with a story, and the agent that writes them | `LIVE-VERIFIED` | [cs07-story-missions.md](cs07-story-missions.md) | B-069 |
 | cs08 | Scanning ships, pilots with different skill, the chance of winning | `COMMITTED` | [cs08-scan-and-pilots.md](cs08-scan-and-pilots.md) | B-072, B-075, B-076 |
+| cs53 | The autopilot brakes in time for a moon, and slows time down by itself | `COMMITTED` | [cs53-autopilot-arrival.md](cs53-autopilot-arrival.md) | B-232 |
 | cs47 | Ships that are gone are taken off the lists of the scripts, and are not saved | `LIVE-VERIFIED` | [cs47-gone-ships.md](cs47-gone-ships.md) | B-203 |
 | cs45 | The AI trades the ship for another one | `LIVE-VERIFIED` | [cs45-trade-ships.md](cs45-trade-ships.md) | B-182 |
 | cs42 | A button on the bar at the top that opens the map with the ship in the middle | `LIVE-VERIFIED` | [cs42-find-my-ship-in-flight.md](cs42-find-my-ship-in-flight.md) | B-171 |
@@ -106,6 +107,7 @@ What an upstream merge could break, per change set.
 - **cs42:** upstream may add a button to the bar in `fx-window.lua`. Then the count in `numButtons` must be right again, or the last button is cut off. Then run the test `find-my-ship`.
 - **cs38:** upstream may change how `SystemView::Update` sets the system, or split the atlas from `SystemMapViewport` (a FIXME there says so). It may also take the key H on the map, or add such a
   button itself: then drop ours. Then run the test `find-my-ship`.
+- **cs53:** upstream may correct `maxdecel` in `AICmdFlyTo::TimeStepUpdate` itself, or change `Game::UpdateTimeAccel`. Then drop ours, or the fall of a moon counts twice. Then run the test `autopilot-arrival`.
 - **cs47:** upstream may change how `data/modules/PolicePatrol/PolicePatrol.lua` keeps its `target`. If it drops one that is gone itself, drop ours. Then run the test `gone-ships`.
 - **cs45:** nothing of upstream is touched, but `Ships.lua` repeats the rules of the ship market. Compare it with `buyShip` and `tradeInValue` in `04-shipMarket.lua` after a merge.
 - **cs40:** nothing of upstream is touched, but `Parts.lua` repeats the rules of the shop. Compare it with `equipment-outfitter.lua` and `ship-equipment.lua` after a merge.
@@ -130,6 +132,7 @@ What an upstream merge could break, per change set.
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | cs53. |
 | 2026-12-29 | cs47. |
 | 2026-12-29 | cs45. |
 | 2026-12-29 | cs42. |

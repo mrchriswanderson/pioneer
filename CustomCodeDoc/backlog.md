@@ -37,7 +37,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-232**.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-237**.
   B-181, B-215 and B-221 to B-224 are taken by work that is not merged yet, and B-216 to B-219 are kept for the work on mined rocks. B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -287,6 +287,11 @@ A small release right after r3 (Chris, 2026-12-29). The parts go into master one
   except in rare cases. Fixed in seven scripts, with a test ([cs47](change-sets/cs47-gone-ships.md))
 
 **After the pod works:** ship insurance (B-122) comes in r5 (Chris, 2026-12-29).
+
+#### 4.1.2 Release r3.2: bugs
+
+- [ ] **B-232** **Bug: the autopilot flew into a moon** (Chris, 2026-12-30). On the way outward from a planet to a moon it braked too late, at any time warp. r3.1 has the same code. Chris asked with it that the
+  autopilot slows time down by itself, goes back to the chosen speed, and tells the AI why; the AI may overrule it for one body. Written, not yet seen in a running game ([cs53](change-sets/cs53-autopilot-arrival.md))
 
 ### 4.2 Release r4: the ship computer
 
@@ -644,6 +649,9 @@ above: what you build could count for its track (B-140). A station of your own (
   - **What it is for** (Proposed): mining, rescuing escape pods, towing wrecks, and holding a ship
   - **Not checked yet:** the physics here is from memory. Look it up before it goes into a design
 
+- [ ] **B-234** **The autopilot also speeds time up by itself** on a long way, beyond the speed that was chosen (Proposed). It would use the limits of B-232
+- [ ] **B-235** **A window with options for the autopilot and the time warp** (Chris, 2026-12-30). (Proposed) The time limits, what it slows down for, whether the old speed comes back, and what happens with pirates
+
 **Places between the stars** (Chris, 2026-12-29). **No release yet.**
 
 - [ ] **B-175** **Places between the stars,** such as a drifting colony ship (Claude's idea, Chris said yes on 2026-12-29 to an entry without a release). It needs work in the engine: a ship can only
@@ -706,6 +714,7 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | New: B-232, a bug: the autopilot flew into a moon. B-234 and B-235, more for the autopilot and the time warp, with no release yet (Chris asked for B-235). |
 | 2026-12-30 | r3.1 is published (Chris). r3.2 is next. |
 | 2026-12-30 | New in r6: B-231, hailing other ships (Chris). |
 | 2026-12-30 | New: B-227, sensors that give readings, a guess what a thing is, a radar that links to an object, radar programs, and a library that grows. Also B-228 and B-229, what there is to scan, and B-230, elements (Chris). The details and releases wait for Chris. |

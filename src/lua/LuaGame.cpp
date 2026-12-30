@@ -509,6 +509,30 @@ static int l_game_get_requested_time_acceleration(lua_State *l)
 	return pushTimeAccel(l, accel);
 }
 
+// FORK: cs53 -- CustomCodeDoc/change-sets/cs53-autopilot-arrival.md
+// What the autopilot slows time down for: its name, the distance in metres and the seconds until the ship is there. Nothing when time runs as asked
+static int l_game_get_slowed_for(lua_State *l)
+{
+	const Game::SlowedFor &why = Pi::game->GetSlowedFor();
+	if (why.name.empty()) return 0;
+	LuaPush(l, why.name);
+	LuaPush(l, why.distance);
+	LuaPush(l, why.seconds);
+	return 3;
+}
+
+// FORK: cs53 -- do not slow down for this one. Returns its name, distance and seconds as above, and whether the ship is on course to hit it
+static int l_game_ignore_slowdown(lua_State *l)
+{
+	const Game::SlowedFor why = Pi::game->IgnoreSlowdown();
+	if (why.name.empty()) return 0;
+	LuaPush(l, why.name);
+	LuaPush(l, why.distance);
+	LuaPush(l, why.seconds);
+	LuaPush(l, why.hits);
+	return 4;
+}
+
 static int l_game_set_time_acceleration(lua_State *l)
 {
 	const std::string accel = LuaPull<std::string>(l, 1);
@@ -705,6 +729,8 @@ void LuaGame::Register()
 		{ "GetPartsFromDateTime", l_game_get_parts_from_date_time },
 		{ "SetTimeAcceleration", l_game_set_time_acceleration },
 		{ "GetTimeAcceleration", l_game_get_time_acceleration },
+		{ "GetSlowedFor", l_game_get_slowed_for }, // FORK: cs53
+		{ "IgnoreSlowdown", l_game_ignore_slowdown }, // FORK: cs53
 		{ "GetRequestedTimeAcceleration", l_game_get_requested_time_acceleration },
 		{ "GetHyperspaceTravelledPercentage", l_game_get_hyperspace_travelled_percentage },
 

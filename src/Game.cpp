@@ -5,6 +5,7 @@
 
 #include "Game.h"
 
+#include "AutopilotArrival.h" // FORK: cs53
 #include "Body.h"
 #include "DeathView.h"
 #include "FileSystem.h"
@@ -31,6 +32,7 @@
 #include "Space.h"
 #include "SpaceStation.h"
 #include "SystemView.h"
+#include "TerrainBody.h" // FORK: cs53
 #include "WorldView.h"
 #include "galaxy/GalaxyGenerator.h"
 #include "ship/PlayerShipController.h"
@@ -376,6 +378,54 @@ void Game::TimeStep(float step)
 	}
 }
 
+// FORK: cs53 -- CustomCodeDoc/change-sets/cs53-autopilot-arrival.md
+// Time runs at most this fast, because of this thing. What was asked for stays, so that speed comes back by itself
+void Game::SlowDownFor(TimeAccel &accel, TimeAccel most, const SlowedFor &why)
+{
+	if (most >= accel) return;
+	accel = most;
+	m_slowedFor = why;
+}
+
+// How fast time may run while the autopilot flies: by the time until the ship could reach something on its way
+void Game::SlowDownForAutopilot(TimeAccel &accel)
+{
+	SlowedFor why;
+	double seconds = INFINITY;
+	bool ignoredIsNear = false;
+	for (const Body *b : m_space->GetBodies()) {
+		const bool terrain = b->IsType(ObjectType::TERRAINBODY);
+		if (!terrain && !b->IsType(ObjectType::SPACESTATION)) continue;
+		const Frame *frame = Frame::GetFrame(m_player->GetFrame());
+		double radius = b->GetPhysRadius();
+		if (terrain) {
+			// near the ground its real height counts. The physical radius is that of the highest mountain, far above it on a small moon
+			const TerrainBody *ground = static_cast<const TerrainBody *>(b);
+			radius = frame->IsRotFrame() && frame->GetBody() == b ? ground->GetTerrainHeight(m_player->GetPosition().Normalized()) : ground->GetSystemBody()->GetRadius();
+		}
+		const vector3d toBody = b->GetPositionRelTo(m_player->GetFrame()) - m_player->GetPosition();
+		const vector3d vel = m_player->GetVelocity() - b->GetVelocityRelTo(m_player->GetFrame());
+		const double reach = AutopilotArrival::SecondsToReach(toBody, vel, radius);
+		if (!m_ignoredBody.empty() && b->GetLabel() == m_ignoredBody) {
+			ignoredIsNear = std::isfinite(reach);
+			continue;
+		}
+		if (reach < seconds) {
+			seconds = reach;
+			why = { b->GetLabel(), std::max(toBody.Length() - radius, 0.0), reach, AutopilotArrival::OnCourseToHit(toBody, vel, radius) };
+		}
+	}
+	if (!ignoredIsNear) m_ignoredBody.clear(); // it is behind the ship. The next one slows time down again
+	const int current = std::max(int(m_timeAccel) - int(TIMEACCEL_1X), 0);
+	SlowDownFor(accel, TimeAccel(int(TIMEACCEL_1X) + AutopilotArrival::FastestLevel(seconds, current)), why);
+}
+
+Game::SlowedFor Game::IgnoreSlowdown()
+{
+	m_ignoredBody = m_slowedFor.name;
+	return m_slowedFor;
+}
+
 bool Game::UpdateTimeAccel()
 {
 	PROFILE_SCOPED()
@@ -386,6 +436,8 @@ bool Game::UpdateTimeAccel()
 	}
 
 	TimeAccel newTimeAccel = m_requestedTimeAccel;
+	m_slowedFor = {}; // FORK: cs53
+	if (!m_player->AIIsActive()) m_ignoredBody.clear(); // FORK: cs53
 
 	// ludicrous speed
 	if (m_player->GetFlightState() == Ship::HYPERSPACE) {
@@ -408,7 +460,16 @@ bool Game::UpdateTimeAccel()
 		if (m_player->GetAlertState() == Ship::ALERT_SHIP_FIRING)
 			newTimeAccel = std::min(newTimeAccel, Game::TIMEACCEL_1X);
 
+		// FORK: cs53 -- after shots or a missile, time stays slow until the player or the AI asks for more
+		if (m_player->AIIsActive() && m_player->GetAlertState() >= Ship::ALERT_SHIP_FIRING && m_requestedTimeAccel > Game::TIMEACCEL_1X) {
+			newTimeAccel = Game::TIMEACCEL_1X;
+			RequestTimeAccel(newTimeAccel);
+		}
+
 		if (!m_forceTimeAccel) {
+			// FORK: cs53 -- the autopilot slows time down in good time. What was asked for stays, so time runs that fast again afterwards
+			if (m_player->AIIsActive())
+				SlowDownForAutopilot(newTimeAccel);
 
 			// if not forced - limit timeaccel to 10x when other ships are close
 			if (m_player->GetAlertState() == Ship::ALERT_SHIP_NEARBY)
@@ -419,6 +480,7 @@ bool Game::UpdateTimeAccel()
 				for (const Body *b : m_space->GetBodies()) {
 					if (b == m_player.get()) continue;
 					if (b->IsType(ObjectType::HYPERSPACECLOUD)) continue;
+					if (!m_ignoredBody.empty() && b->GetLabel() == m_ignoredBody) continue; // FORK: cs53
 
 					vector3d toBody = m_player->GetPosition() - b->GetPositionRelTo(m_player->GetFrame());
 					double dist = toBody.Length();
