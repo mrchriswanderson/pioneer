@@ -20,6 +20,13 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-30 -- A mineral scanner for r4
+
+**Work item:** B-225
+**Status:** `COMMITTED`, documents only
+
+- [2026-12-29-sensor-parts.md](2026-12-29-sensor-parts.md) sec. 11: three scanners that tell what a loose rock is made of, what the radar shows without one, and how the autopilot then mines.
+
 ## 2026-12-29 -- Chris's choices for ships of each species
 
 **Work item:** B-209 to B-214
