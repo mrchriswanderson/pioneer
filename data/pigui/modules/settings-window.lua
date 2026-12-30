@@ -690,6 +690,15 @@ local function showGameOptions()
 	if c then
 		Engine.SetResetViewOnHyperspaceExit(resetViewOnHyperspaceExit)
 	end
+
+	-- FORK: cs56 -- CustomCodeDoc/change-sets/cs56-time-speed.md
+	-- time-window.lua reads it. It is 0, so the button pulses, until the player changes it
+	local pulse
+	c,pulse = checkbox(lui.PULSE_TIME_BUTTON, Engine.SettingsGetInt("SteadyTimeButton") ~= 1, lui.PULSE_TIME_BUTTON_DESC)
+	if c then
+		Engine.SettingsSetInt("SteadyTimeButton", pulse and 0 or 1)
+		Engine.SaveSettings()
+	end
 end
 
 local optionsTabs = {

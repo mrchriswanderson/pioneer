@@ -20,6 +20,13 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-30 -- How fast time runs, at a glance
+
+**Work item:** B-249, [issue 168](https://github.com/mrchriswanderson/pioneer/issues/168)
+**Status:** `LIVE-VERIFIED` in hidden games. r3.2 is a proposal
+
+- [cs56](change-sets/cs56-time-speed.md): the speed stands beside the date. The button of the current speed is much lighter, and pulses softly when time is not at 1x. A game option switches the pulse off. When time runs slower than what was asked for, both show. The color of the button and a line above say who set the speed, and why.
+
 ## 2026-12-30 -- The AI sees the screen, a draft
 
 **Work item:** B-246, [issue 162](https://github.com/mrchriswanderson/pioneer/issues/162)
