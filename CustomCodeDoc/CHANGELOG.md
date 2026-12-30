@@ -22,7 +22,7 @@ metadata:
 
 ## 2026-12-29 -- A draft for the AI as a smart box, with backups
 
-**Work item:** B-203 to B-207, and B-080
+**Work item:** B-204 to B-208, and B-080
 **Status:** `COMMITTED`, documents only
 
 - [2026-12-29-ai-box-and-backups.md](2026-12-29-ai-box-and-backups.md): who does what between the captain, the AI and the ship computer, the AI's memory, backups in the escape pod and at stations, the Portable Memory Unit (PMU) for programs, logs and maps,
