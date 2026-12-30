@@ -52,7 +52,7 @@ Chris (2026-12-30): everybody can repair, a repair has a time line, and two engi
 
 ## 4. Tests
 
-`crew-work` runs the real scripts of the time line and the hull repair: 64 checks. `crew` has 29 more, 143 in all, for the AI's orders and the buttons of the crew page. The clock, the ship and the screen are stand-ins.
+`crew-work` runs the real scripts of the time line and the hull repair: 64 checks. `crew` has 34 more, 148 in all, for the AI's orders and the buttons of the crew page. The clock, the ship and the screen are stand-ins.
 Of sixteen mistakes put in on purpose they found fifteen. The last is a margin for rounding.
 
 **Not tested:** anything in a running game. Most of all: saving and loading during a repair, whether the engines count as off when they should, and the look of the page.
@@ -61,4 +61,5 @@ Of sixteen mistakes put in on purpose they found fifteen. The last is a margin f
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | The repair order works in flight. The test of the parts work found that it gave an error there. |
 | 2026-12-30 | First version. |

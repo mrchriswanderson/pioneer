@@ -1834,7 +1834,7 @@ local commands = {
 	crew = { args = { action = 'string', person = 'string', wage = 'number', lower_by = 'number', sure = 'boolean' }, run = function(a) -- cs70
 		local before = S.offer
 		local out = Crew.run(a, { array = array, station = dockedStation, ask = ask, mayFly = mayFly, fullAutonomy = fullAutonomy, practice = function() return Practice.active end })
-		if S.offer and S.offer ~= before then S.offer.station = dockedStation() end -- the question goes when the ship leaves
+		if S.offer and S.offer ~= before then S.offer.station = Game.player:GetDockedWith() end -- the question goes when the ship leaves
 		return out
 	end },
 

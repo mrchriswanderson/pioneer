@@ -64,6 +64,7 @@ station.GetSystemBody = function() return { type = 'STARPORT_SURFACE', parent = 
 stub.Ship = { exists = function() return true end, IsPlayer = function(self) return self.isPlayer end, UpdateEquipStats = function() end,
 	setprop = function(self, k, v) rawset(self, k, v) end, unsetprop = function(self, k) rawset(self, k, nil) end, hasprop = function(self, k) return rawget(self, k) ~= nil end,
 	GetFlightState = function(self) return self.dock and 'DOCKED' or 'FLYING' end, GetDockedWith = function(self) return self.dock end, GetAlertState = function() return nil end,
+	GetThrusterState = function() return { x = 0, y = 0, z = 0 } end,
 	GetCurrentAICommand = function() return nil end, GetHullPercent = function() return 100 end }
 local shipMeta = { __index = stub.Ship }
 local P
@@ -478,6 +479,18 @@ _, why = order { action = 'stop_work' }
 has('nothing is left to stop', why, 'nobody works')
 _, why = order { action = 'repair_hull' }
 has('no alloys', why, 'metal alloys')
+
+-- In flight, where there is no station
+begin 'xylophis'
+broken(2)
+P.dock = nil
+text, why = order { action = 'repair_hull' }
+has('the captain is asked in flight too', text or why, 'asked_the_player')
+press 'Yes, do it'
+check('and the work starts there', #CrewWork.jobs() == 1)
+text, why = order { action = 'list' }
+has('the list works in flight', text or why, '"hours_left"')
+has('and so does the stop', order { action = 'stop_work' }, '"stopped"')
 
 -- In full autonomy the captain is asked all the same, and a hired engineer says yes by themselves
 begin('xylophis', 'full')
