@@ -67,6 +67,13 @@ metadata:
 
 - [2026-12-30-life-support.md](2026-12-30-life-support.md): what the game has today, what a person needs per day by NASA's numbers, one number for the player, what can fail, and the ways out. For discussion. Nothing is built.
 
+## 2026-12-30 -- From the system overview to the system map
+
+**Work item:** B-285, [issue 220](https://github.com/mrchriswanderson/pioneer/issues/220)
+**Status:** `AWAITING REVIEW`, for r3.2
+
+- [cs62](change-sets/cs62-show-in-system-map.md): the right-click menu of the system overview has "Show in System Map". It opens that map with the body selected, in the middle, and near enough to see it.
+
 ## 2026-12-30 -- Engines that fail, and a tow, a draft
 
 **Work item:** B-290, [issue 244](https://github.com/mrchriswanderson/pioneer/issues/244), and B-291, [issue 245](https://github.com/mrchriswanderson/pioneer/issues/245)
