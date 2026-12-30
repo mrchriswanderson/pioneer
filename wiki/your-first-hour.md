@@ -98,8 +98,8 @@ Do this at every stop:
 
 ## Where to go next
 
-- Do three or four small jobs. They bring money, and a better reputation opens better jobs.
-- [Connect an AI](whats-new-in-r3.1.md#the-ai-copilot) and let it fly while you decide.
+- Do three or four small jobs. They bring money, and a better reputation opens better jobs. Then read [Making money](making-money.md).
+- [Connect an AI](whats-new-in-r3.1.md#the-ai-copilot) and let it fly while you decide: [Playing with your AI](playing-with-your-ai.md).
 - Read [Autopilot and warp](autopilot-and-warp.md) before a long flight, and [Hyperspace](hyperspace.md) before the first jump to another star.
 - To fly by hand, read [Basic flight](basic-flight.md) and [Keyboard and mouse controls](keyboard-and-mouse-controls.md).
 
