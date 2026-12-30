@@ -410,7 +410,8 @@ copilot (Chris, 2026-12-26). How it works is not designed yet. The first step wa
 - [ ] **B-102** **Smugglers:** a sealed box for a friendly captain, a police scan, and a choice that changes who trusts you (Claude)
 - [ ] **B-103** **Lurers:** pirates with a fake call for help (Claude)
 - [ ] **B-104** **Stories with bands:** a chapter can wait for a standing, and a choice can change two of them (Claude)
-- [ ] **B-276** **The escape pod flies back the way the ship came,** through the same hyperspace cloud, until a ship or a station saves the pilot (Chris, 2026-12-30). r5 is a proposal.
+- [ ] **B-276** **The escape pod flies back the way the ship came,** through the same hyperspace cloud, until a ship or a station saves the pilot (Chris, 2026-12-30, and yes to r5).
+  On its way the pod may also find another cloud that is not its own (Chris). Random clouds in every system get a design of their own.
   By the code, the cloud stays for 2 days and the pod is slow, so the hole must be kept open for it. Today's rescue stays as the last way out, so nobody gets stuck. A pirate or a friend
   who picks up the pod (B-123) fits in later: [issue 203](https://github.com/mrchriswanderson/pioneer/issues/203)
 - [ ] **B-122** **Insurance for the ship,** now that the escape pod works (Chris, 2026-12-29)
@@ -765,6 +766,7 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | B-276, the pod's way home, is confirmed for r5. The pod may also find another hyperspace cloud (Chris). |
 | 2026-12-30 | New: B-276, the escape pod flies back the way the ship came, through the same hyperspace cloud (Chris). r5 is a proposal. |
 | 2026-12-30 | Chris chose from Pioneer's two short lists: B-274 and B-275 for r4, and B-266 to B-269 and B-273 for r5. |
 | 2026-12-30 | New, with no release yet: the bugs B-263 to B-265, found while we read [Pioneer's 293 open issues](2026-12-30-pioneer-open-issues.md) (Chris). |
