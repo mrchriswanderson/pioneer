@@ -57,11 +57,11 @@ The distance to a planet or moon is measured to its middle, so take off its radi
 
 1. Ask for 1x.
 2. **Do not use `stop`.** The ship holds its speed and flies on towards the ground. Only `mine` brakes when it is stopped.
-3. `pioneer_fly` with `orbit`, `high`, around the planet or moon in front of you. The ship then aims beside it. At a station, use the planet that it circles.
+3. `pioneer_fly` with `orbit`, `high`, around the planet or moon in front of you. It then has a goal beside it, not on it. Close to the ground it may only brake at first, and not climb. At a station, use the planet that it circles.
 4. Tell the player at once, in one sentence: what is wrong, and what you did. They can steer to the side by hand, which you cannot.
 5. When the ship is in orbit, give the first order again. It then begins slowly.
 
-Nobody has tried this on a real approach that was too fast. It follows from how the autopilot works.
+**Flown once,** by a copilot at Amalthea: `orbit high`, ordered at 8.3 km and 743 m/s, had the ship down to 179 m/s at 2.6 km, with its hull at 100%. It only braked and did not climb, and the mining was then started again from there. Other cases, such as a heavier ship, a faster approach or a station, are not tried.
 
 ## 5. What you may overrule
 
