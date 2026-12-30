@@ -37,7 +37,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-334**. B-327 to B-329 are left out, because work that is not merged yet may use them. B-293, B-294 and B-300 to B-303 are left out, because work that is not merged yet may use them. B-287 is taken by work that is not merged yet, and so are B-245, B-255, B-232, B-234, B-235, B-283, B-284 and B-295 to B-298.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-336**. B-327 to B-329 are left out, because work that is not merged yet may use them. B-293, B-294 and B-300 to B-303 are left out, because work that is not merged yet may use them. B-287 is taken by work that is not merged yet, and so are B-245, B-255, B-232, B-234, B-235, B-283, B-284 and B-295 to B-298.
   B-181, B-215 and B-222 to B-224 are taken by work that is not merged yet. B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -417,7 +417,10 @@ A program cannot reach files, the network or the rest of the game.
 in every new game, with one program. CPU, memory and ports sit in sockets inside the computer. The main sensor uses the sensor slot, and small listening sensors use utility slots.
 Light is real, also in fights. Pirates get the same sensor limits. The AI may change the program during a fight, within limits agreed before the flight. The relic link is decided too (B-158). **Still open:** the relic lens and the relic core, in the [design](2026-12-29-ship-computer-and-sensors.md) sec. 10.
 
-#### 4.2.1 Release r4.1: drones and connected sensor arrays
+#- [ ] **B-334** **Ships and parts in the main menu:** a view of every ship, turning, with its engines, landing gear, paint and numbers, and the parts that fit each slot (Chris, 2026-12-30: "to see the ship and run though all the parts
+  that can be added on"). (Proposed) r4: [issue 301](https://github.com/mrchriswanderson/pioneer/issues/301), [cs76](change-sets/cs76-ship-view.md)
+
+### 4.2.1 Release r4.1: drones and connected sensor arrays
 
 A small release right after r4 (Chris, 2026-12-29). It needs the tracks and the infrared tracker of r4.
 
@@ -510,6 +513,8 @@ They fly in r7 (B-211, B-214), and you choose parts in r8 (B-213). The details a
 
 - [ ] **B-209** **Ships of their own for each species.** The body in the species file (B-159) decides the look: size, air, heat, gravity, pace. First three ships of one slow, silicon people (sec. 3 and 7 there) (Chris's wish).
   **In r5:** outlines and models first, then one old, empty ship as a find, more than 50 light years out
+- [ ] **B-335** **Fitted parts are visible on the hull,** the mining cannon first, then the other cannons and the missiles (Chris, 2026-12-30: "like cannons and other items", as his wish was understood). Utility parts, scoops and turrets need a
+  place in the ship models first. (Proposed) r5: [issue 302](https://github.com/mrchriswanderson/pioneer/issues/302), [cs76](change-sets/cs76-ship-view.md) sec. 5
 - [ ] **B-210** **A generator that makes ships from parts,** before a release and not in the running game: model, nozzles, points for guns and cameras, collision shape, and mass, thrust and cargo that follow from the parts. A test
   checks that each ship fits its docking bay, turns and is fair. By what was read, no C++ (sec. 2 and 6) (Claude)
 
@@ -874,6 +879,7 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | New: B-334, ships and parts in the main menu, r4 proposed, and B-335, parts that are visible on the hull, r5 proposed (Chris). |
 | 2026-12-30 | New: B-333, the AI copilot's script is almost full and has to be split, for r4. |
 | 2026-12-30 | New in r8: B-332, what can be replaced and repaired where (Chris). B-312: a class 1 or 2 hyperdrive can be fitted in space (Chris). |
 | 2026-12-30 | New: B-330, unique ids, for r4, and B-331, programs outside the game, r5 proposed (Chris). B-329 is on a branch of its own. |

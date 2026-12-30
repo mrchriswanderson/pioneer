@@ -5,12 +5,14 @@
 #include "AnimationCurves.h"
 #include "Pi.h"
 #include "PiGui.h"
+#include "ShipType.h" // FORK: cs76
 #include "core/Log.h"
 #include "graphics/Graphics.h"
 #include "graphics/RenderTarget.h"
 #include "graphics/Renderer.h"
 #include "graphics/Texture.h"
 #include "profiler/Profiler.h"
+#include "scenegraph/Animation.h" // FORK: cs76
 #include "scenegraph/Tag.h"
 
 #include <algorithm>
@@ -18,6 +20,8 @@
 using namespace PiGui;
 
 ModelSpinner::ModelSpinner() :
+	m_linearThrust(0.f), // FORK: cs76
+	m_angularThrust(0.f),
 	m_spinning(true),
 	m_pauseTime(.0f),
 	m_rot(vector2f(DEG2RAD(-15.0), DEG2RAD(120.0))),
@@ -98,6 +102,9 @@ void ModelSpinner::Render()
 
 	r->SetLights(1, &m_light);
 	AnimationCurves::Approach(m_zoom, m_zoomTo, Pi::GetFrameTime(), 5.0f, 0.4f);
+	// FORK: cs76 -- the time makes the flames flicker
+	m_model->SetThrust(m_linearThrust, m_angularThrust);
+	m_model->SetRenderTime(Pi::GetApp()->GetTime());
 	m_model->Render(MakeModelViewMat());
 
 	r->ResolveRenderTarget(m_renderTarget.get(), m_resolveTarget.get(), extents);
@@ -174,4 +181,67 @@ vector2d ModelSpinner::GetTagPos(const char *tagName)
 
 	vector3f screenSpace = ModelSpaceToScreenSpace(tagNode->GetGlobalTransform().GetTranslate());
 	return { screenSpace.x, m_size.y - screenSpace.y };
+}
+
+// FORK: cs76 -- CustomCodeDoc/change-sets/cs76-ship-view.md
+bool ModelSpinner::HasTag(const char *tagName)
+{
+	return m_model && m_model->FindTagByName(tagName);
+}
+
+bool ModelSpinner::IsTagInFront(const char *tagName)
+{
+	const SceneGraph::Tag *tagNode = m_model ? m_model->FindTagByName(tagName) : nullptr;
+	if (!tagNode)
+		return false;
+
+	// The viewer looks along -z, so what is nearer than the center of the model has a larger z
+	const matrix4x4f modelView = MakeModelViewMat();
+	return (modelView * tagNode->GetGlobalTransform().GetTranslate()).z >= modelView.GetTranslate().z;
+}
+
+void ModelSpinner::SetThrusterColors(const char *shipId)
+{
+	const auto found = ShipType::types.find(shipId);
+	if (!m_model || found == ShipType::types.end())
+		return;
+
+	// The same directions as in the constructor of Ship, so that the ship looks as it does in flight
+	const ShipType &type = found->second;
+	if (type.isGlobalColorDefined) m_model->SetThrusterColor(type.globalThrusterColor);
+	for (int i = 0; i < THRUSTER_MAX; i++) {
+		if (!type.isDirectionColorDefined[i]) continue;
+		vector3f dir;
+		switch (i) {
+		case THRUSTER_FORWARD: dir = vector3f(0.f, 0.f, 1.f); break;
+		case THRUSTER_REVERSE: dir = vector3f(0.f, 0.f, -1.f); break;
+		case THRUSTER_LEFT: dir = vector3f(1.f, 0.f, 0.f); break;
+		case THRUSTER_RIGHT: dir = vector3f(-1.f, 0.f, 0.f); break;
+		case THRUSTER_UP: dir = vector3f(1.f, 0.f, 0.f); break;
+		case THRUSTER_DOWN: dir = vector3f(-1.f, 0.f, 0.f); break;
+		}
+		m_model->SetThrusterColor(dir, type.directionThrusterColor[i]);
+	}
+}
+
+void ModelSpinner::SetThrust(vector3d linear, vector3d angular)
+{
+	m_linearThrust = vector3f(linear);
+	m_angularThrust = vector3f(angular);
+}
+
+bool ModelSpinner::HasAnimation(const char *name)
+{
+	return m_model && m_model->FindAnimation(name);
+}
+
+void ModelSpinner::SetAnimation(const char *name, double progress)
+{
+	SceneGraph::Animation *animation = m_model ? m_model->FindAnimation(name) : nullptr;
+	if (!animation)
+		return;
+
+	animation->SetProgress(progress);
+	animation->Interpolate();
+	m_model->UpdateTagTransforms();
 }

@@ -27,6 +27,7 @@ can undo a change without any error.
 | cs64 | Keep your parts when you trade in your ship | Design, nothing is built | [cs64-keep-parts.md](cs64-keep-parts.md) | B-309 |
 | cs52 | Rocks with real weight | `LIVE-VERIFIED` | [cs52-real-rocks.md](cs52-real-rocks.md) | B-217 |
 | cs51 | Mined pieces look like rocks | `LIVE-VERIFIED` | [cs51-mined-rocks.md](cs51-mined-rocks.md) | B-216 |
+| cs76 | Ships and parts in the main menu | `IN PROGRESS` | [cs76-ship-view.md](cs76-ship-view.md) | B-334 |
 | cs58 | A game that is saved while a beam laser fires can be opened again | `AWAITING REVIEW` | [cs58-beam-saves.md](cs58-beam-saves.md) | B-262 |
 | cs56 | How fast time runs, who set the speed, and why | `LIVE-VERIFIED` | [cs56-time-speed.md](cs56-time-speed.md) | B-249 |
 | cs54 | A hyperspace cloud that is empty or gone does not stay selected on the system map | `AWAITING REVIEW` | [cs54-gone-cloud.md](cs54-gone-cloud.md) | B-243 |
@@ -111,6 +112,7 @@ What an upstream merge could break, per change set.
   `Projectile::StaticUpdate`, `AICmdKamikaze`, which catches the pieces, or the groups of `GunManager`. Then run the test `mining`.
 - **cs37:** upstream may change how far the radar or the labels in space reach. `verify-fork.sh` then fails: take the new numbers into `Sensors.lua`.
 - **cs56:** upstream may change the buttons in `time-window.lua`, or show the speed itself: then drop ours. It may also change the distances in `Game::UpdateTimeAccel`: take the new ones into `time-info.lua`. Then run the test `time-speed`.
+- **cs76:** upstream may add a button to the main menu, or give `ModelSpinner` thrust, animations or attached parts itself: then use theirs in `ship-view.lua` and drop ours. Then run the test `ship-view`.
 - **cs42:** upstream may add a button to the bar in `fx-window.lua`. Then the count in `numButtons` must be right again, or the last button is cut off. Then run the test `find-my-ship`.
 - **cs38:** upstream may change how `SystemView::Update` sets the system, or split the atlas from `SystemMapViewport` (a FIXME there says so). It may also take the key H on the map, or add such a
   button itself: then drop ours. Then run the test `find-my-ship`.
@@ -142,6 +144,7 @@ What an upstream merge could break, per change set.
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | cs76. |
 | 2026-12-30 | cs64, a design. |
 | 2026-12-30 | cs51, cs52. |
 | 2026-12-30 | cs51. |

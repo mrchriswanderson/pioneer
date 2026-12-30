@@ -9,6 +9,7 @@ local Lang = require 'Lang'
 local Vector2 = _G.Vector2
 local NewGameWindow = require("pigui.modules.new-game-window.class")
 local Saves = require 'modules.LogBook.Saves' -- FORK: cs19
+local ShipView = require 'pigui.modules.ship-view' -- FORK: cs76
 
 local lui = Lang.GetResource("ui-core")
 local qlc = Lang.GetResource("quitconfirmation-core")
@@ -129,7 +130,7 @@ local function showMainMenu()
 	MusicPlayer.playRandomSongFromCategory("menu", true)
 
 	local showContinue = canContinue()
-	local buttons = 4
+	local buttons = 5 -- FORK: cs76, 4 before
 
 	local winPos = Vector2(ui.screenWidth - mainButtonSize.x - 100, ui.screenHeight/2 - (buttons * mainButtonSize.y)/2 - (2*mainButtonSize.y)/2 - 8)
 
@@ -186,6 +187,7 @@ local function showMainMenu()
 				ui.saveLoadWindow:open()
 			end)
 
+			mainTextButton(ShipView.label, ShipView.tooltip, true, ShipView.open) -- FORK: cs76 -- CustomCodeDoc/change-sets/cs76-ship-view.md
 			mainTextButton(lui.OPTIONS, nil, true, showOptions)
 			mainTextButton(lui.ABOUT, nil, true, showAbout)
 			mainTextButton(lui.QUIT, nil, true, quitGame)

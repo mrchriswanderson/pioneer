@@ -55,6 +55,13 @@ void LuaObject<PiGui::ModelSpinner>::RegisterClass()
 		.AddFunction("setSize", &T::SetSize)
 		.AddFunction("setModel", &l_model_set_model)
 		.AddFunction("getTagPos", &T::GetTagPos)
+		// FORK: cs76 -- CustomCodeDoc/change-sets/cs76-ship-view.md
+		.AddFunction("hasTag", &T::HasTag)
+		.AddFunction("isTagInFront", &T::IsTagInFront)
+		.AddFunction("setThrusterColors", &T::SetThrusterColors)
+		.AddFunction("setThrust", &T::SetThrust)
+		.AddFunction("hasAnimation", &T::HasAnimation)
+		.AddFunction("setAnimation", &T::SetAnimation)
 		.AddFunction("draw", [](lua_State *l, T *obj) {
 			obj->Render();
 			obj->DrawPiGui();

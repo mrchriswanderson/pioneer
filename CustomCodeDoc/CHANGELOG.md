@@ -20,6 +20,13 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-30 -- Ships and parts in the main menu
+
+**Work item:** B-334, [issue 301](https://github.com/mrchriswanderson/pioneer/issues/301), and B-335, [issue 302](https://github.com/mrchriswanderson/pioneer/issues/302)
+**Status:** `IN PROGRESS`
+
+- [cs76](change-sets/cs76-ship-view.md): a view of every ship with its engines, landing gear, paint, numbers and the parts that fit each slot. Sec. 5 there has the plan for parts that are visible on the hull.
+
 ## 2026-12-30 -- Unique ids, and programs outside the game, two drafts
 
 **Work item:** B-330, [issue 293](https://github.com/mrchriswanderson/pioneer/issues/293), and B-331, [issue 292](https://github.com/mrchriswanderson/pioneer/issues/292)

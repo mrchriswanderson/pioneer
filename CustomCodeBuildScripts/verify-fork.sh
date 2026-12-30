@@ -3,8 +3,8 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/verify-fork.sh
-# Version: 1.36.0
-# Changed: 2026-12-30 11:23:13 AM PST
+# Version: 1.37.0
+# Changed: 2026-12-30 03:53:31 PM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   Is this fork still in order? Run it before every hand-off and during every upstream merge.
@@ -236,6 +236,9 @@ check_guards() {
   g "cs56 the distances that time-info.lua repeats" 5 'dist < 1000.0\|dist < std::min(rad + 0.0001 \* AU, rad \* 1.1)\|dist < std::min(rad + 0.001 \* AU, rad \* 2.5)\|dist < std::min(rad + 0.01 \* AU, rad \* 5.0)\|dist < std::min(rad + 0.1 \* AU, rad \* 500.0)' src/Game.cpp
   g "cs56 the copilot says that it set the speed" 3 "TimeInfo.set('ai')" data/modules/AIBridge/AIBridge.lua
   g "cs56 the pulse can be switched off" 1 'Engine.SettingsSetInt("SteadyTimeButton"' data/pigui/modules/settings-window.lua
+  g "cs76 the main menu has the button" 1 "mainTextButton(ShipView.label" data/pigui/views/mainmenu.lua
+  g "cs76 the spinner runs engines and animations for Lua" 6 '"hasTag"\|"isTagInFront"\|"setThrusterColors"\|"setThrust"\|"hasAnimation"\|"setAnimation"' src/pigui/LuaModelSpinner.cpp
+  g "cs76 the spinner shows the thrust" 1 'm_model->SetThrust(m_linearThrust, m_angularThrust);' src/pigui/ModelSpinner.cpp
   g "cs42 the bar at the top has the button" 1 "if FindMyShip.barButton()" data/pigui/modules/fx-window.lua
   g "cs42 the bar has room for it" 1 "IsDocked() and 7 or 6" data/pigui/modules/fx-window.lua
   g "cs51 a pulse of the cannon gives rocks" 1 'MinedPiece::Shot(' src/Projectile.cpp
@@ -322,4 +325,5 @@ echo "Total: $FAILS FAIL, $WARNS WARN"
 # 2026-12-30 - 1.32.0: Guards for cs54.
 # 2026-12-30 - 1.34.0: Guards for cs56.
 # 2026-12-30 - 1.36.0: Guards for cs58.
+# 2026-12-30 - 1.37.0: Guards for cs76.
 #-------------------------------------------------------------------------------------/
