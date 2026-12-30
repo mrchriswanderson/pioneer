@@ -18,7 +18,7 @@ run does not say that the game looks right.
 CustomCodeBuildScripts/test-mac.sh
 ```
 
-Expected at the end: `Total: 0 FAIL, 16 PASS`. The tests take about two minutes; the first build takes a few minutes. For one test,
+Expected at the end: `Total: 0 FAIL, 18 PASS`. The tests take about two minutes; the first build takes a few minutes. For one test,
 name it: `CustomCodeBuildScripts/test-mac.sh --no-build renderer`.
 
 | Test | Checks | Limit |
@@ -43,6 +43,8 @@ name it: `CustomCodeBuildScripts/test-mac.sh --no-build renderer`.
 | `ai-radar` | The AI finds ships 50, 5,000 and 900,000 km away, as many as the radar draws, and only near ones without a radar. A far ship cannot be scanned | 120 s |
 | `gone-ships` | Ships that disappear are taken off the lists of our scripts: no warning at saving, and the game loads. A saved game that was damaged before cs47 loads too | 180 s |
 | `gone-cloud` | A hyperspace cloud that is selected on the system map becomes empty, or goes away: the game goes on, and nothing stays selected. The cloud of a ship that left shows its details for two days | 120 s |
+| `time-speed` | The speed stands beside the date, its button is light and pulses, both speeds show when time runs slower than asked, and the color and a line say who set it: docked, paused, on the system map and in flight | 90 s |
+| `beam-saves` | A game that is saved while a beam laser fires, with a shot, a missile, an explosion, a loose piece and hyperspace clouds, loads with all of them. One without the values that cs58 added loads too | 180 s |
 | `lua-names` | Our game scripts use no name that nothing defines. The game would close at that line | 60 s |
 
 - **A test that hangs is stopped at its limit and fails.** So is everything it started.
@@ -80,6 +82,8 @@ Tried on 2026-12-25 with stand-ins:
 | 2026-12-30 | `rock-names`. |
 | 2026-12-30 | `mined-rocks`, `real-rocks`, `ai-rocks`, `rubbish`. |
 | 2026-12-30 | `mined-rocks`. |
+| 2026-12-30 | `beam-saves`. |
+| 2026-12-30 | `time-speed`. |
 | 2026-12-30 | `gone-cloud`. |
 | 2026-12-29 | `gone-ships`. |
 | 2026-12-29 | `distress-call`. |

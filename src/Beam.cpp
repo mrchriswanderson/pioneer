@@ -150,8 +150,7 @@ Beam::Beam(Body *parent, const ProjectileData &prData, const vector3d &pos, cons
 }
 
 Beam::Beam(const Json &jsonObj, Space *space) :
-	Body(jsonObj, space),
-	m_active(true)
+	Body(jsonObj, space)
 {
 	if (!s_sideMat) BuildModel();
 	m_flags |= FLAG_DRAW_LAST;
@@ -166,6 +165,11 @@ Beam::Beam(const Json &jsonObj, Space *space) :
 		m_age = projectileObj["age"];
 		JsonToColor(&m_color, projectileObj["color"]);
 		m_parentIndex = projectileObj["index_for_body"];
+
+		// FORK: cs58 -- CustomCodeDoc/change-sets/cs58-beam-saves.md
+		// Games saved before cs58 lack these two. Without them the beam stands still and hits nothing until it goes out
+		m_baseVel = projectileObj.value("base_vel", vector3d(0.0));
+		m_active = projectileObj.value("active", false);
 	} catch (Json::type_error &) {
 		throw SavedGameCorruptException();
 	}
@@ -188,6 +192,9 @@ void Beam::SaveToJson(Json &jsonObj, Space *space)
 	projectileObj["color"] = m_color;
 	projectileObj["age"] = m_age;
 	projectileObj["index_for_body"] = space->GetIndexForBody(m_parent);
+	// FORK: cs58 -- how it moves, and whether it can still hit something
+	projectileObj["base_vel"] = m_baseVel;
+	projectileObj["active"] = m_active;
 
 	jsonObj["projectile"] = projectileObj; // Add projectile object to supplied object.
 }

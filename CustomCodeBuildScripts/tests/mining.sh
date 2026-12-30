@@ -3,8 +3,8 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/tests/mining.sh
-# Version: 1.1.0
-# Changed: 2026-12-29 09:40:00 AM PST
+# Version: 1.2.0
+# Changed: 2026-12-30 12:20:00 PM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   FORK: cs32 -- CustomCodeDoc/change-sets/cs32-ai-mining.md
@@ -76,8 +76,8 @@ ui.registerModule('game', { id = 'mining-test', draw = function()
 	local state, reason = Mining.update(p)
 	if not state then return end
 	local P, m = Game.player, p.mined
-	say('%s: %s. %d shots, %d t, %d missed, %d rubbish left', state, reason, m.shots, m.tons, m.missed, m.rubbish_left)
-	if m.rubbish_left < 1 or m.goods[Commodities.rubbish:GetName()] then say('FAIL rubbish is caught') end
+	say('%s: %s. %d shots, %d t, %d missed, %d rubbish left, %d t cleaned', state, reason, m.shots, m.tons, m.missed, m.rubbish_left, m.cleaned_t)
+	if m.rubbish_left + m.cleaned_t < 1 or m.goods[Commodities.rubbish:GetName()] then say('FAIL rubbish is caught') end
 	if state ~= 'reached' or m.tons < 1 or P:GetComponent('CargoManager'):GetFreeSpace() ~= 16 - m.tons then say('FAIL nothing is mined') end
 	p = nil
 	Mining.hover()
@@ -120,4 +120,5 @@ echo "The ship mined a ton of ore, and stopped above the ground."
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # 2026-12-29 - 1.0.0: First version, for cs32.
 # 2026-12-30 - 1.1.0: Rocks have different weights (cs52).
+# 2026-12-30 - 1.2.0: Rubbish turns into dust, and is not left lying (B-254).
 #-------------------------------------------------------------------------------------/
