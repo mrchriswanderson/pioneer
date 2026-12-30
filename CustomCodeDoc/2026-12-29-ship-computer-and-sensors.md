@@ -1252,7 +1252,7 @@ Read in the code at `bb2edd898`. Nothing was run in the game.
 
 | | (Proposed) |
 | --- | --- |
-| **Slot** | A type of its own, `drone_bay`, with a size. Not a missile rack: that one only lets go |
+| **Slot** | A type of its own, `drone_bay`, with a size. Not a missile rack: that one only lets go. The DSMiner has a slot `vehicle_bay` for a shuttle already, and nothing in the game fits into it. It could take larger drones |
 | **Size** | By the drone's mass, as for missiles, where size 3 is 0.5 t and size 4 is 1 t. A collector of 0.5 t is as heavy as a missile of size 3. A sensor drone of 2 t is heavier than every missile |
 | **In the bay** | It gets fuel from the ship's tank, and programs from the ship computer. Repairs need spare parts |
 | **Without a bay** | A sensor drone can still be carried in the hold and put down, as in sec. 11.1 |
