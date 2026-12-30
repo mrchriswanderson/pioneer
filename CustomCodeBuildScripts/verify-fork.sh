@@ -3,8 +3,8 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/verify-fork.sh
-# Version: 1.27.0
-# Changed: 2026-12-29 08:33:07 PM PST
+# Version: 1.29.0
+# Changed: 2026-12-30 06:32:00 AM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   Is this fork still in order? Run it before every hand-off and during every upstream merge.
@@ -179,6 +179,7 @@ check_guards() {
   g "cs29 the pod comes before the player's death, twice" 2 'if (SavedByEscapePod(' src/Ship.cpp
   g "cs29 scripts can launch the pod" 1 '"LaunchEscapePod", l_player_launch_escape_pod' src/lua/LuaPlayer.cpp
   g "cs29 the pod has a name" 1 '"ESCAPE_POD": {' data/lang/ships/en.json
+  g "cs29 the pod's file gives no warning on the start screen" 1 '"type": "thruster"' data/ships/escape_pod.json
   g "cs29 no pods for sale or parked at stations" 1 "def.id ~= 'escape_pod'" data/modules/BulkShips.lua
   for mission in CargoRun Taxi FindPerson Scoop SearchRescue; do
     g "cs29 $mission ends when the ship is lost" 1 'Event.Register("onPlayerShipLost"' "data/modules/$mission/$mission.lua"
@@ -295,4 +296,5 @@ echo "Total: $FAILS FAIL, $WARNS WARN"
 # 2026-12-29 - 1.25.0: Guards for cs42.
 # 2026-12-29 - 1.26.0: Guard for cs47.
 # 2026-12-29 - 1.27.0: Guards for the message boxes of cs05.
+# 2026-12-30 - 1.29.0: Guard for the escape pod's thruster place.
 #-------------------------------------------------------------------------------------/
