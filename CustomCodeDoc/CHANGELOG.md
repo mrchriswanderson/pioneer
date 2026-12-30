@@ -62,7 +62,7 @@ metadata:
 
 ## 2026-12-30 -- Warp by program, more on the system map, and scan detectors, for r4
 
-**Work item:** B-236 to B-241
+**Work item:** B-236 to B-241, and B-279
 **Status:** `COMMITTED`, documents only
 
 - [Design](2026-12-29-ship-computer-and-sensors.md) sec. 5.7: a program slows time down by rules of its own, on top of the autopilot (B-232). The timing is calculated. Nothing is built.
@@ -70,6 +70,7 @@ metadata:
 - Sec. 5.6 there: the map can show rocks and other loose things too. Nothing is built.
 - Sec. 5.7 there: on the system map, a planet's icon goes away when its true size is larger. Nothing is built.
 - Sec. 5.8 there: your own ship on the system overview. Nothing is built.
+- Sec. 5.9 there: a filter that shows only hostile ships on the system map. Nothing is built.
 - Sec. 6.5 there: detectors that tell who scans us, and from where. Other ships have them too. Nothing is built.
 
 ## 2026-12-30 -- The info panel of the system map survives an empty cloud
