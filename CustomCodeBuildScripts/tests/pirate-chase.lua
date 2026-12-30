@@ -161,7 +161,13 @@ wait(12)
 check('it keeps its course', a.does, nil)
 check('and searches', Chase.isSearching(a), true)
 
--- A saved game
+-- A saved game. A ship that is gone must not be in it
+b.dead = nil
+Chase.attack(b)
+b.dead = true
+local kept = saved.PirateChase.save()
+check('a ship that is gone is not saved', kept[b], nil)
+check('the others are', kept[a] ~= nil, true)
 saved.PirateChase.load(saved.PirateChase.save())
 for _, run in ipairs(events.onGameEnd) do run() end
 for _, run in ipairs(events.onGameStart) do run() end

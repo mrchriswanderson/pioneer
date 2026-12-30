@@ -103,6 +103,13 @@ Event.Register('onGameStart', function()
 end)
 Event.Register('onGameEnd', function() S = {} end)
 
-Serializer:Register('PirateChase', function() return S end, function(data) loaded = next(data) and data or nil end) -- a save from before this script gives an empty table
+-- A ship that has left the game cannot be saved: the game would report an error, and the save would be lost
+local function save()
+	local out = {}
+	for ship, s in pairs(S) do if ship:exists() then out[ship] = s end end
+	return out
+end
+
+Serializer:Register('PirateChase', save, function(data) loaded = next(data) and data or nil end) -- a save from before this script gives an empty table
 
 return M
