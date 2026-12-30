@@ -47,8 +47,8 @@ One bad landing can cost everything you have. That is the reason to fly carefull
 
 ## 4. Crew
 
-- **Look at the ship first.** The Coronatrix (Mars start) and the Pumpkinseed (New Hope start) have room for one person: the player. There you cannot hire
-  anyone. The Xylophis (Barnard's Star start) has room for two.
+- **Look at the ship first.** The Coronatrix (Mars start) and the Pumpkinseed (New Hope start) have one seat: the player's. A crew member
+  can live in a passenger cabin there, so the ship needs a free one first. That cabin is then not free for passengers. The Xylophis (Barnard's Star start) has room for two.
 - Large ships need a crew. The station refuses the launch with too few or too many people.
 - People for hire are at the station: `pioneer_crew` with `candidates`. You can test each one once and ask once for a lower wage. **The player says yes to each person.** Beginners cost from about $10 a week.
 - **Wages are due every week of game time.** At 10000x, a week passes in one minute.

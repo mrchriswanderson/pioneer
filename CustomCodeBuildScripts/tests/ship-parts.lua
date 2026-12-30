@@ -70,7 +70,7 @@ local station = { label = 'Cydonia', exists = function() return true end, GetSys
 local P = setmetatable({ shipId = 'coronatrix', cargo_cap = 16, usedCargo = 0, label = 'TEST', fuel = 100 }, { __index = {
 	setprop = function(self, k, v) rawset(self, k, v) end, unsetprop = function(self, k) rawset(self, k, nil) end, hasprop = function(self, k) return rawget(self, k) ~= nil end,
 	UpdateEquipStats = function() end, IsPlayer = function() return true end, GetFlightState = function(self) return self.dock and 'DOCKED' or 'FLYING' end, GetDockedWith = function(self) return self.dock end,
-	GetAlertState = function() return nil end, GetCurrentAICommand = function() return nil end, GetHullPercent = function() return 100 end,
+	GetAlertState = function() return nil end, GetCurrentAICommand = function() return nil end, GetHullPercent = function() return 100 end, GetCrewInCabins = function() return 0 end,
 } })
 -- The window is drawn only for the buttons: 'pressed' is the one that the player clicks
 local ui = { modules = {}, pressed = nil }

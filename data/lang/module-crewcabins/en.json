@@ -1,0 +1,6 @@
+{
+  "LIVES_IN_CABIN": {
+    "description": "Shown to the player in the window of somebody who can be hired, when the ship has no free seat but a free passenger cabin",
+    "message": "Your ship has no free seat. I would live in one of your passenger cabins."
+  }
+}

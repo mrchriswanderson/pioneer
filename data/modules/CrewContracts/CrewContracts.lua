@@ -18,6 +18,7 @@ local PlayerState = require 'PlayerState'
 
 local l = Lang.GetResource("module-crewcontracts")
 local lui = Lang.GetResource("ui-core")
+local lcabin = Lang.GetResource("module-crewcabins") -- FORK: cs71
 local lage = Lang.GetResource("module-age") -- FORK: cs30 -- CustomCodeDoc/change-sets/cs30-age.md
 
 local wage_period = 604800 -- a week of seconds
@@ -303,6 +304,9 @@ local onChat = function (form,ref,option)
 		candidate:PrintStats()
 		print("Attitude: ",candidate.playerRelationship)
 		print("Aspiration: ",candidate.estimatedWage)
+		-- FORK: cs71 -- CustomCodeDoc/change-sets/cs71-crew-in-cabins.md
+		local places, seats = Game.player:GetFreeCrewPlaces()
+		if seats == 0 and places > 0 then response = response .. '\n\n' .. lcabin.LIVES_IN_CABIN end
 		if response == "" then response = "\r" end
 		form:SetMessage(l.CREWDETAILSHEETBB:interp({
 			name = candidate.name .. '\n' .. lage.AGE .. ': ' .. candidate:GetAge(), -- FORK: cs30
