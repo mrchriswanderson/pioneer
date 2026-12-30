@@ -21,6 +21,7 @@ local SpaceStation = require 'SpaceStation'
 local PlayerState = require 'PlayerState'
 local ShipDef = require 'ShipDef'
 local ui = require 'pigui'
+local TimeInfo = require 'pigui.modules.time-info' -- cs56
 local Practice = require 'modules.AIBridge.Practice'
 local Scan = require 'modules.AIBridge.Scan'
 local Memory = require 'modules.AIBridge.Memory' -- cs19
@@ -1134,7 +1135,7 @@ local function updateJump(p)
 	if P:GetWheelState() == 1 then P:ToggleWheelState() end
 	if p.state == 'leaving' then
 		p.state = 'getting away'
-		if p.accel then Game.SetTimeAcceleration(p.accel) end
+		if p.accel then Game.SetTimeAcceleration(p.accel) TimeInfo.set('ai') end -- cs56
 	end
 	if P:GetWheelState() ~= 0 then return end -- with the landing gear down the game breaks the jump off
 	if not Stars.farEnough() then
@@ -1191,6 +1192,7 @@ local function watch()
 		closing > 0 and 'coming nearer' or 'moving away', math.abs(round(closing)))
 	if accel ~= '1x' then
 		Game.SetTimeAcceleration('1x')
+		TimeInfo.set('game', 'because an unknown ship is near') -- cs56
 		if S.program then S.program.accel = nil end
 		S.slowed = { accel = accel, waited = 0, program = S.program }
 		text = text .. string.format('. Time went from %s down to 1x. Scan the ship with pioneer_scan and tell the player in one sentence what you think. If it looks harmless, %s', accel,
@@ -1245,7 +1247,7 @@ local function updateProgram()
 		if flight ~= 'FLYING' then return end
 		if P:GetWheelState() == 1 then P:ToggleWheelState() end
 		p.state = 'flying'
-		if p.accel then Game.SetTimeAcceleration(p.accel) end
+		if p.accel then Game.SetTimeAcceleration(p.accel) TimeInfo.set('ai') end -- cs56
 		return
 	end
 	if p.action == 'mine' then -- cs32
@@ -1897,6 +1899,7 @@ local function handle(req)
 	end
 	local ok, r = pcall(c.run, args)
 	if not ok then return nil, tostring(r) end
+	if req.method == 'time' or args.sleep then TimeInfo.set('ai') end -- cs56
 	return r
 end
 
