@@ -7,7 +7,7 @@
 # Changed: 2026-12-30 12:00:00 PM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
-#   FORK: cs59 -- CustomCodeDoc/change-sets/cs59-arrival-time.md
+#   FORK: cs60 -- CustomCodeDoc/change-sets/cs60-arrival-time.md
 #   Is the arrival time on the screen true? The autopilot flies to a moon, to a far station, into an orbit and to a port on the
 #   ground, in a hidden window and with fast time. Each time that was shown on the way is compared with the real arrival.
 #   Started by CustomCodeBuildScripts/test-mac.sh.
@@ -129,5 +129,5 @@ echo "The arrival time on the screen agrees with the real arrival."
 #=====================================================================================\
 # Change Log (oldest first; add new entries at the end)
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
-# 2026-12-30 - 1.0.0: First version, for cs59.
+# 2026-12-30 - 1.0.0: First version, for cs60.
 #-------------------------------------------------------------------------------------/

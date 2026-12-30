@@ -78,7 +78,7 @@ TEST_CASE("Autopilot arrival: time")
 	}
 }
 
-// FORK: cs59 -- CustomCodeDoc/change-sets/cs59-arrival-time.md
+// FORK: cs60 -- CustomCodeDoc/change-sets/cs60-arrival-time.md
 TEST_CASE("Autopilot arrival: the time on the screen")
 {
 	const double none = INFINITY; // enough fuel

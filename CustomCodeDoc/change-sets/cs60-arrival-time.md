@@ -1,17 +1,17 @@
 ---
-name: cs59-arrival-time
-description: Change set cs59 -- the time until the autopilot or the AI copilot arrives, in the line that names the destination. Read it before you change how that time is worked out or shown, or how the autopilot speeds up and brakes.
+name: cs60-arrival-time
+description: Change set cs60 -- the time until the autopilot or the AI copilot arrives, in the line that names the destination. Read it before you change how that time is worked out or shown, or how the autopilot speeds up and brakes.
 metadata:
   status: draft -- for Chris to review
   owner: Chris
   written: 2026-12-30
 ---
 
-# cs59: when the ship arrives
+# cs60: when the ship arrives
 
 | | |
 | --- | --- |
-| **Change set** | cs59 |
+| **Change set** | cs60 |
 | **Work item** | B-256, [issue 176](https://github.com/mrchriswanderson/pioneer/issues/176), the second part. For r4 |
 | **Status** | `IN PROGRESS` |
 | **Needs** | [cs53](cs53-autopilot-arrival.md) and [cs57](cs57-destination.md) |

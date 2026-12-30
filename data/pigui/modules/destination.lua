@@ -45,7 +45,7 @@ function Destination.distance(body)
 	return ui.Format.Distance(math.max(Game.player:GetAltitudeRelTo(body), 0))
 end
 
--- FORK: cs59 -- CustomCodeDoc/change-sets/cs59-arrival-time.md
+-- FORK: cs60 -- CustomCodeDoc/change-sets/cs60-arrival-time.md
 -- When the ship is there, in game time. Empty when nobody can say: around a planet, and beside the station while it docks
 function Destination.arrival(body)
 	local player = Game.player

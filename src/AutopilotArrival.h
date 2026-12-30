@@ -43,7 +43,7 @@ namespace AutopilotArrival {
 		return (2.0 * sqrt(accel * distance + 0.5 * closing * closing) - closing) / accel;
 	}
 
-	// FORK: cs59 -- CustomCodeDoc/change-sets/cs59-arrival-time.md
+	// FORK: cs60 -- CustomCodeDoc/change-sets/cs60-arrival-time.md
 	// How long the autopilot really needs, for the screen. It aims at 0.9 times the highest speed at which it could still stop
 	// (calc_ivel in Propulsion.cpp), so it brakes with 0.9 * 0.9 of what the ship can do.
 	static constexpr double BRAKING_PART = 0.81;

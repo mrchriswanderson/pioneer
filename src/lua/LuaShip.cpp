@@ -1476,7 +1476,7 @@ static int l_ship_get_ai_destination(lua_State *l)
 	return 1;
 }
 
-// FORK: cs59 -- CustomCodeDoc/change-sets/cs59-arrival-time.md
+// FORK: cs60 -- CustomCodeDoc/change-sets/cs60-arrival-time.md
 // Seconds of game time until the autopilot is there, or nil when nobody can say
 static int l_ship_get_seconds_to_arrival(lua_State *l)
 {
@@ -1617,7 +1617,7 @@ void LuaObject<Ship>::RegisterClass()
 		{ "SetFlightControlState", l_ship_set_flight_control_state },
 		{ "GetCurrentAICommand", l_ship_get_current_ai_command },
 		{ "GetAIDestination", l_ship_get_ai_destination }, // FORK: cs57
-		{ "GetSecondsToArrival", l_ship_get_seconds_to_arrival }, // FORK: cs59
+		{ "GetSecondsToArrival", l_ship_get_seconds_to_arrival }, // FORK: cs60
 
 		{ 0, 0 }
 	};

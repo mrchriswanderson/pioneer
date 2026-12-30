@@ -1075,7 +1075,7 @@ Body *AICmdFlyTo::GetDestination() const
 	return frame->GetBody();
 }
 
-// FORK: cs59 -- CustomCodeDoc/change-sets/cs59-arrival-time.md
+// FORK: cs60 -- CustomCodeDoc/change-sets/cs60-arrival-time.md
 // Until it is beside the station. How long the last part takes depends on the port
 double AICmdDock::GetSecondsToArrival() const
 {
