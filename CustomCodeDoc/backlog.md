@@ -342,7 +342,7 @@ A small release right after r4 (Chris, 2026-12-29). It needs the tracks and the 
   Decided too (Chris): your own array with drones and satellites, a station's for a fee, and a friendly band's by a deal
 - [ ] **B-202** **A database in the ship computer:** whom you met, where, what they flew and what happened (Chris, 2026-12-29: "I like the database in the computer"). A program looks things up in real
   time, such as "this ship attacked us before", which a language model cannot do. The AI reads and tidies the same records between fights. Storage is limited, and a part to buy. It is not the captain's
-  memory (B-080). r4.1 and the details are Claude's proposal: [design](2026-12-29-ship-computer-and-sensors.md) sec. 5.6
+  memory (B-080). It is lost with the ship unless there is a backup, and an escape pod with a backup port keeps the data (Chris, 2026-12-29). r4.1 and the other details are Claude's proposal: [design](2026-12-29-ship-computer-and-sensors.md) sec. 5.6
 
 ### 4.3 Release r5: living stories
 
@@ -621,6 +621,7 @@ station of your own (B-148, B-155). The details are Claude's proposal: [draft](2
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | B-202: the database is lost with the ship unless there is a backup. An escape pod with a backup port keeps it (Chris). |
 | 2026-12-29 | New: B-202, a database in the ship computer (Chris). r4.1 is Claude's proposal. |
 | 2026-12-29 | B-195 to B-201 have a design, as a draft. |
 | 2026-12-29 | New in r7: factions, wars, and people who belong somewhere, B-195 to B-201 (Chris). |
