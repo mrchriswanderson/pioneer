@@ -266,6 +266,7 @@ local function refreshScreen()
 	if tab and (tab.id == 'equipmentMarketView' or tab.id == 'shipMarketView') then view:refreshTab(view.currentTab) end
 end
 Parts.refreshScreen = refreshScreen
+Parts.handleOf, Parts.find = handleOf, find -- cs64
 
 local function instance(equip) return equip:isProto() and equip:Instance() or equip end
 

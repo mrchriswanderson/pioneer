@@ -1,6 +1,6 @@
 ---
 name: cs64-keep-parts
-description: Change set cs64, a design -- when you trade in your ship, you choose which parts the yard moves to the new one, for a fee. Read it before you change the ship market, the copilot's trade_ship, or what a trade-in pays.
+description: Change set cs64 -- when you trade in your ship, you choose which parts the yard moves to the new one, for a fee. Read it before you change the ship market, the copilot's trade_ship, or what a trade-in pays.
 metadata:
   status: draft -- for Chris to review
   owner: Chris
@@ -13,9 +13,10 @@ metadata:
 | --- | --- |
 | **Change set** | cs64 |
 | **Work item** | B-309, [issue 260](https://github.com/mrchriswanderson/pioneer/issues/260) |
-| **Release** | r4 is a proposal. The code waits until r3.2 is published |
-| **Status** | Design only. Nothing is built, and nothing ran in the game |
-| **Will touch** | Upstream's `data/pigui/modules/station-view/04-shipMarket.lua`. Ours: `data/modules/AIBridge/Ships.lua`, `copilot/src/server.ts`, and a new file for the rules |
+| **Release** | (Proposed) r4, with [cs65](cs65-parts-in-the-hold.md) and [cs66](cs66-fit-from-the-hold.md). The code waits until r3.2 is published |
+| **Status** | Built on a branch, on top of cs66. **Not tried in the game yet:** only the scripts were tested, without a screen |
+| **Touches** | `data/pigui/modules/station-view/04-shipMarket.lua`, `data/libs/CargoManager.lua` |
+| **Files of ours** | `data/libs/ShipTrade.lua` (the rules), `data/pigui/libs/keep-parts.lua` (the list on the screen), `data/libs/SpareParts.lua`, `data/lang/module-spareparts/en.json`, `data/modules/AIBridge/Ships.lua`, `data/modules/AIBridge/Parts.lua`, `data/modules/AIBridge/AIBridge.lua`, `copilot/src/server.ts`, `CustomCodeBuildScripts/tests/ship-parts.lua` |
 | **Related** | [Spare parts in the hold](../2026-12-30-spare-parts.md), B-312; [cs45](cs45-trade-ships.md), the AI trades the ship; [cs40](cs40-ship-parts.md), the parts of the ship |
 
 ## 1. Why
@@ -45,15 +46,23 @@ that take the 5 MW cannon are the Skipjack (78 t, a crew of 1, $175,779 without 
 
 ## 3. What the player sees
 
-(Proposed) A step between "Buy Ship" and the sale:
+In the ship market, above the picture of the ship: **"Keep parts of your ship".** It opens a list of the old ship's parts, with a box for each.
 
-- **A list of the old ship's parts,** each with a choice: **move** or **sell with the ship**. A part that cannot move says why: "size 2, the place is size 1", "no such place", "the place is taken by ...",
-  or "no room: needs 4 m3, 2 m3 are free".
-- **"Move all that fits"** in one click. When two parts want one place, the dearer one gets it, and the player can change that.
-- **The sum,** always in view: the new ship, the trade-in, the yard's fee, and what is left to pay.
-- **A warning** when the new ship would have no autopilot, radar or hyperdrive, or cannot do an accepted mission.
+- **Each line says where the part goes and what it costs:** into the new ship, or into the hold. A part that stays with the old ship says why.
+- **"Keep all that fits"** ticks all that go into the new ship.
+- **The price after the trade-in** is the sum with the chosen parts.
+- **A warning** is always there when the new ship would have no autopilot, radar or hyperdrive.
 
-Nothing is moved unless it is chosen. Whoever chooses nothing gets today's trade, at today's price.
+Nothing is moved unless it is chosen. Whoever chooses nothing gets today's trade, at today's price. While the list is open, the picture of the ship makes room for it.
+
+**Where a part goes:**
+
+| | |
+| --- | --- |
+| **Into the new ship** | There is an empty place of its size, there is room, and the yard has the level for it (cs66). The dearest part goes first |
+| **In the place of a factory part** | Only when that one is cheaper. The station buys the factory part at 80% |
+| **Into the hold** | It does not go into the ship, and the new hold has room beside the cargo. No fee, because nothing is fitted |
+| **Sold with the old ship** | Thrusters, cabins, cargo racks and missile mounts, and what has no room anywhere |
 
 ## 4. The price
 
@@ -68,37 +77,27 @@ So "more for large parts" works as a percentage, and an extra rate for them has 
 
 Example, the 5 MW mining cannon for $3,700, to a ship that can carry it: moving it costs $2,960 of the trade-in and a fee of $370, so $3,330. A new one costs $3,700.
 
-## 5. What the code says
+## 5. How it works
 
-- **A part cannot be stored in the hold.** The hold takes only trade goods (`CargoManager:AddCommodity`), and a part is something else. Storing one needs a new kind of cargo with a weight, a place in the
-  saved game, and rules for jettison, pirates and scans. Chris wants it (2026-12-30), so it is
-  a design of its own: [spare parts](../2026-12-30-spare-parts.md), B-312. (Proposed) It comes right after this one.
-- **The parts are removed when the ship's type changes** (`EquipSet:OnShipTypeChanged`), but each one is an object that can be installed again. (Proposed) Take the chosen ones out first, the missiles before their
-  bay, and install them after the factory parts.
-- **Not everything may be moved:** thrusters belong to the hull, because their size and number differ. A part that is fixed in the ship stays. A trade with passengers on board is refused for the AI already.
+- **`ShipTrade.plan` changes nothing.** It returns where each part goes and what it costs. `ShipTrade.takeOut` takes the parts out of the old ship, and `ShipTrade.putIn` puts them into the new one. The screen and the AI use all three.
+- **If a part cannot be taken out,** there is no trade, and nothing is paid. If it does not go into the new ship, it goes into the hold and its fee comes back. If the hold is full too, it is sold.
 - **A moved hyperdrive keeps its fuel.** The fuel is stored in the drive.
-- **The cargo scoop is made for its ship.** Its size, weight and price depend on the hull and the hold (`CargoScoopType:SpecializeForShip`). It must be fitted anew from the basic part, because fitting it twice
-  adds the numbers twice. If it is worth more on the new ship, the player pays the difference. Otherwise moving a scoop to a large freighter and selling it there would make money from nothing.
-- **Free room counts too:** each hull has a volume for parts, and the factory parts use some of it.
-- **Moved cargo racks add space.** Today a trade is refused when the cargo is more than the bare hull holds. (Proposed) Count the racks that move.
-- **The rules exist twice today,** in the ship market and in `Ships.lua`. (Proposed) One file of ours plans the trade (what moves, why not, the price) without changing anything, and then does it. The screen and the
-  AI both use it, so they can never differ.
+- **The cargo scoop is made anew for its ship** from the basic part. If it is worth more on the new ship, the player pays the difference. Otherwise moving a scoop to a large freighter and selling it there would
+  make money from nothing.
+- **Sets,** such as twin guns, need a place for a set of the same number.
 
 ## 6. The AI
 
-- `pioneer_station`, `ships` with a `ship`: a list `would_move` with the fee for each part, and `cannot_move` with the reasons.
-- `pioneer_deal`, `trade_ship`: a new field `keep`, a list of part handles from `installed`, or `all_that_fits`. Without it the trade is the same as now.
-- The question to the player names what moves, the fee, and what is still missing.
-- If a part on the list was sold in the meantime, or no longer fits, nothing is done.
+- `pioneer_station`, `ships` with a `ship`: `our_parts` says for each part where it would go, what it costs, and why not into the ship. `all_that_fits_costs` is the sum for those that fit.
+- `pioneer_deal`, `trade_ship`: the field `keep` takes handles from `our_parts`, or `all_that_fits`. Without it the trade is the same as before.
+- **The question to the player** names what the yard moves, and what is still missing. The AI has no hands: the yard does the work.
+- If a part is gone after the player's Yes, or goes to another place than the question said, nothing is done.
 
-## 7. Tests to write
+## 7. Tests
 
-- Without a choice, the price and the ship are the same as today, for all types of ship on sale.
-- Each part moves once: none is lost, and none is there twice. Mass, volume and money add up.
-- Move parts back and forth between two ships: the money never grows. The cargo scoop above all.
-- A missile bay with missiles, a hyperdrive with fuel, cargo racks with cargo.
-- Too little money, or a part that does not fit: nothing has changed.
-- A save and a load after the trade. The player's click and the AI's order leave the same ship.
+`tests/ship-parts.sh`: the AI's order and the real script of the ship market, with clicks; a trade for each type of ship; money is never made; each part is there once; a yard without the level; a part that breaks on the way.
+
+**Not tested yet:** how the list looks, and a save and a load after the trade.
 
 ## 8. Open questions for Chris
 
@@ -109,5 +108,6 @@ Example, the 5 MW mining cannon for $3,700, to a ship that can carry it: moving 
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | Built. New against the design: a part that does not fit can go into the hold. |
 | 2026-12-30 | Parts in the hold are a design of their own, B-312 (Chris). |
 | 2026-12-30 | First version, a design. The fee is Chris's decision, its size is open. |

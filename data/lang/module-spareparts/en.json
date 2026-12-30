@@ -19,6 +19,30 @@
     "description": "Stands before the name of the selected spare part",
     "message": "In the hold"
   },
+  "KEEP_ALL": {
+    "description": "Button in the ship market",
+    "message": "Keep all that fits"
+  },
+  "KEEP_IN_HOLD": {
+    "description": "A part of the old ship that does not fit into the new one. {why} is a reason",
+    "message": "{name}: into the hold, {cost} ({why})"
+  },
+  "KEEP_IN_SHIP": {
+    "description": "A part of the old ship. {cost} is what it adds to the price of the trade",
+    "message": "{name}: into the new ship, {cost}"
+  },
+  "KEEP_LACKS": {
+    "description": "A warning. {parts} is a list, such as Autopilot, Radar",
+    "message": "The new ship has no: {parts}"
+  },
+  "KEEP_NOT": {
+    "description": "A part that goes with the old ship. {why} is a reason",
+    "message": "{name}: sold with the ship ({why})"
+  },
+  "KEEP_PARTS": {
+    "description": "Heading in the ship market. {number} parts of the old ship are chosen",
+    "message": "Keep parts of your ship: {number}"
+  },
   "LEVEL": {
     "description": "Why a yard cannot fit a part. {level} and {yard} are tech levels",
     "message": "this yard has tech level {yard}, and fitting it needs {level}"
@@ -66,6 +90,10 @@
   "OTHER_COUNT": {
     "description": "Why a part does not fit: some places take a set of several",
     "message": "it is a set for another place"
+  },
+  "PLACE_TAKEN": {
+    "description": "Why a part does not fit in the new ship",
+    "message": "its place has a part that is as good"
   },
   "SHOP": {
     "description": "Heading of the list of parts to buy into the cargo hold",

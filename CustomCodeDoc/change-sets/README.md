@@ -12,7 +12,7 @@ metadata:
 **What this is.** Every change we carry in one of upstream's files. Check each upstream merge against it, because a merge
 can undo a change without any error.
 
-**The next number is cs67.** cs13 was not used here. cs28, cs31, cs43, cs44, cs46, cs48 to cs50, cs53, cs55, cs57 and cs59 to cs63 are on branches of their own. cs64 is a design only. Numbers are never used twice.
+**The next number is cs67.** cs13 was not used here. cs28, cs31, cs43, cs44, cs46, cs48 to cs50, cs53, cs55, cs57 and cs59 to cs63 are on branches of their own. Numbers are never used twice.
 
 | # | Change set | Status | Document | Work item |
 | --- | --- | --- | --- | --- |
@@ -26,7 +26,7 @@ can undo a change without any error.
 | cs08 | Scanning ships, pilots with different skill, the chance of winning | `COMMITTED` | [cs08-scan-and-pilots.md](cs08-scan-and-pilots.md) | B-072, B-075, B-076 |
 | cs66 | Fit a part from the hold, and keep the old one | On a branch, not tried in the game yet | [cs66-fit-from-the-hold.md](cs66-fit-from-the-hold.md) | B-312 |
 | cs65 | Spare parts in the hold: buy, take out, sell | On a branch, not tried in the game yet | [cs65-parts-in-the-hold.md](cs65-parts-in-the-hold.md) | B-312 |
-| cs64 | Keep your parts when you trade in your ship | Design, nothing is built | [cs64-keep-parts.md](cs64-keep-parts.md) | B-309 |
+| cs64 | Keep your parts when you trade in your ship | On a branch, not tried in the game yet | [cs64-keep-parts.md](cs64-keep-parts.md) | B-309 |
 | cs52 | Rocks with real weight | `LIVE-VERIFIED` | [cs52-real-rocks.md](cs52-real-rocks.md) | B-217 |
 | cs51 | Mined pieces look like rocks | `LIVE-VERIFIED` | [cs51-mined-rocks.md](cs51-mined-rocks.md) | B-216 |
 | cs58 | A game that is saved while a beam laser fires can be opened again | `AWAITING REVIEW` | [cs58-beam-saves.md](cs58-beam-saves.md) | B-262 |
@@ -123,6 +123,7 @@ What an upstream merge could break, per change set.
 - **cs51:** upstream may change `MiningLaserSpawnTastyStuff` in `src/Projectile.cpp` and `src/Beam.cpp`, or merge the two. The piece must still come from `MinedPiece::Make`. Then run the test `mined-rocks`.
 - **cs54:** upstream may fix the same in `SystemView::Update` or in `getObjectData` of `system-view-ui.lua`. Then drop ours. Then run the test `gone-cloud`.
 - **cs47:** upstream may change how `data/modules/PolicePatrol/PolicePatrol.lua` keeps its `target`. If it drops one that is gone itself, drop ours. Then run the test `gone-ships`.
+- **cs64:** `buyShip` in `04-shipMarket.lua` calls `ShipTrade` in three places. Compare them when upstream changes how the new ship gets its parts.
 - **cs45:** nothing of upstream is touched, but `Ships.lua` repeats the rules of the ship market. Compare it with `buyShip` and `tradeInValue` in `04-shipMarket.lua` after a merge.
 - **cs40:** nothing of upstream is touched, but `Parts.lua` repeats the rules of the shop. Compare it with `equipment-outfitter.lua` and `ship-equipment.lua` after a merge.
 - **cs36:** upstream may change `placeAdvert` in `data/modules/Scoop/Scoop.lua`. Then the AI pays for a tip without a question again, without an error.
@@ -147,7 +148,7 @@ What an upstream merge could break, per change set.
 | When | What |
 | --- | --- |
 | 2026-12-30 | cs65 and cs66, spare parts in the hold. |
-| 2026-12-30 | cs64, a design. |
+| 2026-12-30 | cs64, first the design, then the code. |
 | 2026-12-30 | cs51, cs52. |
 | 2026-12-30 | cs51. |
 | 2026-12-30 | cs58. |

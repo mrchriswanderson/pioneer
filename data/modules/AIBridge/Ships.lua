@@ -14,14 +14,16 @@ local Game = require 'Game'
 local HullConfig = require 'HullConfig'
 local Passengers = require 'Passengers'
 local PlayerState = require 'PlayerState'
+local Lang = require 'Lang'
 local ShipDef = require 'ShipDef'
+local ShipTrade = require 'ShipTrade' -- cs64
 local Parts = require 'modules.AIBridge.Parts'
 
 local Ships = {}
 
 local G = 9.8066
 -- What a station pays for a ship and for the parts in it: as in the ship market
-local SHIP_PAYS, PARTS_PAY = 0.65, 0.8
+local SHIP_PAYS, PARTS_PAY = 0.65, ShipTrade.PARTS_PAY
 
 local function money(x) return Format.Money(x, true) end
 local function round(x, n) local m = 10 ^ (n or 0); return math.floor(x * m + 0.5) / m end
@@ -150,6 +152,31 @@ local function losses(station, def, fitted)
 end
 
 -- ---------------------------------------------------------------------------------------------------------------------
+-- cs64: the parts to keep
+
+local function reason(item) return item.why and Lang.GetResource('module-spareparts')[item.why]:interp(item.about or {}) or nil end
+
+-- What the AI asks for: 'all_that_fits', or handles
+local function wanted(station, def, fitted, keep)
+	if keep == 'all_that_fits' then return ShipTrade.allThatFit(Game.player, station, def, fitted) end
+	local out, seen = {}, {}
+	for handle in (keep or ''):gmatch('[^%s,]+') do
+		if not seen[handle] then seen[handle] = true; out[#out + 1] = Parts.find(handle) end
+	end
+	return out
+end
+
+-- Where the parts go, as one text
+local function where(plan)
+	local ship, hold = {}, {}
+	for _, item in ipairs(plan.items) do
+		if not item.to then error(item.part:GetName() .. ' cannot be kept: ' .. reason(item) .. (item.no_room and ', and the new hold has no room for it' or '') .. '. Nothing was done.', 0) end
+		table.insert(item.to == 'ship' and ship or hold, item.part:GetName())
+	end
+	return (#ship > 0 and '. The yard moves into the new ship: ' .. table.concat(ship, ', ') or '') .. (#hold > 0 and '. The yard puts into the hold: ' .. table.concat(hold, ', ') or '')
+end
+
+-- ---------------------------------------------------------------------------------------------------------------------
 -- The deal. It returns the same as those in AIBridge.lua
 
 function Ships.trade(station, a)
@@ -163,11 +190,23 @@ function Ships.trade(station, a)
 	local why = stuck(def)
 	if why then error('the ' .. def.name .. ' cannot be bought: ' .. why .. '. Nothing was done.', 0) end
 	local fitted, price = factory(def)
-	local gets, loses = tradeIn(), losses(station, def, fitted)
+	-- cs64: 'all that fits' is what fitted when the player was asked. After the Yes it must still go to the same places
+	local parts = wanted(station, def, fitted, a.keep)
+	local plan = ShipTrade.plan(P, station, def, fitted, parts)
+	local moves = where(plan)
+	if a.keep then
+		local list = {}
+		for _, part in ipairs(parts) do list[#list + 1] = Parts.handleOf(part) end
+		a.keep = table.concat(list, ' ')
+		a.moves = a.moves or moves
+		if a.moves ~= moves then error('the parts do not go to the same places any more. Nothing was done.', 0) end
+	end
+	local gets, loses = tradeIn(), losses(station, def, plan.fitted)
 	local old = ShipDef[P.shipId]
-	local text = string.format('Trade the ship: give the %s %s with all its parts for %s, and buy the %s %s for %s', old.name, P.label, money(gets), def.name, offer.label, money(price))
-	return { cost = price - gets, loses = loses, text = loses and text .. '. CAREFUL: ' .. loses or text, run = function()
-		PlayerState.AddMoney(gets - price)
+	local text = string.format('Trade the ship: give the %s %s with all its %sparts for %s, and buy the %s %s for %s', old.name, P.label, #plan.items > 0 and 'other ' or '', money(gets - plan.extra), def.name, offer.label, money(price)) .. moves
+	return { yard = #plan.items > 0, cost = price - gets + plan.extra, loses = loses, text = loses and text .. '. CAREFUL: ' .. loses or text, run = function()
+		if not ShipTrade.takeOut(plan) then error('a part could not be taken out. All is as before', 0) end -- cs64
+		PlayerState.AddMoney(gets - price - plan.extra)
 		station:ReplaceShipOnSale(offer, { def = old, skin = P:GetSkin(), pattern = P.model.pattern, label = P.label })
 		P:SetShipType(def.id)
 		P:SetSkin(offer.skin)
@@ -177,12 +216,13 @@ function Ships.trade(station, a)
 		local set, missing = P:GetComponent('EquipSet'), {}
 		for _, f in ipairs(fitted) do
 			local slot = set:GetSlotHandle(f.place)
-			if not (slot and set:CanInstallInSlot(slot, f.part) and set:Install(f.part, slot)) then missing[#missing + 1] = f.part:GetName() end
+			if not plan.sold[f.part] and not (slot and set:CanInstallInSlot(slot, f.part) and set:Install(f.part, slot)) then missing[#missing + 1] = f.part:GetName() end
 		end
+		local wrong = ShipTrade.putIn(plan) -- cs64
 		P:SetFuelPercent(100)
 		Parts.refreshScreen()
 		return 'The main tank is full' .. (P:GetInstalledHyperdrive() and ', the hyperdrive has no fuel yet' or '')
-			.. (#missing > 0 and '. NOT installed: ' .. table.concat(missing, ', ') or '')
+			.. (#missing > 0 and '. NOT installed: ' .. table.concat(missing, ', ') or '') .. (#wrong > 0 and '. ' .. table.concat(wrong, '; ') or '')
 	end }
 end
 
@@ -230,6 +270,13 @@ function Ships.onSale(station, a, array)
 			if one then
 				ship.before_you_buy, ship.comes_with = losses(station, def, fitted), array()
 				for _, f in ipairs(fitted) do ship.comes_with[#ship.comes_with + 1] = f.part:GetName() end
+				-- cs64: each part of ours, as if it were the only one
+				ship.our_parts = array()
+				for _, part in ipairs(ShipTrade.parts(P)) do
+					local item = ShipTrade.plan(P, station, def, fitted, { part }).items[1]
+					ship.our_parts[#ship.our_parts + 1] = { part = Parts.handleOf(part), name = part:GetName(), goes_into_the = item.to, costs = item.cost and round(item.cost) or nil, not_into_the_ship_because = reason(item) }
+				end
+				ship.all_that_fits_costs = ShipTrade.plan(P, station, def, fitted, ShipTrade.allThatFit(P, station, def, fitted)).extra
 			end
 			out[#out + 1] = ship
 		end
@@ -238,8 +285,8 @@ function Ships.onSale(station, a, array)
 	local mine = facts(ShipDef[P.shipId], one)
 	mine.name, mine.trade_in, mine.hyperdrive_class, mine.cargo_on_board_t, mine.crew_on_board = P.label, gets, P['hyperclass_cap'] or 0, P.usedCargo, P:CrewNumber()
 	return { station = station.label, ships = out, our_ship = mine, money = round(purse),
-		note = "to buy a ship always gives ours in payment: nobody can sell a ship without buying one, but a cheaper one brings money ('cost_after_trade_in' below 0). All parts go with the old ship, at 80% of their price; cargo and crew move over. "
-			.. "The new one has only its factory parts, so keep money for an autopilot, a radar and the hyperdrive's fuel. " .. (one and '' or "'ship' with a handle shows one in full, with what is missing. ") .. "pioneer_deal 'trade_ship' does it" }
+		note = "to buy a ship always gives ours in payment: nobody can sell a ship without buying one, but a cheaper one brings money ('cost_after_trade_in' below 0). All parts go with the old ship, at 80% of their price, except those that the player keeps; cargo and crew move over. "
+			.. "The new one has only its factory parts and those that the yard moves for 'keep' in 'trade_ship', so keep money for an autopilot, a radar and the hyperdrive's fuel. " .. (one and '' or "'ship' with a handle shows one in full, with what is missing and where each of our parts would go. ") .. "pioneer_deal 'trade_ship' does it" }
 end
 
 return Ships

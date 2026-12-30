@@ -2,7 +2,7 @@
 name: 2026-12-30-spare-parts
 description: A draft design for ship parts that you carry in the hold as spares and fit later, at a yard or by the crew (B-312) -- how much hold real parts take, the tech levels for fitting and repairing, what the crew can do, what the code allows, and the steps. Read it before any work on spares, on who can fit or repair a part, or on parts as cargo.
 metadata:
-  status: draft, partly decided, step 1 and half of step 2 are built on branches -- Chris wants parts in the hold, fitting by skill or at a yard, space by the size of the part, and a tech level for install and repair (2026-12-30); the rest is Claude's proposal
+  status: draft, partly decided, steps 1 and 2 are built on branches -- Chris wants parts in the hold, fitting by skill or at a yard, space by the size of the part, and a tech level for install and repair (2026-12-30); the rest is Claude's proposal
   owner: Chris
   written: 2026-12-30
 ---
@@ -157,7 +157,7 @@ spare like the others here.
 | Step | What | Release | Size |
 | --- | --- | --- | --- |
 | **1. Store** | Buy a part into the hold, take one out into the hold, sell it from there: [cs65](change-sets/cs65-parts-in-the-hold.md) | r4 | Built, not tried in the game yet |
-| **2. Equip and replace at a yard** | Fit a part from the hold, swap it with the one in its place and keep the old one, with the fitting level of sec. 2: [cs66](change-sets/cs66-fit-from-the-hold.md). Then the trade-in of [cs64](change-sets/cs64-keep-parts.md) | r4, **together with step 1** | cs66 is built, not tried in the game yet. The trade-in: medium |
+| **2. Equip and replace at a yard** | Fit a part from the hold, swap it with the one in its place and keep the old one, with the fitting level of sec. 2: [cs66](change-sets/cs66-fit-from-the-hold.md). Then the trade-in of [cs64](change-sets/cs64-keep-parts.md) | r4, **together with step 1** | Both are built, not tried in the game yet |
 | **3. Replace without a yard** | In flight or landed, by the rules of sec. 3: at first by the captain, with a line that shows the time left. Heavy parts need a yard | r4 if there is time, or r5 | Medium |
 | **4. Repair** | The small version below | r5 | Medium |
 

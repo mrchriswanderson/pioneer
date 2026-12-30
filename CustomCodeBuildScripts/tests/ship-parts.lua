@@ -94,7 +94,7 @@ for _, name in ipairs { 'TollTakers.TollTakers', 'PirateTypes.PirateTypes' } do 
 
 local real = { utils = 'data/libs/utils.lua', HullConfig = 'data/libs/HullConfig.lua', EquipSet = 'data/libs/EquipSet.lua', EquipType = 'data/libs/EquipType.lua', Equipment = 'data/libs/Equipment.lua',
 	['.Types'] = 'data/modules/Equipment/Types.lua', ['modules.AIBridge.Parts'] = 'data/modules/AIBridge/Parts.lua', ['modules.AIBridge.Ships'] = 'data/modules/AIBridge/Ships.lua', Passengers = 'data/libs/Passengers.lua',
-	CargoManager = 'data/libs/CargoManager.lua', SpareParts = 'data/libs/SpareParts.lua' }
+	CargoManager = 'data/libs/CargoManager.lua', SpareParts = 'data/libs/SpareParts.lua', ShipTrade = 'data/libs/ShipTrade.lua', ['pigui.libs.keep-parts'] = 'data/pigui/libs/keep-parts.lua' }
 local loaded = {}
 package.core = stub
 function logWarning(text) print('warning: ' .. text) end
@@ -705,6 +705,188 @@ for _, sort in ipairs(widget.market.SortKeys) do for _, way in ipairs { 1, -1 } 
 	widget.market:onSetSort(sort.id, way)
 	check('in every order the hold is first: ' .. sort.id, widget.market.equipmentList[1].plan)
 end end
+
+-- ---------------------------------------------------------------------------------------------------------------------
+-- cs64: keep parts when the ship is traded in
+
+local ShipTrade, HullConfig = require 'ShipTrade', require 'HullConfig'
+local function part(id) local h = handle(name(id)); return h end
+local function ours(id, to) for _, p in ipairs(listed(to, true).our_parts) do if p.name == name(id) then return p end end end
+
+-- The first officer. The autopilot goes into the new ship, the laser too if there is a place
+market('none', 0)
+local pilot, laserOld = installed 'misc.autopilot', installed(LASER1)
+local plain = newPrice 'molamola' - oldValue()
+local row = ours('misc.autopilot', 'molamola')
+check('the list says where a part goes', row.goes_into_the == 'ship' and row.costs == math.floor(0.9 * pilot.price + 0.5), row.costs)
+has('a cabin stays', ours('misc.cabin_s1', 'molamola').not_into_the_ship_because, 'bulky')
+text = deal { action = 'trade_ship', ship = listed('molamola').ship, keep = part 'misc.autopilot' .. ' ' .. part(LASER1) }
+has('the question names the parts', text, 'The yard moves into the new ship')
+check('and does not miss the autopilot any more', not text:find('no autopilot', 1, true))
+press 'No'
+check('after No all is as before', installed 'misc.autopilot' == pilot and installed(LASER1) == laserOld and cash == 1000000 and P.shipId == 'coronatrix')
+deal { action = 'trade_ship', ship = listed('molamola').ship, keep = part 'misc.autopilot' .. ' ' .. part(LASER1) }
+press 'Yes, do it'
+check('after Yes the same parts are in the new ship', P.shipId == 'molamola' and installed 'misc.autopilot' == pilot and installed(LASER1) == laserOld)
+check('at the fee and the lower trade-in', 1000000 - cash == plain + math.ceil(0.9 * (pilot.price + laserOld.price) - 1e-6), 1000000 - cash)
+check('and the factory parts too', installed 'thruster.default_s2' and installed(DRIVE2))
+
+-- A part that does not fit goes into the hold
+market('full', 0)
+set:Remove(installed(LASER1)); local two = install(LASER2, 'laser_front_s2')
+row = ours(LASER2, 'molamola')
+check('a laser of size 2 goes into the hold of a Mola Mola', row.goes_into_the == 'hold' and row.costs == math.floor(0.8 * two.price + 0.5) and row.not_into_the_ship_because, row.goes_into_the)
+plain = newPrice 'molamola' - oldValue()
+text = deal { action = 'trade_ship', ship = listed('molamola').ship, keep = part(LASER2), sure = true }
+has('and the AI hears it', text, 'puts into the hold')
+check('it is there', spare(LASER2) == two and 1000000 - cash == plain + math.ceil(0.8 * two.price - 1e-6) and P.usedCargo == hold():GetPartsSpace())
+
+-- All that fits, and what is refused
+market('full', 0)
+plain = newPrice 'molamola' - oldValue()
+deal { action = 'trade_ship', ship = listed('molamola').ship, keep = 'all_that_fits', sure = true }
+check('all that fits', P.shipId == 'molamola' and installed 'misc.autopilot' and installed(LASER1) and #hold():GetParts() == 0)
+check('the better drive of the factory stays', installed(DRIVE2) and not installed(DRIVE1))
+local function nothing(what, keep, why)
+	local _, no = deal { action = 'trade_ship', ship = listed('molamola').ship, keep = keep, sure = true }
+	has(what, no, why)
+	check(what .. ': nothing has changed', P.shipId == 'coronatrix' and cash == 1000000 and installed 'misc.autopilot' and #hold():GetParts() == 0)
+end
+market('full', 0)
+nothing('a cabin', part 'misc.cabin_s1', 'bulky')
+nothing('the thrusters', part 'thruster.default_s1', 'belong to the hull')
+nothing('a wrong handle', 'part:9999', "no part 'part:9999'")
+station.techLevel = 0
+row = ours('misc.autopilot', 'molamola')
+check('a yard without the level puts it into the hold', row.goes_into_the == 'hold' and row.not_into_the_ship_because:find 'needs', row.goes_into_the)
+station.techLevel = 8
+
+-- The ship changes between the question and the Yes
+market('none', 0)
+deal { action = 'trade_ship', ship = listed('molamola').ship, keep = part 'misc.autopilot' }
+set:Remove(installed 'misc.autopilot')
+press 'Yes, do it'
+check('a part that is gone stops the trade', P.shipId == 'coronatrix' and cash == 1000000)
+market('none', 0)
+deal { action = 'trade_ship', ship = listed('molamola').ship, keep = part 'misc.autopilot' }
+station.techLevel = 0
+press 'Yes, do it'
+check('another place for a part stops it too', P.shipId == 'coronatrix' and cash == 1000000 and installed 'misc.autopilot')
+station.techLevel = 8
+
+-- Between all ships: what is kept is there once, and money is never made. 'worth' is what all of it brings when it is sold
+local function worth()
+	local sum = 0
+	for _, e in pairs(set:GetInstalledEquipment()) do sum = sum + 0.8 * e.price end
+	for _, e in ipairs(hold():GetParts()) do sum = sum + 0.8 * e.price end
+	return sum
+end
+local traded = 0
+for _, to in ipairs(allShips) do for _, all in ipairs { true, false } do
+	market('full', 0); cash = 10000000
+	install('sensor.radar', set:GetFreeSlotForEquip(Equipment.Get 'sensor.radar').id)
+	local new = Equipment.Get(scoop):Instance(); new:SpecializeForShip(set.config); set:Install(new)
+	local drive = installed(DRIVE1); drive.storedFuel = 1
+	local factory, bare = {}, 0
+	for _, slot in pairs(HullConfig.GetHullConfig(to).slots) do
+		local e = slot.default and Equipment.Get(slot.default):Instance()
+		if e then
+			if e.SpecializeForShip then e:SpecializeForShip(HullConfig.GetHullConfig(to)) end
+			if slot.count then e:SetCount(slot.count) end
+			factory[#factory + 1] = { place = slot.id, part = e }; bare = bare + 0.8 * e.price
+		end
+	end
+	local before, handles, keep = worth(), {}, {}
+	for _, p in ipairs(ShipTrade.parts(P)) do
+		if ShipTrade.plan(P, station, stub.ShipDef[to], factory, { p }).items[1].to then keep[#keep + 1] = p; handles[#handles + 1] = handle(p:GetName()) end
+	end
+	plain = newPrice(to) - oldValue()
+	local ok, no = deal { action = 'trade_ship', ship = listed(to).ship, keep = all and 'all_that_fits' or table.concat(handles, ' '), sure = true }
+	if ok then
+		traded = traded + 1
+		check(to .. ': money is not made', worth() - (10000000 - cash - plain) <= bare + 1e-6, worth() - (10000000 - cash - plain) - bare)
+		check(to .. ': the volume and the hold add up', P.equipVolume <= P.totalVolume + 1e-6 and P.usedCargo == hold():GetPartsSpace() and P.usedCargo <= P.cargo_cap)
+		local slots = 0
+		for _, f in ipairs(factory) do if set:GetItemInSlot(set:GetSlotHandle(f.place)) then slots = slots + 1 end end
+		check(to .. ': no factory place is empty', slots == #factory, slots)
+		if not all then for _, p in ipairs(keep) do
+			local n = 0
+			for _, e in pairs(set:GetInstalledEquipment()) do if e == p or p.SpecializeForShip and e:GetPrototype() == p:GetPrototype() then n = n + 1 end end
+			for _, e in ipairs(hold():GetParts()) do if e == p then n = n + 1 end end
+			check(to .. ': ' .. p:GetName() .. ' is there once', n == 1, n)
+		end end
+	else
+		check(to .. ': refused, and nothing has changed', P.shipId == 'coronatrix' and cash == 10000000 and (tostring(no):find 'cannot be bought' or tostring(no):find 'cannot be kept'), no)
+	end
+end end
+check('most ships can be bought in this test', traded >= 30, traded)
+
+-- A part breaks on the way in: it is in the hold, and the fee comes back
+market('full', 0)
+pilot, plain = installed 'misc.autopilot', newPrice 'molamola' - oldValue()
+local good = set.Install
+set.Install = function(self, e, slot) if e == pilot then error('broken') end return good(self, e, slot) end
+text = deal { action = 'trade_ship', ship = listed('molamola').ship, keep = part 'misc.autopilot', sure = true }
+set.Install = nil
+has('a failed move says so', text, 'did not go in, and is in the hold')
+check('and costs no fee', spare 'misc.autopilot' == pilot and near(1000000 - cash, plain + math.ceil(0.9 * pilot.price - 1e-6) - 0.1 * pilot.price), cash)
+
+-- The real ship market of the game. Its window is drawn with stand-ins, and the test clicks its buttons and boxes
+local view, list, clicked, shownText, popup = nil, nil, nil, {}, { open = function() end }
+stub['pigui.libs.table'] = { New = function(_, _, t) list = t; t.popup, t.style = popup, {}; t.render = function(self) for _, i in ipairs(self.items) do self:renderItem(i) end end; return t end }
+stub['pigui.views.station-view'].registerView = function(_, v) view = v end
+local some = setmetatable({}, {}) -- stands for every size, color and font
+getmetatable(some).__index = function() return some end
+for _, op in ipairs { '__add', '__sub', '__mul', '__div', '__call' } do getmetatable(some)[op] = function() return some end end
+local function show(t) shownText[#shownText + 1] = t end
+local function drawIt(_, draw) draw() end
+local screenUi = setmetatable({ fonts = some, theme = some, rescaleUI = function(t) return t end, withFont = drawIt, withStyleVars = drawIt, getContentRegion = function() return some end,
+	child = function(id, _, draw) if id ~= 'ShipSpecs' then draw() end end, text = show, textColored = function(_, t) show(t) end, collapsingHeader = function(t) show(t); return true end,
+	button = function(t) return t ~= nil and t == clicked end,
+	checkbox = function(t, on) show((on and '[x] ' or '[ ] ') .. t); if clicked and t:find(clicked, 1, true) == 1 then clicked = nil; return true, not on end return false, on end,
+}, { __index = function() return function() return some end end })
+local lsp, core = require 'Lang'.GetResource 'module-spareparts', require 'Lang'.GetResource 'ui-core'
+local plainUi, plainVector = stub.pigui, Vector2
+local function onScreen(run) stub.pigui, Vector2 = screenUi, function() return some end; run(); stub.pigui, Vector2 = plainUi, plainVector end
+onScreen(function() dofile 'data/pigui/modules/station-view/04-shipMarket.lua' end)
+-- Clicks, and returns the window as it is after that
+local function draw(click)
+	onScreen(function() clicked = click; view.draw(); clicked, shownText = nil, {}; view.draw() end)
+	return table.concat(shownText, '\n')
+end
+local function pick(id) for _, s in ipairs(sales) do if s.def.id == id then onScreen(function() list:onClickItem(s) end) end end return draw() end
+local function open() market('full', 0); cash = 10000000; onScreen(view.refresh); draw() end
+
+open()
+pilot, laserOld, plain = installed 'misc.autopilot', installed(LASER1), newPrice 'molamola' - oldValue()
+text = pick 'molamola'
+has('the page shows the price without a choice', text, string.format('$%.2f', plain))
+has('no part is chosen', text, 'Keep parts of your ship: 0')
+has('it warns', text, 'The new ship has no: '); has('of the autopilot', text, name 'misc.autopilot')
+has('a cabin says why it stays', text, 'sold with the ship (cabins')
+draw(core.BUY_SHIP)
+check('without a choice the trade is as always', P.shipId == 'molamola' and 10000000 - cash == plain and not installed 'misc.autopilot' and #hold():GetParts() == 0, 10000000 - cash)
+
+open(); pick 'molamola'
+pilot, laserOld, plain = installed 'misc.autopilot', installed(LASER1), newPrice 'molamola' - oldValue()
+text = draw(name 'misc.autopilot')
+has('a click chooses a part', text, '[x] ' .. name 'misc.autopilot'); has('and it is counted', text, 'Keep parts of your ship: 1')
+has('and paid', text, string.format('$%.2f', plain + math.ceil(0.9 * pilot.price - 1e-6)))
+text = draw(name 'misc.autopilot')
+has('another click takes it back', text, 'Keep parts of your ship: 0')
+text = draw(lsp.KEEP_ALL)
+has('all that fits', text, '[x] ' .. name(LASER1))
+draw(core.BUY_SHIP)
+check('and the parts are in the new ship', P.shipId == 'molamola' and installed 'misc.autopilot' == pilot and installed(LASER1) == laserOld)
+check('at the price on the screen', 10000000 - cash == plain + math.ceil(0.9 * (pilot.price + laserOld.price) - 1e-6), 10000000 - cash)
+check('and the drive of the factory is there', installed(DRIVE2) and installed 'thruster.default_s2')
+
+open(); pick 'molamola'; draw(name 'misc.autopilot')
+set:Remove(installed 'misc.autopilot')
+draw(core.BUY_SHIP)
+check('a part that is gone stops the trade on the screen', P.shipId == 'coronatrix' and cash == 10000000)
+open(); pick 'natrix'; cash = 1; draw(name 'misc.autopilot'); draw(core.BUY_SHIP)
+check('too little money: nothing has changed', P.shipId == 'coronatrix' and cash == 1 and installed 'misc.autopilot')
 
 print(string.format('%s  %d of %d checks', failed == 0 and 'PASS' or 'FAIL', tests - failed, tests))
 os.exit(failed == 0 and 0 or 1)
