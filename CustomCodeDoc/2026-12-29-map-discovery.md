@@ -331,7 +331,7 @@ Chris wants maps and other items that you find. Each one opens a way, and none m
 - **At home they say that he disappeared.** The game does not tell more at the start. The player finds out step by step that he sleeps.
 - **The part does not show the place, only the direction:** the mark, and a torn edge. The other parts lie in places that he visited, or with people who knew him. Each one makes the area smaller.
 - **He went to look for something,** and it is the first step of the [relic stories](2026-12-29-relic-stories.md) (sec. 3.1 there). So the search for him and the search for the relics are one trip.
-- **Waking him comes late.** Hibernation for ships comes in r8 (B-131). His unit is an old one, and nobody knows whether it can be opened safely. Until then you can find traces, and perhaps the unit.
+- **Waking him comes late.** A simple chamber for your own ship comes in r6 (B-131), but waking him waits for the very long sleeps of r8 (B-194). His unit is an old one, and nobody knows whether it can be opened safely. Until then you can find traces, and perhaps the unit.
 - **He has slept for decades,** so he may be hardly older than you (B-130). And he knows the galaxy as it was.
 
 **What makes a common idea our own:** he can be wrong. The map is one person's view, like every other map here, and the player finds out where he erred, or what he left out on purpose.
