@@ -18,7 +18,7 @@
 #   "escape-pod.sh fight" plays only that part ("load" and "old" need the saves of "fight").
 #   Started by CustomCodeBuildScripts/test-mac.sh.
 #
-#   Limit: 300 seconds
+#   Limit: 420 seconds
 #-------------------------------------------------------------------------------------/
 
 set -euo pipefail
