@@ -911,6 +911,8 @@ local function check(a)
 end
 
 -- What the AI does by itself, and what it asks the player
+local concern
+do -- cs61: a block, because Lua allows only 200 local names at the top of a file, and this one was full
 local ILLEGAL = { goods = 'it is about illegal goods', arms = 'it is about weapons for a dealer' }
 
 -- Why a mission is illegal, or nil
@@ -934,7 +936,7 @@ local function riskyJob(ad)
 end
 
 -- Why the player has to be asked, or nil
-local function concern(station, a, deal)
+function concern(station, a, deal)
 	if not S.allowed then return 'the player has the controls' end
 	if fullAutonomy() then return nil end -- cs36
 	if a.action == 'accept_mission' then
@@ -955,6 +957,7 @@ local function concern(station, a, deal)
 		return 'you have spent ' .. money(purse.total) .. ' since the player set the limit. They can start a new count in the window'
 	end
 end
+end -- of the block for 'concern'
 
 local BIG_DEAL = 1000  -- from this price on, the Log Book keeps what the AI did in full autonomy (cs36)
 
@@ -1993,6 +1996,8 @@ end
 -- ---------------------------------------------------------------------------------------------------------------------
 -- The window
 
+local draw
+do -- cs61: a block, as above for 'concern'
 local colors = ui.theme.colors
 local la = Lang.GetResource('module-alliances') -- cs18
 
@@ -2066,7 +2071,7 @@ local function setJobs(asks)
 	end
 end
 
-local function draw()
+function draw()
 	if not textStep then findTextStep() end
 	local percent = TEXT_STEPS[textStep] / 100
 	local size = Vector2(math.min(ui.screenWidth * 0.24 * percent, ui.screenWidth - 24), math.min(ui.screenHeight * 0.36 * math.max(percent, 1), ui.screenHeight - 24))
@@ -2211,6 +2216,7 @@ local function draw()
 		end)
 	end)
 end
+end -- of the block for 'draw'
 
 -- ---------------------------------------------------------------------------------------------------------------------
 -- Hooks into the game
