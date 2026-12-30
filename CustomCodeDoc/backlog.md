@@ -361,7 +361,7 @@ can think and react in real time, and can take the controls at any moment. What 
 - [ ] **B-309** **Keep your parts when you trade in your ship** (Chris, 2026-12-30: "we should be able to pull parts off at sale time, and ask for them to be transfered"). You choose which parts the yard moves to the new ship. **Decided (Chris):** the work costs
   a fee. (Proposed) 10% of the part's price, in the ship market and for the AI, and r4: [issue 260](https://github.com/mrchriswanderson/pioneer/issues/260), [design](change-sets/cs64-keep-parts.md). The mining cannon does not fit a Mola Mola
 - [ ] **B-312** **Spare parts in the hold,** fitted later at a yard or by the crew (Chris, 2026-12-30: "carry around extras"). **Decided (Chris):** the size of the part decides the space, and there is a tech level for install and repair. (Proposed) Repair one level below
-  the level for selling, fitting three below. Carrying and yards in r4 after B-309, the crew in r5, damaged parts in r7 with B-290: [issue 266](https://github.com/mrchriswanderson/pioneer/issues/266), [design](2026-12-30-spare-parts.md)
+  the level for selling, fitting three below. Carrying and yards in r4 after B-309, the crew in r5, damaged parts in r7 with B-290. **Decided (Chris, 2026-12-30):** a good engineer may fit a class 1 or 2 hyperdrive in space. The places are looked at again in r8 (B-330): [issue 266](https://github.com/mrchriswanderson/pioneer/issues/266), [design](2026-12-30-spare-parts.md)
 - [ ] **B-305** **Bug:** the AI's list of parts that fit now also has parts that are sold out. Seen in r3.2 test 3 on 2026-12-30, as B-306 to B-308. r4 is a proposal for all four: [issue 256](https://github.com/mrchriswanderson/pioneer/issues/256)
 - [ ] **B-306** **Bug:** the AI buys a part by name only, and cannot say which size, such as Default Thrusters in five sizes: [issue 257](https://github.com/mrchriswanderson/pioneer/issues/257)
 - [ ] **B-307** **Bug:** the AI compares ships with our hold too small, because cargo racks are not counted (16 t in place of 32 t): [issue 258](https://github.com/mrchriswanderson/pioneer/issues/258)
@@ -638,6 +638,9 @@ Chris chose r7 for now for all of it. Today no faction knows a friend or an enem
 - [ ] **B-134** **A way to reverse age**, which can be bought. It costs a lot of money, more each time, and nothing else for now (Chris, 2026-12-29)
 - [ ] **B-213** **Choose the parts of your own ship** at a shipyard of that species, among finished combinations. An idea from Claude, **decided for r8 (Chris, 2026-12-29)**: [draft](2026-12-29-species-ships.md) sec. 9
 
+- [ ] **B-330** **Look again at what can be replaced and repaired where, and how** (Chris, 2026-12-30: "Maybe we need to land to do some repairs", and "let us hold that to r8"). Until then the rules of
+  the [spare parts design](2026-12-30-spare-parts.md) sec. 3 hold (B-312), and the hull can be repaired in flight (B-059)
+
 ### 4.7 Release r9: sharing the universe
 
 - [ ] **B-049** Several AI captains from different AI apps in one game (Claude)
@@ -865,6 +868,7 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | New in r8: B-330, what can be replaced and repaired where (Chris). B-312: a class 1 or 2 hyperdrive can be fitted in space (Chris). |
 | 2026-12-30 | Chris's answers about the crew: B-059 and B-322 in r4, and B-326, tiredness, in r7. |
 | 2026-12-30 | B-172: the name of the grandfather's ship in a stray cloud (B-277), as the first story for these clouds (Chris). |
 | 2026-12-30 | New: B-320 to B-323, the crew, and two bugs, B-324 and B-325. Everyone can repair, repairs take time, and an operator tunes sensors (Chris). B-059 says more; r4 is a proposal. |

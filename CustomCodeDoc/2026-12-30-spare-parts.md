@@ -103,7 +103,7 @@ The shares are worked out from the dice in `SpaceStation.lua`. Homeworlds and la
 | **In flight,** engines off, nobody attacks | Inside the ship, up to 1 t | Autopilot, computers, radar, small shield |
 | **On the ground or docked** | Also outside the hull, up to 2 t | 1 MW pulse cannon, cargo scoop |
 | **Only at a yard** | All the rest | Mining cannons, large shields, hyperdrives |
-| **In an emergency** (question 2) | A class 1 or 2 hyperdrive, up to 4 t, with an engineer of level 4 | So that a spare drive helps where no yard is |
+| **Also in flight. Decided (Chris, 2026-12-30)** | A class 1 or 2 hyperdrive, with a good engineer. (Proposed) Good means level 4 | So that a spare drive helps where no yard is |
 
 - **Time:** 2 hours, and 4 more for each ton. The part does not work until it is done. A yard needs no time, as today.
 - **Level reached:** it always works. No dice, so a good engineer is worth the wage.
@@ -156,12 +156,14 @@ spare like the others here.
 
 **A link to B-292:** a hyperdrive that breaks far from a station leaves the ship stranded. A spare drive helps there only with the emergency rule of sec. 3.
 
+**Later, in r8 (Chris, 2026-12-30):** we look again at what can be replaced where and how. "Maybe we need to land to do some repairs." Until then the table of sec. 3 holds. This is B-330 in the [backlog](backlog.md).
+
 ## 8. Questions for Chris
 
 | # | Question | Claude recommends |
 | --- | --- | --- |
 | 1 | **Three tech levels from one number:** sell as today, repair one less, fit three less? | Yes |
-| 2 | **May a good engineer fit a spare class 1 or 2 hyperdrive in space?** | Yes. Otherwise a spare drive is of no use where you need it |
+| 2 | **May a good engineer fit a spare class 1 or 2 hyperdrive in space?** | **Decided: yes** (Chris, 2026-12-30) |
 | 3 | **When does carrying spares and fitting them at a yard come?** | r4, after the trade-in. The crew in r5 |
 
 **Not checked:** nothing ran in the game. How the shop and the cargo page would look was not worked out.
@@ -170,4 +172,5 @@ spare like the others here.
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | Decided (Chris): a good engineer may fit a class 1 or 2 hyperdrive in space. What can be replaced where is looked at again in r8 (B-330). |
 | 2026-12-30 | First version (Chris: parts in the hold, and a tech level for install and repair). |
