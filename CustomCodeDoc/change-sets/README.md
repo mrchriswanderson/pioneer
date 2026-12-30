@@ -24,7 +24,7 @@ can undo a change without any error.
 | cs06 | The version on the screen | `COMMITTED` | [cs06-version-on-screen.md](cs06-version-on-screen.md) | B-074 |
 | cs07 | Missions with a story, and the agent that writes them | `LIVE-VERIFIED` | [cs07-story-missions.md](cs07-story-missions.md) | B-069 |
 | cs08 | Scanning ships, pilots with different skill, the chance of winning | `COMMITTED` | [cs08-scan-and-pilots.md](cs08-scan-and-pilots.md) | B-072, B-075, B-076 |
-| cs46 | The same sensor limits for pirates: they lose you behind a planet, and every autopilot aims by radar | `COMMITTED` | [cs46-pirate-sensors.md](cs46-pirate-sensors.md) | B-042 |
+| cs46 | The same sensor limits for pirates: they lose you behind a planet, and every autopilot aims by radar | `LIVE-VERIFIED` | [cs46-pirate-sensors.md](cs46-pirate-sensors.md) | B-042 |
 | cs44 | The first sensor parts, and pirates out of radar range are hidden | `LIVE-VERIFIED` | [cs44-sensor-parts.md](cs44-sensor-parts.md) | B-168 |
 | cs43 | The AI writes programs for the ship computer | `LIVE-VERIFIED` | [cs43-ai-programs.md](cs43-ai-programs.md) | B-181 |
 | cs28 | The ship computer, first piece: a program flies a practice fight | `COMMITTED` | [cs28-ship-computer.md](cs28-ship-computer.md) | B-120 |

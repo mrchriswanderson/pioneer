@@ -27,9 +27,11 @@ static double GetPilotError(const DynamicBody *body, const char *name)
 
 // FORK: cs46 -- CustomCodeDoc/change-sets/cs46-pirate-sensors.md
 // Seconds from one look of its radar to the next. Every ship has the plain radar, unless a script says otherwise.
-static double GetRadarTime(const DynamicBody *body)
+// Inside gun range the radar follows one target and looks twice as often. Without that, fights between equals do not end.
+static const double GUN_RANGE = 4000.0;
+static double GetRadarTime(const DynamicBody *body, double dist)
 {
-	return Clamp(body->Properties().Get("radar_every").get_number(1.0), 0.0, 10.0);
+	return Clamp(body->Properties().Get("radar_every").get_number(1.0), 0.0, 10.0) * (dist < GUN_RANGE ? 0.5 : 1.0);
 }
 
 AICommand *AICommand::LoadFromJson(const Json &jsonObj)
@@ -467,7 +469,7 @@ bool AICmdKill::TimeStepUpdate()
 	const double now = Pi::game->GetTime();
 	if (m_trackFrame != m_target->GetFrame()) m_track.Forget(); // its numbers belong to the old frame
 	m_trackFrame = m_target->GetFrame();
-	m_track.Update(m_target->GetPosition(), m_target->GetVelocity(), now, GetRadarTime(m_dBody));
+	m_track.Update(m_target->GetPosition(), m_target->GetVelocity(), now, GetRadarTime(m_dBody, m_target->GetPositionRelTo(m_dBody).Length()));
 	const matrix3x3d toOurs = Frame::GetFrame(m_trackFrame)->GetOrientRelTo(m_dBody->GetFrame());
 	const vector3d targpos = m_target->GetPositionRelTo(m_dBody) + toOurs * (m_track.PosAt(now) - m_target->GetPosition());
 	double dist = targpos.LengthSqr();
