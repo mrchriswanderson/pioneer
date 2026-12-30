@@ -297,7 +297,7 @@ Chris, 2026-12-30: "Can we have the ability to click on the info panel and get m
 - **The AI reads the same lines,** and no more, by the same way as the radar (`pioneer_radar`).
 - **Without the sensor work** a small version is possible earlier: distance, speed and closing speed of any ship on the map, exact as everything there is today.
 
-**Weapons and defense.** Chris wants guns, shield generators and missiles in the info that opens when you click on a ship (2026-12-30), and asked how it will look. **(Proposed),** the same block in two places:
+**Weapons and defense.** Chris wants guns, shield generators and missiles in the info that opens when you click on a ship (2026-12-30), and asked how it will look. **Decided (Chris, 2026-12-30): this layout,** "That looks good." The same block stands in two places:
 
 | Place | Where the block stands |
 | --- | --- |
@@ -1133,7 +1133,7 @@ Chris, 2026-12-30: "Have a bunch of different elements and other things and add 
 
 | When | What |
 | --- | --- |
-| 2026-12-30 | Sec. 5.5: guns, shield generators and missiles belong to the ship info (Chris). How they look is a proposal. |
+| 2026-12-30 | Sec. 5.5: guns, shield generators and missiles belong to the ship info, and the layout is decided (Chris). |
 | 2026-12-30 | New, sec. 5.7: large bodies look large on the system map (Chris's idea). The sizes are a proposal. |
 | 2026-12-30 | New, sec. 5.6: rocks and other things on the system map, with the four options that Chris named. For Chris, the map could be "a go to place to do things". The rest is a proposal. |
 | 2026-12-30 | New, sec. 6.5: scan detectors in three levels, and others have them too (Chris's idea). The levels, prices and reactions are a proposal. |
