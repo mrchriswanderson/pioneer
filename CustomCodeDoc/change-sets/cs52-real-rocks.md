@@ -112,6 +112,12 @@ than nearly every hold, so the flights to the station decide. They are not measu
 
 The finds are in these numbers. They add about 6% to a shot in good ground, and up to 32% in poor ground, nearly all of it from the small rubbish. One flight each is a small sample, and 17 MW is not measured with cleaning.
 
+**Keeping only the best goods pays far more** (`keep`). The table above is for a miner that catches everything. The AI copilot kept precious metals and alloys at Amalthea on 2026-12-30, in r3.2 test 2, which had no cleaning, at normal time:
+225 shots in 12 minutes, one every 3.3 seconds, gave 19 t of precious metals and 13 t of alloys, worth about $33,000 at the station's last prices. That is about $160,000 an hour of only mining, and about $80,000 with the flights
+to the station and back. A hold of 32 t of ore brought $1,556. The chances are as designed: 17 t of precious metals from the 196 shots that kept nothing else, where 14 t were expected.
+
+Cleaning slows this down. **Calculated, not flown:** about $100,000 an hour when it takes the rubbish, and about $40,000 when it takes all that is not kept (B-280).
+
 ## 7. Tests
 
 In hidden games, 2026-12-30:
