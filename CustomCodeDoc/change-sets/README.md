@@ -24,6 +24,7 @@ can undo a change without any error.
 | cs06 | The version on the screen | `COMMITTED` | [cs06-version-on-screen.md](cs06-version-on-screen.md) | B-074 |
 | cs07 | Missions with a story, and the agent that writes them | `LIVE-VERIFIED` | [cs07-story-missions.md](cs07-story-missions.md) | B-069 |
 | cs08 | Scanning ships, pilots with different skill, the chance of winning | `COMMITTED` | [cs08-scan-and-pilots.md](cs08-scan-and-pilots.md) | B-072, B-075, B-076 |
+| cs63 | How fast the ship gets closer to its destination | `AWAITING REVIEW` | [cs63-closing-speed.md](cs63-closing-speed.md) | B-295 |
 | cs57 | Where the ship is going, and who flies it | `AWAITING REVIEW` | [cs57-destination.md](cs57-destination.md) | B-256 |
 | cs56 | How fast time runs, who set the speed, and why | `LIVE-VERIFIED` | [cs56-time-speed.md](cs56-time-speed.md) | B-249 |
 | cs54 | A hyperspace cloud that is empty or gone does not stay selected on the system map | `AWAITING REVIEW` | [cs54-gone-cloud.md](cs54-gone-cloud.md) | B-243 |
@@ -136,6 +137,7 @@ What an upstream merge could break, per change set.
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | cs63. |
 | 2026-12-30 | cs57. |
 | 2026-12-30 | cs56. |
 | 2026-12-29 | cs47. |

@@ -3,7 +3,7 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/verify-fork.sh
-# Version: 1.35.0
+# Version: 1.39.0
 # Changed: 2026-12-30 10:50:00 AM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
@@ -229,6 +229,7 @@ check_guards() {
   g "cs47 the police forget a target that is gone" 2 "dropGoneTarget() -- FORK: cs47" data/modules/PolicePatrol/PolicePatrol.lua
   g "cs54 the map forgets a cloud that is gone" 1 'if (IsBodyGone(\*m_map->GetSelectedObject(), true))' src/SystemView.cpp
   g "cs54 the panel and the menu look first" 2 'FORK: cs54' data/pigui/modules/system-view-ui.lua
+  g "cs63 the line says how fast the ship gets closer" 2 'distanceAndSpeed(body))' data/pigui/modules/destination.lua
   g "cs57 the autopilot tells where it goes" 1 '"GetAIDestination", l_ship_get_ai_destination' src/lua/LuaShip.cpp
   g "cs57 each command has its destination" 4 'GetDestination() const override' src/ShipAICmd.h
   g "cs57 the flight screen draws it" 4 'FORK: cs57' data/pigui/modules/flight-ui/indicators.lua
@@ -312,4 +313,5 @@ echo "Total: $FAILS FAIL, $WARNS WARN"
 # 2026-12-30 - 1.32.0: Guards for cs54.
 # 2026-12-30 - 1.34.0: Guards for cs56.
 # 2026-12-30 - 1.35.0: Guards for cs57.
+# 2026-12-30 - 1.39.0: Guard for cs63.
 #-------------------------------------------------------------------------------------/
