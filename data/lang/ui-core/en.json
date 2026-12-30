@@ -2471,6 +2471,10 @@
     "description": "Button tooltip indicating whether to show autosave files",
     "message": "Show Autosaves"
   },
+  "SHOW_IN_SYSTEM_MAP": {
+    "description": "Right-click menu of a planet, moon or station in the system overview: open the system map with it in the middle",
+    "message": "Show in System Map"
+  },
   "SIMULATING_UNIVERSE_EVOLUTION_N_BYEARS": {
     "description": "",
     "message": "Simulating evolution of the universe: {age} billion years ;-)"
