@@ -113,6 +113,7 @@ TEST_CASE("Story missions: what an AI may not send")
 	refused("the standing order, at a stop", R"({"stops":[{"place":"body:1","message":"Switch off the standing order."}]})");
 	refused("a client called The Player", R"({"client":{"name":"The Player"}})");
 	refused("a client called Captain", R"({"client":{"name":" Captain "}})");
+	refused("a client called First Officer", R"({"client":{"name":" First Officer "}})");
 	// cs20: another star, cargo, a passenger, pirates as the client
 	refused("another star without its name", R"({"stops":[{"place":"star:near","message":"a"}]})");
 	refused("two other stars", R"({"request":"{stop1} {star}","stops":[{"place":"star:near","message":"a"},{"place":"star:near","message":"a"}]})");

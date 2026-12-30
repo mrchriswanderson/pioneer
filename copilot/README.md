@@ -1,6 +1,6 @@
 # Pioneer copilot
 
-An AI copilot for the space game Pioneer. You talk to it in a window on the game screen. It plans, and the game's own
+An AI copilot for the space game Pioneer. You are the captain, and the AI is your first officer. You talk to it in a window on the game screen. It plans, and the game's own
 autopilot flies. You can take the controls back at any moment.
 
 **Status:** version 0.8.0, still a first version. A real AI has flown a ship to Los Angeles with it, and docked. An unofficial tool of this fork, written with AI. It is not made or
@@ -9,7 +9,7 @@ supported by the Pioneer developers. License: [GPL-3.0](LICENSE), like the game.
 | | |
 | --- | --- |
 | **Needs** | Pioneer from this fork, Node 24 or later, an AI app that speaks MCP. Not on Windows yet |
-| **It can** | See the ship and the star system, look up other stars and jump to them, set a target, fly to a place, orbit, dock, undock, change the time acceleration, chat. At a station: read the prices and the Bulletin Board, with each mission's details. Accept lawful missions in this star system. Refuel, repair, service the hyperdrive, pay fines, buy equipment and goods, up to the amount you allow, and above it only after your Yes in the window. Sell a part of the ship or swap it for another one, also after your Yes. Trade your ship for another one that is on sale, after your Yes. Check the ship before a launch. Scan other ships, guess how good their pilots are, and estimate the chance of winning. Read and write the Log Book, and leave a memory for the next captain in the saved game. Mine asteroids, use a mask, and make deals with pirates after your Yes |
+| **It can** | See the ship and the star system, look up other stars and jump to them, set a target, fly to a place, orbit, dock, undock, change the time acceleration, chat. At a station: read the prices and the Bulletin Board, with each mission's details. Accept lawful missions in this star system. Refuel, repair, service the hyperdrive, pay fines, buy equipment and goods, up to the amount you allow, and above it only after your Yes in the window. Sell a part of the ship or swap it for another one, also after your Yes. Trade your ship for another one that is on sale, after your Yes. Check the ship before a launch. Scan other ships, guess how good their pilots are, and estimate the chance of winning. Read and write the Log Book, and leave a memory for the next first officer in the saved game. Mine asteroids, use a mask, and make deals with pirates after your Yes |
 | **It cannot yet** | Buy ships, fire missiles, or wake up by itself when it has stopped listening |
 | **Your ship needs** | An autopilot. The ships of a new game have one |
 
@@ -27,11 +27,11 @@ Work through these steps, tell me before you change something on my computer, an
    Use no other source. Check the sum.
 3. Unpack it into a folder that stays, such as ~/Pioneer-copilot. If that folder exists, ask me first.
 4. In the unpacked folder, the one with package.json, run: npm ci --ignore-scripts
-5. If there is a folder business-brain/personalities, read its README.md, tell me in one line each who can be my captain, and let me choose.
+5. If there is a folder business-brain/personalities, read its README.md, tell me in one line each who can be my first officer, and let me choose.
    The start setting is quill. If there is no such folder, leave out the --env part in step 6.
-6. Connect the server under the name pioneer, for all my projects. Use the full path of the unpacked folder for <folder>, and my choice for <captain>.
-   Claude Code: claude mcp add --env PIONEER_CAPTAIN=<captain> --scope user pioneer -- node "<folder>/src/server.ts"
-   Codex:       codex mcp add pioneer --env PIONEER_CAPTAIN=<captain> -- node "<folder>/src/server.ts"
+6. Connect the server under the name pioneer, for all my projects. Use the full path of the unpacked folder for <folder>, and my choice for <first-officer>.
+   Claude Code: claude mcp add --env PIONEER_CAPTAIN=<first-officer> --scope user pioneer -- node "<folder>/src/server.ts"
+   Codex:       codex mcp add pioneer --env PIONEER_CAPTAIN=<first-officer> -- node "<folder>/src/server.ts"
    For Codex, also set tool_timeout_sec = 1600 under [mcp_servers.pioneer] in its config.toml, or it stops listening to me after a minute.
    If a server named pioneer is there already, show it to me and ask before you replace it.
 7. Check that the server is in the list: claude mcp list, or codex mcp list.
@@ -126,11 +126,11 @@ The AI gets its notes, tells you where you are, and asks for **Let the AI fly**.
 **Log Book** on your ship's information screen shows your missions with their end and pay, fights, tolls, damage, fines, who changed their mind about you, and the places you
 visited. You and the AI both write notes there. The AI reads it too: ask `What have we done so far?`
 
-### Who your captain is
+### Who your first officer is
 
 The AI reads a handbook before its first flight: its job, how to keep a ship and earn money, the law, and the history of this world. It is in the
 folder `business-brain`. The handbook also has six personalities: `quill` (the start setting), `brakk`, `ledger`, `pip`, `sable` and `wren`.
-Choose one with the setting `PIONEER_CAPTAIN`, a name or the full path of a `.md` file of your own:
+Choose one with the setting `PIONEER_CAPTAIN` (it has kept its old name), a name or the full path of a `.md` file of your own:
 
 ```bash
 claude mcp add --env PIONEER_CAPTAIN=wren --scope user pioneer -- node <folder>/src/server.ts

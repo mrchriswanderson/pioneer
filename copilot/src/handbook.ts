@@ -1,4 +1,5 @@
-// The handbook for AI captains (business-brain/), and the captain that the player has chosen. It only reads.
+// The handbook for the first officer, the player's AI (business-brain/), and the personality that the player has chosen. It only reads.
+// The setting PIONEER_CAPTAIN and the page captain-brief keep their old names, because players' settings and links use them.
 import { readdir, readFile, realpath } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { homedir } from "node:os";
@@ -51,21 +52,21 @@ export class Handbook {
       const about = /^description:\s*(.+)$/m.exec(await readFile(file, "utf8"))?.[1] ?? "";
       pages.push({ page, about });
     }
-    return { read_first: ["captain-brief", "captain"], captain: this.captain, pages: [{ page: "captain", about: "Who you are: the personality that the player has chosen" }, ...pages] };
+    return { read_first: ["captain-brief", "first-officer"], first_officer: this.captain, pages: [{ page: "first-officer", about: "Who you are: the personality that the player has chosen" }, ...pages] };
   }
 
   async read(page: string) {
     const pages = await this.files();
-    const own = page === "captain";
+    const own = page === "first-officer" || page === "captain"; // "captain" was its name until r3.1
     const file = own ? await this.captainFile(pages) : pages.get(page.replace(/\.md$/, ""));
     if (!file) throw new HandbookError(`There is no page '${page}'. Call pioneer_handbook without 'page' for the list.`);
     let words: string;
     try {
       const real = await realpath(file);
-      // A link must not lead out of the folder, or from the captain's file to something that is no text page
+      // A link must not lead out of the folder, or from the first officer's file to something that is no text page
       if (!real.endsWith(".md") || (!own && !real.startsWith(await realpath(resolve(this.folder)) + sep))) throw new Error("outside");
       words = await readFile(real, "utf8");
-    } catch { throw new HandbookError(own ? "The captain's file cannot be read. Tell the player, and fly without a personality." : `The page '${page}' cannot be read.`); }
+    } catch { throw new HandbookError(own ? "The first officer's file cannot be read. Tell the player, and fly without a personality." : `The page '${page}' cannot be read.`); }
     return { page, text: words.replace(/^---\n[\s\S]*?\n---\n+/, "").slice(0, LONGEST) };
   }
 }
