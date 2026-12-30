@@ -37,7 +37,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-292**. B-287 is taken by work that is not merged yet, and so are B-245, B-255, B-232, B-234, B-235, B-283, B-284 and B-295 to B-298.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-293**. B-287 is taken by work that is not merged yet, and so are B-245, B-255, B-232, B-234, B-235, B-283, B-284 and B-295 to B-298.
   B-181, B-215 and B-222 to B-224 are taken by work that is not merged yet. B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -305,6 +305,7 @@ A small release between r3.1 and r4 (Chris, 2026-12-30: "Can we make a release r
 - [ ] **B-280** **Mining in turns: one hold of the ore that floats there, then one hold of the best goods** (Chris, 2026-12-30). The game keeps the ore at the moon while you are away. For r3.2, on a branch of its own: [issue 212](https://github.com/mrchriswanderson/pioneer/issues/212)
 - [ ] **B-281** **Names only for the rocks that matter,** and dots for the others (from Chris's picture of 2026-12-30). r3.2 is a proposal: [issue 213](https://github.com/mrchriswanderson/pioneer/issues/213)
 - [ ] **B-282** **No name on top of another or on the instruments.** After B-281. r3.2 is a proposal: [issue 214](https://github.com/mrchriswanderson/pioneer/issues/214)
+- [ ] **B-292** **Bug:** a hyperdrive that breaks in a system without a station leaves the ship stranded, and no distress call is offered. Read in the code, not seen in use. (Proposed) The helper brings a simple used hyperdrive. r3.2 or r4 is a proposal: [issue 252](https://github.com/mrchriswanderson/pioneer/issues/252)
 
 ### 4.2 Release r4: the ship computer
 
@@ -443,8 +444,6 @@ copilot (Chris, 2026-12-26). How it works is not designed yet. The first step wa
 - [ ] **B-277** **Stray clouds:** hyperspace clouds as random events in every star system, which lead to a random place anywhere and let you go back and forth while they are open, a random time from 2 to 20 days that the crew can see (Chris, 2026-12-30). r5 is a proposal.
   (Proposed) You find one at about 1 arrival in 13, and nobody gets stuck. Later, story clouds lead to chosen events and systems (Chris). It shares work with B-276. The name is a working name: [draft](2026-12-30-stray-clouds.md), [issue 206](https://github.com/mrchriswanderson/pioneer/issues/206)
 - [ ] **B-122** **Insurance for the ship,** now that the escape pod works (Chris, 2026-12-29)
-- [ ] **B-291** **A tow when the ship cannot move** (Chris, 2026-12-30: "call a tow truck of some sort [...] That would be a cool part of the game"). r5 is a proposal. Three ideas, not decided: a tow to a station through the distress call (B-160), an emergency
-  club with a monthly fee (with B-122), and the player as the tow truck: [draft](2026-12-30-damage-and-towing.md) sec. 7, [issue 245](https://github.com/mrchriswanderson/pioneer/issues/245)
 - [ ] **B-176** **Fines for ships that dump things** or do not clean up after themselves, near a station. Four rules (Chris, 2026-12-29): every ship can be fined, not only the player; there are ten minutes to pick it up before the fine;
   good cargo counts too, with a small fine; and stations pay a little for cleaning up. The AI can do that job too. Amounts and details are a proposal: [catalog](2026-12-29-sensor-parts.md) sec. 10
 - [ ] **B-169** **A ping scanner:** one loud pulse when you want it. It follows nothing, but says that something could be out there. Every mark is real (Chris, 2026-12-29). Others hear it from far away (Claude).
@@ -602,6 +601,9 @@ Chris chose r7 for now for all of it. Today no faction knows a friend or an enem
 
 - [ ] **B-290** **Engines can get weak or fail,** and the ship flies with what is left. **Decided (Chris, 2026-12-30):** hits and crashes break parts first, then age and missed service. (Proposed) An engine is weak before it is out, the other side
   throttles down, a ship without main engines flies backwards, the crew can patch it, and a setting switches it off: [issue 244](https://github.com/mrchriswanderson/pioneer/issues/244)
+  - Other ships lose engines too, as a second step after the player's ship (Chris)
+- [ ] **B-291** **A tow when the ship cannot move** (Chris, 2026-12-30: "call a tow truck of some sort [...] That would be a cool part of the game"). **Decided (Chris):** r7, first a tow to a station through the distress call (B-160), then the player as the
+  tow truck, then an emergency club with a monthly fee (with B-122). (Proposed) What to do when nobody hears the call: [draft](2026-12-30-damage-and-towing.md) sec. 7, [issue 245](https://github.com/mrchriswanderson/pioneer/issues/245)
 
 **Ships for each species, in r7** (Chris, 2026-12-29). Design: [draft](2026-12-29-species-ships.md).
 
@@ -825,6 +827,7 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | B-291, the tow, moves to r7: to a station first, then the player as the tow truck, then a club (Chris). New: B-292, a bug: no distress call with a broken hyperdrive. r3.2 or r4 is a proposal. |
 | 2026-12-30 | New: B-299, a station that seems to float on the system map (Chris). The release waits for Chris. |
 | 2026-12-30 | New in r7: B-290, engines that fail, with hits and crashes first, then age and missed service (Chris). New: B-291, a tow when the ship cannot move (Chris). r5 is a proposal. |
 | 2026-12-30 | New, release open: B-289, the AI as a real first officer, and a setting for system commands (Chris). |
