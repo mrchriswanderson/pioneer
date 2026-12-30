@@ -37,7 +37,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-245**. B-232 to B-235 are taken by work that is not merged yet.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-246**. B-232 to B-235 are taken by work that is not merged yet.
   B-181, B-215 and B-221 to B-224 are taken by work that is not merged yet, and B-216 to B-219 are kept for the work on mined rocks. B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -343,6 +343,8 @@ can think and react in real time, and can take the controls at any moment. What 
 - [x] **B-242** **Wiki pages for players** (Chris, 2026-12-30: "Great. Please write up"). In this order: Orbit planner, Your first hour, System map, Autopilot and warp, Playing with your AI, Fighting and staying alive, Making money, Buying ships and parts. They describe r3.1. Autopilot and mining change again with r3.2
 - [ ] **B-243** **Bug:** the game can close with an error on the system map, when a hyperspace cloud is selected and its ship comes out. `getObjectData` in `system-view-ui.lua` reads the ship before it checks that there is one. Found by reading
   the code on 2026-12-30, not seen in use. In the original game too. r4 is a proposal: [issue 154](https://github.com/mrchriswanderson/pioneer/issues/154)
+- [ ] **B-245** **A button that opens and closes the window of the AI copilot,** with a brain and a tooltip, beside the buttons right of the radar, and in that area on the other screens (Chris, 2026-12-30: "Just would be nice to have. No rush"). The window
+  comes back as it was, folded or not. (Proposed) A mark on the button when the AI asks something while the window cannot be seen. r4 is a proposal: [issue 160](https://github.com/mrchriswanderson/pioneer/issues/160), [cs55](change-sets/cs55-ai-button.md)
 - [ ] **B-177** **Bug:** traders never drop cargo when they are attacked, although the game means them to. `data/modules/TradeShips/Events.lua:261` does not tell `Ship:Jettison` how much to drop and how long it lasts, so
   nothing happens. Read in the code, not run. It is a small fix of its own, and the lost cargo of B-174 (r5) needs it
 - [ ] **B-112** **Different types of engines** (Chris asked on 2026-12-28: "Do we want to have different engine type? Let us talk about it and maybe that
@@ -724,6 +726,7 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | New: B-245, a button that opens and closes the window of the AI copilot (Chris). r4 is a proposal. |
 | 2026-12-30 | New: B-243, the game can close when the ship of a selected hyperspace cloud arrives. Found by reading the code. r4 is a proposal. |
 | 2026-12-30 | New, with no release yet: B-244, the Hypercloud Analyzer as part of the story and of mapping (Chris). r5 is a proposal. |
 | 2026-12-30 | B-240 is cut down: the icon of a planet goes away when its true size is larger, and icons stay small when zoomed out (Chris). |
