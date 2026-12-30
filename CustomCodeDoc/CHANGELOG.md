@@ -20,6 +20,14 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-30 -- The rules of a game, a draft
+
+**Work item:** B-310, [issue 264](https://github.com/mrchriswanderson/pioneer/issues/264)
+**Status:** `COMMITTED`, documents only
+
+- [2026-12-30-game-rules.md](2026-12-30-game-rules.md): a page in the New Game window for life support, failing parts and the AI's system commands. Nothing is built.
+- Chris's answers about life support (B-303) are in its design: r5, the pod at 0 days, *Full* at the start.
+
 ## 2026-12-30 -- Life support for the people on board, a draft
 
 **Work item:** B-303, [issue 261](https://github.com/mrchriswanderson/pioneer/issues/261)
