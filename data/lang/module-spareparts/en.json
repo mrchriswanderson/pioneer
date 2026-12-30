@@ -7,9 +7,45 @@
     "description": "Card that opens the list of parts to buy into the cargo hold",
     "message": "Buy a spare part"
   },
+  "CREW_CANNOT": {
+    "description": "A line on the crew page. {why} is a reason",
+    "message": "{name} stays in the hold: {why}"
+  },
+  "CREW_FIT": {
+    "description": "A button on the crew page. {names} are the people who do the work",
+    "message": "Fit {name}: {hours} h, {names}"
+  },
+  "CREW_FIT_SWAP": {
+    "description": "A button on the crew page. {old} is the part that goes into the hold",
+    "message": "Fit {name}, and put {old} into the hold: {hours} h, {names}"
+  },
+  "CREW_MAY_FAIL": {
+    "description": "A warning after a job on the crew page",
+    "message": "they may damage it"
+  },
   "FIT": {
     "description": "Button. {name} is a ship part that lies in the cargo hold",
     "message": "Fit {name} from the hold"
+  },
+  "FIT_DONE": {
+    "description": "A message. {name} is a ship part",
+    "message": "{name} is fitted, and it works."
+  },
+  "FIT_JOB": {
+    "description": "A job of the crew. {name} is a ship part",
+    "message": "Fit {name}"
+  },
+  "FIT_NOT_DONE": {
+    "description": "A message. {name} is a ship part, {why} a reason",
+    "message": "{name} could not be fitted: {why}. Nothing has changed."
+  },
+  "FIT_RUNS": {
+    "description": "Why a part cannot be fitted",
+    "message": "somebody fits it already"
+  },
+  "FIT_SPOILED": {
+    "description": "A message. {name} is a ship part",
+    "message": "{name} is fitted and works, but it was damaged and is worth half."
   },
   "FIT_SWAP": {
     "description": "Tooltip of the button FIT. {old} is the part that is installed now",
@@ -110,10 +146,6 @@
   "SHOP": {
     "description": "Heading of the list of parts to buy into the cargo hold",
     "message": "Buy a spare part into the hold"
-  },
-  "SKILL": {
-    "description": "Why somebody cannot fit a part. {has} and {level} are levels",
-    "message": "it needs an engineer of level {level}, and this one has {has}"
   },
   "SPACE": {
     "description": "How much of the cargo hold a part takes. {space} is a number",

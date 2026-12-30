@@ -184,9 +184,9 @@ local function equip(P)
 end
 
 local function dismissCrew(P)
-	local crew, max = {}, ShipDef[P.shipId].maxCrew
+	local crew = {}
 	for c in P:EachCrewMember() do if not c.player then crew[#crew + 1] = c end end
-	while #crew > 0 and P:CrewNumber() > max do
+	while #crew > 0 and P:HouseCrew() > 0 do -- cs71: some may have a place in a cabin
 		P:Dismiss(table.remove(crew))
 		S.left = S.left + 1
 	end

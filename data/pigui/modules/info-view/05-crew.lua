@@ -1,20 +1,22 @@
 -- Copyright © 2008-2026 Pioneer Developers. See AUTHORS.txt for details
 -- Licensed under the terms of the GPL v3. See licenses/GPL-3.txt
 
-local Comms		= require 'Comms'
 local Game		= require 'Game'
 local Lang		= require 'Lang'
-local ShipDef	= require 'ShipDef'
 local InfoView	= require 'pigui.views.info-view'
 local PiGuiFace = require 'pigui.libs.face'
-local Commodities = require 'Commodities'
-local PlayerState = require 'PlayerState'
+local Hiring = require 'modules.CrewContracts.CrewContracts' -- FORK: cs70
+local CrewWork = require 'modules.CrewWork.CrewWork' -- FORK: cs72 -- CustomCodeDoc/change-sets/cs72-hull-repair-takes-time.md
+local HullRepair = require 'modules.CrewWork.HullRepair' -- FORK: cs72
+local PartFit = require 'modules.CrewWork.PartFit' -- FORK: cs67 -- CustomCodeDoc/change-sets/cs67-fit-in-flight.md
 
 local ui = require 'pigui'
 local textTable = require 'pigui.libs.text-table'
 
 local l = Lang.GetResource("ui-core")
 local lcrew = Lang.GetResource("module-crewcontracts")
+local lwork = Lang.GetResource("module-crewwork") -- FORK: cs72
+local lparts = Lang.GetResource("module-spareparts") -- FORK: cs67
 local lage = Lang.GetResource("module-age") -- FORK: cs30 -- CustomCodeDoc/change-sets/cs30-age.md
 local pionillium = ui.fonts.pionillium
 local orbiteer = ui.fonts.orbiteer
@@ -55,41 +57,7 @@ end
 -- A table of task functions, keyed by their description, which will set feedback.
 -- They take no arguments, and are connected to buttons.
 local crewTasks = {
-	ATTEMPT_TO_REPAIR_HULL = function ()
-		-- Convoluted...
-		local hullMass = ShipDef[Game.player.shipId].hullMass
-		local hullMassLeft = Game.player.hullMassLeft
-		local hullDamage = hullMass - hullMassLeft
-		if hullDamage > 0 then
-			---@type CargoManager
-			local cargoMgr = Game.player:GetComponent('CargoManager')
-			local num_metal_alloys = cargoMgr:CountCommodity(Commodities.metal_alloys)
-
-			if num_metal_alloys <= 0 then
-				return l.NOT_ENOUGH_ALLOY_TO_ATTEMPT_A_REPAIR:interp({alloy = l.METAL_ALLOYS})
-			end
-
-			local crewMember, result = testCrewMember('engineering',true)
-			if crewMember then
-				local repair = math.min(
-					-- Need metal alloys for repair. Check amount.
-					math.ceil(hullDamage/(64 - result)), -- 65 > result > 3
-					num_metal_alloys
-				)
-				cargoMgr:RemoveCommodity(Commodities.metal_alloys, repair) -- These will now be part of the hull.
-				local repairPercent = math.min(math.ceil(100 * (repair + hullMassLeft) / hullMass), 100) -- Get new hull percentage...
-				Game.player:SetHullPercent(repairPercent)   -- ...and set it.
-				return l.HULL_REPAIRED_BY_NAME_NOW_AT_N_PERCENT:interp({name = crewMember.name,repairPercent = repairPercent})
-			else
-				local repairPercent = math.max(math.floor(100 * (hullMassLeft - 1) / hullMass), 1) -- Get new hull percentage...
-				Game.player:SetHullPercent(repairPercent)   -- ...and set it.
-				return l.HULL_REPAIR_ATTEMPT_FAILED_HULL_SUFFERED_MINOR_DAMAGE
-			end
-		else
-			return l.HULL_DOES_NOT_REQUIRE_REPAIR
-		end
-	end,
-
+	-- FORK: cs72 -- the hull repair takes time now, and has its own lines on this page: drawWork
 	DESTROY_ENEMY_SHIP = function ()
 		local crewMember = checkPilotLockout() and testCrewMember('piloting')
 		if not crewMember then
@@ -141,28 +109,7 @@ local crewTasks = {
 }
 
 local dismissButton = function(crewMember)
-	if Game.player:Dismiss(crewMember) then
-		crewMember:Save() -- Save to persistent characters list
-
-		if crewMember.contract then
-			if crewMember.contract.outstanding > 0 then
-				Comms.Message(l.IM_TIRED_OF_WORKING_FOR_NOTHING_DONT_YOU_KNOW_WHAT_A_CONTRACT_IS,crewMember.name)
-				crewMember.playerRelationship = crewMember.playerRelationship - 5 -- Hate!
-				if crewMember.contract.outstanding > 5e2 then
-					-- there are consequences for defaulting on a big enough payment!
-					PlayerState.AddCrime("CONTRACT_FRAUD", crewMember.contract.outstanding * 1.1)
-				end
-			elseif crewMember:TestRoll('playerRelationship') then
-				Comms.Message(l.ITS_BEEN_GREAT_WORKING_FOR_YOU_IF_YOU_NEED_ME_AGAIN_ILL_BE_HERE_A_WHILE,crewMember.name)
-			elseif not crewMember:TestRoll('lawfulness') then
-				Comms.Message(l.YOURE_GOING_TO_REGRET_SACKING_ME,crewMember.name)
-				crewMember.playerRelationship = crewMember.playerRelationship - 1
-			else
-				Comms.Message(l.GOOD_RIDDANCE_TO_YOU_TOO,crewMember.name)
-				crewMember.playerRelationship = crewMember.playerRelationship - 1
-			end
-		end
-
+	if Hiring.dismiss(crewMember) then -- FORK: cs70 -- CustomCodeDoc/change-sets/cs70-ai-hires-crew.md
 		cachedCrewList = nil
 		inspectingCrewMember = nil
 	end
@@ -213,6 +160,40 @@ local function makeCrewList()
 	return t
 end
 
+-- FORK: cs72 -- the work that takes time, with its time lines, and the button for the hull repair
+local function drawWork()
+	ui.withFont(orbiteer.heading, function() ui.text(lwork.WORK .. ":") end)
+	local ended
+	for i, job in ipairs(CrewWork.jobs()) do
+		local why, left = CrewWork.waits(job), CrewWork.hoursLeft(job)
+		ui.text(CrewWork.label(job) .. ": " .. (why and lwork.WAITS:interp({ why = why }) or lwork.LEFT:interp({ hours = string.format("%.1f", left), names = CrewWork.names(job.people) })))
+		ui.progressBar(job.done, Vector2(ui.getColumnWidth() * 0.5, 0), string.format("%d%%", math.floor(job.done * 100)))
+		ui.sameLine()
+		if ui.button((job.paused and lwork.GO_ON or lwork.PAUSE) .. "##pause" .. i, Vector2(0, 0)) then CrewWork.pause(job, not job.paused) end
+		ui.sameLine()
+		if ui.button(lwork.STOP .. "##work" .. i, Vector2(0, 0)) then ended = job end
+	end
+	if ended then CrewWork.stop(ended) end
+
+	local plan, why = HullRepair.plan()
+	if not plan then ui.text(lwork.NO_REPAIR:interp({ why = why }))
+	elseif ui.button(lwork.REPAIR_HULL:interp({ tons = plan.data.tons, hours = string.format("%.1f", plan.hours), names = CrewWork.names(plan.people) }), Vector2(0, 0)) then
+		CrewWork.start(plan)
+	end
+
+	-- FORK: cs67 -- the parts in the hold
+	local chosen
+	for i, offer in ipairs(PartFit.offers()) do
+		local name, fit = offer.part:GetName(), offer.plan
+		if fit then
+			local text = fit.old and lparts.CREW_FIT_SWAP or lparts.CREW_FIT
+			if ui.button(text:interp({ name = name, old = fit.old and fit.old:GetName(), hours = string.format("%.1f", fit.hours), names = CrewWork.names(fit.people) }) .. "##fit" .. i, Vector2(0, 0)) then chosen = fit end
+			if fit.may_fail then ui.sameLine(); ui.text(lparts.CREW_MAY_FAIL) end
+		else ui.text(lparts.CREW_CANNOT:interp({ name = name, why = offer.why })) end
+	end
+	if chosen then CrewWork.start(chosen) end
+end
+
 local function drawCrewList(crewList)
 	textTable.drawTable(7, nil, crewList) -- FORK: cs30, 6 without the age
 
@@ -224,6 +205,8 @@ local function drawCrewList(crewList)
 	end
 	ui.newLine()
 	ui.text(lastTaskResult)
+	ui.newLine()
+	drawWork() -- FORK: cs72
 end
 
 local crewFace = nil
@@ -287,6 +270,13 @@ require 'Event'.Register('onGameEnd', function()
 	cachedCrewList = nil
 	inspectingCrewMember = nil
 	lastTaskResult = ""
+end)
+
+-- FORK: cs70. The AI can hire and dismiss while this page is open
+require 'Event'.Register('onJoinCrew', function() cachedCrewList = nil end)
+require 'Event'.Register('onLeaveCrew', function(_, crewMember)
+	cachedCrewList = nil
+	if inspectingCrewMember == crewMember then inspectingCrewMember = nil end
 end)
 
 InfoView:registerView({
