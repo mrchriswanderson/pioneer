@@ -364,7 +364,7 @@ Read in the code at `cd745de37`, not run.
 
 ### 9.5 How a ping tells them from ships
 
-**It does not, and that is the point.** The ping comes in r5; until then a radar finds these things. Every mark is real (Chris), but it only says "something is there". Finding out what is the player's job:
+**It does not, and that is the point.** Every mark is real (Chris), but it only says "something is there". Finding out what is the player's job:
 
 | Look with | A ship that hides | A thing that floats |
 | --- | --- | --- |
@@ -384,7 +384,7 @@ All on 2026-12-29:
 
 | # | Question | Decision |
 | --- | --- | --- |
-| 1 | **Which kinds first?** | Debris of fights and lost cargo, in r4. The ping scanner, first planned with them, moved to r5. Then wrecks, then comets |
+| 1 | **Which kinds first?** | Debris of fights and lost cargo, with the ping scanner. First planned for r4, then moved to r5 with it. Then wrecks, then comets |
 | 2 | **How often?** | "It should be by distance traveled as time is not the idea here but yes more where we see more ships" (sec. 9.7) |
 | 3 | **Can they damage the ship?** | Yes, if you fly into them, and your AI warns you first |
 
@@ -454,6 +454,7 @@ On 2026-12-29 Chris said yes to all four rules, and later moved them from r4 to 
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | Chris moved debris and lost cargo to r5 too, together with the ping scanner. |
 | 2026-12-29 | Chris moved the ping scanner, cloaking and the fines for dumping to r5. Debris and lost cargo stay in r4. |
 | 2026-12-29 | Chris decided the rules for dumping, for r4: every ship can be fined, ten minutes to clean up, good cargo counts too, and stations pay for cleaning (sec. 10.3). |
 | 2026-12-29 | Chris decided about things that float in space: debris and lost cargo first, in r4, how often depends on the distance, and they can damage the ship, with a warning. New: a rule for the distance, sec. 9.7, and an idea for fines, sec. 10. |

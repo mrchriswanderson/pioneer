@@ -307,10 +307,8 @@ can think and react in real time, and can take the controls at any moment. What 
 - [ ] **B-168** **Sensor parts and upgrade modules, and a radar screen that shows only what they pick up** (Chris, 2026-12-29: "We need to create the parts for sensors and the upgrade modules"). The same limits
   hold for the player and the AI. A proposal with five radars, two silent sensors and five modules: [2026-12-29-sensor-parts.md](2026-12-29-sensor-parts.md). Decided too (Chris,
   2026-12-29): traders and police say by radio where they are, pirates stay silent, and a sensor needs no power in r4
-- [ ] **B-174** **Things that float in space:** debris of fights and lost cargo first (Chris, 2026-12-29). You find them with your normal radar, and from r5 also with a ping (B-169). How often you meet one depends on the distance you travel, and there are more where more ships are. They damage
-  the ship if you fly into them, and the AI warns first. Then wrecks, then comets, with no release yet. The rule for the distance is a proposal from Claude: [catalog](2026-12-29-sensor-parts.md) sec. 9
 - [ ] **B-177** **Bug:** traders never drop cargo when they are attacked, although the game means them to. `data/modules/TradeShips/Events.lua:261` does not tell `Ship:Jettison` how much to drop and how long it lasts, so
-  nothing happens. Read in the code, not run. It is needed for the lost cargo of B-174
+  nothing happens. Read in the code, not run. It is a small fix of its own, and the lost cargo of B-174 (r5) needs it
 - [ ] **B-112** **Different types of engines** (Chris asked on 2026-12-28: "Do we want to have different engine type? Let us talk about it and maybe that
   is a later release?"). **A proposal by Claude, still to be discussed.** Today all ships have one kind, in grades that only push harder. Three examples:
   - *Standard hydrogen drive*, today's: a bit of everything
@@ -358,6 +356,8 @@ copilot (Chris, 2026-12-26). How it works is not designed yet. The first step wa
   good cargo counts too, with a small fine; and stations pay a little for cleaning up. The AI can do that job too. Amounts and details are a proposal: [catalog](2026-12-29-sensor-parts.md) sec. 10
 - [ ] **B-169** **A ping scanner:** one loud pulse when you want it. It follows nothing, but says that something could be out there. Every mark is real (Chris, 2026-12-29). Others hear it from far away (Claude).
   Proposal: [catalog](2026-12-29-sensor-parts.md) sec. 2.3
+- [ ] **B-174** **Things that float in space:** debris of fights and lost cargo first, with the ping scanner (B-169) (Chris, 2026-12-29). How often you meet one depends on the distance you travel, and there are more where more ships are. They damage
+  the ship if you fly into them, and the AI warns first. Then wrecks, then comets, with no release yet. The rule for the distance is a proposal from Claude: [catalog](2026-12-29-sensor-parts.md) sec. 9
 - [ ] **B-170** **Cloaking in levels** (Chris, 2026-12-29), and others who see us with their own sensors and arrays (B-042). Claude proposes four: quiet running, a coating and an active cloak, all in r5,
   and a relic cloak found by research (no release yet). None hides you from everything, and an array is the answer to a cloak. Proposal: [catalog](2026-12-29-sensor-parts.md) sec. 6
 - [ ] **B-099** **Ghost ships:** a scan shows a ship that is not there. It needs the tracks of real sensors (B-041), and better sensors see through it (Claude)
@@ -571,6 +571,7 @@ Claude's proposal: the first after r4, the other two with the tracks and station
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | B-174, debris and lost cargo, moves to r5 too, together with the ping scanner (Chris). The bug B-177 stays in r4. |
 | 2026-12-29 | Moved to r5 (Chris): ship insurance (B-122), fines for dumping (B-176), the ping scanner (B-169), ghost ships (B-099) and cloaking (B-170). Debris and lost cargo (B-174) stay in r4. B-178: Steam's waiting times. |
 | 2026-12-29 | B-171 also gets a button on the bar that one sees while flying (Chris). |
 | 2026-12-29 | B-176, fines for dumping, goes to r4 with four rules (Chris). |
