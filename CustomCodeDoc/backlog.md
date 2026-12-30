@@ -36,8 +36,8 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-221**.
-  B-181 and B-215 are taken by work that is not merged yet, and B-216 to B-219 are kept for the work on mined rocks. B-120 to B-129 are kept for work that is under way.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-226**.
+  B-181, B-215 and B-221 to B-224 are taken by work that is not merged yet, and B-216 to B-219 are kept for the work on mined rocks. B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
 - **A bug gets a number here too**, and its text starts with **Bug:**. How bugs are handled, and who decides what: [README.md](README.md) sec. 3.
@@ -313,6 +313,9 @@ can think and react in real time, and can take the controls at any moment. What 
 - [ ] **B-168** **Sensor parts and upgrade modules, and a radar screen that shows only what they pick up** (Chris, 2026-12-29: "We need to create the parts for sensors and the upgrade modules"). The same limits
   hold for the player and the AI. A proposal with five radars, two silent sensors and five modules: [2026-12-29-sensor-parts.md](2026-12-29-sensor-parts.md). Decided too (Chris,
   2026-12-29): traders and police say by radio where they are, pirates stay silent, and a sensor needs no power in r4
+- [ ] **B-225** **A mineral scanner:** a part that you buy, and that tells what a loose rock is made of (Claude's idea, Chris agreed on 2026-12-30). In r3.2 everybody sees a color for each kind on the radar. From r4 on, the colors
+  need the scanner: without it all rocks are the same dot, with metal a bit brighter. It works for rocks close by, and better ones reach farther. The AI and the mining autopilot know no more than the screen, so without a
+  scanner the autopilot flies to a rock and looks. After r3.2. Three parts with prices, and the details (Proposed): [2026-12-29-sensor-parts.md](2026-12-29-sensor-parts.md) sec. 11
 - [ ] **B-177** **Bug:** traders never drop cargo when they are attacked, although the game means them to. `data/modules/TradeShips/Events.lua:261` does not tell `Ship:Jettison` how much to drop and how long it lasts, so
   nothing happens. Read in the code, not run. It is a small fix of its own, and the lost cargo of B-174 (r5) needs it
 - [ ] **B-112** **Different types of engines** (Chris asked on 2026-12-28: "Do we want to have different engine type? Let us talk about it and maybe that
@@ -680,6 +683,7 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | New in r4: B-225, a mineral scanner (Chris agreed). |
 | 2026-12-30 | New, with no release yet: B-220, realistic tractor beams, to talk about first (Chris). |
 | 2026-12-29 | Ships for each species: the slow stone's people first, one empty wreck in r5 (B-209, B-210), flying ships in r7 (B-211, and B-214 is new), choosing parts in r8 (B-213) (Chris). B-212 has no release yet. |
 | 2026-12-29 | B-208: pirates may go after the ship computer's programs and database, in a later release, and never the AI (Chris). |

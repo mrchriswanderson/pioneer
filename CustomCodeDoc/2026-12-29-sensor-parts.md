@@ -1,6 +1,6 @@
 ---
 name: 2026-12-29-sensor-parts
-description: The catalog for r4 and r5 -- the sensors that a ship can buy, the upgrade modules that go into them, a ping scanner, four levels of cloaking, their ranges, errors, prices and tech levels, what a new ship starts with, and how each of them shows on the radar screen. Read it before any work on B-041, B-042, B-168, B-169, B-170, B-173, B-174 or B-176, or on what the radar screen shows.
+description: The catalog for r4 and r5 -- the sensors that a ship can buy, the upgrade modules that go into them, a mineral scanner for mining, a ping scanner, four levels of cloaking, their ranges, errors, prices and tech levels, what a new ship starts with, and how each of them shows on the radar screen. Read it before any work on B-041, B-042, B-168, B-169, B-170, B-173, B-174, B-176 or B-225, or on what the radar screen shows.
 metadata:
   status: draft -- the main choices are made (Chris, 2026-12-29); the parts and numbers are a proposal, nothing is built
   owner: Chris
@@ -16,15 +16,16 @@ metadata:
 
 | Question | Answer |
 | --- | --- |
-| **What can I buy?** | Five radars, two silent sensors, and five modules that upgrade a sensor. Two ping scanners come in r5 (sec. 2 and 3) |
+| **What can I buy?** | Five radars, two silent sensors, three mineral scanners, and five modules that upgrade a sensor. Two ping scanners come in r5 (sec. 2, 3 and 11) |
 | **What does a ping do?** | One loud shout. The answer is blurred marks: something is there, and you find out what. It follows nothing (sec. 2.3) |
+| **How do I know what a loose rock is made of?** | With a mineral scanner, or by eye when it is close. The radar shows only that metal is a bit brighter (sec. 11) |
 | **Can others see me?** | Yes, by the same rules, and better sensors see you earlier (sec. 6.1) |
 | **Can I hide?** | Yes, from r5, in four levels, from "quiet" to a rare relic cloak. None hides you from everything (sec. 6.2) |
 | **What does a new ship have?** | Today's radar. It sees ships up to 100 km away (sec. 4) |
 | **Is the screen empty then?** | No. Planets and stations stay, and honest ships say by radio who and where they are (sec. 4.2) |
 | **What is the price of a strong radar, besides money?** | Others hear it from ten times as far as it sees (sec. 1) |
 | **How does the screen show what is uncertain?** | A solid mark, a fading one, a line without an end, or a hollow mark in a circle (sec. 5) |
-| **What is still open?** | No question for Chris. The numbers wait for the test flights. What is decided: sec. 8, 9.6 and 10.3 |
+| **What is still open?** | No question for Chris. The numbers wait for the test flights. What is decided: sec. 8, 9.6, 10.3 and 11.1 |
 
 ## 1. Three rules behind the numbers
 
@@ -93,6 +94,10 @@ A radar follows ships. A ping scanner does not. You press a button, it shouts on
 | **Relay** | 4,000 | 8 | The design, sec. 11.1 |
 
 Later, as in the concept: lidar, telescope, jammer, and the sensors for worlds.
+
+### 2.5 The mineral scanner, for a utility slot
+
+**It comes in r4** (Chris, 2026-12-30). It tells what a loose rock is made of. The three scanners and how mining changes are in sec. 11.
 
 ## 3. The upgrade modules (Proposed)
 
@@ -450,10 +455,121 @@ On 2026-12-29 Chris said yes to all four rules, and later moved them from r4 to 
 
 **Your AI can clean up as well (Proposed):** it finds the things with the ship's sensors, flies there and scoops them up, like any other job that you give it.
 
+## 11. The mineral scanner
+
+It is B-225, for r4.
+
+### 11.1 What is decided
+
+Claude proposed it on 2026-12-30, and Chris agreed: "Yes that sounds great for the scanner."
+
+| # | Decision |
+| --- | --- |
+| 1 | **In r3.2 everybody sees a color for each kind of rock** on the radar screen |
+| 2 | **From r4 on, the colors need a mineral scanner,** a part that you buy |
+| 3 | **Without it, all loose rocks are the same dot,** and metal is a bit brighter |
+| 4 | **It works first for rocks close by,** and better ones reach farther |
+
+The rest of this section is **(Proposed)**.
+
+### 11.2 Why a radar cannot tell
+
+- **Radar** gives distance, speed and rough size. Metal sends back a stronger echo, so it is brighter. Coal and plain stone look alike.
+- **A laser analyzer** heats a tiny spot, and the color of the flash shows what is in it. NASA's Mars rovers do this from a few meters away. That it works over kilometers is our step into the future (PLAUSIBLE).
+
+### 11.3 The three scanners
+
+| Scanner | Slot | Tells the kind of a rock up to | Weight | Price | Tech level |
+| --- | --- | --- | --- | --- | --- |
+| **Mineral scanner** | 1 | 2 km | 0.5 t | 1,800 | 5 |
+| **Long mineral scanner** | 1 | 5 km | 0.5 t | 4,500 | 7 |
+| **Deep mineral scanner** | 2 | 10 km | 1 t | 9,000 | 8 |
+
+- **Why these ranges:** the mining autopilot shoots from 1.5 km above the ground, so the first one reads a rock soon after it breaks off. 10 km is as far as the autopilot goes for a piece, so more would be of no use.
+- **Why these tech levels:** 5 is the level of the small mining cannon and of the cargo scoop, and 8 that of the big cannon. So a station of that level can sell the whole set.
+- **Why this price:** the first one costs less than the average load of 16 t in good ground, about 2,400 ([cs32](change-sets/cs32-ai-mining.md) sec. 3).
+- **Which ships:** 24 of 27 have a utility slot, and 15 have one of size 2. Both Kanaras and the Varada have none and mine by eye. A small ship has to choose: the scanner, or a mask, a target scanner or an infrared tracker.
+- **It needs a radar,** which shows where the rock is. It reads all rocks in range at once, but not through the ground.
+- **What was read stays known** as long as the rock is on the screen, also when it flies out of range.
+- **It is silent.** Nobody hears it.
+
+### 11.4 What you know about a rock
+
+| You have | On the radar screen | Its label |
+| --- | --- | --- |
+| **Radar only** | A dot. Metal ore and metal alloys are a bit brighter, everything else is plain | `rock, 3.2 km` or `rock, bright echo, 3.2 km` |
+| **A mineral scanner, and the rock is in range** | The color of its kind, as in r3.2 | `metal ore, 1.4 km` |
+| **Your eyes, nearer than 200 m** | The color too, from then on | `metal ore, 150 m` |
+
+- **Precious metals look plain,** because they are thin veins of gold in quartz: nearly all of the rock is stone. So the best find hides among the rubbish, and the scanner is worth its money. The other choice is that they are bright as well. Then
+  the radar alone sorts out nearly everything, and the scanner is worth little.
+- **By eye:** from r3.2 on, each kind has its own stone, so a player sees through the window what it is. The label and the AI learn it at the same moment, at 200 m. That number has to be tried in the game.
+- **A color never says it alone:** the label names the kind.
+- **Boxes are not rocks.** Cargo that ships drop is shown as before. So are pieces in a saved game from before r3.2, which are boxes.
+- **What is in the hold is known,** of course.
+
+### 11.5 The AI knows no more than the screen
+
+Today it does. All of these read the true kind of a piece, and from r4 they must ask one function, which answers "unknown" for a rock that nobody has read or seen up close:
+
+| Place | What it gives away today |
+| --- | --- |
+| `data/modules/AIBridge/Mining.lua`, `choose` | The autopilot leaves rubbish alone from 10 km away |
+| `data/modules/AIBridge/Sensors.lua`, `M.seen` | The list for the AI has the name of each piece |
+| `pieces` for programs, in the design, sec. 5.5 | `good`. It becomes empty for an unknown rock, and a new word `bright` is true or false. The example program there must be able to deal with that |
+| The radar screen, the marks in space and the name of a chosen target | The label. For the player, but it is the same rule |
+| The new mining tools of r3.2 (B-217) | To be checked when r3.2 is published |
+
+### 11.6 Mining without a scanner
+
+**The autopilot works, but it has to go and look.**
+
+1. After a shot it flies to the nearest rock, whatever it is.
+2. At 200 m it sees the kind, as the player does. If it is wanted, the ship catches it.
+3. **If not, the ship turns away,** marks the rock as left, and takes the next one. Rubbish is never wanted.
+4. **If the ship is too fast to turn away,** the rock lands in the hold. The AI says so, and it counts as `caught_unwanted`.
+
+**When it was told what to keep,** the echo helps to choose, and nothing more:
+
+| Keep | It flies to |
+| --- | --- |
+| Everything but rubbish | Every rock, nearest first |
+| Metal ore or metal alloys | Only bright rocks |
+| Precious metals or carbon ore | Only plain rocks |
+
+**With a scanner** it flies only to rocks that it wants. Rocks out of the scanner's range are treated as above.
+
+**What that costs,** calculated from the chances in `data/modules/Mining.lua`, not measured:
+
+| Of 100 rocks | Good ground (metallicity 0.7) | Poor ground (0.2) |
+| --- | --- | --- |
+| **Bright:** metal ore and alloys | 66 | 19 |
+| **Plain, and worth money:** precious metals, carbon ore | 4 (all precious) | 31 (1 precious) |
+| **Rubbish:** a way for nothing without a scanner | 30 | 50 |
+
+- **So the scanner saves about 3 to 5 of 10 ways.** It does not make the ore worth more.
+- **It is worth more when one shot breaks off several rocks** (B-217): they fly apart, and only the scanner shows which one to take first.
+- **For the AI:** its tools say whether a scanner is on board and how far it reaches, and a rock says `unknown` and not "rubbish". The handbook page about mining gets a line about it.
+
+### 11.7 Rich spots on an asteroid (an idea)
+
+**(Proposed)** by Claude, not decided: the scanner could show good spots on the ground before you shoot. **The ground has no such spots today:** one number, the metallicity, counts for the whole asteroid. So the ground has to change first.
+
+### 11.8 When, and how to test it
+
+**After r3.2 is published,** because the colors and the stones come from there.
+
+**Done when:** without a scanner all rocks have one color, with the metal ones brighter, and neither the label nor the AI knows more. With one, a rock gets its color at 2 km. The autopilot fills a hold without a scanner and takes no rubbish
+that it could have avoided. With one it needs less time for the same load.
+
+**Not known yet:** whether the ship can turn away at 200 m, which depends on how fast rocks fly in r3.2. Whether "a bit brighter" can be seen on the small radar screen. What a player says whose colors are gone after the change from
+r3.2 to r4: a message in the game should explain it once.
+
 ## History
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | New for r4: the mineral scanner, sec. 11 (Chris agreed). The three parts, the numbers and the mining without a scanner are a proposal. |
 | 2026-12-29 | Chris moved debris and lost cargo to r5 too, together with the ping scanner. |
 | 2026-12-29 | Chris moved the ping scanner, cloaking and the fines for dumping to r5. Debris and lost cargo stay in r4. |
 | 2026-12-29 | Chris decided the rules for dumping, for r4: every ship can be fined, ten minutes to clean up, good cargo counts too, and stations pay for cleaning (sec. 10.3). |
