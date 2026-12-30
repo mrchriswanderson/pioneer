@@ -30,14 +30,14 @@ metadata:
 ## 2026-12-29 -- The first officer has a price book
 
 **Work item:** B-151
-**Status:** `COMMITTED` on a branch for r4, not tried in the game
+**Status:** `COMMITTED` on a branch for r4, tested in a hidden game
 
 - [cs49](change-sets/cs49-price-book.md): the game writes down the prices at every station where the ship docks, and the first officer finds the best buyer with `price_book` in `pioneer_station`. 40 stations are kept, in the saved game.
 
 ## 2026-12-29 -- Traders drop cargo when they are attacked
 
 **Work item:** B-177
-**Status:** `COMMITTED` on a branch for r4, not tried in the game
+**Status:** `COMMITTED` on a branch for r4, tested in a hidden game
 
 - [cs48](change-sets/cs48-traders-drop-cargo.md): an attacked trader throws out a container of 1 to 5 t and says so. The AI picks loose cargo up with `collect` in `pioneer_fly`.
 
