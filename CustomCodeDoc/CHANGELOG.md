@@ -20,6 +20,14 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-30 -- No warning on the start screen
+
+**Work item:** none, for r3.1
+**Status:** `COMMITTED`
+
+- The game showed "Validation Issues Found. 0 errors, 1 warnings generated" on the main menu, because the ship file of our escape pod had no place for thrusters. Now it has one.
+  See [cs29](change-sets/cs29-escape-pod.md) sec. 4.
+
 ## 2026-12-30 -- A mineral scanner for r4
 
 **Work item:** B-225
