@@ -14,7 +14,7 @@ metadata:
 | **Change set** | cs48 |
 | **Work item** | B-177 |
 | **Release** | r4 |
-| **Status** | `COMMITTED` on its branch. Checked without the game; the test in the game is written and not run yet |
+| **Status** | `COMMITTED` on its branch. The tests pass, also in a hidden game. Nobody has played with it yet |
 | **Touches** | Upstream's: `data/modules/TradeShips/Events.lua`, `data/libs/Ship.lua`. New: `data/modules/AIBridge/Collect.lua`. Ours: `data/modules/AIBridge/AIBridge.lua`, `copilot/src/server.ts` |
 | **Related** | [cs32](cs32-ai-mining.md), whose flight command catches the container. B-174 (lost cargo, r5) builds on this |
 
@@ -48,7 +48,7 @@ always 1 t. The size is Claude's choice: a container goes into a hold as a whole
 | Test | Checks | Result |
 | --- | --- | --- |
 | `loose-cargo` | The scripts, with stand-ins for ships and space: how much falls and what the trader says, and the choices and stops of `collect` | 34 of 34. With the old scripts, 9 fail |
-| `loose-cargo-flight` | A hidden game: a trader is hit, and the ship picks the container up | **Not run yet** |
+| `loose-cargo-flight` | A hidden game: a trader is hit, and the ship picks the container up | Passed: 3 t floated 3.3 km away, and the ship picked all of it up without damage |
 
 **Not tried:** a trader that flees at high speed; containers that fly apart; a real AI that uses `collect`. In the forbidden system Rondel, the patrol attacks every ship that drops cargo, by its own script. A trader there would now be attacked too, if any flies there.
 
