@@ -143,7 +143,7 @@ flowchart LR
 | **Hyperdrive**, civilian and military | -- | Jumps to other stars | Game | FICTION |
 | **Quick drive** | Military drive | The same range in about half the time. The game's sum already has a number for this, and no drive uses it (`factor_time` in `Types.lua`) | New | FICTION |
 | **Drive between planets** | Quick drive, heat store | Crosses a star system without speeding up the clock | r8, B-056 | FICTION |
-| **Gate to the next galaxy** | Drive between planets, long sleep, relic matter | "One galaxy at a time": many worlds have to build it together | New, after r10 | FICTION |
+| **Gate to the next galaxy** | Drive between planets, long sleep, relic matter | "One galaxy at a time": many worlds have to build it together. Its story is in the [relic stories](2026-12-29-relic-stories.md) (sec. 5.2, B-191) | New, after r10 | FICTION |
 | **Better thrusters**, four grades | -- | More push | Game | REAL |
 | **Ion drive** | Improved thrusters | Hardly any fuel, hard to see, very weak | r4, B-112, a proposal | REAL |
 | **Fusion torch** | Naval thrusters, heat store | Very strong, thirsty, and visible from far away | r4, B-112, a proposal | PLAUSIBLE |
