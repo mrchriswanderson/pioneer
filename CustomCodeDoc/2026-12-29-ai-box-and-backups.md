@@ -292,16 +292,8 @@ in reality:     AI app (host) - client - our MCP server  -  the game, which chec
 
 ## 9. What can go wrong, as part of play
 
-**An earlier answer needs a new meaning.** Chris said yes to pirates who copy, steal or change *the AI box* in a later release, with a sign beforehand and a switch. A few minutes later the AI became an implant, of which nothing is
-ever lost. Both together do not work any more, so this is **open** (sec. 11, question 6). Three ways:
-
-| | What pirates can do | What it means |
-| --- | --- | --- |
-| **A. The ship computer** (recommended) | Copy, steal or change its programs and its database, and the PMUs in the hold | Your AI is safe, and is the one who finds the lie. The backups are worth something against pirates too |
-| **B. Also the link** | The same, and they can jam the link, so that your AI is silent for a short time | More tension. But it takes away the one you talk to, in the moment when you need them |
-| **C. Nothing** | -- | Simple and safe, and fewer stories |
-
-With A:
+**Decided (Chris, 2026-12-29):** in a later release, pirates may go after the **ship computer**. They copy, steal or change its programs and its database. Your AI is safe in you, and is the one who finds the lie. They cannot
+jam the link to your AI. This replaces the earlier answer about the AI box, which no longer exists. Proposed: the PMUs in the hold are at risk too.
 
 | Event | What happens | What helps |
 | --- | --- | --- |
@@ -311,8 +303,8 @@ With A:
 
 **Rules that keep it fair:**
 
-- **Nothing happens without a sign beforehand,** and a player can switch it off (Chris, for the box).
-- **The AI's own memory is never touched,** in all three ways.
+- **Nothing happens without a sign beforehand,** and a player can switch it off (Chris).
+- **The AI's own memory is never touched** (Chris).
 - **The game never changes your data in secret for good.** It marks what it changed, so the truth can always be found and restored.
 - **Only words that the game made up are planted.** They never contain orders, because a real model reads them.
 
@@ -357,7 +349,7 @@ A box, a PMU or a log can come from a real other person. **It is data, never ins
 | **3. PMU for programs** (B-206) | Write a program onto a PMU, carry it, load it in another ship. Then PMUs from others, after the Lua fixes | A program from a PMU flies a practice fight, in a game that never had it | r5 |
 | **4. The larger memory** (B-204, B-080) | What it learned, more space, and the implant in the story | After ten flights the AI uses something that it learned in the first | r6 |
 | **5. Plugs** (B-207) | Keys, a station's jobs, a stored ship, allies | You take a key back, and the next order is refused | r6, drones with B-157 |
-| **6. Pirates and your data, real friends** (the rest of B-208) | Sec. 9, after question 6 | -- | After r6, r9 |
+| **6. Pirates and your data, real friends** (the rest of B-208) | Sec. 9 | -- | After r6, r9 |
 
 **Why step 1 is small:** the AI's memory already survives, so it needs only a page. For the ship computer it needs a copy of its data with a date and a place, and one part to buy. The pod script already decides what survives.
 By today's knowledge it needs only scripts. **Not tried.** Effort: two change sets, a guess.
@@ -373,9 +365,9 @@ Questions 1 to 4 were in form Mac-1229-3263. Chris answered all four with A. Que
 | 1 | **When does the first piece come?** | A. r4.1, with the database. B. r6, with the whole box. C. r4, for the AI's memory alone | **Decided: A** (Chris) |
 | 2 | **What is the box, when you change ships?** | A. A part without a slot, which moves with you. B. A part in a slot, sold with the ship. C. A thing in the hold | **Decided: A** (Chris). The implant does this by itself |
 | 3 | **Does the station keep a free copy at each docking?** | A. Yes. B. Only when you ask and pay. C. No, only the pod | **Decided: A** (Chris). It now covers the ship computer's programs and database |
-| 4 | **May pirates copy, steal or change the box?** | A. Yes, later, with a warning and a switch. B. Only copy and steal. C. Never | **Was decided: A** (Chris). It needs a new meaning, see 6 |
+| 4 | **May pirates copy, steal or change the box?** | A. Yes, later, with a warning and a switch. B. Only copy and steal. C. Never | **Replaced by 6** (the answer was A) |
 | 5 | **How does the AI exist?** (sec. 2) | A. A box, and an implant that keeps the bond. B. Only an implant. C. Only a box | **Decided: B** (Chris) |
-| 6 | **What can pirates do now?** (sec. 9) | A. Copy, steal or change the ship computer's data. B. Also jam the link for a short time. C. Nothing | A |
+| 6 | **What can pirates do now?** (sec. 9) | A. Copy, steal or change the ship computer's data. B. Also jam the link for a short time. C. Nothing | **Decided: A** (Chris, form Mac-1229-20b5) |
 
 **Decided by Chris on 2026-12-29:** the AI with a memory from which it starts up, as an implant in you, which connects to the ship, the computers and other systems. The pod keeps the ship computer's the data if it has a backup port. The database is in the
 ship computer. Programs, ship logs and maps can be carried on a PMU, and a simple one for logs and maps comes
@@ -412,6 +404,7 @@ The setting `PIONEER_CAPTAIN` is in the setup of everybody who has installed the
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | Decided (Chris): pirates may copy, steal or change the ship computer's programs and database, in a later release. The AI is safe. |
 | 2026-12-29 | Decided (Chris): the AI is only an implant, all of it is in the captain, and nothing of it is ever lost. Rewritten for that: sec. 2, 4, 5, 9 and 10. Backups are now for the ship computer. Open: what pirates can do (question 6). |
 | 2026-12-29 | Decided (Chris): a free backup at each docking, and pirates may copy, steal or change the box in a later release, with a sign beforehand and a switch. |
 | 2026-12-29 | Decided (Chris): the first piece comes in r4.1, and the box moves with you and takes no slot. New: sec. 2.1, an implant (Chris's idea, the three ways are a proposal). |
