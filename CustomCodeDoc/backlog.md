@@ -37,7 +37,7 @@ copilot that talks with the player and flies the ship.
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
 - **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-195**.
-  B-181 and B-182 are taken by work that is not merged yet. B-120 to B-129 are kept for work that is under way.
+  B-181 is taken by work that is not merged yet. B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
 - **A bug gets a number here too**, and its text starts with **Bug:**. How bugs are handled, and who decides what: [README.md](README.md) sec. 3.
@@ -278,6 +278,9 @@ A small release right after r3 (Chris, 2026-12-29). The parts go into master one
 
 - [ ] **B-167** **The AI sees everything that the player's radar screen shows** (Chris, 2026-12-29), up to 1,000,000 km instead of 100 km. Built, and its test in a hidden game passes
   ([cs37](change-sets/cs37-ai-sees-radar.md)). Open: Chris tries it with an AI
+
+- [x] **B-182** **The AI buys and sells ships** (Chris, 2026-12-29: "We need to allow the AI Agent to buy ships", "And sell ships"). The player has one ship at a time, so to sell it is to trade it in
+  for another one. Tried in hidden games ([cs45](change-sets/cs45-trade-ships.md)). Open: Chris tries it with an AI
 
 **After the pod works:** ship insurance (B-122) comes in r5 (Chris, 2026-12-29).
 
@@ -603,6 +606,7 @@ station of your own (B-148, B-155). The details are Claude's proposal: [draft](2
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | New in r3.1: B-182, the AI buys and sells ships (Chris). |
 | 2026-12-29 | Hibernation is split (Chris): a simple chamber comes in r6 with the AI captains (B-131), and very long sleeps stay in r8 (new: B-194). |
 | 2026-12-29 | B-131, hibernation (r8): a chamber for when we warp, which you can get in and out of, and the AI can wake you (Chris). |
 | 2026-12-29 | New: B-192, the living map, and B-193, explorers and the logs of their ships (Chris). The designs are in the map draft, and the release is open. |

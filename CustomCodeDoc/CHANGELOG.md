@@ -20,6 +20,13 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-29 -- The AI trades the ship for another one
+
+**Work item:** B-182
+**Status:** `LIVE-VERIFIED` in hidden games, for r3.1. Not yet tried with a real AI
+
+- [cs45](change-sets/cs45-trade-ships.md): at a station, the AI copilot sees the ships on sale and trades ours for one of them, also for a cheaper one with money back. The player is asked first.
+
 ## 2026-12-29 -- A draft for industry
 
 **Work item:** B-184 to B-190, and B-153, B-155
