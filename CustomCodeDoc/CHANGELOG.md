@@ -30,7 +30,7 @@ metadata:
 ## 2026-12-29 -- Traders drop cargo when they are attacked
 
 **Work item:** B-177
-**Status:** `COMMITTED` on a branch for r4, not tried in the game
+**Status:** `COMMITTED` on a branch for r4, tested in a hidden game
 
 - [cs48](change-sets/cs48-traders-drop-cargo.md): an attacked trader throws out a container of 1 to 5 t and says so. The AI picks loose cargo up with `collect` in `pioneer_fly`.
 
