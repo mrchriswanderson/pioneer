@@ -431,19 +431,41 @@ Chris, 2026-12-29: "I like the database in the computer." It is B-202. The reaso
 | Type | Key | Values, as an example |
 | --- | --- | --- |
 | **`ship`** | `AB-1042` | `kind = 'Pumpkinseed'`, `attacked = true` |
-| **`place`** | `Amalthea, Sol` | `metal = 0.7`, `ore_left = 60` |
+| **`place`** | `Amalthea, Sol` | `ore_left = 943`, `ore_flag = true` |
 | **`price`** | `metal_ore @ Mars High, Sol` | `good = 'metal_ore'`, `station = 'Mars High, Sol'`, `sell = 41` |
 
-**Four words, and no language of its own like SQL:**
+**Five words, and no language of its own like SQL:**
 
 | Word | What it does |
 | --- | --- |
 | **`db.put(type, key, values)`** | Writes. If the record is there, only the named values change |
 | **`db.get(type, key)`** | The one record, or `nil` |
 | **`db.find(type, values, most)`** | A list of the records with these values, the newest first, 10 if `most` is not given. In place of the values it takes a function, for a test such as "more than 60 t" |
+| **`db.near(type, km, most)`** | The records with a position within so many km of the ship, the nearest first. Each result has `distance`, in km |
 | **`db.remove(type, key)`** | Takes it away |
 
 **Every record gets three more values by itself:** `key`, `at`, the time of the last change, and `by`, who wrote it: the game, the AI, or the name of the program.
+
+**Lists and positions.** Chris, 2026-12-30: "What about array? db.put('place', 'Amalthea', { postion = [943.123123,2.123123,1.122134234], ore_left = 943, ore_flag = true })". Yes. Lua writes a list with braces, because square brackets are a mistake there:
+
+```lua
+db.put('place', 'Good ground', { of = 'Amalthea, Sol', position = { 943.123123, 2.123123, 1.122134234 }, ore_left = 943 })
+db.put('place', 'Where I am', { of = ship.position_of, position = ship.position })
+```
+
+- **A list holds 1 to 8 numbers, or 1 to 8 texts.** No list inside a list, and no names inside, such as `{ x = 1 }`. Each entry costs `put` one step.
+- **Numbers come back exactly** as they were written.
+- **`find` looks into lists:** `{ kinds = 'metal_ore' }` finds a record with `kinds = { 'metal_ore', 'rubbish' }`.
+- **`near` needs two agreed names:** `position`, three numbers in km, and `of`, the key of the body from which they are measured. A record without them, or with another body, is left out. So a wrong name such as `postion` is stored, but `near` does not find it. `check` in `pioneer_computer` warns of that.
+
+**The position turns with the body.** So a spot on the ground stays the same spot. Amalthea turns once in 12 hours and has a radius of 83 km, so its ground moves with 12 m/s: without the turning, a good place would be wrong by up to 44 km after an hour. The game already measures from a planet or moon in this way, for latitude
+and longitude (read in the code, not tried). Three cases:
+
+| What | How to keep it |
+| --- | --- |
+| **A spot on the ground,** such as good ground or a wreck | `position`, with the moon or planet in `of` |
+| **A spot in open space** | `position`, with the star in `of`. There it does not turn |
+| **A thing that flies,** such as loose ore, a ship or a station in orbit | **Not as a position:** it is somewhere else soon. A station has a key, and loose ore belongs to its moon, as tons in `ore_left` |
 
 **Two examples.** Both ran outside the game, with made-up ships and prices. The first one warns when somebody comes back, in a `guard` module. It also worked when the ship came back with another track:
 
@@ -480,7 +502,7 @@ function look()
 end
 ```
 
-**What it costs.** Measured in our closed room, extended for a trial. The price of a look-up is chosen, not found: 5 steps for `get` and `remove`, 10 and one for each value for `put`, and one step for each record that `find` looks at. All other steps are what Lua really does:
+**What it costs.** Measured in our closed room, extended for a trial. The price of a look-up is chosen, not found: 5 steps for `get` and `remove`, 10 and one for each value for `put`, and one step for each record that `find` looks at, and two for `near`. All other steps are what Lua really does:
 
 | A look that does this | Steps | Time in a Mark 1, 200 steps in a second |
 | --- | --- | --- |
@@ -490,14 +512,17 @@ end
 | **`find` by a function**, 10 of 100 records | 226 | 1.1 s |
 | **`find` by a function, nothing fits**, 100 records | 306 | 1.5 s |
 | **The best of 25 prices**, from 100 records | 241 | 1.2 s |
+| **`put`** with two values and a position | 31 | 0.15 s |
+| **`near`**, 25 or 100 records with a position | 73, 223 | 0.4 s, 1.1 s |
+| **The same as `near`, written with `find` and a function**, 25 records | 583 | 2.9 s. With 100 it is stopped at 2,000 steps |
 
 - **So a fight uses `get`.** A test by a function is for quiet moments, and with 700 records it reaches the limit of 2,000 steps in a look.
-- **Memory of the computer:** a record that the program keeps needs about 0.7 KB there. In the storage it needs 70 to 100 bytes.
+- **Memory of the computer:** a record that the program keeps needs about 0.7 KB there. In the storage it needs 70 to 100 bytes. A position adds about 0.3 KB in the memory, and 34 bytes in the storage.
 - **Real time:** at most 0.6 ms on this Mac, with 400 records.
 
 **The rules:**
 
-- **A record holds numbers, texts, true and false,** at most 12 values. No lists and no functions. So it can be saved, and nothing in it can break a game.
+- **A record holds numbers, texts, true and false, and short lists,** at most 12 values. No other tables and no functions. So it can be saved, and nothing in it can break a game.
 - **A result is a copy.** Changing it changes no record. Only `put` does.
 - **At most 4 writes in one look,** as with orders. They count only when the look ends without a failure.
 - **Keys of ships and places come from the game:** `t.who` and `ship.place`. The number of a track is new each time, and two stations in different systems can have one name. `t.who` is `nil` until the ship is identified ([catalog](2026-12-29-sensor-parts.md) sec. 6.4).
@@ -511,7 +536,7 @@ end
 | --- | --- | --- |
 | **The game** | By itself | Ships that are identified, and places where the ship was. `price` shows the price book (B-151), which programs can only read, so no price is kept twice |
 | **A program** | In real time, within its look | Looks up, adds its own values, and makes types of its own |
-| **The AI** | Slowly, between fights | Reads all, tidies, and writes notes, with the same four words in `pioneer_computer` |
+| **The AI** | Slowly, between fights | Reads all, tidies, and writes notes, with the same five words in `pioneer_computer` |
 | **The player** | -- | A page in the Computer panel (B-286): the types, the records, a search, delete and pin |
 
 **When it is full, the oldest record of the largest type goes.** With "the oldest goes" alone, a program that writes many records would push out the ships. Tried: 300 new prices came to 20 older ships, and all 20 ships stayed. **A pinned record stays.** The player and the AI can pin, up to half of the space, and a program
@@ -991,6 +1016,7 @@ drone 2   working              4 ships are known only through the array
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | Sec. 5.6: records can hold short lists, such as a position (Chris). `db.near` and the rule that a position turns with its body are a proposal. |
 | 2026-12-30 | Chris: the database comes in r4, as a simple store with a type and a key. Sec. 5.6 is new, with measured look-ups and three questions. A program may sell what it mined and buy fuel up to an agreed sum. |
 | 2026-12-30 | New: programs with modules and a Computer panel, sec. 5.8 (Chris asked for it). The details are a proposal, in a [draft](2026-12-30-program-modules.md) of their own. |
 | 2026-12-30 | New: a program that watches the warp, sec. 5.7 (Chris asked for it). The details and the release are a proposal. |
