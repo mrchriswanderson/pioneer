@@ -31,6 +31,7 @@ can undo a change without any error.
 | cs52 | Rocks with real weight | `LIVE-VERIFIED` | [cs52-real-rocks.md](cs52-real-rocks.md) | B-217 |
 | cs51 | Mined pieces look like rocks | `LIVE-VERIFIED` | [cs51-mined-rocks.md](cs51-mined-rocks.md) | B-216 |
 | cs58 | A game that is saved while a beam laser fires can be opened again | `AWAITING REVIEW` | [cs58-beam-saves.md](cs58-beam-saves.md) | B-262 |
+| cs63 | How fast the ship gets closer to its destination | `AWAITING REVIEW` | [cs63-closing-speed.md](cs63-closing-speed.md) | B-295 |
 | cs57 | Where the ship is going, and who flies it | `AWAITING REVIEW` | [cs57-destination.md](cs57-destination.md) | B-256 |
 | cs56 | How fast time runs, who set the speed, and why | `LIVE-VERIFIED` | [cs56-time-speed.md](cs56-time-speed.md) | B-249 |
 | cs62 | From the system overview to the system map, with the body in the middle | `AWAITING REVIEW` | [cs62-show-in-system-map.md](cs62-show-in-system-map.md) | B-285 |
@@ -157,6 +158,7 @@ What an upstream merge could break, per change set.
 | 2026-12-30 | cs51, cs52. |
 | 2026-12-30 | cs51. |
 | 2026-12-30 | cs58. |
+| 2026-12-30 | cs63. |
 | 2026-12-30 | cs57. |
 | 2026-12-30 | cs56. |
 | 2026-12-29 | cs47. |
