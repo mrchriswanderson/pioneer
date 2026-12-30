@@ -36,7 +36,10 @@ local RADARS = {               -- meters, and seconds from one look to the next
 }
 local AMPLIFIED = 1.4
 local EYES = 1e4               -- meters. Nearer than this a ship is seen through the window
-local KEPT_S = 10              -- a ship that leaves the range stays on the screen for so long
+local KEPT_S = 10              -- seconds. A ship that leaves the range stays on the screen for so long
+
+-- cs46: a pirate sees the player by the same numbers, with the plain radar
+M.EYES, M.KEPT_S, M.PLAIN_RANGE = EYES, KEPT_S, RADARS['sensor.radar'].range
 
 local function socket() return Slot:clone { id = 'module', type = 'sensor_module', size = 1, i18n_res = 'module-sensors', i18n_key = 'SOCKET' } end
 
@@ -65,7 +68,7 @@ Equipment.Register('sensor.amplifier', EquipTypes.SensorType.New {
 -- The radar of every ship has a socket too, also the one in an old saved game: its instance reads this from the prototype
 Equipment.Get('sensor.radar').provides_slots = { socket() }
 
--- Other ships keep the plain radar until their sensors count too. Without this line the dice would give them the new ones
+-- Other ships keep the plain radar (cs46). Without this line the dice would give them the new ones, which are not measured yet
 OutfitRules.DefaultRadar.equip = 'sensor.radar'
 
 -- ---------------------------------------------------------------------------------------------------------------------
@@ -97,11 +100,25 @@ local seenAt = setmetatable({}, { __mode = 'k' }) -- when a silent ship was last
 
 function M.isSilent(ship) return ship:hasprop('silent') and ship.silent == 1 end
 
+-- cs46: the planet, moon or star that is between two ships, or nil. No radar and no eye sees through it
+function M.between(a, b)
+	for _, class in ipairs { 'Planet', 'Star' } do
+		for _, body in ipairs(Space.GetBodies(class)) do
+			local from, to = a:GetPositionRelTo(body), b:GetPositionRelTo(body)
+			local way = to - from
+			local length = way:dot(way)
+			local t = length > 0 and -from:dot(way) / length or 0
+			-- a bit smaller than it is, so that a ship in a valley does not count as behind it
+			if t > 0 and t < 1 and (from + way * t):length() < 0.99 * body:GetSystemBody().radius then return body end
+		end
+	end
+	return nil
+end
+
 -- 'radar', 'eyes', 'friend' (it tells us alone), 'transponder', or nil
 function M.how(ship)
 	local d, r = Game.player:DistanceTo(ship), M.radar()
-	if r and d < r.range then return 'radar' end
-	if d < EYES then return 'eyes' end
+	if (r and d < r.range or d < EYES) and not (M.isSilent(ship) and M.between(Game.player, ship)) then return r and d < r.range and 'radar' or 'eyes' end
 	if not M.isSilent(ship) then return 'transponder' end
 	if Standing.with(ship) == 'friend' then return 'friend' end
 	return nil
@@ -128,6 +145,8 @@ end
 
 function M.update()
 	if not Game.player or not Game.system then return end
+	local r = M.radar()
+	Game.player:setprop('radar_every', r and r.every or 1.0) -- cs46: how often our own autopilot looks in a fight
 	for _, ship in ipairs(Space.GetBodies('Ship')) do look(ship) end
 end
 

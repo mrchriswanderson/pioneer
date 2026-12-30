@@ -32,6 +32,8 @@ name it: `CustomCodeBuildScripts/test-mac.sh --no-build renderer`.
 | `ship-computer` | The ship computer starts a fight in combat practice by itself, and not later than its parts allow | 180 s |
 | `ai-program` | The AI's programs for the ship computer: one with a mistake changes nothing, a good one takes over in the middle of a practice fight, and the log tells what both did | 180 s |
 | `sensor-parts` | The radar screen, the map, the AI and the ship computer know the same ships, with each radar, with the amplifier and without a radar. Saved games keep their radar | 120 s |
+| `pirate-chase` | What a pirate knows about you, when it loses you behind a moon, how long it searches, and that a party tells each other. It starts no game: the ships and the moon are stand-ins | 60 s |
+| `pirate-sensors` | The same with real ships and a real planet, and a chase that is saved and loaded | 180 s |
 | `escape-pod` | A lost ship ends in the escape pod and at a station: in a fight, in a crash, without a station, from old saves. Combat practice has no pod | 300 s |
 | `distress-call` | A ship without fuel gets help and pays: from a station, without a station, with too little money, after loading. A pirate may come. The call ends when the ship is lost. Not in combat practice | 300 s |
 | `age` | Everybody has an age, also from a saved game without ages, and keeps it. The screens, the hiring advert and the AI show it. A trip through hyperspace counts | 150 s |
@@ -73,6 +75,7 @@ Tried on 2026-12-25 with stand-ins:
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | `pirate-chase` and `pirate-sensors`. |
 | 2026-12-29 | `sensor-parts`. |
 | 2026-12-29 | `ai-program`. |
 | 2026-12-29 | `ship-computer`. |

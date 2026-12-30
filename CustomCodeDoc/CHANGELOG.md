@@ -20,6 +20,14 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-29 -- The same sensor limits for pirates
+
+**Work item:** B-042
+**Status:** `COMMITTED`, for r4. Checked without a game so far
+
+- [cs46](change-sets/cs46-pirate-sensors.md): a pirate loses you behind a planet or moon, searches for 3 minutes and gives up. You do not see a pirate through a planet either.
+- Every autopilot, yours too, aims at where its radar last saw the target. A faster radar aims better.
+
 ## 2026-12-29 -- The first sensor parts
 
 **Work item:** B-168, the first part

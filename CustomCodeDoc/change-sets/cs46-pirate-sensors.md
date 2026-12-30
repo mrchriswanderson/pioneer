@@ -1,0 +1,60 @@
+---
+name: cs46-pirate-sensors
+description: Change set cs46 -- pirates get the same sensor limits as the player. An autopilot aims at what its radar last saw, a pirate loses the player behind a planet, searches and gives up. Read it before you send a ship after the player, or change how an autopilot aims.
+metadata:
+  status: draft -- for Chris to review
+  owner: Chris
+  written: 2026-12-29
+---
+
+# cs46: the same sensor limits for pirates
+
+| | |
+| --- | --- |
+| **Change set** | cs46 |
+| **Work item** | B-042 |
+| **Status** | `COMMITTED`. Checked without a game. The hidden test games have not run yet |
+| **Touches (upstream)** | `src/ShipAICmd.h`, `src/ShipAICmd.cpp`, `src/ship/Propulsion.h`, `src/ship/Propulsion.cpp`, `data/modules/Pirates.lua` |
+| **Files of ours** | `src/ship/RadarTrack.h`, `src/test/TestRadarTrack.cpp`, `data/modules/Sensors/Chase.lua`, `CustomCodeBuildScripts/tests/pirate-chase.sh` and `.lua`, `CustomCodeBuildScripts/tests/pirate-sensors.sh`; changed: `data/modules/Sensors/Tracks.lua`, `data/modules/TollTakers/TollTakers.lua`, `data/modules/PirateTypes/PirateTypes.lua` |
+| **Design** | [Ship computer and sensors](../2026-12-29-ship-computer-and-sensors.md), sec. 8 and step 4 of sec. 9 |
+
+## 1. What it is for
+
+Pirates always knew where you were, and their autopilot aimed without error, 60 times a second. Chris decided on 2026-12-29 that they get the same limits as you.
+
+| | Before | Now |
+| --- | --- | --- |
+| **Aiming**, every ship, yours too | At where the target is | At where it should be, by the last look of the radar: once a second. Your fast radar looks twice, your combat radar four times a second |
+| **A pirate finds you** | Always | By radar (100 km), by eye (10 km), or because your transponder says where you are. Only without a planet, moon or star between you |
+| **You find a pirate** | Through a planet too | Also only without one between you |
+| **A pirate loses you** | Never | After 10 s. It flies around the planet and searches for 3 minutes. Then it gives up |
+
+Raiders of one party tell each other where you are. A toll taker or a lone pirate has only its own sensors.
+
+## 2. How it works
+
+- **Aiming:** `RadarTrack` keeps the last position, speed and acceleration. Between two looks the autopilot assumes that the target goes on like that. A ship that flies straight is hit as before, and a ship that dodges less often.
+- **The property `radar_every`** says how often a ship's radar looks. A ship without it looks once a second.
+- **The search:** `Chase.lua`. The scripts of the pirates send their ships through it, **never with `AIKill` or `AIFlyTo` at the player**. When a pirate has lost the player, its autopilot has no target, so it cannot follow by accident.
+- **Behind a planet:** `Tracks.between(a, b)`.
+
+## 3. Open, or left out
+
+- **Your transponder is always on.** So in open space a pirate knows you from any distance, as you know traders. A switch for it is a question to Chris. The scripts are ready: they treat a player with the property `silent` = 1 as silent.
+- **Traders behind a planet** stay on your screen: stations pass on where honest ships are. Pirates do not get that service.
+- **Enemies of missions** (Combat, cargo runs, taxi and others) still know where you are, but their autopilot aims by radar too.
+- **On its way to you** (farther than 16 km) an attacker flies to where you really are, as long as it knows of you.
+- **Pirates have the plain radar only.** Fast ones for strong pirates have to be measured first.
+- **A pirate that already attacks in an old saved game** keeps the old knowledge until it gets a new order.
+- **Not in it:** an error of the radar itself, light delay, and arrays of stations and bands.
+- **The estimate of the chance to win** was measured with the old aim. It has to be measured again (`measure-fights.sh`).
+
+## 4. Tests
+
+**2026-12-29:** `unit` checks the track. `pirate-chase` checks what a pirate knows and how it searches, with stand-ins for ships and a moon. `pirate-sensors` does the same in a real game; **it has not run yet.**
+
+## History
+
+| When | What |
+| --- | --- |
+| 2026-12-29 | First version. |

@@ -6,6 +6,7 @@
 -- A pirate who talks before shooting. The ship comes near, names a part of the cargo and gives two minutes. When that much has been
 -- dropped, it leaves the player alone for good. When the time is up, or the player runs or shoots, it attacks.
 
+local Chase = require 'modules.Sensors.Chase' -- cs46
 local Comms = require 'Comms'
 local CommodityType = require 'CommodityType'
 local Engine = require 'Engine'
@@ -35,6 +36,7 @@ local loaded
 
 -- The copilot listens here. 'wake' ends the AI's wait
 M.news = function(text, wake) end
+Chase.news = function(text, wake) M.news(text, wake) end
 
 local function hold() return Game.player:GetComponent('CargoManager') end
 
@@ -53,6 +55,7 @@ end
 -- Flies away from the player. The game's own "enter orbit" ends at once for a ship that is in orbit already, and then it would only
 -- drift beside the player. So the ship flies to the planet, moon or star that lies best on the other side.
 function M.leave(ship)
+	Chase.drop(ship)
 	ship:CancelAI()
 	if ship:GetFlightState() ~= 'FLYING' then return end
 	local toPlayer = Game.player:GetPositionRelTo(ship):normalized()
@@ -69,7 +72,7 @@ end
 -- Sends a pirate after the player, until the player docks
 function M.hunt(ship)
 	S.hunting[ship] = true
-	ship:AIKill(Game.player)
+	Chase.attack(ship)
 end
 
 local function refused(text, news)
@@ -127,7 +130,7 @@ function M.send(ship)
 	if S.toll then return false end
 	S.toll = { ship = ship, state = 'coming' }
 	S.met = true
-	ship:AIFlyTo(Game.player)
+	Chase.follow(ship)
 	return true
 end
 
@@ -158,6 +161,12 @@ function M.pay()
 	if Game.player:GetFlightState() ~= 'FLYING' then error('the ship is not in open space', 0) end
 	Game.player:Jettison(CommodityType.GetCommodity(d.id), d.tons, LIFE_S)
 	return d
+end
+
+-- cs46: it cannot find the player any more
+Chase.onGiveUp[#Chase.onGiveUp + 1] = function(ship)
+	if S.toll and S.toll.ship == ship then gone()
+	elseif S.hunting[ship] then S.hunting[ship] = nil; M.leave(ship) end
 end
 
 Event.Register('onShipHit', function(ship, by)

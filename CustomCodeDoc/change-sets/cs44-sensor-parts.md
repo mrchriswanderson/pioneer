@@ -51,7 +51,7 @@ A pirate that leaves the range stays on the screen for 10 more seconds. Then it 
 
 ## 4. Different from the design, or left out
 
-- **Pirates do not have these limits yet** (B-042). They still know where you are. The design wants both in the same step, so this must come next, before a release.
+- **Pirates get the same limits in [cs46](cs46-pirate-sensors.md)** (B-042). The two belong in the same release.
 - **A combat radar has one socket, not two,** because there is only one module.
 - **Range on a lost ship:** in its last 10 seconds it is shown where it really is, without a growing circle.
 - **The map shows honest ships in the whole system,** not only up to 1,000,000 km.
