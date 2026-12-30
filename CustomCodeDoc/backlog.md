@@ -36,7 +36,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-191**.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-192**.
   B-181 and B-182 are taken by work that is not merged yet. B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -372,6 +372,7 @@ copilot (Chris, 2026-12-26). How it works is not designed yet. The first step wa
   - **The game starts with a map from the player's grandfather** (Chris, 2026-12-29). He is asleep in hibernation somewhere, nobody knows, and the player has a part of a map that leads
     toward the place (Chris). The details are Claude's proposal (sec. 5.1 there)
   - **Decided too (Chris, 2026-12-29):** the public maps reach about 50 light years, with some rumors beyond. The old map and the hidden fuel are the first finds
+  - **The first pilot to find something has their name beside it on the map** (Chris, 2026-12-29). Proposals from Claude: the date stands there too, and other captains can be first (sec. 4.2 there)
 - [ ] **B-159** **Creatures made from a pattern:** life based on carbon, silicon or another chemistry, with DNA or something like it (Chris)
   - **Proposals from Claude:** one data file for each creature, its *life code*: what it is built from, where it lives, what it eats, how fast it is, and its traits. Creatures of
     one world share a family code
@@ -527,6 +528,8 @@ above: what you build could count for its track (B-140). **Chris has not chosen 
 
 - [ ] **B-175** **Places between the stars,** such as a drifting colony ship (Claude's idea, Chris said yes on 2026-12-29 to an entry without a release). It needs work in the engine: a ship can only
   jump to a star. It fits the lost colony ships in the [relic stories](2026-12-29-relic-stories.md) (sec. 3.1)
+- [ ] **B-191** **Through a black hole into a new galaxy,** one galaxy at a time (Claude's idea, Chris said yes on 2026-12-29). It is part of the back story of the relics
+  ([draft](2026-12-29-relic-stories.md) sec. 5.2). A big change in C++: the game has only one galaxy built in, and an address of a star does not say which galaxy it is in
 
 **Drones** (Chris, 2026-12-29: "I want to add drones at some point with programming computers"). **No release yet.**
 
@@ -586,6 +589,7 @@ station of your own (B-148, B-155). The details are Claude's proposal: [draft](2
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | New, with no release yet: B-191, through a black hole into a new galaxy. B-172: the first finder's name stands beside a discovery (Chris). |
 | 2026-12-29 | New, with no release yet: industry, B-184 to B-189 (Chris's idea, with a [draft](2026-12-29-industry.md)), and the bug B-190. |
 | 2026-12-29 | New in r6: B-183, a shipyard where you pay to store a ship (Chris). |
 | 2026-12-29 | B-174, debris and lost cargo, moves to r5 too, together with the ping scanner (Chris). The bug B-177 stays in r4. |

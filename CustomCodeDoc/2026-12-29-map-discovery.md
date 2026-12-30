@@ -2,7 +2,7 @@
 name: map-discovery
 description: Draft design for a map that you discover (B-172) -- what is hidden and what is public, how planets are found, maps that people own, sell and fake, finds that help you travel, and what it costs in the engine and may break. Read it before you change what the galaxy map, the system map or the copilot shows about a star system.
 metadata:
-  status: draft -- decided by Chris (2026-12-29) are the seven answers in sec. 8; the rest is a proposal, and nothing is built or tested
+  status: draft -- decided by Chris (2026-12-29) are the seven answers in sec. 8 and the finder's name on the map (sec. 4.2); the rest is a proposal, and nothing is built or tested
   owner: Chris
   written: 2026-12-29
 ---
@@ -10,7 +10,7 @@ metadata:
 # A map that you discover
 
 **What this is.** A proposal for B-172 in the [backlog](backlog.md): the map shows what somebody has found, not everything that exists. It belongs to research, sec. 10 of the
-[technology tree](2026-12-29-technology-tree.md). **What this is not:** code, or a promise. Everything is **(Proposed)** unless it names Chris or stands under "Decided" in sec. 8.
+[technology tree](2026-12-29-technology-tree.md). **What this is not:** code, or a promise. Everything is **(Proposed)** unless it names Chris or is marked as decided.
 
 **What Chris said** (2026-12-29): "Do we want to build out a system about map views and discovery of planets and systems, and use our radar and other things to find them? [...] the map is very large, and it's interesting that we can
 see everything compared to maybe a discovery of each of the planets throughout the space systems." And: "we could find maps and other items to help us trave[l] somewhere."
@@ -20,6 +20,7 @@ see everything compared to maybe a discovery of each of the planets throughout t
 | **What changes?** | Everything beyond the settled worlds around Sol must be found (decided) |
 | **What stays?** | The settled worlds around Sol are on every map, so beginners do not get lost (decided) |
 | **Who names things?** | Whoever lives there. You name only what is on nobody's map (decided, sec. 4.1) |
+| **Who gets the credit?** | The first pilot to find something. Their name stands beside it on the map (decided, sec. 4.2) |
 | **How do you find things?** | Large planets by looking from far away, small ones by going near, hidden things with better sensors, and some with a map from somebody else |
 | **What is a map worth?** | You sell it, trade it, publish it, or keep it. It can be old, or a lie |
 | **What does it cost to build?** | The first part is mostly scripts, with a small change in C++ (sec. 6) |
@@ -106,6 +107,23 @@ How that could work in detail **(Proposed)**:
 - **A name counts when you publish it.** It then travels like all news, by mail ship and data pod. If two captains name the same moon, the one who published first wins.
 - **You named it, and then you meet those who had a name for it already:** theirs goes on the map. Yours stays in your Log Book, with the date.
 - **The AI may suggest names,** and you decide.
+
+### 4.2 Who found it first
+
+**Decided** (Chris, 2026-12-29): "We will need a way to have the pilot name put next to the discovery when they fond it first." So the map shows the first finder's name beside the place. The details are **(Proposed)**:
+
+> **Barnard's Star c** -- found by Ana Reyes, 14 May 3203
+
+- **The date stands beside the name.**
+- **It covers** star systems, planets, moons, and finds such as wrecks and relics.
+- **Others can be first too:** other captains, and AI captains when they come (B-143). So you sometimes read somebody else's name, and that is what makes your own worth something.
+- **Finding and naming are two things.** The finder's name stays, whatever the place is called later. You need not think of a name to get the credit.
+- **Where people live, nobody "found" it.** The place has its own name (sec. 4.1), and no pilot stands beside it. The first pilot from outside to visit gets a line in the Log Book.
+- **First means first to publish,** as with names. A find that you keep secret shows your name only on your own map, and somebody else can still be first.
+- **Your AI tells you** when a place has no finder yet, and when you have just become one.
+
+**In the game today** (read at `1fa31ac8e`, not run): when you are the first to explore a star system, the game keeps the date and shows it in the short text of the system. It keeps no name, and nothing for single planets. The pilot has a
+name already, and the Log Book uses it. So the finder and the date go into the new list of what you know (sec. 6), one entry for each find. Small, a guess.
 
 ## 5. Finds that help you travel
 
@@ -227,6 +245,7 @@ Still open:
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | Decided (Chris): the first finder's name stands beside a discovery. New: sec. 4.2. |
 | 2026-12-29 | Decided (Chris): 50 light years and rumors beyond, the first finds, and the grandfather who sleeps (sec. 5.1 and 8). Fuel caches need a list, because loose objects vanish at a jump. |
 | 2026-12-29 | New: sec. 5.1, a map from your grandfather at the start (Chris). |
 | 2026-12-29 | Decided (Chris): what is hidden at the start, r5, and names (sec. 8). New: sec. 4.1. Settled worlds far from Sol are hidden too, so stations now give the map of their neighbors. |
