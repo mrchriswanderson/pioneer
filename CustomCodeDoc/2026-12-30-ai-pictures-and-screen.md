@@ -2,7 +2,7 @@
 name: 2026-12-30-ai-pictures-and-screen
 description: Draft design for an AI copilot that can take a picture of the game and look at it, and that can open a map or select a thing on the screen (B-246). What the picture holds, how it reaches the AI, what it costs, fairness, the Log Book, tests, privacy and the switches. Read it before you add a tool that sees or changes the player's screen.
 metadata:
-  status: draft -- decided by Chris (2026-12-30) are the wish and the three answers in sec. 11; the rest is a proposal; nothing is built or tested
+  status: draft -- decided by Chris (2026-12-30) are the wish, the three answers in sec. 11 and the three steps of the lock (sec. 8.1); the rest is a proposal; nothing is built or tested
   owner: Chris
   written: 2026-12-30
 ---
@@ -181,15 +181,17 @@ Both are settings of the player in the window of the copilot, in `config.ini` an
 - **They do not need Let the AI fly,** because they do not move the ship.
 - With **Off** or **Locked**, the tool answers that the player has switched it off, and the AI does not ask again.
 
-### 8.1 The lock for the screen (Proposed)
+### 8.1 The lock for the screen
 
 Chris, 2026-12-30: "Can we add a mcp option to have the AI Copilot change the monitors / screen automatically? I think we might want a lock out option for control the screen."
 
+**Decided (Chris, 2026-12-30, "Love the design"): the three steps.** Which one holds at the start, the place of the button and the rules below the table are **(Proposed)**.
+
 | Step | What the AI may do |
 | --- | --- |
-| **Locked** | Nothing on your screen. It tells you in the chat where to look |
-| **Ask first** (at the start) | It asks, such as "Show the system map?", and you answer Yes, No, or Free from now on |
-| **Free** | It changes the screen by itself when that helps you |
+| **Locked** | It cannot touch your screen. It tells you in the chat where to look |
+| **Ask first** (at the start: Proposed) | It says "Shall I show you Thebe on the map?", and you press Yes. The question also has No, and Free from now on (Proposed) |
+| **Free** | It switches by itself |
 
 - **A button with a lock beside the brain button** (B-245, not merged yet) shows the step on every screen. One click locks at once, also in the middle of something. The next click goes back to the step that you had. The window of the copilot has all three to choose from.
 - **Free has limits too.** The rules of sec. 4.2 always hold: it waits while you use the mouse or the keys, never switches in a fight or a landing, and offers **Back**.
@@ -239,6 +241,6 @@ On 2026-12-30, form Mac-1230-fa69. The recommendation for question 1 was A.
 
 | When | What |
 | --- | --- |
-| 2026-12-30 | New: a lock for the screen with three steps, sec. 8.1, after Chris asked for one. A proposal. |
+| 2026-12-30 | New: a lock for the screen with three steps, sec. 8.1, after Chris asked for one. Chris decided the steps, the rest is a proposal. |
 | 2026-12-30 | Chris decided the three questions of sec. 11. |
 | 2026-12-30 | Written (Chris: "let's write this up"). |
