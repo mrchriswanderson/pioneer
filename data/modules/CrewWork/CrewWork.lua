@@ -1,7 +1,7 @@
 -- Copyright © 2008-2026 Pioneer Developers. See AUTHORS.txt for details
 -- Licensed under the terms of the GPL v3. See licenses/GPL-3.txt
 
--- FORK: cs72 -- CustomCodeDoc/change-sets/cs72-hull-repair-takes-time.md
+-- FORK: cs73 -- CustomCodeDoc/change-sets/cs73-hull-repair-takes-time.md
 --
 -- Work of the people on board that takes time: who does it, how long it takes, what interrupts it. The crew page, the AI and every kind
 -- of job share this file. HullRepair.lua is the first kind. The rules are those of CustomCodeDoc/2026-12-30-crew.md, sec. 3.1.

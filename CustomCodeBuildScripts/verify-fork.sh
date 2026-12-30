@@ -232,8 +232,8 @@ check_guards() {
   g "cs58 a beam in a saved game is loaded as a beam" 1 '!jsonObj\["projectile"\].count("life_span")' src/Body.cpp
   g "cs58 a beam saves how it moves" 2 '"base_vel"' src/Beam.cpp
   g "cs67 the crew page offers the spare parts" 1 'PartFit.offers()' data/pigui/modules/info-view/05-crew.lua
-  g "cs72 the crew page shows the work and starts the repair" 1 'CrewWork.start(plan)' data/pigui/modules/info-view/05-crew.lua
-  g "cs72 the captain is asked in full autonomy too" 1 'not byPlayer and not always then' data/modules/AIBridge/AIBridge.lua
+  g "cs73 the crew page shows the work and starts the repair" 1 'CrewWork.start(plan)' data/pigui/modules/info-view/05-crew.lua
+  g "cs73 the captain is asked in full autonomy too" 1 'not byPlayer and not always then' data/modules/AIBridge/AIBridge.lua
   g "cs71 the crew get a place when somebody joins, leaves or the ship changes" 3 'self:HouseCrew(' data/libs/Ship.lua
   g "cs71 crew in cabins do not stop a launch" 1 'maxCrew + #crewInCabins(self)' data/libs/Ship.lua
   g "cs71 the candidate says it" 1 'lcabin.LIVES_IN_CABIN' data/modules/CrewContracts/CrewContracts.lua
@@ -346,6 +346,6 @@ echo "Total: $FAILS FAIL, $WARNS WARN"
 # 2026-12-30 - 1.39.0: Guards for cs64.
 # 2026-12-30 - 1.40.0: Guards for cs70.
 # 2026-12-30 - 1.41.0: Guards for cs71.
-# 2026-12-30 - 1.42.0: Guards for cs72.
+# 2026-12-30 - 1.42.0: Guards for cs73.
 # 2026-12-30 - 1.43.0: Guard for cs67.
 #-------------------------------------------------------------------------------------/

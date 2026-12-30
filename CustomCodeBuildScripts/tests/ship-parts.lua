@@ -93,7 +93,7 @@ stub['modules.AIBridge.Memory'] = { start = function() end, update = function() 
 stub['modules.StoryMissions.Bridge'] = { update = function() end, draw = function() end }
 for _, name in ipairs { 'TollTakers.TollTakers', 'PirateTypes.PirateTypes' } do stub['modules.' .. name] = { demand = function() end } end
 
--- The time line of the crew's work (cs72)
+-- The time line of the crew's work (cs73)
 local ticks, heard, dice, crewSave, crewLoad = {}, {}, 0.9, nil, nil
 stub.Timer = setmetatable({ CallEvery = function(_, every, run) if every == 60 then ticks[1] = run end end }, { __index = anything })
 stub.Comms = setmetatable({ Message = function(text) heard[#heard + 1] = text end }, { __index = anything })

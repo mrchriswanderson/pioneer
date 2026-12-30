@@ -106,7 +106,7 @@ The shares are worked out from the dice in `SpaceStation.lua`. Homeworlds and la
 | **In an emergency** (question 2) | A class 1 or 2 hyperdrive, up to 4 t, with an engineer of level 4 | So that a spare drive helps where no yard is |
 
 - **Nothing changes before the work is done.** The old part stays in its place and works until then. So a job that is interrupted, or given up, leaves the ship as it was, and only the time is lost.
-- **Time:** 2 hours, and 4 more for each ton. A yard needs no time, as today.
+- **Time:** 2 hours, and 4 more for each ton, on the time line that all work of the crew shares ([cs73](change-sets/cs73-hull-repair-takes-time.md)). A better engineer is faster, and two are twice as fast. A yard needs no time, as today.
 - **Level reached:** it always works. No dice, so a good engineer is worth the wage.
 - **One level short:** it takes twice as long, and in 1 of 4 tries the new part is damaged. The game says so before. **The ship is never damaged.** Until damaged parts exist (r7), the part is worth half and works.
 - **Two or more short:** the game refuses, and names the level that is needed.

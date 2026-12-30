@@ -20,7 +20,7 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
-## 2026-12-30 -- The hull repair takes time (cs72)
+## 2026-12-30 -- The hull repair takes time (cs73)
 
 **Work item:** B-059, [issue 269](https://github.com/mrchriswanderson/pioneer/issues/269)
 **Status:** `AWAITING REVIEW`, for r4
@@ -28,7 +28,7 @@ metadata:
 - Everybody on board can mend the hull with metal alloys. It takes hours of game time, with a bar on the crew page. Two are twice as fast.
 - It waits during a fight, a jump, and while the engines burn.
 - The AI can ask for it. `CrewWork.lua` is the common script for more jobs, such as fitting parts.
-- Tested without the game only: [cs72](change-sets/cs72-hull-repair-takes-time.md).
+- Tested without the game only: [cs73](change-sets/cs73-hull-repair-takes-time.md).
 
 ## 2026-12-30 -- Crew in passenger cabins (cs71)
 
@@ -57,6 +57,13 @@ metadata:
 - [2026-12-30-damage-and-towing.md](2026-12-30-damage-and-towing.md) sec. 4: everyone can repair, along a time line (Chris). The fixed 2 hours are gone.
 - Chris's answers (form Mac-1230-3fd2): hiring by the AI and crew in cabins in r4, tired people work worse in r7 (B-326, [issue 278](https://github.com/mrchriswanderson/pioneer/issues/278)).
 - Two bugs of the original Pioneer, found by reading: B-324, [issue 273](https://github.com/mrchriswanderson/pioneer/issues/273), and B-325, [issue 274](https://github.com/mrchriswanderson/pioneer/issues/274).
+
+## 2026-12-30 -- The crew fits a part without a yard (cs67)
+
+**Work item:** B-312, step 3, [issue 266](https://github.com/mrchriswanderson/pioneer/issues/266)
+**Status:** `COMMITTED`, not tried in the game yet
+
+- The player and the crew fit light parts from the hold: up to 1 t in flight, up to 2 t on the ground. It takes hours of game time, on the time line of the hull repair. The first officer can only ask for it.
 
 ## 2026-12-30 -- Keep your parts when you trade in your ship (cs64)
 

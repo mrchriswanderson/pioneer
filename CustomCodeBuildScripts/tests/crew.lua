@@ -45,7 +45,7 @@ stub.Event = { Register = function(name, run) events[name] = events[name] or {};
 local function happens(name, ...) for _, run in ipairs(events[name] or {}) do run(...) end end
 local function pump() while #later > 0 do happens(table.unpack(table.remove(later, 1))) end end
 local timers = {}
-stub.Commodities = { metal_alloys = { name = 'metal_alloys' } } -- cs72
+stub.Commodities = { metal_alloys = { name = 'metal_alloys' } } -- cs73
 local clock -- the look at the crew's work
 stub.Timer = { CallEvery = function(_, _, run) clock = run end, CallAt = function(_, at, run) timers[#timers + 1] = { at = at, run = run } end }
 
@@ -449,7 +449,7 @@ click(1)
 check('and it works', aboard(ana) and P:GetCrewInCabins() == 1)
 
 -- ---------------------------------------------------------------------------------------------------------------------
--- The hull repair that takes time (cs72). crew-work.lua tests the time line itself
+-- The hull repair that takes time (cs73). crew-work.lua tests the time line itself
 
 local CrewWork = require 'modules.CrewWork.CrewWork'
 for id, def in pairs(stub.ShipDef) do def.hullMass = def.raw.hull_mass end
