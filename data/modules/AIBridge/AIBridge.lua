@@ -1810,7 +1810,7 @@ local commands = {
 		error("'show' must be board, prices, missions, equipment, installed or ships. Nothing was done.", 0)
 	end },
 
-	deal = { args = { action = 'string', ad = 'string', name = 'string', amount = 'number', part = 'string', instead_of = 'string', size = 'number', ship = 'string', sure = 'boolean' }, run = propose },
+	deal = { args = { action = 'string', ad = 'string', name = 'string', amount = 'number', part = 'string', instead_of = 'string', keep = 'string', size = 'number', ship = 'string', sure = 'boolean' }, run = propose },
 
 	check = { args = { target = 'string' }, run = check },
 

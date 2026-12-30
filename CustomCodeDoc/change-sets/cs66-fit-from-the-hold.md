@@ -16,7 +16,7 @@ metadata:
 | **Status** | On its branch, on top of [cs65](cs65-parts-in-the-hold.md). **Not tried in the game yet:** only the scripts were tested, without a screen |
 | **Touches** | `data/libs/CargoManager.lua`, `data/pigui/libs/equipment-outfitter.lua`, `data/pigui/libs/ship-equipment.lua` |
 | **Files of ours** | `data/libs/SpareParts.lua`, `data/lang/module-spareparts/en.json`, `data/modules/AIBridge/Parts.lua`, `data/modules/AIBridge/AIBridge.lua`, `copilot/src/server.ts`, `CustomCodeBuildScripts/tests/ship-parts.lua` |
-| **Related** | [The design, with all four steps](../2026-12-30-spare-parts.md). The trade-in of the ship, [cs64](cs64-keep-parts.md), is still to do |
+| **Related** | [The design, with all four steps](../2026-12-30-spare-parts.md). The trade-in of the ship, [cs64](cs64-keep-parts.md) |
 
 ## 1. What the player sees
 

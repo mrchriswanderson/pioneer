@@ -20,6 +20,13 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-30 -- Keep your parts when you trade in your ship (cs64)
+
+**Work item:** B-309, [issue 260](https://github.com/mrchriswanderson/pioneer/issues/260)
+**Status:** `COMMITTED`, not tried in the game yet
+
+- In the ship market you tick the parts to keep. The yard moves them into the new ship for 10% of their price, or into its hold when they do not fit. The first officer can order it too.
+
 ## 2026-12-30 -- Fit a part from the hold (cs66)
 
 **Work item:** B-312, step 2, [issue 266](https://github.com/mrchriswanderson/pioneer/issues/266)

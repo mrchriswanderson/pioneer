@@ -54,15 +54,16 @@ SpareParts.FEE = 0.1       -- of the part's price, for the work of the yard
 SpareParts.FIT_BELOW = 3   -- to fit a part takes less than to make it: so many tech levels
 
 local function level(x) return x == 'MILITARY' and 11 or x end
+SpareParts.level = level
 
 function SpareParts.fitLevel(part) return math.max(1, level(part.tech_level or 1) - SpareParts.FIT_BELOW) end
 
 -- What it costs, and the part as it will be in the ship. A cargo scoop is made for its ship, so it is made anew from the basic part. If it is
--- worth more then, the player pays the difference. 'price' is what the station asks for a part
-local function made(ship, part, price)
+-- worth more then, the player pays the difference. 'config' is the hull, and 'price' is what the station asks for a part
+function SpareParts.made(config, part, price)
 	if not part.SpecializeForShip then return part, price(part) * SpareParts.FEE end
 	local new = part:GetPrototype():Instance()
-	new:SpecializeForShip(ship:GetComponent('EquipSet').config)
+	new:SpecializeForShip(config)
 	return new, price(new) * SpareParts.FEE + math.max(0, price(new) - price(part))
 end
 
@@ -71,7 +72,7 @@ end
 function SpareParts.plan(ship, station, part, slot, old, price)
 	local set, hold = ship:GetComponent('EquipSet'), ship:GetComponent('CargoManager')
 	local plan = { part = part, slot = slot, old = old, station = station }
-	plan.new, plan.cost = made(ship, part, price)
+	plan.new, plan.cost = SpareParts.made(set.config, part, price)
 	local yard = level(station.techLevel)
 	local volume = set:GetFreeVolume() + (old and old.volume or 0)
 	local function no(why) plan.why = why; return plan end

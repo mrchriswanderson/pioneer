@@ -231,8 +231,10 @@ end
 -- Method: GetPartsSpace
 --
 -- The hold that all spare parts take, in whole units
-function CargoManager:GetPartsSpace()
-	return spaceOfParts(self:GetParts())
+-- 'more' is the space of further ones
+---@param more number?
+function CargoManager:GetPartsSpace(more)
+	return spaceOfParts(self:GetParts(), more)
 end
 
 -- Method: HasRoomForPart

@@ -14,6 +14,8 @@ local EquipSet = require 'EquipSet'
 local HullConfig = require 'HullConfig'
 local PlayerState= require 'PlayerState'
 local Passengers = require 'Passengers'
+local KeepParts = require 'pigui.libs.keep-parts' -- FORK: cs64 -- CustomCodeDoc/change-sets/cs64-keep-parts.md
+local ShipTrade = require 'ShipTrade' -- FORK: cs64
 
 local ui = require 'pigui'
 
@@ -135,6 +137,7 @@ local function refreshShipMarket()
 
 	selectedItem = nil
 	shipMarket.selectedItem = nil
+	KeepParts.reset() -- FORK: cs64
 end
 
 local function manufacturerIcon (manufacturer)
@@ -167,7 +170,8 @@ local function buyShip (mkt, sos)
 
 	local shipData = advertDataCache[sos]
 
-	local cost = shipData.price - tradeInValue(Game.player)
+	local keep = KeepParts.plan(sos, shipData) -- FORK: cs64
+	local cost = shipData.price - tradeInValue(Game.player) + keep.extra -- FORK: cs64
 	if math.floor(cost) ~= cost then
 		error("Ship price non-integer value.")
 	end
@@ -189,6 +193,8 @@ local function buyShip (mkt, sos)
 		mkt.popup:open()
 		return
 	end
+
+	if not ShipTrade.takeOut(keep) then return refreshShipMarket() end -- FORK: cs64. A part is gone in the meantime
 
 	PlayerState.AddMoney(-cost)
 
@@ -213,12 +219,15 @@ local function buyShip (mkt, sos)
 	for _, pair in ipairs(shipData.equip) do
 		local handle = assert(equipSet:GetSlotHandle(pair[1]))
 
-		if equipSet:CanInstallInSlot(handle, pair[2]) then
+		if keep.sold[pair[2]] then -- FORK: cs64. A part of the old ship takes its place
+		elseif equipSet:CanInstallInSlot(handle, pair[2]) then
 			equipSet:Install(pair[2], handle)
 		else
 			logWarning("Default equipment item {} for ship slot {}.{} is not compatible with slot." % { handle.default, player.shipId, handle.id })
 		end
 	end
+
+	ShipTrade.putIn(keep) -- FORK: cs64
 
 	-- FIXME: fallback pass. Hyperdrives should be specified as a default item on the hyperdrive slot
 	-- Once all hyperdrives are specified as default, this pass should be removed
@@ -457,11 +466,12 @@ local tradeMenu = function()
 				end)
 
 				local cost = advertDataCache[selectedItem].price
+				local extra = KeepParts.plan(selectedItem, advertDataCache[selectedItem]).extra -- FORK: cs64
 
 				ui.withFont(pionillium.heading, function()
 					ui.text(l.PRICE..": "..Format.Money(cost, false))
 					ui.sameLine()
-					ui.text(l.AFTER_TRADE_IN..": "..Format.Money(cost - tradeInValue(Game.player), false))
+					ui.text(l.AFTER_TRADE_IN..": "..Format.Money(cost - tradeInValue(Game.player) + extra, false)) -- FORK: cs64
 				end)
 
 				ui.nextColumn()
@@ -479,9 +489,11 @@ local tradeMenu = function()
 					return
 				end
 
+				if not KeepParts.draw() then -- FORK: cs64. The open list takes the room of the picture
 				local spinnerWidth = ui.getContentRegion().x
 				modelSpinner:setSize(Vector2(spinnerWidth, spinnerWidth / 2.5))
 				modelSpinner:draw()
+				end
 
 				local currentShip = FormatAndCompareShips.New( ShipDef[Game.player.shipId], nil )
 				local shipFormatAndCompare = FormatAndCompareShips.New( def, currentShip )
@@ -572,6 +584,7 @@ shipMarket = Table.New("shipMarketWidget", false, {
 	onClickItem = function(_,e)
 		selectedItem = e
 		shipMarket.selectedItem = e
+		KeepParts.select(e, advertDataCache[e]) -- FORK: cs64
 		refreshModelSpinner()
 	end,
 	sortingFunction = function(s1,s2)
