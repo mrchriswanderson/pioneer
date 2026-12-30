@@ -1,6 +1,6 @@
 ---
 name: 2026-12-29-technology-tree
-description: A first draft of the technology tree -- what the game has today, eight branches with steps that build on each other, how technology spreads between the stars and gets lost, what the player and the AI see, and ten mixed ideas, and a proposal for research. Read it before you give a new part a tech level, or work on B-131, B-132 or B-134.
+description: A first draft of the technology tree -- what the game has today, eight branches with steps that build on each other, how technology spreads between the stars and gets lost, what the player and the AI see, and ten mixed ideas, and a proposal for research. Read it before you give a new part a tech level, or work on B-131, B-132, B-134 or B-194.
 metadata:
   status: draft -- the choices in sec. 2 and 9 are decided (Chris, 2026-12-29), research (sec. 10) is a proposal except for three decisions in it; nothing is built
   owner: Chris
@@ -72,7 +72,7 @@ Chris, 2026-12-29:
 | **How does technology spread?** | From a few leading worlds, along the trade routes |
 | **Can a world lose it?** | Yes, through war or disaster. Old parts become treasure |
 | **What does reversing age cost?** | A lot of money, more each time. It takes no memories for now, and comes in r8 |
-| **When does the changing map come?** | r8 "is a good start", with hibernation |
+| **When does the changing map come?** | r8 "is a good start", with the very long sleeps (B-194) |
 | **Does new technology reach the shops over the years?** | Yes (B-132) |
 | **Does old technology get easier to build?** | Yes, but not the military kind |
 | **What sets the speed?** | Discoveries and labs, with a shortest time for each step (sec. 10.5) |
@@ -213,8 +213,8 @@ flowchart LR
 | **Cabins, life support** | -- | Carry people and animals | Game | REAL |
 | **Escape pod** | -- | Losing the ship is not the end | r3.1, B-121 | REAL |
 | **Acceleration couch** | Life support | The crew stands harder turns, so a small ship turns faster | New | PLAUSIBLE |
-| **Hibernation** | Escape pod, Mark 2 | Sleep for months, with a doctor or an AI on watch | r8, B-131 | PLAUSIBLE |
-| **Long sleep** | Hibernation, learning modules | Sleep for decades | New, part of B-131 | PLAUSIBLE |
+| **Hibernation** | Escape pod, Mark 2 | Sleep for months, with a doctor or an AI on watch | r6, B-131 | PLAUSIBLE |
+| **Long sleep** | Hibernation, learning modules | Sleep for decades | r8, B-194 | PLAUSIBLE |
 | **Young again** | Long sleep, relic matter | Takes years off a body (sec. 4.8) | r8, B-134 | FICTION |
 
 **What science says today:** nobody has put a human into hibernation yet, but it has been done with
@@ -223,7 +223,7 @@ flowchart LR
 
 ### 4.8 Young again: money
 
-**For now it costs only money** (Chris, 2026-12-29: "Nothing, it is money for now"). This replaces the earlier decision that it also takes memories. It comes in r8, with hibernation. The numbers are **(Proposed)**:
+**For now it costs only money** (Chris, 2026-12-29: "Nothing, it is money for now"). This replaces the earlier decision that it also takes memories. It comes in r8, with the very long sleeps. The numbers are **(Proposed)**:
 
 - **Each treatment takes 15 years off.** The first costs 500,000 credits, and each further one three times as much as the one before.
 - **It is offered in very few places**, and those become famous for it.
@@ -325,7 +325,7 @@ Chris asked for ideas from the internet, above all Kerbal mods and X4, and a mix
 | **6** | **Parts wear out** | Cheap ones fail sooner. The engineer and the spare parts decide a long trip. A second radar is a real choice | Engineer skill. Later the workshop | Medium | r5 |
 | **7** | **Heat is the budget** | Every strong thing makes heat: torch, laser, shields, CPU. Radiators cool, and make you visible | Infrared tracker | Large | After r4, with B-112 |
 | **8** | **Signals take time** | A probe or a second ship is minutes or hours away. Its program acts alone until your message arrives | Ship computer, coded radio | Large | r6 |
-| **9** | **Sleep needs a watch** | Hibernation uses power and a coolant. Who watches: a crew member who grows old, or the AI? The alarm wakes you, slowly | Escape pod, Mark 2 | Medium | r8 |
+| **9** | **Sleep needs a watch** | Hibernation uses power and a coolant. Who watches: a crew member who grows old, or the AI? The alarm wakes you, slowly | Escape pod, Mark 2 | Medium | r6 |
 | **10** | **Raise a world** | A poor colony needs a list of goods over years. Finish it, and its level goes up for good, with your name on it | Spreading | Medium | r8, together in r9 |
 
 **Chris chose 1 and 3 as the first scenes** (sec. 10.6). Idea 1 fits "discover the Universe" best, and gives the tree its fuel. Idea 3 is the cheapest, because standing is already there.
