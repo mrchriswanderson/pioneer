@@ -20,6 +20,14 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-30 -- More than one window, and a lock for the screen, two drafts
+
+**Work item:** B-247, [issue 164](https://github.com/mrchriswanderson/pioneer/issues/164), and B-246
+**Status:** `COMMITTED`, documents only
+
+- [2026-12-30-more-than-one-window.md](2026-12-30-more-than-one-window.md): three ways to a second window, with a web browser first. Nothing is built.
+- [2026-12-30-ai-pictures-and-screen.md](2026-12-30-ai-pictures-and-screen.md) sec. 8.1: a lock with three steps for an AI that changes the screen. Nothing is built.
+
 ## 2026-12-30 -- The AI sees the screen, a draft
 
 **Work item:** B-246, [issue 162](https://github.com/mrchriswanderson/pioneer/issues/162)

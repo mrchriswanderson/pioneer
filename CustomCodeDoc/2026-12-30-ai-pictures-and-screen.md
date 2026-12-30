@@ -21,7 +21,7 @@ metadata:
 | **Does the AI click with a mouse?** | No. It has a short list of named actions, such as "open the system map" (sec. 4) |
 | **Does it learn more than its sensors know?** | No decision may come from a picture alone (sec. 5) |
 | **What does a picture cost?** | About 1,560 tokens at the usual size (sec. 3.2) |
-| **Can I switch it off?** | Yes, with two switches: one for seeing, one for changing the screen (sec. 8) |
+| **Can I switch it off?** | Yes. A switch for seeing, and a lock for changing the screen (sec. 8) |
 | **What comes first?** | A picture on request, in r4. The rest later (decided, sec. 10) |
 
 ## 1. What exists today
@@ -122,7 +122,7 @@ A second tool, `pioneer_show`, with a fixed list. The scripts of the game can do
 | --- | --- |
 | You used the mouse or a key in the last 5 seconds | Refused: "the player is using the screen". The AI tells you in the chat where to look, or tries later |
 | You fly by hand | The flight screen stays. Leaving it could cost the ship |
-| A fight, or a pirate's demand | The flight screen stays |
+| A fight, a pirate's demand, a landing or a docking | The flight screen stays |
 | A question waits for Yes or No, or the settings are open | Refused |
 | Otherwise | It happens, and the chat says "The AI opened the system map", with a button **Back** |
 
@@ -174,12 +174,28 @@ Both are settings of the player in the window of the copilot, in `config.ini` an
 | Switch | Choices | At the start |
 | --- | --- | --- |
 | **AI sees the screen** | On, Off | **On. Decided (Chris, 2026-12-30):** "Always" |
-| **AI changes the screen** | Off, Ask me, Always | **Ask me** |
+| **AI changes the screen** | Locked, Ask first, Free (sec. 8.1) | **Ask first** |
 
 - **Full autonomy does not change them.** It is about the ship and the money, and this is about your screen.
 - **Because seeing is on from the start,** the chat line "The AI took a picture" and the words about privacy (sec. 7) belong to the first version.
 - **They do not need Let the AI fly,** because they do not move the ship.
-- With **Off**, the tool answers that the player has switched it off, and the AI does not ask again.
+- With **Off** or **Locked**, the tool answers that the player has switched it off, and the AI does not ask again.
+
+### 8.1 The lock for the screen (Proposed)
+
+Chris, 2026-12-30: "Can we add a mcp option to have the AI Copilot change the monitors / screen automatically? I think we might want a lock out option for control the screen."
+
+| Step | What the AI may do |
+| --- | --- |
+| **Locked** | Nothing on your screen. It tells you in the chat where to look |
+| **Ask first** (at the start) | It asks, such as "Show the system map?", and you answer Yes, No, or Free from now on |
+| **Free** | It changes the screen by itself when that helps you |
+
+- **A button with a lock beside the brain button** (B-245, not merged yet) shows the step on every screen. One click locks at once, also in the middle of something. The next click goes back to the step that you had. The window of the copilot has all three to choose from.
+- **Free has limits too.** The rules of sec. 4.2 always hold: it waits while you use the mouse or the keys, never switches in a fight or a landing, and offers **Back**.
+- **Only you can change the lock.** The AI cannot, and full autonomy does not. The AI reads the step in `pioneer_status`, so it does not try in vain.
+- **The lock is not about pictures.** Those have the switch above.
+- **More than one window** is a wish of its own: B-247, [draft](2026-12-30-more-than-one-window.md). The lock counts there too.
 
 ## 9. Testing our own game (Proposed)
 
@@ -198,7 +214,7 @@ Today a test in a hidden window can tell that a panel ran without an error, but 
 | Step | What | Release |
 | --- | --- | --- |
 | **1. Look** | `pioneer_screenshot`, its switch, the rule for the system map, the words about privacy, and the pictures for our tests | **r4** |
-| **2. Show** | `pioneer_show` with its switch and the button **Back** | After r4, not chosen |
+| **2. Show** | `pioneer_show` with the lock (sec. 8.1) and the button **Back** | After r4, not chosen |
 | **3. Remember** | Pictures in the Log Book and in stories | After r4, not chosen. It fits the stories, but r5 is full |
 
 **Step 1 is done when:**
@@ -223,5 +239,6 @@ On 2026-12-30, form Mac-1230-fa69. The recommendation for question 1 was A.
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | New: a lock for the screen with three steps, sec. 8.1, after Chris asked for one. A proposal. |
 | 2026-12-30 | Chris decided the three questions of sec. 11. |
 | 2026-12-30 | Written (Chris: "let's write this up"). |
