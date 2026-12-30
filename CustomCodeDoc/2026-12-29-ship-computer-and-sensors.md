@@ -1212,10 +1212,75 @@ drone 2   working              4 ships are known only through the array
   sign of an attack.
 - **How such ships look on the radar screen** is in the [catalog of sensor parts](2026-12-29-sensor-parts.md), sec. 5.2: a hollow mark, in a circle as large as the error, with its age.
 
+## 12. Drones: small ships without a crew
+
+> **Chris, 2026-12-30:** "Like missiles, do you suggest the same design for drones?" And: "Or is a drone just a small ship design?"
+
+**(Proposed) A drone is a small ship without a crew.** It has a data file, slots, a hold, fuel, the same physics as every ship, and a small ship computer that runs one program. Only the bay and the launch come from the missiles. The releases stay as they are: the sensor drone in r4.1 (B-162), collector drones (B-219) and drones that you program (B-157) without a release.
+
+### 12.1 Why not a missile
+
+Read in the code at `bb2edd898`. Nothing was run in the game.
+
+| | A missile today (`src/Missile.cpp`) | So a drone |
+| --- | --- | --- |
+| **What it is in the code** | A kind of object of its own, not a `Ship`. It shares the data files, the engine and the fuel | Is a `Ship` |
+| **Orders** | One: fly into the target | Needs the orders of a ship: fly to a place, enter an orbit, catch a piece. Scripts have all three |
+| **When something touches it** | It explodes, also at a gentle touch | Would explode in its own bay |
+| **When its ship is lost** | It explodes | Stays, and others can find it |
+| **Slots, hold, computer** | None | Needs them |
+| **ECM** | Can destroy it | Is safe, because ECM looks only for missiles |
+
+### 12.2 What can be shared
+
+| From | What |
+| --- | --- |
+| **Missiles** | Slots with a size, and racks and bays that give slots (`data/modules/Equipment/Weapons.lua`). The way of launching: take the part out of its slot, put the craft into space in front of and below the ship, 40 m/s faster than the ship. A drone should leave more slowly |
+| **The escape pod** (cs29) | A `Ship` with the tag `static` in its data file. Such a ship is not for sale, is not used for traders or pirates, and does not set off the alarm "a ship is near". That alarm limits time to 10x, so without the tag your own drone would slow you down |
+| **Mining** (cs32, cs52) | `AICatch` flies any ship gently into a rock, and a ship with a scoop and room in its hold takes it at up to 20 m/s. So a collector drone could use what is there |
+
+### 12.3 What is missing
+
+1. **The way back in.** Ships dock only at stations. (Proposed) The drone flies to its ship and stops near the bay. At less than 2 m/s it becomes a part in the slot again, with its fuel, damage and load. No moving doors at first.
+2. **A missile in its rack cannot be seen,** and neither can any other part (B-335, [issue 302](https://github.com/mrchriswanderson/pioneer/issues/302)). A drone in its bay needs that work first. In space it needs a model of its own.
+3. **A part with a state.** Fuel, damage, program and load must stay with the drone while it is in the bay. [Spare parts](2026-12-30-spare-parts.md) (B-312) need the same.
+4. **A lasting id** (B-330), so that you know which one you lost.
+5. **No crew.** Every `Ship` turns as gently as a crew can stand (cs16). A drone may turn faster, so the code must know that nobody is on board.
+6. **A jump.** Everything in space is gone when the ship leaves the star system. The game must ask first: "Two drones are still outside." What stays behind is a line in the list (sec. 11.5).
+
+### 12.4 The bay
+
+| | (Proposed) |
+| --- | --- |
+| **Slot** | A type of its own, `drone_bay`, with a size. Not a missile rack: that one only lets go |
+| **Size** | By the drone's mass, as for missiles, where size 3 is 0.5 t and size 4 is 1 t. A collector of 0.5 t is as heavy as a missile of size 3. A sensor drone of 2 t is heavier than every missile |
+| **In the bay** | It gets fuel from the ship's tank, and programs from the ship computer. Repairs need spare parts |
+| **Without a bay** | A sensor drone can still be carried in the hold and put down, as in sec. 11.1 |
+
+### 12.5 The kinds
+
+| Kind | What it does | Needs |
+| --- | --- | --- |
+| **1. Watch drone** | Sees farther for you (sec. 11) | r4.1 |
+| **2. Collector** (B-219) | Picks up rocks while you keep shooting | A bay, a hold, a scoop. A rock of 1 t doubles or triples its mass, so it flies back slowly |
+| **3. Repair drone** | Works on the hull in space | Spare parts, and staying close to a hull without a crash |
+
+**The program:** one for each drone, from the same library as for the ship, with fewer words. It flies alone. The ship can only say "go", "come back" and "stop", and only while the radio reaches it. Without radio it finishes its job and comes back to where it left the ship.
+
+### 12.6 Does the code speak against it?
+
+**Not for a few drones.** The game moves every object in the star system 60 times a second, so each drone costs as much as any other small ship. There is no fixed limit. Two things keep it low:
+
+- **No radar on a drone that does not need one.** Ships with a radar look at all others near them, and that work grows fastest with many ships.
+- **A drone that only waits is a line in a list,** not a thing in space (sec. 11.5).
+
+How many ships fit was not measured yet. A measurement is planned. **Until then (Proposed): at most four drones outside for each ship,** and swarms wait for the numbers.
+
 ## History
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | New: sec. 12, drones as small ships without a crew (Chris asked). A proposal, no release is changed. |
 | 2026-12-30 | New: sec. 5.9, devices and the autopilot, and sec. 9.1, testing by playing. Chris asked for both. The details are a proposal. |
 | 2026-12-30 | Sec. 5.6: three ways to save a spot (Chris named them). The order and the keys are a proposal. |
 | 2026-12-30 | Sec. 5.6: a place can have a size (Chris). New as a proposal: `ship.position`, `ship.ground`, and meters for places, as for every other distance of a program. |
