@@ -344,8 +344,8 @@ A small release right after r4 (Chris, 2026-12-29). It needs the tracks and the 
   time, such as "this ship attacked us before", which a language model cannot do. The AI reads and tidies the same records between fights. Storage is limited, and a part to buy. It is not the first officer's
   memory (B-080). It is lost with the ship unless there is a backup, and an escape pod with a backup port keeps the data (Chris, 2026-12-29). r4.1 and the other details are Claude's proposal: [design](2026-12-29-ship-computer-and-sensors.md) sec. 5.6
 - [ ] **B-205** **Backups, as on real computers:** the escape pod keeps the data of a lost ship, if it has a backup port (Chris, 2026-12-29). It covers the AI's memory, the database (B-202) and the programs in the
-  ship computer. Proposals from Claude: a station keeps a copy from each docking too, a copy has an age, and the AI in the new ship says what it last remembers. This is the first piece of the smart box, and r4.1 is Claude's
-  proposal: [design](2026-12-29-ai-box-and-backups.md) sec. 5
+  ship computer. Proposals from Claude: a station keeps a copy from each docking too, a copy has an age, and the AI in the new ship says what it last remembers. This is the first piece of the smart box.
+  **In r4.1, with the database** (Chris, 2026-12-29): [design](2026-12-29-ai-box-and-backups.md) sec. 5
 
 ### 4.3 Release r5: living stories
 
@@ -426,6 +426,8 @@ are Claude's proposal: [draft](2026-12-29-industry.md).
 - [ ] **B-080** **The first officer's memory** that can be saved and moved to another ship or another AI, and perhaps lost, traded or stolen. Described below (Chris)
 - [ ] **B-204** **The AI agent as a smart box:** it is a part of the ship, its memory is saved, and it starts up from that memory, also with another model. It connects to the ship, to the ship computer and to other
   systems (Chris, 2026-12-29: "like a Robot"). It grows out of B-080. r6 and the details are Claude's proposal: [2026-12-29-ai-box-and-backups.md](2026-12-29-ai-box-and-backups.md). Backups (B-205) come earlier
+  - **Decided (Chris, 2026-12-29):** the box is the AI copilot. It moves with you when you buy another ship, and takes no slot
+  - **An idea from Chris, not decided:** "Maybe we can think about an implant in us". Claude proposes both: the AI thinks in the box, and an implant keeps the bond when the ship is lost (sec. 2.1 there)
 - [ ] **B-207** **What the box can be plugged into:** a station, a drone, your second ship, an ally's ship, each with a key that somebody gives and can take back (Chris: "it can connect to other systems as a box". The keys
   are Claude's proposal, sec. 7 there)
 - [ ] **B-208** **Boxes of strangers, and what can go wrong:** a box in a wreck with a story in it, and a box that is copied, stolen or tampered with. For the real AI, a stranger's box is data, never instructions (Claude, sec. 9
@@ -644,6 +646,7 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 | When | What |
 | --- | --- |
 | 2026-12-29 | B-159: the file for the body of a creature comes first, in r5 (Chris). It has a [draft](2026-12-29-species-file.md). |
+| 2026-12-29 | B-205, backups, is decided for r4.1. B-204: the AI box moves with you and takes no slot, and perhaps there is an implant too (Chris). |
 | 2026-12-29 | New: the AI as a smart box, B-204, B-207 and B-208 in r6, and backups, B-205 in r4.1 (Chris's ideas, these releases are Claude's proposal). B-206, the PMU: a simple one for ship logs and maps is in r5 (decided by Chris). |
 | 2026-12-29 | Industry: the refinery in the ship first (B-153), and your own plants (B-187), in r5. A station of your own in r6 (B-148, B-155). A plant earns only from goods that somebody brought (Chris, form cloud-1229-e561). Moved with them, as Claude's proposal: B-184 to B-186 and B-189 to r5, B-188 to r6. |
 | 2026-12-29 | B-202: the database is lost with the ship unless there is a backup. An escape pod with a backup port keeps it (Chris). |
