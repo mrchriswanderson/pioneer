@@ -192,7 +192,7 @@ flowchart LR
 | **Decoys and flares** | ECM | A second track for the enemy | Design | REAL |
 | **Noise jammer** | ECM, Mark 2 | Blurs radars, and shouts where you are | Design | REAL |
 | **Good and military mask** | Simple mask | Fools better scanners | Design | PLAUSIBLE |
-| **Ghost ships** | Jammer, tracks | Escorts that are not there | r4, B-099 | REAL |
+| **Ghost ships** | Jammer, tracks | Escorts that are not there | r5, B-099 | REAL |
 | **False name** | Coded radio | Another ship's papers | r6, B-105 | REAL |
 | **Shaped shields** | Shields size 3, Mark 2 | All shields to one side: strong in front, open behind | New | FICTION |
 
