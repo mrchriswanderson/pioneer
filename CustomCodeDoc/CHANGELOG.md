@@ -20,6 +20,13 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-30 -- The AI sees the screen, a draft
+
+**Work item:** B-246, [issue 162](https://github.com/mrchriswanderson/pioneer/issues/162)
+**Status:** `COMMITTED`, documents only
+
+- [2026-12-30-ai-pictures-and-screen.md](2026-12-30-ai-pictures-and-screen.md): the copilot takes a picture of the game on request, and later shows things on the screen and keeps pictures in the Log Book. Nothing is built.
+
 ## 2026-12-30 -- Warp by program, more on the system map, and scan detectors, for r4
 
 **Work item:** B-236 to B-241
