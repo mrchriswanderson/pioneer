@@ -20,6 +20,13 @@ public:
 	CargoBody(const Json &jsonObj, Space *space);
 	LuaRef GetCargoType() const { return m_cargo; }
 	uint8_t GetCargoQuantity() const { return m_quantity; }
+	// FORK: cs52 -- CustomCodeDoc/change-sets/cs52-real-rocks.md
+	static constexpr double CATCH_SPEED = 20.0; // m/s: a cargo scoop takes what touches the ship more slowly than this. Faster, it is a crash
+	static constexpr double BOUNCE_SECONDS = 2.0; // a piece that has hit the hull cannot be caught for so long: it bounces off first
+	double lastHit = -1.0;							   // the time of the last hit. Not saved
+	bool IsRock() const;
+	double GetTons() const; // the real weight, which SetMass gets in kg
+	double GetDiameter() const; // meters
 	void SetLabel(const std::string &label) override;
 	void Render(Graphics::Renderer *r, const Camera *camera, const vector3d &viewCoords, const matrix4x4d &viewTransform) override;
 	void TimeStepUpdate(const float timeStep) override;
@@ -33,10 +40,12 @@ protected:
 
 private:
 	void Init();
+	void ApplyTons(); // FORK: cs52
 	LuaRef m_cargo;
 	float m_hitpoints;
 	float m_selfdestructTimer;
 	uint8_t m_quantity; // how many instaces of the cargo does this contain
+	float m_breakDamage = 0.0f; // FORK: cs52. Above 0, this rock breaks in the next step
 };
 
 #endif /* _CARGOBODY_H */

@@ -205,6 +205,7 @@ public:
 
 	void AIKamikaze(Body *target); // Note: defined in Ship-AI.cpp
 	void AIKill(Ship *target);	   // Note: defined in Ship-AI.cpp
+	void AICatch(Body *target, bool shoot); // FORK: cs52 -- CustomCodeDoc/change-sets/cs52-real-rocks.md
 	void AIShootGround(Planet *target); // FORK: cs32 -- CustomCodeDoc/change-sets/cs32-ai-mining.md
 	//void AIJourney(SystemBodyPath &dest);
 	void AIDock(SpaceStation *target);		// Note: defined in Ship-AI.cpp

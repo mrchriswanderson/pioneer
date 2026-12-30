@@ -411,13 +411,13 @@ function Ship:OnScoopCargo(cargoType, quantity)
 	local lastScoop = self:hasprop('last_scoop_time') and self.last_scoop_time or 0
 	if Game.time - lastScoop < 0.5 then
 		return false
-	else
-		self:setprop('last_scoop_time', Game.time)
 	end
 
 	local success = cargoMgr:AddCommodity(cargoType, quantity)
+	-- FORK: cs52 -- CustomCodeDoc/change-sets/cs52-real-rocks.md. Only a full hold needs the limit: a shot has several rocks, and two can come at once
+	if not success then self:setprop('last_scoop_time', Game.time) end
 
-	Event.Queue('onShipScoopCargo', self, success, cargoType)
+	Event.Queue('onShipScoopCargo', self, success, cargoType, (cargoType.mass or 1) * quantity) -- FORK: cs52: the tons
 
 	return success
 end

@@ -3,8 +3,8 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/fork-settings.sh
-# Version: 1.3.0
-# Changed: 2026-12-29 03:15:36 PM PST
+# Version: 1.4.0
+# Changed: 2026-12-30 06:20:00 AM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   What differs between our forks: where upstream is and which upstream commit we carry.
@@ -22,7 +22,7 @@ UPSTREAM_URL="https://github.com/pioneerspacesim/pioneer.git"
 UPSTREAM_BRANCH="master"
 
 # The release that is being built. The game shows it on the screen, with the commit. At a release tag it shows the tag.
-FORK_RELEASE="r3.1-dev"
+FORK_RELEASE="r3.2-dev"
 
 # The upstream commit this fork started from, and the one master carries now.
 UPSTREAM_START="5aa96504b9c53cd2d27684506f6bbc3e896ef10c"
@@ -38,4 +38,5 @@ LICENSE_FILES="AUTHORS.txt licenses/GPL-3.txt licenses/CC-BY-SA-3.0.txt licenses
 # 2026-12-26 - 1.1.0: FORK_RELEASE, for the version on the screen (Chris).
 # 2026-12-29 - 1.2.0: r3-dev, because master carries r3 now.
 # 2026-12-29 - 1.3.0: r3.1-dev, because r3 is published.
+# 2026-12-30 - 1.4.0: r3.2-dev, for realistic mining (Chris).
 #-------------------------------------------------------------------------------------/

@@ -9,7 +9,7 @@ local Lang = require 'Lang'
 local lui = Lang.GetResource("ui-core");
 
 local ui = require 'pigui'
-local rubbish = require 'Commodities'.rubbish:GetProperName() -- FORK: cs51 -- CustomCodeDoc/change-sets/cs51-mined-rocks.md
+local Rocks = require 'Rocks' -- FORK: cs52 -- CustomCodeDoc/change-sets/cs52-real-rocks.md
 
 local player = nil
 local pionillium = ui.fonts.pionillium
@@ -24,6 +24,19 @@ local DEFAULT_RADAR_SIZE = 10000
 
 local shouldDisplay2DRadar = false
 local blobSize = 6.0
+
+-- FORK: cs51, cs52: mined rocks have the color of their kind, and a bigger rock has a bigger dot
+local rockColors = {
+	metal_ore = colors.radarMetalOre,
+	carbon_ore = colors.radarCarbonOre,
+	precious_metals = colors.radarPreciousMetals,
+	metal_alloys = colors.radarMetalAlloys,
+	rubbish = colors.radarRubbish,
+}
+local function getSizeFor(body)
+	if not body:IsCargoContainer() or not body:IsRock() then return 1.0 end
+	return math.clamp(0.6 + 0.2 * body:GetTons() ^ 0.5, 0.8, 1.6) -- 1 t: 0.8, 4 t: 1.0, 25 t: 1.6
+end
 
 -- These variable needs to be outside the draw function in order to capture the
 -- current state between frames. We are trying to ensure that a mouse
@@ -65,7 +78,9 @@ local function getColorFor(item)
 	elseif body:IsStation() then
 		return colors.radarStation
 	elseif body:IsCargoContainer() then
-		if body.label == rubbish then return colors.radarRubbish end -- FORK: cs51: the good pieces stand out
+		-- FORK: cs52: rubbish is dim in a box too
+		local kind = (body:IsRock() or Rocks.isRubbish(body)) and Rocks.kindOf(body)
+		if kind and rockColors[kind.name] then return rockColors[kind.name] end
 		return colors.radarCargo
 	end
 	return colors.radarUnknown
@@ -220,11 +235,11 @@ radar2d.draw = function(self, center)
 				ui.addIcon(position, icons.square, color, Vector2(12, 12), ui.anchor.center, ui.anchor.center)
 			else
 				local color = getColorFor(v)
-				ui.addCircleFilled(position, 2, color, 4, 1)
+				ui.addCircleFilled(position, 2 * getSizeFor(v.body), color, 4, 1) -- FORK: cs52
 			end
 			local mouse_position = ui.getMousePos()
 			if (mouse_position - position):length() < 4 then
-				table.insert(tooltip, v.label)
+				table.insert(tooltip, Rocks.onRadar(v.body)) -- FORK: cs52
 				table.insert(mouseTargets, v)
 			end
 		end
@@ -239,14 +254,14 @@ local function drawTarget(target, scale, center, color)
 	local pos = target.rel_position
 	local basePos = Vector2(pos.x * scale.x + center.x, pos.z * scale.y + center.y)
 	local blobPos = Vector2(basePos.x, basePos.y - pos.y * scale.y);
-	local blobHalfSize = Vector2(blobSize / 2)
+	local blobHalfSize = Vector2(blobSize / 2 * getSizeFor(target.body)) -- FORK: cs52
 	local tooltip = {}
 
 	ui.addLine(basePos, blobPos, color:shade(0.1), 2)
 	ui.addRectFilled(blobPos - blobHalfSize, blobPos + blobHalfSize, color, 0, ui.RoundCornersNone)
 	local mouse_position = ui.getMousePos()
 	if (mouse_position - blobPos):length() < 4 then
-		table.insert(tooltip, target.label)
+		table.insert(tooltip, Rocks.onRadar(target.body)) -- FORK: cs52
 	end
 	return tooltip
 end
@@ -444,7 +459,7 @@ local function displayRadar()
 	--
 	ui.popup("radartargetselector", function()
 		for k,v in pairs(popup_targets) do
-			if ui.selectable(v.label) then
+			if ui.selectable(Rocks.label(v.body) .. '##' .. k) then -- FORK: cs52
 				onTargetClicked(v)
 				radar_popup_displayed = false
 			end

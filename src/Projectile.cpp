@@ -232,7 +232,7 @@ double Projectile::GetRadius() const
 	return sqrt(m_length * m_length + m_width * m_width);
 }
 
-void MiningLaserSpawnTastyStuff(FrameId fId, const SystemBody *asteroid, const vector3d &pos)
+void MiningLaserSpawnTastyStuff(FrameId fId, const SystemBody *asteroid, const vector3d &pos, const MinedPiece::Piece &piece) // FORK: cs52
 {
 	lua_State *l = Lua::manager->GetLuaState();
 
@@ -252,17 +252,9 @@ void MiningLaserSpawnTastyStuff(FrameId fId, const SystemBody *asteroid, const v
 	LuaObject<SystemBody>::PushToLua(liveasteroid);
 	pi_lua_protected_call(l, 2, 1);
 
-	CargoBody *cargo = MinedPiece::Make(LuaRef(l, -1)); // FORK: cs51 -- CustomCodeDoc/change-sets/cs51-mined-rocks.md
+	MinedPiece::Launch(LuaRef(l, -1), piece, fId, pos); // FORK: cs51, cs52 -- CustomCodeDoc/change-sets/cs52-real-rocks.md
 	lua_pop(l, 1);
 	LUA_DEBUG_END(l, 0);
-
-	cargo->SetFrame(fId);
-	cargo->SetPosition(pos);
-	const double x = Pi::rng.Double();
-	vector3d dir = pos.Normalized();
-	dir.ArbRotate(vector3d(x, 1 - x, 0), Pi::rng.Double() - .5);
-	cargo->SetVelocity(Pi::rng.Double(100.0, 200.0) * dir);
-	Pi::game->GetSpace()->AddBody(cargo);
 }
 
 void Projectile::StaticUpdate(const float timeStep)
@@ -295,7 +287,8 @@ void Projectile::StaticUpdate(const float timeStep)
 				// hit the fucker
 				if (b->GetType() == SystemBody::TYPE_PLANET_ASTEROID) {
 					vector3d n = GetPosition().Normalized();
-					MiningLaserSpawnTastyStuff(planet->GetFrame(), b, n * terrainHeight + 5.0 * n);
+					for (const MinedPiece::Piece &piece : MinedPiece::Shot(m_baseDam)) // FORK: cs52
+						MiningLaserSpawnTastyStuff(planet->GetFrame(), b, n * terrainHeight + 5.0 * n, piece);
 					SfxManager::Add(this, TYPE_EXPLOSION);
 				}
 				Pi::game->GetSpace()->KillBody(this);

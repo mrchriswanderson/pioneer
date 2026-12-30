@@ -7,6 +7,7 @@ local Game        = require 'Game'
 local Lang        = require 'Lang'
 
 local lc = Lang.GetResource("core")
+local lm = Lang.GetResource("module-mining") -- FORK: cs52 -- CustomCodeDoc/change-sets/cs52-real-rocks.md
 
 -- Utility functions to handle fuel and cargo scooping.
 -- These callbacks are triggered from C++ or Lua and are responsible for
@@ -24,13 +25,20 @@ Event.Register("onShipScoopFuel", function(ship, body, amount)
 	end
 end)
 
-Event.Register("onShipScoopCargo", function (ship, success, cargoType)
+Event.Register("onShipScoopCargo", function (ship, success, cargoType, tons) -- FORK: cs52: tons
 	if ship ~= Game.player then return end
 
 	if success then
-		Game.AddCommsLogLine(lc.CARGO_SCOOP_ACTIVE_1_TONNE_X_COLLECTED:gsub('%%item',
-			cargoType:GetName()))
+		Game.AddCommsLogLine(lm.ROCK_CAUGHT:interp { item = cargoType:GetName(), tons = string.format('%d', tons or 1) })
 	else
 		Game.AddCommsLogLine(lc.CARGO_SCOOP_ATTEMPTED)
 	end
+end)
+
+-- FORK: cs52. From C++, when a piece is too fast for the scoop of the player's ship
+local told = -10
+Event.Register("onPlayerCatchTooFast", function (piece, speed, limit)
+	if Game.time - told < 2 and Game.time >= told then return end -- a piece can touch the ship several times
+	told = Game.time
+	Game.AddCommsLogLine(lm.TOO_FAST:interp { item = piece:GetLabel(), speed = string.format('%d', speed), limit = string.format('%d', limit) })
 end)

@@ -3,7 +3,7 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/tests/mining.sh
-# Version: 1.0.0
+# Version: 1.1.0
 # Changed: 2026-12-29 09:40:00 AM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
@@ -69,7 +69,7 @@ Event.Register('onGameStart', function()
 	end)
 end)
 Event.Register('onAICompleted', function(ship, err) if p and ship:IsPlayer() then p.done = err or 'NONE' end end)
-Event.Register('onShipScoopCargo', function(ship, success, goods) if p and ship:IsPlayer() then Mining.scooped(p, success, goods) end end)
+Event.Register('onShipScoopCargo', function(ship, success, goods, tons) if p and ship:IsPlayer() then Mining.scooped(p, success, goods, tons) end end)
 
 ui.registerModule('game', { id = 'mining-test', draw = function()
 	if not p then return end
@@ -77,8 +77,8 @@ ui.registerModule('game', { id = 'mining-test', draw = function()
 	if not state then return end
 	local P, m = Game.player, p.mined
 	say('%s: %s. %d shots, %d t, %d missed, %d rubbish left', state, reason, m.shots, m.tons, m.missed, m.rubbish_left)
-	if m.rubbish_left ~= 1 or m.goods[Commodities.rubbish:GetName()] then say('FAIL rubbish is caught') end
-	if state ~= 'reached' or m.tons ~= 1 or P:GetComponent('CargoManager'):GetFreeSpace() ~= 15 then say('FAIL nothing is mined') end
+	if m.rubbish_left < 1 or m.goods[Commodities.rubbish:GetName()] then say('FAIL rubbish is caught') end
+	if state ~= 'reached' or m.tons < 1 or P:GetComponent('CargoManager'):GetFreeSpace() ~= 16 - m.tons then say('FAIL nothing is mined') end
 	p = nil
 	Mining.hover()
 	Timer:CallAt(Game.time + 12, function()
@@ -119,4 +119,5 @@ echo "The ship mined a ton of ore, and stopped above the ground."
 # Change Log (oldest first; add new entries at the end)
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # 2026-12-29 - 1.0.0: First version, for cs32.
+# 2026-12-30 - 1.1.0: Rocks have different weights (cs52).
 #-------------------------------------------------------------------------------------/

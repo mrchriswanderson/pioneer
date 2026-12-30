@@ -201,6 +201,19 @@ local function shipHandle(s)
 	return S.handles[s]
 end
 
+-- cs52: loose cargo has handles too
+local function cargoHandle(b)
+	if not S.handles[b] then S.cargoCount = (S.cargoCount or 0) + 1; S.handles[b] = 'cargo:' .. S.cargoCount end
+	return S.handles[b]
+end
+
+local function findCargo(handle)
+	for b, h in pairs(S.handles) do
+		if h == handle and b:exists() then return b end
+	end
+	error("there is no loose cargo '" .. tostring(handle) .. "' any more. Look with pioneer_radar and kind 'cargo'. Nothing was done.", 0)
+end
+
 local function scannerLevel() return Game.player["target_scanner_level_cap"] or 0 end
 
 local function look(s)
@@ -237,6 +250,7 @@ end
 local function onRadar(a)
 	return Sensors.list(a, array, function(t)
 		if t.kind == 'ship' then return contact(t.body, t.d) end
+		if t.kind == 'cargo' then return Mining.describe(t.body, cargoHandle(t.body), t.d) end -- cs52
 		return { kind = t.kind, name = t.name, distance_km = km(t.d) }
 	end)
 end
@@ -1207,6 +1221,14 @@ local function updateProgram()
 	local p, P = S.program, Game.player
 	if not p then return end
 	if p.action == 'jump' then return updateJump(p) end
+	if p.action == 'catch' or p.action == 'break' then -- cs52
+		local state, reason = Mining.updateOne(p)
+		if state then
+			finish(state, reason)
+			if P:GetFlightState() == 'FLYING' then Mining.hover() end
+		end
+		return
+	end
 	if not p.target:exists() then
 		if p.action ~= 'attack' then return finish('failed', 'the target is gone') end
 		finish(p.destroyed and 'reached' or 'ended', p.destroyed and 'the other ship is destroyed' or 'the other ship is gone')
@@ -1250,7 +1272,7 @@ end
 local function stopProgram(reason)
 	if not S.program then return false end
 	if S.program.state == 'charging' then Game.player:AbortHyperjump() end
-	local mining = S.program.action == 'mine'
+	local mining = S.program.action == 'mine' or S.program.action == 'catch' or S.program.action == 'break' -- cs52
 	finish('stopped', reason)
 	local flight = Game.player:GetFlightState()
 	if mining and flight == 'FLYING' then return Mining.hover() end -- cs32
@@ -1679,6 +1701,21 @@ function jump(a)
 	return ask('Jump to ' .. about.name .. ', where there is no fuel and no way back', function() go() end)
 end
 
+-- cs52: catch or break one chosen piece
+local function oneRock(a)
+	if Practice.active then error('not in a practice game. Nothing was done.', 0) end
+	if not a.target then error("a target is needed: a handle from pioneer_radar with kind 'cargo'. Nothing was done.", 0) end
+	local b = findCargo(a.target)
+	local why = Mining.whyNot(b, a.action)
+	if why then error(why .. '. Nothing was done.', 0) end
+	local _, replaced = readyToGo()
+	local p = { action = a.action, target = b, targetInfo = { handle = a.target, name = b.label, kind = 'cargo' }, label = (a.action == 'catch' and 'Catching ' or 'Breaking ') .. b.label, state = 'flying' }
+	Mining.startOne(p)
+	S.program = p
+	chatLine('note', p.label .. ' started')
+	return { started = programInfo(p), replaced = replaced, next = 'use pioneer_wait' }
+end
+
 local accels = { paused = true, ['1x'] = true, ['10x'] = true, ['100x'] = true, ['1000x'] = true, ['10000x'] = true }
 
 -- ---------------------------------------------------------------------------------------------------------------------
@@ -1793,7 +1830,7 @@ local commands = {
 
 	fight = { args = { action = 'string', target = 'string', run_below_hull = 'number', if_attacked = 'string', mask = 'string' }, run = fight },
 
-	fly = { args = { action = 'string', target = 'string', orbit = 'string', tons = 'number' }, run = function(a)
+	fly = { args = { action = 'string', target = 'string', orbit = 'string', tons = 'number', keep = 'string', max_tons = 'number' }, run = function(a)
 		local P = Game.player
 		if a.action == 'stop' then
 			if Game.InHyperspace() then error('the ship is in hyperspace. It cannot stop there. Nothing was done.', 0) end
@@ -1801,6 +1838,7 @@ local commands = {
 			return { stopped = stopped, note = stopped and 'the ship holds its speed' or 'no program of yours was running' }
 		end
 		mayFly()
+		if a.action == 'catch' or a.action == 'break' then return oneRock(a) end -- cs52
 		if a.action ~= 'fly_to' and a.action ~= 'orbit' and a.action ~= 'dock' and a.action ~= 'mine' then error('unknown action. Nothing was done.', 0) end
 		if not a.target then error('a target is needed. Nothing was done.', 0) end
 		local b = findBody(a.target)
@@ -1812,12 +1850,13 @@ local commands = {
 		if a.action == 'mine' then -- cs32
 			if Practice.active then error('not in a practice game. Nothing was done.', 0) end
 			local why = Mining.why(b)
+			if not why then a.keep, why = Mining.kinds(a.keep) end -- cs52
 			if why then error(why .. '. Nothing was done.', 0) end
 		end
 		local state, replaced = readyToGo()
 		local orbit = a.action == 'orbit' and (a.orbit or 'low') or nil
 		local label = ({ fly_to = 'Flight to ', dock = 'Docking at ', orbit = 'Orbit around ', mine = 'Mining on ' })[a.action] .. info.name
-		local p = { action = a.action, orbit = orbit, target = b, targetInfo = info, label = label, state = 'leaving', tons = a.tons }
+		local p = { action = a.action, orbit = orbit, target = b, targetInfo = info, label = label, state = 'leaving', tons = a.tons, keep = a.keep, max_tons = a.max_tons } -- cs52: keep, max_tons
 		P:SetNavTarget(b)
 		-- The autopilot comes before the undocking. Without a running program the game takes the pilot for a human,
 		-- and leaves the ship inside the station for them to fly out.
@@ -2214,7 +2253,7 @@ Event.Register('onShipHit', function(ship, by)
 end)
 Event.Register('onShipCollided', function(ship, o)
 	if not S or not ship:IsPlayer() then return end
-	if S.program and S.program.action == 'mine' and o and o:isa('CargoBody') then return end -- cs32: that is how a piece is caught
+	if S.program and S.program.mined and o and o:isa('CargoBody') then return end -- cs32: that is how a piece is caught
 	event('the ship bumped into ' .. (o and o.label or 'something'), true)
 end)
 playerEvent('onEnterSystem', function() Stars.forget(); return 'arrived in ' .. Game.system.name end)
@@ -2251,8 +2290,8 @@ Event.Register('onGameEnd', function()
 end)
 
 -- cs32
-Event.Register('onShipScoopCargo', function(ship, success, goods)
-	if S and S.program and S.program.action == 'mine' and ship:IsPlayer() then Mining.scooped(S.program, success, goods) end
+Event.Register('onShipScoopCargo', function(ship, success, goods, tons)
+	if S and S.program and S.program.mined and ship:IsPlayer() then Mining.scooped(S.program, success, goods, tons) end -- cs52: tons, and a single catch
 end)
 
 -- FORK: cs07
