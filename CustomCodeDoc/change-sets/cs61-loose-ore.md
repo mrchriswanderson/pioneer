@@ -53,4 +53,4 @@ Calculated, not flown, with the flights, for a hold of 32 t: about $41,000 an ho
 
 ## 5. Tests
 
-`CustomCodeBuildScripts/tests/loose-ore.sh`: three visits with a saved game between them. It has not run yet. Not covered: a real AI, and docking at a real station.
+`CustomCodeBuildScripts/tests/loose-ore.sh`: three visits with a saved game between them. It has not passed yet. Seen on 2026-12-30: after the first visit 38 t of 38 t were remembered, also in the saved game, and the next visit chose the turn of the ore. The collecting itself has not been seen. Not covered: a real AI, and docking at a real station.

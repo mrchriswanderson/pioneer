@@ -38,12 +38,12 @@ local function install(set, id, slot)
 	if not set:Install(e, handle) then say('FAIL %s does not fit', id) end
 end
 
--- every fourth rock is precious metals, the others are ore
+-- every fourth rock is precious metals, the others are ore. Set at the start of the game: modules/Mining.lua is loaded after this file
 local n = 0
-package.core['Player'].SpawnMiningContainer = function() n = n + 1; return Commodities[n % 4 == 0 and 'precious_metals' or 'metal_ore'] end
+local function kinds() package.core['Player'].SpawnMiningContainer = function() n = n + 1; return Commodities[n % 4 == 0 and 'precious_metals' or 'metal_ore'] end end
 
 local KEEP = { precious_metals = true }
-local p, visit, moon
+local p, visit, moon, began, step
 
 -- the tons and the number of the rocks that float at the moon
 local function floating()
@@ -55,7 +55,7 @@ local function floating()
 end
 
 local function mine(name, tons)
-	visit = name
+	visit, began, step = name, Game.time, nil
 	Space.PutShipIntoOrbit(Game.player, moon)
 	Game.player:SetFlightControlState('CONTROL_AUTOPILOT')
 	p = { target = moon, tons = tons, keep = KEEP, clean = false }
@@ -87,6 +87,8 @@ local function ended(state, reason)
 	if precious > 0 then hold:RemoveCommodity(Commodities.precious_metals, precious) end
 	local before = floating() + Sites.floating(moon)
 	if visit == 'first visit' then
+		say('counted: %d rubbish, %d other goods left', m.rubbish_left, m.other_goods_left)
+		if m.rubbish_left > 0 or m.other_goods_left < 5 then say('FAIL the ore counts as rubbish') end -- B-283
 		if ore > 0 or before < 20 then say('FAIL %d t of ore are on board, %d t float', ore, before) end
 		leave(before, function()
 			Game.SaveGame('sites')
@@ -104,6 +106,7 @@ end
 Event.Register('onGameStart', function()
 	local P = Game.player
 	moon = place('Adrastea')
+	kinds()
 	-- both spellings, and a wrong one (B-284)
 	local set = Mining.kinds('precious metals, metal_ore')
 	if not set or not set.precious_metals or not set.metal_ore or Mining.kinds('gold') then say('FAIL the names of the goods') end
@@ -125,17 +128,19 @@ end)
 Event.Register('onAICompleted', function(ship, err) if p and ship:IsPlayer() then p.done = err or 'NONE' end end)
 Event.Register('onShipScoopCargo', function(ship, success, goods, t) if p and ship:IsPlayer() then Mining.scooped(p, success, goods, t) end end)
 
-local step
 ui.registerModule('game', { id = 'loose-ore-test', draw = function()
 	if not Game.player or not moon then return end
-	if Game.GetTimeAcceleration() == 'paused' then Game.SetTimeAcceleration('1x', true) end
+	-- 10x on the way down and while the ship is away. Near the ground the mining program asks for 1x
+	local high = Game.player:GetAltitudeRelTo(moon) > 8e3
+	if high and Game.GetRequestedTimeAcceleration() ~= '10x' then Game.SetTimeAcceleration('10x') end
+	if not high and Game.GetTimeAcceleration() == 'paused' then Game.SetTimeAcceleration('1x', true) end
 	if not p then return end
 	if visit == 'second visit' then
 		local _, count = floating()
 		if count > Sites.AT_ONCE + 6 then say('FAIL %d rocks at once', count) end -- 6: one that is too big breaks
 	end
 	local state, reason = Mining.update(p)
-	if p.step ~= step then step = p.step; say('%s, %.0f m high', tostring(step), Game.player:GetAltitudeRelTo(moon)) end
+	if p.step ~= step then step = p.step; say('%s, %.0f m high, after %.0f s', tostring(step), Game.player:GetAltitudeRelTo(moon), Game.time - began) end
 	if state then ended(state, reason) end
 end })
 local started
