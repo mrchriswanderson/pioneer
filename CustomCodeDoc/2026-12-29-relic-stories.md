@@ -95,7 +95,7 @@ well-known "First Ash", but the game Ashen also has old ash that remembers.
 | **A grain that is almost spent** | It is very old | Somebody talked a lot |
 
 - **The AI gets the readings, not the answer**, as in all research ([technology tree](2026-12-29-technology-tree.md) sec. 10.1). It may argue for one story, and be wrong.
-- **An AI captain can believe one of the two.** It belongs to the personality, so two captains can argue about it.
+- **A first officer can believe one of the two.** It belongs to the personality, so two first officers can argue about it.
 
 ### 4.2 Who wants what
 
@@ -184,7 +184,7 @@ So it is a big change in C++, much larger than the gate between two black holes.
 | --- | --- | --- |
 | **The name of story two** | The Long Quiet, the Cut Threads, or another one | The Cut Threads, because the other name is taken |
 
-**What the AI may know.** The storyteller's brief says how to hint at other life. Relics are not in the game yet, so no mission should mention them. When they come, captains learn what people believe, and not the end.
+**What the AI may know.** The storyteller's brief says how to hint at other life. Relics are not in the game yet, so no mission should mention them. When they come, first officers learn what people believe, and not the end.
 
 **How sure is this?** The laws, the history and the kinds of places were read in our files and the code. The two physics ideas come from the summaries of the papers. The Mass Effect line comes from fan pages. Whether "the Cut Threads" is used elsewhere was not checked.
 

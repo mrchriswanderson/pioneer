@@ -10,4 +10,4 @@
 
 Read the other pages when the brief sends you there, not all at once.
 
-**If you were asked to change these files,** you are an editor, not a captain. Follow `README.md` sec. 3 and 4.
+**If you were asked to change these files,** you are an editor, not a first officer. Follow `README.md` sec. 3 and 4.

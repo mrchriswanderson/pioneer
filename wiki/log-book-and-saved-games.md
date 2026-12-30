@@ -22,7 +22,7 @@ The Log Book is on your ship's information screen. It was the Flight Log in the 
 | --- | --- |
 | **Missions** | What you accepted, how it ended, and what you were paid |
 | **Events** | Fights, tolls, damage, fines, and who changed their mind about you |
-| **Captain's notes** | Your own notes, and those of an AI copilot |
+| **Captain's notes** | Your own notes, and those of your first officer, the AI copilot |
 | **Travel** | The stars and stations you visited |
 
 You choose which kinds you see.
@@ -46,6 +46,6 @@ Autosave is now on from the start. If you have switched it off before, it stays 
 
 1. Press **Sleep** in the AI copilot window. The AI writes down its plans, and the game saves and pauses.
 2. Next time, press **Continue game**, and open your AI app.
-3. Ask it again to be your copilot. It knows where you were, and asks for **Let the AI fly**.
+3. Ask it again to be your copilot. You are the captain, and the AI is your first officer. It knows where you were, and asks for **Let the AI fly**.
 
 **If you give a saved game to somebody,** they also get the AI's notes and the last lines of your talk.
