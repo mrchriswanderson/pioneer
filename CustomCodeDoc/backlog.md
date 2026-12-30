@@ -37,7 +37,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-290**. B-287 is taken by work that is not merged yet, and so are B-245, B-255, B-232, B-234, B-235, B-283 and B-284.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-292**. B-287 is taken by work that is not merged yet, and so are B-245, B-255, B-232, B-234, B-235, B-283 and B-284.
   B-181, B-215 and B-222 to B-224 are taken by work that is not merged yet. B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -442,6 +442,8 @@ copilot (Chris, 2026-12-26). How it works is not designed yet. The first step wa
 - [ ] **B-277** **Stray clouds:** hyperspace clouds as random events in every star system, which lead to a random place anywhere and let you go back and forth while they are open, a random time from 2 to 20 days that the crew can see (Chris, 2026-12-30). r5 is a proposal.
   (Proposed) You find one at about 1 arrival in 13, and nobody gets stuck. Later, story clouds lead to chosen events and systems (Chris). It shares work with B-276. The name is a working name: [draft](2026-12-30-stray-clouds.md), [issue 206](https://github.com/mrchriswanderson/pioneer/issues/206)
 - [ ] **B-122** **Insurance for the ship,** now that the escape pod works (Chris, 2026-12-29)
+- [ ] **B-291** **A tow when the ship cannot move** (Chris, 2026-12-30: "call a tow truck of some sort [...] That would be a cool part of the game"). r5 is a proposal. Three ideas, not decided: a tow to a station through the distress call (B-160), an emergency
+  club with a monthly fee (with B-122), and the player as the tow truck: [draft](2026-12-30-damage-and-towing.md) sec. 7, [issue 245](https://github.com/mrchriswanderson/pioneer/issues/245)
 - [ ] **B-176** **Fines for ships that dump things** or do not clean up after themselves, near a station. Four rules (Chris, 2026-12-29): every ship can be fined, not only the player; there are ten minutes to pick it up before the fine;
   good cargo counts too, with a small fine; and stations pay a little for cleaning up. The AI can do that job too. Amounts and details are a proposal: [catalog](2026-12-29-sensor-parts.md) sec. 10
 - [ ] **B-169** **A ping scanner:** one loud pulse when you want it. It follows nothing, but says that something could be out there. Every mark is real (Chris, 2026-12-29). Others hear it from far away (Claude).
@@ -594,6 +596,11 @@ Chris chose r7 for now for all of it. Today no faction knows a friend or an enem
 - [ ] **B-199** **Every NPC belongs somewhere:** a faction, a home and later a species, and remembers friends and enemies. It joins the captains (B-143) and the living map (B-192)
 - [ ] **B-200** **Ships know the borders:** traders avoid enemy space, and the police check strangers
 - [ ] **B-201** **Species in factions:** a faction has one or several, and alien powers have reasons of their own to fight, trade or hide. It needs species first (B-159)
+
+**Engines that fail** (Chris, 2026-12-30: "we might lose one and so flying will be limited based on the thust and how it works. Maybe a r7 version"). Design: [draft](2026-12-30-damage-and-towing.md).
+
+- [ ] **B-290** **Engines can get weak or fail,** and the ship flies with what is left. **Decided (Chris, 2026-12-30):** hits and crashes break parts first, then age and missed service. (Proposed) An engine is weak before it is out, the other side
+  throttles down, a ship without main engines flies backwards, the crew can patch it, and a setting switches it off: [issue 244](https://github.com/mrchriswanderson/pioneer/issues/244)
 
 **Ships for each species, in r7** (Chris, 2026-12-29). Design: [draft](2026-12-29-species-ships.md).
 
@@ -817,6 +824,7 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | New in r7: B-290, engines that fail, with hits and crashes first, then age and missed service (Chris). New: B-291, a tow when the ship cannot move (Chris). r5 is a proposal. |
 | 2026-12-30 | New, release open: B-289, the AI as a real first officer, and a setting for system commands (Chris). |
 | 2026-12-30 | New in r4: B-288, what is on board and how the autopilot flies (Chris). |
 | 2026-12-30 | B-202, the database, moves to r4, with the modules (B-286) and the whole mining trip. A program may sell what it mined and buy fuel up to an agreed sum (Chris). |
