@@ -28,7 +28,7 @@ Chris, 2026-12-30: "I am thinking we want it to look more like what a real rock 
   directions from the middle, so every stone fits every shape without a seam.
 - **The game picks a shape at random,** turns it at random and lets it tumble slowly: `MinedPiece::Make` in `src/MinedPiece.cpp`.
 - **A kind without rocks comes in the box of before,** for example a new kind of a mod. Cargo that ships drop stays in boxes too.
-- **The size is that of the box,** about 2.5 m. The weight does not fit it yet: B-217.
+- **The size** was that of the box, about 2.5 m. Since [cs52](cs52-real-rocks.md) it follows the weight.
 - **Catching works as before.** The game takes a piece when it touches the ship. Its shape does not matter for that: like the box, a rock is a simple block for the collisions.
 - **On the radar rubbish is dim gray,** so that the good pieces stand out (Chris).
 

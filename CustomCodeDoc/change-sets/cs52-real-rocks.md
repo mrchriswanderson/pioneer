@@ -1,0 +1,84 @@
+---
+name: cs52-real-rocks
+description: Change set cs52 -- mined rocks have the weight of their size, fly and crash like it, and must be caught gently. How the tons, the speed and the catch are calculated, what the radar and the AI see, and what an hour earns. Read it before you change mined rocks, loose cargo or the mining autopilot.
+metadata:
+  status: draft -- for Chris to review
+  owner: Chris
+  written: 2026-12-30
+---
+
+# cs52: rocks with real weight
+
+| | |
+| --- | --- |
+| **Change set** | cs52 |
+| **Work item** | B-217 |
+| **Release** | r3.2 (Chris, 2026-12-30) |
+| **Status** | `LIVE-VERIFIED` in hidden games. Not yet tried by a real AI |
+| **Files of ours** | `src/MinedPiece.h`, `src/MinedPiece.cpp`, `src/ShipAICmdMine.cpp`, `data/libs/Rocks.lua`, `data/lang/module-mining/en.json`, `data/modules/AIBridge/Mining.lua`, `data/modules/AIBridge/AIBridge.lua`, `copilot/src/server.ts`, the stones in `data/models/misc/mined_rocks/`, the tests `real-rocks` and `ai-rocks` |
+| **Touches, upstream's** | `src/CargoBody.h`, `src/CargoBody.cpp`, `src/ModelBody.h`, `src/ModelBody.cpp`, `src/Projectile.cpp`, `src/Beam.cpp`, `src/Ship.h`, `src/Ship.cpp`, `src/Ship-AI.cpp`, `src/ShipAICmd.h`, `src/ShipAICmd.cpp`, `src/enum_table.cpp`, `src/lua/LuaCargoBody.cpp`, `src/lua/LuaShip.cpp`, `data/libs/Ship.lua`, `data/modules/FuelScoop.lua`, `data/pigui/modules/radar.lua`, `data/pigui/themes/default.lua`, `data/pigui/views/game.lua` |
+| **Related** | [cs51](cs51-mined-rocks.md), the look; [cs32](cs32-ai-mining.md), the mining by the AI; [densities](../2026-12-29-sensor-parts.md) sec. 12.2 |
+
+## 1. Why
+
+Chris, 2026-12-30: "Let us adjust the weight for the rock to match the true size, and also we need to match the physics of the rock and the Velocity and inertia", and "so the pieces we have are not a
+ton but 2+ tons each for their size". Until then each piece was 1 t in the hold, 2.5 m wide, and as heavy as an empty box when it flew.
+
+## 2. The rocks
+
+| | |
+| --- | --- |
+| **Rocks for each shot** | 1 to 3 with 5 MW, 3 to 6 with 17 MW |
+| **Tons** | 7 of 10 have 2 to 5 t. 3 of 20 have 1 t. 3 of 20 are big: 6 to 12 t with 5 MW, 6 to 28 t with 17 MW |
+| **Precious metals** | Always 1 t, so that one lucky shot is not worth ten times more |
+| **Size** | From the tons and the density: metal ore 5.0, alloys 7.8, precious metals 2.8 (nearly all quartz), carbon ore 1.8, rubbish 2.7 t for a cubic meter. So 3 t of ore are 1.0 m wide, and 3 t of rubbish 1.3 m |
+| **Speed** | A shot is the cannon's power for 1.5 seconds: 7.5 MJ with 5 MW. A tenth of it goes into the flight of the rocks, shared at random. So a rock of 1 t leaves with 20 to 45 m/s, and one of 10 t with 5 to 15 m/s. Never more than 60 |
+| **Mass** | 1,000 kg for each ton, for the flight, the turning and every crash |
+
+A shot at a rock of more than 1 t breaks it into 2 to 4 smaller ones, which fly apart with up to 12 m/s. No ton is lost. A rock of 1 t is destroyed.
+
+**The tenth and the 1.5 seconds are chosen,** not measured, so that the rocks can be caught. All these numbers are at the top of `src/MinedPiece.cpp`.
+
+## 3. The catch
+
+- **The one number is `CATCH_SPEED` in `src/CargoBody.h`: 20 m/s.** What touches the ship more slowly goes into the hold, and the ship takes over its momentum. This is for all loose cargo.
+- **Faster, it is a crash.** The rock hits the hull, bounces off and cannot be caught for 2 seconds. A line in the ship's log says how fast it was.
+- **The damage** follows from the real mass. The game's own number for that, `KINETIC_ENERGY_MULT`, fits as it is. In a test a rock of 6 t at 80 m/s took 6% off the hull of the starter ship. A rock of 1 t at 20 m/s does almost nothing.
+- **A rock with more tons than the room in the hold** bounces off. It has to be broken first.
+
+**Boxes that ships drop** have the weight of their content now too: that was the same simple change. **Old saved games load,** and each loose piece in them keeps its 1 t. A rock of an old save is therefore small now.
+
+## 4. What the player sees
+
+- **In space** each rock has a label: "Metal ore, 1.2 m, 5 t".
+- **On the radar** the mouse shows kind, size, tons and distance, and "(too heavy for the hold)" if it is. A bigger rock has a bigger dot. The color is the kind:
+
+| Metal ore | Metal alloys | Precious metals | Carbon ore | Rubbish |
+| --- | --- | --- | --- | --- |
+| Rusty red | Silver white | Gold | Violet, because black does not show | Dim gray |
+
+- **`Rocks.kindOf` in `data/libs/Rocks.lua` is the only place that decides whether the kind is known.** The radar, the labels, the mining and the AI ask it. For the mineral scanner of r4 (B-225) it can answer nil,
+  and then a rock is an "Unknown rock", which the mining looks at.
+
+## 5. The mining, and the AI
+
+- `ship:AICatch(piece)` flies gently into a piece, with about 10 m/s at the touch. New: `ship:AIBreak(rock)` stays 150 m away and shoots. Both decide nothing, so that programs of the ship computer can use them in r4. A script can end
+  a catch at any time and distance with `ship:CancelAI()`.
+- **The engines work while the ship turns** (`EndAISequentialThrusters`, as in fights). Before that a big ship turned so long that the next rock drifted away.
+- **All good rocks of a shot are caught before the next shot.** Rocks that fit come first. One that is too heavy is broken.
+- `mine` in `pioneer_fly` knows `keep` (kinds) and `max_tons` (break what is heavier).
+- `pioneer_radar` gives each loose piece a handle, its tons, size, speed and distance, and `catch` and `break` in `pioneer_fly` take that handle.
+
+## 6. What it earns
+
+@@EARN@@
+
+## 7. Tests
+
+@@TESTS@@
+
+## History
+
+| When | What |
+| --- | --- |
+| 2026-12-30 | First version. |

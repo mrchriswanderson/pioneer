@@ -294,7 +294,7 @@ A small release between r3.1 and r4 (Chris, 2026-12-30: "Can we make a release r
 
 - [ ] **B-216** **Mined pieces look like rocks,** with a stone for each kind, and rubbish has a dim dot on the radar (Chris). Built, and seen in hidden games ([cs51](change-sets/cs51-mined-rocks.md)). Open: Chris
   looks at it in the test app
-- [ ] **B-217** **Real weights and physics for mined rocks** (Chris: "Let us adjust the weight for the rock to match the true size, and also we need to match the physics of the rock and the Velocity and inertia"):
+- [ ] **B-217** **Real weights and physics for mined rocks.** Built, and flown in hidden games ([cs52](change-sets/cs52-real-rocks.md)). Open: Chris flies it in the second test app (Chris: "Let us adjust the weight for the rock to match the true size, and also we need to match the physics of the rock and the Velocity and inertia"):
   - The weight follows the size and the kind. Big rocks leave the ground slowly and small ones fast, and heavy ones tumble slowly
   - Several rocks for each shot, and more from the 17 MW cannon (Chris)
   - **A gentle catch:** the scoop takes a rock that comes slowly, and a fast one hits the hull
