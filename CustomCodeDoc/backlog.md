@@ -37,7 +37,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-276**. B-245, B-247, B-248, B-250 to B-255 and B-232 to B-235 are taken by work that is not merged yet.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-277**. B-245, B-247, B-248, B-250 to B-255 and B-232 to B-235 are taken by work that is not merged yet.
   B-181, B-215 and B-221 to B-224 are taken by work that is not merged yet, and B-216 to B-219 are kept for the work on mined rocks. B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -410,6 +410,9 @@ copilot (Chris, 2026-12-26). How it works is not designed yet. The first step wa
 - [ ] **B-102** **Smugglers:** a sealed box for a friendly captain, a police scan, and a choice that changes who trusts you (Claude)
 - [ ] **B-103** **Lurers:** pirates with a fake call for help (Claude)
 - [ ] **B-104** **Stories with bands:** a chapter can wait for a standing, and a choice can change two of them (Claude)
+- [ ] **B-276** **The escape pod flies back the way the ship came,** through the same hyperspace cloud, until a ship or a station saves the pilot (Chris, 2026-12-30). r5 is a proposal.
+  By the code, the cloud stays for 2 days and the pod is slow, so the hole must be kept open for it. Today's rescue stays as the last way out, so nobody gets stuck. A pirate or a friend
+  who picks up the pod (B-123) fits in later: [issue 203](https://github.com/mrchriswanderson/pioneer/issues/203)
 - [ ] **B-122** **Insurance for the ship,** now that the escape pod works (Chris, 2026-12-29)
 - [ ] **B-176** **Fines for ships that dump things** or do not clean up after themselves, near a station. Four rules (Chris, 2026-12-29): every ship can be fined, not only the player; there are ten minutes to pick it up before the fine;
   good cargo counts too, with a small fine; and stations pay a little for cleaning up. The AI can do that job too. Amounts and details are a proposal: [catalog](2026-12-29-sensor-parts.md) sec. 10
@@ -762,6 +765,7 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | New: B-276, the escape pod flies back the way the ship came, through the same hyperspace cloud (Chris). r5 is a proposal. |
 | 2026-12-30 | Chris chose from Pioneer's two short lists: B-274 and B-275 for r4, and B-266 to B-269 and B-273 for r5. |
 | 2026-12-30 | New, with no release yet: the bugs B-263 to B-265, found while we read [Pioneer's 293 open issues](2026-12-30-pioneer-open-issues.md) (Chris). |
 | 2026-12-30 | New, with no release yet: the bugs B-260, fuel of the side thrusters, B-270, the autopilot and stations at 10,000x, B-271, lasers that fire on a turn, and B-272, endless money. The original Pioneer has all four. |
