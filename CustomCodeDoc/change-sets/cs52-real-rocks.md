@@ -93,7 +93,7 @@ In hidden games, 2026-12-30:
 | Tried | Result |
 | --- | --- |
 | A starter ship fills 16 t at Adrastea with 5 MW: the test `real-rocks` | 3 shots, 16 t, one rock broken, none missed, hull 100% |
-| A Venturestar with 17 MW | 50 t in 163 seconds. Earlier runs hung at the third shot: the autopilot waited for a turn that never ended (B-232). Fixed |
+| A Venturestar with 17 MW | 50 t in 163 seconds. Earlier runs hung at the third shot: the autopilot waited for a turn that never ended (B-233). Fixed |
 | A rock of 7 t hits the ship at 80 m/s | 2.5% of the hull is gone, and the rock bounces off. Before a fix, a rock of 6 t hit again and again, took 5.8%, and was then caught |
 | The packed app "r3.2 test 2" starts, and loads a copy of a saved game with 44 loose pieces | No warning on the start screen, and all pieces are there |
 | A shot at a big rock | It breaks, and the parts have its tons together |
@@ -101,7 +101,7 @@ In hidden games, 2026-12-30:
 | The radar and the labels, seen in pictures | The colors, sizes and tons are there |
 | Saved with rocks in space, and loaded: the test `mined-rocks` | All pieces, with their look and tons |
 | Copies of two saved games of Chris, with 44 and 83 loose pieces, 17 of them rocks of cs51 | Load, and each piece keeps 1 t |
-| All other game tests | Pass. They ran before the fix of B-232 |
+| All 18 tests, on this version with the published r3.1 in it | Pass |
 
 **Not tested:** a real AI; the tooltip with the mouse; `keep` and `max_tons` in a whole mining trip; an asteroid with strong gravity; a rock that hits a ship of somebody else; a saved game of this version in an older one.
 
