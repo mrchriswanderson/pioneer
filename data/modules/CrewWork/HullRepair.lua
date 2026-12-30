@@ -10,6 +10,7 @@ local Commodities = require 'Commodities'
 local CrewWork = require 'modules.CrewWork.CrewWork'
 local Game = require 'Game'
 local Lang = require 'Lang'
+local Rules = require 'modules.CrewWork.Rules' -- cs67
 local ShipDef = require 'ShipDef'
 
 local l = Lang.GetResource('module-crewwork')
@@ -22,7 +23,7 @@ local function alloys() return Game.player:GetComponent('CargoManager'):CountCom
 local function percent(tons) return math.floor(100 * math.min(tons, mass()) / mass() + 0.5) end
 
 CrewWork.register('hull', {
-	need = function() return 1 end,
+	need = function() return Rules.HULL.level end,
 	tons = function(data) return data.tons end,
 	outside = function() return true end,
 	key = function() return 'hull' end,

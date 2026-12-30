@@ -13,9 +13,9 @@ metadata:
 | --- | --- |
 | **Change set** | cs67 |
 | **Work item** | B-312, step 3, [issue 266](https://github.com/mrchriswanderson/pioneer/issues/266) |
-| **Status** | On a branch, on top of [cs64](cs64-keep-parts.md) and [cs73](cs73-hull-repair-takes-time.md). **Not tried in the game yet:** only the scripts were tested, without a screen |
+| **Status** | On a branch, on top of [cs64](cs64-keep-parts.md) and [cs73](cs73-hull-repair-takes-time.md). Tried in a hidden game while docked: the work goes on after a save and a load |
 | **Touches** | `data/pigui/modules/info-view/05-crew.lua` |
-| **Files of ours** | `data/modules/CrewWork/PartFit.lua`, `data/lang/module-spareparts/en.json`, `data/modules/AIBridge/Crew.lua`, `data/modules/AIBridge/Parts.lua`, `copilot/src/server.ts`, `CustomCodeBuildScripts/tests/ship-parts.lua` |
+| **Files of ours** | `data/modules/CrewWork/PartFit.lua`, `data/modules/CrewWork/Rules.lua`, `data/lang/module-spareparts/en.json`, `data/modules/AIBridge/Crew.lua`, `data/modules/AIBridge/Parts.lua`, `copilot/src/server.ts`, `CustomCodeBuildScripts/tests/ship-parts.lua` |
 | **Related** | [The design](../2026-12-30-spare-parts.md), sec. 3 and 6 |
 
 ## 1. What the player sees
@@ -34,16 +34,20 @@ All are proposed. The weight, the place and the skill are those of the design, s
 ## 3. How it works
 
 - `PartFit.lua` is a kind of job for `CrewWork.lua`, which has the time, the people and the skill.
-- **A job knows its parts by a label on them** (`labelOf`), because a part can be another object after loading. Chris wants a lasting id for every object later: this is the place for it.
+- **A job knows its parts by a label on them** (`labelOf`), because a part can be another object after loading. It is only for the time of the work. The ids of B-330 will take its place.
 - **The first officer** asks with `fit_part` in `pioneer_crew`. The captain is always asked, also in full autonomy. A hired engineer says yes at once. An order never finishes the work.
 
-(Open, Chris) A class 1 or 2 hyperdrive in space in an emergency: the design, sec. 3. It is not built.
+**Decided (Chris, 2026-12-30):** a good engineer can fit a class 1 or 2 hyperdrive in space. (Proposed) Good means level 4. A new captain has 2.
+
+All limits and times are in one table, `Rules.lua`, because Chris looks at them again in r8 (B-332).
 
 ## 4. Tests
 
 `tests/ship-parts.sh`: the time, waiting, weight and place, the skill, bad luck, a ship that changes while they work, a saved game, and the orders of the AI.
 
-**Not tested yet:** how the lines look on the crew page.
+`tests/parts-in-game.sh` in the real game: the work starts, is saved, loaded and finished while docked.
+
+**Not tested yet:** work in flight in the real game, the hyperdrive rule there, and how the lines look on the crew page.
 
 ## 5. History
 

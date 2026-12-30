@@ -274,7 +274,7 @@ Life support is a design of its own, B-303, and builds on this.
 
 ## 8. How it stays fun
 
-1. **A setting with three steps:** *Off*, *Hits and crashes*, and *Everything*, which adds service and age. *Hits and crashes* is the start. It can be changed at any time, and *Off* makes all engines fine. It gets a line on the page for the rules of a game (B-310, [draft](2026-12-30-game-rules.md)).
+1. **A setting with three steps:** *Off*, *Hits and crashes*, and *Everything*, which adds service and age. *Hits and crashes* is the start (Chris, 2026-12-30). It can be changed at any time, and *Off* makes all engines fine. It gets a line on the page for the rules of a game (B-310, [draft](2026-12-30-game-rules.md)).
 2. **A warning before each failure.** Weak comes before out, service is announced a month ahead, and only a hard crash is sudden.
 3. **You see why.** Each message names the cause: "hit by the pirate", "service 40 days overdue".
 4. **No hopeless ship.** At least one of these always works: throttling down, flying backwards, a patch, or a tow. **The first simple ship after the escape pod gets a free service,** because the player has little money then.

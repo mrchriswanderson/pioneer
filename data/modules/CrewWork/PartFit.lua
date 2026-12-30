@@ -12,13 +12,12 @@ local CrewWork = require 'modules.CrewWork.CrewWork'
 local EquipSet = require 'EquipSet'
 local Game = require 'Game'
 local Lang = require 'Lang'
+local Rules = require 'modules.CrewWork.Rules'
 local SpareParts = require 'SpareParts'
 
 local l = Lang.GetResource('module-spareparts')
 
 local PartFit = {}
-
-PartFit.IN_FLIGHT, PartFit.LANDED = 1, 2 -- tons: the heaviest part that people can move without a yard
 
 local function set() return Game.player:GetComponent('EquipSet') end
 local function hold() return Game.player:GetComponent('CargoManager') end
@@ -26,8 +25,14 @@ local function hold() return Game.player:GetComponent('CargoManager') end
 -- On the hull. The game counts the shielding of the hull as inside
 local function onHull(slot) return slot and (slot.hardpoint or EquipSet.SlotTypeMatches(slot.type, 'hull')) end
 
--- Why this part cannot go into this place here and now, as text, or nil. 'old' is the part that is in the place
-local function whyNot(part, slot, old)
+local function smallDrive(part)
+	local class = (part.capabilities or {}).hyperclass
+	return class and class <= Rules.DRIVE.class
+end
+
+-- Why this part cannot go into this place here and now, as text, or nil. 'old' is the part that is in the place, and 'best' the highest
+-- level of those who do it, or nil when that is not known yet
+local function whyNot(part, slot, old, best)
 	if not EquipSet.CompatibleWithSlot(part, slot) or slot and set():GetItemInSlot(slot) ~= old then return l.NO_PLACE end
 	if slot and (slot.count or 1) ~= (part.count or 1) then return l.OTHER_COUNT end
 	if part.SpecializeForShip then
@@ -35,11 +40,13 @@ local function whyNot(part, slot, old)
 		if new.price ~= part.price or new.mass ~= part.mass then return l.YARD_MAKES_IT end
 	end
 	local state = Game.player:GetFlightState()
-	local ground = state == 'LANDED' or state == 'DOCKED'
+	local here = (state == 'LANDED' or state == 'DOCKED') and Rules.GROUND or Rules.FLIGHT
 	local tons = math.max(part.mass, old and old.mass or 0) -- both go through their hands
-	if tons > PartFit.LANDED then return l.YARD_ONLY:interp({ tons = PartFit.LANDED }) end
-	if not ground and onHull(slot) then return l.OUTSIDE_IN_FLIGHT end
-	if not ground and tons > PartFit.IN_FLIGHT then return l.GROUND_ONLY:interp({ tons = PartFit.IN_FLIGHT }) end
+	if tons > here.tons and smallDrive(part) and (not old or smallDrive(old)) then
+		if best and best < Rules.DRIVE.level then return l.GOOD_ENGINEER:interp({ level = Rules.DRIVE.level }) end
+	elseif tons > Rules.GROUND.tons then return l.YARD_ONLY:interp({ tons = Rules.GROUND.tons })
+	elseif onHull(slot) and not here.hull then return l.OUTSIDE_IN_FLIGHT
+	elseif tons > here.tons then return l.GROUND_ONLY:interp({ tons = here.tons }) end
 	if set():GetFreeVolume() + (old and old.volume or 0) < part.volume then return l.NO_SPACE_FOR_PARTS end
 	if old then
 		if SpareParts.never(old) or not old:CanBeSold(Game.player) then return l.OLD_STAYS end
@@ -69,7 +76,7 @@ end
 local function blocked(data)
 	local part, slot, old = find(data)
 	if not part then return slot end
-	return whyNot(part, slot, old)
+	return whyNot(part, slot, old, data.best)
 end
 
 CrewWork.register('part', {
@@ -121,7 +128,13 @@ function PartFit.plan(part, old, who)
 				local data = { part = labelOf(part), place = place.id, old = labelOf(place.old), name = part:GetName(), tons = part.mass, level = SpareParts.fitLevel(part) }
 				local plan
 				plan, why = CrewWork.plan('part', data, who)
-				if plan then plan.old = place.old; return plan end
+				if plan then
+					data.best = 0
+					for _, c in ipairs(plan.people) do data.best = math.max(data.best, CrewWork.level(c, plan.guided)) end
+					why = whyNot(part, place.slot, place.old, data.best)
+					plan.old = place.old
+					if not why then return plan end
+				end
 			end
 			first = first or why
 		end

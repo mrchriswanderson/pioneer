@@ -43,6 +43,7 @@ name it: `CustomCodeBuildScripts/test-mac.sh --no-build renderer`.
 | `crew-work` | Work of the crew that takes time: the hours by skill and hands, what interrupts it, saving, and the hull repair ton by ton. It starts no game: the clock, the ship and the people are stand-ins | 60 s |
 | `ai-radar` | The AI finds ships 50, 5,000 and 900,000 km away, as many as the radar draws, and only near ones without a radar. A far ship cannot be scanned | 120 s |
 | `gone-ships` | Ships that disappear are taken off the lists of our scripts: no warning at saving, and the game loads. A saved game that was damaged before cs47 loads too | 180 s |
+| `parts-in-game` | Ship parts in the real game, docked at Cydonia: a laser from the hold into the ship, a trade-in that keeps the autopilot, a radar that the captain fits over some hours, also after a save and a load, and a save without a list of spares | 240 s |
 | `gone-cloud` | A hyperspace cloud that is selected on the system map becomes empty, or goes away: the game goes on, and nothing stays selected. The cloud of a ship that left shows its details for two days | 120 s |
 | `time-speed` | The speed stands beside the date, its button is light and pulses, both speeds show when time runs slower than asked, and the color and a line say who set it: docked, paused, on the system map and in flight | 90 s |
 | `beam-saves` | A game that is saved while a beam laser fires, with a shot, a missile, an explosion, a loose piece and hyperspace clouds, loads with all of them. One without the values that cs58 added loads too | 180 s |
@@ -84,6 +85,7 @@ Tried on 2026-12-25 with stand-ins:
 | 2026-12-30 | `mined-rocks`. |
 | 2026-12-30 | `beam-saves`. |
 | 2026-12-30 | `time-speed`. |
+| 2026-12-30 | `parts-in-game`. |
 | 2026-12-30 | `gone-cloud`. |
 | 2026-12-29 | `gone-ships`. |
 | 2026-12-29 | `distress-call`. |

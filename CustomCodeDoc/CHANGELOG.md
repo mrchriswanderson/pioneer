@@ -20,6 +20,14 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-30 -- Unique ids, and programs outside the game, two drafts
+
+**Work item:** B-330, [issue 293](https://github.com/mrchriswanderson/pioneer/issues/293), and B-331, [issue 292](https://github.com/mrchriswanderson/pioneer/issues/292)
+**Status:** `COMMITTED`, documents only
+
+- [2026-12-30-ids-for-everything.md](2026-12-30-ids-for-everything.md): a UUID for every object, `UNKNOWN` for what we do not know, and mapped rocks (Chris). How they are made and kept is a proposal.
+- [2026-12-30-outside-programs.md](2026-12-30-outside-programs.md): reading the ship's data from other programs on the same computer. Nothing is built.
+
 ## 2026-12-30 -- The hull repair takes time (cs73)
 
 **Work item:** B-059, [issue 269](https://github.com/mrchriswanderson/pioneer/issues/269)
@@ -61,28 +69,28 @@ metadata:
 ## 2026-12-30 -- The crew fits a part without a yard (cs67)
 
 **Work item:** B-312, step 3, [issue 266](https://github.com/mrchriswanderson/pioneer/issues/266)
-**Status:** `COMMITTED`, not tried in the game yet
+**Status:** `COMMITTED`, seen to work in a hidden game
 
-- The player and the crew fit light parts from the hold: up to 1 t in flight, up to 2 t on the ground. It takes hours of game time, on the time line of the hull repair. The first officer can only ask for it.
+- The player and the crew fit light parts from the hold: up to 1 t in flight, up to 2 t on the ground. It takes hours of game time, on the time line of the hull repair. A good engineer can fit a class 1 or 2 hyperdrive in space (Chris). The first officer can only ask for it.
 
 ## 2026-12-30 -- Keep your parts when you trade in your ship (cs64)
 
 **Work item:** B-309, [issue 260](https://github.com/mrchriswanderson/pioneer/issues/260)
-**Status:** `COMMITTED`, not tried in the game yet
+**Status:** `COMMITTED`, seen to work in a hidden game
 
 - In the ship market you tick the parts to keep. The yard moves them into the new ship for 10% of their price, or into its hold when they do not fit. The first officer can order it too.
 
 ## 2026-12-30 -- Fit a part from the hold (cs66)
 
 **Work item:** B-312, step 2, [issue 266](https://github.com/mrchriswanderson/pioneer/issues/266)
-**Status:** `COMMITTED`, not tried in the game yet
+**Status:** `COMMITTED`, seen to work in a hidden game
 
 - A yard with the tech level for it fits a part from the hold, for 10% of its price. The part in that place can go into the hold. The first officer can order it too.
 
 ## 2026-12-30 -- Spare parts in the hold (cs65)
 
 **Work item:** B-312, step 1, [issue 266](https://github.com/mrchriswanderson/pioneer/issues/266)
-**Status:** `COMMITTED`, not tried in the game yet
+**Status:** `COMMITTED`, seen to work in a hidden game
 
 - A ship part can be bought into the hold, taken out of the ship into the hold, and sold from there, by the player and by the first officer. It takes the larger of its volume and its mass.
 - [The design](2026-12-30-spare-parts.md) is a plan of four steps now: store, replace at a yard, replace without a yard, repair.

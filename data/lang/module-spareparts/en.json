@@ -51,6 +51,10 @@
     "description": "Tooltip of the button FIT. {old} is the part that is installed now",
     "message": "{old} goes into the hold"
   },
+  "GOOD_ENGINEER": {
+    "description": "Why a part cannot be fitted. {level} is a number",
+    "message": "without a yard, this takes an engineer of level {level}"
+  },
   "GROUND_ONLY": {
     "description": "Why the crew cannot fit a part in flight. {tons} is a weight in tons",
     "message": "in flight nobody can move a part of more than {tons} t: land first"

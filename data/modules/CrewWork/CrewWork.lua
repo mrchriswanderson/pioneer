@@ -25,6 +25,7 @@ local Engine = require 'Engine'
 local Event = require 'Event'
 local Game = require 'Game'
 local Lang = require 'Lang'
+local Rules = require 'modules.CrewWork.Rules' -- cs67
 local Serializer = require 'Serializer'
 local Timer = require 'Timer'
 
@@ -76,7 +77,7 @@ local function hours(need, tons, people, guided)
 	local short, hands = best < need, 0
 	for _, c in ipairs(people) do hands = hands + (CrewWork.level(c, guided) >= math.min(need, best) and 1 or 0.5) end
 	local pace = short and 2 or 1 - math.min(0.4, 0.1 * (best - need))
-	return (2 + 4 * tons) * pace / hands, short
+	return (Rules.HOURS + Rules.HOURS_PER_TON * tons) * pace / hands, short
 end
 
 local function room(tons) return tons <= 4 and 2 or 4 end

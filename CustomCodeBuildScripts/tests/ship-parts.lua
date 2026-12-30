@@ -102,7 +102,7 @@ local register = stub.Serializer.Register
 stub.Serializer = setmetatable({ Register = function(self, name, save, load) if name == 'CrewWork' then crewSave, crewLoad = save, load end return register(self, name, save, load) end }, { __index = function() return function() end end })
 local real = { utils = 'data/libs/utils.lua', HullConfig = 'data/libs/HullConfig.lua', EquipSet = 'data/libs/EquipSet.lua', EquipType = 'data/libs/EquipType.lua', Equipment = 'data/libs/Equipment.lua',
 	['.Types'] = 'data/modules/Equipment/Types.lua', ['modules.AIBridge.Parts'] = 'data/modules/AIBridge/Parts.lua', ['modules.AIBridge.Ships'] = 'data/modules/AIBridge/Ships.lua', Passengers = 'data/libs/Passengers.lua',
-	CargoManager = 'data/libs/CargoManager.lua', SpareParts = 'data/libs/SpareParts.lua', ShipTrade = 'data/libs/ShipTrade.lua', ['modules.AIBridge.Crew'] = 'data/modules/AIBridge/Crew.lua', ['modules.CrewWork.CrewWork'] = 'data/modules/CrewWork/CrewWork.lua',
+	CargoManager = 'data/libs/CargoManager.lua', SpareParts = 'data/libs/SpareParts.lua', ShipTrade = 'data/libs/ShipTrade.lua', ['modules.AIBridge.Crew'] = 'data/modules/AIBridge/Crew.lua', ['modules.CrewWork.Rules'] = 'data/modules/CrewWork/Rules.lua', ['modules.CrewWork.CrewWork'] = 'data/modules/CrewWork/CrewWork.lua',
 	['modules.CrewWork.HullRepair'] = 'data/modules/CrewWork/HullRepair.lua', ['modules.CrewWork.PartFit'] = 'data/modules/CrewWork/PartFit.lua', ['pigui.libs.keep-parts'] = 'data/pigui/libs/keep-parts.lua' }
 local loaded = {}
 package.core = stub
@@ -950,10 +950,10 @@ add(LASER1); add(LASER2); add(DRIVE1); add(DRIVE2)
 place, l1, l2 = set:GetSlotHandle 'laser_front_s2', installed(LASER1), spare(LASER1)
 local function whyNot(p, old) local plan, why = PartFit.plan(p, old); return plan and 'possible' or why end
 check('nobody works on the hull in flight', whyNot(l2) == lsp.OUTSIDE_IN_FLIGHT, whyNot(l2))
-has('a class 1 hyperdrive is too heavy in flight', whyNot(spare(DRIVE1)), 'land first')
+check('a good engineer fits a class 1 or 2 hyperdrive in flight', whyNot(spare(DRIVE1)) == 'possible' and whyNot(spare(DRIVE2)) == 'possible', whyNot(spare(DRIVE1)))
 P.GetFlightState = function() return 'LANDED' end
 check('on the ground both are possible', whyNot(l2) == 'possible' and whyNot(spare(DRIVE1)) == 'possible', whyNot(l2))
-has('a heavy laser needs a yard', whyNot(spare(LASER2)), 'only a yard'); has('and a class 2 hyperdrive', whyNot(spare(DRIVE2)), 'only a yard')
+has('a heavy laser needs a yard', whyNot(spare(LASER2)), 'only a yard'); check('but not a class 2 hyperdrive', whyNot(spare(DRIVE2)) == 'possible', whyNot(spare(DRIVE2)))
 hold():RemovePart(spare(LASER2)); hold():RemovePart(spare(DRIVE2))
 check('the hold has room for the shielding', add 'hull.atmospheric_shielding_s1')
 P.GetFlightState = function() return 'FLYING' end
@@ -963,6 +963,24 @@ job = PartFit.plan(l2)
 check('it knows what comes out', job.old == l1)
 CrewWork.start(job); pass(job.hours + 0.1)
 check('a swap keeps the old part', installed(LASER1) == l2 and spare(LASER1) == l1 and set:GetItemInSlot(place) == l2)
+
+-- A spare hyperdrive in space (Chris)
+flight('FLYING', captain, ana)
+add(DRIVE2)
+local drive, was = spare(DRIVE2), installed(DRIVE1) or installed(DRIVE2)
+local crewPlan = PartFit.plan(drive)
+check('ana can do it', crewPlan and crewPlan.old == was)
+local alone, notAlone = PartFit.plan(drive, nil, { captain })
+check('a new captain alone cannot', not alone and notAlone:find('level 4', 1, true), notAlone)
+CrewWork.start(crewPlan); pass(crewPlan.hours + 0.1)
+check('the spare drive is in, and the old one in the hold', installed(DRIVE2) == drive and #hold():GetParts() == 1 and hold():GetParts()[1] == was)
+flight('LANDED', captain)
+add(DRIVE1)
+CrewWork.start(PartFit.plan(spare(DRIVE1)))
+P.GetFlightState = function() return 'FLYING' end
+start = all(); pass(30)
+has('work of a new captain on the ground waits after the start', CrewWork.waits(CrewWork.jobs()[1]) or 'no wait', 'level 4')
+check('and nothing has changed', all() == start)
 
 -- The skill
 flight('LANDED', captain)
