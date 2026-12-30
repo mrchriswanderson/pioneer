@@ -37,7 +37,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-287**. B-245, B-247, B-248, B-255, B-232, B-234, B-235, B-283 and B-284 are taken by work that is not merged yet.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-287**. B-245, B-255, B-232, B-234, B-235, B-283 and B-284 are taken by work that is not merged yet.
   B-181, B-215 and B-222 to B-224 are taken by work that is not merged yet. B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -375,7 +375,7 @@ can think and react in real time, and can take the controls at any moment. What 
   that closes the game. In the original game too. The fix is for r3.2 (Chris, 2026-12-30), and was seen to work in hidden games: [issue 154](https://github.com/mrchriswanderson/pioneer/issues/154), [cs54](change-sets/cs54-gone-cloud.md)
 - [ ] **B-246** **The AI copilot takes a picture of the game and looks at it, and shows you things on the screen,** through its MCP tools (Chris, 2026-12-30: "it would be good to help out by being able to take screenshots and/or control
   what's on the screen"). It also helps the back stories and our tests (Chris). **Decided (Chris, 2026-12-30):** pictures come in r4, always allowed, and only of the game window. The system map only with its ships switched off, until it follows the
-  sensors. After r4: showing things on the screen, and pictures in the Log Book. (Proposed) Named actions such as "open the system map", never free clicks, and a switch for each. It takes over the screenshots of B-052: [issue 162](https://github.com/mrchriswanderson/pioneer/issues/162), [design](2026-12-30-ai-pictures-and-screen.md)
+  sensors. After r4: showing things on the screen, and pictures in the Log Book. (Proposed) Named actions such as "open the system map", never free clicks, a switch for pictures, and a lock for the screen with three steps: Locked, Ask first, Free. It starts on Ask first (both decided by Chris, 2026-12-30). It takes over the screenshots of B-052: [issue 162](https://github.com/mrchriswanderson/pioneer/issues/162), [design](2026-12-30-ai-pictures-and-screen.md)
 - [ ] **B-249** **How fast time runs, at a glance:** the speed as text beside the date, and a button of the current speed that is much lighter and pulses softly when time is not at 1x (Chris, 2026-12-30: "Right now I can not tell how fast we are
   going"). When time runs slower than what was asked for, both show. A color for who set the speed (the player, the AI copilot, the autopilot, the game, and in r4 the ship computer), and a line that says why (Chris). Chris likes the colors and the messages (2026-12-30). The autopilot's reason shows when cs53 is merged too. r3.2 is a proposal: [issue 168](https://github.com/mrchriswanderson/pioneer/issues/168), [cs56](change-sets/cs56-time-speed.md)
 - [ ] **B-177** **Bug:** traders never drop cargo when they are attacked, although the game means them to. `data/modules/TradeShips/Events.lua:261` does not tell `Ship:Jettison` how much to drop and how long it lasts, so
@@ -639,6 +639,10 @@ Wanted, or only an idea. The label at the end says whose.
 - [ ] **B-034** The game can wait while the AI thinks
 - [ ] **B-039** The renderer in the long term: [open-points.md](open-points.md) sec. 1
 - [ ] **B-044** **Machine learning modules**, trained on simulated fights and installed like a program (Chris)
+- [ ] **B-247** **A second screen in a web browser,** for another monitor (Chris, 2026-12-30: "how do we get more than one window?", and yes to this way). (Proposed) It shows the ship, the radar list, missions and the chat with the AI, and later a map. It only
+  shows, is fed by the AI bridge, follows the sensor rule, and works on this computer only. **No release (Chris):** [issue 164](https://github.com/mrchriswanderson/pioneer/issues/164), [draft](2026-12-30-more-than-one-window.md)
+- [ ] **B-248** **Pull-out panels:** pull a panel, such as the AI copilot or the radar, out of the window onto another monitor (Chris, 2026-12-30: "would be great"). The window library can do it, our drawing code cannot yet. (Proposed) After B-247, and the
+  AI copilot panel first. **No release (Chris):** [issue 167](https://github.com/mrchriswanderson/pioneer/issues/167), [draft](2026-12-30-more-than-one-window.md) sec. 6
 - [ ] **B-052** More facts about planets and star systems for the AI (Claude). The screenshots moved to B-246
 - [ ] **B-054** **A name and a look of our own for the project** (Claude's idea; Chris asked for a recommendation on 2026-12-29). A draft plan:
   [2026-12-29-own-identity.md](2026-12-29-own-identity.md). The name, the pictures and the time are Chris's choice
@@ -810,6 +814,7 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | New, with no release yet: B-247, a second screen in a web browser, and B-248, pull-out panels (Chris). B-246 gets a lock for the screen with three steps (Chris). |
 | 2026-12-30 | New: B-286, programs with modules and a Computer panel (Chris). r4 is a proposal. |
 | 2026-12-30 | B-239 gets a button of its own, and no longer waits for B-174. New: B-279, a filter for hostile ships on the system map (Chris). r4 is a proposal. |
 | 2026-12-30 | New: B-285, "Show in System Map" in the system overview (Chris). The release waits for Chris. |
