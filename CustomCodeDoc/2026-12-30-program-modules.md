@@ -19,7 +19,7 @@ metadata:
 | --- | --- |
 | **Does it work?** | Yes, outside the game. A mining program with ten modules flew two rounds with made-up rocks and sold 32 t (sec. 5) |
 | **What is new for a program?** | Three words: `run`, `done` and `switch` (sec. 2) |
-| **Does it fit into the first computer?** | One module at a time does. Filling the hold by itself needs 6 KB, the whole trip 9 to 10 KB, and the first computer has 4 (sec. 3) |
+| **Does it fit into the first computer?** | One module at a time does. Filling the hold by itself needs 6 KB, the whole trip 8 to 9 KB, and the first computer has 4 (sec. 3) |
 | **What does the player see?** | A panel with the modules, what runs now, and why (sec. 4) |
 | **What waits for Chris?** | Nothing here: the three questions are answered (sec. 7). The database has three of its own ([design](2026-12-29-ship-computer-and-sensors.md) sec. 5.6) |
 
@@ -73,14 +73,16 @@ another one, and could not.
 
 ## 3. Memory, storage and the database
 
-**Measured,** with the example of sec. 5. An empty module needs about 0.55 KB by itself, so ten tiny modules cost more than three good ones.
+**Measured,** with the example of sec. 5. An empty module needs about 0.5 KB by itself, so ten tiny modules cost more than three good ones.
 
 | What runs | Memory |
 | --- | --- |
-| **One module and `guard`**, such as `collect` | 2.4 to 3.8 KB |
-| **`fill`**, which starts `collect`, `clean` and `shoot` | 5.7 KB |
-| **`trip`**, the whole round | 8.6 KB, and 9.5 KB with an attack |
-| **All ten at once in the memory** | 15.5 KB |
+| **One module and `guard`**, such as `collect` | 2.3 to 3.8 KB |
+| **`fill`**, which starts `collect`, `clean` and `shoot` | 5.6 KB |
+| **`trip`**, the whole round | 7.5 KB, and 8.5 KB with an attack |
+| **All ten at once in the memory** | 14.4 KB |
+
+**The room must not count its own tables.** The first trial did: two of them double in size at some point, and then a program seems to need up to 1.7 KB more without having changed. The room of cs28 measures in the same way and needs the same correction.
 
 **So the modules that do not run wait in a storage.** The computer brings a module into the memory when it starts, and clears it away when it ends. Then the size of the computer decides **how much works together**, and not how much it can do:
 
@@ -131,7 +133,7 @@ It grows out of the small window of cs28, and opens on the flight screen and in 
 ```
 
 - **Start** on a module ends what runs now and starts that one. **Stop** ends the program, and the ship keeps still. **Take controls** works as today.
-- **What cannot start says why,** in words: "needs a mining cannon", or "needs 9 KB of memory".
+- **What cannot start says why,** in words: "needs a mining cannon", or "needs 8 KB of memory".
 - **A setting** counts from the next look on. The game keeps it inside the limits that its line gives.
 - **The agreed limits** of the design (sec. 5.3 there) hold for all modules. A module that wants more than the player agreed to does not start.
 - **The AI has the same,** no more and no less: `pioneer_computer` gets `modules`, `run`, `stop` and `set`. What it does there is seen in the panel.
@@ -185,7 +187,7 @@ function look()
 end
 
 --@ module approach: Fly to the asteroid
---@ set place = "Amalthea": where to mine
+--@ set place = "Amalthea, Sol": where to mine
 function look()
   if ship.near == set.place then done()
   elseif not job then order.go(set.place)
@@ -234,7 +236,7 @@ function look()
 end
 
 --@ module leave: Fly to the station and dock
---@ set station = "Ganymede High": where to sell
+--@ set station = "Ganymede High, Sol": where to sell
 function look()
   if ship.docked == set.station then done()
   elseif not job then order.dock(set.station)
@@ -301,5 +303,6 @@ All on 2026-12-30:
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | Corrected: the memory numbers in sec. 3. The first ones counted tables of the room itself. |
 | 2026-12-30 | Chris answered the three questions: money A, the database in r4, and the whole trip in r4. |
 | 2026-12-30 | First version, after Chris asked for modules, a database and a Computer panel. |
