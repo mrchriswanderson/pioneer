@@ -40,7 +40,7 @@ against falling into the planet turned it again and again: a trip from Io took 6
 "We should have it slow down but it will restart the warp to the level it was."
 
 While the autopilot flies, each frame looks for the body that the ship would reach first, by its speed and distance. Planets, moons and stations count, which are on every map.
-A ship that brakes evenly needs these seconds of game time:
+The time left is counted in seconds of game time, for a ship that brakes evenly:
 
 | Time may run at | When at least this is left |
 | --- | --- |
@@ -50,6 +50,11 @@ A ship that brakes evenly needs these seconds of game time:
 | 10x | 30 seconds |
 
 - **The goal of the autopilot always counts,** also when the ship flies a little sideways or around a moon. Other bodies count when they are near the ship's path.
+- **A ship that hardly moves counts too.** At 10,000x it gains about 2 km/s in one step of the physics, so beside a station it would be there at once. The time left is therefore the fewest seconds in
+  which the ship can speed up and stop again. A body also counts when it is between the ship and its goal, even before the ship flies that way. This is one way to get the crash into station rings
+  at 10,000x that the original project has as issue 6169. That crash was not repeated here.
+- **What it does not do:** the autopilot does not steer around a station that is not its goal. Slow time gives the AI and the player the chance to act, no more. And with Ctrl, or when the AI overrules it
+  for that body, nothing slows time for it.
 - **The numbers are in one place,** `SECONDS_FOR` in `src/AutopilotArrival.h`. Chris agreed to these five steps on 2026-12-30, after the first, longer limits kept time at 1x for too long.
 - **The chosen speed comes back** when the way is clear, with a margin of 25%, so that time does not jump up and down.
 - **Another speed that is chosen during the flight** is the one that comes back.

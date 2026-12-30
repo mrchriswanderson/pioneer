@@ -31,26 +31,39 @@ namespace AutopilotArrival {
 		return thrustAccel - (shipFall - targetFall).Dot(dirToTarget);
 	}
 
-	// Seconds until a ship that brakes evenly would stand at the body's surface. A ship that does not brake hits it in half of that.
-	// Infinite when the ship does not come near.
-	// toBody and shipVel: the body's place seen from the ship, and the ship's velocity seen from the body.
-	inline double SecondsToReach(const vector3d &toBody, const vector3d &shipVel, double radius)
+	// The fewest seconds in which a ship can come to a stand after this distance: it speeds up, turns and brakes. When it is so fast
+	// that it can only brake, this is an even braking. 'closing' is its speed towards there, below zero when it moves away.
+	// A ship that hardly moves counts too: at 10000x it gains some 2 km/s in one step of the physics.
+	inline double SecondsToStop(double distance, double closing, double accel)
 	{
-		const double speed = shipVel.Length();
-		if (speed < 1.0) return INFINITY;
-		const vector3d dir = shipVel / speed;
-		const double along = toBody.Dot(dir);
-		if (along <= 0.0) return INFINITY; // it moves away
-		if ((toBody - dir * along).Length() > radius + PATH_WIDTH * along) return INFINITY;
-		return 2.0 * std::max(toBody.Length() - radius, 0.0) / speed;
+		if (closing > 0.0 && 2.0 * accel * distance <= closing * closing) return 2.0 * distance / closing;
+		if (accel <= 0.0) return closing > 0.0 ? 2.0 * distance / closing : INFINITY;
+		return (2.0 * sqrt(accel * distance + 0.5 * closing * closing) - closing) / accel;
 	}
 
-	// The same for the goal of the autopilot. It always counts, also when the ship flies sideways a little, unless it is far and the ship moves away
-	inline double SecondsToGoal(const vector3d &toBody, const vector3d &shipVel, double radius)
+	// Is the body on the way in this direction? The way is wide, because the ship can still turn
+	inline bool OnTheWay(const vector3d &toBody, const vector3d &way, double radius)
 	{
-		const double speed = shipVel.Length(), distance = std::max(toBody.Length() - radius, 0.0);
-		if (speed < 1.0 || (distance > NEAR_GOAL && toBody.Dot(shipVel) <= 0.0)) return INFINITY;
-		return 2.0 * distance / speed;
+		const vector3d dir = way.NormalizedSafe();
+		const double along = toBody.Dot(dir);
+		return along > 0.0 && (toBody - dir * along).Length() <= radius + PATH_WIDTH * along;
+	}
+
+	// Seconds until the ship can be at a body that is on its way: where it flies now, or between it and the goal of the autopilot.
+	// Infinite for all others. Everything is seen from the ship, and shipVel from the body.
+	inline double SecondsToReach(const vector3d &toBody, const vector3d &shipVel, double radius, double accel, const vector3d &toGoal)
+	{
+		const double distance = std::max(toBody.Length() - radius, 0.0), speed = shipVel.Length();
+		if (speed >= 1.0 && OnTheWay(toBody, shipVel, radius)) return SecondsToStop(distance, speed, accel);
+		if (toBody.LengthSqr() < toGoal.LengthSqr() && OnTheWay(toBody, toGoal, radius)) return SecondsToStop(distance, shipVel.Dot(toBody.NormalizedSafe()), accel);
+		return INFINITY;
+	}
+
+	// The same for the goal itself. It always counts, also when the ship flies sideways or away from it
+	inline double SecondsToGoal(const vector3d &toBody, const vector3d &shipVel, double radius, double accel)
+	{
+		const double distance = std::max(toBody.Length() - radius, 0.0), closing = shipVel.Dot(toBody.NormalizedSafe());
+		return SecondsToStop(distance, distance > NEAR_GOAL && closing <= 0.0 ? closing : shipVel.Length(), accel);
 	}
 
 	// Does the ship hit it when it neither brakes nor turns?

@@ -25,24 +25,36 @@ TEST_CASE("Autopilot arrival: braking")
 
 TEST_CASE("Autopilot arrival: time")
 {
-	const vector3d thebe(1000e3, 0, 0);
+	const vector3d thebe(1000e3, 0, 0), none(0.0), goalFar(50000e3, 0, 0);
 
 	SUBCASE("the seconds until the ship is there")
 	{
-		CHECK(SecondsToReach(thebe, vector3d(4000, 0, 0), 50e3) == doctest::Approx(475.0));
-		CHECK(SecondsToReach(thebe, vector3d(4000, 0, 0), 2000e3) == 0.0);
-		CHECK(std::isinf(SecondsToReach(thebe, vector3d(-4000, 0, 0), 50e3))); // away from it
-		CHECK(std::isinf(SecondsToReach(thebe, vector3d(0, 4000, 0), 50e3)));  // past it
-		CHECK(std::isinf(SecondsToReach(thebe, vector3d(0.0), 50e3)));
+		CHECK(SecondsToReach(thebe, vector3d(4000, 0, 0), 50e3, 0.0, none) == doctest::Approx(475.0));
+		CHECK(SecondsToReach(thebe, vector3d(4000, 0, 0), 2000e3, 0.0, none) == 0.0);
+		CHECK(std::isinf(SecondsToReach(thebe, vector3d(-4000, 0, 0), 50e3, 0.0, none))); // away from it
+		CHECK(std::isinf(SecondsToReach(thebe, vector3d(0, 4000, 0), 50e3, 0.0, none)));  // past it
+		CHECK(std::isinf(SecondsToReach(thebe, vector3d(0.0), 50e3, 0.0, none)));
 	}
 	SUBCASE("the goal counts also when the ship flies sideways, or around it")
 	{
 		const vector3d goal(5000e3, 0, 0);
-		CHECK(std::isinf(SecondsToReach(goal, vector3d(15000, 5000, 0), 50e3)));
-		CHECK(SecondsToGoal(goal, vector3d(15000, 5000, 0), 50e3) == doctest::Approx(626.1).epsilon(0.001));
-		CHECK(std::isinf(SecondsToGoal(goal * 3.0, vector3d(-15000, 0, 0), 50e3)));
-		CHECK(SecondsToGoal(vector3d(100e3, 0, 0), vector3d(-1000, 0, 0), 0.0) == doctest::Approx(200.0));
-		CHECK(std::isinf(SecondsToGoal(goal, vector3d(0.0), 50e3)));
+		CHECK(std::isinf(SecondsToReach(goal, vector3d(15000, 5000, 0), 50e3, 0.0, none)));
+		CHECK(SecondsToGoal(goal, vector3d(15000, 5000, 0), 50e3, 0.0) == doctest::Approx(626.1).epsilon(0.001));
+		CHECK(std::isinf(SecondsToGoal(goal * 3.0, vector3d(-15000, 0, 0), 50e3, 0.0)));
+		CHECK(SecondsToGoal(vector3d(100e3, 0, 0), vector3d(-1000, 0, 0), 0.0, 0.0) == doctest::Approx(200.0));
+		CHECK(std::isinf(SecondsToGoal(goal, vector3d(0.0), 50e3, 0.0)));
+	}
+	SUBCASE("a ship that hardly moves can be there soon, so time must not run at 10000x beside a station")
+	{
+		const vector3d station(60e3, 0, 0);
+		CHECK(SecondsToGoal(station, vector3d(0.5, 0, 0), 0.0, 12.0) == doctest::Approx(141.4).epsilon(0.001));
+		CHECK(FastestLevel(SecondsToGoal(station, vector3d(0.0), 0.0, 12.0), 4) == 1);
+		CHECK(SecondsToGoal(goalFar, vector3d(-3000, 0, 0), 0.0, 12.0) > SecondsToGoal(goalFar, vector3d(0.0), 0.0, 12.0));
+		CHECK(SecondsToGoal(thebe, vector3d(6000, 0, 0), 0.0, 12.0) == doctest::Approx(333.3).epsilon(0.001)); // it can only brake
+		// another station between the ship and its goal, and one behind the goal
+		CHECK(SecondsToReach(station, vector3d(0.0), 2e3, 12.0, goalFar) == doctest::Approx(139.0).epsilon(0.001));
+		CHECK(std::isinf(SecondsToReach(goalFar, vector3d(0.0), 2e3, 12.0, station)));
+		CHECK(std::isinf(SecondsToReach(-station, vector3d(0.0), 2e3, 12.0, goalFar)));
 	}
 	SUBCASE("on course to hit it, or only near it")
 	{

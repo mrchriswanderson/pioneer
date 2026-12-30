@@ -395,6 +395,8 @@ void Game::SlowDownForAutopilot(TimeAccel &accel)
 	double seconds = INFINITY;
 	bool ignoredIsNear = false;
 	const Body *goal = m_player->GetAICommand() ? m_player->GetAICommand()->GetGoal() : nullptr;
+	const vector3d toGoal = goal ? goal->GetPositionRelTo(m_player->GetFrame()) - m_player->GetPosition() : vector3d(0.0);
+	const double thrust = m_player->GetPropulsion()->GetAccelFwd();
 	for (const Body *b : m_space->GetBodies()) {
 		const bool terrain = b->IsType(ObjectType::TERRAINBODY);
 		if (!terrain && !b->IsType(ObjectType::SPACESTATION)) continue;
@@ -407,7 +409,8 @@ void Game::SlowDownForAutopilot(TimeAccel &accel)
 		}
 		const vector3d toBody = b->GetPositionRelTo(m_player->GetFrame()) - m_player->GetPosition();
 		const vector3d vel = m_player->GetVelocity() - b->GetVelocityRelTo(m_player->GetFrame());
-		const double reach = b == goal ? AutopilotArrival::SecondsToGoal(toBody, vel, radius) : AutopilotArrival::SecondsToReach(toBody, vel, radius);
+		const double reach = b == goal ? AutopilotArrival::SecondsToGoal(toBody, vel, radius, thrust) :
+										  AutopilotArrival::SecondsToReach(toBody, vel, radius, thrust, toGoal);
 		if (!m_ignoredBody.empty() && b->GetLabel() == m_ignoredBody) {
 			ignoredIsNear = std::isfinite(reach);
 			continue;
