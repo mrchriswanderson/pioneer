@@ -341,8 +341,8 @@ can think and react in real time, and can take the controls at any moment. What 
 - [ ] **B-241** **Your own ship on the system overview,** the view that lines up the planets (Chris, 2026-12-30: "it would be nice to see your ship"). (Proposed) A small icon beside the body where the ship is, and on a line to the target while it
   travels. r4 is a proposal: [issue 150](https://github.com/mrchriswanderson/pioneer/issues/150), [design](2026-12-29-sensor-parts.md) sec. 5.8
 - [x] **B-242** **Wiki pages for players** (Chris, 2026-12-30: "Great. Please write up"). In this order: Orbit planner, Your first hour, System map, Autopilot and warp, Playing with your AI, Fighting and staying alive, Making money, Buying ships and parts. They describe r3.1. Autopilot and mining change again with r3.2
-- [ ] **B-243** **Bug:** the game can close with an error on the system map, when a hyperspace cloud is selected and its ship comes out. `getObjectData` in `system-view-ui.lua` reads the ship before it checks that there is one. Found by reading
-  the code on 2026-12-30, not seen in use. In the original game too. r4 is a proposal: [issue 154](https://github.com/mrchriswanderson/pioneer/issues/154)
+- [ ] **B-243** **Bug:** the info panel of the system map goes blank until the game is started again, when a hyperspace cloud is selected and its ship comes out. The open menu of a ship or cloud that goes away has the same fault, and by the code
+  that closes the game. In the original game too. The fix is for r3.2 (Chris, 2026-12-30), and was seen to work in hidden games: [issue 154](https://github.com/mrchriswanderson/pioneer/issues/154), [cs54](change-sets/cs54-gone-cloud.md)
 - [ ] **B-246** **The AI copilot takes a picture of the game and looks at it, and shows you things on the screen,** through its MCP tools (Chris, 2026-12-30: "it would be good to help out by being able to take screenshots and/or control
   what's on the screen"). It also helps the back stories and our tests (Chris). **Decided (Chris, 2026-12-30):** pictures come in r4, always allowed, and only of the game window. The system map only with its ships switched off, until it follows the
   sensors. After r4: showing things on the screen, and pictures in the Log Book. (Proposed) Named actions such as "open the system map", never free clicks, and a switch for each. It takes over the screenshots of B-052: [issue 162](https://github.com/mrchriswanderson/pioneer/issues/162), [design](2026-12-30-ai-pictures-and-screen.md)
@@ -727,6 +727,7 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | B-243 is for r3.2 (Chris). Corrected: the info panel goes blank, the game does not close there. |
 | 2026-12-30 | New: B-246, the AI copilot takes a picture of the game and shows things on the screen (Chris). It takes the screenshots over from B-052. Pictures come in r4 (Chris). |
 | 2026-12-30 | New: B-243, the game can close when the ship of a selected hyperspace cloud arrives. Found by reading the code. r4 is a proposal. |
 | 2026-12-30 | New, with no release yet: B-244, the Hypercloud Analyzer as part of the story and of mapping (Chris). r5 is a proposal. |

@@ -39,6 +39,13 @@ metadata:
 - Sec. 5.8 there: your own ship on the system overview. Nothing is built.
 - Sec. 6.5 there: detectors that tell who scans us, and from where. Other ships have them too. Nothing is built.
 
+## 2026-12-30 -- The info panel of the system map survives an empty cloud
+
+**Work item:** B-243
+**Status:** `AWAITING REVIEW`, for r3.2, seen to work in hidden games
+
+- [cs54](change-sets/cs54-gone-cloud.md): a hyperspace cloud does not stay selected on the system map when its ship has come out or the cloud is gone. Before, the info panel went blank until the game was started again. An open menu of a ship or cloud that is gone closes.
+
 ## 2026-12-30 -- r3.1 is published
 
 **Work item:** sec. 4.1.1 of the [backlog](backlog.md)

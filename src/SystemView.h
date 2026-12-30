@@ -212,6 +212,7 @@ private:
 	// FORK: cs38
 	void ShowPlayerShip();
 	const SystemBody *FindBodyNearPlayer(double &distance) const;
+	bool IsBodyGone(const Projectable &p, bool orEmptyCloud) const; // FORK: cs54
 
 	void CalculateShipPositionAtTime(const Ship *s, const Orbit &o, double t, vector3d &pos);
 	void CalculateFramePositionAtTime(FrameId frameId, double t, vector3d &pos);

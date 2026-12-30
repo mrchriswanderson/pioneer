@@ -3,8 +3,8 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/verify-fork.sh
-# Version: 1.29.0
-# Changed: 2026-12-30 06:32:00 AM PST
+# Version: 1.32.0
+# Changed: 2026-12-30 09:42:00 AM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   Is this fork still in order? Run it before every hand-off and during every upstream merge.
@@ -227,6 +227,8 @@ check_guards() {
   g "cs38 the system map has the button and the rings" 4 'FORK: cs38' data/pigui/modules/system-view-ui.lua
   g "cs38 the galaxy map has the button" 1 "^			FindMyShip.button()" data/pigui/views/map-sector-view.lua
   g "cs47 the police forget a target that is gone" 2 "dropGoneTarget() -- FORK: cs47" data/modules/PolicePatrol/PolicePatrol.lua
+  g "cs54 the map forgets a cloud that is gone" 1 'if (IsBodyGone(\*m_map->GetSelectedObject(), true))' src/SystemView.cpp
+  g "cs54 the panel and the menu look first" 2 'FORK: cs54' data/pigui/modules/system-view-ui.lua
   g "cs42 the bar at the top has the button" 1 "if FindMyShip.barButton()" data/pigui/modules/fx-window.lua
   g "cs42 the bar has room for it" 1 "IsDocked() and 7 or 6" data/pigui/modules/fx-window.lua
   g "cs38 the key has a name" 1 '"BIND_MAP_FIND_MY_SHIP"' data/lang/input-core/en.json
@@ -297,4 +299,5 @@ echo "Total: $FAILS FAIL, $WARNS WARN"
 # 2026-12-29 - 1.26.0: Guard for cs47.
 # 2026-12-29 - 1.27.0: Guards for the message boxes of cs05.
 # 2026-12-30 - 1.29.0: Guard for the escape pod's thruster place.
+# 2026-12-30 - 1.32.0: Guards for cs54.
 #-------------------------------------------------------------------------------------/
