@@ -45,6 +45,7 @@ reviews code and design. **What this is not:** our own documents. Those are in `
 
 | Page | Last edit | Wiki's mark | Starts with |
 | --- | --- | --- | --- |
+| [What is new in r3.1](whats-new-in-r3.1.md) | 2026 | our own page | What a player meets in release r3.1 of this fork: an escape pod, a distress call, and more. |
 | [What is new in r3](whats-new-in-r3.md) | 2026 | our own page | What a player meets in release r3 of this fork, with a link to the page about each part. Start here. |
 | [Groups and reputation](groups-and-reputation.md) | 2026 | our own page | What each band of pirates and each faction thinks of the player, what changes it, and what it does. New in r3 of this fork. |
 | [Pirates](pirates.md) | 2026 | our own page | The kinds of pirates in this fork, what each of them wants, and what to do when one comes. Read it before you carry valuable cargo. |
@@ -381,5 +382,6 @@ The wiki sends these names to another page.
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | A page of our own about r3.1. |
 | 2026-12-29 | Eight pages of our own about r3, for players (Chris). They are on the GitHub wiki since r3 was published, the same day. |
 | 2026-12-25 | First copy (Chris: "I want to pull the wiki into Markdown files"). |

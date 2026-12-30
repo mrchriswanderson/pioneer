@@ -38,6 +38,16 @@ metadata:
 - [cs51](change-sets/cs51-mined-rocks.md): five shapes, and a stone of its own for each of the five kinds. Rubbish has a dim gray dot on the radar.
 - The [backlog](backlog.md) has the new release r3.2, realistic mining (Chris), and ideas for dust, collector drones and parts for the cannon.
 
+## 2026-12-30 -- r3.1 is published
+
+**Work item:** sec. 4.1.1 of the [backlog](backlog.md)
+**Status:** `LIVE-VERIFIED` by scripts only
+
+- [r3.1](https://github.com/mrchriswanderson/pioneer/releases/tag/r3.1), from `5ab8af5bb` on `master`: everything below that says "for r3.1".
+- All 15 tests and the copilot's own 12 tests passed on this build. The packed app was started from the download file, at the main menu and in a new game, both in a hidden window.
+- **No real AI has used the new parts,** and it was tested on one Mac. The release page lists what is untested.
+- A new page for players, [What is new in r3.1](../wiki/whats-new-in-r3.1.md). `master` says `r3.2-dev` now.
+
 ## 2026-12-30 -- No warning on the start screen
 
 **Work item:** none, for r3.1
