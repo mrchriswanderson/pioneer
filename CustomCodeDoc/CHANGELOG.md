@@ -20,6 +20,16 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-30 -- The crew: hiring, jobs, and reasons, a draft
+
+**Work item:** B-059, [issue 269](https://github.com/mrchriswanderson/pioneer/issues/269), and B-320 to B-322, [issue 270](https://github.com/mrchriswanderson/pioneer/issues/270), [issue 271](https://github.com/mrchriswanderson/pioneer/issues/271) and [issue 272](https://github.com/mrchriswanderson/pioneer/issues/272)
+**Status:** `COMMITTED`, documents only
+
+- [2026-12-30-crew.md](2026-12-30-crew.md): hiring today and by the AI, a job for each skill, repair times, tuned sensors, five variables with reasons, cabins for crew, and the crew after the escape pod. Nothing is built.
+- [2026-12-30-damage-and-towing.md](2026-12-30-damage-and-towing.md) sec. 4: everyone can repair, along a time line (Chris). The fixed 2 hours are gone.
+- Chris's answers (form Mac-1230-3fd2): hiring by the AI and crew in cabins in r4, tired people work worse in r7 (B-326, [issue 278](https://github.com/mrchriswanderson/pioneer/issues/278)).
+- Two bugs of the original Pioneer, found by reading: B-324, [issue 273](https://github.com/mrchriswanderson/pioneer/issues/273), and B-325, [issue 274](https://github.com/mrchriswanderson/pioneer/issues/274).
+
 ## 2026-12-30 -- Keep your parts when you trade in your ship, a design
 
 **Work item:** B-309 and B-312, [issue 260](https://github.com/mrchriswanderson/pioneer/issues/260)
@@ -35,7 +45,7 @@ metadata:
 **Status:** `COMMITTED`, documents only
 
 - [2026-12-30-trading-network.md](2026-12-30-trading-network.md): what the player and the AI see today, goods, parts, ships and missions at other stations with light delay, networks that differ by faction, old copies by mail ship, trust and lies, and a small first step. Nothing is built.
-- Three questions wait for Chris (form Mac-1230-a81c).
+- Chris's answers (form Mac-1230-a81c): the first step in r4, reading at connected stations, a trading computer with a range, no adapters among humans. New: B-318, the ship computer trades by itself, r7.
 
 ## 2026-12-30 -- The rules of a game, a draft
 
