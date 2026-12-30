@@ -15,6 +15,8 @@ local TollTakers = require 'modules.TollTakers.TollTakers' -- FORK: cs11 -- Cust
 local PirateTypes = require 'modules.PirateTypes.PirateTypes' -- FORK: cs12 -- CustomCodeDoc/change-sets/cs12-pirate-types.md
 local Standing = require 'modules.Standing.Standing' -- FORK: cs15 -- CustomCodeDoc/change-sets/cs15-standing.md
 
+local Chase = require 'modules.Sensors.Chase' -- FORK: cs46 -- CustomCodeDoc/change-sets/cs46-pirate-sensors.md
+
 local pirates = {}
 local planets = {}
 
@@ -77,7 +79,7 @@ end
 local onShipHit = function (ship, attacker)
 	if pirates[ship] and attacker and attacker:isa('Ship') and not PirateTypes.has(ship) then -- FORK: cs12
 		if pirates[ship].status ~= 'ATTACK' then
-			ship:AIKill(attacker)
+			if attacker:IsPlayer() then Chase.attack(ship) else ship:AIKill(attacker) end -- FORK: cs46
 			pirates[ship].status = 'ATTACK'
 		end
 	end
@@ -101,6 +103,7 @@ end
 local onPlayerDocked = function ()
 	for p, s in pairs(pirates) do
 		if s.status == 'ATTACK' then
+			Chase.drop(p) -- FORK: cs46
 			enterOrbit(p, s.planet)
 		end
 		s.status = 'ORBIT'
@@ -113,6 +116,15 @@ local onPlayerUndocked = function (player)
 		if pirateIsInterested(player) then
 			s.status = 'LURK'
 		end
+	end
+end
+
+-- FORK: cs46: it has lost the player, and goes back to lie in wait
+Chase.onGiveUp[#Chase.onGiveUp + 1] = function (ship)
+	local s = pirates[ship]
+	if s and s.status == 'ATTACK' then
+		s.status = 'LURK'
+		enterOrbit(ship, s.planet)
 	end
 end
 
@@ -135,8 +147,8 @@ local onGameStart = function ()
 
 	Timer:CallEvery(60, function ()
 		for p, s in pairs(pirates) do
-			if (s.status == 'LURK' or s.status == 'ORBIT' and Standing.hunts(p)) and p:DistanceTo(Game.player) < 1.5e10 and not PirateTypes.meets(p) and not TollTakers.meets(p) then -- FORK: cs11, FORK: cs12, FORK: cs15
-				p:AIKill(Game.player)
+			if (s.status == 'LURK' or s.status == 'ORBIT' and Standing.hunts(p)) and p:DistanceTo(Game.player) < 1.5e10 and Chase.knows(p) and not PirateTypes.meets(p) and not TollTakers.meets(p) then -- FORK: cs11, FORK: cs12, FORK: cs15
+				Chase.attack(p) -- FORK: cs46
 				s.status = 'ATTACK'
 			end
 		end

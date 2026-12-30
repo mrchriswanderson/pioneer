@@ -588,11 +588,9 @@ double Propulsion::AIFaceDirection(const vector3d &dir, double av)
 }
 
 // returns direction in ship's frame from this ship to target lead position
-vector3d Propulsion::AIGetLeadDir(const Body *target, const vector3d &targaccel, double projspeed)
+// FORK: cs46 -- CustomCodeDoc/change-sets/cs46-pirate-sensors.md
+vector3d Propulsion::AIGetLeadDir(const vector3d &targpos, const vector3d &targvel, const vector3d &targaccel, double projspeed)
 {
-	assert(target);
-	const vector3d targpos = target->GetPositionRelTo(m_dBody);
-	const vector3d targvel = target->GetVelocityRelTo(m_dBody);
 	// todo: should adjust targpos for gunmount offset
 	vector3d leadpos;
 	// avoid a divide-by-zero floating point exception (very nearly zero is ok)

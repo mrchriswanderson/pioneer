@@ -135,7 +135,7 @@ public:
 	void AIMatchAngVelObjSpace(const vector3d &angvel, const vector3d &powerLimit = vector3d(1.0), bool ignoreZeroValues = false);
 	double AIFaceUpdir(const vector3d &updir, double av = 0);
 	double AIFaceDirection(const vector3d &dir, double av = 0);
-	vector3d AIGetLeadDir(const Body *target, const vector3d &targaccel, double projspeed);
+	vector3d AIGetLeadDir(const vector3d &targpos, const vector3d &targvel, const vector3d &targaccel, double projspeed); // FORK: cs46: from a track, not from a body
 
 	void BeginAISequentialThrusters();
 	void EndAISequentialThrusters();

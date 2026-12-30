@@ -8,6 +8,7 @@
 --   The raiders are two to four and come from several sides. They want the whole cargo, and break off when half of them are lost.
 -- What they see comes only from Scan.report, so a device that deceives a scanner deceives them too.
 
+local Chase = require 'modules.Sensors.Chase' -- cs46
 local Comms = require 'Comms'
 local CombatPilots = require 'modules.CombatPilots.CombatPilots'
 local CommodityType = require 'CommodityType'
@@ -112,7 +113,7 @@ end
 
 local function attack(p)
 	p.state = 'attacking'
-	for _, ship in ipairs(alive(p)) do ship:AIKill(Game.player) end
+	for _, ship in ipairs(alive(p)) do Chase.attack(ship, p.type) end
 end
 
 -- ---------------------------------------------------------------------------------------------------------------------
@@ -131,7 +132,7 @@ function act.scavenger(p, t)
 	end
 	if p.state == 'coming' then
 		if d > t.near_m then
-			if not ship:GetCurrentAICommand() then ship:AIFlyTo(Game.player) end
+			if not ship:GetCurrentAICommand() then Chase.follow(ship, p.type) end
 			return
 		end
 		p.state, p.since = 'following', Game.time
@@ -139,9 +140,9 @@ function act.scavenger(p, t)
 		return
 	end
 	if d > LOST_M then return stop('escaped', ship.label .. ' does not follow any more') end
-	if not ship:GetCurrentAICommand() and d > t.near_m / 2 then ship:AIFlyTo(Game.player) end
+	if not ship:GetCurrentAICommand() and d > t.near_m / 2 then Chase.follow(ship, p.type) end
 	local waited = Game.time - p.since
-	if waited < t.look_s or Game.player:GetFlightState() ~= 'FLYING' then return end
+	if waited < t.look_s or Game.player:GetFlightState() ~= 'FLYING' or not Chase.knows(ship) then return end
 	local win = chance(p, ship)
 	if win >= t.strike then
 		attack(p)
@@ -171,7 +172,7 @@ function act.raider(p, t)
 	local first, d = nearest(p)
 	if p.state == 'coming' then
 		if d > t.near_m then
-			if not first:GetCurrentAICommand() then first:AIFlyTo(Game.player) end
+			if not first:GetCurrentAICommand() then Chase.follow(first, p.type) end
 			return
 		end
 		if Game.player:GetFlightState() ~= 'FLYING' then return end
@@ -186,7 +187,7 @@ function act.raider(p, t)
 		return
 	end
 	if d > LOST_M then return stop('escaped', 'the pirates are left behind') end
-	for _, ship in ipairs(alive(p)) do if not ship:GetCurrentAICommand() then ship:AIKill(Game.player) end end -- the ally it fought is gone
+	for _, ship in ipairs(alive(p)) do if not ship:GetCurrentAICommand() then Chase.attack(ship, p.type) end end -- the ally it fought is gone
 	local _, tons = loot()
 	if tons == 0 then
 		Comms.ImportantMessage(p.called and l.PAID or l.NOTHING, first.label)
@@ -226,7 +227,7 @@ function M.send(type, ships)
 	S.met[type] = true
 	for _, ship in ipairs(ships) do
 		CombatPilots.assign(ship, t.skill)
-		ship:AIFlyTo(Game.player)
+		Chase.follow(ship, type)
 	end
 	return true
 end
@@ -291,6 +292,7 @@ end
 function M.turnsOn(ship, by)
 	if ship:hasprop('turned') then return false end
 	ship:setprop('turned', true)
+	Chase.drop(ship)
 	ship:AIKill(by)
 	return true
 end
@@ -310,6 +312,11 @@ end
 function M.helpCame(helpers)
 	local p = S.party
 	if p and p.type == 'raider' and p.state == 'attacking' then M.draw(alive(p), helpers) end
+end
+
+-- cs46: one that has searched long enough. The others of its party knew no more than it did
+Chase.onGiveUp[#Chase.onGiveUp + 1] = function(ship)
+	for _, s in ipairs(S.party and S.party.ships or {}) do if s == ship then return stop('escaped', 'the pirates have lost us and give up') end end
 end
 
 Event.Register('onShipHit', function(ship, by)

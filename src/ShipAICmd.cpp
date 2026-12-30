@@ -25,6 +25,15 @@ static double GetPilotError(const DynamicBody *body, const char *name)
 	return Clamp(body->Properties().Get(name).get_number(0.5), 0.0, 2.0);
 }
 
+// FORK: cs46 -- CustomCodeDoc/change-sets/cs46-pirate-sensors.md
+// Seconds from one look of its radar to the next. Every ship has the plain radar, unless a script says otherwise.
+// Inside gun range the radar follows one target and looks twice as often. Without that, fights between equals do not end.
+static const double GUN_RANGE = 4000.0;
+static double GetRadarTime(const DynamicBody *body, double dist)
+{
+	return Clamp(body->Properties().Get("radar_every").get_number(1.0), 0.0, 10.0) * (dist < GUN_RANGE ? 0.5 : 1.0);
+}
+
 AICommand *AICommand::LoadFromJson(const Json &jsonObj)
 {
 	// Return 0 if supplied object doesn't contain an "ai_command" object.
@@ -455,7 +464,14 @@ bool AICmdKill::TimeStepUpdate()
 
 	if (!m_target || m_target->IsDead()) return true;
 
-	const vector3d targpos = m_target->GetPositionRelTo(m_dBody);
+	// FORK: cs46 -- CustomCodeDoc/change-sets/cs46-pirate-sensors.md
+	// The autopilot flies and aims by what its radar last saw, not by where the target really is
+	const double now = Pi::game->GetTime();
+	if (m_trackFrame != m_target->GetFrame()) m_track.Forget(); // its numbers belong to the old frame
+	m_trackFrame = m_target->GetFrame();
+	m_track.Update(m_target->GetPosition(), m_target->GetVelocity(), now, GetRadarTime(m_dBody, m_target->GetPositionRelTo(m_dBody).Length()));
+	const matrix3x3d toOurs = Frame::GetFrame(m_trackFrame)->GetOrientRelTo(m_dBody->GetFrame());
+	const vector3d targpos = m_target->GetPositionRelTo(m_dBody) + toOurs * (m_track.PosAt(now) - m_target->GetPosition());
 	double dist = targpos.LengthSqr();
 
 	//Autopilot leads to a point VICINITY_MIN in front of target
@@ -471,13 +487,11 @@ bool AICmdKill::TimeStepUpdate()
 
 	dist = sqrt(dist);
 	const matrix3x3d &rot = m_dBody->GetOrient();
-	vector3d targvel = m_target->GetVelocityRelTo(m_dBody);
+	vector3d targvel = m_target->GetVelocityRelTo(m_dBody) + toOurs * (m_track.VelAt(now) - m_target->GetVelocity()); // FORK: cs46
 	vector3d targdir = targpos.NormalizedSafe();
 	vector3d heading = -rot.VectorZ();
-	// Accel will be wrong for a frame on timestep changes, but it doesn't matter
-	vector3d targaccel = (m_target->GetVelocity() - m_lastVel) / Pi::game->GetTimeStep();
-	m_lastVel = m_target->GetVelocity(); // may need next frame
-	vector3d leaddir = m_prop->AIGetLeadDir(m_target, targaccel, stats.speed);
+	const vector3d targaccel = toOurs * m_track.Accel(); // FORK: cs46
+	vector3d leaddir = m_prop->AIGetLeadDir(targpos, targvel, targaccel, stats.speed);
 
 	if (dist >= VICINITY_MIN + 1000.0) { // if really far from target, intercept
 		//		Output("%s started AUTOPILOT\n", m_ship->GetLabel().c_str());

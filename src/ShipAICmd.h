@@ -4,6 +4,7 @@
 #ifndef _SHIPAICMD_H
 #define _SHIPAICMD_H
 
+#include "ship/RadarTrack.h" // FORK: cs46
 #include "GameSaveError.h"
 #include "JsonFwd.h"
 
@@ -213,6 +214,10 @@ private:
 	double m_dodgeEnd = 0.0;
 	double m_fightDist = 500.0;
 	bool m_coast = false;
+
+	// FORK: cs46 -- CustomCodeDoc/change-sets/cs46-pirate-sensors.md
+	RadarTrack m_track; // where the radar last saw the target. Not saved: after loading, it looks at once
+	FrameId m_trackFrame;
 
 	GunManager *m_guns;
 	Ship *m_target;

@@ -159,6 +159,7 @@ end
 
 local function start(f)
 	f.started = Game.time
+	if Plan.radar then for _, list in ipairs { { f.us }, f.them, f.helpers } do for _, s in ipairs(list) do s:setprop('radar_every', Plan.radar) end end end -- cs46
 	if f.case.our_hull then f.us:SetHullPercent(f.case.our_hull) end
 	local reports, seen = {}, {}
 	for i, s in ipairs(f.them) do reports[i], seen[i] = Scan.report(s, 2, {}, nil), {}; s:AIKill(f.us) end
