@@ -1,6 +1,6 @@
 ---
 name: 2026-12-29-sensor-parts
-description: The catalog for r4 and r5 -- the sensors that a ship can buy, the upgrade modules that go into them, a mineral scanner for mining, the raw readings of each sensor and how the ship guesses from them what a thing is, a ping scanner, four levels of cloaking, their ranges, errors, prices and tech levels, what a new ship starts with, and how each of them shows on the radar screen. Read it before any work on B-041, B-042, B-168, B-169, B-170, B-173, B-174, B-176, B-225, B-226 to B-230, B-237, B-238, or on what the radar screen shows.
+description: The catalog for r4 and r5 -- the sensors that a ship can buy, the upgrade modules that go into them, a mineral scanner for mining, the raw readings of each sensor and how the ship guesses from them what a thing is, a ping scanner, four levels of cloaking, their ranges, errors, prices and tech levels, what a new ship starts with, and how each of them shows on the radar screen. Read it before any work on B-041, B-042, B-168, B-169, B-170, B-173, B-174, B-176, B-225, B-226 to B-230, B-237 to B-239, or on what the radar screen shows.
 metadata:
   status: draft -- the main choices are made (Chris, 2026-12-29); the parts and numbers are a proposal, nothing is built
   owner: Chris
@@ -260,6 +260,8 @@ The lengths are read from the collision models of the ships. With an error of 50
 
 ### 5.5 Details of a ship on the system map (B-237)
 
+**The direction for the system map** (Chris, 2026-12-30): "I love the system Map and think it would be a go to place to do things." So what you find there, you should also be able to act on there. This holds for sec. 5.5 and 5.6.
+
 Chris, 2026-12-30: "Can we have the ability to click on the info panel and get more details, like distance speed, mass extra... What meta data does the scanner get?"
 
 **What the game shows today** (read in the code):
@@ -294,6 +296,41 @@ Chris, 2026-12-30: "Can we have the ability to click on the info panel and get m
 - **Without the sensor work** a small version is possible earlier: distance, speed and closing speed of any ship on the map, exact as everything there is today.
 
 **Done when:** a click opens the view for a ship with its beacon on, for a silent one and for one that is out of reach, each with the right lines, and the AI reads the same three.
+
+### 5.6 Rocks and other things on the system map (B-239)
+
+Chris, 2026-12-30: "Can we have an option to show Space Objects (Rocks, other things) like ships with two option like "Object Display Mode" and options: "None", "All Objects", "Large Objects", "Large Objects with Orbits"? As I think only Large Objects would have an Orbit?"
+
+**What the map does today** (read in the code):
+
+- **No loose piece ever reaches the map.** `SystemView::RefreshShips` in `src/SystemView.cpp` takes only ships from the list of bodies. Planets, stations and hyperspace clouds have ways of their own.
+- **The ship display mode** is a list with "Ships Only" and "Ships with Orbits" in the settings of the map, and a button that switches ships on and off. The choice is kept in the game's settings. A second list of this kind can use the same Lua code.
+- **It shows every ship of the system,** however far away, whether a sensor could see it or not. From r4 on it has to follow sec. 5.1.
+
+**Do small things have orbits too?** Yes: everything that flies without engines does, however small. Their lines would only fill the map. So Chris's four options are right as they are:
+
+| Option | Shows |
+| --- | --- |
+| **None** | Nothing, as today |
+| **All Objects** | Every loose thing that we know of |
+| **Large Objects** | Only large ones |
+| **Large Objects with Orbits** | The same, with a line for each |
+
+**The rest is (Proposed):**
+
+- **Large means: too heavy for the hold as it is, or 10 m and more.** 10 m alone would show nothing: the largest rock of r3.2 has 28 t, and that is only about 3 m of stone. So a rock from 6 t up counts as large, and every wreck, station part and comet later.
+- **A line is not always a circle.** A rock that a shot throws up falls back, or leaves for good if it is faster than the asteroid can hold: 12 m/s for a stone of 10 km radius. The line shows which of the two it is, and that is useful for mining.
+- **Only what we know is shown.** Things in reach of our own sensors, or of an array, are solid. Older sightings fade, as in sec. 5.2. Loose rocks are gone after 24 hours anyway, or after a jump.
+- **A click opens the details** of sec. 5.5: kind, size, tons, distance, speed. The buttons: fly there, set as target, and for rocks catch, break or mine.
+- **The AI gets the same list,** with the same filter, through `pioneer_radar`.
+
+**What many objects cost.** Not measured. For each thing the map calculates an orbit and a place in every picture, and a line has 100 points. Things that lie close together become one icon, and for that each one is compared with all icons so far.
+A few dozen rocks are no problem (a guess). For hundreds, the list needs a limit, such as the 200 nearest. It costs something only while the map is open.
+
+**Could a small version come in r3.2?** Yes: the four options need only a small change in `src/SystemView.cpp` and a second list in `data/pigui/modules/system-view-ui.lua`, and rocks have their tons and sizes there (cs52). It would show things up to 100 km away, as the
+radar does. **But it gives little yet:** the only loose things are the rocks that you have just shot off and dropped boxes, and they lie so close to the ship that they become one icon until you zoom in far. So r3.2 should not wait for it. It gets its worth with things to find: rocks that nobody shot loose, lost boxes and wrecks (B-174, r5).
+
+**Done when:** each option shows the right things, a line meets the place where the rock really is a minute later, a rock out of reach is not on the map, and 200 rocks do not make the map jerk.
 
 ## 6. Being seen, and hiding
 
@@ -1027,6 +1064,7 @@ Chris, 2026-12-30: "Have a bunch of different elements and other things and add 
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | New, sec. 5.6: rocks and other things on the system map, with the four options that Chris named. He sees the map as "a go to place to do things". The rest is a proposal. |
 | 2026-12-30 | New, sec. 6.5: scan detectors in three levels, and others have them too (Chris's idea). The levels, prices and reactions are a proposal. |
 | 2026-12-30 | New, sec. 5.5: details of a ship on the system map (Chris asked for it). What it shows and the release are a proposal. |
 | 2026-12-30 | New, sec. 12: sensors give readings, and the ship guesses what a thing is. Also linking the radar to an object, radar programs, records, a library that grows, a list of objects, and elements (Chris's ideas; the details are a proposal). |
