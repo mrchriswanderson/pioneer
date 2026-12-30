@@ -37,7 +37,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-263**. B-260 is free too. B-245, B-247, B-248, B-250 to B-255 and B-232 to B-235 are taken by work that is not merged yet.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-263**. B-260 and B-270 to B-272 are used, so after B-269 comes B-273. B-245, B-247, B-248, B-250 to B-255 and B-232 to B-235 are taken by work that is not merged yet.
   B-181, B-215 and B-221 to B-224 are taken by work that is not merged yet, and B-216 to B-219 are kept for the work on mined rocks. B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -738,16 +738,21 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 - [ ] **B-190** **Bug, from the original Pioneer:** the refinery for precious metals never appears at any station. It needs the condition `airless`, and the game knows only `atmos_airless`
   (`data/economy/industries/high_tech.json:37`). A correction changes the industries of stations, also in saved games. Read in the code, not run (Claude)
 
-**Bugs that the original Pioneer has too** (Chris asked on 2026-12-30 which of its open bugs we have). Both read in the code, not run. **Chris has not chosen a release**
+**Bugs that the original Pioneer has too** (Chris asked on 2026-12-30 which of its open bugs we have). All read in the code, not run. **Chris has not chosen a release**
 
 - [ ] **B-258** **Bug:** from the cockpit, the hull of your own ship does not show its colors and pattern. Only with the cockpit switched on, in the Coronatrix, Natrix and Sinonatrix:
   [issue 178](https://github.com/mrchriswanderson/pioneer/issues/178)
 - [ ] **B-259** **Bug:** in the system editor, copying or editing a number loses its last decimals. The editor is not in our r3.1 download: [issue 179](https://github.com/mrchriswanderson/pioneer/issues/179)
+- [ ] **B-260** **Bug:** side, reverse and lift thrusters burn as much fuel as the main engine, for less push. It does not explain B-251: [issue 185](https://github.com/mrchriswanderson/pioneer/issues/185)
+- [ ] **B-270** **Bug:** at 10,000x time, the autopilot can fly into a station. The work on B-232 repairs most of it, but not for a ship that starts nearly at rest: [issue 186](https://github.com/mrchriswanderson/pioneer/issues/186)
+- [ ] **B-271** **Bug:** turning the ship can fire the lasers, after a mouse button was let go over a window: [issue 187](https://github.com/mrchriswanderson/pioneer/issues/187)
+- [ ] **B-272** **Bug:** buying goods and selling them back at the same station can make endless money, also for the AI copilot: [issue 188](https://github.com/mrchriswanderson/pioneer/issues/188)
 
 ## History
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | New, with no release yet: the bugs B-260, fuel of the side thrusters, B-270, the autopilot and stations at 10,000x, B-271, lasers that fire on a turn, and B-272, endless money. The original Pioneer has all four. |
 | 2026-12-30 | New, with no release yet: B-257 and B-261, two lists of Pioneer that we go through (Chris), and the bug B-262, a saved game that cannot be opened again. |
 | 2026-12-30 | New, with no release yet: the bugs B-258, colors of the ship from the cockpit, and B-259, decimals in the system editor. The original Pioneer has both. |
 | 2026-12-30 | New: B-256, a marker where the autopilot or the AI copilot is heading, with the time until arrival (Chris). The releases wait for Chris. |
