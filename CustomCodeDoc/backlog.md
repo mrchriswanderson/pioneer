@@ -37,7 +37,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-305**. B-293, B-294 and B-300 to B-303 are left out, because work that is not merged yet may use them. B-287 is taken by work that is not merged yet, and so are B-245, B-255, B-232, B-234, B-235, B-283, B-284 and B-295 to B-298.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-310**. B-293, B-294 and B-300 to B-303 are left out, because work that is not merged yet may use them. B-287 is taken by work that is not merged yet, and so are B-245, B-255, B-232, B-234, B-235, B-283, B-284 and B-295 to B-298.
   B-181, B-215 and B-222 to B-224 are taken by work that is not merged yet. B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -358,6 +358,12 @@ can think and react in real time, and can take the controls at any moment. What 
   A mining program with ten modules ran outside the game. Decided by Chris: the whole mining trip is in r4, and a program may sell what it mined and buy fuel up to an agreed sum: [issue 226](https://github.com/mrchriswanderson/pioneer/issues/226), [draft](2026-12-30-program-modules.md)
 - [ ] **B-288** **A program sees what is on board and how the autopilot flies** (Chris, 2026-12-30: "get metadata about the sensor and the capabilities"). `devices` has a data sheet for each part, `autopilot` says how the flight goes, and the check names parts that are missing.
   The example ran outside the game. The flying stays in C++. After r3.2 and cs53: [issue 237](https://github.com/mrchriswanderson/pioneer/issues/237), [design](2026-12-29-ship-computer-and-sensors.md) sec. 5.9. The test plan for r4, playing with programs that the AI writes (Chris), is sec. 9.1 there.
+- [ ] **B-309** **Keep your parts when you trade in your ship** (Chris, 2026-12-30: "we should be able to pull parts off at sale time, and ask for them to be transfered"). You choose which parts the yard moves to the new ship. **Decided (Chris):** the work costs
+  a fee. (Proposed) 10% of the part's price, in the ship market and for the AI, and r4: [issue 260](https://github.com/mrchriswanderson/pioneer/issues/260), [design](change-sets/cs64-keep-parts.md). The mining cannon does not fit a Mola Mola
+- [ ] **B-305** **Bug:** the AI's list of parts that fit now also has parts that are sold out. Seen in r3.2 test 3 on 2026-12-30, as B-306 to B-308. r4 is a proposal for all four: [issue 256](https://github.com/mrchriswanderson/pioneer/issues/256)
+- [ ] **B-306** **Bug:** the AI buys a part by name only, and cannot say which size, such as Default Thrusters in five sizes: [issue 257](https://github.com/mrchriswanderson/pioneer/issues/257)
+- [ ] **B-307** **Bug:** the AI compares ships with our hold too small, because cargo racks are not counted (16 t in place of 32 t): [issue 258](https://github.com/mrchriswanderson/pioneer/issues/258)
+- [ ] **B-308** **Clearer facts about parts and ships for the AI:** the 80% that a station pays back, parts that need no place, the total mass, and missile places by bay: [issue 259](https://github.com/mrchriswanderson/pioneer/issues/259)
 - [ ] **B-202** **A database in the ship computer,** a simple store: every record has a type, a key and a few values, such as ship, place and price, and short lists, such as a position (Chris, 2026-12-29 and 2026-12-30: "something with a type with a key pair", and r4). A program looks things up in real
   time, such as "this ship attacked us before", which a language model cannot do. The AI and the player read and tidy the same records. Storage is limited, and a part to buy. It is lost with the ship unless there is a backup, and an escape pod with a backup port keeps the data (Chris).
   Three questions wait for Chris: [design](2026-12-29-ship-computer-and-sensors.md) sec. 5.6. In r4.1 it also holds every object that was scanned (proposal): [catalog](2026-12-29-sensor-parts.md) sec. 12.7
@@ -829,6 +835,7 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | New: B-309, keep your parts when you trade in your ship, for a fee (Chris). New from the first AI in the shipyard: the bugs B-305 to B-307, and B-308. r4 is a proposal for all. |
 | 2026-12-30 | New: B-304, abandon ship by choice. The escape pod is always an option (Chris). r4 is a proposal. |
 | 2026-12-30 | B-291, the tow, moves to r7: to a station first, then the player as the tow truck, then a club (Chris). New: B-292, a bug: no distress call with a broken hyperdrive. r3.2 or r4 is a proposal. |
 | 2026-12-30 | New: B-299, a station that seems to float on the system map (Chris). The release waits for Chris. |

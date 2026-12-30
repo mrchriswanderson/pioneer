@@ -20,6 +20,14 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-30 -- Keep your parts when you trade in your ship, a design
+
+**Work item:** B-309, [issue 260](https://github.com/mrchriswanderson/pioneer/issues/260)
+**Status:** `COMMITTED`, documents only
+
+- [cs64](change-sets/cs64-keep-parts.md): the yard moves the parts that you choose, for a fee. Checked against the code: the mining cannon does not fit a Mola Mola, and a part cannot be stored in the hold. Nothing is built.
+- Four findings of the first AI in the shipyard are in the backlog: B-305 to B-308.
+
 ## 2026-12-30 -- Engines that fail, and a tow, a draft
 
 **Work item:** B-290, [issue 244](https://github.com/mrchriswanderson/pioneer/issues/244), and B-291, [issue 245](https://github.com/mrchriswanderson/pioneer/issues/245)
