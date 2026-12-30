@@ -34,15 +34,18 @@ The short answers to the rest:
 | Question | Answer |
 | --- | --- |
 | **What is the box?** | A part of the ship with a place of its own. It moves with you to a ship that you buy (sec. 2) |
+| **Is the AI in the ship or in you?** | Perhaps both: the mind in the box, and an implant in you that keeps the bond (sec. 2.1). Not decided |
 | **What does it remember?** | Today a page of notes. Then also what it learned, in a space that is limited and can be made larger (sec. 3) |
 | **Can another model take over?** | Yes. The memory is plain words, and today it already works like that between AI apps (sec. 4) |
 | **Where can a backup go?** | Into a station, or onto a PMU in the escape pod's backup port (sec. 5) |
 | **What is a PMU?** | A small memory that you carry from one computer to another, for programs, ship logs, maps, records and backups (sec. 6) |
 | **What can the box connect to?** | Your ship first. Then stations, drones, your other ships and friends, each with a key that somebody gives (sec. 7) |
 | **Can a stranger's box give our AI orders?** | No. It is read, never obeyed, in the story and in the real program (sec. 9) |
-| **What comes first?** | See the memory, and get it back after a lost ship. By scripts only, proposed for r4.1 (sec. 10) |
+| **What comes first?** | See the memory, and get it back after a lost ship. By scripts only, in r4.1 (Chris, sec. 10) |
 
 ## 2. The box in the game
+
+**The box is your AI copilot** (Chris). It moves with you to another ship and takes no slot (Chris, 2026-12-29). The rest is proposed.
 
 | Question | Proposal |
 | --- | --- |
@@ -59,10 +62,38 @@ The short answers to the rest:
 | **You buy another ship** | Moves over with you, like cargo and crew do today. Nothing is lost. The station does it in the same trade ([cs45](change-sets/cs45-trade-ships.md)) |
 | **You store a ship** (B-183, r6) | You choose: it stays and watches that ship, or it comes along |
 | **You use the escape pod** | The pod leaves in seconds, and the box stays behind. What was backed up goes on living (sec. 5) |
-| **You lose the ship without any backup** | The next ship has an empty box. Your AI starts with what the game itself knows: your money, missions and the Log Book. It can read there what you did together, but what it learned is gone |
+| **You lose the ship without any backup** | The next ship has an empty box. Your AI starts with its start page if there is an implant (sec. 2.1), and with what the game itself knows: your money, missions and the Log Book. It can read there what you did together, but what it learned is gone |
 | **You retire** (B-133) | Your successor inherits it. It is the one on board who knew you |
 
 **The Log Book is yours, not the box's.** It survives every loss today, and stays that way. So nobody ever starts from nothing.
+
+### 2.1 An implant in you?
+
+Chris, 2026-12-29: "AI Box is the AI Copilot. So we need to talk about how it exists. Maybe we can think about an implant in us." **Nothing here is decided.** Three ways:
+
+| | **A. Implant and box** | **B. Only an implant** | **C. Only a box** |
+| --- | --- | --- | --- |
+| **Where the AI lives** | It thinks in the box. A small implant in you is the link, and keeps a little | In your head, all of it | In the ship |
+| **When the ship is lost** | It is still with you: it knows its name, you, and its last notes. What it learned needs a backup | Nothing of it is lost | It is gone. A backup brings it back |
+| **What a backup is worth** | Much: all that it learned, the database, the programs | Only the database and the programs | Everything |
+| **Between ships** | You sit down in any ship, and it is there | The same | Somebody carries a box |
+| **Stolen, copied, tampered with** | The box, yes. The implant, never | Not without hurting you | Yes |
+| **A stranger's box in a wreck** | Works | It would be in a dead person | Works |
+
+**Recommended: A.** It answers how the AI exists, and keeps the backups that Chris wants:
+
+- **The implant holds drawers 1 and 3 (sec. 3.2):** the start page of 2,400 characters, and who it is. **The box holds drawer 2,** what it learned. So the pod of r3.1 already behaves as if there were an implant, because the notes survive there.
+- **How you hear it:** in the story, a voice that only you hear. On the screen it is the copilot window, with text as today. Pirates and stations cannot listen in.
+- **What it changes for a lost ship:** the gap is smaller. The AI still knows the plan and the last talk, but not the people, places and lessons that it learned since the last backup. The line in sec. 4 about leaving Titan is then
+  about those.
+- **Without a box it is small.** In the pod it can talk and comfort you, but it cannot look up what it learned. *"I know you, Captain. I don't know where we have been."*
+- **It has a range.** On your ship and at a station it reaches the box. Far from the box it has only its notes.
+- **It never controls you.** It reads no thoughts, and takes no decision. The button **Let the AI fly** stays, and you can switch the implant off.
+- **Everybody has a choice.** Some captains in this world refuse implants, and some places distrust them. That gives people something to talk about.
+- **When you retire** (B-133), the box goes to your successor with a copy of who the AI is, and the implant does not. The AI remembers you, and has to get to know somebody new.
+
+**For the program almost nothing changes:** the implant is a name for the part of the memory that always survives. An AI in somebody's head is a common idea of science fiction, so we invent our own look and words, and copy no character.
+One search on 2026-12-29 found no list of games to compare with, so this is not checked further.
 
 ## 3. Its memory
 
@@ -134,7 +165,7 @@ to play along. **Only a new chat really forgets.** The player should be told thi
 
 | What | Without a backup | With one |
 | --- | --- | --- |
-| **The AI's memory** (drawers 1 to 3, and the fight log) | An empty box, and the Log Book | As on the day of the copy |
+| **The AI's memory** (drawers 1 to 3, and the fight log) | An empty box, and the Log Book. With an implant, also drawers 1 and 3 | As on the day of the copy |
 | **The database** of ships that you met (B-202) | Gone | As on the day of the copy |
 | **The programs** in the ship computer, with their settings and `memory` | The program is still in the library, as Chris decided (B-145). What was loaded, its settings and its `memory` are gone, so the AI has to load and set it again | Loaded and set, ready to arm |
 
@@ -344,12 +375,15 @@ By today's knowledge it needs only scripts. **Not tried.** Effort: two change se
 
 ## 11. To decide
 
+Questions 1 to 4 were in form Mac-1229-3263. Chris left 3 and 4 blank, so they are open.
+
 | # | Question | Options | Recommended |
 | --- | --- | --- | --- |
-| 1 | **When does the first piece come?** | A. r4.1, with the database. B. r6, with the whole box. C. r4, for the AI's memory alone | A |
-| 2 | **What is the box, when you change ships?** | A. A part without a slot, which moves with you. B. A part in a slot, sold with the ship. C. A thing in the hold | A |
+| 1 | **When does the first piece come?** | A. r4.1, with the database. B. r6, with the whole box. C. r4, for the AI's memory alone | **Decided: A** (Chris) |
+| 2 | **What is the box, when you change ships?** | A. A part without a slot, which moves with you. B. A part in a slot, sold with the ship. C. A thing in the hold | **Decided: A** (Chris) |
 | 3 | **Does the station keep a free copy at each docking?** | A. Yes. B. Only when you ask and pay. C. No, only the pod | A. A beginner then loses a trip, not everything |
 | 4 | **May pirates copy, steal or change the box?** | A. Yes, later, with a warning and a switch. B. Only copy and steal. C. Never | A |
+| 5 | **How does the AI exist?** (sec. 2.1) | A. A box, and an implant that keeps the bond. B. Only an implant. C. Only a box | A |
 
 **Decided by Chris on 2026-12-29:** the smart box with a memory from which it starts up, and which connects to the ship, the computers and other systems. The pod keeps the data if it has a backup port. The database is in the
 ship computer. Programs, ship logs and maps can be carried on a PMU, and a simple one for logs and maps comes
@@ -386,4 +420,5 @@ The setting `PIONEER_CAPTAIN` is in the setup of everybody who has installed the
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | Decided (Chris): the first piece comes in r4.1, and the box moves with you and takes no slot. New: sec. 2.1, an implant (Chris's idea, the three ways are a proposal). |
 | 2026-12-29 | First version (Chris: "we need to create the idea of the AI Agent as a smart box"). Backups, the PMU and the three parts joined on the same evening (Chris). |
