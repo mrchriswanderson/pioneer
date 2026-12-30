@@ -32,6 +32,9 @@ The result does not depend on how fast time runs. It is worst straight outward a
 
 **Now** the fall of the target counts too (`GetTargetFall`, `BrakingAccel`). For a place that does not fall, such as a spot on the ground below, nothing changes.
 
+**Only the part along the way to the target counts,** in the braking and in the steering. A first version also corrected the sideways steering. That led the ship 7,000 km nearer to Jupiter, where the check
+against falling into the planet turned it again and again: a trip from Io took 63% of the fuel in place of 16%. So keep `targfall` along `reldir`.
+
 ## 3. Time slows down by itself (Chris, 2026-12-30)
 
 "We should have it slow down but it will restart the warp to the level it was."
@@ -80,6 +83,18 @@ A ship that brakes evenly needs these seconds of game time:
   | --- | --- |
   | r3.1 | The ship hit Thebe at 3.7 km/s |
   | With cs53 | 1.2 km/s at 196 km from Thebe. Time slowed to 10x and then 1x, and the ship docked, with its hull at 100% |
+
+- **More flights in the game** (2026-12-30), old and new braking from the same start. All ships docked or stopped with their hull at 100%:
+
+  | Flight | Before | With cs53 |
+  | --- | --- | --- |
+  | Amalthea to Thebe past Jupiter, 390,000 km | Overshot: still 5.9 km/s at 1,119 km, then came back | Straight in, 3 hours in 3.0 real minutes |
+  | Io to Thebe, 513,000 km | Overshot by 17,700 km, 16% fuel | Straight in, 11% fuel |
+  | Docking from a low orbit of Thebe, 131 t | Docked, needed 7.2 m/s2 at most | The same |
+  | Down to 2 km above Amalthea, as for mining, 131 t, from its orbit and from Thebe | Not flown | Stopped there at 70 m/s |
+  | Mercury to Earth, 0.59 AU, up to 10,000x, tank kept full | Not flown | Docked, 40 hours in 1.9 real minutes |
+
+  10,000x past a planet near the path has not been flown.
 
 - **The test `autopilot-arrival`** flies a similar trip with another ship. It also checks that the old speed comes back, that the AI hears both, and that the AI can overrule the slowdown for one body.
 

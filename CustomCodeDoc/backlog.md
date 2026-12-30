@@ -37,7 +37,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-247**. B-233 and B-245 are taken by work that is not merged yet.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-256**. B-233, B-245 and B-247 to B-254 are taken by work that is not merged yet.
   B-181, B-215 and B-221 to B-224 are taken by work that is not merged yet, and B-216 to B-219 are kept for the work on mined rocks. B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -669,6 +669,8 @@ above: what you build could count for its track (B-140). A station of your own (
 
 - [ ] **B-234** **The autopilot also speeds time up by itself** on a long way, beyond the speed that was chosen (Proposed). It would use the limits of B-232
 - [ ] **B-235** **A window with options for the autopilot and the time warp** (Chris, 2026-12-30). (Proposed) The time limits, what it slows down for, whether the old speed comes back, and what happens with pirates
+- [ ] **B-255** **The copilot names the flight mode that switched the autopilot off** ([issue 175](https://github.com/mrchriswanderson/pioneer/issues/175)). (Proposed) Now it says only that the autopilot was switched off in the game,
+  and nobody can tell which key or button it was
 
 **Places between the stars** (Chris, 2026-12-29). **No release yet.**
 
@@ -735,6 +737,7 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | New: B-255, the copilot names the flight mode that switched the autopilot off. No release yet. |
 | 2026-12-30 | New: B-232, a bug: the autopilot flew into a moon. B-234 and B-235, more for the autopilot and the time warp, with no release yet (Chris asked for B-235). |
 | 2026-12-30 | B-243 is for r3.2 (Chris). Corrected: the info panel goes blank, the game does not close there. |
 | 2026-12-30 | New: B-246, the AI copilot takes a picture of the game and shows things on the screen (Chris). It takes the screenshots over from B-052. Pictures come in r4 (Chris). |
