@@ -127,6 +127,7 @@ public:
 	AICmdFlyTo(DynamicBody *dBody, Body *target);
 
 	virtual const Body *GetGoal() const { return m_target; } // FORK: cs53
+	void KeepReserve(double share) { m_brakeShare = 1.0 - share; } // FORK: cs53, this share of the braking is not planned with
 	virtual void GetStatusText(char *str);
 	virtual void SaveToJson(Json &jsonObj);
 	AICmdFlyTo(const Json &jsonObj);
@@ -147,6 +148,7 @@ private:
 	vector3d m_reldir; // target direction relative to ship at last frame change
 	FrameId m_frameId; // last frame of ship
 	bool m_suicideRecovery;
+	double m_brakeShare = 1.0; // FORK: cs53. Not saved: only the mining sets it, and it makes a new flight after loading
 };
 
 class AICmdFlyAround : public AICommand {

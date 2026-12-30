@@ -101,7 +101,8 @@ Event.Register('onGameStart', function()
 		end
 		if back == true and now == '10x' then back = 'done'; say('slow again') end
 		if back == 'done' and d < 4e5 and now ~= '10x' and now ~= '1x' then ended = true; say('FAIL %s at %.0f km, %.0f m/s', now, d / 1000, v:length()) end
-		if d < 2e5 then ended = true; say('arrives at %.0f m/s', v:length()); say('done') end
+		if d < 2e5 and away ~= 'near' then away = 'near'; say('arrives at %.0f m/s', v:length()) end
+		if away == 'near' and now == '1x' then ended = true; say('slow at the end, %.0f km', d / 1000); say('done') end
 	end)
 end)
 Event.Register('onPlayerShipLost', function(_, by) say('FAIL the ship is lost, by %s', by and by.label or '?'); say('done') end)
@@ -158,6 +159,12 @@ until_log 'slow again'
 # near the goal the AI cannot overrule it. When time is slow for the moon beside it, it can, but the goal keeps time slow
 ask time '{"acceleration":"100x","ignore_slowdown":"the test asks again"}'
 grep -Eq 'less than 5 minutes away|"ignored":"Thebe"' <<< "$ANSWER" || fail "the AI could overrule the slowdown for the goal"
+# an AI that waits must wake when time goes down to 1x near the goal. Other news can end a wait too, so wait again
+for i in 1 2 3 4 5 6; do
+  ask wait '{"seconds":15}'
+  ! grep -q '"ended_because":"the autopilot slowed time to 1x"' <<< "$ANSWER" || break
+done
+has '"ended_because":"the autopilot slowed time to 1x"'
 until_log done
 grep 'ARRIVALTEST' "$LOG" | sed 's/^.*ARRIVALTEST/ /'
 ! grep -q 'ARRIVALTEST FAIL' "$LOG" || fail "the flight failed"

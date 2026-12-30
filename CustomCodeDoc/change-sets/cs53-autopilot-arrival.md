@@ -47,15 +47,16 @@ The time left is counted in seconds of game time, for a ship that brakes evenly:
 | 10,000x | 10 hours |
 | 1,000x | 1 hour |
 | 100x | 5 minutes |
-| 10x | 30 seconds |
+| 10x | 2 minutes |
 
 - **The goal of the autopilot always counts,** also when the ship flies a little sideways or around a moon. Other bodies count when they are near the ship's path.
 - **A ship that hardly moves counts too.** At 10,000x it gains about 2 km/s in one step of the physics, so beside a station it would be there at once. The time left is therefore the fewest seconds in
-  which the ship can speed up and stop again. Below 30 seconds only the present speed counts, so a slow ship goes on docking at 10x. A body also counts when it is between the ship and its goal, even before the ship flies that way. This is one way to get the crash into station rings
+  which the ship can speed up and stop again. Below 2 minutes only the present speed counts, so a slow ship goes on docking at 10x. A body also counts when it is between the ship and its goal, even before the ship flies that way. This is one way to get the crash into station rings
   at 10,000x that the original project has as issue 6169. That crash was not repeated here.
 - **What it does not do:** the autopilot does not steer around a station that is not its goal. Slow time gives the AI and the player the chance to act, no more. And with Ctrl, or when the AI overrules it
   for that body, nothing slows time for it.
-- **The numbers are in one place,** `SECONDS_FOR` in `src/AutopilotArrival.h`. Chris agreed to these five steps on 2026-12-30, after the first, longer limits kept time at 1x for too long.
+- **The numbers are in one place,** `SECONDS_FOR` in `src/AutopilotArrival.h`. Chris agreed to the steps on 2026-12-30, after the first, longer limits kept time at 1x for too long. After a flight he changed the last one from 30 seconds to 2 minutes,
+  so that the AI and the player have more time to look and act.
 - **The chosen speed comes back** when the way is clear, with a margin of 25%, so that time does not jump up and down.
 - **Another speed that is chosen during the flight** is the one that comes back.
 - **After shots or a missile** time stays at 1x until the player or the AI asks for more (Proposed).

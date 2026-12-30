@@ -1219,7 +1219,7 @@ local function watch()
 end
 
 -- cs53: the autopilot slows time down before it reaches something, and the speed that was asked for comes back afterwards. The AI and the player hear why.
--- The first step down and the way back end the AI's wait. The steps between only ride along with the next answer.
+-- The first step down, the step to 1x and the way back end the AI's wait. The steps between only ride along with the next answer.
 local function tellWarp()
 	local P = Game.player
 	if Game.paused then return end
@@ -1234,7 +1234,7 @@ local function tellWarp()
 		S.warp = { now = now, asked = asked, name = name }
 		if was and was.now == now then return end -- another body, the same speed
 		tell(string.format('The autopilot slowed time from %s to %s: %s is %g km away, about %d s. Time goes back to %s by itself when the way is clear',
-			was and was.now or asked, now, name, km(distance), round(seconds), asked), not was and 'the autopilot slowed time down')
+			was and was.now or asked, now, name, km(distance), round(seconds), asked), (now == '1x' and 'the autopilot slowed time to 1x' or not was and 'the autopilot slowed time down'))
 	elseif was then
 		S.warp = nil
 		-- not when the flight is over, or when somebody has chosen another speed

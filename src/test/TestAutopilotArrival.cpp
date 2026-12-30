@@ -46,8 +46,8 @@ TEST_CASE("Autopilot arrival: time")
 	}
 	SUBCASE("a ship that hardly moves can be there soon, so time must not run at 10000x beside a station")
 	{
-		const vector3d station(60e3, 0, 0);
-		CHECK(SecondsToGoal(station, vector3d(0.5, 0, 0), 0.0, 12.0) == doctest::Approx(141.4).epsilon(0.001));
+		const vector3d station(200e3, 0, 0);
+		CHECK(SecondsToGoal(station, vector3d(0.5, 0, 0), 0.0, 12.0) == doctest::Approx(258.2).epsilon(0.001));
 		CHECK(FastestLevel(SecondsToGoal(station, vector3d(0.0), 0.0, 12.0), 4) == 1);
 		CHECK(SecondsToGoal(goalFar, vector3d(-3000, 0, 0), 0.0, 12.0) > SecondsToGoal(goalFar, vector3d(0.0), 0.0, 12.0));
 		CHECK(SecondsToGoal(thebe, vector3d(6000, 0, 0), 0.0, 12.0) == doctest::Approx(333.3).epsilon(0.001)); // it can only brake
@@ -55,7 +55,7 @@ TEST_CASE("Autopilot arrival: time")
 		CHECK(FastestLevel(SecondsToGoal(vector3d(2e3, 0, 0), vector3d(20, 0, 0), 0.0, 12.0), 0) == 1);
 		CHECK(FastestLevel(SecondsToGoal(vector3d(2e3, 0, 0), vector3d(200, 0, 0), 0.0, 12.0), 1) == 0);
 		// another station between the ship and its goal, and one behind the goal
-		CHECK(SecondsToReach(station, vector3d(0.0), 2e3, 12.0, goalFar) == doctest::Approx(139.0).epsilon(0.001));
+		CHECK(SecondsToReach(station, vector3d(0.0), 2e3, 12.0, goalFar) == doctest::Approx(256.9).epsilon(0.001));
 		CHECK(std::isinf(SecondsToReach(goalFar, vector3d(0.0), 2e3, 12.0, station)));
 		CHECK(std::isinf(SecondsToReach(-station, vector3d(0.0), 2e3, 12.0, goalFar)));
 	}
@@ -76,7 +76,9 @@ TEST_CASE("Autopilot arrival: time")
 		CHECK(FastestLevel(3500, 3) == 2);
 		CHECK(FastestLevel(36100, 4) == 4);
 		CHECK(FastestLevel(35900, 4) == 3);
-		CHECK(FastestLevel(31, 1) == 1);
-		CHECK(FastestLevel(29, 4) == 0);
+		CHECK(FastestLevel(121, 1) == 1);
+		CHECK(FastestLevel(119, 4) == 0);
+		CHECK(FastestLevel(140, 0) == 0);
+		CHECK(FastestLevel(151, 0) == 1);
 	}
 }
