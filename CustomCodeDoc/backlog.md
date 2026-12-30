@@ -37,7 +37,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-319**. B-305 to B-309 and B-312 are taken by work that is not merged yet. B-293, B-294 and B-300 to B-303 are left out, because work that is not merged yet may use them. B-287 is taken by work that is not merged yet, and so are B-245, B-255, B-232, B-234, B-235, B-283, B-284 and B-295 to B-298.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-333**. B-327 to B-329 are left out, because work that is not merged yet may use them. B-293, B-294 and B-300 to B-303 are left out, because work that is not merged yet may use them. B-287 is taken by work that is not merged yet, and so are B-245, B-255, B-232, B-234, B-235, B-283, B-284 and B-295 to B-298.
   B-181, B-215 and B-222 to B-224 are taken by work that is not merged yet. B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -358,6 +358,14 @@ can think and react in real time, and can take the controls at any moment. What 
   A mining program with ten modules ran outside the game. Decided by Chris: the whole mining trip is in r4, and a program may sell what it mined and buy fuel up to an agreed sum: [issue 226](https://github.com/mrchriswanderson/pioneer/issues/226), [draft](2026-12-30-program-modules.md)
 - [ ] **B-288** **A program sees what is on board and how the autopilot flies** (Chris, 2026-12-30: "get metadata about the sensor and the capabilities"). `devices` has a data sheet for each part, `autopilot` says how the flight goes, and the check names parts that are missing.
   The example ran outside the game. The flying stays in C++. After r3.2 and cs53: [issue 237](https://github.com/mrchriswanderson/pioneer/issues/237), [design](2026-12-29-ship-computer-and-sensors.md) sec. 5.9. The test plan for r4, playing with programs that the AI writes (Chris), is sec. 9.1 there.
+- [ ] **B-309** **Keep your parts when you trade in your ship** (Chris, 2026-12-30: "we should be able to pull parts off at sale time, and ask for them to be transfered"). You choose which parts the yard moves to the new ship. **Decided (Chris):** the work costs
+  a fee. (Proposed) 10% of the part's price, in the ship market and for the AI, and r4: [issue 260](https://github.com/mrchriswanderson/pioneer/issues/260), [design](change-sets/cs64-keep-parts.md). The mining cannon does not fit a Mola Mola
+- [ ] **B-312** **Spare parts in the hold,** fitted later at a yard or by the crew (Chris, 2026-12-30: "carry around extras"). **Decided (Chris):** the size of the part decides the space, and there is a tech level for install and repair. (Proposed) Repair one level below
+  the level for selling, fitting three below. Carrying and yards in r4 after B-309, the crew in r5, damaged parts in r7 with B-290. **Decided (Chris, 2026-12-30):** a good engineer may fit a class 1 or 2 hyperdrive in space. The places are looked at again in r8 (B-332): [issue 266](https://github.com/mrchriswanderson/pioneer/issues/266), [design](2026-12-30-spare-parts.md)
+- [ ] **B-305** **Bug:** the AI's list of parts that fit now also has parts that are sold out. Seen in r3.2 test 3 on 2026-12-30, as B-306 to B-308. r4 is a proposal for all four: [issue 256](https://github.com/mrchriswanderson/pioneer/issues/256)
+- [ ] **B-306** **Bug:** the AI buys a part by name only, and cannot say which size, such as Default Thrusters in five sizes: [issue 257](https://github.com/mrchriswanderson/pioneer/issues/257)
+- [ ] **B-307** **Bug:** the AI compares ships with our hold too small, because cargo racks are not counted (16 t in place of 32 t): [issue 258](https://github.com/mrchriswanderson/pioneer/issues/258)
+- [ ] **B-308** **Clearer facts about parts and ships for the AI:** the 80% that a station pays back, parts that need no place, the total mass, and missile places by bay: [issue 259](https://github.com/mrchriswanderson/pioneer/issues/259)
 - [ ] **B-202** **A database in the ship computer,** a simple store: every record has a type, a key and a few values, such as ship, place and price, and short lists, such as a position (Chris, 2026-12-29 and 2026-12-30: "something with a type with a key pair", and r4). A program looks things up in real
   time, such as "this ship attacked us before", which a language model cannot do. The AI and the player read and tidy the same records. Storage is limited, and a part to buy. It is lost with the ship unless there is a backup, and an escape pod with a backup port keeps the data (Chris).
   Three questions wait for Chris: [design](2026-12-29-ship-computer-and-sensors.md) sec. 5.6. In r4.1 it also holds every object that was scanned (proposal): [catalog](2026-12-29-sensor-parts.md) sec. 12.7
@@ -630,6 +638,12 @@ Chris chose r7 for now for all of it. Today no faction knows a friend or an enem
 - [ ] **B-134** **A way to reverse age**, which can be bought. It costs a lot of money, more each time, and nothing else for now (Chris, 2026-12-29)
 - [ ] **B-213** **Choose the parts of your own ship** at a shipyard of that species, among finished combinations. An idea from Claude, **decided for r8 (Chris, 2026-12-29)**: [draft](2026-12-29-species-ships.md) sec. 9
 
+- [ ] **B-332** **Look again at what can be replaced and repaired where, and how** (Chris, 2026-12-30: "Maybe we need to land to do some repairs", and "let us hold that to r8"). Until then the rules of
+  the [spare parts design](2026-12-30-spare-parts.md) sec. 3 hold (B-312), and the hull can be repaired in flight (B-059).
+  **Chris's idea:** it depends on levels. Somebody some levels ahead can do some things. "And also maybe there is luck and it could break the spare also. So they might have 3 spares and the 3rd one they get right."
+  (Proposed) The part has a level, and the skill of the engineer is compared with it. Enough levels ahead is safe, below that there is a chance, and the crew page shows it before the start. A bad result first costs
+  time, then damages the spare, and only at worst breaks it. The person learns from each try. Landing or a yard makes the chance better
+
 ### 4.7 Release r9: sharing the universe
 
 - [ ] **B-049** Several AI captains from different AI apps in one game (Claude)
@@ -741,6 +755,8 @@ above: what you build could count for its track (B-140). A station of your own (
   for a fast ship, and in the way of a scanner. Small moons with so little gravity lose the fast pieces to space. Also: a spot that is mined for long gets poorer. Today a piece disappears after 24 hours, and a spot never runs out
 - [ ] **B-251** **Bug** ([issue 170](https://github.com/mrchriswanderson/pioneer/issues/170)): the autopilot used 1.5% of the fuel in 28 seconds while it went into an orbit. Seen once. The guess: it turns the ship back and forth
 - [ ] **B-329** **A flight recorder for the AI copilot** (Chris, 2026-12-30: "a very detail status pull", and "the last 10 seconds of data"). How the ship moves now, the last 60 seconds, and warnings. For r3.2, waits for review: [issue 289](https://github.com/mrchriswanderson/pioneer/issues/289), [cs74](change-sets/cs74-flight-recorder.md)
+- [ ] **B-330** **A unique ID for every object** (Chris, 2026-12-30), stored in the saved game. `UNKNOWN` for what we do not know, with a UUID behind the scenes. For r4, with the database: [issue 293](https://github.com/mrchriswanderson/pioneer/issues/293), [draft](2026-12-30-ids-for-everything.md)
+- [ ] **B-331** **Programs outside the game read the ship's data** (Chris, 2026-12-30), such as gauges on a second screen. (Proposed) Only reading, off at the start, r5: [issue 292](https://github.com/mrchriswanderson/pioneer/issues/292), [draft](2026-12-30-outside-programs.md)
 - [ ] **B-289** **The AI is a real first officer in a real world** (Chris, 2026-12-30: "for real and that they are inside a real world"). It knows, does and says only what somebody on board could. Saving, loading, pausing, a new game and quitting go behind a setting: Off (Proposed as the start), Ask first,
   On for testing. Going to rest stays. Many texts for the AI change. Release open: [issue 240](https://github.com/mrchriswanderson/pioneer/issues/240), [draft](2026-12-30-first-officer-in-the-world.md)
 - [ ] **B-252** **The AI can save the game without pausing it** ([issue 171](https://github.com/mrchriswanderson/pioneer/issues/171); missed by the AI copilot in a flight, 2026-12-30). (Proposed) A part of B-289
@@ -760,8 +776,8 @@ real. These figures and those of the drone are Claude's estimates from usual den
 
 - [ ] **B-303** **People on board need air, water and food** (Chris, 2026-12-30). **Decided (Chris):** one number, days of life support left, in r5, and a recycler that can break in r7 with the engines (B-290). At 0 days the escape pod leaves by itself with everybody.
   A game starts with *Full*, an option in the game setup (B-310). Needs B-304 by r5. (Proposed) Rations with hibernation (B-131) in r6: [issue 261](https://github.com/mrchriswanderson/pioneer/issues/261)
-- [ ] **B-310** **A page "Rules" in the New Game window** for how hard the game is (Chris, 2026-12-30: "maybe we make this a config option in the game setup?"). **Decided (Chris):** life support starts with *Full*. (Proposed) Also parts that fail (B-290) and system commands
-  for the AI (B-289); it can be changed later in Options; old saved games get everything off. r5 is a proposal: [issue 264](https://github.com/mrchriswanderson/pioneer/issues/264)
+- [ ] **B-310** **A page "Rules" in the New Game window** for how hard the game is (Chris, 2026-12-30: "maybe we make this a config option in the game setup?"). **Decided (Chris):** life support starts with *Full*, and parts that fail (B-290) with *Hits and crashes*. (Proposed) Also system commands
+  for the AI (B-289); it can be changed later in Options; old saved games get everything off. r5 is a working assumption: [issue 264](https://github.com/mrchriswanderson/pioneer/issues/264)
 
 **Tractor beams** (Chris, 2026-12-30). **No release yet.** To talk about first, and there is no design.
 
@@ -858,10 +874,15 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | New in r8: B-332, what can be replaced and repaired where (Chris). B-312: a class 1 or 2 hyperdrive can be fitted in space (Chris). |
+| 2026-12-30 | New: B-330, unique ids, for r4, and B-331, programs outside the game, r5 proposed (Chris). B-329 is on a branch of its own. |
+| 2026-12-30 | B-310: "parts that fail" starts with *Hits and crashes* in a new game (Chris). |
 | 2026-12-30 | Chris's answers about the crew: B-059 and B-322 in r4, and B-326, tiredness, in r7. |
 | 2026-12-30 | B-172: the name of the grandfather's ship in a stray cloud (B-277), as the first story for these clouds (Chris). |
 | 2026-12-30 | New: B-320 to B-323, the crew, and two bugs, B-324 and B-325. Everyone can repair, repairs take time, and an operator tunes sensors (Chris). B-059 says more; r4 is a proposal. |
 | 2026-12-30 | B-311, the trading network, is in r4: at connected stations, and from afar with a trading computer (B-313). New: B-318, the ship computer trades by itself, r7 (Chris). |
+| 2026-12-30 | New: B-312, spare parts in the hold, with a tech level for install and repair (Chris). r4, r5 and r7 are proposals. |
+| 2026-12-30 | New: B-309, keep your parts when you trade in your ship, for a fee (Chris). New from the first AI in the shipyard: the bugs B-305 to B-307, and B-308. r4 is a proposal for all. |
 | 2026-12-30 | New, release open: B-311, B-313 to B-317, a trading network and a trading computer (Chris). r4, r5 and r7 are proposals. |
 | 2026-12-30 | B-303, life support: the number in r5, what breaks in r7, the pod leaves at 0 days, and *Full* at the start (Chris). New: B-310, a page with the rules in the New Game window (Chris). r5 is a proposal. |
 | 2026-12-30 | New: B-304, abandon ship by choice. The escape pod is always an option (Chris). r4 is a proposal. |

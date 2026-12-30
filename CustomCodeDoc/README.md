@@ -48,6 +48,8 @@ the `CustomCode*` folders, `wiki/` and `business-brain/`. **What this is not:** 
 | Read the draft for ships of each species: what the game can do with ship models, rules from the body to the ship, no mixing without a shared history, hybrid parts, and the first three ships. Partly decided | [2026-12-29-species-ships.md](2026-12-29-species-ships.md) |
 | Read the draft for the AI agent as an implant in the captain: its memory, backups of the ship computer, the Portable Memory Unit (PMU), and what it can connect to. Partly decided | [2026-12-29-ai-box-and-backups.md](2026-12-29-ai-box-and-backups.md) |
 | Read the draft for ship computer programs that are made of modules, for the Computer panel, or for a mining program. Decided by Chris | [2026-12-30-program-modules.md](2026-12-30-program-modules.md) |
+| Read the draft for a unique id for every ship, person, part, rock and moon, before you store a record about one. Partly decided by Chris | [2026-12-30-ids-for-everything.md](2026-12-30-ids-for-everything.md) |
+| Read the draft for programs outside the game that read the ship's data | [2026-12-30-outside-programs.md](2026-12-30-outside-programs.md) |
 | Read the draft for an AI that is a real first officer in a real world: the rule for new tools and texts, the setting for saving and loading, and texts that break the role | [2026-12-30-first-officer-in-the-world.md](2026-12-30-first-officer-in-the-world.md) |
 | Read the draft for an AI that takes a picture of the game and shows you things on the screen: fairness, privacy, the Log Book, tests. Partly decided | [2026-12-30-ai-pictures-and-screen.md](2026-12-30-ai-pictures-and-screen.md) |
 | Read the draft for more than one window: a second screen in a browser, a split screen, panels on another monitor. Partly decided | [2026-12-30-more-than-one-window.md](2026-12-30-more-than-one-window.md) |
@@ -57,6 +59,7 @@ the `CustomCode*` folders, `wiki/` and `business-brain/`. **What this is not:** 
 | Read the draft for a trading network: goods, parts, ships and missions at other stations with light delay, networks that differ by faction, and a trading computer. Partly decided | [2026-12-30-trading-network.md](2026-12-30-trading-network.md) |
 | Read the draft for life support: air, water and food for the people on board, one number, what can fail, the ways out. Partly decided | [2026-12-30-life-support.md](2026-12-30-life-support.md) |
 | Read the draft for the rules page of a new game: how hard life support and failing parts are, where the choices are kept, old saved games. Partly decided | [2026-12-30-game-rules.md](2026-12-30-game-rules.md) |
+| Read the draft for spare parts in the hold: the space they take, tech levels for fitting and repairing, and what the crew can do. Partly decided | [2026-12-30-spare-parts.md](2026-12-30-spare-parts.md) |
 | See what the 293 open issues of the original Pioneer mean for our game: problems we share, wishes worth taking, and the ten best. Nothing decided | [2026-12-30-pioneer-open-issues.md](2026-12-30-pioneer-open-issues.md) |
 | Switch on head tracking, or read what a later release could add | [head-tracking.md](head-tracking.md) |
 | Know how the game makes missions and stories today | [how-missions-work.md](how-missions-work.md) |
