@@ -1,6 +1,6 @@
 ---
 name: 2026-12-29-sensor-parts
-description: The catalog for r4 and r5 -- the sensors that a ship can buy, the upgrade modules that go into them, a mineral scanner for mining, the raw readings of each sensor and how the ship guesses from them what a thing is, a ping scanner, four levels of cloaking, their ranges, errors, prices and tech levels, what a new ship starts with, and how each of them shows on the radar screen. Read it before any work on B-041, B-042, B-168, B-169, B-170, B-173, B-174, B-176, B-225, B-226 to B-230, B-237 to B-240, or on what the radar screen shows.
+description: The catalog for r4 and r5 -- the sensors that a ship can buy, the upgrade modules that go into them, a mineral scanner for mining, the raw readings of each sensor and how the ship guesses from them what a thing is, a ping scanner, four levels of cloaking, their ranges, errors, prices and tech levels, what a new ship starts with, and how each of them shows on the radar screen. Read it before any work on B-041, B-042, B-168, B-169, B-170, B-173, B-174, B-176, B-225, B-226 to B-230, B-237 to B-241, or on what the radar screen shows.
 metadata:
   status: draft -- the main choices are made (Chris, 2026-12-29); the parts and numbers are a proposal, nothing is built
   owner: Chris
@@ -260,7 +260,7 @@ The lengths are read from the collision models of the ships. With an error of 50
 
 ### 5.5 Details of a ship on the system map (B-237)
 
-**The direction for the system map** (Chris, 2026-12-30): "I love the system Map and think it would be a go to place to do things." So what you find there, you should also be able to act on there. This holds for sec. 5.5 to 5.7.
+**The direction for the system map** (Chris, 2026-12-30): "I love the system Map and think it would be a go to place to do things." So what you find there, you should also be able to act on there. This holds for sec. 5.5 to 5.8.
 
 Chris, 2026-12-30: "Can we have the ability to click on the info panel and get more details, like distance speed, mass extra... What meta data does the scanner get?"
 
@@ -400,6 +400,27 @@ So in most views you see only icons, and Chris is right: nothing tells a giant f
 - **It needs no sensors,** because planets are on the chart. So it can come before the rest of this section. r4 is the proposal.
 
 **Done when:** the Sun, Jupiter, Earth and the Moon can be told apart by size in the view of the whole system, the change from icon to disk does not jump, and each moon of Jupiter can still be clicked.
+
+### 5.8 Your own ship on the system overview (B-241)
+
+Chris, 2026-12-30: "On system Overview, it would be nice to see your ship." It is the view that lines up the planets and moons, with sizes that fit (the atlas in the code). There is a picture in [issue 150](https://github.com/mrchriswanderson/pioneer/issues/150).
+
+**Today** (read in the code): this view draws only stars, planets, moons and stations. **Find my ship** ([cs38](change-sets/cs38-find-my-ship.md)) centers it on the body where the ship is and draws rings there for 4 seconds, but never the ship. The map with the orbits does show it.
+
+**The change (Proposed, r4):**
+
+| The ship is | The icon stands |
+| --- | --- |
+| **Landed, docked or in orbit** | Beside that body, on the side without moons and stations |
+| **On its way** | On a line between the nearest body and its target, as far along as it has come. Without a target: beside the nearest body |
+| **In a jump** | Nowhere, because it is in no system |
+
+- **It is always there,** not only after the button. The name stands next to it, and pointing at it shows the target.
+- **A click opens the ship info** of sec. 5.5, for our own ship.
+- **Not other ships.** The view is a list and not a true map, and many ships would hide the moons. For those there is the map with the orbits.
+- **The AI has the same already:** `pioneer_status` tells it the place and the target.
+
+**Done when:** the icon is beside the right body when landed, docked and in orbit, it moves along the line during a flight from one planet to another, and it hides no moon.
 
 ## 6. Being seen, and hiding
 
@@ -1133,6 +1154,7 @@ Chris, 2026-12-30: "Have a bunch of different elements and other things and add 
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | New, sec. 5.8: your own ship on the system overview (Chris asked for it). How it looks is a proposal. |
 | 2026-12-30 | Sec. 5.5: guns, shield generators and missiles belong to the ship info, and the layout is decided (Chris). |
 | 2026-12-30 | New, sec. 5.7: large bodies look large on the system map (Chris's idea). The sizes are a proposal. |
 | 2026-12-30 | New, sec. 5.6: rocks and other things on the system map, with the four options that Chris named. For Chris, the map could be "a go to place to do things". The rest is a proposal. |
