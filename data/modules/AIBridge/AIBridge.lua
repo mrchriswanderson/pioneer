@@ -29,6 +29,7 @@ local Mining = require 'modules.AIBridge.Mining' -- cs32
 local Parts = require 'modules.AIBridge.Parts' -- cs40
 local Ships = require 'modules.AIBridge.Ships' -- cs45
 local Sensors = require 'modules.AIBridge.Sensors' -- cs37
+local Crew = require 'modules.AIBridge.Crew' -- cs70
 local LogBook = require 'modules.LogBook.LogBook' -- cs19
 local Stars = require 'modules.AIBridge.Stars' -- cs10
 local Serializer = require 'Serializer'
@@ -850,6 +851,7 @@ local function check(a)
 
 	if (P['autopilot_cap'] or 0) < 1 then stop('the ship has no autopilot') end
 	if not P:HasCorrectCrew() then stop('too few or too many crew members') end
+	if Crew.warning() then warn(Crew.warning()) end -- cs70
 	local _, debt = PlayerState.GetCrimeOutstanding()
 	if debt > 0 then (docked and stop or warn)('an unpaid fine of ' .. money(debt)) end
 	local fuel, hull = string.format('fuel is at %.0f%%', P.fuel), string.format('the hull is at %.0f%%', P:GetHullPercent())
@@ -1826,6 +1828,13 @@ local commands = {
 	end },
 
 	alliance = { args = { action = 'string', group = 'string', deal = 'string' }, run = alliance },
+
+	crew = { args = { action = 'string', person = 'string', wage = 'number', lower_by = 'number', sure = 'boolean' }, run = function(a) -- cs70
+		local before = S.offer
+		local out = Crew.run(a, { array = array, station = dockedStation, ask = ask, mayFly = mayFly, fullAutonomy = fullAutonomy, practice = function() return Practice.active end })
+		if S.offer and S.offer ~= before then S.offer.station = dockedStation() end -- the question goes when the ship leaves
+		return out
+	end },
 
 	distress = { args = { action = 'string', offer = 'number' }, run = distressCall }, -- cs33
 

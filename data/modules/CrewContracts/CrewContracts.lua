@@ -7,6 +7,7 @@ local Serializer = require 'Serializer'
 local Engine = require 'Engine'
 local Game = require 'Game'
 local Character = require 'Character'
+local Comms = require 'Comms' -- FORK: cs70
 local Format = require 'Format'
 local Timer = require 'Timer'
 local utils = require 'utils'
@@ -152,6 +153,111 @@ local checkOffer = function(offer)
 	return math.max(1,offer)
 end
 
+-- FORK: cs70 -- CustomCodeDoc/change-sets/cs70-ai-hires-crew.md
+-- The steps of hiring and dismissing, taken out of the advert's window and out of the crew page (05-crew.lua), so that the AI
+-- copilot follows the same rules as the player's buttons.
+local Hiring = {}
+
+-- Everybody who can be hired at this station, with the wage that they ask
+function Hiring.peopleAt(station)
+	local people = {}
+	local function add(c, least)
+		c.experience = c.engineering + c.piloting + c.navigation + c.sensors
+		c.estimatedWage = utils.round(math.max(least, c.estimatedWage or wageFromScore(c.experience)), 1)
+		table.insert(people, c)
+	end
+
+	-- Non-persistent characters (which are persistent only in the sense that the BB ad is storing them)
+	for _, c in ipairs(nonPersistentCharactersForCrew[station] or {}) do add(c, 0) end
+
+	-- Persistent characters that are available in this station, have some sort of crew experience (however minor),
+	-- and were last seen less than a month ago
+	for c in Character.Find(function (c)
+		return c.lastSavedSystemPath == station.path
+			and c.available
+			and (c.engineering > 16 or c.piloting > 16 or c.navigation > 16 or c.sensors > 16)
+			and Game.time - c.lastSavedTime < 2419200 -- (28 days)
+	end) do
+		-- A slight increase on their previous wage, if they were dismissed with wages owing
+		add(c, c.contract and (c.contract.wage + 5) or 0)
+	end
+	return people
+end
+
+function Hiring.experience(c)
+	return c.experience > 160 and l.VETERAN_TIME_SERVED_CREW_MEMBER or
+		c.experience > 140 and l.TIME_SERVED_CREW_MEMBER or
+		c.experience > 100 and l.MINIMAL_TIME_SERVED_ABOARD_SHIP or
+		c.experience >  60 and l.SOME_EXPERIENCE_IN_CONTROLLED_ENVIRONMENTS or
+		c.experience >  10 and l.SIMULATOR_TRAINING_ONLY or
+		l.NO_EXPERIENCE
+end
+
+-- The player offers more: one point of liking for each $5. Returns the new wage
+function Hiring.raise(c, wage, by)
+	c.playerRelationship = c.playerRelationship + math.floor(by / 5)
+	c.estimatedWage = checkOffer(wage + by) -- They'll now re-evaluate themself
+	return c.estimatedWage
+end
+
+-- The player offers less: 5 or 10. Returns the new wage, or nil when they do not go lower
+function Hiring.lower(c, wage, by)
+	c.playerRelationship = c.playerRelationship - by / 5
+	return c:TestRoll('playerRelationship') and checkOffer(wage - by) or nil
+end
+
+-- A test of ten tries in each skill, in percent
+function Hiring.test(c)
+	local result = {}
+	for name, attribute in pairs { general = 'intelligence', engineering = 'engineering', piloting = 'piloting', navigation = 'navigation', sensors = 'sensors' } do
+		result[name] = 0
+		for _ = 1, 10 do if c:TestRoll(attribute) then result[name] = result[name] + 10 end end
+	end
+	result.overall = math.ceil((2 * result.general + result.engineering + result.piloting + result.navigation + result.sensors) / 6)
+	-- Candidates hate being tested.
+	c.playerRelationship = c.playerRelationship - 1
+	return result
+end
+
+-- Offer of employment. Returns 'hired', 'refused' or 'no_room'
+function Hiring.signOn(station, c, wage)
+	-- Boosting roll by 15, because they want to work
+	if not c:TestRoll('playerRelationship', 15) then return 'refused' end
+	if not Game.player:Enroll(c) then return 'no_room' end
+	c.contract = { wage = wage, payday = Game.time + wage_period, outstanding = 0 }
+	-- Take them off the available list in the ad
+	for k, v in ipairs(nonPersistentCharactersForCrew[station] or {}) do
+		if v == c then table.remove(nonPersistentCharactersForCrew[station], k) break end
+	end
+	return 'hired'
+end
+
+-- Ends the contract of a crew member, who says something about it. Returns whether they have left
+function Hiring.dismiss(c)
+	if not Game.player:Dismiss(c) then return false end
+	c:Save() -- Save to persistent characters list
+	if not c.contract then return true end
+	if c.contract.outstanding > 0 then
+		Comms.Message(lui.IM_TIRED_OF_WORKING_FOR_NOTHING_DONT_YOU_KNOW_WHAT_A_CONTRACT_IS, c.name)
+		c.playerRelationship = c.playerRelationship - 5 -- Hate!
+		if c.contract.outstanding > Hiring.FRAUD then
+			-- there are consequences for defaulting on a big enough payment!
+			PlayerState.AddCrime("CONTRACT_FRAUD", c.contract.outstanding * 1.1)
+		end
+	elseif c:TestRoll('playerRelationship') then
+		Comms.Message(lui.ITS_BEEN_GREAT_WORKING_FOR_YOU_IF_YOU_NEED_ME_AGAIN_ILL_BE_HERE_A_WHILE, c.name)
+	elseif not c:TestRoll('lawfulness') then
+		Comms.Message(lui.YOURE_GOING_TO_REGRET_SACKING_ME, c.name)
+		c.playerRelationship = c.playerRelationship - 1
+	else
+		Comms.Message(lui.GOOD_RIDDANCE_TO_YOU_TOO, c.name)
+		c.playerRelationship = c.playerRelationship - 1
+	end
+	return true
+end
+
+Hiring.FRAUD = 5e2 -- owing more than this is a crime
+
 local crewInThisStation -- Table of available folk available for hire here
 local candidate -- Run-time "static" variable for onChat
 local offer
@@ -170,47 +276,7 @@ local onChat = function (form,ref,option)
 	if option == 0 then
 		-- Not currently candidate; option values indicate crewInThisStation index
 		candidate = nil
-		-- Re-initialise crew list, and build it fresh
-		crewInThisStation = {}
-
-		-- Add any non-persistent characters (which are persistent only in the sense
-		-- that this BB ad is storing them)
-		for k,c in ipairs(nonPersistentCharactersForCrew[station]) do
-			table.insert(crewInThisStation,c)
-			c.experience = c.engineering
-							+c.piloting
-							+c.navigation
-							+c.sensors
-			-- Base wage on experience
-			c.estimatedWage = c.estimatedWage or wageFromScore(c.experience)
-			c.estimatedWage = utils.round(c.estimatedWage, 1)
-		end
-
-		-- Now look for any persistent characters that are available in this station
-		-- and have some sort of crew experience (however minor)
-		-- and were last seen less than a month ago
-		for c in Character.Find(function (c)
-									return true
-										and c.lastSavedSystemPath == station.path
-										and c.available
-										and (
-											c.engineering > 16
-											or c.piloting > 16
-											or c.navigation > 16
-											or c.sensors > 16
-										)
-										and Game.time - c.lastSavedTime < 2419200 -- (28 days)
-								end) do
-			table.insert(crewInThisStation,c)
-			c.experience = c.engineering
-											+c.piloting
-											+c.navigation
-											+c.sensors
-			-- Either base wage on experience, or as a slight increase on their previous wage
-			-- (which should only happen if this candidate was dismissed with wages owing)
-			c.estimatedWage = math.max(c.contract and (c.contract.wage + 5) or 0, c.estimatedWage or wageFromScore(c.experience))
-			c.estimatedWage = utils.round(c.estimatedWage, 1)
-		end
+		crewInThisStation = Hiring.peopleAt(station) -- FORK: cs70
 
 		form:ClearFace()
 		form:Clear()
@@ -230,13 +296,7 @@ local onChat = function (form,ref,option)
 	end
 
 	local showCandidateDetails = function (response)
-		local experience =
-			candidate.experience > 160 and l.VETERAN_TIME_SERVED_CREW_MEMBER or
-			candidate.experience > 140 and l.TIME_SERVED_CREW_MEMBER or
-			candidate.experience > 100 and l.MINIMAL_TIME_SERVED_ABOARD_SHIP or
-			candidate.experience >  60 and l.SOME_EXPERIENCE_IN_CONTROLLED_ENVIRONMENTS or
-			candidate.experience >  10 and l.SIMULATOR_TRAINING_ONLY or
-			l.NO_EXPERIENCE
+		local experience = Hiring.experience(candidate) -- FORK: cs70
 		form:SetFace(candidate)
 		form:Clear()
 		form:SetTitle(candidate.name)
@@ -279,53 +339,34 @@ local onChat = function (form,ref,option)
 			-- Offer of employment
 			form:Clear()
 			form:SetTitle(candidate.name)
-			if candidate:TestRoll('playerRelationship',15) then
-				-- Boosting roll by 15, because they want to work
-				if Game.player:Enroll(candidate) then
-					candidate.contract = {
-						wage = offer,
-						payday = Game.time + wage_period,
-						outstanding = 0
-					}
-					form:SetMessage(l.THANKS_ILL_GET_SETTLED_ON_BOARD_IMMEDIATELY)
-					form:AddOption(l.GO_BACK, 0)
-					for k,v in ipairs(nonPersistentCharactersForCrew[station]) do
-						-- Take them off the available list in the ad
-						if v == candidate then table.remove(nonPersistentCharactersForCrew[station],k) end
-					end
-				else
-					form:SetMessage(l.THERE_DOESNT_SEEM_TO_BE_SPACE_FOR_ME_ON_BOARD)
-					form:AddOption(l.GO_BACK, 0)
-				end
-			else
-				form:SetMessage(l.IM_SORRY_YOUR_OFFER_ISNT_ATTRACTIVE_TO_ME)
-				form:AddOption(l.GO_BACK, 0)
-			end
+			-- FORK: cs70
+			form:SetMessage(({
+				hired = l.THANKS_ILL_GET_SETTLED_ON_BOARD_IMMEDIATELY,
+				no_room = l.THERE_DOESNT_SEEM_TO_BE_SPACE_FOR_ME_ON_BOARD,
+				refused = l.IM_SORRY_YOUR_OFFER_ISNT_ATTRACTIVE_TO_ME,
+			})[Hiring.signOn(station, candidate, offer)])
+			form:AddOption(l.GO_BACK, 0)
 			offer = nil
 			candidate = nil
 		end
 
 		if option == 2 then
 			-- Player suggested to increase the offer with $10
-			candidate.playerRelationship = candidate.playerRelationship + 2
-			offer = checkOffer(offer + 10)
-			candidate.estimatedWage = offer -- They'll now re-evaluate themself
+			offer = Hiring.raise(candidate, offer, 10) -- FORK: cs70
 			showCandidateDetails(l.THATS_EXTREMELY_GENEROUS_OF_YOU)
 		end
 
 		if option == 3 then
 			-- Player suggested an extra $5
-			candidate.playerRelationship = candidate.playerRelationship + 1
-			offer = checkOffer(offer + 5)
-			candidate.estimatedWage = offer -- They'll now re-evaluate themself
+			offer = Hiring.raise(candidate, offer, 5) -- FORK: cs70
 			showCandidateDetails(l.THAT_CERTAINLY_MAKES_THIS_OFFER_LOOK_BETTER)
 		end
 
 		if option == 4 then
 			-- Player suggested $5 less
-			candidate.playerRelationship = candidate.playerRelationship - 1
-			if candidate:TestRoll('playerRelationship') then
-				offer = checkOffer(offer - 5)
+			local lower = Hiring.lower(candidate, offer, 5) -- FORK: cs70
+			if lower then
+				offer = lower
 				showCandidateDetails(l.OK_I_SUPPOSE_THATS_ALL_RIGHT)
 			else
 				showCandidateDetails(l.IM_SORRY_IM_NOT_PREPARED_TO_GO_ANY_LOWER)
@@ -334,9 +375,9 @@ local onChat = function (form,ref,option)
 
 		if option == 5 then
 			-- Player suggested lowering the offer with $10
-			candidate.playerRelationship = candidate.playerRelationship - 2
-			if candidate:TestRoll('playerRelationship') then
-				offer = checkOffer(offer - 10)
+			local lower = Hiring.lower(candidate, offer, 10) -- FORK: cs70
+			if lower then
+				offer = lower
 				showCandidateDetails(l.OK_I_SUPPOSE_THATS_ALL_RIGHT)
 			else
 				showCandidateDetails(l.IM_SORRY_IM_NOT_PREPARED_TO_GO_ANY_LOWER)
@@ -347,25 +388,9 @@ local onChat = function (form,ref,option)
 			-- Player asks candidate to perform a test
 			form:Clear()
 			form:SetTitle(candidate.name)
-			local general,engineering,piloting,navigation,sensors = 0,0,0,0,0
-			for i = 1,10 do
-				if candidate:TestRoll('intelligence') then general = general + 10 end
-				if candidate:TestRoll('engineering') then engineering = engineering + 10 end
-				if candidate:TestRoll('piloting') then piloting = piloting + 10 end
-				if candidate:TestRoll('navigation') then navigation = navigation + 10 end
-				if candidate:TestRoll('sensors') then sensors = sensors + 10 end
-			end
-			-- Candidates hate being tested.
-			candidate.playerRelationship = candidate.playerRelationship - 1
+			local result = Hiring.test(candidate) -- FORK: cs70
 			-- Show results
-			form:SetMessage(l.CREWTESTRESULTSBB:interp{
-				general = general,
-				engineering = engineering,
-				piloting = piloting,
-				navigation = navigation,
-				sensors = sensors,
-				overall = math.ceil((general+general+engineering+piloting+navigation+sensors)/6),
-			})
+			form:SetMessage(l.CREWTESTRESULTSBB:interp(result))
 			form:AddOption(l.GO_BACK, 7)
 		end
 
@@ -499,3 +524,5 @@ local unserialize = function (data)
 end
 
 Serializer:Register('CrewContracts',serialize,unserialize)
+
+return Hiring -- FORK: cs70
