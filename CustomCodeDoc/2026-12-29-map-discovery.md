@@ -286,7 +286,7 @@ This is our old rule: the game decides the facts, and the agent writes the words
 | **Can a script place it?** | Yes, in an orbit or on the ground (`Spawn.SpawnShipOrbit` and `SpawnShipLanded` in `data/modules/MissionUtils/ShipBuilder.lua`) |
 | **Does it stay?** | The game forgets it when you leave the system. So it needs a list, and is put back when you arrive, as with fuel caches (sec. 5) |
 | **How do you find it?** | From the hint, then with the ping scanner (B-169, r5), or a call that still repeats |
-| **How do you get the log?** | You come near and slow down, and the ship computer copies it. Nobody walks on foot, because the game cannot do that |
+| **How do you get the log?** | You come near and slow down, and the ship computer copies it. Nobody walks on foot, because the game cannot do that. **From r5 the log is on a PMU,** a Portable Memory Unit that you find, carry and can trade, and maps go onto it too (Chris, 2026-12-29): [design](2026-12-29-ai-box-and-backups.md) sec. 6.2 |
 
 **Wrecks as a common thing in space have no release yet** (B-174). This needs only one wreck at a known place, so it need not wait for them.
 
@@ -426,6 +426,7 @@ Still open:
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | Sec. 4.4: logs and maps are on a PMU, in r5 (Chris). |
 | 2026-12-29 | New: sec. 4.3, the living map, and sec. 4.4, explorers and the logs of their ships (both wanted by Chris, the designs are proposals). |
 | 2026-12-29 | Decided (Chris): the first finder's name stands beside a discovery. New: sec. 4.2. |
 | 2026-12-29 | Decided (Chris): 50 light years and rumors beyond, the first finds, and the grandfather who sleeps (sec. 5.1 and 8). Fuel caches need a list, because loose objects vanish at a jump. |
