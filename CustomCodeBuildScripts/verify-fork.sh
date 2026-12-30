@@ -3,8 +3,8 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/verify-fork.sh
-# Version: 1.27.0
-# Changed: 2026-12-29 08:33:07 PM PST
+# Version: 1.29.0
+# Changed: 2026-12-29 09:02:44 PM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   Is this fork still in order? Run it before every hand-off and during every upstream merge.
@@ -219,6 +219,12 @@ check_guards() {
   g "cs25 a pilot stops its drift" 1 'Clamp(drift.x \* STOP_DRIFT' src/ShipAICmd.cpp
   g "cs25 a pilot thrusts while it turns" 1 'm_prop->EndAISequentialThrusters();' src/ShipAICmd.cpp
   g "cs24 heat and pressure tell the scripts too" 1 'LuaEvent::Queue("onShipDestroyed", this, planet' src/Ship.cpp
+  g "cs28 its folder is compiled" 1 '^	src/shipcomputer$' CMakeLists.txt
+  g "cs28 the game's scripts can reach the ship computer" 1 'LuaShipComputer::Register(); // FORK: cs28' src/Pi.cpp
+  g "cs28 a program sees only our list of words" 1 'lua_rawseti(l, LUA_REGISTRYINDEX, LUA_RIDX_GLOBALS);' src/shipcomputer/ProgramRoom.cpp
+  g "cs28 the computer works only in combat practice" 1 "if not Practice.active then return 'it works only in combat practice yet' end" data/modules/AIBridge/AIBridge.lua
+  g "cs43 a program is checked before it may fly" 1 "	if not out.passed then" data/modules/ShipComputer/ShipComputer.lua
+  g "cs43 the copilot has the tool" 1 'registerTool("pioneer_computer"' copilot/src/server.ts
   g "cs38 scripts can ask for the ship" 1 '"FindPlayerShip", l_systemview_find_player_ship' src/lua/LuaSystemView.cpp
   g "cs38 the ship is shown after a change of system" 1 'm_findPlayerShip = false;$' src/SystemView.cpp
   g "cs38 markers in SystemView.cpp" 7 'FORK: cs38' src/SystemView.cpp
@@ -295,4 +301,6 @@ echo "Total: $FAILS FAIL, $WARNS WARN"
 # 2026-12-29 - 1.25.0: Guards for cs42.
 # 2026-12-29 - 1.26.0: Guard for cs47.
 # 2026-12-29 - 1.27.0: Guards for the message boxes of cs05.
+# 2026-12-29 - 1.28.0: Guards for cs28.
+# 2026-12-29 - 1.29.0: Guards for cs43.
 #-------------------------------------------------------------------------------------/

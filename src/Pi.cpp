@@ -66,6 +66,7 @@
 #include "lua/Lua.h"
 #include "aibridge/AiBridge.h" // FORK: cs03
 #include "aibridge/LuaAiBridge.h"
+#include "shipcomputer/LuaShipComputer.h" // FORK: cs28
 #include "lua/LuaConsole.h"
 #include "lua/LuaEvent.h"
 #include "lua/LuaTimer.h"
@@ -424,6 +425,7 @@ void Pi::App::OnStartup()
 	// FORK: cs03 -- CustomCodeDoc/change-sets/cs03-ai-bridge.md
 	// The local interface for an AI copilot. EnableAIBridge=0 in config.ini switches it off.
 	LuaAiBridge::Register();
+	LuaShipComputer::Register(); // FORK: cs28 -- CustomCodeDoc/change-sets/cs28-ship-computer.md
 	if (!m_noGui && Pi::config->Int("EnableAIBridge", 1) != 0)
 		AiBridge::Start(FileSystem::JoinPath(FileSystem::GetUserDir(), "ai-bridge"));
 

@@ -12,7 +12,7 @@ metadata:
 **What this is.** Every change we carry in one of upstream's files. Check each upstream merge against it, because a merge
 can undo a change without any error.
 
-**The next number is cs48.** cs13 was not used here. cs28, cs31, cs43, cs44 and cs46 are on branches of their own. Numbers are never used twice.
+**The next number is cs48.** cs13 was not used here. cs31, cs44 and cs46 are on branches of their own. Numbers are never used twice.
 
 | # | Change set | Status | Document | Work item |
 | --- | --- | --- | --- | --- |
@@ -24,6 +24,8 @@ can undo a change without any error.
 | cs06 | The version on the screen | `COMMITTED` | [cs06-version-on-screen.md](cs06-version-on-screen.md) | B-074 |
 | cs07 | Missions with a story, and the agent that writes them | `LIVE-VERIFIED` | [cs07-story-missions.md](cs07-story-missions.md) | B-069 |
 | cs08 | Scanning ships, pilots with different skill, the chance of winning | `COMMITTED` | [cs08-scan-and-pilots.md](cs08-scan-and-pilots.md) | B-072, B-075, B-076 |
+| cs43 | The AI writes programs for the ship computer | `LIVE-VERIFIED` | [cs43-ai-programs.md](cs43-ai-programs.md) | B-181 |
+| cs28 | The ship computer, first piece: a program flies a practice fight | `COMMITTED` | [cs28-ship-computer.md](cs28-ship-computer.md) | B-120 |
 | cs47 | Ships that are gone are taken off the lists of the scripts, and are not saved | `LIVE-VERIFIED` | [cs47-gone-ships.md](cs47-gone-ships.md) | B-203 |
 | cs45 | The AI trades the ship for another one | `LIVE-VERIFIED` | [cs45-trade-ships.md](cs45-trade-ships.md) | B-182 |
 | cs42 | A button on the bar at the top that opens the map with the ship in the middle | `LIVE-VERIFIED` | [cs42-find-my-ship-in-flight.md](cs42-find-my-ship-in-flight.md) | B-171 |
@@ -95,6 +97,8 @@ What an upstream merge could break, per change set.
 - **cs12:** the same line, and the one in `onShipHit` where a hit pirate attacks. Then no scavenger and no raiders come by themselves, or they fight on when they should run.
 - **cs15:** the same line in `data/modules/Pirates.lua` as cs11 and cs12. Then enemies no longer attack on sight. Upstream may also rename `GenericPirate` or the `Make...` functions of
   `ShipBuilder.lua`: then no pirate has a band, and all are strangers, without an error.
+- **cs28:** upstream may take a newer Lua, or change `CMakeLists.txt` and the start in `src/Pi.cpp`. The tests in `src/test/TestProgramRoom.cpp` must pass: they also list every
+  word that a program can reach.
 - **cs29:** upstream may change how a ship dies: `Ship::OnDamage`, `Ship::DoDamage` and `SetShipType`. Our call must stand before `onShipDestroyed` at both places. A new mission script from
   upstream needs a listener for `onPlayerShipLost` when it puts something on board.
 - **cs30:** upstream may change `New`, `Clone`, `Unserialize` or the start of a game in `data/libs/Character.lua`. Then somebody could have no age, and the crew list shows "nil". Upstream may also
@@ -130,6 +134,8 @@ What an upstream merge could break, per change set.
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | cs43. |
+| 2026-12-29 | cs28. |
 | 2026-12-29 | cs47. |
 | 2026-12-29 | cs45. |
 | 2026-12-29 | cs42. |

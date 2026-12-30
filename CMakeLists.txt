@@ -159,6 +159,7 @@ if (REMOTE_LUA_REPL)
 endif (REMOTE_LUA_REPL)
 
 # FORK: cs03 -- src/aibridge: CustomCodeDoc/change-sets/cs03-ai-bridge.md
+# FORK: cs28 -- src/shipcomputer: CustomCodeDoc/change-sets/cs28-ship-computer.md
 list(APPEND SRC_FOLDERS
 	src/
 	src/aibridge
@@ -171,6 +172,7 @@ list(APPEND SRC_FOLDERS
 	src/pigui
 	src/scenegraph
 	src/ship
+	src/shipcomputer
 	src/sound
 	src/terrain
 	src/text

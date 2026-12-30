@@ -21,6 +21,7 @@ local Commodities = require 'Commodities'
 local TollTakers = require 'modules.TollTakers.TollTakers' -- cs11
 local Masks = require 'modules.Masks.Masks' -- cs14
 local PirateTypes = require 'modules.PirateTypes.PirateTypes' -- cs12
+local ShipComputer = require 'modules.ShipComputer.ShipComputer' -- cs28
 local ui = require 'pigui'
 
 local PILOT_THREAT = 20     -- how good the pilots are on average: CombatPilots.lua picks a level, and nobody is told before the end
@@ -155,6 +156,7 @@ local function finish(result)
 		hull_percent = result == 'lost' and 0 or math.floor(P:GetHullPercent()), enemies_destroyed = r.sent - r.left,
 		order = M.orders(), the_pilot_was = r.pilot }
 	M.results[#M.results + 1] = out
+	ShipComputer.fightOver(out) -- cs43
 	print(string.format('[Practice] %s %s after %d s, hull %d%%, destroyed %d of %d, order %s, pilot %s', out.scenario, result, out.seconds, out.hull_percent,
 		out.enemies_destroyed, r.sent, out.order, r.pilot))
 	M.note(string.format('Practice %s: %s after %d s, hull %d%%. The other pilot: %s', result, r.scenario.name, out.seconds, out.hull_percent, r.pilot), true)
@@ -177,6 +179,9 @@ function M.start(id)
 	Game.EndGame()
 	return { started = s.id, note = 'a new practice game loads now. Call pioneer_status after 10 seconds; the enemies come as soon as it runs' }
 end
+
+-- cs28: the ship computer works only while a fight runs
+function M.fighting() return M.active and round ~= nil and not round.charging end
 
 function M.status()
 	if not M.active then return nil end
@@ -208,6 +213,8 @@ function M.update()
 	end
 	finish('escaped')
 end
+
+function M.open() wanted = {} end -- cs28: a test has no mouse
 
 function M.draw()
 	if not M.active then return end
@@ -245,14 +252,15 @@ ui.registerModule('mainMenu', { id = 'ai-practice', draw = function()
 	ui.setNextWindowPos(Vector2(ui.screenWidth * 0.68, ui.screenHeight * 0.74), 'Always')
 	ui.window('ai-practice', { 'NoTitleBar', 'NoResize', 'AlwaysAutoResize', 'NoFocusOnAppearing' }, function()
 		ui.withFont(ui.fonts.pionillium.medlarge, function()
-			if ui.button('Combat practice', Vector2(0, 0)) then wanted = {} end
-			ui.text('Test fights for you and the AI copilot. Nothing is saved.')
+			if ui.button('Combat practice', Vector2(0, 0)) then M.open() end
+			ui.text('Test fights for you, the AI copilot\nand the ship computer. Nothing is saved.')
 			for i = math.max(1, #M.results - 3), #M.results do
 				local r = M.results[i]
 				ui.text(string.format('%s: %s after %d s, hull %d%%', find(r.scenario).name, r.result, r.seconds, r.hull_percent))
 			end
 		end)
 	end)
+	ShipComputer.drawLast()
 end })
 
 return M

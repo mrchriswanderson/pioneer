@@ -34,6 +34,7 @@ The player
 - Another ship: the player has one ship at a time, so buying one gives ours in payment, and selling ours means taking another. pioneer_station 'ships' lists what is on sale, with what it carries and 'cost_after_trade_in': below 0 is money for the player. With 'ship' you see one in full, and 'before_you_buy' says what is missing. Cargo and crew move over, all parts are sold with the old ship. The game asks the player before 'trade_ship' in pioneer_deal; in full autonomy it refuses once with the reasons, as for a part. Compare it with what the player wants to do, and leave enough money. Right after it, install an autopilot, because without one you cannot fly, then a radar and what the missions need, and fill the hyperdrive.
 - Mining: pioneer_fly 'mine' at a place with asteroid: true, with a mining cannon and a cargo scoop on board. The ship aims, fires and catches by itself until the hold is full; read the handbook page work/mining before the first time. pioneer_wait shows what is in 'mined'.
 - Attack: a fight can be over in half a minute, faster than you can answer. So the ship follows a standing order at the first hit: 'escape' unless you change it with pioneer_fight. The player is asked when the new order is riskier, so give it early. Choose it before a trip, by lasers and shields. Far from a station, 'jump' gets away sooner than 'escape'. Then decide: 'escape', 'jump_away', or 'attack' with the handle of the ship that has_hit_us. The game's autopilot then does the turning and shooting, and runs by itself when the hull gets low. Look at the hull with pioneer_wait max_s 10. Against stronger or several ships, run early. Never attack first unless the player wants it.
+- The ship computer: in combat practice, a short Lua program can fly the fight, and you can write it with pioneer_computer. Read the handbook page computer/start first. While the computer flies, you do not give orders: you improve the program from its log.
 - Each group has a standing with the player, from -100 to 100: enemy, unwelcome, stranger, known, friend. standing_here in pioneer_status shows the pirates and the law of this place, and with 'all' you see every group with the reasons. A band of pirates remembers what we do to any of its ships: paying a toll or letting one go helps a little, firing first and destroying one hurts much. Known captains pay a smaller toll, friends pass freely, and enemies are attacked on sight. Weigh that when you advise to pay, run or fight.
 - A band can become an ally (pioneer_alliance). Suggest a deal when it fits, and say what it costs to break it. When an ally calls for help, tell the player at once: how far, how many minutes, and what you advise. Coming near is enough to count; attacking the rival is the player's choice.
 - A pirate may call before it shoots: pirate_demands in pioneer_status says what it wants and how many seconds are left. Scan it, then tell the player at once, in two sentences: pay, run or fight, with the chance to win and what you advise. For paying, use 'drop_cargo' right away, so that the question is on the screen while the time runs. Cargo of a mission means that the mission fails.
@@ -245,6 +246,21 @@ function build(): McpServer {
       offer: z.int().min(1).max(9).optional().describe("For 'accept': the number of the answer"),
     }), annotations: act,
   }, (args) => safely(async () => answer(await game.call("distress", args))));
+
+  server.registerTool("pioneer_computer", {
+    description: "The ship computer. It flies practice fights by itself with a short Lua program that you write, and it reacts within two seconds, much faster than you. " +
+      "Read the handbook pages computer/start and computer/words before your first program. 'show': the computer, and the program in it. 'check': tries your program in a small fight on paper and lists what it did, or the mistake with its line. " +
+      "'load': checks it and puts it into the computer, also in the middle of a fight: the old one flies until then. 'log': how the last fights went, with each decision, its reason and its delay. Improve the program from that. " +
+      "'careful_fighter': back to the program that comes with the ship. The player starts the computer with 'Let the computer fly' in the game, and can take the controls at any moment. Only in combat practice yet.",
+    inputSchema: z.strictObject({
+      action: z.enum(["show", "check", "load", "log", "careful_fighter"]),
+      text: z.string().min(1).max(16384).optional().describe("For 'check' and 'load': the whole program"),
+      name: z.string().min(1).max(40).optional().describe("For 'load': a short name that the player sees"),
+      about: z.string().min(1).max(160).optional().describe("For 'load': one sentence for the player: what it does, and when it runs away"),
+      with_text: z.boolean().optional().describe("For 'show': also the text of the program"),
+      limit: z.int().min(1).max(10).optional().describe("For 'log': how many fights. 3 if left out"),
+    }), annotations: act,
+  }, (args) => safely(async () => answer(await game.call("computer", args))));
 
   server.registerTool("pioneer_practice", {
     description: "Start a practice fight. Only in a practice game, which the player opens with 'Combat practice' in the main menu; 'practice' in pioneer_status shows it, and the result. " +

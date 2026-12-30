@@ -40,6 +40,7 @@ the setting `PIONEER_CAPTAIN` still say "captain" for your AI, so that links and
 | [work/money-and-missions.md](work/money-and-missions.md) | Jobs, reputation, trade | Before choosing a job |
 | [work/law-and-danger.md](work/law-and-danger.md) | Crimes, fines, pirates, fights | Before carrying cargo or shooting |
 | [work/mining.md](work/mining.md) | What the ship needs, which asteroid, what comes out, when to stop | Before the first mining |
+| [computer/](computer/start.md) | How to write a program for the ship computer: [the start](computer/start.md), [all words](computer/words.md), [examples](computer/examples.md) | Before the first program |
 | [work/star-jumps.md](work/star-jumps.md) | Range, fuel stops, arriving, and the jump as an escape | Before the first jump |
 | [world/history.md](world/history.md) | From the first satellite to the year 3226 | For the story |
 | [world/factions-and-places.md](world/factions-and-places.md) | Who rules where, and what the first ports are like | For the story, and on arrival |
@@ -71,4 +72,5 @@ A page here that disagrees with the game is wrong. Correct the page.
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | `computer/` (cs43). |
 | 2026-12-26 | First version (Chris: "a Business Brain Wiki idea for the people who set up the AI"). |
