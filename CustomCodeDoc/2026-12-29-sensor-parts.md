@@ -273,7 +273,7 @@ Chris, 2026-12-30: "Can we have the ability to click on the info panel and get m
 
 - **Distance and speed are in neither.** They are on the flight screen, next to the ship that you have chosen.
 - **It works at any distance,** and the values are exact. Only a mask can make shields and hull false (cs14).
-- **The advanced target scanner shows nothing more** than the simple one. All places in the code only ask whether there is a scanner at all.
+- **The advanced target scanner shows nothing more** than the simple one. All places in the code only ask whether there is a scanner at all. It is logged as [issue 149](https://github.com/mrchriswanderson/pioneer/issues/149).
 
 **The new view (Proposed, r4).** A click on the info panel opens it, and a second click closes it. Each line shows only what our own sensors or the other ship's beacon provide:
 

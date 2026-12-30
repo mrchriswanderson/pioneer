@@ -337,7 +337,7 @@ can think and react in real time, and can take the controls at any moment. What 
 - [ ] **B-239** **Rocks and other things on the system map:** an "Object Display Mode" with None, All Objects, Large Objects, and Large Objects with Orbits (Chris, 2026-12-30). Today the map shows no loose things at all. (Proposed) Only what our sensors
   know, a click opens the details of B-237, and the AI gets the same list. r4 waits for Chris. It is worth most with the things of B-174 (r5): [design](2026-12-29-sensor-parts.md) sec. 5.6
 - [ ] **B-240** **Large bodies look large on the system map** (Chris, 2026-12-30: "bigger for very large object like the planets"). Today every icon has 18 pixels, and the true size hides behind it until you are very near. (Proposed) Icons in
-  gentle steps from star to asteroid, and when you zoom in, the true size takes over. It needs no sensor work. r4 is a proposal: [design](2026-12-29-sensor-parts.md) sec. 5.7
+  gentle steps from star to asteroid, and when you zoom in, the true size takes over. It needs no sensor work. r4 is a proposal: [issue 148](https://github.com/mrchriswanderson/pioneer/issues/148), [design](2026-12-29-sensor-parts.md) sec. 5.7
 - [ ] **B-177** **Bug:** traders never drop cargo when they are attacked, although the game means them to. `data/modules/TradeShips/Events.lua:261` does not tell `Ship:Jettison` how much to drop and how long it lasts, so
   nothing happens. Read in the code, not run. It is a small fix of its own, and the lost cargo of B-174 (r5) needs it
 - [ ] **B-112** **Different types of engines** (Chris asked on 2026-12-28: "Do we want to have different engine type? Let us talk about it and maybe that
