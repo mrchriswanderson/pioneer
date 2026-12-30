@@ -140,10 +140,10 @@ function build(): McpServer {
   }, (args) => safely(async () => answer(await game.call("radar", args))));
 
   server.registerTool("pioneer_station", {
-    description: "Read, never change. 'prices': the goods at the station where the ship is docked. 'board': its bulletin board with the missions; with 'ad' the details of one advert, " +
+    description: "Read, never change. 'prices': the goods at the station where the ship is docked; 'pays_more' is a better buyer that we know for something in the hold. 'price_book': the prices at every station where we have been, also in flight: with 'name' the best buyers and the cheapest sellers of a good, without it the best buyers for our cargo. 'board': its bulletin board with the missions; with 'ad' the details of one advert, " +
       "with the client's answers about danger, time and load. 'missions': the missions that the player has already accepted, also in flight. 'equipment': what the shop sells that fits in a free place; with 'name' also the rest, and what it does; with 'part' what can take the place of that part, and the cost of the swap. 'installed': the parts in the ship, what the station pays for each, and the empty places; also in flight, then without prices. 'ships': the ships on sale, with the cost after ours is given in payment; with 'ship' one of them in full.",
     inputSchema: z.strictObject({
-      show: z.enum(["prices", "board", "missions", "equipment", "installed", "ships"]),
+      show: z.enum(["prices", "price_book", "board", "missions", "equipment", "installed", "ships"]),
       ad: z.string().regex(/^ad:\d+$/).optional().describe("Only for 'board': an advert from the list, such as ad:12"),
       name: z.string().max(60).optional().describe("Only the goods or adverts with this text"),
       part: part.optional().describe("Only for 'equipment': a part of the ship, from 'installed', such as part:3"),

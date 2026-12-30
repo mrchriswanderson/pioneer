@@ -27,6 +27,7 @@ local Memory = require 'modules.AIBridge.Memory' -- cs19
 local Mining = require 'modules.AIBridge.Mining' -- cs32
 local Collect = require 'modules.AIBridge.Collect' -- cs48
 local Parts = require 'modules.AIBridge.Parts' -- cs40
+local PriceBook = require 'modules.AIBridge.PriceBook' -- cs49
 local Ships = require 'modules.AIBridge.Ships' -- cs45
 local Sensors = require 'modules.AIBridge.Sensors' -- cs37
 local LogBook = require 'modules.LogBook.LogBook' -- cs19
@@ -430,6 +431,7 @@ end
 -- The same sums as in the game's own market window
 local function prices(a)
 	local station, out = dockedStation(), array()
+	PriceBook.write(station) -- cs49
 	local hold = Game.player:GetComponent('CargoManager')
 	local fee, want = Economy.TradeFeeSplit * 0.01, a.name and a.name:lower()
 	local found = 0
@@ -445,6 +447,7 @@ local function prices(a)
 					buy = round(price * (1 + math.sign(price) * fee), 2), sell = round(price * (1 - math.sign(price) * fee), 2),
 					compared_to_usual_percent = item.price ~= 0 and round((price - item.price) / math.abs(item.price) * 100) or nil,
 				}
+				if carried > 0 then out[#out].pays_more = PriceBook.better(id, station, out[#out].sell) end -- cs49
 			else
 				out[#out + 1] = { name = label, illegal_here = true, carried = carried > 0 and carried or nil }
 			end
@@ -1781,11 +1784,12 @@ local commands = {
 	station = { args = { show = 'string', ad = 'string', name = 'string', part = 'string', ship = 'string' }, run = function(a)
 		if a.show == 'board' then return board(a) end
 		if a.show == 'prices' then return prices(a) end
+		if a.show == 'price_book' then return PriceBook.read(a, array, placeInfo) end -- cs49
 		if a.show == 'missions' then return missions() end
 		if a.show == 'equipment' then return Parts.shop(dockedStation(), a, array, hasRadar()) end
 		if a.show == 'installed' then return Parts.installed(array) end -- cs40
 		if a.show == 'ships' then return Ships.onSale(dockedStation(), a, array) end -- cs45
-		error("'show' must be board, prices, missions, equipment, installed or ships. Nothing was done.", 0)
+		error("'show' must be board, prices, price_book, missions, equipment, installed or ships. Nothing was done.", 0)
 	end },
 
 	deal = { args = { action = 'string', ad = 'string', name = 'string', amount = 'number', part = 'string', ship = 'string', sure = 'boolean' }, run = propose },

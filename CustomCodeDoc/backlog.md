@@ -304,8 +304,7 @@ can think and react in real time, and can take the controls at any moment. What 
   yes on 2026-12-29). How it works: [design](2026-12-29-ship-computer-and-sensors.md) sec. 5.4
 - [ ] **B-150** **Programs mine too**, because the AI has to work with it (Chris, 2026-12-29). The program chooses the piece and when to stop. The autopilot of r3 aims at the ground and catches.
   A mining program is one of the examples for an AI that begins (Claude). How it works: [design](2026-12-29-ship-computer-and-sensors.md) sec. 5.5
-- [ ] **B-151** **A price book:** the AI writes down every price that it sees at a station, with the place and the date, and uses it to find the best buyer. Today it sees prices only
-  where the ship is docked (Claude's idea, Chris agreed on 2026-12-29)
+- [x] **B-151** **A price book:** the prices of every station visited are written down, with the place and the date, and the first officer finds the best buyer in it (Claude's idea, Chris agreed on 2026-12-29). [cs49](change-sets/cs49-price-book.md)
 - [ ] **B-152** **Orders for ore on the Bulletin Board:** a station asks for an amount by a date, at a fixed price, before you mine (Claude's idea, Chris agreed on 2026-12-29)
 - [ ] **B-030** **Flight plans:** the AI writes a list of steps, the game checks it and flies it alone, with a safe stop when a step fails
 - [ ] **B-041** **Sensors as limits:** delay, range and accuracy decide what a program knows, and better sensors improve them. A sensor also shows how visible the player's own ship is to others (Chris)

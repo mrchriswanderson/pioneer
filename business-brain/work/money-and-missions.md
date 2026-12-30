@@ -68,6 +68,8 @@ Then recommend **one** job, with the reward, the place, the time left and the ri
 - Buy where a good is cheap, sell where it is wanted. Buying and selling each cost a **2% fee**.
 - **Check that it is legal at both ends** ([law-and-danger.md](law-and-danger.md)).
 - Some goods have a price below zero: you pay to get rid of them. Rubbish is an example.
+- **Look in the price book before you sell a load or choose where to go:** `pioneer_station` with `price_book`. It has the prices of every station where the ship has docked, and how old they are. One dollar more
+  a ton is not worth a long trip, and an old price may be wrong.
 - Prices move with time, and news on the Bulletin Board can tell of shortages elsewhere.
 - **A full hold attracts pirates** where the law is weak.
 - Keep money back for fuel and repairs.
