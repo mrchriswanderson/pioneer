@@ -218,7 +218,7 @@ check_guards() {
   g "cs23 markers in ShipAICmd.cpp" 1 'FORK: cs23' src/ShipAICmd.cpp
   g "cs25 a pilot keeps its choice" 1 'evadethrust = m_dodge;' src/ShipAICmd.cpp
   g "cs25 a pilot stops its drift" 1 'Clamp(drift.x \* STOP_DRIFT' src/ShipAICmd.cpp
-  g "cs25 a pilot thrusts while it turns" 1 'm_prop->EndAISequentialThrusters();' src/ShipAICmd.cpp
+  g "cs25 a pilot thrusts while it turns" 1 '^	m_prop->EndAISequentialThrusters();$' src/ShipAICmd.cpp
   g "cs24 heat and pressure tell the scripts too" 1 'LuaEvent::Queue("onShipDestroyed", this, planet' src/Ship.cpp
   g "cs38 scripts can ask for the ship" 1 '"FindPlayerShip", l_systemview_find_player_ship' src/lua/LuaSystemView.cpp
   g "cs38 the ship is shown after a change of system" 1 'm_findPlayerShip = false;$' src/SystemView.cpp
@@ -227,7 +227,9 @@ check_guards() {
   g "cs38 the system map has the button and the rings" 4 'FORK: cs38' data/pigui/modules/system-view-ui.lua
   g "cs38 the galaxy map has the button" 1 "^			FindMyShip.button()" data/pigui/views/map-sector-view.lua
   g "cs53 the autopilot knows that a moon falls too" 1 'BrakingAccel(m_brakeShare \* maxdecel, reldir, shipfall, targfall)' src/ShipAICmd.cpp
-  g "cs53 markers in ShipAICmd.cpp" 6 'FORK: cs53' src/ShipAICmd.cpp
+  g "cs53 the autopilot brakes while it turns" 3 'EndAISequentialThrusters(); // FORK: cs53' src/ShipAICmd.cpp
+  g "cs53 an orbit has a goal" 1 'return m_obstructor; } // FORK: cs53' src/ShipAICmd.h
+  g "cs53 markers in ShipAICmd.cpp" 11 'FORK: cs53' src/ShipAICmd.cpp
   g "cs53 the autopilot slows time down" 1 'SlowDownForAutopilot(newTimeAccel);' src/Game.cpp
   g "cs53 scripts can ask why, and overrule it" 2 '}, // FORK: cs53' src/lua/LuaGame.cpp
   g "cs47 the police forget a target that is gone" 2 "dropGoneTarget() -- FORK: cs47" data/modules/PolicePatrol/PolicePatrol.lua
