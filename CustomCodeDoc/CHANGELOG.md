@@ -29,6 +29,14 @@ metadata:
 - [2026-12-30-spare-parts.md](2026-12-30-spare-parts.md): parts as spares in the hold, fitted at a yard or by the crew, B-312, [issue 266](https://github.com/mrchriswanderson/pioneer/issues/266). Nothing is built.
 - Four findings of the first AI in the shipyard are in the backlog: B-305 to B-308.
 
+## 2026-12-30 -- A trading network and a trading computer, a draft
+
+**Work item:** B-311, B-313 to B-317, [issue 265](https://github.com/mrchriswanderson/pioneer/issues/265)
+**Status:** `COMMITTED`, documents only
+
+- [2026-12-30-trading-network.md](2026-12-30-trading-network.md): what the player and the AI see today, goods, parts, ships and missions at other stations with light delay, networks that differ by faction, old copies by mail ship, trust and lies, and a small first step. Nothing is built.
+- Three questions wait for Chris (form Mac-1230-a81c).
+
 ## 2026-12-30 -- The rules of a game, a draft
 
 **Work item:** B-310, [issue 264](https://github.com/mrchriswanderson/pioneer/issues/264)
