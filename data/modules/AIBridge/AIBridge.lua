@@ -378,6 +378,7 @@ local function status(a)
 		full_autonomy = jobs.asks == 'full' and 'on: the game asks the player about nothing, so decide by yourself' or nil, -- cs36
 		may_take_missions_alone = select(2, jobStep()).alone, -- cs34
 		practice = Practice.status(),
+		ship_computer = Practice.active and { flies_the_ship = ShipComputer.isOn(), program = ShipComputer.program().name } or nil, -- cs43
 		waiting_for_players_yes = S.offer and S.offer.text or nil,
 		last_program = programInfo(S.last),
 	}
@@ -1268,6 +1269,9 @@ end
 local byComputer = false -- cs28: this order comes from the ship computer, which the player has switched on
 
 local function mayFly()
+	if ShipComputer.isOn() and not byComputer then -- cs43
+		error('the ship computer flies. Change its program with pioneer_computer, or ask the player to press \'Take controls\'. Nothing was done.', 0)
+	end
 	if not S.allowed and not byComputer then
 		error("the player has the controls. Ask them to press 'Let the AI fly' in the AI copilot window. Nothing was done.", 0)
 	end
@@ -1389,6 +1393,7 @@ ShipComputer.ship = {
 		local target = findShip(id)
 		local no = needsYes(target)
 		if no then error(no, 0) end
+		if S.program and S.program.action == 'attack' and S.program.target == target then return target.label end -- a new program orders what the old one did
 		attack(target, 0) -- nothing is at stake in practice, so only the program decides when to run
 		return target.label
 	end,
@@ -1402,8 +1407,21 @@ ShipComputer.ship = {
 	ecm = function() return not stationNear() and Game.player:UseECM() end,
 	take = function() stopProgram('the ship computer flies now'); S.allowed = false end, -- one pilot at a time
 	stop = function() stopProgram('the ship computer is off') end,
-	note = function(text) if S then event(text); chatLine('note', text) end end,
+	note = function(text, wake) if S then event(text, wake); chatLine('note', text) end end,
 }
+
+-- cs43: the AI writes a program for the ship computer
+local function computer(a)
+	if a.action == 'show' then return ShipComputer.show(a.with_text) end
+	if a.action == 'log' then return ShipComputer.log(a.limit, array) end
+	if a.action == 'careful_fighter' then return ShipComputer.loadOwn() end
+	if a.action ~= 'check' and a.action ~= 'load' then error("'action' must be show, check, load, log or careful_fighter. Nothing was done.", 0) end
+	if not a.text then error("the program is missing: 'text'. Nothing was done.", 0) end
+	if a.action == 'check' then return ShipComputer.check(a.text, array) end
+	local name, about = (a.name or ''):gsub('%c', ' '):sub(1, 40), (a.about or ''):gsub('%c', ' '):sub(1, 160)
+	if not name:find('%S') or not about:find('%S') then error("a program needs a 'name', and one sentence for the player in 'about'. Nothing was done.", 0) end
+	return ShipComputer.load(name, about, a.text, array)
+end
 
 local RISK = { escape = 0, jump = 0, report = 1, attack = 2 }
 
@@ -1852,6 +1870,8 @@ local commands = {
 	alliance = { args = { action = 'string', group = 'string', deal = 'string' }, run = alliance },
 
 	distress = { args = { action = 'string', offer = 'number' }, run = distressCall }, -- cs33
+
+	computer = { args = { action = 'string', name = 'string', about = 'string', text = 'string', limit = 'number', with_text = 'boolean' }, run = computer }, -- cs43
 
 	practice = { args = { scenario = 'string' }, run = function(a) return Practice.start(a.scenario) end },
 

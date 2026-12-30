@@ -3,7 +3,7 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/verify-fork.sh
-# Version: 1.26.0
+# Version: 1.27.0
 # Changed: 2026-12-29 06:40:00 PM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
@@ -221,6 +221,8 @@ check_guards() {
   g "cs28 the game's scripts can reach the ship computer" 1 'LuaShipComputer::Register(); // FORK: cs28' src/Pi.cpp
   g "cs28 a program sees only our list of words" 1 'lua_rawseti(l, LUA_REGISTRYINDEX, LUA_RIDX_GLOBALS);' src/shipcomputer/ProgramRoom.cpp
   g "cs28 the computer works only in combat practice" 1 "if not Practice.active then return 'it works only in combat practice yet' end" data/modules/AIBridge/AIBridge.lua
+  g "cs43 a program is checked before it may fly" 1 "	if not out.passed then" data/modules/ShipComputer/ShipComputer.lua
+  g "cs43 the copilot has the tool" 1 'registerTool("pioneer_computer"' copilot/src/server.ts
   g "cs38 scripts can ask for the ship" 1 '"FindPlayerShip", l_systemview_find_player_ship' src/lua/LuaSystemView.cpp
   g "cs38 the ship is shown after a change of system" 1 'm_findPlayerShip = false;$' src/SystemView.cpp
   g "cs38 markers in SystemView.cpp" 7 'FORK: cs38' src/SystemView.cpp
@@ -295,4 +297,5 @@ echo "Total: $FAILS FAIL, $WARNS WARN"
 # 2026-12-29 - 1.24.0: Guard for cs41.
 # 2026-12-29 - 1.25.0: Guards for cs42.
 # 2026-12-29 - 1.26.0: Guards for cs28.
+# 2026-12-29 - 1.27.0: Guards for cs43.
 #-------------------------------------------------------------------------------------/

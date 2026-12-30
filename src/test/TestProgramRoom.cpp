@@ -213,11 +213,15 @@ TEST_CASE("Ship computer: Careful fighter fights, runs, and jams missiles")
 	CHECK(fight.orders[0].value == "ship:3"); // the nearest
 	CHECK(room.Look(Ship({ { "attacked", true } }), Tracks(3)).orders.empty()); // it goes on
 
-	const Result run = room.Look(Ship({ { "attacked", true }, { "shields", 28 }, { "missile_near", true } }), Tracks(3));
+	Json worse = Tracks(3); // than we are, at first
+	for (Json &track : worse) track["shields"] = 0;
+	CHECK(room.Look(Ship({ { "attacked", true }, { "shields", 0 }, { "hull", 80 } }), Tracks(3)).orders.empty()); // the hull is still good
+	CHECK(room.Look(Ship({ { "attacked", true }, { "shields", 28 }, { "hull", 65 } }), worse).orders.empty()); // it is not losing
+	const Result run = room.Look(Ship({ { "attacked", true }, { "shields", 28 }, { "hull", 65 }, { "missile_near", true } }), Tracks(3));
 	REQUIRE(run.orders.size() == 2);
 	CHECK(run.orders[0].name == "ecm");
 	CHECK(run.orders[1].name == "escape");
-	CHECK(run.orders[1].why == "shields 28%, below 30%");
+	CHECK(run.orders[1].why == "hull 65%, and the enemy is better off");
 	CHECK(room.Look(Ship({ { "shields", 90 } }), Tracks(3)).orders.empty()); // it goes on running
 
 	for (int ships : { 1, 3, 10 }) {
@@ -227,7 +231,7 @@ TEST_CASE("Ship computer: Careful fighter fights, runs, and jams missiles")
 			for (bool missile : { false, true }) {
 				ProgramRoom fresh(ProgramRoom::Limits{});
 				fresh.Load(CarefulFighter());
-				const Result result = fresh.Look(Ship({ { "attacked", true }, { "shields", shields }, { "missile_near", missile } }), Tracks(ships));
+				const Result result = fresh.Look(Ship({ { "attacked", true }, { "shields", shields }, { "hull", shields }, { "missile_near", missile } }), Tracks(ships));
 				most = std::max(most, result.steps);
 				memory = std::max(memory, result.memory);
 			}
@@ -235,4 +239,72 @@ TEST_CASE("Ship computer: Careful fighter fights, runs, and jams missiles")
 		MESSAGE("Careful fighter, " << ships << " ships: at most " << most << " steps, " << memory << " bytes");
 		CHECK(most < 200);
 	}
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// FORK: cs43 -- CustomCodeDoc/change-sets/cs43-ai-programs.md
+// The manual that the AI reads before it writes a program
+
+namespace {
+	std::string Page(const std::string &name)
+	{
+		std::ifstream file("business-brain/computer/" + name + ".md");
+		std::stringstream text;
+		text << file.rdbuf();
+		return text.str();
+	}
+
+	std::vector<std::string> Programs(const std::string &page)
+	{
+		std::vector<std::string> found;
+		const std::string begin = "```lua\n", end = "```";
+		for (size_t at = page.find(begin); at != std::string::npos; at = page.find(begin, at)) {
+			at += begin.size();
+			const size_t stop = page.find(end, at);
+			found.push_back(page.substr(at, stop - at));
+			at = stop + end.size();
+		}
+		return found;
+	}
+} // namespace
+
+TEST_CASE("Ship computer: every program in the AI's manual works")
+{
+	int count = 0;
+	for (const char *name : { "start", "words", "examples" }) {
+		const std::string page = Page(name);
+		REQUIRE_MESSAGE(!page.empty(), name);
+		for (const std::string &program : Programs(page)) {
+			ProgramRoom room(ProgramRoom::Limits{});
+			CAPTURE(program);
+			REQUIRE(room.Load(program).problem == "");
+			for (int hull : { 100, 60, 20 }) {
+				for (int ships : { 0, 1, 3 }) {
+					const Result result = room.Look(Ship({ { "attacked", ships > 0 }, { "shields", hull / 2 }, { "hull", hull }, { "missile_near", ships == 3 }, { "fuel", 90 }, { "time", 100 - hull } }), Tracks(ships));
+					CHECK(result.problem == "");
+				}
+			}
+			count++;
+		}
+	}
+	CHECK(count >= 4);
+}
+
+TEST_CASE("Ship computer: the AI's manual has every word of a program")
+{
+	const std::string page = Page("words");
+	const std::string list = "local function add(name, t) for k, v in pairs(t) do memory[#memory + 1] = name .. k end end\n"
+							 "add('order.', order) add('port.', port) add('math.', math) add('table.', table)\n"
+							 "function look() local i = ship.time for n = i, i + 3 do if memory[n] then order.tell(memory[n]) end end end";
+	ProgramRoom room(Limits(20000, 1 << 20));
+	REQUIRE(room.Load(list).problem == "");
+	int words = 0;
+	for (int i = 1; i < 200; i += 4) {
+		for (const ProgramRoom::Order &order : room.Look(Ship({ { "time", i } }), Tracks(0)).orders) {
+			CHECK_MESSAGE(page.find(order.value) != std::string::npos, order.value);
+			words++;
+		}
+	}
+	CHECK(words >= 19);
+	for (const char *word : { "ipairs", "pairs", "type", "tostring", "tonumber" }) CHECK_MESSAGE(page.find("`" + std::string(word) + "`") != std::string::npos, word);
 }

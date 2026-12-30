@@ -36,7 +36,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-181**.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-182**.
   B-122 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -291,6 +291,8 @@ can think and react in real time, and can take the controls at any moment. What 
 
 - [ ] **B-120** **The first piece to play:** a practice fight flown by the first ship computer, with the program **Careful fighter** and a window that shows why it acts and how late
   ([cs28](change-sets/cs28-ship-computer.md)). No shop, no programs by an AI and no saving yet. For Chris to judge: does the reaction feel right?
+- [ ] **B-181** **The AI writes a program for a practice fight,** the game checks it, and it takes over, also in the middle of the fight ([cs43](change-sets/cs43-ai-programs.md)). The first part of B-040.
+  Left for later: the library (B-145), saving, and flying outside practice
 - [ ] **B-043** **A computer in the ship**, with a CPU, a memory and ports. How fast the ship reacts depends on a chain: sensor, port, CPU, port. Better parts can
   be bought. A program that is too large does not load. Every new game starts with a slow one, with one short program (Chris, 2026-12-29)
 - [ ] **B-040** **Combat programs to load:** the AI or the player writes them in Lua, shut in a room of their own. In r4 they decide, such as attack, run, jam
@@ -618,6 +620,7 @@ Claude's proposal: the first after r4, the other two with the tracks and station
 | 2026-12-29 | Ticked: the first part of B-130, tracking age (cs30). Seen by Claude in test copies. |
 | 2026-12-29 | r3.1 is a small release after r3: the escape pod (B-121) and the first part of B-130, tracking age. B-130 goes to r5 and B-131 to r8. B-132 is confirmed. New: old age (B-133) and reversing it (B-134) (Chris). |
 | 2026-12-29 | New, no release yet: people have an age (B-130), hibernation for long trips (B-131), and technology that changes over the years (B-132) (Chris). |
+| 2026-12-29 | B-181, the AI writes programs for the ship computer. |
 | 2026-12-29 | B-120, the first piece of the ship computer. |
 | 2026-12-29 | B-040 to B-043: sockets inside the computer, places for sensors, real light, equal limits for pirates, and program changes in a fight (Chris). |
 | 2026-12-29 | B-040 and B-043: Lua, a chain of parts, decisions first, and a slow first computer (Chris). One joined design for r4. |

@@ -156,6 +156,7 @@ local function finish(result)
 		hull_percent = result == 'lost' and 0 or math.floor(P:GetHullPercent()), enemies_destroyed = r.sent - r.left,
 		order = M.orders(), the_pilot_was = r.pilot }
 	M.results[#M.results + 1] = out
+	ShipComputer.fightOver(out) -- cs43
 	print(string.format('[Practice] %s %s after %d s, hull %d%%, destroyed %d of %d, order %s, pilot %s', out.scenario, result, out.seconds, out.hull_percent,
 		out.enemies_destroyed, r.sent, out.order, r.pilot))
 	M.note(string.format('Practice %s: %s after %d s, hull %d%%. The other pilot: %s', result, r.scenario.name, out.seconds, out.hull_percent, r.pilot), true)

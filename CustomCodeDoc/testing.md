@@ -18,7 +18,7 @@ run does not say that the game looks right.
 CustomCodeBuildScripts/test-mac.sh
 ```
 
-Expected at the end: `Total: 0 FAIL, 15 PASS`. The tests take about two minutes; the first build takes a few minutes. For one test,
+Expected at the end: `Total: 0 FAIL, 16 PASS`. The tests take about two minutes; the first build takes a few minutes. For one test,
 name it: `CustomCodeBuildScripts/test-mac.sh --no-build renderer`.
 
 | Test | Checks | Limit |
@@ -30,6 +30,7 @@ name it: `CustomCodeBuildScripts/test-mac.sh --no-build renderer`.
 | `quit-in-jump` | The game quits in the middle of a jump to another star, without an error | 90 s |
 | `autosave` | The game saves at docking, on the way and at the end when nobody chose, and saves nothing when autosave is off | 90 s |
 | `ship-computer` | The ship computer starts a fight in combat practice by itself, and not later than its parts allow | 120 s |
+| `ai-program` | The AI's programs for the ship computer: one with a mistake changes nothing, a good one takes over in the middle of a practice fight, and the log tells what both did | 120 s |
 | `escape-pod` | A lost ship ends in the escape pod and at a station: in a fight, in a crash, without a station, from old saves. Combat practice has no pod | 300 s |
 | `distress-call` | A ship without fuel gets help and pays: from a station, without a station, with too little money, after loading. A pirate may come. The call ends when the ship is lost. Not in combat practice | 300 s |
 | `age` | Everybody has an age, also from a saved game without ages, and keeps it. The screens, the hiring advert and the AI show it. A trip through hyperspace counts | 150 s |
@@ -71,6 +72,7 @@ Tried on 2026-12-25 with stand-ins:
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | `ai-program`. |
 | 2026-12-29 | `ship-computer`. |
 | 2026-12-29 | `distress-call`. |
 | 2026-12-29 | `escape-pod`. |

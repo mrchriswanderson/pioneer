@@ -20,6 +20,14 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-29 -- The AI writes programs for the ship computer
+
+**Work item:** B-181
+**Status:** `LIVE-VERIFIED` in hidden games, for r4. Not yet tried with a real AI
+
+- [cs43](change-sets/cs43-ai-programs.md): in combat practice, the AI writes a short program, the game checks it, and it takes over, also in the middle of a fight. The tool is `pioneer_computer`, and the handbook has three pages about it.
+- **Careful fighter** runs only when it is losing, and no longer at 30% shields. In test fights it loses fewer ships and wins more often.
+
 ## 2026-12-29 -- The ship computer, first piece
 
 **Work item:** B-120

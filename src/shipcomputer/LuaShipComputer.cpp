@@ -102,6 +102,33 @@ static int l_load(lua_State *l)
 	return PushResult(l, result);
 }
 
+// load, looks = ShipComputer.Check(text, steps, memory, { { ship = ..., tracks = ... }, ... }) -- cs43
+// Tries a program in a room of its own, on these readings, one after the other. The program that flies does not notice.
+// After a problem while loading there are no looks
+static int l_check(lua_State *l)
+{
+	size_t length;
+	const char *text = luaL_checklstring(l, 1, &length);
+	ProgramRoom::Limits limits;
+	limits.steps = luaL_checkinteger(l, 2);
+	limits.memory = size_t(luaL_checkinteger(l, 3));
+	luaL_checktype(l, 4, LUA_TTABLE);
+	ProgramRoom room(limits);
+	const ProgramRoom::Result result = room.Load(std::string(text, length));
+	PushResult(l, result);
+	lua_newtable(l);
+	const int looks = lua_gettop(l), count = result.problem.empty() ? int(lua_rawlen(l, 4)) : 0;
+	for (int i = 1; i <= count; i++) {
+		lua_rawgeti(l, 4, i);
+		lua_getfield(l, -1, "ship");
+		lua_getfield(l, -2, "tracks");
+		PushResult(l, room.Look(ToJson(l, -2), ToJson(l, -1)));
+		lua_rawseti(l, looks, i);
+		lua_settop(l, looks);
+	}
+	return 2;
+}
+
 // result = ShipComputer.Look(ship, tracks) -- one call of the program, or nil when none is loaded
 static int l_look(lua_State *l)
 {
@@ -126,6 +153,7 @@ void LuaShipComputer::Register()
 	static const luaL_Reg l_methods[] = {
 		{ "Read", l_read },
 		{ "Load", l_load },
+		{ "Check", l_check },
 		{ "Look", l_look },
 		{ "Unload", l_unload },
 		{ 0, 0 }
