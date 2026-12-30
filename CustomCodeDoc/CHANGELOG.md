@@ -28,6 +28,13 @@ metadata:
 - A button with a brain at the bottom of every screen hides and shows the window of the AI copilot. The window comes back as it was, folded or not, and the choice is kept.
 - (Proposed) A mark on the button when the AI asks or has written something, or a pirate wants cargo, and the window cannot be seen. See [cs55](change-sets/cs55-ai-button.md).
 
+## 2026-12-30 -- The AI sees the screen, a draft
+
+**Work item:** B-246, [issue 162](https://github.com/mrchriswanderson/pioneer/issues/162)
+**Status:** `COMMITTED`, documents only
+
+- [2026-12-30-ai-pictures-and-screen.md](2026-12-30-ai-pictures-and-screen.md): the copilot takes a picture of the game on request, and later shows things on the screen and keeps pictures in the Log Book. Nothing is built.
+
 ## 2026-12-30 -- Warp by program, more on the system map, and scan detectors, for r4
 
 **Work item:** B-236 to B-241
