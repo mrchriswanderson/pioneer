@@ -20,6 +20,13 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-29 -- Outlines for the ships of the slow stone's people
+
+**Work item:** B-209, for r5
+**Status:** `AWAITING REVIEW`, pictures only
+
+- [2026-12-29-species-ships.md](2026-12-29-species-ships.md) sec. 7.1: four directions with three ships each. `CustomCodeBuildScripts/ship-outlines/` draws them. No model yet, and nothing in the game changes.
+
 ## 2026-12-29 -- Chris's choices for ships of each species
 
 **Work item:** B-209 to B-214
