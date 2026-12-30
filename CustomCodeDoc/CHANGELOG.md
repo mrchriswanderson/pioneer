@@ -20,6 +20,14 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-29 -- A draft for the species file: the body first
+
+**Work item:** B-159
+**Status:** `COMMITTED`, documents only
+
+- [2026-12-29-species-file.md](2026-12-29-species-file.md): one file for each pattern of creature or plant, the rule that decides which planet it can live on, life codes and families, and what a pilot notices in r5. Chris chose the body first,
+  and the rest is a proposal. The rule was tried on the 199 rocky worlds that are described by hand, with a script outside the game.
+
 ## 2026-12-29 -- A draft for the AI as a smart box, with backups
 
 **Work item:** B-204 to B-208, and B-080
