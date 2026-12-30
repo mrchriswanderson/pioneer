@@ -465,6 +465,7 @@ copilot (Chris, 2026-12-26). How it works is not designed yet. The first step wa
   It belongs to research (B-137). The details are a proposal: [draft](2026-12-29-map-discovery.md)
   - **The game starts with a map from the player's grandfather** (Chris, 2026-12-29). He is asleep in hibernation somewhere, nobody knows, and the player has a part of a map that leads
     toward the place (Chris). The details are Claude's proposal (sec. 5.1 there)
+  - **A stray cloud carries the name of the grandfather's ship, which cannot be** (Chris, 2026-12-30). It is the first story for the clouds of B-277, and is read with the analyzer (B-244). How it can be is still open. The details are Claude's proposal (sec. 5.2 there)
   - **Decided too (Chris, 2026-12-29):** the public maps reach about 50 light years, with some rumors beyond. The old map and the hidden fuel are the first finds
   - **The first pilot to find something has their name beside it on the map** (Chris, 2026-12-29). Proposals from Claude: the date stands there too, and other captains can be first (sec. 4.2 there)
 - [ ] **B-206** **PMU, the Portable Memory Unit:** a small memory that you carry from one computer to another (Chris, 2026-12-29, the name too). **Decided (Chris): a simple one for ship logs and maps comes in r5,** with the lost
@@ -855,6 +856,7 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | B-172: the name of the grandfather's ship in a stray cloud (B-277), as the first story for these clouds (Chris). |
 | 2026-12-30 | New: B-320 to B-323, the crew, and two bugs, B-324 and B-325. Everyone can repair, repairs take time, and an operator tunes sensors (Chris). B-059 says more; r4 is a proposal. |
 | 2026-12-30 | B-311, the trading network, is in r4: at connected stations, and from afar with a trading computer (B-313). New: B-318, the ship computer trades by itself, r7 (Chris). |
 | 2026-12-30 | New, release open: B-311, B-313 to B-317, a trading network and a trading computer (Chris). r4, r5 and r7 are proposals. |
