@@ -66,6 +66,7 @@ the `CustomCode*` folders, `wiki/` and `business-brain/`. **What this is not:** 
 | Read the plan for an AI that makes missions and stories | [2026-12-26-mission-and-story-agent.md](2026-12-26-mission-and-story-agent.md) |
 | Compile the game on a Mac | [mac-build.md](mac-build.md) |
 | Run the tests, or add one | [testing.md](testing.md) |
+| Know how many objects the game can handle, and what each one costs | [object-count.md](object-count.md) |
 | Know what Pioneer's other repositories are, whether we use them, and their licenses | [other-repositories.md](other-repositories.md) |
 | Read the draft plan for a name and a look of our own. Not decided | [2026-12-29-own-identity.md](2026-12-29-own-identity.md) |
 | Take a new upstream version, or see what upstream did | [upstream-merge-and-review.md](upstream-merge-and-review.md) |
@@ -118,6 +119,7 @@ steps marked **(operator)** in [upstream-merge-and-review.md](upstream-merge-and
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | The page about the number of objects joins the index. |
 | 2026-12-30 | The draft for the crew joins the index. |
 | 2026-12-30 | The draft for a trading network and a trading computer joins the index. |
 | 2026-12-30 | The draft for the rules of a game joins the index. |
