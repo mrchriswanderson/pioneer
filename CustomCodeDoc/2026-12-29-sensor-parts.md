@@ -318,7 +318,7 @@ Chris, 2026-12-30: "Can we have an option to show Space Objects (Rocks, other th
 
 **The rest is (Proposed):**
 
-- **Large means: too heavy for the hold as it is, or 10 m and more.** 10 m alone would show nothing: the largest rock of r3.2 has 28 t, and that is only about 3 m of stone. So a rock from 6 t up counts as large, and every wreck, station part and comet later.
+- **Large means: 6 t and more, or 10 m and more.** 10 m alone would show nothing: the largest rock of r3.2 has 28 t, and that is only about 3 m of stone. 6 t is where the big rocks of r3.2 begin, those that a small hold cannot take in one piece. Later, wrecks and comets count too.
 - **A line is not always a circle.** A rock that a shot throws up falls back, or leaves for good if it is faster than the asteroid can hold: 12 m/s for a stone of 10 km radius. The line shows which of the two it is, and that is useful for mining.
 - **Only what we know is shown.** Things in reach of our own sensors, or of an array, are solid. Older sightings fade, as in sec. 5.2. Loose rocks are gone after 24 hours anyway, or after a jump.
 - **A click opens the details** of sec. 5.5: kind, size, tons, distance, speed. The buttons: fly there, set as target, and for rocks catch, break or mine.
@@ -1064,7 +1064,7 @@ Chris, 2026-12-30: "Have a bunch of different elements and other things and add 
 
 | When | What |
 | --- | --- |
-| 2026-12-30 | New, sec. 5.6: rocks and other things on the system map, with the four options that Chris named. He sees the map as "a go to place to do things". The rest is a proposal. |
+| 2026-12-30 | New, sec. 5.6: rocks and other things on the system map, with the four options that Chris named. For Chris, the map could be "a go to place to do things". The rest is a proposal. |
 | 2026-12-30 | New, sec. 6.5: scan detectors in three levels, and others have them too (Chris's idea). The levels, prices and reactions are a proposal. |
 | 2026-12-30 | New, sec. 5.5: details of a ship on the system map (Chris asked for it). What it shows and the release are a proposal. |
 | 2026-12-30 | New, sec. 12: sensors give readings, and the ship guesses what a thing is. Also linking the radar to an object, radar programs, records, a library that grows, a list of objects, and elements (Chris's ideas; the details are a proposal). |
