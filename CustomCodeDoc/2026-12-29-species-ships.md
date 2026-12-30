@@ -1,15 +1,15 @@
 ---
 name: 2026-12-29-species-ships
-description: A draft design for ships of each species -- what the game can do with ship models today, how to make shapes, rules from the body to the ship, no mixing without a shared history, hybrid parts, random but fair ships, and the first three ships to look at. Read it before any work on B-209 to B-213, or before you add a ship.
+description: A draft design for ships of each species -- what the game can do with ship models today, how to make shapes, rules from the body to the ship, no mixing without a shared history, hybrid parts, random but fair ships, and the first three ships to look at. Read it before any work on B-209 to B-214, or before you add a ship.
 metadata:
-  status: draft -- the wish, the rule about mixing and the hybrid parts are Chris's (2026-12-29); the rest is Claude's proposal, the choices in sec. 9 are open; nothing is built
+  status: draft -- the wish, the rule about mixing and the hybrid parts are Chris's (2026-12-29); so are the choices in sec. 9; the rest is Claude's proposal; nothing is built
   owner: Chris
   written: 2026-12-29
 ---
 
 # Ships for each species
 
-**What this is.** One design for B-209 to B-213 in the [backlog](backlog.md). **What this is not:** code, a model, or a promise. Everything is Claude's proposal, unless it says Chris. Every number for a new ship is a first guess.
+**What this is.** One design for B-209 to B-214 in the [backlog](backlog.md). **What this is not:** code, a model, or a promise. Everything is Claude's proposal, unless it says Chris. Every number for a new ship is a first guess.
 
 > **What Chris said (2026-12-29):**
 > - "We will want a ship design or random ships or something for the different" species.
@@ -237,25 +237,30 @@ For comparison, measured from the collision shapes: `coronatrix` 11.3 m, `sinona
 
 **The risk:** the shapes look cheap. Then we know it after step 3, before anything depends on it, and go on with Blender (way B).
 
-## 8. Which release (Proposed)
+## 8. Which release
 
-**Chris has chosen none.** The idea so far was r8 or later, "because each needs new art" (B-159). A generator makes that cheaper, so a part can come earlier:
+**Chris chose r5 for the empty ship, r7 for flying ones and r8 for choosing parts (sec. 9).** The other rows are Claude's proposal. The idea before was r8 or later, "because each needs new art" (B-159). A generator makes that cheaper.
 
 | When | What | Number | Why then |
 | --- | --- | --- | --- |
-| **Any time after r4** | Steps 1 to 3: pictures and the model viewer. Nothing in the game | B-209, B-210 | It needs no aliens, and tells us early whether the way works |
-| **r5** | **One old, empty ship of the slow people, as a find,** more than 50 light years out, where strange life is (Chris, B-159). No one is on board | B-209 | r5 brings traces of other life, and Chris wants intelligent life as a rare mystery |
-| **r7** | They fly: 12 ships, the filter by species, the first link and the first mixed ship as a clue | B-209, B-211 | Species in factions are in r7 (B-201). That design expects ships that look like ours there, and this would change it |
+| **r5, first** | Steps 1 to 3: pictures and the model viewer. Nothing in the game | B-209, B-210 | It needs no aliens, and tells us early whether the way works |
+| **r5** (Chris) | **One old, empty ship of the slow people, as a find,** more than 50 light years out, where strange life is (Chris, B-159). No one is on board | B-209 | r5 brings traces of other life, and Chris wants intelligent life as a rare mystery |
+| **r7** (Chris: they fly) | They fly: 12 ships, the filter by species, the first link and the first mixed ship as a clue | B-214, B-211 | Species in factions are in r7 (B-201). That design expects ships that look like ours there, and this would change it |
 | **r7 or r8** | Hybrid parts: first one from history, as equipment. Then one from research | B-212 | Research is in r5, but trust between two peoples needs peoples. New technology appears in shops from r8 (B-132) |
-| **r8 or later** | More species, one at a time. Choosing parts for your own ship | B-209, B-213 | |
+| **r8** (Chris) | Choosing parts for your own ship | B-213 | |
+| **r8 or later** | More species, one at a time | B-209 | |
 
-## 9. Open choices for Chris
+## 9. What Chris chose
 
-| # | Question | Options | Recommended |
-| --- | --- | --- | --- |
-| 1 | **Which people gets the first three ships?** | A. The slow stone's. B. A people like the grazer, closer to us. C. New human ships first | A |
-| 2 | **When do you first meet such a ship?** | A. In r5, one empty wreck as a find. The flying ones in r7. B. Everything in r7. C. Everything in r8 | A |
-| 3 | **Can players design their own ship from the parts (B-213)?** | A. Yes, by choosing among finished combinations at a shipyard of that species. Scripts only. B. Yes, freely. That needs way D and much C++. C. No, only buy | A, in r8 |
+**Decided (Chris, 2026-12-29, answer form Mac-1229-a193):**
+
+| # | Question | Answer |
+| --- | --- | --- |
+| 1 | **Which people gets the first three ships?** | The slow stone's |
+| 2 | **When do you first meet such a ship?** | One empty wreck in r5, and flying ships in r7: a mystery first |
+| 3 | **Can players design their own ship from the parts (B-213)?** | Yes, by choosing among finished combinations at a shipyard, in r8 |
+
+**Still open:** which of the outlines (sec. 7, step 1), and the release of the hybrid parts (B-212).
 
 ## 10. How sure is this?
 
@@ -272,3 +277,4 @@ For comparison, measured from the collision shapes: `coronatrix` 11.3 m, `sinona
 | When | What |
 | --- | --- |
 | 2026-12-29 | First version (Chris: ships for the different species, no mixing without a shared history, hybrid parts, and research that opens them). |
+| 2026-12-29 | The first three choices are made (Chris, sec. 9). The flying ships have a number of their own, B-214. |

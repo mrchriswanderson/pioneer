@@ -20,6 +20,13 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-29 -- Chris's choices for ships of each species
+
+**Work item:** B-209 to B-214
+**Status:** `COMMITTED`, documents only
+
+- [2026-12-29-species-ships.md](2026-12-29-species-ships.md) sec. 9: the slow stone's people get the first three ships, one empty wreck comes in r5, flying ships in r7, and choosing parts in r8.
+
 ## 2026-12-29 -- Test games open no message boxes
 
 **Work item:** none
