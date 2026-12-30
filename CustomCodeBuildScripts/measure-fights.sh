@@ -3,8 +3,8 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/measure-fights.sh
-# Version: 1.1.0
-# Changed: 2026-12-29 07:00:00 PM PST
+# Version: 1.2.0
+# Changed: 2026-12-29 08:14:43 PM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   Flies test fights in a hidden copy of the game and prints the results as tables: how often
@@ -16,6 +16,7 @@
 #     --rounds N     how often each fight is flown (10)
 #     --only TEXT    only fights with this text in their name, such as "scavenger", or "decisions"
 #     --details      also one line for each fight
+#     --radar S      as if every radar looked every S seconds. 0: the exact aim from before cs46
 #     --programs     in place of that: when should a program of the ship computer run away (cs28)
 #
 #   It needs a built game (build-mac.sh). It changes nothing in the repository, and does not
@@ -29,6 +30,7 @@ usage() { sed -n '/^# Notes:/,/^#---/p' "${BASH_SOURCE[0]}" | sed -e '1d;$d' -e 
 ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 ROUNDS=10
 ONLY=nil
+RADAR=nil
 SCRIPT=MeasureFights
 HIDE="PROGRESS\|END\|DETAIL"
 while [ $# -gt 0 ]; do
@@ -36,6 +38,7 @@ while [ $# -gt 0 ]; do
     -h|--help) usage; exit 0 ;;
     --rounds)  ROUNDS=${2:-}; shift ;;
     --only)    ONLY="[==[${2:-}]==]"; shift ;;
+    --radar)   RADAR=${2:-}; shift ;;
     --details) HIDE="PROGRESS\|END" ;;
     --programs) SCRIPT=MeasurePrograms ;;
     *)         echo "[measure-fights] Error: unknown option '$1'. Nothing was run." >&2; exit 2 ;;
@@ -43,6 +46,7 @@ while [ $# -gt 0 ]; do
   shift
 done
 [[ "$ROUNDS" =~ ^[1-9][0-9]*$ ]] || { echo "[measure-fights] Error: --rounds needs a number. Nothing was run." >&2; exit 2; }
+[[ "$RADAR" =~ ^(nil|[0-9]+([.][0-9]+)?)$ ]] || { echo "[measure-fights] Error: --radar needs a number of seconds. Nothing was run." >&2; exit 2; }
 [ -x "$ROOT/build/pioneer" ] || { echo "[measure-fights] Error: there is no built game. Run build-mac.sh first." >&2; exit 2; }
 
 WORK=$(mktemp -d "${TMPDIR:-/tmp}/pioneer-fights.XXXXXX")
@@ -55,7 +59,7 @@ trap 'exit 130' INT TERM
 cp -Rc "$ROOT/data" "$WORK/data" 2>/dev/null || cp -R "$ROOT/data" "$WORK/data"
 mkdir -p "$WORK/data/modules/MeasureFights" "$WORK/home/Library/Application Support"
 cp "$ROOT/CustomCodeBuildScripts/measure/$SCRIPT.lua" "$WORK/data/modules/MeasureFights/"
-echo "return { rounds = $ROUNDS, only = $ONLY }" > "$WORK/data/modules/MeasureFights/Plan.lua"
+echo "return { rounds = $ROUNDS, only = $ONLY, radar = $RADAR }" > "$WORK/data/modules/MeasureFights/Plan.lua"
 
 LOG="$WORK/log.txt"
 cd "$WORK"
@@ -80,4 +84,5 @@ grep '\[MEASURE\] ' "$LOG" | grep -v "\] \($HIDE\)" | sed 's/.*\[MEASURE\] //'
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # 2026-12-28 - 1.0.0: First version (cs22).
 # 2026-12-29 - 1.1.0: --programs (cs28).
+# 2026-12-29 - 1.2.0: --radar (cs46).
 #-------------------------------------------------------------------------------------/

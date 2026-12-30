@@ -72,6 +72,13 @@ local steps = {
 		local at = planet()
 		say('the planet is %s, %d km away', at.label, math.floor(Game.player:DistanceTo(at) / 1000))
 		near, far = pirate(50), pirate(5000)
+		for _ = 1, 50 do -- by chance it can be behind the planet
+			local b = Tracks.between(far, Game.player)
+			if not b then break end
+			say('the far one is behind %s, so another one', b.label)
+			far:Explode()
+			far = pirate(5000)
+		end
 		-- the other side: the ship in an orbit that is hidden from here
 		for _ = 1, 200 do
 			local s = ShipBuilder.MakeShipOrbit(at, ShipTemplates.GenericPirate, 20, at:GetSystemBody().radius * 1.2, at:GetSystemBody().radius * 1.5)
@@ -84,7 +91,7 @@ local steps = {
 		check('near, by radar', Chase.how(near), 'radar')
 		check('far, by the transponder', Chase.how(far), 'transponder')
 		check('behind the planet, nothing', Chase.how(behind), nil)
-		Game.player:setprop('silent', 1)
+		Tracks.setTransponder(false)
 		check('far, transponder off', Chase.how(far), nil)
 		check('near, transponder off', Chase.how(near), 'radar')
 		TollTakers.hunt(near); TollTakers.hunt(far); TollTakers.hunt(behind)
@@ -117,6 +124,7 @@ local afterLoad = function()
 	end
 	check('loaded: two attack', attack, 2)
 	check('loaded: one searches', search, 1)
+	check('loaded: the transponder is still off', Tracks.transponderOn(), false)
 end
 
 if WHAT ~= 'play' then

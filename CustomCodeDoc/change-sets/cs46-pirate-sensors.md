@@ -14,8 +14,8 @@ metadata:
 | **Change set** | cs46 |
 | **Work item** | B-042 |
 | **Status** | `COMMITTED`. Checked without a game. The hidden test games have not run yet |
-| **Touches (upstream)** | `src/ShipAICmd.h`, `src/ShipAICmd.cpp`, `src/ship/Propulsion.h`, `src/ship/Propulsion.cpp`, `data/modules/Pirates.lua` |
-| **Files of ours** | `src/ship/RadarTrack.h`, `src/test/TestRadarTrack.cpp`, `data/modules/Sensors/Chase.lua`, `CustomCodeBuildScripts/tests/pirate-chase.sh` and `.lua`, `CustomCodeBuildScripts/tests/pirate-sensors.sh`; changed: `data/modules/Sensors/Tracks.lua`, `data/modules/TollTakers/TollTakers.lua`, `data/modules/PirateTypes/PirateTypes.lua` |
+| **Touches (upstream)** | `src/ShipAICmd.h`, `src/ShipAICmd.cpp`, `src/ship/Propulsion.h`, `src/ship/Propulsion.cpp`, `data/modules/Pirates.lua`, `data/pigui/modules/radar.lua` |
+| **Files of ours** | `src/ship/RadarTrack.h`, `src/test/TestRadarTrack.cpp`, `data/modules/Sensors/Chase.lua`, `CustomCodeBuildScripts/tests/pirate-chase.sh` and `.lua`, `CustomCodeBuildScripts/tests/pirate-sensors.sh`; changed: `data/modules/Sensors/Tracks.lua`, `data/modules/TollTakers/TollTakers.lua`, `data/modules/PirateTypes/PirateTypes.lua`, `data/modules/AIBridge/AIBridge.lua`, `data/lang/module-sensors/en.json`, `copilot/src/server.ts`, `CustomCodeBuildScripts/measure-fights.sh` |
 | **Design** | [Ship computer and sensors](../2026-12-29-ship-computer-and-sensors.md), sec. 8 and step 4 of sec. 9 |
 
 ## 1. What it is for
@@ -31,6 +31,13 @@ Pirates always knew where you were, and their autopilot aimed without error, 60 
 
 Raiders of one party tell each other where you are. A toll taker or a lone pirate has only its own sensors.
 
+**The transponder has a switch** (Chris, 2026-12-29: only this switch in r4, the rest of quiet running stays in r5). It is the radio signal that says where your ship is.
+
+- **On,** as at the start of a game: everybody knows where you are, pirates too.
+- **Off:** they know it only within 100 km, by their own radar, or within 10 km by eye.
+- **The button** is in the corner of the radar screen. While the transponder is off, **Transponder off** stands there in yellow. The AI has the same switch: `pioneer_fight` with `transponder`. It tells the player, and does not ask.
+- It is saved with the game.
+
 ## 2. How it works
 
 - **Aiming:** `RadarTrack` keeps the last position, speed and acceleration. Between two looks the autopilot assumes that the target goes on like that. A ship that flies straight is hit as before, and a ship that dodges less often.
@@ -40,7 +47,9 @@ Raiders of one party tell each other where you are. A toll taker or a lone pirat
 
 ## 3. Open, or left out
 
-- **Your transponder is always on.** So in open space a pirate knows you from any distance, as you know traders. A switch for it is a question to Chris. The scripts are ready: they treat a player with the property `silent` = 1 as silent.
+- **Nobody minds a ship without a transponder yet.** The design wants a law for it near stations ([sensor parts](../2026-12-29-sensor-parts.md), sec. 6).
+- **Without a radar** the ship has no radar screen, so the button is missing too. The AI can still switch.
+- **There is no key for the switch.**
 - **Traders behind a planet** stay on your screen: stations pass on where honest ships are. Pirates do not get that service.
 - **Enemies of missions** (Combat, cargo runs, taxi and others) still know where you are, but their autopilot aims by radar too.
 - **On its way to you** (farther than 16 km) an attacker flies to where you really are, as long as it knows of you.
@@ -51,7 +60,7 @@ Raiders of one party tell each other where you are. A toll taker or a lone pirat
 
 ## 4. Tests
 
-**2026-12-29:** `unit` checks the track. `pirate-chase` checks what a pirate knows and how it searches, with stand-ins for ships and a moon. `pirate-sensors` does the same in a real game; **it has not run yet.**
+**2026-12-29:** `unit` checks the track. `pirate-chase` checks what a pirate knows and how it searches, with stand-ins for ships and a moon. `pirate-sensors` does the same in a real game, with the switch, and loads a saved chase. The button was looked at in pictures, on and off.
 
 ## History
 

@@ -38,5 +38,17 @@
   "RADAR_REACH_ABOUT": {
     "description": "Explains the text above",
     "message": "Your radar sees every ship up to this distance: the ring on the screen. Farther away you see only ships that say by radio where they are. Pirates do not."
+  },
+  "TRANSPONDER_ON": {
+    "description": "Explains a button in the corner of the radar screen. The transponder is the radio signal that says where the ship is",
+    "message": "Your transponder is ON: everybody knows where you are, pirates too. Click to turn it off."
+  },
+  "TRANSPONDER_IS_OFF": {
+    "description": "Beside the radar screen, while the ship does not say by radio where it is",
+    "message": "Transponder off"
+  },
+  "TRANSPONDER_OFF": {
+    "description": "Explains the same button while the transponder is off",
+    "message": "Your transponder is OFF: others know where you are only within 100 km, by their own radar. Click to turn it on."
   }
 }

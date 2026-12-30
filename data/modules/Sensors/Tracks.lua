@@ -124,6 +124,10 @@ function M.how(ship)
 	return nil
 end
 
+-- cs46: the switch of our own transponder. Off: others know us only by their own radar and eyes. It is saved with the ship
+function M.transponderOn() return not M.isSilent(Game.player) end
+function M.setTransponder(on) Game.player:setprop('silent', on and 0 or 1) end
+
 function M.isKnown(ship) return not (ship:hasprop('not_seen') and ship.not_seen == 1) end
 
 -- The name for the radar screen. A ship that keeps silent is a warning by itself

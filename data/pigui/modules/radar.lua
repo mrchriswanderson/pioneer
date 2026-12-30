@@ -560,6 +560,17 @@ local function displayRadar()
 				colors.frame, pionillium.small, ls.RADAR_REACH_ABOUT, colors.lightBlackBackground)
 		end
 
+		-- FORK: cs46 -- CustomCodeDoc/change-sets/cs46-pirate-sensors.md
+		local on = Tracks.transponderOn()
+		ui.setCursorPos(Vector2(window_width - toggle_button_size * 1.3, 0))
+		if ui.mainMenuButton(icons.broadcast, on and ls.TRANSPONDER_ON or ls.TRANSPONDER_OFF, on and ui.theme.buttonColors.default or ui.theme.buttonColors.disabled, Vector2(toggle_button_size * 1.3)) then
+			Tracks.setTransponder(not on)
+		end
+		if not on then
+			ui.addStyledText(textpos - Vector2(0, pionillium.small.size * 2.8), ui.anchor.right, ui.anchor.bottom, ls.TRANSPONDER_IS_OFF,
+				colors.alertYellow, pionillium.small, ls.TRANSPONDER_OFF, colors.lightBlackBackground)
+		end
+
 	end) -- radar window
 
 end -- function displayRadar()

@@ -46,6 +46,7 @@ Dealers in illegal goods advertise on the Bulletin Board. Some of them are polic
 - **Some missions say "Danger on the way"**: low, middle or high. A pirate may wait on that way, also where the law is strong. It does not always come.
 - **An unknown ship in open space slows time down to 1x.** Scan it, and tell the player in one sentence what you think. If it looks harmless, speed time up
   again. If it comes straight at you, or the scan shows a strong ship, get away while it is still far off.
+- **You can hide.** Your transponder tells everybody where you are. Turn it off, and pirates find you only within 100 km, by their own radar. A planet or moon between you hides you too: they lose you after 10 seconds, search for 3 minutes, and give up.
 - **Some pirates talk first.** The toll taker names a part of your cargo and gives you two minutes.
 
 - **Pirates belong to bands, and a band remembers.** What you do to one ship, you did to all of them. Standing goes from -100 (enemy) to 100 (friend).

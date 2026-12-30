@@ -365,6 +365,7 @@ local function status(a)
 			alert = P:GetAlertState(),
 			shields_percent = P:GetShieldsPercent() and round(P:GetShieldsPercent()) or nil,
 			mask = Masks.mode(P),
+			transponder = Tracks.transponderOn() and 'on' or 'off', -- cs46
 			lasers = #P:GetComponent('EquipSet'):GetInstalledOfType('weapon'), missiles = #P:GetComponent('EquipSet'):GetInstalledOfType('missile'),
 			radar = hasRadar(), ecm = (P["ecm_power_cap"] or 0) > 0, target_scanner = (P["target_scanner_level_cap"] or 0) > 0,
 			autopilot_on_board = (P["autopilot_cap"] or 0) >= 1,
@@ -1510,8 +1511,17 @@ local function setMask(mode)
 	return { mask = mode }
 end
 
+-- cs46. It can be undone at any time, so the player is told and not asked
+local function setTransponder(mode)
+	if mode ~= 'on' and mode ~= 'off' then error("'transponder' must be on or off. Nothing was done.", 0) end
+	Tracks.setTransponder(mode == 'on')
+	chatLine('note', mode == 'on' and 'The transponder is on: everybody knows where we are' or 'The transponder is off: only a radar within 100 km finds us')
+	return { transponder = mode }
+end
+
 local function fight(a)
 	mayFly()
+	if a.action == 'transponder' then return setTransponder(a.transponder) end
 	if a.action == 'mask' then return setMask(a.mask) end
 	if a.action == 'drop_cargo' then return dropCargo() end
 	if a.action == 'standing_order' then
@@ -1882,7 +1892,7 @@ local commands = {
 
 	practice = { args = { scenario = 'string' }, run = function(a) return Practice.start(a.scenario) end },
 
-	fight = { args = { action = 'string', target = 'string', run_below_hull = 'number', if_attacked = 'string', mask = 'string' }, run = fight },
+	fight = { args = { action = 'string', target = 'string', run_below_hull = 'number', if_attacked = 'string', mask = 'string', transponder = 'string' }, run = fight },
 
 	fly = { args = { action = 'string', target = 'string', orbit = 'string', tons = 'number' }, run = function(a)
 		local P = Game.player
