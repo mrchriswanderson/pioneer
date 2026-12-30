@@ -138,6 +138,9 @@ bool AICmdShootGround::TimeStepUpdate()
 	const vector3d upHere = toShipFrame * up;
 	const vector3d drift = toShipFrame * ship->GetVelocityRelTo(ground); // over the ground
 	const vector3d error = climb * upHere - drift;
+	// FORK: cs52. All axes turn at once, and the engines work meanwhile. One axis after the other never ends when the ground is behind the ship
+	// and exactly to its side: the first axis has nothing to do then, and the others wait for it
+	m_prop->EndAISequentialThrusters();
 	const double angle = m_prop->AIFaceDirection(-upHere);
 	m_prop->AIChangeVelBy(error * ship->GetOrient());
 
