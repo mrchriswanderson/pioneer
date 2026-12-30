@@ -261,11 +261,12 @@ the one in `src/Ship.cpp`.
 
 #### 4.1.1 Release r3.1: an escape pod, everyone's age, and a distress call
 
-A small release right after r3 (Chris, 2026-12-29). All parts are being built now, and go into master when r3 is published.
+A small release right after r3 (Chris, 2026-12-29). The parts go into master one by one.
 
-- [ ] **B-121** **An escape pod:** losing the ship is no longer the end of the game. Every ship has a pod. The player loses the ship, its equipment and
-  the cargo, but not the money (Chris, 2026-12-29)
-- [ ] **The first part of B-130, tracking age:** everyone has an age, and the game shows it. It changes nothing else yet (Chris, 2026-12-29)
+- [x] **B-121** **An escape pod:** losing the ship is no longer the end of the game. Every ship has a pod. The player loses the ship, its equipment and
+  the cargo, but not the money (Chris, 2026-12-29). Built, and its tests in hidden games pass: [cs29](change-sets/cs29-escape-pod.md)
+- [x] **The first part of B-130, tracking age:** everyone has an age, and the game shows it. It changes nothing else yet (Chris, 2026-12-29).
+  [cs30](change-sets/cs30-age.md)
 - [ ] **B-160** **A distress call for a ship without fuel** (Chris, 2026-12-29). Today a ship that runs dry can call nobody. Change set cs33, being built. How it works is Claude's design,
   for Chris to judge: a station, a passing trader or a friendly band of pirates answers, and brings hydrogen for a price
 - [ ] **B-171** **Find my ship:** a button on the map views that centers on the ship (Chris, 2026-12-29: "Can we get a button to center on our ship, as I've lost my ship?"), and the key **H**
@@ -274,7 +275,7 @@ A small release right after r3 (Chris, 2026-12-29). All parts are being built no
 - [ ] **B-167** **The AI sees everything that the player's radar screen shows** (Chris, 2026-12-29), up to 1,000,000 km instead of 100 km. Built, and its test in a hidden game passes
   ([cs37](change-sets/cs37-ai-sees-radar.md)). Open: Chris tries it with an AI
 
-**After the pod works:** ship insurance (Chris, 2026-12-29). It has no release yet.
+**After the pod works:** ship insurance (B-122, Chris, 2026-12-29). It has no release yet, see sec. 5.
 
 ### 4.2 Release r4: the ship computer
 
@@ -471,6 +472,8 @@ Wanted, or only an idea. The label at the end says whose.
   [the steps](../business-brain/guides/set-up-your-captain.md) and [the page](../business-brain/guides/where-we-are-heading.md); nobody has followed the steps from
   start to end yet
 - [ ] **B-068** **Videos on how to play**, on YouTube. **Planned:** [six videos, three with a script](../business-brain/guides/videos/README.md); none is recorded
+- [ ] **B-122** **Insurance for the ship,** once the escape pod works (Chris, 2026-12-29)
+- [ ] **B-123** A pirate or a friend picks up the escape pod, for the story releases (Claude)
 - [ ] **B-073** **A star atlas** that records who found each place first (Claude)
 - [ ] **B-115** **Bug, from the original Pioneer:** six more questions and orders of the game's scripts lack the check for an open flight that B-109 added, such as
   `Game.GetDateTime()`. Found by reading the code, not by a crash ([cs21](change-sets/cs21-game-log.md) sec. 3) (Claude)
@@ -566,6 +569,8 @@ Claude's proposal: the first after r4, the other two with the tracks and station
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | B-121 has a design. Numbers for ship insurance (B-122) and for a pirate or a friend who picks up the pod (B-123). |
+| 2026-12-29 | Ticked: B-121, the escape pod (cs29). Seen by Claude in test copies, not yet flown with a real AI. |
 | 2026-12-29 | New in r3.1: B-167, the AI sees what the radar screen shows (Chris). |
 | 2026-12-29 | New in r3.1: B-171, a button that finds the ship on the system map (Chris). |
 | 2026-12-29 | New, with no release yet: B-179, a clear source for every file. B-054, a name of our own, has a draft plan. |
@@ -603,6 +608,7 @@ Claude's proposal: the first after r4, the other two with the tracks and station
 | 2026-12-29 | B-137: the AI's part in research, and what sets the speed of new technology (Chris). |
 | 2026-12-29 | Chris's answers about technology: B-134 goes to r8 and costs only money for now. Military parts do not get easier to build (B-132). New: research (B-137), and two first scenes (B-138, B-139). |
 | 2026-12-29 | B-132, technology that changes, goes to r8. It spreads along trade routes and can be lost. B-134: what reversing age costs (Chris). New: B-135 and B-136, from the first draft of the technology tree. |
+| 2026-12-29 | Ticked: the first part of B-130, tracking age (cs30). Seen by Claude in test copies. |
 | 2026-12-29 | r3.1 is a small release after r3: the escape pod (B-121) and the first part of B-130, tracking age. B-130 goes to r5 and B-131 to r8. B-132 is confirmed. New: old age (B-133) and reversing it (B-134) (Chris). |
 | 2026-12-29 | New, no release yet: people have an age (B-130), hibernation for long trips (B-131), and technology that changes over the years (B-132) (Chris). |
 | 2026-12-29 | B-040 to B-043: sockets inside the computer, places for sensors, real light, equal limits for pirates, and program changes in a fight (Chris). |

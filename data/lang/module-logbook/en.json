@@ -75,6 +75,10 @@
     "description": "How a fight ended",
     "message": "won"
   },
+  "RESULT_LOST": {
+    "description": "How a fight ended",
+    "message": "lost the ship"
+  },
   "RESULT_SOME": {
     "description": "How a fight ended",
     "message": "got away, some of them destroyed"

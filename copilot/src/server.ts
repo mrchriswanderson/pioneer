@@ -73,7 +73,7 @@ function build(): McpServer {
   const act = { readOnlyHint: false, destructiveHint: false, openWorldHint: false };
 
   server.registerTool("pioneer_status", {
-    description: "The ship, where it is, who has the controls, the time and the running program. Call it first. With all: true also the nearest places, the ten nearest ships, a count of what the radar shows, and the cargo.",
+    description: "The ship, where it is, who has the controls, the time and the running program. Call it first. With all: true also the nearest places, the ten nearest ships, a count of what the radar shows, the cargo, and who is on board, with their age.",
     inputSchema: z.strictObject({ all: z.boolean().optional() }), annotations: look,
   }, (args) => safely(async () => answer(await game.call("status", args))));
 

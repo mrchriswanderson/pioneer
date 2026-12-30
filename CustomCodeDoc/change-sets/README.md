@@ -12,7 +12,7 @@ metadata:
 **What this is.** Every change we carry in one of upstream's files. Check each upstream merge against it, because a merge
 can undo a change without any error.
 
-**The next number is cs41.** cs13 was not used here. cs28 to cs31, cs33 and cs37 are on branches of their own. Numbers are never used twice.
+**The next number is cs42.** cs13 was not used here. cs28, cs31, cs33 and cs41 are on branches of their own. Numbers are never used twice.
 
 | # | Change set | Status | Document | Work item |
 | --- | --- | --- | --- | --- |
@@ -24,6 +24,8 @@ can undo a change without any error.
 | cs06 | The version on the screen | `COMMITTED` | [cs06-version-on-screen.md](cs06-version-on-screen.md) | B-074 |
 | cs07 | Missions with a story, and the agent that writes them | `LIVE-VERIFIED` | [cs07-story-missions.md](cs07-story-missions.md) | B-069 |
 | cs08 | Scanning ships, pilots with different skill, the chance of winning | `COMMITTED` | [cs08-scan-and-pilots.md](cs08-scan-and-pilots.md) | B-072, B-075, B-076 |
+| cs29 | The escape pod: losing the ship no longer ends the game | `LIVE-VERIFIED` | [cs29-escape-pod.md](cs29-escape-pod.md) | B-121 |
+| cs30 | Everybody has an age | `LIVE-VERIFIED` | [cs30-age.md](cs30-age.md) | B-130 |
 | cs40 | The AI sells, buys and swaps the parts of the ship | `LIVE-VERIFIED` | [cs40-ship-parts.md](cs40-ship-parts.md) | B-180 |
 | cs39 | A README and a bug page of our own | `COMMITTED` | [cs39-our-readme.md](cs39-our-readme.md) | B-054 |
 | cs38 | A button and a key that find the ship on the system map | `COMMITTED` | [cs38-find-my-ship.md](cs38-find-my-ship.md) | B-171 |
@@ -87,6 +89,10 @@ What an upstream merge could break, per change set.
 - **cs12:** the same line, and the one in `onShipHit` where a hit pirate attacks. Then no scavenger and no raiders come by themselves, or they fight on when they should run.
 - **cs15:** the same line in `data/modules/Pirates.lua` as cs11 and cs12. Then enemies no longer attack on sight. Upstream may also rename `GenericPirate` or the `Make...` functions of
   `ShipBuilder.lua`: then no pirate has a band, and all are strangers, without an error.
+- **cs29:** upstream may change how a ship dies: `Ship::OnDamage`, `Ship::DoDamage` and `SetShipType`. Our call must stand before `onShipDestroyed` at both places. A new mission script from
+  upstream needs a listener for `onPlayerShipLost` when it puts something on board.
+- **cs30:** upstream may change `New`, `Clone`, `Unserialize` or the start of a game in `data/libs/Character.lua`. Then somebody could have no age, and the crew list shows "nil". Upstream may also
+  give characters an age itself. Then drop ours, and take over the birth dates in saved games.
 - **cs27:** upstream may give `EnableAutosave` a default, or save on time itself. Then drop ours. It may also rename the `_autosave` files: see `newest` in `data/modules/LogBook/Saves.lua`.
 - **cs32:** upstream may add an autopilot command of its own at the end of `CmdName` in `src/ShipAICmd.h`. The number is in saved games, so ours must then move behind it. It may also change
   `Projectile::StaticUpdate`, `AICmdKamikaze`, which catches the pieces, or the groups of `GunManager`. Then run the test `mining`.
@@ -115,6 +121,8 @@ What an upstream merge could break, per change set.
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | cs29. |
+| 2026-12-29 | cs30. |
 | 2026-12-29 | cs37. |
 | 2026-12-29 | cs38. |
 | 2026-12-29 | cs40. |

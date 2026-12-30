@@ -20,6 +20,22 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-29 -- The escape pod
+
+**Work item:** B-121
+**Status:** `LIVE-VERIFIED` in hidden games, for r3.1. Not yet tried with a real AI
+
+- [cs29](change-sets/cs29-escape-pod.md): losing the ship no longer ends the game. A pod saves everybody, a ship picks it up, and the player starts again at a station with a simple ship.
+  Money, reputation, the Log Book and the AI's memory stay. The ship, its equipment and its cargo are lost.
+
+## 2026-12-29 -- Everybody has an age
+
+**Work item:** B-130, its first part
+**Status:** `LIVE-VERIFIED` in test copies, for r3.1
+
+- [cs30](change-sets/cs30-age.md): every person has a birth date, and time awake is counted apart from calendar time. The player starts at 25. The player's page, the crew list, the hiring
+  advert and the AI show the age. It changes nothing else. People in older saved games get an age that then stays.
+
 ## 2026-12-29 -- The AI sees what the radar screen shows
 
 **Work item:** B-167

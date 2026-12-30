@@ -1,6 +1,6 @@
 ---
 name: ship-care
-description: How to keep a ship in Pioneer flying -- fuel, repairs, hyperdrive service, crew, equipment, and what takes the place of insurance. Read it at a station.
+description: How to keep a ship in Pioneer flying -- fuel, repairs, hyperdrive service, crew, equipment, and what happens when the ship is lost. Read it at a station.
 metadata:
   status: draft -- read in the code, not tried one by one in the running game
   owner: Chris
@@ -81,10 +81,13 @@ Prices are the basic ones. The station's shop shows the real one.
   missions too. The game names what is lost, but the choice is yours or the player's.
 - A mining cannon takes the place of a laser. Swap back before a dangerous trip.
 
-## 6. There is no insurance
+## 6. When the ship is lost, and what protects it
 
-Older games of this kind sold insurance and escape capsules. The wiki has [a page of ideas](../../wiki/escape-capsules.md) about them, but nobody has built
-them. When the ship is destroyed, the game is over, and the player goes back to a saved game. So this is the insurance:
+Losing the ship does not end the game. An escape pod saves everybody on board, and a rescue ship brings the player to a station with a simple ship. The money, the
+reputation, the Log Book and your memory stay. The ship, its equipment and its cargo are gone, and so are the missions whose cargo or people were on board. Hired crew leave, because
+the simple ship holds one person. In combat practice there is no pod.
+
+There is no insurance for the ship yet, so this is what protects it:
 
 1. **A saved game.** The game keeps the last nine automatic ones, from each docking, landing and launch from a station. Before something risky,
    ask the player to save too.

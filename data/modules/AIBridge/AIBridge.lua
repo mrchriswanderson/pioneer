@@ -37,6 +37,7 @@ local TollTakers = require 'modules.TollTakers.TollTakers' -- cs11
 local Alliances = require 'modules.Alliances.Alliances' -- cs18
 local Masks = require 'modules.Masks.Masks' -- cs14
 local PirateTypes = require 'modules.PirateTypes.PirateTypes' -- cs12
+local EscapePod = require 'modules.EscapePod.EscapePod' -- cs29
 
 local QUIET_S = 20       -- after this long without a call the AI counts as idle
 local CLIENT_S = 120    -- after this long without a call another AI may take over
@@ -324,6 +325,15 @@ local function demand()
 		choices = "pioneer_fight 'drop_cargo' pays it, and the ship then leaves for good. 'escape', 'jump_away' or 'attack' mean no" }
 end
 
+-- cs30: who is on board. 'age' is that of the body, in years, without time in hibernation
+local function people()
+	local out = array()
+	for c in Game.player:EachCrewMember() do
+		out[#out + 1] = { name = c.name, title = c.title, is_the_player = c.player or nil, age = c:GetAge(), born = c:GetBirthday() }
+	end
+	return out
+end
+
 local function status(a)
 	local P = Game.player
 	local y, mo, d, h, mi = Game.GetDateTime()
@@ -363,6 +373,7 @@ local function status(a)
 	if a.all then out.places, out.cargo = nearby({ limit = 10 }).places, cargo()
 		local seen = onRadar({ kind = 'ship' }) -- cs37
 		out.ships_near, out.on_the_screen = seen.seen, seen.on_the_screen
+		out.on_board = people() -- cs30
 		out.standing = array(Standing.all())
 	elseif P:GetAlertState() or S.program and S.program.action == 'attack' then out.ships_near = contacts() end
 	return out
@@ -1480,6 +1491,18 @@ local function notePilot(ship)
 	if truth then event(truth); chatLine('note', truth) end
 end
 
+local function endFight(lost) -- cs29: 'lost' when the player's ship was destroyed
+	local f, P = S.fight, Game.player
+	if not f then return end
+	S.fight = nil
+	for s in pairs(S.attackers) do notePilot(s) end
+	local entry = { date = Format.Date(f.at), seconds = round(Game.time - f.started), hull_lost_percent = math.max(0, round(f.hull - P:GetHullPercent())),
+		enemies = f.enemies, result = lost or f.destroyed == #f.enemies and 'won' or f.destroyed > 0 and 'got away, some destroyed' or 'got away' }
+	table.insert(fightLog, entry)
+	while #fightLog > LOG_KEPT do table.remove(fightLog, 1) end
+	LogBook.fight(f.enemies, f.destroyed, entry.hull_lost_percent, lost) -- cs19
+end
+
 -- Every second: how well does each attacker hit?
 local lastWatch = 0
 local function watchFight()
@@ -1497,16 +1520,7 @@ local function watchFight()
 			seen.now = nil
 		end
 	end
-	local f = S.fight
-	if f and (not near or P:GetDockedWith()) then
-		S.fight = nil
-		for s in pairs(S.attackers) do notePilot(s) end
-		local entry = { date = Format.Date(f.at), seconds = round(Game.time - f.started), hull_lost_percent = math.max(0, round(f.hull - P:GetHullPercent())),
-			enemies = f.enemies, result = f.destroyed == #f.enemies and 'won' or f.destroyed > 0 and 'got away, some destroyed' or 'got away' }
-		table.insert(fightLog, entry)
-		while #fightLog > LOG_KEPT do table.remove(fightLog, 1) end
-		LogBook.fight(f.enemies, f.destroyed, entry.hull_lost_percent) -- cs19
-	end
+	if S.fight and (not near or P:GetDockedWith()) then endFight() end
 end
 
 local function noteAttacker(by)
@@ -2147,7 +2161,7 @@ Event.Register('onShipDestroyed', function(ship)
 end)
 -- One script can listen to an event only once, so everything about a hit is here
 Event.Register('onShipHit', function(ship, by)
-	if not S or not ship:IsPlayer() then return end
+	if not S or not ship:IsPlayer() or EscapePod.active() then return end -- cs29: shots at the pod do no harm
 	local hull, first = ship:GetHullPercent(), false
 	if by and by:exists() and by:isa('Ship') and by ~= ship and not S.attackers[by] and not Alliances.helps(by) then
 		shipHandle(by)
@@ -2214,6 +2228,16 @@ Standing.news = function(text, wake, keep) if S then event(text, wake); chatLine
 
 -- cs14
 Masks.news = function(text) if S then event(text); chatLine('note', text) end end
+
+-- cs29: the ship is lost, and everybody is in the escape pod. The AI keeps its permission, its orders and its memory
+EscapePod.news = function(text, wake) if S then event(text, wake); chatLine('note', text) end end
+Event.Register('onPlayerShipLost', function()
+	if not S then return end
+	finish('failed', 'the ship is lost')
+	S.react, S.offer = nil, nil
+	endFight('lost the ship')
+	S.attackers, S.shown = {}, {}
+end)
 
 -- cs11
 TollTakers.news = function(text, wake) if S then event(text, wake); chatLine('note', text) end end

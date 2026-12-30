@@ -23,5 +23,5 @@ metadata:
 | 3:30 | **Take controls** in open space. Try it. Give the ship back | "Do this once before you need it. Take controls. It is yours. And now back to the professional." |
 | 4:10 | Approach and docking | "The station gives us a place, and the autopilot takes us in." |
 | 4:40 | Docked. The station screen: refuel, repair, Bulletin Board | "We are here, and now comes the habit that keeps you alive. Docking does not fill the tank. Refuel every time. Look at the hull every time. In r1 you press these buttons yourself." |
-| 5:10 | The saved games | "And there is no insurance in this game. If you lose the ship, it is over. Your insurance is a saved game." |
+| 5:10 | The saved games | "And there is no insurance in this game. If you lose the ship, an escape pod saves you, but the ship and the cargo are gone. So save and repair." |
 | 5:30 | The Bulletin Board | "These are jobs. In the next release the AI reads them with you, and we earn our first money. See you there." |

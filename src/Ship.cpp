@@ -614,6 +614,7 @@ bool Ship::OnDamage(Body *attacker, float kgDamage, const CollisionContact &cont
 		Properties().Set("hullMassLeft", m_stats.hull_mass_left);
 		Properties().Set("hullPercent", 100.0f * (m_stats.hull_mass_left / float(m_type->hullMass)));
 		if (m_stats.hull_mass_left < 0) {
+			if (SavedByEscapePod(attacker)) return true; // FORK: cs29
 			if (attacker) {
 				LuaEvent::Queue("onShipDestroyed", this, attacker);
 			}
@@ -698,6 +699,21 @@ bool Ship::OnCollision(Body *b, Uint32 flags, double relVel)
 	return DynamicBody::OnCollision(b, flags, relVel);
 }
 
+// FORK: cs29 -- CustomCodeDoc/change-sets/cs29-escape-pod.md. The hull of the player's ship has given out. When the pod's script is there, it hears of it at the end
+// of this time step and launches the pod. Until then nothing more can happen to the ship. The player never counts as dead.
+bool Ship::SavedByEscapePod(Body *attacker)
+{
+	if (!IsType(ObjectType::PLAYER) || Properties().Get("escape_pod").get_number() == 0.0) return false;
+
+	m_stats.hull_mass_left = 0;
+	Properties().Set("hullMassLeft", 0.0f);
+	Properties().Set("hullPercent", 0.0f);
+	SetInvulnerable(true);
+	Pi::game->RequestTimeAccel(Game::TIMEACCEL_1X);
+	LuaEvent::Queue("onPlayerShipLost", this, attacker ? attacker : static_cast<Body *>(this));
+	return true;
+}
+
 //destroy ship in an explosion
 void Ship::Explode()
 {
@@ -748,6 +764,7 @@ bool Ship::DoDamage(float kgDamage)
 			// FORK: cs24 -- CustomCodeDoc/change-sets/cs24-ships-that-vanish.md. Heat or pressure: tell the scripts, as for a crash into the planet
 			const Frame *frame = Frame::GetFrame(GetFrame());
 			Body *planet = frame ? frame->GetBody() : nullptr;
+			if (SavedByEscapePod(planet)) return true; // FORK: cs29
 			LuaEvent::Queue("onShipDestroyed", this, planet ? planet : static_cast<Body *>(this));
 
 			Explode();

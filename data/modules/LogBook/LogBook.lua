@@ -73,11 +73,11 @@ end
 -- For what other scripts notice, such as a fight or a changed opinion
 function M.event(text) add('Event', text) end
 
-function M.fight(enemies, destroyed, hull)
+function M.fight(enemies, destroyed, hull, lost)
 	local names = {}
 	for i, e in ipairs(enemies) do names[i] = e.name .. ' (' .. e.type .. ')' end
 	add('Event', string.interp(l.FIGHT, { enemies = table.concat(names, ', '), hull = hull,
-		result = destroyed == #enemies and l.RESULT_WON or destroyed > 0 and l.RESULT_SOME or l.RESULT_AWAY }))
+		result = lost and l.RESULT_LOST or destroyed == #enemies and l.RESULT_WON or destroyed > 0 and l.RESULT_SOME or l.RESULT_AWAY }))
 end
 
 -- ---------------------------------------------------------------------------------------------------------------------

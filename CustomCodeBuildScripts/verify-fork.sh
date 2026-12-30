@@ -3,7 +3,7 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/verify-fork.sh
-# Version: 1.22.0
+# Version: 1.23.0
 # Changed: 2026-12-29 03:27:17 PM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
@@ -174,6 +174,19 @@ check_guards() {
   g "cs17 no head tracking without a setting" 1 'if (port > 0) m_headtrackingManager->Connect' src/ship/ShipViewController.cpp
   g "cs17 off by default, and in the config file" 1 'map\["HeadtrackingPort"\] = "0"' src/GameConfig.cpp
   g "cs17 marker in ShipViewController.cpp" 1 'FORK: cs17' src/ship/ShipViewController.cpp
+  g "cs29 the pod comes before the player's death, twice" 2 'if (SavedByEscapePod(' src/Ship.cpp
+  g "cs29 scripts can launch the pod" 1 '"LaunchEscapePod", l_player_launch_escape_pod' src/lua/LuaPlayer.cpp
+  g "cs29 the pod has a name" 1 '"ESCAPE_POD": {' data/lang/ships/en.json
+  g "cs29 no pods for sale or parked at stations" 1 "def.id ~= 'escape_pod'" data/modules/BulkShips.lua
+  for mission in CargoRun Taxi FindPerson Scoop SearchRescue; do
+    g "cs29 $mission ends when the ship is lost" 1 'Event.Register("onPlayerShipLost"' "data/modules/$mission/$mission.lua"
+  done
+  g "cs30 markers in Character.lua" 7 'FORK: cs30' data/libs/Character.lua
+  g "cs30 everybody gets an age, also from a saved game" 3 'CharacterAge.begin(' data/libs/Character.lua
+  g "cs30 the start of a game gives the missing ages" 1 'CharacterAge.startGame(' data/libs/Character.lua
+  g "cs30 the advert shows the age" 1 'candidate:GetAge()' data/modules/CrewContracts/CrewContracts.lua
+  g "cs30 the player's screen shows the age" 1 'player:GetAge()' data/pigui/modules/info-view/02-personal-info.lua
+  g "cs30 the crew list and one member show the age" 2 ':GetAge())' data/pigui/modules/info-view/05-crew.lua
   g "cs37 the radar reaches as far as Sensors.lua says" 1 'MAX_RADAR_SIZE = 1000000000$' data/pigui/modules/radar.lua
   g "cs37 the labels in space reach as far as Sensors.lua says" 1 'IN_SPACE_INDICATOR_SHIP_MAX_DISTANCE = 1000000 ' data/pigui/views/game.lua
   g "cs36 adverts for lost cargo tell their price and what is illegal" 3 'FORK: cs36' data/modules/Scoop/Scoop.lua
@@ -271,4 +284,5 @@ echo "Total: $FAILS FAIL, $WARNS WARN"
 # 2026-12-29 - 1.20.0: Guard for cs39.
 # 2026-12-29 - 1.21.0: Guards for cs38.
 # 2026-12-29 - 1.22.0: Guards for cs37.
+# 2026-12-29 - 1.23.0: Guards for cs29 and cs30.
 #-------------------------------------------------------------------------------------/

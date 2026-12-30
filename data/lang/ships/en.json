@@ -1,4 +1,8 @@
 {
+  "ESCAPE_POD": {
+    "description": "ship name - base form",
+    "message": "Escape Pod"
+  },
   "AC33": {
     "description": "ship name - base form",
     "message": "AC-33 Dropstar"

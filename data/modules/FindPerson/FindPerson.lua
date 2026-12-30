@@ -582,6 +582,17 @@ Event.Register("onFrameChanged", onFrameChanged)
 Event.Register("onEnterSystem", onEnterSystem)
 Event.Register("onLeaveSystem", onLeaveSystem)
 Event.Register("onPlayerDocked", onPlayerDocked)
+-- FORK: cs29 -- CustomCodeDoc/change-sets/cs29-escape-pod.md. The ship is lost and the player is in the escape pod: the person who was on board goes home alone
+Event.Register("onPlayerShipLost", function (player)
+	for ref, mission in pairs(missions) do
+		if mission.flavour.taxi and mission.status == "PENDING_RETURN" then
+			Passengers.DisembarkPassenger(player, mission.wanted)
+			mission.wanted:UnSave()
+			mission:Remove()
+			missions[ref] = nil
+		end
+	end
+end)
 Event.Register("onPlayerUndocked", onPlayerUndocked)
 Event.Register("onShipFiring", onShipFiring)
 Event.Register("onShipHit", onShipHit)
