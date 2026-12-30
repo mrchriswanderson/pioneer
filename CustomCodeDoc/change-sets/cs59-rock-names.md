@@ -13,7 +13,7 @@ metadata:
 | --- | --- |
 | **Change set** | cs59 |
 | **Work item** | B-281, [issue 213](https://github.com/mrchriswanderson/pioneer/issues/213) |
-| **Status** | `COMMITTED`, not run in a game yet. For r3.2 (Proposed), after [cs52](cs52-real-rocks.md) |
+| **Status** | `LIVE-VERIFIED` in a hidden game. For r3.2 (Proposed), after [cs52](cs52-real-rocks.md) |
 | **Touches, upstream's** | `data/pigui/views/game.lua` |
 | **Files of ours** | `data/libs/Rocks.lua` (cs52), `CustomCodeBuildScripts/tests/rock-names.sh` |
 
@@ -39,4 +39,6 @@ Not in here: names that lie on each other or on the instruments (B-282).
 
 ## 4. Tests
 
-`CustomCodeBuildScripts/tests/rock-names.sh` lets a cloud grow and counts the names that the flight screen writes. It has not run yet. The mouse is not tested.
+`CustomCodeBuildScripts/tests/rock-names.sh` lets a cloud grow and counts the names that the flight screen writes. It passes (2026-12-30): with 24 dots of rocks on the screen, 9 had names, 4 of them precious metals. The farthest rock had none until it was the target, and moons kept theirs.
+
+**Not tested:** the name under the mouse, and how it looks in a picture.

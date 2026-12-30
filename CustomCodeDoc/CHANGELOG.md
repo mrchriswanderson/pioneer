@@ -30,7 +30,7 @@ metadata:
 ## 2026-12-30 -- Names only for the rocks that matter
 
 **Work item:** B-281
-**Status:** `COMMITTED`, for r3.2 (Proposed), not run in a game yet
+**Status:** `LIVE-VERIFIED` in a hidden game, for r3.2 (Proposed)
 
 - [cs59](change-sets/cs59-rock-names.md): the target, the 5 nearest rocks and the 5 nearest valuable ones show their names on the flight screen. The others are dots, with the name under the mouse.
 
