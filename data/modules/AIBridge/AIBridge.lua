@@ -23,6 +23,7 @@ local ShipDef = require 'ShipDef'
 local ui = require 'pigui'
 local TimeInfo = require 'pigui.modules.time-info' -- cs56
 local Destination = require 'pigui.modules.destination' -- cs57
+local ShipData = require 'ShipData' -- cs74
 local Practice = require 'modules.AIBridge.Practice'
 local Scan = require 'modules.AIBridge.Scan'
 local Memory = require 'modules.AIBridge.Memory' -- cs19
@@ -85,6 +86,7 @@ local client, lastCall   -- the AI that is connected, and the real time of its l
 local waits = {}         -- the calls of 'wait' that are still open
 
 Destination.aiProgram = function() return S and S.program end -- cs57
+ShipData.program = function() if S and S.program then return S.program.action, S.program.target end end -- cs74
 
 local function newState()
 	return {
@@ -386,6 +388,7 @@ local function status(a)
 			money = round(PlayerState.GetMoney()),
 		},
 		place = measure(nil),
+		motion = ShipData.short(), -- cs74
 		nav_target = brief(P:GetNavTarget()),
 		program = programInfo(S.program),
 		standing_order = S.orders,
@@ -914,6 +917,8 @@ local function check(a)
 end
 
 -- What the AI does by itself, and what it asks the player
+local concern
+do -- cs61: a block, because Lua allows only 200 local names at the top of a file, and this one was full
 local ILLEGAL = { goods = 'it is about illegal goods', arms = 'it is about weapons for a dealer' }
 
 -- Why a mission is illegal, or nil
@@ -937,7 +942,7 @@ local function riskyJob(ad)
 end
 
 -- Why the player has to be asked, or nil
-local function concern(station, a, deal)
+function concern(station, a, deal)
 	if not S.allowed then return 'the player has the controls' end
 	if fullAutonomy() then return nil end -- cs36
 	if a.action == 'accept_mission' then
@@ -958,6 +963,7 @@ local function concern(station, a, deal)
 		return 'you have spent ' .. money(purse.total) .. ' since the player set the limit. They can start a new count in the window'
 	end
 end
+end -- of the block for 'concern'
 
 local BIG_DEAL = 1000  -- from this price on, the Log Book keeps what the AI did in full autonomy (cs36)
 
@@ -1042,6 +1048,7 @@ end
 local function finish(state, reason)
 	local p = S.program
 	if not p then return end
+	if state ~= 'reached' then ShipData.keep(p.label .. ' ' .. state .. ': ' .. reason) end -- cs74
 	S.program = nil
 	p.state, p.reason, p.measured = state, reason, measure(p.target)
 	S.last = p
@@ -1299,6 +1306,14 @@ local function updateProgram()
 	if p.frames > 5 and p.idle > (p.action == 'mine' and 10 or 0) then
 		finish('stopped', 'the autopilot was switched off in the game')
 	end
+end
+
+-- cs74: a warning about the flight wakes a waiting AI. The ship flies on: what to do is for the AI and the player to say
+local function tellMotion()
+	local text, why = ShipData.update()
+	if not text then return end
+	event(text .. '. pioneer_telemetry shows the details', why)
+	chatLine('note', text:sub(1, 1):upper() .. text:sub(2))
 end
 
 local function stopProgram(reason)
@@ -1818,9 +1833,9 @@ local commands = {
 
 	nearby = { args = { name = 'string', kind = 'string', limit = 'number' }, run = nearby },
 
-	radar = { args = { target = 'string', name = 'string', kind = 'string', flying = 'boolean', distance_km = 'number', limit = 'number', skip = 'number' }, run = function(a) -- cs37
+	radar = { args = { target = 'string', name = 'string', kind = 'string', flying = 'boolean', distance_km = 'number', limit = 'number', skip = 'number', fixed = 'boolean' }, run = function(a) -- cs37, cs74: fixed
 		local one = a.target and findShip(a.target)
-		local out = onRadar({ body = one, name = a.name, kind = a.kind, flying = a.flying, distance_km = a.distance_km, limit = a.limit, skip = a.skip })
+		local out = onRadar({ body = one, name = a.name, kind = a.kind, flying = a.flying, distance_km = a.distance_km, limit = a.limit, skip = a.skip, fixed = a.fixed })
 		if one and out.found == 0 then error(one.label .. ' is out of sight now. Nothing was done.', 0) end
 		return out
 	end },
@@ -1900,6 +1915,15 @@ local commands = {
 		S.program = p
 		chatLine('note', label .. ' started')
 		return { started = programInfo(p), replaced = replaced, next = 'use pioneer_wait; pioneer_time makes a long trip shorter' }
+	end },
+
+	-- cs74: only looks, so it needs no permission
+	telemetry = { args = { last_s = 'number' }, run = function(a)
+		local s = math.max(0, math.min(a.last_s or 10, 60))
+		local now, rows = ShipData.now(), array()
+		if not now then error('the ship is in hyperspace: there is nothing to measure.', 0) end
+		if s > 0 then for i, r in ipairs(ShipData.last(s)) do rows[i] = array(r) end end
+		return { now = now, summary = s > 0 and ShipData.summary(s) or nil, columns = #rows > 0 and array(ShipData.columns) or nil, last = #rows > 0 and rows or nil }
 	end },
 
 	time = { args = { acceleration = 'string', ignore_slowdown = 'string' }, run = function(a)
@@ -2037,6 +2061,8 @@ end
 -- ---------------------------------------------------------------------------------------------------------------------
 -- The window
 
+local draw
+do -- cs61: a block, as above for 'concern'
 local colors = ui.theme.colors
 local la = Lang.GetResource('module-alliances') -- cs18
 
@@ -2110,7 +2136,7 @@ local function setJobs(asks)
 	end
 end
 
-local function draw()
+function draw()
 	if not textStep then findTextStep() end
 	local percent = TEXT_STEPS[textStep] / 100
 	local size = Vector2(math.min(ui.screenWidth * 0.24 * percent, ui.screenWidth - 24), math.min(ui.screenHeight * 0.36 * math.max(percent, 1), ui.screenHeight - 24))
@@ -2255,6 +2281,7 @@ local function draw()
 		end)
 	end)
 end
+end -- of the block for 'draw'
 
 -- ---------------------------------------------------------------------------------------------------------------------
 -- Hooks into the game
@@ -2314,6 +2341,7 @@ end)
 Event.Register('onGameStart', function()
 	S = newState()
 	Destination.setByAI(nil) -- cs57
+	ShipData.reset() -- cs74
 	waits = {}
 	local kept = Practice.carried()
 	if kept then S.allowed, S.orders = kept.allowed, kept.orders end
@@ -2365,6 +2393,7 @@ Masks.news = function(text) if S then event(text); chatLine('note', text) end en
 EscapePod.news = function(text, wake) if S then event(text, wake); chatLine('note', text) end end
 Event.Register('onPlayerShipLost', function()
 	if not S then return end
+	ShipData.keep('the ship is lost') -- cs74
 	finish('failed', 'the ship is lost')
 	S.react, S.offer = nil, nil
 	endFight('lost the ship')
@@ -2386,6 +2415,7 @@ ui.registerModule('game', { id = 'ai-bridge', showInHyperspace = true, draw = fu
 	if not S or not Game.player or not AIBridge.Port() then return end
 	updateProgram()
 	tellWarp()
+	tellMotion() -- cs74
 	watchFight()
 	watch()
 	Practice.update()
