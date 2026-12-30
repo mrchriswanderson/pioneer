@@ -106,7 +106,7 @@ Event.Register('onGameStart', function()
 	Timer:CallAt(Game.time + 1, function()
 		Space.PutShipIntoOrbit(P, place('Adrastea'))
 		P:SetFlightControlState('CONTROL_AUTOPILOT')
-		p = { target = place('Adrastea'), tons = 10 }
+		p = { target = place('Adrastea'), tons = 25 }
 		Mining.start(p)
 	end)
 end)

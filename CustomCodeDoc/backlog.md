@@ -300,7 +300,7 @@ A small release between r3.1 and r4 (Chris, 2026-12-30: "Can we make a release r
   - **A gentle catch:** the scoop takes a rock that comes slowly, and a fast one hits the hull
   - A rock that is too big for the hold is shot again, and breaks
   - The AI lists the rocks, catches a chosen one, breaks a big one, and is told what to keep
-- [ ] **B-250** **Bug** ([issue 169](https://github.com/mrchriswanderson/pioneer/issues/169)): after mining, the game tells the AI that a stopped ship keeps its speed, and the status shows no speed. The fix is in [cs52](change-sets/cs52-real-rocks.md), and still has to run in a test game
+- [ ] **B-250** **Bug** ([issue 169](https://github.com/mrchriswanderson/pioneer/issues/169)): after mining, the game tells the AI that a stopped ship keeps its speed, and the status shows no speed. The fix is in [cs52](change-sets/cs52-real-rocks.md), and works in a hidden game
 - [ ] **B-254** **Shoot rubbish to clean it up** ([issue 173](https://github.com/mrchriswanderson/pioneer/issues/173); Chris, 2026-12-30). Rubbish up to 5 t turns into dust, and bigger rubbish breaks first. The mining program always cleans up, and the AI can skip it. Rarely something of value is inside: 1 in 100 small ones, 1 in 10 big ones. In [cs52](change-sets/cs52-real-rocks.md) sec. 5.1
 
 ### 4.2 Release r4: the ship computer

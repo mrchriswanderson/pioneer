@@ -146,9 +146,9 @@ big=$(grep -o '{[^{}]*"goods":"metal_ore"[^{}]*}' <<< "$ANSWER" | while read -r 
   echo "$(grep -o '"tons":[0-9]*' <<< "$rock" | cut -d: -f2) $(grep -o 'cargo:[0-9]*' <<< "$rock")"
 done | sort -n | awk '$1 > 1 && $1 <= 16 { r = $2 } END { print r }')
 [ -n "$big" ] || fail "no ore of more than a ton"
+tons=$(grep -o '{[^{}]*"goods":"metal_ore"[^{}]*}' <<< "$ANSWER" | grep "\"$big\"" | grep -o '"tons":[0-9]*' | cut -d: -f2)
 ask fly '{"action":"catch","target":"cargo:999"}';                                has 'no loose cargo'
 ask fly '{"action":"mine","target":"body:1","keep":"gold"}';                      has '"ok":false'
-tons=$(grep -o '{[^{}]*"goods":"metal_ore"[^{}]*}' <<< "$ANSWER" | grep "\"$big\"" | grep -o '"tons":[0-9]*' | cut -d: -f2)
 ask fly "{\"action\":\"break\",\"target\":\"$big\"}";                            has '"started"'
 until_done reached
 # The parts that the AI is told have the tons of the rock together

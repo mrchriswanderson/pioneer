@@ -101,6 +101,17 @@ in game time: 3 shots for 16 t in 57 seconds with 5 MW, and 4 shots for 50 t in 
 So a small ship earns half as much for each load, because heavy ore fills the hold before there is gold in it, but it is full six times as fast. A big ship earns 4 to 5 times as much for each hour. An hour with the 5 MW cannon would be about 1,000 t, more
 than nearly every hold, so the flights to the station decide. They are not measured. **If it is too much,** `RollTons` in `src/MinedPiece.cpp` is the place to change it.
 
+**With cleaning (sec. 5.1),** 5 MW, one flight of 150 seconds each, in game time, with a hold that never fills:
+
+| | Cleaning on | Cleaning off |
+| --- | --- | --- |
+| Shots, and the time for one | 8, 19 s | 10, 15 s |
+| Mined | 32 t | 34 t |
+| Cleaned | 16 t in 21 s, nothing left | 9 pieces left |
+| **An hour that is only mining,** calculated | **About $80,000** | **About $94,000** |
+
+The finds are in these numbers. They add about 6% to a shot in good ground, and up to 32% in poor ground, nearly all of it from the small rubbish. One flight each is a small sample, and 17 MW is not measured with cleaning.
+
 ## 7. Tests
 
 In hidden games, 2026-12-30:
@@ -119,8 +130,11 @@ In hidden games, 2026-12-30:
 | All 18 tests, on this version with the published r3.1 in it | Pass |
 
 | A real AI in the packed app, at Amalthea | It listed the rocks, caught 5 t in about 10 seconds with no damage, broke a rock of 10 t, and mined with `keep`. It thought that the 10 t became 20 t, but two of the four rocks came from an earlier shot |
+| Ground full of rubbish with something in all of it: the test `rubbish` | 14 pieces turned to dust, 5 broke, 8 finds had the right tons, no good rock was hit, nothing was left within 2 km. A find survived saving and loading |
+| The chances, drawn 200,000 times | 1.07% of small rubbish, 9.9% of big rubbish |
+| The answers after a stop and a break, and the speed in the status (B-250): `ai-rocks` | Right |
 
-**Not run in the game yet:** the answer after a stop, the speed in the status, and the tons of the parts in the answer after a break (B-250).
+**Not seen yet:** the dust in a picture, and a shot that is held back for a ship or station in the line.
 
 **Not tested:** the tooltip with the mouse; `keep` and `max_tons` in a whole mining trip; a rock too heavy for the hold with a real AI; an asteroid with strong gravity; a rock that hits a ship of somebody else; a saved game of this version in an older one.
 
