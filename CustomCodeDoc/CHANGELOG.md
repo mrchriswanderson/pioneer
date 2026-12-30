@@ -20,6 +20,13 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-30 -- The AI sees the screen, a draft
+
+**Work item:** B-246, [issue 162](https://github.com/mrchriswanderson/pioneer/issues/162)
+**Status:** `COMMITTED`, documents only
+
+- [2026-12-30-ai-pictures-and-screen.md](2026-12-30-ai-pictures-and-screen.md): the copilot takes a picture of the game on request, and later shows things on the screen and keeps pictures in the Log Book. Nothing is built.
+
 ## 2026-12-30 -- Warp by program, more on the system map, and scan detectors, for r4
 
 **Work item:** B-236 to B-241
@@ -32,12 +39,12 @@ metadata:
 - Sec. 5.8 there: your own ship on the system overview. Nothing is built.
 - Sec. 6.5 there: detectors that tell who scans us, and from where. Other ships have them too. Nothing is built.
 
-## 2026-12-30 -- The system map no longer closes the game over an empty cloud
+## 2026-12-30 -- The info panel of the system map survives an empty cloud
 
 **Work item:** B-243
-**Status:** `AWAITING REVIEW`, for r3.2. The main case was seen to work in a hidden game, the rest is not tested yet
+**Status:** `AWAITING REVIEW`, for r3.2, seen to work in hidden games
 
-- [cs54](change-sets/cs54-gone-cloud.md): a hyperspace cloud does not stay selected on the system map when its ship has come out or the cloud is gone. An open menu of a ship or cloud that is gone closes.
+- [cs54](change-sets/cs54-gone-cloud.md): a hyperspace cloud does not stay selected on the system map when its ship has come out or the cloud is gone. Before, the info panel went blank until the game was started again. An open menu of a ship or cloud that is gone closes.
 
 ## 2026-12-30 -- r3.1 is published
 

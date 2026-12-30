@@ -139,7 +139,7 @@ These are features of the whole, not single tools. They are the main reason to f
 | | | Switching to another ship: the player has one ship | No |
 | `ksp_events` | What happened since the last look | Events in every answer | Today |
 | | | `pioneer_log`, the whole flight | Step 3 |
-| `ksp_screenshot` | A picture of the game, with a free camera | Useful for telling the player about a view | Idea |
+| `ksp_screenshot` | A picture of the game, with a free camera | Useful for telling the player about a view | Idea, B-246: [draft](2026-12-30-ai-pictures-and-screen.md) |
 | `ksp_terrain` | Height, slope and buildings at a spot | Only useful with a landing autopilot | Idea |
 | `ksp_structure` | The load on each joint, heat, g-force | Pioneer's ships do not break apart at joints. The hull is in the status | No |
 | `ksp_air` | Drag, lift, stability | Not needed: the AI does not steer | No |
