@@ -37,7 +37,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-292**. B-287 is taken by work that is not merged yet, and so are B-245, B-255, B-232, B-234, B-235, B-283 and B-284.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-292**. B-287 is taken by work that is not merged yet, and so are B-245, B-255, B-232, B-234, B-235, B-283, B-284 and B-295 to B-298.
   B-181, B-215 and B-222 to B-224 are taken by work that is not merged yet. B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -369,6 +369,7 @@ can think and react in real time, and can take the controls at any moment. What 
 - [ ] **B-279** **A ship filter for the system map, for hostile ships** (Chris, 2026-12-30). (Proposed) All, hostile only, friends only. Hostile ships stand out by color and shape, and only what the player can know counts. After B-168: [issue 210](https://github.com/mrchriswanderson/pioneer/issues/210), [design](2026-12-29-sensor-parts.md) sec. 5.9
 - [ ] **B-240** **The true size of a planet on the system map:** when you zoom in and the planet is larger than its icon, the icon goes away, and the whole planet can be clicked. Cut down by Chris on 2026-12-30: no larger icons when zoomed out, because
   they would hide ships and names. r4 is a proposal: [issue 148](https://github.com/mrchriswanderson/pioneer/issues/148), [design](2026-12-29-sensor-parts.md) sec. 5.7
+- [ ] **B-299** **A station on the ground of a small moon seems to float** on the system map (Chris, 2026-12-30, at Thebe Gas Refinery: "Maybe we put a line connected to the surface"). (Proposed) A short line to the ground, and the moon drawn as large as a ball looks. The release waits for Chris: [issue 250](https://github.com/mrchriswanderson/pioneer/issues/250)
 - [ ] **B-241** **Your own ship on the system overview,** the view that lines up the planets (Chris, 2026-12-30: "it would be nice to see your ship"). (Proposed) A small icon beside the body where the ship is, and on a line to the target while it
   travels. r4 is a proposal: [issue 150](https://github.com/mrchriswanderson/pioneer/issues/150), [design](2026-12-29-sensor-parts.md) sec. 5.8
 - [ ] **B-256** **Show where the autopilot or the AI copilot is heading** (Chris, 2026-12-30: "I'm not sure where the Copilot or Autopilot is heading"): an icon at the destination, the time until arrival, and possibly a marker that the AI places itself (Chris).
@@ -824,6 +825,7 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | New: B-299, a station that seems to float on the system map (Chris). The release waits for Chris. |
 | 2026-12-30 | New in r7: B-290, engines that fail, with hits and crashes first, then age and missed service (Chris). New: B-291, a tow when the ship cannot move (Chris). r5 is a proposal. |
 | 2026-12-30 | New, release open: B-289, the AI as a real first officer, and a setting for system commands (Chris). |
 | 2026-12-30 | New in r4: B-288, what is on board and how the autopilot flies (Chris). |
