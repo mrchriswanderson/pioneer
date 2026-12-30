@@ -273,7 +273,8 @@ Chris, 2026-12-30: "Can we have the ability to click on the info panel and get m
 
 - **Distance and speed are in neither.** They are on the flight screen, next to the ship that you have chosen.
 - **It works at any distance,** and the values are exact. Only a mask can make shields and hull false (cs14).
-- **The advanced target scanner shows nothing more** than the simple one. All places in the code only ask whether there is a scanner at all. It is logged as [issue 149](https://github.com/mrchriswanderson/pioneer/issues/149).
+- **The advanced target scanner finds more, but the screen does not show it.** It also reads guns, shield generators and missiles, and only the AI gets them ([issue 149](https://github.com/mrchriswanderson/pioneer/issues/149)). And it sees through a
+  mask sooner ([cs14](change-sets/cs14-mask.md) sec. 3).
 
 **The new view (Proposed, r4).** A click on the info panel opens it, and a second click closes it. Each line shows only what our own sensors or the other ship's beacon provide:
 
@@ -286,11 +287,12 @@ Chris, 2026-12-30: "Can we have the ability to click on the info panel and get m
 | **Size** | Radar (sec. 5.4) | No line |
 | **Hyperdrive, mass, cargo** | A target scanner | "Needs a target scanner" |
 | **Hull and shields** | A target scanner. A mask can make them false | "Needs a target scanner" |
+| **Guns, shield generators, missiles** | An advanced target scanner. A mask can make guns and shields false | "Needs an advanced target scanner" |
 | **How old, and how sure** | With each reading (sec. 12.1) | |
 
 - **Two buttons:** set it as target, and fly there with the autopilot.
 - **A missing line says what it needs.** So you see what a better sensor would give you.
-- **A use for the advanced target scanner:** hyperdrive, mass and cargo could need that one, and the simple one keeps hull, shields and type. That takes something away from today's simple scanner, so it is for Chris to decide.
+- **With the advanced target scanner** the view also shows guns, shield generators and missiles, as the AI reads them today.
 - **The map can show another time.** Its buttons move the planets and ships forward. The view then says "now" for all its values, because sensors see no future.
 - **The AI reads the same lines,** and no more, by the same way as the radar (`pioneer_radar`).
 - **Without the sensor work** a small version is possible earlier: distance, speed and closing speed of any ship on the map, exact as everything there is today.
