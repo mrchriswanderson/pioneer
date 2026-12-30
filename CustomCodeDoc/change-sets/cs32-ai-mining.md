@@ -46,7 +46,9 @@ pieces off the ground of an asteroid, they fly off at 100 to 200 m/s, and a carg
 
 **Nothing in the rules or prices of the game has changed.**
 
-## 3. What it earns
+**Since [cs52](cs52-real-rocks.md)** (r3.2) a shot gives several rocks of different weight, the catch is gentle, and a piece is given up after 120 seconds. What it earns is there too.
+
+## 3. What it earns, before cs52
 
 **Measured once:** a hold of 16 tons at Adrastea took 425 seconds of game time, 75 of them for the last 48 km of the way. That is **22 seconds for each shot**. No piece was missed, the hull
 stayed at 100%, and 3.7% of the fuel was used. At a station near Jupiter the load was worth about **$600**: 13 t metal ore, 1 t alloys, 2 t rubbish. There was no precious metal in it, and that is where the money is.

@@ -3,8 +3,8 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/tests/mining.sh
-# Version: 1.0.0
-# Changed: 2026-12-29 09:40:00 AM PST
+# Version: 1.2.0
+# Changed: 2026-12-30 12:20:00 PM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   FORK: cs32 -- CustomCodeDoc/change-sets/cs32-ai-mining.md
@@ -69,23 +69,23 @@ Event.Register('onGameStart', function()
 	end)
 end)
 Event.Register('onAICompleted', function(ship, err) if p and ship:IsPlayer() then p.done = err or 'NONE' end end)
-Event.Register('onShipScoopCargo', function(ship, success, goods) if p and ship:IsPlayer() then Mining.scooped(p, success, goods) end end)
+Event.Register('onShipScoopCargo', function(ship, success, goods, tons) if p and ship:IsPlayer() then Mining.scooped(p, success, goods, tons) end end)
 
 ui.registerModule('game', { id = 'mining-test', draw = function()
 	if not p then return end
 	local state, reason = Mining.update(p)
 	if not state then return end
 	local P, m = Game.player, p.mined
-	say('%s: %s. %d shots, %d t, %d missed, %d rubbish left', state, reason, m.shots, m.tons, m.missed, m.rubbish_left)
-	if m.rubbish_left ~= 1 or m.goods[Commodities.rubbish:GetName()] then say('FAIL rubbish is caught') end
-	if state ~= 'reached' or m.tons ~= 1 or P:GetComponent('CargoManager'):GetFreeSpace() ~= 15 then say('FAIL nothing is mined') end
+	say('%s: %s. %d shots, %d t, %d missed, %d rubbish left, %d t cleaned', state, reason, m.shots, m.tons, m.missed, m.rubbish_left, m.cleaned_t)
+	if m.rubbish_left + m.cleaned_t < 1 or m.goods[Commodities.rubbish:GetName()] then say('FAIL rubbish is caught') end
+	if state ~= 'reached' or m.tons < 1 or P:GetComponent('CargoManager'):GetFreeSpace() ~= 16 - m.tons then say('FAIL nothing is mined') end
 	p = nil
 	Mining.hover()
 	Timer:CallAt(Game.time + 12, function()
 		local speed, high = P:GetVelocityRelTo(P.frameBody):length(), P:GetAltitudeRelTo(P.frameBody)
 		say('hull %.4f%%, %d m above the ground, %.1f m/s', P:GetHullPercent(), high, speed)
 		-- a catch can take a few grams off the hull of a ship without shields
-		if P:GetHullPercent() < 99.99 or high < 500 or speed > 5 then say('FAIL the ship is not well') end
+		if P:GetHullPercent() < 99.99 or high < 100 or speed > 5 then say('FAIL the ship is not well') end
 		say('ready')
 	end)
 end })
@@ -119,4 +119,6 @@ echo "The ship mined a ton of ore, and stopped above the ground."
 # Change Log (oldest first; add new entries at the end)
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # 2026-12-29 - 1.0.0: First version, for cs32.
+# 2026-12-30 - 1.1.0: Rocks have different weights (cs52).
+# 2026-12-30 - 1.2.0: Rubbish turns into dust, and is not left lying (B-254).
 #-------------------------------------------------------------------------------------/

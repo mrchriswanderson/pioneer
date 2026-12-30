@@ -3,8 +3,8 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/package-mac-app.sh
-# Version: 1.3.0
-# Changed: 2026-12-26 07:46:08 AM PST
+# Version: 1.5.0
+# Changed: 2026-12-30 06:20:00 AM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   Packs the compiled game as out/Pioneer.app, which starts with a double-click.
@@ -25,6 +25,7 @@
 #
 #   Usage:
 #     CustomCodeBuildScripts/package-mac-app.sh             # out/Pioneer.app
+#     TEST_NUMBER=2 CustomCodeBuildScripts/package-mac-app.sh   # shows "r3.2 test 2" on the screen
 #     CustomCodeBuildScripts/package-mac-app.sh --release   # and the zip file
 #     CustomCodeBuildScripts/package-mac-app.sh --help
 #     CustomCodeBuildScripts/package-mac-app.sh --version
@@ -228,6 +229,10 @@ add_version() {
   else
     release=$(git -C "$ROOT" describe --tags --exact-match HEAD 2>/dev/null) || release=$FORK_RELEASE
   fi
+  # A copy for Chris to try: TEST_NUMBER=2 makes "r3.2 test 2" of "r3.2-dev". A tagged release keeps its own name
+  if [ -n "${TEST_NUMBER:-}" ] && [ "$release" = "$FORK_RELEASE" ]; then
+    release="${FORK_RELEASE%-dev} test $TEST_NUMBER"
+  fi
   printf '{ "version": "%s %s" }\n' "$release" "$commit" > "$CONTENTS/Resources/data/fork-version.json"
 }
 
@@ -311,4 +316,5 @@ info "done. Double-click $APP"
 #                      what we are running).
 # 2026-12-26 - 1.4.0: The copilot's download has the handbook for AI captains in it (Chris:
 #                      a wiki for the people who set up the AI).
+# 2026-12-30 - 1.5.0: TEST_NUMBER, so that Chris can tell the test copies apart.
 #-------------------------------------------------------------------------------------/

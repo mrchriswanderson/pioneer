@@ -15,6 +15,7 @@
 #include "Shields.h"
 #include "collider/CollisionSpace.h"
 #include "collider/Geom.h"
+#include "collider/GeomTree.h" // FORK: cs52
 #include "galaxy/SystemBody.h"
 #include "scenegraph/Animation.h"
 #include "scenegraph/CollisionGeometry.h"
@@ -154,6 +155,30 @@ void ModelBody::SetColliding(bool colliding)
 	}
 }
 
+// FORK: cs52 -- CustomCodeDoc/change-sets/cs52-real-rocks.md
+static RefCountedPtr<CollMesh> ScaledCollisionMesh(CollMesh &from, double scale)
+{
+	const GeomTree *tree = from.GetGeomTree();
+	std::vector<vector3f> corners = tree->GetVertices();
+	for (vector3f &v : corners)
+		v *= float(scale);
+	const std::vector<Uint32> indices(tree->GetIndices(), tree->GetIndices() + 3 * tree->GetNumTris());
+	const std::vector<Uint32> flags(tree->GetTriFlags(), tree->GetTriFlags() + tree->GetNumTris());
+
+	RefCountedPtr<CollMesh> mesh(new CollMesh());
+	mesh->SetGeomTree(new GeomTree(tree->GetNumVertices(), tree->GetNumTris(), corners, indices, flags));
+	mesh->GetAabb() = Aabb(from.GetAabb().min * scale, from.GetAabb().max * scale, float(from.GetRadius() * scale));
+	mesh->SetNumTriangles(from.GetNumTriangles());
+	return mesh;
+}
+
+void ModelBody::SetScale(double scale)
+{
+	m_scale = scale;
+	SetClipRadius(m_model->GetDrawClipRadius() * scale);
+	RebuildCollisionMesh();
+}
+
 void ModelBody::RebuildCollisionMesh()
 {
 	Frame *f = Frame::GetFrame(GetFrame());
@@ -162,7 +187,7 @@ void ModelBody::RebuildCollisionMesh()
 		DeleteGeoms();
 	}
 
-	m_collMesh = m_model->GetCollisionMesh();
+	m_collMesh = m_scale == 1.0 ? m_model->GetCollisionMesh() : ScaledCollisionMesh(*m_model->GetCollisionMesh(), m_scale); // FORK: cs52
 	double maxRadius = m_collMesh->GetAabb().GetRadius();
 
 	//static geom
@@ -310,7 +335,7 @@ void ModelBody::RenderModel(Graphics::Renderer *r, const Camera *camera, const v
 	if (Pi::game)
 		renderTime = Pi::game->GetTime() + (Pi::GetGameTickAlpha() * Pi::game->GetTimeStep());
 	m_model->SetRenderTime(renderTime);
-	m_model->Render(matrix4x4f(viewTransform * GetInterpMatrix()));
+	m_model->Render(matrix4x4f(viewTransform * GetInterpMatrix() * matrix4x4d::ScaleMatrix(m_scale))); // FORK: cs52
 }
 
 void ModelBody::TimeStepUpdate(const float timestep)
