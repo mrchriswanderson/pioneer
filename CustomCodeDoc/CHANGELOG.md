@@ -20,6 +20,15 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-30 -- The crew: hiring, jobs, and reasons, a draft
+
+**Work item:** B-059, [issue 269](https://github.com/mrchriswanderson/pioneer/issues/269), and B-320 to B-322, [issue 270](https://github.com/mrchriswanderson/pioneer/issues/270), [issue 271](https://github.com/mrchriswanderson/pioneer/issues/271) and [issue 272](https://github.com/mrchriswanderson/pioneer/issues/272)
+**Status:** `COMMITTED`, documents only
+
+- [2026-12-30-crew.md](2026-12-30-crew.md): hiring today and by the AI, a job for each skill, repair times, tuned sensors, five variables with reasons, cabins for crew, and the crew after the escape pod. Nothing is built.
+- [2026-12-30-damage-and-towing.md](2026-12-30-damage-and-towing.md) sec. 4: everyone can repair, along a time line (Chris). The fixed 2 hours are gone.
+- Two bugs of the original Pioneer, found by reading: B-324, [issue 273](https://github.com/mrchriswanderson/pioneer/issues/273), and B-325, [issue 274](https://github.com/mrchriswanderson/pioneer/issues/274).
+
 ## 2026-12-30 -- The rules of a game, a draft
 
 **Work item:** B-310, [issue 264](https://github.com/mrchriswanderson/pioneer/issues/264)
