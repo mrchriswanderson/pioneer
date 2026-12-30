@@ -40,6 +40,7 @@ the `CustomCode*` folders, `wiki/` and `business-brain/`. **What this is not:** 
 | Read the design for pirates, alliances and faking a scan. The releases are decided, the details are a draft | [2026-12-26-pirates-alliances-and-deception.md](2026-12-26-pirates-alliances-and-deception.md) |
 | Read the draft of the technology tree: what exists, what can come, how it spreads, ten mixed ideas, and a proposal for research. Partly decided | [2026-12-29-technology-tree.md](2026-12-29-technology-tree.md) |
 | Read the draft for four tracks (science, military, trade, faith) that build up the universe, and for NPC captains with careers. Not decided | [2026-12-29-tracks-and-captains.md](2026-12-29-tracks-and-captains.md) |
+| Read the draft for industry: refining, fuel from planets, making parts, and plants that you build or buy, up to a station of your own. Not decided | [2026-12-29-industry.md](2026-12-29-industry.md) |
 | Read the draft of the relics' back story: two stories, how they play and end, and four ways to send a message between stars. Partly decided | [2026-12-29-relic-stories.md](2026-12-29-relic-stories.md) |
 | Read the draft of a map that you discover: what is hidden, how planets are found, maps to trade, who names things, finds that help you travel. Partly decided | [2026-12-29-map-discovery.md](2026-12-29-map-discovery.md) |
 | Switch on head tracking, or read what a later release could add | [head-tracking.md](head-tracking.md) |
@@ -99,6 +100,7 @@ steps marked **(operator)** in [upstream-merge-and-review.md](upstream-merge-and
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | The draft for industry joins the index. |
 | 2026-12-29 | The draft plan for our own identity joins the index. |
 | 2026-12-29 | The page about Pioneer's other repositories joins the index. |
 | 2026-12-29 | The draft of the map that you discover joins the index. |
