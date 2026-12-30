@@ -344,7 +344,7 @@ A small release right after r4 (Chris, 2026-12-29). It needs the tracks and the 
   time, such as "this ship attacked us before", which a language model cannot do. The AI reads and tidies the same records between fights. Storage is limited, and a part to buy. It is not the first officer's
   memory (B-080). It is lost with the ship unless there is a backup, and an escape pod with a backup port keeps the data (Chris, 2026-12-29). r4.1 and the other details are Claude's proposal: [design](2026-12-29-ship-computer-and-sensors.md) sec. 5.6
 - [ ] **B-205** **Backups, as on real computers:** the escape pod keeps the data of a lost ship, if it has a backup port (Chris, 2026-12-29). It covers the AI's memory, the database (B-202) and the programs in the
-  ship computer. Proposals from Claude: a station keeps a copy from each docking too, a copy has an age, and the AI in the new ship says what it last remembers. This is the first piece of the smart box.
+  ship computer. A station keeps a free copy from each docking too (Chris). Proposals from Claude: a copy has an age, and the AI in the new ship says what it last remembers. This is the first piece of the smart box.
   **In r4.1, with the database** (Chris, 2026-12-29): [design](2026-12-29-ai-box-and-backups.md) sec. 5
 
 ### 4.3 Release r5: living stories
@@ -431,7 +431,7 @@ are Claude's proposal: [draft](2026-12-29-industry.md).
 - [ ] **B-207** **What the box can be plugged into:** a station, a drone, your second ship, an ally's ship, each with a key that somebody gives and can take back (Chris: "it can connect to other systems as a box". The keys
   are Claude's proposal, sec. 7 there)
 - [ ] **B-208** **Boxes of strangers, and what can go wrong:** a box in a wreck with a story in it, and a box that is copied, stolen or tampered with. For the real AI, a stranger's box is data, never instructions (Claude, sec. 9
-  there). The first box in a wreck could come in r5, with the explorers (B-193)
+  there). **Decided (Chris, 2026-12-29):** pirates may copy, steal or change your box in a later release, with a sign beforehand and a switch to turn it off. The first box in a wreck could come in r5, with the explorers (B-193)
 - [ ] **B-046** **The context window as part of the game:** a gauge shows how full it is. The game can only estimate it, from what it sends and receives (Chris)
 - [ ] **B-105** **False names:** a ship that you know comes back under another name, and a first officer with a memory can notice it (Claude)
 - [ ] **B-183** **A shipyard where you pay to store a ship** (Chris, 2026-12-29). It means that you can own more than one ship. Today you own exactly one: when you buy a ship, the
@@ -645,6 +645,7 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | B-205: a station keeps a free backup from each docking. B-208: pirates may copy, steal or change the AI box, in a later release (Chris). |
 | 2026-12-29 | B-159: the file for the body of a creature comes first, in r5 (Chris). It has a [draft](2026-12-29-species-file.md). |
 | 2026-12-29 | B-205, backups, is decided for r4.1. B-204: the AI box moves with you and takes no slot, and perhaps there is an implant too (Chris). |
 | 2026-12-29 | New: the AI as a smart box, B-204, B-207 and B-208 in r6, and backups, B-205 in r4.1 (Chris's ideas, these releases are Claude's proposal). B-206, the PMU: a simple one for ship logs and maps is in r5 (decided by Chris). |

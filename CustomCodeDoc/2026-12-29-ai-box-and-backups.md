@@ -173,7 +173,7 @@ to play along. **Only a new chat really forgets.** The player should be told thi
 
 | Place | How fresh | What it saves you from | What it costs |
 | --- | --- | --- | --- |
-| **The station** | The last docking. Made by itself each time you dock | A lost ship | Free. Reading it needs a way to that station (sec. 5.4) |
+| **The station** (Chris) | The last docking. Made by itself each time you dock | A lost ship | Free. Reading it needs a way to that station (sec. 5.4) |
 | **The escape pod, with a backup port** (Chris) | The last calm moment, at most 5 minutes of play old. Made by itself | A lost ship | 500 credits, and a PMU inside it |
 | **The box and the ship computer copy each other** | The same | A changed ship computer, or a broken part. **Not** a lost ship, because both are in it | Space in both |
 | **A PMU in your hold, or with a friend** (sec. 6) | When you wrote it | A lost ship, if it is somewhere else | A PMU |
@@ -323,7 +323,7 @@ in reality:     AI app (host) - client - our MCP server  -  the game, which chec
 
 **Rules that keep it fair:**
 
-- **Nothing happens without a sign beforehand,** and a player can switch theft and tampering off.
+- **Nothing happens without a sign beforehand,** and a player can switch copying, theft and tampering off (Chris, 2026-12-29).
 - **The game never changes the AI's entries in secret for good.** It marks what it changed in its own data, so the truth can always be found and restored.
 - **Only words that the game made up are planted.** They never contain orders, because a real model reads them.
 
@@ -375,14 +375,14 @@ By today's knowledge it needs only scripts. **Not tried.** Effort: two change se
 
 ## 11. To decide
 
-Questions 1 to 4 were in form Mac-1229-3263. Chris left 3 and 4 blank, so they are open.
+Questions 1 to 4 were in form Mac-1229-3263. Chris answered all four with A. Question 5 is open, in form Mac-1229-83b6.
 
 | # | Question | Options | Recommended |
 | --- | --- | --- | --- |
 | 1 | **When does the first piece come?** | A. r4.1, with the database. B. r6, with the whole box. C. r4, for the AI's memory alone | **Decided: A** (Chris) |
 | 2 | **What is the box, when you change ships?** | A. A part without a slot, which moves with you. B. A part in a slot, sold with the ship. C. A thing in the hold | **Decided: A** (Chris) |
-| 3 | **Does the station keep a free copy at each docking?** | A. Yes. B. Only when you ask and pay. C. No, only the pod | A. A beginner then loses a trip, not everything |
-| 4 | **May pirates copy, steal or change the box?** | A. Yes, later, with a warning and a switch. B. Only copy and steal. C. Never | A |
+| 3 | **Does the station keep a free copy at each docking?** | A. Yes. B. Only when you ask and pay. C. No, only the pod | **Decided: A** (Chris). A beginner then loses a trip, not everything |
+| 4 | **May pirates copy, steal or change the box?** | A. Yes, later, with a warning and a switch. B. Only copy and steal. C. Never | **Decided: A** (Chris) |
 | 5 | **How does the AI exist?** (sec. 2.1) | A. A box, and an implant that keeps the bond. B. Only an implant. C. Only a box | A |
 
 **Decided by Chris on 2026-12-29:** the smart box with a memory from which it starts up, and which connects to the ship, the computers and other systems. The pod keeps the data if it has a backup port. The database is in the
@@ -420,5 +420,6 @@ The setting `PIONEER_CAPTAIN` is in the setup of everybody who has installed the
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | Decided (Chris): a free backup at each docking, and pirates may copy, steal or change the box in a later release, with a sign beforehand and a switch. |
 | 2026-12-29 | Decided (Chris): the first piece comes in r4.1, and the box moves with you and takes no slot. New: sec. 2.1, an implant (Chris's idea, the three ways are a proposal). |
 | 2026-12-29 | First version (Chris: "we need to create the idea of the AI Agent as a smart box"). Backups, the PMU and the three parts joined on the same evening (Chris). |
