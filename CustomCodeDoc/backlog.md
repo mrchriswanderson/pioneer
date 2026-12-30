@@ -359,7 +359,8 @@ A small release right after r4 (Chris, 2026-12-29). It needs the tracks and the 
   Decided too (Chris): your own array with drones and satellites, a station's for a fee, and a friendly band's by a deal
 - [ ] **B-202** **A database in the ship computer:** whom you met, where, what they flew and what happened (Chris, 2026-12-29: "I like the database in the computer"). A program looks things up in real
   time, such as "this ship attacked us before", which a language model cannot do. The AI reads and tidies the same records between fights. Storage is limited, and a part to buy. It is not the first officer's
-  memory (B-080). It is lost with the ship unless there is a backup, and an escape pod with a backup port keeps the data (Chris, 2026-12-29). r4.1 and the other details are Claude's proposal: [design](2026-12-29-ship-computer-and-sensors.md) sec. 5.6
+  memory (B-080). It is lost with the ship unless there is a backup, and an escape pod with a backup port keeps the data (Chris, 2026-12-29). r4.1 and the other details are Claude's proposal: [design](2026-12-29-ship-computer-and-sensors.md) sec. 5.6.
+  **Wider since 2026-12-30:** it holds every object that was scanned, not only ships, because Chris asked for "databases and link to objects we scanned". What a record holds is a proposal: [catalog](2026-12-29-sensor-parts.md) sec. 12.7
 - [ ] **B-205** **Backups, as on real computers:** the escape pod keeps the data of a lost ship, if it has a backup port (Chris, 2026-12-29). It covers the database (B-202) and the programs in the
   ship computer. The AI and its memory need none, because they are in the captain (B-204). A station keeps a free copy from each docking too (Chris). Proposals from Claude: a copy has an age, and the AI says what the computer lost. A page with the AI's memory comes with it.
   **In r4.1, with the database** (Chris, 2026-12-29): [design](2026-12-29-ai-box-and-backups.md) sec. 5
