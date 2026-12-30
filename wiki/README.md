@@ -53,6 +53,7 @@ reviews code and design. **What this is not:** our own documents. Those are in `
 | [The mask](the-mask.md) | 2026 | our own page | A device that makes a ship look stronger or weaker to a scan, how to use it, and how to see through one. New in r3 of this fork. |
 | [Mining asteroids](mining-asteroids.md) | 2026 | our own page | How to mine an asteroid by hand or with the AI copilot, what the ship needs, what comes out, and what it earns. |
 | [Errands](errands.md) | 2026 | our own page | Errands are small missions with a story on the Bulletin Board. What kinds there are, what they need, and which are dangerous. |
+| [How many objects can the game handle](how-many-objects.md) | 2026 | our own page | How many ships, containers and rocks the game can handle at once on each processor, and how to measure yours. The tables are still empty. |
 | [Log Book and saved games](log-book-and-saved-games.md) | 2026 | our own page | The Log Book of missions, events and notes, when the game saves by itself, and how to go on another day. New in r3 of this fork. |
 
 ### Playing the game
