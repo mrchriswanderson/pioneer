@@ -36,7 +36,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-214**.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-216**.
   B-122 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -314,6 +314,8 @@ can think and react in real time, and can take the controls at any moment. What 
 - [ ] **B-030** **Flight plans:** the AI writes a list of steps, the game checks it and flies it alone, with a safe stop when a step fails
 - [ ] **B-041** **Sensors as limits:** delay, range and accuracy decide what a program knows, and better sensors improve them. A sensor also shows how visible the player's own ship is to others (Chris)
 - [ ] **B-042** The same sensor limits for the player's ship and the AI ships, pirates too (Claude's idea, decided by Chris on 2026-12-29)
+- [ ] **B-215** **Fights with the smallest gun that do not end:** with the aim by radar (B-042), a starter ship and a strong pirate dodge most shots, and shields recharge. About half of these test fights
+  are open after 5 minutes. To look at: pirates that give up after a while, slower shields under fire, or a pilot that dodges less. Measured in [cs46](change-sets/cs46-pirate-sensors.md) sec. 4
 - [ ] **B-168** **Sensor parts and upgrade modules, and a radar screen that shows only what they pick up** (Chris, 2026-12-29: "We need to create the parts for sensors and the upgrade modules"). The same limits
   hold for the player and the AI. A proposal with five radars, two silent sensors and five modules: [2026-12-29-sensor-parts.md](2026-12-29-sensor-parts.md). Decided too (Chris,
   2026-12-29): traders and police say by radio where they are, pirates stay silent, and a sensor needs no power in r4
@@ -665,6 +667,7 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | B-215, fights with the smallest gun that do not end. |
 | 2026-12-29 | New, with no release yet: ships for each species, B-209 to B-213. Parts of two species do not mix without a shared history, and hybrid parts can come from history or research (Chris). It has a [draft](2026-12-29-species-ships.md). |
 | 2026-12-29 | B-204: the AI is only an implant in the captain, and is never lost (Chris). So B-205 backs up the ship computer, and what pirates can do in B-208 is open again. |
 | 2026-12-29 | New in r3.1: B-203, a bug: ships that are gone stayed on lists and were saved. |
