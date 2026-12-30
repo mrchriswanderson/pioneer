@@ -34,6 +34,13 @@ metadata:
 
 - [cs59](change-sets/cs59-rock-names.md): the target, the 5 nearest rocks and the 5 nearest valuable ones show their names on the flight screen. The others are dots, with the name under the mouse.
 
+## 2026-12-30 -- Engines that fail, and a tow, a draft
+
+**Work item:** B-290, [issue 244](https://github.com/mrchriswanderson/pioneer/issues/244), and B-291, [issue 245](https://github.com/mrchriswanderson/pioneer/issues/245)
+**Status:** `COMMITTED`, documents only
+
+- [2026-12-30-damage-and-towing.md](2026-12-30-damage-and-towing.md): what damage does today, which ships still fly with an engine lost, repair, the autopilot, and a tow. Numbers were calculated outside the game. Nothing is built.
+
 ## 2026-12-30 -- More than one window, and a lock for the screen, two drafts
 
 **Work item:** B-247, [issue 164](https://github.com/mrchriswanderson/pioneer/issues/164), B-248, [issue 167](https://github.com/mrchriswanderson/pioneer/issues/167), and B-246
@@ -41,6 +48,13 @@ metadata:
 
 - [2026-12-30-more-than-one-window.md](2026-12-30-more-than-one-window.md): a second screen in a web browser, and pull-out panels. Nothing is built.
 - [2026-12-30-ai-pictures-and-screen.md](2026-12-30-ai-pictures-and-screen.md) sec. 8.1: a lock with three steps for an AI that changes the screen. Nothing is built.
+
+## 2026-12-30 -- The AI as a real first officer, a draft
+
+**Work item:** B-289, [issue 240](https://github.com/mrchriswanderson/pioneer/issues/240)
+**Status:** `COMMITTED`, documents only
+
+- [2026-12-30-first-officer-in-the-world.md](2026-12-30-first-officer-in-the-world.md): the rule for tools and texts, a setting for saving and loading, and the texts that break the role today. Nothing is built.
 
 ## 2026-12-30 -- Programs with modules, and a Computer panel, a draft
 
