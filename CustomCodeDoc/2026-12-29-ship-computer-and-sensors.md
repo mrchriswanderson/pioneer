@@ -479,7 +479,17 @@ db.put('place', 'Good ground', { near = ship.near, position = ship.ground, size 
 ```
 
 - **The numbers say where a spot is:** Amalthea has a radius of 83 km. The rich spot of the example is 83,200 m from its center, so it is about on the ground.
-- **The player gets a button** "Save this place" in the Computer panel, with a name and a size (Proposed). The AI does the same with `pioneer_computer`.
+
+**Three ways to save a spot.** Chris, 2026-12-30: "So in this case, we would ask AI Copilot to store the spot for later, or make it a menu selection in the computer to store the value? Or a program to find options and insert them." All three, and they write the same record. **(Proposed)**, in this order:
+
+| Way | How | Key | `by` |
+| --- | --- | --- | --- |
+| **1. The Computer panel** | A button "Save this place", with a name and a size | The name that the player types. Without one, the moon and the next free number | `player` |
+| **1. The AI** | "Remember this spot": `put` in `pioneer_computer` | The name that the player says | `AI` |
+| **2. The mining program** | Notes the ground where it filled the hold | The moon and a number, such as `Amalthea, Sol 1` | `miner` |
+| **3. A scout** | Tries several spots, and saves the good ones | The same | `miner` |
+
+A spot that is saved already is changed, not saved twice: the program first asks `db.near`. The scout, and what it can really find out: [program modules](2026-12-30-program-modules.md) sec. 5.1.
 
 **The position turns with the body.** So a spot on the ground stays the same spot. Amalthea turns once in 12 hours and has a radius of 83 km, so its ground moves with 12 m/s: without the turning, a good place would be wrong by up to 44 km after an hour. The game already measures from a planet or moon in this way, for latitude
 and longitude (read in the code, not tried). Three cases:
@@ -1040,6 +1050,7 @@ drone 2   working              4 ships are known only through the array
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | Sec. 5.6: three ways to save a spot (Chris named them). The order and the keys are a proposal. |
 | 2026-12-30 | Sec. 5.6: a place can have a size (Chris). New as a proposal: `ship.position`, `ship.ground`, and meters for places, as for every other distance of a program. |
 | 2026-12-30 | Sec. 5.6: records can hold short lists, such as a position (Chris). `db.near` and the rule that a position turns with its body are a proposal. |
 | 2026-12-30 | Chris: the database comes in r4, as a simple store with a type and a key. Sec. 5.6 is new, with measured look-ups and three questions. A program may sell what it mined and buy fuel up to an agreed sum. |
