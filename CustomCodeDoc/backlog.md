@@ -36,8 +36,8 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-215**.
-  B-181 is taken by work that is not merged yet. B-120 to B-129 are kept for work that is under way.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-221**.
+  B-181 and B-215 are taken by work that is not merged yet, and B-216 to B-219 are kept for the work on mined rocks. B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
 - **A bug gets a number here too**, and its text starts with **Bug:**. How bugs are handled, and who decides what: [README.md](README.md) sec. 3.
@@ -608,6 +608,16 @@ above: what you build could count for its track (B-140). A station of your own (
 - [ ] **B-212** **Hybrid parts:** made by two species together, with something of each (Chris, 2026-12-29). They come from a shared history, or maybe from research into the technologies of both (Chris). That research uses the
   steps of B-137 and the trust of B-139. Claude proposes that each has one strength and one price that neither parent has, and is sold only where both live (sec. 5)
 
+**Tractor beams** (Chris, 2026-12-30). **No release yet.** To talk about first, and there is no design.
+
+- [ ] **B-220** **Realistic tractor beams:** what kind of technology it is, what it can do, and what it needs, in energy and in the work around it (Chris: "At some point, we need to talk about the technology
+  that we would call tractor beams"). It would touch mining (B-156), the power limit (B-173) and research (B-137)
+  - **Three steps that build on each other** (Proposed): *magnetic*, only for metal and only close by; *electric*, which charges a rock and then pulls it, with a very small force in reality; and
+    *sub-quantum*, which is invented and found by research
+  - **What it costs** (Proposed): the beam pulls your own ship too. Its power and heat compete with shields and guns. A running beam is easy to detect. Dust, spin and hard turns break the hold
+  - **What it is for** (Proposed): mining, rescuing escape pods, towing wrecks, and holding a ship
+  - **Not checked yet:** the physics here is from memory. Look it up before it goes into a design
+
 **Places between the stars** (Chris, 2026-12-29). **No release yet.**
 
 - [ ] **B-175** **Places between the stars,** such as a drifting colony ship (Claude's idea, Chris said yes on 2026-12-29 to an entry without a release). It needs work in the engine: a ship can only
@@ -670,6 +680,7 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | New, with no release yet: B-220, realistic tractor beams, to talk about first (Chris). |
 | 2026-12-29 | Ships for each species: the slow stone's people first, one empty wreck in r5 (B-209, B-210), flying ships in r7 (B-211, and B-214 is new), choosing parts in r8 (B-213) (Chris). B-212 has no release yet. |
 | 2026-12-29 | B-208: pirates may go after the ship computer's programs and database, in a later release, and never the AI (Chris). |
 | 2026-12-29 | New, with no release yet: ships for each species, B-209 to B-213. Parts of two species do not mix without a shared history, and hybrid parts can come from history or research (Chris). It has a [draft](2026-12-29-species-ships.md). |
