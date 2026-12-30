@@ -37,7 +37,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-286**. B-245, B-247, B-248, B-255, B-232, B-234, B-235, B-279, B-283 and B-284 are taken by work that is not merged yet.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-287**. B-245, B-247, B-248, B-255, B-232, B-234, B-235, B-279, B-283 and B-284 are taken by work that is not merged yet.
   B-181, B-215 and B-222 to B-224 are taken by work that is not merged yet. B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -351,6 +351,8 @@ can think and react in real time, and can take the controls at any moment. What 
   ice from icy asteroids, sold as water. Some look alike to the radar on purpose. r4 is a proposal and waits for Chris: [list](2026-12-29-sensor-parts.md) sec. 12.10
 - [ ] **B-233** **Bug, suspected** ([issue 147](https://github.com/mrchriswanderson/pioneer/issues/147)): at normal time the autopilot turns one axis after the other, and the engines wait. When the goal is behind the ship and exactly to its side, the first axis has nothing to do, and the
   turn never ends. The mining autopilot hung that way, and now turns all axes at once ([cs52](change-sets/cs52-real-rocks.md)). Other flights use the same turn in `Propulsion::AIFaceDirection`, as in the original game. Not seen there
+- [ ] **B-286** **Programs with modules, and a Computer panel to choose them** (Chris, 2026-12-30: "a full program and a menu for the modules so we do not need to load up each time"). Modules start each other, read one database (B-202), and wait in a storage when they do not run.
+  (Proposed) A mining program with ten modules ran outside the game. Three questions wait for Chris: [issue 226](https://github.com/mrchriswanderson/pioneer/issues/226), [draft](2026-12-30-program-modules.md)
 - [ ] **B-236** **A program of the ship computer watches the warp** (Chris, 2026-12-30: "do we also want the program to have an autopilot watch for warping?"). The autopilot keeps its own slowdown (B-232), and a program adds rules on top,
   such as slower for an unknown contact or for low fuel. It works without an AI too. r4 and the details are Claude's proposal. A radar that reaches 100 km warns too late at high warp: [design](2026-12-29-ship-computer-and-sensors.md) sec. 5.7
 - [ ] **B-237** **Details of a ship on the system map**, which should become "a go to place to do things" (Chris): a click on the info panel shows more, "like distance speed, mass" (Chris, 2026-12-30). Today it shows the type, and with a target scanner hyperdrive, mass and cargo. (Proposed) Also closing
@@ -807,6 +809,7 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | New: B-286, programs with modules and a Computer panel (Chris). r4 is a proposal. |
 | 2026-12-30 | New: B-285, "Show in System Map" in the system overview (Chris). The release waits for Chris. |
 | 2026-12-30 | New, from a flight that kept only precious metals: B-280, mining in turns, B-281 and B-282, fewer names on the flight screen. The release waits for Chris. |
 | 2026-12-30 | From the first mining flight with a real AI: B-250 and B-251, two bugs, and B-252 and B-253, two wishes. New in r3.2: B-254, shoot rubbish to clean it up, with a small chance of a find (Chris). |
