@@ -40,7 +40,7 @@ Raiders of one party tell each other where you are. A toll taker or a lone pirat
 
 ## 2. How it works
 
-- **Aiming:** `RadarTrack` keeps the last position, speed and acceleration. Between two looks the autopilot assumes that the target goes on like that. A ship that flies straight is hit as before, and a ship that dodges less often.
+- **Aiming:** `RadarTrack` keeps the last position, speed and acceleration. Between two looks the autopilot assumes that the target goes on like that. It believes a thrust only when two looks in a row show it, so a short dodge fools it and a steady burn does not. A ship that flies straight is hit as before, and a ship that dodges less often.
 - **The property `radar_every`** says how often a ship's radar looks. A ship without it looks once a second.
 - **The search:** `Chase.lua`. The scripts of the pirates send their ships through it, **never with `AIKill` or `AIFlyTo` at the player**. When a pirate has lost the player, its autopilot has no target, so it cannot follow by accident.
 - **Behind a planet:** `Tracks.between(a, b)`.
