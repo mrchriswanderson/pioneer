@@ -1,17 +1,17 @@
 ---
-name: cs74-repair-parts
-description: Change set cs74 -- hits and crashes damage ship parts, and a yard or people on board repair them. Read it before you change what damages a part, what a damaged part is worth, or how it is repaired.
+name: cs75-repair-parts
+description: Change set cs75 -- hits and crashes damage ship parts, and a yard or people on board repair them. Read it before you change what damages a part, what a damaged part is worth, or how it is repaired.
 metadata:
   status: draft -- for Chris to review
   owner: Chris
   written: 2026-12-30
 ---
 
-# cs74: damaged parts, and their repair
+# cs75: damaged parts, and their repair
 
 | | |
 | --- | --- |
-| **Change set** | cs74 |
+| **Change set** | cs75 |
 | **Work item** | B-312, step 4, [issue 266](https://github.com/mrchriswanderson/pioneer/issues/266) |
 | **Status** | On a branch, on top of [cs67](cs67-fit-in-flight.md). **Not tried in the game yet:** only the scripts were tested, without a screen |
 | **Touches** | `data/modules/Equipment/Stats.lua`, `data/pigui/modules/station-view/06-shipRepairs.lua`, `data/pigui/modules/info-view/05-crew.lua` |

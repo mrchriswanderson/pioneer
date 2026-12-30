@@ -13,7 +13,7 @@ local Game = require 'Game'
 local Hiring = require 'modules.CrewContracts.CrewContracts'
 local HullRepair = require 'modules.CrewWork.HullRepair' -- cs73
 local PartFit = require 'modules.CrewWork.PartFit' -- cs67
-local PartMend = require 'modules.CrewWork.PartMend' -- cs74
+local PartMend = require 'modules.CrewWork.PartMend' -- cs75
 local Parts = require 'modules.AIBridge.Parts' -- cs67
 local PlayerState = require 'PlayerState'
 local ShipDef = require 'ShipDef'
@@ -258,7 +258,7 @@ local function stopWork(a)
 	return { stopped = label, note = 'what is finished stays' }
 end
 
--- cs74: people on board repair a damaged part. Again somebody has to say yes
+-- cs75: people on board repair a damaged part. Again somebody has to say yes
 local function repairPart(a, tools)
 	if not a.part then no "'part' is needed: a damaged part from pioneer_station 'installed'" end
 	local part, who = Parts.findAny(a.part), named(a)

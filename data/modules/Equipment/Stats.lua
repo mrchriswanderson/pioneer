@@ -26,7 +26,7 @@ local format_multiplier = function(v) return string.format("%.1fx", v) end
 
 ---@return EquipType.UI.Stats[]
 function EquipType:GetDetailedStats()
-	local equipHealth = self.condition or 1 -- FORK: cs74 -- CustomCodeDoc/change-sets/cs74-repair-parts.md, also in the cards below
+	local equipHealth = self.condition or 1 -- FORK: cs75 -- CustomCodeDoc/change-sets/cs75-repair-parts.md, also in the cards below
 	local powerDraw = 0
 
 	-- If this is a hyperdrive the mass should not include the fuel tank, because fuel reservoir

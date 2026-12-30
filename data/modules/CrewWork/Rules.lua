@@ -14,7 +14,7 @@ return {
 	DRIVE = { class = 2, level = 4 },
 	-- To mend the hull with metal alloys, anywhere
 	HULL = { level = 1 },
-	-- Damaged parts (cs74): for each so many percent of hull that are lost, one part loses from 'least' to 'most' of its condition, down to 'floor'
+	-- Damaged parts (cs75): for each so many percent of hull that are lost, one part loses from 'least' to 'most' of its condition, down to 'floor'
 	DAMAGE = { hull = 5, least = 0.1, most = 0.3, floor = 0.1 },
 	-- To repair a part with metal alloys: how good it gets, and if a part on the hull can be repaired in flight. A yard makes it as new
 	MEND = { best = 0.75, hull_in_flight = false },

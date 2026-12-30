@@ -16,8 +16,8 @@ local Game = require 'Game'
 local Lang = require 'Lang'
 local PlayerState = require 'PlayerState'
 local PartFit = require 'modules.CrewWork.PartFit' -- cs67
-local PartHealth = require 'PartHealth' -- cs74
-local PartMend = require 'modules.CrewWork.PartMend' -- cs74
+local PartHealth = require 'PartHealth' -- cs75
+local PartMend = require 'modules.CrewWork.PartMend' -- cs75
 local ShipDef = require 'ShipDef'
 local SpareParts = require 'SpareParts' -- cs65
 
@@ -269,7 +269,7 @@ local function refreshScreen()
 	if tab and (tab.id == 'equipmentMarketView' or tab.id == 'shipMarketView') then view:refreshTab(view.currentTab) end
 end
 Parts.refreshScreen = refreshScreen
--- cs74: a part in the ship or in the hold
+-- cs75: a part in the ship or in the hold
 function Parts.findAny(handle)
 	for _, part in ipairs(hold():GetParts()) do if handles[part] == handle then return part end end
 	return find(handle)
@@ -378,7 +378,7 @@ Parts.deals = {
 		end }
 	end,
 
-	-- cs74: the yard makes a damaged part as new
+	-- cs75: the yard makes a damaged part as new
 	repair_part = function(station, a)
 		local part = Parts.findAny(a.part)
 		if PartHealth.of(part) == 1 then error(part:GetName() .. ' is not damaged. Nothing was done.', 0) end
@@ -407,7 +407,7 @@ local function round(x, n) local m = 10 ^ (n or 0); return math.floor(x * m + 0.
 local function clean(text) return text and tostring(text):gsub('%s+', ' '):match('^ ?(.-) ?$') or nil end
 local function sizeOf(part) return part.slot and part.slot.size or nil end
 
--- cs74: what to add about a part that is damaged
+-- cs75: what to add about a part that is damaged
 local function damage(part, entry)
 	if PartHealth.of(part) == 1 then return entry end
 	local station = Game.player:GetDockedWith()

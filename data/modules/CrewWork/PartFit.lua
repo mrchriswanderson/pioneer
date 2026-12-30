@@ -12,7 +12,7 @@ local CrewWork = require 'modules.CrewWork.CrewWork'
 local EquipSet = require 'EquipSet'
 local Game = require 'Game'
 local Lang = require 'Lang'
-local PartHealth = require 'PartHealth' -- cs74
+local PartHealth = require 'PartHealth' -- cs75
 local Rules = require 'modules.CrewWork.Rules'
 local SpareParts = require 'SpareParts'
 
@@ -63,7 +63,7 @@ local function labelOf(part)
 	return part.work_label
 end
 
-PartFit.labelOf, PartFit.onHull = labelOf, onHull -- cs74
+PartFit.labelOf, PartFit.onHull = labelOf, onHull -- cs75
 
 -- The part in the hold, its place, and what is in that place now. Or nil and the reason
 local function find(data)

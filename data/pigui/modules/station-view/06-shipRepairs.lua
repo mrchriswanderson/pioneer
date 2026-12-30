@@ -15,9 +15,9 @@ local ModelSpinner = require 'PiGui.Modules.ModelSpinner'
 local ModelSkin = require 'SceneGraph.ModelSkin'
 local Lang = require 'Lang'
 local PlayerState = require 'PlayerState'
-local PartHealth = require 'PartHealth' -- FORK: cs74 -- CustomCodeDoc/change-sets/cs74-repair-parts.md
+local PartHealth = require 'PartHealth' -- FORK: cs75 -- CustomCodeDoc/change-sets/cs75-repair-parts.md
 local l = Lang.GetResource("ui-core")
-local lparts = Lang.GetResource("module-spareparts") -- FORK: cs74
+local lparts = Lang.GetResource("module-spareparts") -- FORK: cs75
 
 local rescaleVector = ui.rescaleUI(Vector2(1, 1), Vector2(1600, 900), true)
 
@@ -191,7 +191,7 @@ local function resetPreview()
 	changesMade = false
 end
 
--- FORK: cs74 -- the damaged parts, in the ship and in the hold
+-- FORK: cs75 -- the damaged parts, in the ship and in the hold
 local function drawPartRepair()
 	local list, station = PartHealth.damaged(Game.player), Game.player:GetDockedWith()
 	if #list == 0 or not station then return end
@@ -252,7 +252,7 @@ local function drawShipRepair()
 			ui.gauge(gaugePos, hullPercent, '', l.HULL_INTEGRITY, 0, 100, icons.hull, true, colors.gaugeEquipmentMarket, l.HUD_HULL_STRENGTH, widgetSizes.gaugeWidth, ui.getTextLineHeightWithSpacing())
 
 			ui.newLine()
-			drawPartRepair() -- FORK: cs74
+			drawPartRepair() -- FORK: cs75
 
 			ui.withFont(pionillium.heading, function()
 				local paintshopAvailable = determinePaintshopAvailability()

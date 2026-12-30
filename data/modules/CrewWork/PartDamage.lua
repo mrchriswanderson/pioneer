@@ -1,7 +1,7 @@
 -- Copyright © 2008-2026 Pioneer Developers. See AUTHORS.txt for details
 -- Licensed under the terms of the GPL v3. See licenses/GPL-3.txt
 
--- FORK: cs74 -- CustomCodeDoc/change-sets/cs74-repair-parts.md
+-- FORK: cs75 -- CustomCodeDoc/change-sets/cs75-repair-parts.md
 --
 -- What a hit or a crash does to the parts of the player's ship. It follows the hull, so that every kind of damage counts, also heat.
 

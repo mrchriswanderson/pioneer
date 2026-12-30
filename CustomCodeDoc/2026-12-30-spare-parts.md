@@ -162,7 +162,7 @@ spare like the others here.
 | **1. Store** | Buy a part into the hold, take one out into the hold, sell it from there: [cs65](change-sets/cs65-parts-in-the-hold.md) | r4 | Built, and it works in the game |
 | **2. Equip and replace at a yard** | Fit a part from the hold, swap it with the one in its place and keep the old one, with the fitting level of sec. 2: [cs66](change-sets/cs66-fit-from-the-hold.md). Then the trade-in of [cs64](change-sets/cs64-keep-parts.md) | r4, **together with step 1** | Both are built, and work in the game |
 | **3. Replace without a yard** | In flight or landed, by the rules of sec. 3, by the captain or the crew, over some hours: [cs67](change-sets/cs67-fit-in-flight.md) | r4 | Built. Tried in the game while docked, not in flight |
-| **4. Repair** | The small version below: [cs74](change-sets/cs74-repair-parts.md) | r4 | Built, not tried in the game yet |
+| **4. Repair** | The small version below: [cs75](change-sets/cs75-repair-parts.md) | r4 | Built, not tried in the game yet |
 
 **After that:** a hired engineer does step 3 and 4 better, and parts float in space and are stolen (with B-174).
 
@@ -191,7 +191,7 @@ spare like the others here.
 
 | When | What |
 | --- | --- |
-| 2026-12-30 | Sec. 7: the first version of repair is planned for r4 and built as cs74. Damaged parts keep working until r7. |
+| 2026-12-30 | Sec. 7: the first version of repair is planned for r4 and built as cs75. Damaged parts keep working until r7. |
 | 2026-12-30 | Decided (Chris): a good engineer may fit a class 1 or 2 hyperdrive in space. What can be replaced where is looked at again in r8 (B-332). |
 | 2026-12-30 | Sec. 6: the AI has no hands, and asks the yard, the crew or the captain (Chris). |
 | 2026-12-30 | Sec. 7: Chris set the order, so it is a plan of four steps now, with a small first version of repair. Step 1 is cs65. |

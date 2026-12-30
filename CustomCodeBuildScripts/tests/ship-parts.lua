@@ -1058,7 +1058,7 @@ _, why = crewOrder { action = 'fit_part' }
 has('it needs a part', why, "'part' is needed")
 
 -- ---------------------------------------------------------------------------------------------------------------------
--- cs74: damaged parts and their repair
+-- cs75: damaged parts and their repair
 
 local PartHealth, PartMend, alloys = require 'PartHealth', require 'modules.CrewWork.PartMend', stub.Commodities.metal_alloys
 require 'modules.CrewWork.PartDamage'

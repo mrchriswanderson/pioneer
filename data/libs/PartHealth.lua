@@ -1,7 +1,7 @@
 -- Copyright © 2008-2026 Pioneer Developers. See AUTHORS.txt for details
 -- Licensed under the terms of the GPL v3. See licenses/GPL-3.txt
 
--- FORK: cs74 -- CustomCodeDoc/change-sets/cs74-repair-parts.md
+-- FORK: cs75 -- CustomCodeDoc/change-sets/cs75-repair-parts.md
 --
 -- The condition of a ship part: 1 is as new. A part is worth its price times its condition, everywhere where something reads its price.
 -- It works at any condition: parts that fail come in r7 (B-290).

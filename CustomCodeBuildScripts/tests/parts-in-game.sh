@@ -7,7 +7,7 @@
 # Changed: 2026-12-30 03:15:00 PM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
-#   FORK: cs64 to cs67, cs74 -- CustomCodeDoc/2026-12-30-spare-parts.md
+#   FORK: cs64 to cs67, cs75 -- CustomCodeDoc/2026-12-30-spare-parts.md
 #   Ship parts in the real game, in a hidden window, docked at Cydonia:
 #     trade   saves the game, puts a laser into the hold and swaps it into the ship on the equipment
 #             page, keeps parts in the ship market, buys a Mola Mola, and saves again
@@ -363,5 +363,5 @@ echo "Parts go into the hold, into the ship and along to a new one, and a save k
 # Change Log (oldest first; add new entries at the end)
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # 2026-12-30 - 1.0.0: First version, for cs64 to cs67.
-# 2026-12-30 - 1.1.0: Damaged parts and work in flight, for cs74.
+# 2026-12-30 - 1.1.0: Damaged parts and work in flight, for cs75.
 #-------------------------------------------------------------------------------------/
