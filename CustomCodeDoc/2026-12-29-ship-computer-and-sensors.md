@@ -441,7 +441,7 @@ Chris, 2026-12-29: "I like the database in the computer." It is B-202. The reaso
 | **`db.put(type, key, values)`** | Writes. If the record is there, only the named values change |
 | **`db.get(type, key)`** | The one record, or `nil` |
 | **`db.find(type, values, most)`** | A list of the records with these values, the newest first, 10 if `most` is not given. In place of the values it takes a function, for a test such as "more than 60 t" |
-| **`db.near(type, km, most)`** | The records with a position within so many km of the ship, the nearest first. Each result has `distance`, in km |
+| **`db.near(type, meters, most)`** | The records with a position within so many meters of the ship, the nearest first. Each result has `distance`, in meters |
 | **`db.remove(type, key)`** | Takes it away |
 
 **Every record gets three more values by itself:** `key`, `at`, the time of the last change, and `by`, who wrote it: the game, the AI, or the name of the program.
@@ -451,8 +451,8 @@ Chris, 2026-12-29: "I like the database in the computer." It is B-202. The reaso
 ```lua
 db.put('place', 'Rich spot', {
   near = 'Amalthea, Sol',
-  position = { 943.123, 2.123, 1.122 },
-  size = 10,
+  position = { 61200, 41800, 37900 },
+  size = 10000,
   ore_left = 943,
   ore_flag = true
 })
@@ -461,9 +461,9 @@ db.put('place', 'Rich spot', {
 - **A list holds 1 to 8 numbers, or 1 to 8 texts.** No list inside a list, and no names inside, such as `{ x = 1 }`. Each entry costs `put` one step.
 - **Numbers come back exactly** as they were written.
 - **`find` looks into lists:** `{ kinds = 'metal_ore' }` finds a record with `kinds = { 'metal_ore', 'rubbish' }`.
-- **`db.near` reads three agreed names:** `position`, three numbers in km from the center of the body; `near`, the key of that body (Chris's word for it); and `size`, which may be missing. A record without the first two, or with another body, is left out. So a wrong name such as `postion` is stored, but `near` does not find it. `check` in `pioneer_computer` warns of that.
+- **`db.near` reads three agreed names:** `position`, three numbers in meters from the center of the body; `near`, the key of that body (Chris's word for it); and `size`, which may be missing. A record without the first two, or with another body, is left out. So a wrong name such as `postion` is stored, but `near` does not find it. `check` in `pioneer_computer` warns of that.
 
-**`size` is the radius of the spot** (Chris wrote `size = 10000` for a place on 2026-12-30; that it is a radius is Claude's reading, **(Proposed)**). It is in the same unit as the position. `db.near` counts from the edge, so inside the spot the `distance` is 0. Tried outside the game:
+**`size` is the radius of the spot** (Chris wrote `size = 10000` for a place on 2026-12-30; that it is a radius is Claude's reading, **(Proposed)**). It is in meters, like the position and every other distance that a program reads, so 10000 is 10 km. `db.near` counts from the edge, so inside the spot the `distance` is 0. Tried outside the game:
 Chris's example came back with the right distance, and it costs no more steps.
 
 **Where a program gets a position.** It never has to calculate one:
@@ -475,10 +475,10 @@ Chris's example came back with the right distance, and it costs no more steps.
 | **`ship.ground`** | The spot on the ground straight below us. `nil` when the body has no ground, or is too far away |
 
 ```lua
-db.put('place', 'Good ground', { near = ship.near, position = ship.ground, size = 5 })
+db.put('place', 'Good ground', { near = ship.near, position = ship.ground, size = 5000 })
 ```
 
-- **The numbers say where a spot is:** Amalthea has a radius of 83 km. So 83 km from its center is on the ground, and the 943 km of the example is a point in space, 860 km up.
+- **The numbers say where a spot is:** Amalthea has a radius of 83 km. The rich spot of the example is 83,200 m from its center, so it is about on the ground.
 - **The player gets a button** "Save this place" in the Computer panel, with a name and a size (Proposed). The AI does the same with `pioneer_computer`.
 
 **The position turns with the body.** So a spot on the ground stays the same spot. Amalthea turns once in 12 hours and has a radius of 83 km, so its ground moves with 12 m/s: without the turning, a good place would be wrong by up to 44 km after an hour. The game already measures from a planet or moon in this way, for latitude
@@ -586,7 +586,6 @@ data, if it has a backup port."). So the escape pod (B-121) keeps the data only 
 | 1 | **Who writes into the database?** | A. The game notes ships and places by itself, and programs and the AI add to it. B. Only programs and the AI | A. It is useful from the first flight, without a program |
 | 2 | **May programs and the AI make types of their own,** such as `deal` or `wreck`? | A. Yes. B. Only the types of the game | A. It costs nothing, and we cannot guess all that is useful |
 | 3 | **What happens when the storage is full?** | A. The oldest record of the largest type goes, and pinned ones stay. B. Nothing new is written until somebody clears up | A. Nobody has to think of it in a fight |
-| 4 | **Which unit do places use?** | A. Meters, as all other readings of a program. Then `size = 10000` is 10 km. B. Kilometers, as in this section now | A. With two units, a program is soon wrong by a factor of 1,000 |
 
 ### 5.7 A program that watches the warp (B-236)
 
@@ -1041,7 +1040,7 @@ drone 2   working              4 ships are known only through the array
 
 | When | What |
 | --- | --- |
-| 2026-12-30 | Sec. 5.6: a place can have a size (Chris). New as a proposal: `ship.position`, `ship.ground`, and a question about the unit. |
+| 2026-12-30 | Sec. 5.6: a place can have a size (Chris). New as a proposal: `ship.position`, `ship.ground`, and meters for places, as for every other distance of a program. |
 | 2026-12-30 | Sec. 5.6: records can hold short lists, such as a position (Chris). `db.near` and the rule that a position turns with its body are a proposal. |
 | 2026-12-30 | Chris: the database comes in r4, as a simple store with a type and a key. Sec. 5.6 is new, with measured look-ups and three questions. A program may sell what it mined and buy fuel up to an agreed sum. |
 | 2026-12-30 | New: programs with modules and a Computer panel, sec. 5.8 (Chris asked for it). The details are a proposal, in a [draft](2026-12-30-program-modules.md) of their own. |
