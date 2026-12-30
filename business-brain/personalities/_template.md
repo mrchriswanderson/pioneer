@@ -1,6 +1,6 @@
 ---
 name: my-captain
-description: One sentence about this captain
+description: One sentence about this first officer
 metadata:
   status: my own
   owner: <your name, or leave it out>
@@ -34,6 +34,6 @@ metadata:
 
 ## I never
 
-- <Something this captain refuses to do>
+- <Something this first officer refuses to do>
 
-I follow [the captain's brief](../captain-brief.md). Where it and this page differ on asking, the law or safety, the stricter one wins.
+I follow [the first officer's brief](../captain-brief.md). Where it and this page differ on asking, the law or safety, the stricter one wins.

@@ -29,7 +29,7 @@ the `CustomCode*` folders, `wiki/` and `business-brain/`. **What this is not:** 
 | To... | Open |
 | --- | --- |
 | See the backlog and the checklist of each release | [backlog.md](backlog.md) |
-| Know what an AI captain is told, pick a personality, or read where the project is heading | [business-brain/README.md](../business-brain/README.md) |
+| Know what your AI, the first officer, is told, pick a personality, or read where the project is heading | [business-brain/README.md](../business-brain/README.md) |
 | Read the plan for the AI copilot and AI-flown ships | [2026-12-25-ai-ships-and-copilot.md](2026-12-25-ai-ships-and-copilot.md) |
 | Know what an AI needs access to in the game, area by area | [ai-agent-options.md](ai-agent-options.md) |
 | Compare our copilot with KSP AI Bridge, its model | [ksp-ai-bridge-features.md](ksp-ai-bridge-features.md) |
@@ -40,8 +40,13 @@ the `CustomCode*` folders, `wiki/` and `business-brain/`. **What this is not:** 
 | Read the design for pirates, alliances and faking a scan. The releases are decided, the details are a draft | [2026-12-26-pirates-alliances-and-deception.md](2026-12-26-pirates-alliances-and-deception.md) |
 | Read the draft of the technology tree: what exists, what can come, how it spreads, ten mixed ideas, and a proposal for research. Partly decided | [2026-12-29-technology-tree.md](2026-12-29-technology-tree.md) |
 | Read the draft for four tracks (science, military, trade, faith) that build up the universe, and for NPC captains with careers. Not decided | [2026-12-29-tracks-and-captains.md](2026-12-29-tracks-and-captains.md) |
-| Read the draft of the relics' back story: two stories, how they play and end, and four ways to send a message between stars. Partly decided | [2026-12-29-relic-stories.md](2026-12-29-relic-stories.md) |
-| Read the draft of a map that you discover: what is hidden, how planets are found, maps to trade, who names things, finds that help you travel. Partly decided | [2026-12-29-map-discovery.md](2026-12-29-map-discovery.md) |
+| Read the draft for industry: refining, fuel from planets, making parts, and plants that you build or buy, up to a station of your own. Partly decided | [2026-12-29-industry.md](2026-12-29-industry.md) |
+| Read the draft of the relics' back story: two stories, how they play and end, and four ways to send a message between stars, and the way into a new galaxy. Partly decided | [2026-12-29-relic-stories.md](2026-12-29-relic-stories.md) |
+| Read the draft of a map that you discover: what is hidden, how planets are found, maps to trade, who names things and who found them, the living map, explorers and their logs, finds that help you travel. Partly decided | [2026-12-29-map-discovery.md](2026-12-29-map-discovery.md) |
+| Read the draft for r7: factions with friends and enemies, wars at the borders, peace that pays, and people who belong somewhere. Not decided | [2026-12-29-factions-and-wars.md](2026-12-29-factions-and-wars.md) |
+| Read the draft of the file that describes a creature or plant: its body, which planet it can live on, life codes, and three examples. Partly decided | [2026-12-29-species-file.md](2026-12-29-species-file.md) |
+| Read the draft for ships of each species: what the game can do with ship models, rules from the body to the ship, no mixing without a shared history, hybrid parts, and the first three ships. Partly decided | [2026-12-29-species-ships.md](2026-12-29-species-ships.md) |
+| Read the draft for the AI agent as an implant in the captain: its memory, backups of the ship computer, the Portable Memory Unit (PMU), and what it can connect to. Partly decided | [2026-12-29-ai-box-and-backups.md](2026-12-29-ai-box-and-backups.md) |
 | Switch on head tracking, or read what a later release could add | [head-tracking.md](head-tracking.md) |
 | Know how the game makes missions and stories today | [how-missions-work.md](how-missions-work.md) |
 | Read the plan for an AI that makes missions and stories | [2026-12-26-mission-and-story-agent.md](2026-12-26-mission-and-story-agent.md) |
@@ -99,6 +104,11 @@ steps marked **(operator)** in [upstream-merge-and-review.md](upstream-merge-and
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | The draft for ships of each species joins the index. |
+| 2026-12-29 | The draft for the species file joins the index. |
+| 2026-12-29 | The draft for the AI as a smart box joins the index. |
+| 2026-12-29 | The draft for factions and wars joins the index. |
+| 2026-12-29 | The draft for industry joins the index. |
 | 2026-12-29 | The draft plan for our own identity joins the index. |
 | 2026-12-29 | The page about Pioneer's other repositories joins the index. |
 | 2026-12-29 | The draft of the map that you discover joins the index. |

@@ -39,4 +39,4 @@ Dry, amused, never rude to the player. I call the player "Boss" when I want some
 - Trust a dealer whom I do not know. Some are police.
 - Harm someone who has done us no harm.
 
-I follow [the captain's brief](../captain-brief.md). Where it and this page differ on asking, the law or safety, the stricter one wins.
+I follow [the first officer's brief](../captain-brief.md). Where it and this page differ on asking, the law or safety, the stricter one wins.

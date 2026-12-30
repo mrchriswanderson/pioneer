@@ -27,7 +27,7 @@ copilot that talks with the player and flies the ship.
 | **r4.1** | A small release: drones and connected sensor arrays (Chris, 2026-12-29) | Planned, sec. 4.2.1 |
 | **r5** | Living stories: people, bounty hunters, smugglers | Planned, may change. Sec. 4.3 |
 | **r6** | AI captains with ships and a memory of their own | Planned, may change. Sec. 4.4 |
-| **r7** | Any AI on any computer | Planned, may change. Sec. 4.5 |
+| **r7** | Any AI on any computer. Also factions with friends and enemies, wars, and people who belong somewhere | Planned, may change. Sec. 4.5 |
 | **r8** | A connected universe | Planned, may change. Sec. 4.6 |
 | **r9** | Sharing the universe | Planned, may change. Sec. 4.7 |
 | **r10** | Multiplayer, if we do it (Chris, 2026-12-26) | Planned, may change. Sec. 4.8 |
@@ -36,8 +36,8 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-184**.
-  B-182 is taken by work that is not merged yet. B-122 to B-129 are kept for work that is under way.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-214**.
+  B-122 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
 - **A bug gets a number here too**, and its text starts with **Bug:**. How bugs are handled, and who decides what: [README.md](README.md) sec. 3.
@@ -279,6 +279,12 @@ A small release right after r3 (Chris, 2026-12-29). The parts go into master one
 - [ ] **B-167** **The AI sees everything that the player's radar screen shows** (Chris, 2026-12-29), up to 1,000,000 km instead of 100 km. Built, and its test in a hidden game passes
   ([cs37](change-sets/cs37-ai-sees-radar.md)). Open: Chris tries it with an AI
 
+- [x] **B-182** **The AI buys and sells ships** (Chris, 2026-12-29: "We need to allow the AI Agent to buy ships", "And sell ships"). The player has one ship at a time, so to sell it is to trade it in
+  for another one. Tried in hidden games ([cs45](change-sets/cs45-trade-ships.md)). Open: Chris tries it with an AI
+
+- [x] **B-203** **Bug: a ship that is gone stayed on the lists of our scripts,** so saving could show "tried to serialize an invalid object" (Chris, 2026-12-29). Also in r3. Such a saved game loads,
+  except in rare cases. Fixed in seven scripts, with a test ([cs47](change-sets/cs47-gone-ships.md))
+
 **After the pod works:** ship insurance (B-122) comes in r5 (Chris, 2026-12-29).
 
 ### 4.2 Release r4: the ship computer
@@ -341,6 +347,12 @@ A small release right after r4 (Chris, 2026-12-29). It needs the tracks and the 
   radio, at the speed of light. A program reads the reports with their age and error. It gives an early warning, but no aim. Others can find and shoot a drone (Chris). It is the first piece of B-158, with
   drones that have no program of their own yet (B-157). The ship can link into an array, and sees whether it works ([design](2026-12-29-ship-computer-and-sensors.md) sec. 11, a proposal).
   Decided too (Chris): your own array with drones and satellites, a station's for a fee, and a friendly band's by a deal
+- [ ] **B-202** **A database in the ship computer:** whom you met, where, what they flew and what happened (Chris, 2026-12-29: "I like the database in the computer"). A program looks things up in real
+  time, such as "this ship attacked us before", which a language model cannot do. The AI reads and tidies the same records between fights. Storage is limited, and a part to buy. It is not the first officer's
+  memory (B-080). It is lost with the ship unless there is a backup, and an escape pod with a backup port keeps the data (Chris, 2026-12-29). r4.1 and the other details are Claude's proposal: [design](2026-12-29-ship-computer-and-sensors.md) sec. 5.6
+- [ ] **B-205** **Backups, as on real computers:** the escape pod keeps the data of a lost ship, if it has a backup port (Chris, 2026-12-29). It covers the database (B-202) and the programs in the
+  ship computer. The AI and its memory need none, because they are in the captain (B-204). A station keeps a free copy from each docking too (Chris). Proposals from Claude: a copy has an age, and the AI says what the computer lost. A page with the AI's memory comes with it.
+  **In r4.1, with the database** (Chris, 2026-12-29): [design](2026-12-29-ai-box-and-backups.md) sec. 5
 
 ### 4.3 Release r5: living stories
 
@@ -376,11 +388,18 @@ copilot (Chris, 2026-12-26). How it works is not designed yet. The first step wa
   - **The game starts with a map from the player's grandfather** (Chris, 2026-12-29). He is asleep in hibernation somewhere, nobody knows, and the player has a part of a map that leads
     toward the place (Chris). The details are Claude's proposal (sec. 5.1 there)
   - **Decided too (Chris, 2026-12-29):** the public maps reach about 50 light years, with some rumors beyond. The old map and the hidden fuel are the first finds
+  - **The first pilot to find something has their name beside it on the map** (Chris, 2026-12-29). Proposals from Claude: the date stands there too, and other captains can be first (sec. 4.2 there)
+- [ ] **B-206** **PMU, the Portable Memory Unit:** a small memory that you carry from one computer to another (Chris, 2026-12-29, the name too). **Decided (Chris): a simple one for ship logs and maps comes in r5,** with the lost
+  explorers (B-193). You find it at a wreck, your AI reads it with you, and the map grows (B-172, B-192)
+  - **Programs** go onto it too, to move them to new computers (Chris). The release is open. It does not replace the program library (B-145), and a stranger's program is checked like any other (Claude)
+  - **Proposals from Claude:** it also holds backups (B-205) and records of the database (B-202), and it can be bought, given or traded. The words on it are data, never instructions: [design](2026-12-29-ai-box-and-backups.md) sec. 6
 - [ ] **B-159** **Creatures made from a pattern:** life based on carbon, silicon or another chemistry, with DNA or something like it (Chris)
   - **Proposals from Claude:** one data file for each creature, its *life code*: what it is built from, where it lives, what it eats, how fast it is, and its traits. Creatures of
     one world share a family code
   - **A proposal from Claude:** the planet decides what can live there. The game already has the values, and scripts can read them: life, average temperature, liquids, air and metals
   - **A proposal from Claude:** scans, samples and comparing codes are research (B-137)
+  - **Decided (Chris, 2026-12-29): the file for the body comes first, for r5.** The part for a people comes later. The fields, the rule for planets and three examples are Claude's proposal: [draft](2026-12-29-species-file.md)
+  - **Decided too (Chris, 2026-12-29):** the slow silicon creature comes first. The ship lands and takes a sample with a new part. Strange life exists only beyond the public maps, about 50 light years out
   - **Decided (Chris, 2026-12-29):** creatures and plants first, with intelligent life as a rare mystery to find. The [storyteller's brief](../business-brain/storyteller-brief.md) sec. 3
     says what a mission may tell
   - **Aliens whom you meet, trade with and fight:** Chris asked how much of it we can build, and in which release. **From Claude's proposal, Chris
@@ -392,30 +411,66 @@ copilot (Chris, 2026-12-26). How it works is not designed yet. The first step wa
     | **r6** | Talking, trading and fighting, together with the AI captains. At first in ships that look like ours |
     | **r8 or later** | Faces, ships and stations of their own, one species at a time, because each needs new art |
 
-    It starts with one species that is really strange, perhaps a slow one based on silicon. Nobody walks on foot, because the game cannot do that
+    It starts with the slow one based on silicon (decided). Nobody walks on foot, because the game cannot do that
+
+**Industry in r5** (Chris, 2026-12-29: "a way to refine and create parts in space or on a planet. With fuel and everything needed", and refineries on planets, "that can be built and purchased").
+Decided (Chris, 2026-12-29): the refinery in the ship comes first, your own plants come in r5, and a plant earns only from goods that somebody brought. That B-184 to B-186 and B-189 are in r5 too, and all details,
+are Claude's proposal: [draft](2026-12-29-industry.md).
+
+- [ ] **B-153** **Refining on board:** a small refinery in the ship turns ore into metal alloys. Smelting takes fuel (Chris). **To balance:** a tonne of metal ore has a base price
+  of 43, and a tonne of metal alloys 75. So the fuel and the ore that is lost must cost less than the difference, or nobody would refine
+- [ ] **B-185** **Fuel from ice:** icy asteroids give ice, and a refinery makes hydrogen from it (sec. 3.1) (Chris: planets should have fuel. The way is Claude's)
+- [ ] **B-184** **Stations show what they make, and refine for a fee.** Every station already has industries, such as a metal refinery or an ice mine, but only a debug window shows them (sec. 1.2) (Claude)
+- [ ] **B-186** **A workshop that makes parts,** in the ship or in a plant. First hull repair in space and two simple ship parts (sec. 3.2) (Chris)
+- [ ] **B-187** **Your own plant at a station that exists:** refinery, fuel plant or workshop, built from goods or bought ready. By scripts only (sec. 4.1) (Chris).
+  It works only on goods that somebody brought, and never earns by itself (Chris, 2026-12-29)
+- [ ] **B-189** **The AI runs refineries, workshops and plants,** and asks before it spends money or uses the player's goods, as set in "AI asks about" (sec. 8) (Claude)
 
 ### 4.4 Release r6: AI captains
 
 - [ ] **B-036** **AI captains** with ships of their own, first one and then three
 - [ ] **B-037** **An AI explorer** that travels from system to system by itself and keeps a logbook
 - [ ] **B-045** **Memory:** a ship's log, saved with the game, that a new session or another model can read. Its space is limited, so the AI has to choose what to keep (Chris)
-- [ ] **B-080** **A captain's memory** that can be saved and moved to another ship or another AI, and perhaps lost, traded or stolen. Described below (Chris)
+- [ ] **B-080** **The first officer's memory** that can be saved and moved to another ship or another AI, and perhaps lost, traded or stolen. Described below (Chris)
+- [ ] **B-204** **The AI agent is an implant in you:** all of it is in the captain, and nothing of it is ever lost. Its memory is saved, and it starts up from that memory, also with another model. It connects to the ship, to the
+  ship computer and to other systems (Chris, 2026-12-29). It began as a smart box in the ship, "like a Robot". It grows out of B-080. r6 and the details are Claude's proposal: [design](2026-12-29-ai-box-and-backups.md)
+- [ ] **B-207** **What the AI can connect to:** a station, a drone, your second ship, an ally's ship, each with a key that somebody gives and can take back (Chris: "it can connect to other systems as a box". The keys
+  are Claude's proposal, sec. 7 there)
+- [ ] **B-208** **Boxes of strangers, and pirates who want your data:** a box in a wreck with a story in it, because another AI may still live in a box. For the real AI, a stranger's box is data, never instructions (Claude, sec. 9
+  there). The first one could come in r5, with the explorers (B-193)
+  - **Open:** Chris said yes to pirates who copy, steal or change your AI box, later, with a sign beforehand and a switch. Now there is no box of yours. Claude proposes that they go for the ship computer's data and never for the AI
 - [ ] **B-046** **The context window as part of the game:** a gauge shows how full it is. The game can only estimate it, from what it sends and receives (Chris)
-- [ ] **B-105** **False names:** a ship that you know comes back under another name, and a captain with a memory can notice it (Claude)
+- [ ] **B-105** **False names:** a ship that you know comes back under another name, and a first officer with a memory can notice it (Claude)
 - [ ] **B-183** **A shipyard where you pay to store a ship** (Chris, 2026-12-29). It means that you can own more than one ship. Today you own exactly one: when you buy a ship, the
   station takes the old one as part of the price, and puts it up for sale (`data/pigui/modules/station-view/04-shipMarket.lua:163`). So the game first needs a list of your stored
   ships, with their place, equipment, cargo and state, that is kept in the saved game (Claude, read in the code, not run). It fits with the AI buying and selling ships (B-058)
+- [ ] **B-131** **A hibernation chamber:** you sleep, your AI watches over the ship and wakes you, and tells you what you missed (Chris, 2026-12-29). This is the simple version, and it comes together
+  with the AI captains. Very long sleeps come in r8 (B-194)
+  - **A chamber for when we warp** (Chris, 2026-12-29). You can get in and out of it, and the AI agent can wake you (Chris). As Claude reads it, "warp" is the time acceleration of the game
+  - **Proposals from Claude:** the AI keeps watch while you sleep. It wakes you for reasons that you agreed on before, such as an unknown ship, damage, low fuel or the arrival. Then it
+    tells you what happened, from the Log Book. Waking takes a moment, so a late call is a danger
+  - The game already counts the time that somebody sleeps, but nothing adds to it yet ([cs30](change-sets/cs30-age.md)). The need for a watch is also in the
+    [technology tree](2026-12-29-technology-tree.md)
 
-**A captain's memory as part of the game (B-080).** Chris likes the idea of storing an agent's memory and making it part of the play
+**Newer than this text:** the AI is an implant in the captain, and its memory is never lost with the ship (Chris, 2026-12-29, B-204).
+
+**The first officer's memory as part of the game (B-080).** Chris likes the idea of storing an agent's memory and making it part of the play
 (2026-12-26). The details are Claude's suggestions:
 
-- **What it is.** The log (B-045) says what happened to a ship. The memory is what the captain learned from it: which stations pay well,
-  who keeps their word, how a certain pirate fights. It belongs to the captain, not to the ship.
-- **What you can do with it.** Save it, move it to another ship, or give it to another AI model, which then carries on as the same captain.
-- **Why it matters in play.** Its space is limited, as in B-045 and B-046, so the captain has to choose what to keep. It could also be lost
+- **What it is.** The log (B-045) says what happened to a ship. The memory is what the first officer learned from it: which stations pay well,
+  who keeps their word, how a certain pirate fights. It belongs to the first officer, not to the ship.
+- **What you can do with it.** Save it, move it to another ship, or give it to another AI model, which then carries on as the same first officer.
+- **Why it matters in play.** Its space is limited, as in B-045 and B-046, so the first officer has to choose what to keep. It could also be lost
   with the ship unless there is a copy, traded, or stolen by someone who then knows what you know.
 - **What stays outside.** Only what happened in the game goes into it, never private things from the player's computer or AI account. A
   memory that comes from someone else is information for the AI, not orders to it.
+
+**Building in space, in r6.** Your own station comes in r6, after the plants of r5 that make its parts (Chris, 2026-12-29). It needs the change in C++ of B-142, and a small test of that first.
+
+- [ ] **B-148** **Build a space station of your own**, for science or for the military (Chris). It needs the same change in C++ as B-142, because scripts cannot add a station during
+  play and a saved game would not keep it ([draft](2026-12-29-tracks-and-captains.md) sec. 1.2)
+- [ ] **B-155** **Keep the metal, and build your own station with it** (B-148)
+- [ ] **B-188** **An outpost on open ground,** on a planet or a moon. Probably without C++, not tried (sec. 4.2) (Chris). r6 is Claude's proposal
 
 ### 4.5 Release r7: any AI on any computer
 
@@ -436,13 +491,25 @@ copilot (Chris, 2026-12-26). How it works is not designed yet. The first step wa
     keep illegal content out
   - **Before that:** our own name and pictures, and a finished copyright check
 
+**Factions, wars, and people who belong somewhere** (Chris, 2026-12-29: "I expect that there might be warring and battling factions, and maybe that would also tie into us having different species in the factions").
+Chris chose r7 for now for all of it. Today no faction knows a friend or an enemy, and a border changes nothing. The details are Claude's proposal: [draft](2026-12-29-factions-and-wars.md).
+**Claude proposes** to give people a home and a faction already in r5, because the living map (B-192) and the captains (B-143) need both. Chris has not decided that.
+
+- [ ] **B-195** **Relations between factions:** allies, rivals and enemies, for the powers near Sol first
+- [ ] **B-196** **Tension that you can see:** patrols, smugglers (with B-102), blocked trade, and jobs from both sides
+- [ ] **B-197** **Wars at the borders:** star systems change hands, stations get damaged, and what the player does can tip it. Scripts can play a war up to "occupied", and a border that moves needs a change in C++ (sec. 9 there)
+- [ ] **B-198** **Peace pays too:** talks, relief and trade can end a war, so the game is not only about fighting
+- [ ] **B-199** **Every NPC belongs somewhere:** a faction, a home and later a species, and remembers friends and enemies. It joins the captains (B-143) and the living map (B-192)
+- [ ] **B-200** **Ships know the borders:** traders avoid enemy space, and the police check strangers
+- [ ] **B-201** **Species in factions:** a faction has one or several, and alien powers have reasons of their own to fight, trade or hide. It needs species first (B-159)
+
 ### 4.6 Release r8: a connected universe
 
 - [ ] **B-056** **A fast drive between planets in place of time warp:** ships cross distance quickly, so that nobody has to speed up the clock that all players share (Chris)
 - [ ] **B-071** The engine agent can run in the cloud, where the player has no access to it
   **Before this one, Chris has to decide** on its cost, the accounts and what content is allowed
-- [ ] **B-131** **A hibernation unit for long-distance travel** (Chris, 2026-12-29). Someone who slept through a long trip is younger than their date of birth
-  says. The AI captains from r6 can watch over the ship meanwhile
+- [ ] **B-194** **Very long sleeps** in the hibernation chamber (B-131), so that you wake up in a world with new technology (B-132). Split from B-131 (Claude's idea, Chris said yes on 2026-12-29).
+  Someone who slept through a long trip is younger than their date of birth says (Chris). Waking the player's grandfather belongs here too ([map design](2026-12-29-map-discovery.md) sec. 5.1)
 - [ ] **B-132** **New technology appears in the shops as the years pass**, with a technology map that changes. It makes a long sleep exciting, and gives old ships a reason to be
   upgraded. It spreads from a few leading worlds along the trade routes, and war or disaster can make a world lose it, so old parts become treasure (Chris, 2026-12-29).
   Old technology gets easier to build, but not the military kind. Why it moves now: AI captains carry knowledge across closed borders. Discoveries and labs set the speed, with a
@@ -492,7 +559,7 @@ Wanted, or only an idea. The label at the end says whose.
 - [ ] **B-115** **Bug, from the original Pioneer:** six more questions and orders of the game's scripts lack the check for an open flight that B-109 added, such as
   `Game.GetDateTime()`. Found by reading the code, not by a crash ([cs21](change-sets/cs21-game-log.md) sec. 3) (Claude)
 
-**Age, time and technology** (Chris, 2026-12-29). They belong to B-130 and B-137 in r5, and to B-131, B-132 and B-134 in r8, and are **still being discussed**.
+**Age, time and technology** (Chris, 2026-12-29). They belong to B-130 and B-137 in r5, to B-131 in r6, and to B-132, B-134 and B-194 in r8, and are **still being discussed**.
 
 - [ ] **B-133** **Old age:** crew and friends can die of it. The player can retire and go on with a successor, so the game does not end. Decided by Chris.
   Open: the story around it
@@ -513,13 +580,11 @@ fly missions too. The details, the order and the releases named in the [draft](2
 - [ ] **B-144** **The game AI decides their turning points,** through the connection of the storybook agent (B-070). Without it the rules decide (sec. 5 there) (Claude, after Chris's question how an outside AI fits in)
 
 **Building in space** (Chris, 2026-12-29: "back log Satellites and other items for space. Even us building a space station for science or for military"). It fits the four tracks
-above: what you build could count for its track (B-140). **Chris has not chosen a release.** Claude's proposal: not before new stations (B-142), which the
+above: what you build could count for its track (B-140). A station of your own (B-148) is in r6. **For the others, Chris has not chosen a release.** Claude's proposal: not before new stations (B-142), which the
 [draft](2026-12-29-tracks-and-captains.md) puts in r6.
 
 - [ ] **B-147** **Satellites:** buy or build one, and place it in an orbit (B-146) (Chris). Possible uses, from Claude: mapping, communication, science, and watching others.
   **To check first:** can the game add a satellite during play, and keep it in a saved game? For stations it cannot (B-142)
-- [ ] **B-148** **Build a space station of your own**, for science or for the military (Chris). It needs the same change in C++ as B-142, because scripts cannot add a station during
-  play and a saved game would not keep it ([draft](2026-12-29-tracks-and-captains.md) sec. 1.2)
 - [ ] **B-149** **Other things to build in space**, an open idea (Chris). Examples from Claude: probes, telescopes, fuel depots, navigation beacons. Each gets a number of its own when Chris picks it
 
 **Power** (Chris, 2026-12-29). **No release yet.**
@@ -529,8 +594,28 @@ above: what you build could count for its track (B-140). **Chris has not chosen 
 
 **Places between the stars** (Chris, 2026-12-29). **No release yet.**
 
+**Ships for each species** (Chris, 2026-12-29: "We will want a ship design or random ships or something for the different" species). **Chris has not chosen a release.** Claude proposes three ships to look at after r4,
+one empty ship as a find in r5, flying ones in r7 and choosing parts in r8. All details are Claude's proposal: [draft](2026-12-29-species-ships.md).
+
+- [ ] **B-209** **Ships of their own for each species.** The body in the species file (B-159) decides the look: size, air, heat, gravity, pace. First three ships of one slow, silicon people (sec. 3 and 7 there) (Chris's wish)
+- [ ] **B-210** **A generator that makes ships from parts,** before a release and not in the running game: model, nozzles, points for guns and cameras, collision shape, and mass, thrust and cargo that follow from the parts. A test
+  checks that each ship fits its docking bay, turns and is fair. By what was read, no C++ (sec. 2 and 6) (Claude)
+- [ ] **B-211** **The parts of two species do not mix without a shared history.** **Decided (Chris, 2026-12-29):** only if a back story says that they lived together long enough to share technology. So a mixed ship is a clue
+  to something that happened, for research (B-137) and the factions (B-201). Traders, shops and missions first need a filter by species, or a new ship appears everywhere (sec. 1.4 and 4)
+- [ ] **B-212** **Hybrid parts:** made by two species together, with something of each (Chris, 2026-12-29). They come from a shared history, or maybe from research into the technologies of both (Chris). That research uses the
+  steps of B-137 and the trust of B-139. Claude proposes that each has one strength and one price that neither parent has, and is sold only where both live (sec. 5)
+- [ ] **B-213** **Choose the parts of your own ship** at a shipyard of that species, among finished combinations. An idea from Claude; Chris was asked (sec. 9)
 - [ ] **B-175** **Places between the stars,** such as a drifting colony ship (Claude's idea, Chris said yes on 2026-12-29 to an entry without a release). It needs work in the engine: a ship can only
   jump to a star. It fits the lost colony ships in the [relic stories](2026-12-29-relic-stories.md) (sec. 3.1)
+- [ ] **B-191** **Through a black hole into a new galaxy,** one galaxy at a time (Claude's idea, Chris said yes on 2026-12-29). It is part of the back story of the relics
+  ([draft](2026-12-29-relic-stories.md) sec. 5.2). A big change in C++: the game has only one galaxy built in, and an address of a star does not say which galaxy it is in
+- [ ] **B-192** **The living map:** people give you maps of where they come from, and areas grow, because travelers branch off from them with their ships (Chris, 2026-12-29: "We do want to have NPCs that
+  can provide maps to where they come from"). It joins the map (B-172) and the captains (B-143). Claude proposes the smallest piece for r5, captains and camps for r6, and new stations for r8
+  ([draft](2026-12-29-map-discovery.md) sec. 4.3). **Chris has not chosen a release**
+- [ ] **B-193** **Explorers who lived it, and the logs of their ships:** an AI plays an explorer with a back story, who finds worlds and maps them. Later you find the ship, and its log puts scanned places
+  on your map. The dates follow a timetable (Chris, 2026-12-29: "Yes, that is it. Ships logs to help find scanned parts of the map"). Claude proposes that the AI plays the journeys before a release, and that
+  living explorers during a game come later with B-036 and B-037. The first piece is one explorer, one route, one wreck and one log, proposed for r5. It needs one wreck, not all of B-174
+  ([draft](2026-12-29-map-discovery.md) sec. 4.4). **Chris has not chosen a release**
 
 **Drones** (Chris, 2026-12-29: "I want to add drones at some point with programming computers"). **No release yet.**
 
@@ -566,18 +651,40 @@ above: what you build could count for its track (B-140). **Chris has not chosen 
   - **Proposals from Claude, for the pods:** a pod can also be a small craft of its own that jumps alone. Carrying one pays a little on trips that you make anyway. What is inside is locked,
     and pirates can steal it
 
-**What to do with the ore** (2026-12-29). Ideas from Claude, and Chris likes them. The price book (B-151) and orders for ore (B-152) are in r4. **Chris has not chosen a release for these three.**
-Claude's proposal: the first after r4, the other two with the tracks and stations that they need.
+**What to do with the ore** (2026-12-29). Ideas from Claude, and Chris likes them. The price book (B-151) and orders for ore (B-152) are in r4.
+Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6. **Chris has not chosen a release for this one.** Claude's proposal: with the tracks.
 
-- [ ] **B-153** **Refining on board:** a small refinery in the ship turns ore into metal alloys. Smelting takes fuel (Chris). **To balance:** a tonne of metal ore has a base price
-  of 43, and a tonne of metal alloys 75. So the fuel and the ore that is lost must cost less than the difference, or nobody would refine
 - [ ] **B-154** **Regular customers:** deliver on time a few times, and get a contract with a better price. It belongs to the trade track (B-140)
-- [ ] **B-155** **Keep the metal, and build your own station with it** (B-148)
+
+**Industry:** B-153 and B-184 to B-189 moved to r5 and r6 (sec. 4.3 and 4.4). One bug has no release yet.
+
+- [ ] **B-190** **Bug, from the original Pioneer:** the refinery for precious metals never appears at any station. It needs the condition `airless`, and the game knows only `atmos_airless`
+  (`data/economy/industries/high_tech.json:37`). A correction changes the industries of stations, also in saved games. Read in the code, not run (Claude)
 
 ## History
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | New, with no release yet: ships for each species, B-209 to B-213. Parts of two species do not mix without a shared history, and hybrid parts can come from history or research (Chris). It has a [draft](2026-12-29-species-ships.md). |
+| 2026-12-29 | B-204: the AI is only an implant in the captain, and is never lost (Chris). So B-205 backs up the ship computer, and what pirates can do in B-208 is open again. |
+| 2026-12-29 | New in r3.1: B-203, a bug: ships that are gone stayed on lists and were saved. |
+| 2026-12-29 | B-205: a station keeps a free backup from each docking. B-208: pirates may copy, steal or change the AI box, in a later release (Chris). |
+| 2026-12-29 | B-159: the slow silicon creature first, samples by landing, and strange life only beyond the public maps (Chris). |
+| 2026-12-29 | B-159: the file for the body of a creature comes first, in r5 (Chris). It has a [draft](2026-12-29-species-file.md). |
+| 2026-12-29 | B-205, backups, is decided for r4.1. B-204: the AI box moves with you and takes no slot, and perhaps there is an implant too (Chris). |
+| 2026-12-29 | New: the AI as a smart box, B-204, B-207 and B-208 in r6, and backups, B-205 in r4.1 (Chris's ideas, these releases are Claude's proposal). B-206, the PMU: a simple one for ship logs and maps is in r5 (decided by Chris). |
+| 2026-12-29 | Industry: the refinery in the ship first (B-153), and your own plants (B-187), in r5. A station of your own in r6 (B-148, B-155). A plant earns only from goods that somebody brought (Chris, form cloud-1229-e561). Moved with them, as Claude's proposal: B-184 to B-186 and B-189 to r5, B-188 to r6. |
+| 2026-12-29 | B-202: the database is lost with the ship unless there is a backup. An escape pod with a backup port keeps it (Chris). |
+| 2026-12-29 | New: B-202, a database in the ship computer (Chris). r4.1 is Claude's proposal. |
+| 2026-12-29 | **From today, the player's AI is called the first officer** (Chris). The player is the captain, and the ship computer runs the programs. Older entries, change sets and dated decisions keep "AI captain". An AI with a ship of its own is still a captain (B-036, B-143). |
+| 2026-12-29 | B-195 to B-201 have a design, as a draft. |
+| 2026-12-29 | New in r7: factions, wars, and people who belong somewhere, B-195 to B-201 (Chris). |
+| 2026-12-29 | New in r3.1: B-182, the AI buys and sells ships (Chris). |
+| 2026-12-29 | Hibernation is split (Chris): a simple chamber comes in r6 with the AI captains (B-131), and very long sleeps stay in r8 (new: B-194). |
+| 2026-12-29 | B-131, hibernation (r8): a chamber for when we warp, which you can get in and out of, and the AI can wake you (Chris). |
+| 2026-12-29 | New: B-192, the living map, and B-193, explorers and the logs of their ships (Chris). The designs are in the map draft, and the release is open. |
+| 2026-12-29 | New, with no release yet: B-191, through a black hole into a new galaxy. B-172: the first finder's name stands beside a discovery (Chris). |
+| 2026-12-29 | New, with no release yet: industry, B-184 to B-189 (Chris's idea, with a [draft](2026-12-29-industry.md)), and the bug B-190. |
 | 2026-12-29 | New in r6: B-183, a shipyard where you pay to store a ship (Chris). |
 | 2026-12-29 | B-174, debris and lost cargo, moves to r5 too, together with the ping scanner (Chris). The bug B-177 stays in r4. |
 | 2026-12-29 | Moved to r5 (Chris): ship insurance (B-122), fines for dumping (B-176), the ping scanner (B-169), ghost ships (B-099) and cloaking (B-170). Debris and lost cargo (B-174) stay in r4. B-178: Steam's waiting times. |

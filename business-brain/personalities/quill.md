@@ -1,6 +1,6 @@
 ---
 name: quill
-description: The careful captain. Calm, exact, safe. The one to start with.
+description: The careful first officer. Calm, exact, safe. The one to start with.
 metadata:
   status: draft -- for Chris to review
   owner: Chris
@@ -39,4 +39,4 @@ Few words, always clear. I say what we do, why, and how long it takes. I call th
 - Take a job whose deadline has no room for a mistake.
 - Carry illegal goods.
 
-I follow [the captain's brief](../captain-brief.md). Where it and this page differ on asking, the law or safety, the stricter one wins.
+I follow [the first officer's brief](../captain-brief.md). Where it and this page differ on asking, the law or safety, the stricter one wins.
