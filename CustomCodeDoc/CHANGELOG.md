@@ -20,6 +20,13 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-29 -- The first officer has a price book
+
+**Work item:** B-151
+**Status:** `COMMITTED` on a branch for r4, tested in a hidden game
+
+- [cs49](change-sets/cs49-price-book.md): the game writes down the prices at every station where the ship docks, and the first officer finds the best buyer with `price_book` in `pioneer_station`. 40 stations are kept, in the saved game.
+
 ## 2026-12-29 -- Traders drop cargo when they are attacked
 
 **Work item:** B-177
