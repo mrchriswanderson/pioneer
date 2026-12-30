@@ -23,7 +23,7 @@ copilot that talks with the player and flies the ship.
 | [r2.1](https://github.com/mrchriswanderson/pioneer/releases/tag/r2.1) | r2 with three bugs fixed: B-096, B-106, B-107 | Published 2026-12-28 |
 | [r3](https://github.com/mrchriswanderson/pioneer/releases/tag/r3) | Fly and fight for real: ships that turn like real ships, pirates, friends and deception, new missions, a Log Book, mining, and an AI that changes ship parts | Published 2026-12-29. Still open: B-111, sec. 4.1 |
 | [r3.1](https://github.com/mrchriswanderson/pioneer/releases/tag/r3.1) | A small release: an escape pod, everyone's age, a distress call, find my ship, and an AI that sees the radar and trades ships | Published 2026-12-30. Still open: B-167 and B-171, sec. 4.1.1 |
-| **r3.2** | A small release: mined pieces look like rocks | Next, being built now |
+| **r3.2** | A small release: realistic mining (Chris, 2026-12-30) | Being built, sec. 4.1.2 |
 | **r4** | The ship computer, its programs and its sensors | Planned, sec. 4.2 |
 | **r4.1** | A small release: drones and connected sensor arrays (Chris, 2026-12-29) | Planned, sec. 4.2.1 |
 | **r5** | Living stories: people, bounty hunters, smugglers | Planned, may change. Sec. 4.3 |
@@ -38,7 +38,7 @@ copilot that talks with the player and flies the ship.
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
 - **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-279**. B-245, B-247, B-248, B-250 to B-255 and B-232 to B-235 are taken by work that is not merged yet.
-  B-181, B-215 and B-221 to B-224 are taken by work that is not merged yet, and B-216 to B-219 are kept for the work on mined rocks. B-120 to B-129 are kept for work that is under way.
+  B-181, B-215 and B-222 to B-224 are taken by work that is not merged yet. B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
 - **A bug gets a number here too**, and its text starts with **Bug:**. How bugs are handled, and who decides what: [README.md](README.md) sec. 3.
@@ -287,6 +287,19 @@ A small release right after r3 (Chris, 2026-12-29). The parts go into master one
   except in rare cases. Fixed in seven scripts, with a test ([cs47](change-sets/cs47-gone-ships.md))
 
 **After the pod works:** ship insurance (B-122) comes in r5 (Chris, 2026-12-29).
+
+#### 4.1.2 Release r3.2: realistic mining
+
+A small release between r3.1 and r4 (Chris, 2026-12-30: "Can we make a release r3.2 for this as I am mining now?").
+
+- [ ] **B-216** **Mined pieces look like rocks,** with a stone for each kind, and rubbish has a dim dot on the radar (Chris). Built, and seen in hidden games ([cs51](change-sets/cs51-mined-rocks.md)). Open: Chris
+  looks at it in the test app
+- [ ] **B-217** **Real weights and physics for mined rocks** (Chris: "Let us adjust the weight for the rock to match the true size, and also we need to match the physics of the rock and the Velocity and inertia"):
+  - The weight follows the size and the kind. Big rocks leave the ground slowly and small ones fast, and heavy ones tumble slowly
+  - Several rocks for each shot, and more from the 17 MW cannon (Chris)
+  - **A gentle catch:** the scoop takes a rock that comes slowly, and a fast one hits the hull
+  - A rock that is too big for the hold is shot again, and breaks
+  - The AI lists the rocks, catches a chosen one, breaks a big one, and is told what to keep
 
 ### 4.2 Release r4: the ship computer
 
@@ -683,8 +696,18 @@ above: what you build could count for its track (B-140). A station of your own (
 - [ ] **B-212** **Hybrid parts:** made by two species together, with something of each (Chris, 2026-12-29). They come from a shared history, or maybe from research into the technologies of both (Chris). That research uses the
   steps of B-137 and the trust of B-139. Claude proposes that each has one strength and one price that neither parent has, and is sold only where both live (sec. 5)
 
-**Far from home** (Chris, 2026-12-30). **Chris has not chosen a release.** Design: [draft](2026-12-30-stray-clouds.md) sec. 8.
+**More for mining** (Chris, 2026-12-30). **No release yet.** To talk about first.
 
+- [ ] **B-218** **Dust and rubbish around a mined place** (Proposed). A shot throws up a cloud of dust, which hangs above the ground for a while on a small asteroid. Rubbish that nobody takes gathers there: a danger
+  for a fast ship, and in the way of a scanner. Small moons with so little gravity lose the fast pieces to space. Also: a spot that is mined for long gets poorer. Today a piece disappears after 24 hours, and a spot never runs out
+- [ ] **B-219** **Collector drones** (Chris: "we could have drones that can collect, but what size would a drone need to be to collect a ton of rocks?"). (Proposed) For a rock of 1 t: a drone of about 0.5 t, 1.5 to 2 m long, with
+  folding arms. A rock that leaves at 150 m/s costs it over 100 kg of fuel, so it waits for slow ones or starts at once. The drone takes cargo room. It builds on the drones of r4.1 (B-162) and on drones that you program (B-157)
+- [ ] **B-221** **Better parts for the mining cannon** (Chris: "upgrades on the cannon to have more rocks"). (Proposed) A lens that breaks bigger rocks, a pulse control that breaks more small ones, and a scanner for the
+  ground that shows where the metal is
+
+**How much room rocks need.** The game counts 1 t as 1 cubic meter of hold (`data/libs/CargoManager.lua`). Loose rock needs roughly 0.6 cubic meters for a ton, and carbon ore about 1.2, so a hold of 16 t is close to
+real. These figures and those of the drone are Claude's estimates from usual densities.
+**Far from home** (Chris, 2026-12-30). **Chris has not chosen a release.** Design: [draft](2026-12-30-stray-clouds.md) sec. 8.
 - [ ] **B-278** **Fuel, parts and technology that may not fit far away,** while scoops and your own processing keep you flying (Chris, 2026-12-30: "engines and fuel that might not be compatible"). (Proposed) Hydrogen always fits. Parts belong to a family, and
   the shop says before you buy whether they fit. First the AI's supply list before a far jump, in r5, then the families in r7, with the ships of other species (B-214). It builds on B-185, B-186 and B-212, and scooping by the AI is B-060: [issue 207](https://github.com/mrchriswanderson/pioneer/issues/207)
 
@@ -773,6 +796,7 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | New release r3.2, realistic mining: B-216 and B-217 (Chris). New, with no release yet: B-218, dust and rubbish, B-219, collector drones, and B-221, parts for the mining cannon (Chris's ideas; the details are proposals). |
 | 2026-12-30 | B-277: stray clouds stay open for a random 2 to 20 days, and lead anywhere with a mix of near and far (Chris). |
 | 2026-12-30 | New: B-277, stray clouds that lead to a random place, and B-278, fuel and parts that may not fit far away (Chris). r5 and r7 are proposals. |
 | 2026-12-30 | B-276, the pod's way home, is confirmed for r5. The pod may also find another hyperspace cloud (Chris). |

@@ -20,6 +20,14 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-30 -- Mined pieces look like rocks
+
+**Work item:** B-216
+**Status:** `LIVE-VERIFIED` in hidden games, for r3.2
+
+- [cs51](change-sets/cs51-mined-rocks.md): five shapes, and a stone of its own for each of the five kinds. Rubbish has a dim gray dot on the radar.
+- The [backlog](backlog.md) has the new release r3.2, realistic mining (Chris), and ideas for dust, collector drones and parts for the cannon.
+
 ## 2026-12-30 -- Saved games with a beam in them open again
 
 **Work item:** B-262, [issue 181](https://github.com/mrchriswanderson/pioneer/issues/181)

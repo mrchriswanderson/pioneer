@@ -117,7 +117,7 @@ check_changes() {
     else
       report PASS "$file is in a change set"
     fi
-  done < <(git -c core.quotePath=false diff --name-only --no-renames "$UPSTREAM_NOW" -- . ':(exclude)CustomCode*' ':(exclude)wiki' ':(exclude)business-brain')
+  done < <(git -c core.quotePath=false diff --name-only --no-renames "$UPSTREAM_NOW" -- . ':(exclude)CustomCode*' ':(exclude)wiki' ':(exclude)business-brain' ':(exclude)data/models/misc/mined_rocks')
   report INFO "upstream files we changed: $count"
 }
 
@@ -238,6 +238,9 @@ check_guards() {
   g "cs56 the pulse can be switched off" 1 'Engine.SettingsSetInt("SteadyTimeButton"' data/pigui/modules/settings-window.lua
   g "cs42 the bar at the top has the button" 1 "if FindMyShip.barButton()" data/pigui/modules/fx-window.lua
   g "cs42 the bar has room for it" 1 "IsDocked() and 7 or 6" data/pigui/modules/fx-window.lua
+  g "cs51 a pulse of the cannon gives a rock" 1 'MinedPiece::Make(' src/Projectile.cpp
+  g "cs51 a beam gives a rock" 1 'MinedPiece::Make(' src/Beam.cpp
+  g "cs51 rubbish is dim on the radar" 1 'colors.radarRubbish end' data/pigui/modules/radar.lua
   g "cs38 the key has a name" 1 '"BIND_MAP_FIND_MY_SHIP"' data/lang/input-core/en.json
   g "cs39 the front page says that this is a changed version" 1 'This is an independent, changed version of' README.md
   g "cs41 star colors are our own" 1 'm_starColor = StarColor::FromTemperature(m_averageTemp);' src/galaxy/SystemBody.cpp
@@ -305,6 +308,7 @@ echo "Total: $FAILS FAIL, $WARNS WARN"
 # 2026-12-29 - 1.25.0: Guards for cs42.
 # 2026-12-29 - 1.26.0: Guard for cs47.
 # 2026-12-29 - 1.27.0: Guards for the message boxes of cs05.
+# 2026-12-30 - 1.28.0: Guards for cs51. Its folder of generated models is not checked file by file.
 # 2026-12-30 - 1.29.0: Guard for the escape pod's thruster place.
 # 2026-12-30 - 1.32.0: Guards for cs54.
 # 2026-12-30 - 1.34.0: Guards for cs56.
