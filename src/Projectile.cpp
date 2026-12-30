@@ -8,6 +8,7 @@
 #include "Game.h"
 #include "GameSaveError.h"
 #include "JsonUtils.h"
+#include "MinedPiece.h" // FORK: cs51
 #include "Pi.h"
 #include "Planet.h"
 #include "Player.h"
@@ -251,7 +252,7 @@ void MiningLaserSpawnTastyStuff(FrameId fId, const SystemBody *asteroid, const v
 	LuaObject<SystemBody>::PushToLua(liveasteroid);
 	pi_lua_protected_call(l, 2, 1);
 
-	CargoBody *cargo = new CargoBody(LuaRef(l, -1));
+	CargoBody *cargo = MinedPiece::Make(LuaRef(l, -1)); // FORK: cs51 -- CustomCodeDoc/change-sets/cs51-mined-rocks.md
 	lua_pop(l, 1);
 	LUA_DEBUG_END(l, 0);
 

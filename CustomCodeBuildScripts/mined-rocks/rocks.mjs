@@ -1,10 +1,10 @@
-// Makes the rocks that a mining laser shoots loose (B-217): five shapes and one stone surface for each kind.
+// Makes the rocks that a mining laser shoots loose (B-216): five shapes and one stone surface for each kind.
 //
 // A shape is a ball that is cut by planes, bitten by round breaks and then roughened. Every point of it is
 // "a direction from the middle, and how far". A surface is painted on all directions, on the six sides of a
 // cube. So every surface fits every shape, without a visible seam. Same seed, same rock. Node alone is enough.
 //
-// pictures.mjs draws the pictures. Nothing here is read by the game yet.
+// pictures.mjs draws the pictures, and export.mjs writes the files that the game reads. cs51 has the rest.
 
 // --- vectors ---
 export const dot = (a, b) => a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
@@ -111,7 +111,7 @@ export const place = (side, a, b) => [(side%3+.5+a*(.5-EDGE/TILE))/3, ((side/3|0
 
 /** Triangles of a rock, with n steps along each side. at: the points, normal, right (the way a grows), uv. */
 export function mesh(point, n) {
-	const at = [], normal = [], right = [], uv = [], tris = [], e = .012;
+	const at = [], normal = [], right = [], uv = [], tris = [], e = Math.max(.012, .4/n);
 	for (let side = 0; side < 6; side++) {
 		const first = at.length;
 		for (let j = 0; j <= n; j++) for (let i = 0; i <= n; i++) {

@@ -1,0 +1,23 @@
+# Made by CustomCodeBuildScripts/mined-rocks/export.mjs
+version 2
+
+material "rock" {
+	shader "multi"
+	texture diffuse  "rubbish_diff.dds"
+	texture specular "rubbish_spec.dds"
+	texture normal   "rubbish_norm.dds"
+	specular 1.0 1.0 1.0
+	shininess 10
+}
+
+lod 40 {
+	mesh "rock_2_far.obj"
+}
+
+lod 150 {
+	mesh "rock_2_middle.obj"
+}
+
+lod 1000 {
+	mesh "rock_2_near.obj"
+}
