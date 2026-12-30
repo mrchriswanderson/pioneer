@@ -759,8 +759,8 @@ real. These figures and those of the drone are Claude's estimates from usual den
 
 - [ ] **B-303** **People on board need air, water and food** (Chris, 2026-12-30). **Decided (Chris):** one number, days of life support left, in r5, and a recycler that can break in r7 with the engines (B-290). At 0 days the escape pod leaves by itself with everybody.
   A game starts with *Full*, an option in the game setup (B-310). Needs B-304 by r5. (Proposed) Rations with hibernation (B-131) in r6: [issue 261](https://github.com/mrchriswanderson/pioneer/issues/261)
-- [ ] **B-310** **A page "Rules" in the New Game window** for how hard the game is (Chris, 2026-12-30: "maybe we make this a config option in the game setup?"). **Decided (Chris):** life support starts with *Full*. (Proposed) Also parts that fail (B-290) and system commands
-  for the AI (B-289); it can be changed later in Options; old saved games get everything off. r5 is a proposal: [issue 264](https://github.com/mrchriswanderson/pioneer/issues/264)
+- [ ] **B-310** **A page "Rules" in the New Game window** for how hard the game is (Chris, 2026-12-30: "maybe we make this a config option in the game setup?"). **Decided (Chris):** life support starts with *Full*, and parts that fail (B-290) with *Hits and crashes*. (Proposed) Also system commands
+  for the AI (B-289); it can be changed later in Options; old saved games get everything off. r5 is a working assumption: [issue 264](https://github.com/mrchriswanderson/pioneer/issues/264)
 
 **Tractor beams** (Chris, 2026-12-30). **No release yet.** To talk about first, and there is no design.
 
@@ -857,6 +857,7 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | B-310: "parts that fail" starts with *Hits and crashes* in a new game (Chris). |
 | 2026-12-30 | Chris's answers about the crew: B-059 and B-322 in r4, and B-326, tiredness, in r7. |
 | 2026-12-30 | B-172: the name of the grandfather's ship in a stray cloud (B-277), as the first story for these clouds (Chris). |
 | 2026-12-30 | New: B-320 to B-323, the crew, and two bugs, B-324 and B-325. Everyone can repair, repairs take time, and an operator tunes sensors (Chris). B-059 says more; r4 is a proposal. |
