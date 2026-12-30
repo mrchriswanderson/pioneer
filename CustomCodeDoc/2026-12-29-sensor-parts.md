@@ -1,6 +1,6 @@
 ---
 name: 2026-12-29-sensor-parts
-description: The catalog for r4 and r5 -- the sensors that a ship can buy, the upgrade modules that go into them, a mineral scanner for mining, the raw readings of each sensor and how the ship guesses from them what a thing is, a ping scanner, four levels of cloaking, their ranges, errors, prices and tech levels, what a new ship starts with, and how each of them shows on the radar screen. Read it before any work on B-041, B-042, B-168, B-169, B-170, B-173, B-174, B-176, B-225, B-226 to B-230, or on what the radar screen shows.
+description: The catalog for r4 and r5 -- the sensors that a ship can buy, the upgrade modules that go into them, a mineral scanner for mining, the raw readings of each sensor and how the ship guesses from them what a thing is, a ping scanner, four levels of cloaking, their ranges, errors, prices and tech levels, what a new ship starts with, and how each of them shows on the radar screen. Read it before any work on B-041, B-042, B-168, B-169, B-170, B-173, B-174, B-176, B-225, B-226 to B-230, B-237 to B-240, or on what the radar screen shows.
 metadata:
   status: draft -- the main choices are made (Chris, 2026-12-29); the parts and numbers are a proposal, nothing is built
   owner: Chris
@@ -67,6 +67,7 @@ They send nothing, so nobody hears them. **They give a direction, and no distanc
 | **Radar warning receiver** | 1 | A ship whose radar is on, as far as that radar is heard. Says which kind of radar, and whether it follows you | With each pulse | 5 degrees | Ships with their radar off | 0 | 1,200 | 7 |
 
 - **Each weighs 0.5 t** and needs almost no room.
+- **The radar warning receiver is the first of three scan detectors.** The better ones also find the source. They are in sec. 6.5.
 - **Radar and infrared together** make the best track: the exact distance of one, and the exact direction of the other.
 - **Three of 27 ships have no utility slot:** both Kanaras and the Varada. They stay with a radar.
 - **The target scanners stay as they are.** They need a fresh track of your own sensors: today they work at any distance.
@@ -257,6 +258,149 @@ The lengths are read from the collision models of the ships. With an error of 50
 
 **Done when:** each contact of the radar has a size on the screen, the AI reads the same number, the same ship has a smaller error with a combat radar than with today's, and a rock of metal looks larger than a stone of the same size at 15 km.
 
+### 5.5 Details of a ship on the system map (B-237)
+
+**The direction for the system map** (Chris, 2026-12-30): "I love the system Map and think it would be a go to place to do things." So what you find there, you should also be able to act on there. This holds for sec. 5.5 to 5.7.
+
+Chris, 2026-12-30: "Can we have the ability to click on the info panel and get more details, like distance speed, mass extra... What meta data does the scanner get?"
+
+**What the game shows today** (read in the code):
+
+| Place | Without a target scanner | With one |
+| --- | --- | --- |
+| **The info panel of the system map** | The type | Hyperdrive, mass and cargo too |
+| **The target scanner on the flight screen** | Nothing | Name, type, hyperdrive, mass, cargo, shields and hull |
+
+- **Distance and speed are in neither.** They are on the flight screen, next to the ship that you have chosen.
+- **It works at any distance,** and the values are exact. Only a mask can make shields and hull false (cs14).
+- **The advanced target scanner finds more, but the screen does not show it.** It also reads guns, shield generators and missiles, and only the AI gets them ([issue 149](https://github.com/mrchriswanderson/pioneer/issues/149)). And it sees through a
+  mask sooner ([cs14](change-sets/cs14-mask.md) sec. 3).
+
+**The new view (Proposed, r4).** A click on the info panel opens it, and a second click closes it. Each line shows only what our own sensors or the other ship's beacon provide:
+
+| Line | Comes from | Without it |
+| --- | --- | --- |
+| **Distance, speed, closing speed** | A track of our own radar, or of an array | "Not known" |
+| **Course or orbit** | The same track. For an orbit: the highest and the lowest point, and around what | "Not known" |
+| **Time to reach it** | Calculated for our own ship, so only a guess: the other one can turn | No line |
+| **Name and type** | Beacon, target scanner, or nearer than 10 km (sec. 6.4) | The guess of sec. 12.3: "small ship, 15 m" |
+| **Size** | Radar (sec. 5.4) | No line |
+| **Hyperdrive, mass, cargo** | A target scanner | "Needs a target scanner" |
+| **Hull and shields** | A target scanner. A mask can make them false | "Needs a target scanner" |
+| **Guns, shield generators, missiles** | An advanced target scanner. A mask can make guns and shields false | "Needs an advanced target scanner" |
+| **How old, and how sure** | With each reading (sec. 12.1) | |
+
+- **Two buttons:** set it as target, and fly there with the autopilot.
+- **A missing line says what it needs.** So you see what a better sensor would give you.
+- **With the advanced target scanner** the view also shows guns, shield generators and missiles, as the AI reads them today. How they look is below.
+- **The map can show another time.** Its buttons move the planets and ships forward. The view then says "now" for all its values, because sensors see no future.
+- **The AI reads the same lines,** and no more, by the same way as the radar (`pioneer_radar`).
+- **Without the sensor work** a small version is possible earlier: distance, speed and closing speed of any ship on the map, exact as everything there is today.
+
+**Weapons and defense.** Chris wants guns, shield generators and missiles in the info that opens when you click on a ship (2026-12-30), and asked how it will look. **Decided (Chris, 2026-12-30): this layout,** "That looks good." The same block stands in two places:
+
+| Place | Where the block stands |
+| --- | --- |
+| **The flight screen** | In the panel of the target scanner, under type, hyperdrive, mass and cargo |
+| **The system map** | In the details view, after the same lines |
+
+```text
+PIRATE 1                        Pumpkinseed
+Hyperdrive                      Class 1
+Mass                            14 t
+Cargo                           2 t
+WEAPONS AND DEFENSE             As reported
+Guns                            1MW pulse cannon
+Shield generators               1
+Missiles                        2
+Shields  [########  ]           80%
+Hull     [##########]           100%
+```
+
+- **Without the advanced scanner** the block has one line: "Needs an advanced target scanner".
+- **A value that the scanner could not read says "unknown",** never 0. "None" means that it looked and found none.
+- **A mask can make these values false.** So the block has the note of today's panel: "As reported", "Does not add up" or "Wears a mask" ([cs14](change-sets/cs14-mask.md) sec. 5).
+- **Screen and AI read the same report,** `Scan.report`. So they cannot differ, and issue 149 is solved by this.
+- **The report counts shields in tons of hull,** and the block turns that into a number of generators.
+
+**Done when:** a click opens the view for a ship with its beacon on, for a silent one and for one that is out of reach, each with the right lines, and the AI reads the same three.
+
+### 5.6 Rocks and other things on the system map (B-239)
+
+Chris, 2026-12-30: "Can we have an option to show Space Objects (Rocks, other things) like ships with two option like "Object Display Mode" and options: "None", "All Objects", "Large Objects", "Large Objects with Orbits"? As I think only Large Objects would have an Orbit?"
+
+**What the map does today** (read in the code):
+
+- **No loose piece ever reaches the map.** `SystemView::RefreshShips` in `src/SystemView.cpp` takes only ships from the list of bodies. Planets, stations and hyperspace clouds have ways of their own.
+- **The ship display mode** is a list with "Ships Only" and "Ships with Orbits" in the settings of the map, and a button that switches ships on and off. The choice is kept in the game's settings. A second list of this kind can use the same Lua code.
+- **It shows every ship of the system,** however far away, whether a sensor could see it or not. From r4 on it has to follow sec. 5.1.
+
+**Do small things have orbits too?** Yes: everything that flies without engines does, however small. Their lines would only fill the map. So Chris's four options are right as they are:
+
+| Option | Shows |
+| --- | --- |
+| **None** | Nothing, as today |
+| **All Objects** | Every loose thing that we know of |
+| **Large Objects** | Only large ones |
+| **Large Objects with Orbits** | The same, with a line for each |
+
+**The rest is (Proposed):**
+
+- **Large means: 6 t and more, or 10 m and more.** 10 m alone would show nothing: the largest rock of r3.2 has 28 t, and that is only about 3 m of stone. 6 t is where the big rocks of r3.2 begin, those that a small hold cannot take in one piece. Later, wrecks and comets count too.
+- **A line is not always a circle.** A rock that a shot throws up falls back, or leaves for good if it is faster than the asteroid can hold: 12 m/s for a stone of 10 km radius. The line shows which of the two it is, and that is useful for mining.
+- **Only what we know is shown.** Things in reach of our own sensors, or of an array, are solid. Older sightings fade, as in sec. 5.2. Loose rocks are gone after 24 hours anyway, or after a jump.
+- **A click opens the details** of sec. 5.5: kind, size, tons, distance, speed. The buttons: fly there, set as target, and for rocks catch, break or mine.
+- **The AI gets the same list,** with the same filter, through `pioneer_radar`.
+
+**What many objects cost.** Not measured. For each thing the map calculates an orbit and a place in every picture, and a line has 100 points. Things that lie close together become one icon, and for that each one is compared with all icons so far.
+A few dozen rocks are no problem (a guess). For hundreds, the list needs a limit, such as the 200 nearest. It costs something only while the map is open.
+
+**Could a small version come in r3.2?** Yes: the four options need only a small change in `src/SystemView.cpp` and a second list in `data/pigui/modules/system-view-ui.lua`, and rocks have their tons and sizes there (cs52). It would show things up to 100 km away, as the
+radar does. **But it gives little yet:** the only loose things are the rocks that you have just shot off and dropped boxes, and they lie so close to the ship that they become one icon until you zoom in far. So r3.2 should not wait for it. It gets its worth with things to find: rocks that nobody shot loose, lost boxes and wrecks (B-174, r5).
+
+**Done when:** each option shows the right things, a line meets the place where the rock really is a minute later, a rock out of reach is not on the map, and 200 rocks do not make the map jerk.
+
+### 5.7 Large bodies look large on the system map (B-240)
+
+Chris, 2026-12-30: "In star map view, does it make any sense to have the circle of the object be at least bigger for very large object like the planets, so wehn you zoom in it show this?" As Claude reads it, this is the system map with the orbits.
+
+**What the map does today** (read in the code, not looked at in a game):
+
+- **Each icon has the same size,** 18 x 18 pixels: a star, a gas giant and a station (`bodyIconSize` in `data/pigui/modules/system-view-ui.lua`).
+- **The true size is drawn already,** as a flat disk in one color for all bodies (`RenderBody` in `src/SystemView.cpp`). It is hidden behind the icon until you are very near. The icon never goes away: it stays in the middle of the disk.
+- **Only the middle can be clicked,** 13 pixels around the center, however large the disk is.
+- **The other view, the atlas,** has sizes that fit: they grow slowly with the radius (`get_body_radius`).
+
+**When the disk becomes larger than its icon,** calculated for a window with 1,080 lines:
+
+| Body | When the window shows less than |
+| --- | --- |
+| **The Sun** | 84 million km from top to bottom, 0.56 AU |
+| **Jupiter** | 8.4 million km |
+| **Earth** | 760,000 km, about the whole orbit of the Moon |
+| **The Moon** | 210,000 km |
+
+So in most views you see only icons, and Chris is right: nothing tells a giant from a small moon but the picture on the icon.
+
+**The change (Proposed):**
+
+| Body | Icon |
+| --- | --- |
+| **Star** | 30 pixels |
+| **Gas giant** | 26 |
+| **Planet** | 22 |
+| **Moon, station** | 18, as today |
+| **Asteroid** | 14 |
+
+- **The steps are gentle on purpose.** True proportions cannot work: the Sun is 109 times as wide as Earth.
+- **When you zoom in, the true size takes over.** As soon as the disk is larger than the icon, the icon fades out and the disk stays, in a color for the kind of body.
+- **The whole disk can be clicked,** and never less than today, also for small icons.
+- **Small things win.** A moon or a station in front of a large icon or disk is drawn on top, and a click takes the smaller one. Otherwise the bigger icons would hide the moons.
+- **What it needs:** a few lines in C++, because the map does not yet tell the scripts how large a disk is on the screen (`AddProjected` gets no size in this view), and the drawing in `system-view-ui.lua`.
+- **It needs no sensors,** because planets are on the chart. So it can come before the rest of this section. r4 is the proposal.
+
+**Done when:** the Sun, Jupiter, Earth and the Moon can be told apart by size in the view of the whole system, the change from icon to disk does not jump, and each moon of Jupiter can still be clicked.
+
 ## 6. Being seen, and hiding
 
 Chris, 2026-12-29: "If other ships have better sensors and arrays then they can see us. We also want cloaking and different levels and also we should have a scanner we can use to scan when we want that does not track but create a ping,
@@ -365,6 +509,61 @@ Chris decided on 2026-12-29 that the ping scanner and cloaking come in r5. As Cl
 | **r4.1** | Arrays of stations and bands that see you | They are the answer to a cloak, so they come first |
 | **r5** | Ping scanner, levels 1 to 3 | They fit smugglers (B-102) and bounty hunters (B-100). They use "radar on, off and one pulse" from step 5 of r4 |
 | **After research** (B-137), no release yet | Level 4 | It needs relic matter |
+
+### 6.5 Scan detectors: who looks at us, and from where (B-238)
+
+Chris, 2026-12-30: "we also can purchase scanner detectors, and other ships might have them, and know what direction a scanner came from and maybe event the soiurce of the scan with a good enough detector." The details are **(Proposed)**.
+
+**Three levels,** each for a utility slot of size 1:
+
+| Detector | Tells | Error of the direction | Price | Tech level | Release | Label |
+| --- | --- | --- | --- | --- | --- | --- |
+| **1. Radar warning receiver** (sec. 2.2) | The direction, the kind of scan, and whether it follows us | 5 degrees | 1,200 | 7 | r4, step 5 | REAL |
+| **2. Scan locator** | Also how far away the source is, roughly | 1 degree | 3,500 | 8 | r4, step 5 | REAL |
+| **3. Scan analyzer** | Also **which ship** it is, if we have met it before | 1 degree | 8,000 | 10 | r4.1, with the database (B-202) | REAL |
+
+**How level 2 gets a distance.** One direction alone never gives one. There are three ways:
+
+| Way | How | How good |
+| --- | --- | --- |
+| **How loud it is** | Each kind of radar has a known power, and a signal gets weaker with the square of the distance. Real receivers do [the same](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/9753123), and only roughly | At once, about 40% off. **A module fools it:** a radar with an amplifier sounds as if it were at half its distance, one with a quiet pulse as if at twice |
+| **Fly sideways** | Two directions from two places cross where the source is. We have to change our own course for it, and the other one must fly straight on meanwhile | 12% off at 100 km, after 20 km sideways. That takes 45 s at 20 m/s2. At 1,000 km the same 20 km are useless |
+| **Two ears** | A drone of our array hears it too (r4.1), and the two directions cross at once | The farther apart, the better |
+
+**How level 3 knows a ship.** No two transmitters are quite alike, and small flaws in the signal [tell one from another](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9003364/). The detector compares them with our records (sec. 12.7) and says "probably the Kestrel, 85%".
+
+- **It must have heard that radar before,** from a ship that was identified. The first time, it can only write it down.
+- **It knows the radar and not the ship.** A new name does not help the other one (B-105), but a new radar does. And a radar that was sold or stolen leads to the wrong ship.
+
+**What each scan gives away:**
+
+| Scan | Who notices it | From how far |
+| --- | --- | --- |
+| **A radar that searches** | Any detector | Ten times its own range |
+| **A radar that follows one ship** (also the link of sec. 12.5) | Any detector on that ship, and it says "follows us" | The same |
+| **A ping** (r5) | Everybody, also without a detector. A detector gives the better direction | Ten times its range |
+| **A target scanner** | Any detector on the ship that is scanned, and nobody else | Wherever it works |
+| **A mineral or laser scanner** | Level 2 and 3, on a ship that the laser hits. On a rock, nobody notices | Its range |
+| **Infrared, a detector, eyes** | Nobody. They only listen or look | -- |
+
+**Others have detectors too,** by the same rules (B-042). They react only to what their own detector has heard:
+
+| Who | Detector | What they do when we scan them |
+| --- | --- | --- |
+| **Weak pirates** | None | Nothing, they do not know |
+| **Raiders** | Level 1 | They know they are seen. They come at once, or turn away if they wanted to surprise us |
+| **Veterans** | Level 2 | They switch their radar off and come from another side |
+| **Leaders of a band** | Level 3 | They know us again, and what we did to the band |
+| **Police** | Level 2, and 3 in rich systems | Nothing for a radar. When a target scanner is used on them, they ask what we want. A radar that follows a trader for long is a reason to come and look |
+| **Traders** | Some have level 1 | They keep away from a ship that follows them, or call for help |
+
+- **It changes how a fight begins.** Whoever looks first knows more, but the other one knows that somebody looked. With the radar off, infrared alone, nobody is warned.
+- **It helps at high warp.** Today's radar sees 100 km, but a detector hears that same radar from 1,000 km. So a program gets the warning ten times as early ([design](2026-12-29-ship-computer-and-sensors.md) sec. 5.7), if the other one has its radar on.
+- **On the screen:** a line from the middle to the rim for level 1 (sec. 5.2). With a distance, the line gets an end, as long as the error is large.
+- **The AI and the programs read the same:** the kind of scan, direction, distance with its error, whether it follows us, and the most similar record. The AI is told once for each source, not at each pulse.
+- **An open question:** a target scanner works silently today. If others notice it, a look at a pirate has a price.
+
+**Done when:** a ship that looks at us gives a line in the right direction, level 2 gives a distance that gets better when we fly sideways, and a raider reacts to our radar only when it carries a detector.
 
 ## 7. The order of work
 
@@ -562,7 +761,7 @@ The rest of this section is **(Proposed)**.
 - **Which ships:** 24 of 27 have a utility slot, and 15 have one of size 2. Both Kanaras and the Varada have none and mine by eye. A small ship has to choose: the scanner, or a mask, a target scanner or an infrared tracker.
 - **It needs a radar,** which shows where the rock is. It reads all rocks in range at once, but not through the ground.
 - **What was read stays known** as long as the rock is on the screen, also when it flies out of range.
-- **It is silent.** Nobody hears it.
+- **It is silent.** Nobody hears it. Only a ship that its laser hits can notice that, with a good detector (sec. 6.5).
 
 ### 11.4 What you know about a rock
 
@@ -934,6 +1133,11 @@ Chris, 2026-12-30: "Have a bunch of different elements and other things and add 
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | Sec. 5.5: guns, shield generators and missiles belong to the ship info, and the layout is decided (Chris). |
+| 2026-12-30 | New, sec. 5.7: large bodies look large on the system map (Chris's idea). The sizes are a proposal. |
+| 2026-12-30 | New, sec. 5.6: rocks and other things on the system map, with the four options that Chris named. For Chris, the map could be "a go to place to do things". The rest is a proposal. |
+| 2026-12-30 | New, sec. 6.5: scan detectors in three levels, and others have them too (Chris's idea). The levels, prices and reactions are a proposal. |
+| 2026-12-30 | New, sec. 5.5: details of a ship on the system map (Chris asked for it). What it shows and the release are a proposal. |
 | 2026-12-30 | New, sec. 12: sensors give readings, and the ship guesses what a thing is. Also linking the radar to an object, radar programs, records, a library that grows, a list of objects, and elements (Chris's ideas; the details are a proposal). |
 | 2026-12-30 | Decided (Chris): the type of a ship is free only when its beacon sends it, otherwise a part that you pay for has to find it out (sec. 6.4). |
 | 2026-12-30 | New for r4: the radar shows the size of a thing, sec. 5.4 (Chris's wish; how it works is a proposal). |

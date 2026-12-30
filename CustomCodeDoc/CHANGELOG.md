@@ -20,6 +20,17 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-30 -- Warp by program, more on the system map, and scan detectors, for r4
+
+**Work item:** B-236 to B-240
+**Status:** `COMMITTED`, documents only
+
+- [Design](2026-12-29-ship-computer-and-sensors.md) sec. 5.7: a program slows time down by rules of its own, on top of the autopilot (B-232). The timing is calculated. Nothing is built.
+- [Sensor parts](2026-12-29-sensor-parts.md) sec. 5.5: a click on the info panel of the system map shows more about a ship. Nothing is built.
+- Sec. 5.6 there: the map can show rocks and other loose things too. Nothing is built.
+- Sec. 5.7 there: large bodies look large on the system map. Nothing is built.
+- Sec. 6.5 there: detectors that tell who scans us, and from where. Other ships have them too. Nothing is built.
+
 ## 2026-12-30 -- r3.1 is published
 
 **Work item:** sec. 4.1.1 of the [backlog](backlog.md)
