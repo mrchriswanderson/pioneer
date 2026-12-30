@@ -80,8 +80,10 @@ ui.registerModule('game', { id = 'show-in-map-test', draw = function()
 			say('FAIL %s has no icon of its own on the map', n)
 		else
 			local off = (place(group) - Vector2(ui.screenWidth, ui.screenHeight) / 2):length()
-			if off > 30 then say('FAIL %s is %.0f pixels from the middle', n, off) end
-			say('%s: in the middle, with %d things in its icon', n, group.objects and #group.objects or 1)
+			-- the map glides there in 60 pictures, which takes longer when the computer is busy
+			if off > 5 and ui.getTime() - since < 8 then return end
+			if off > 5 then say('FAIL %s is %.0f pixels from the middle', n, off) end
+			say('%s: %.0f pixels from the middle after %.1f s, with %d things in its icon', n, off, ui.getTime() - since, group.objects and #group.objects or 1)
 		end
 		if Game.player:GetNavTarget() ~= target then say('FAIL the navigation target is another one') end
 		name, step = name + 1, 'atlas'

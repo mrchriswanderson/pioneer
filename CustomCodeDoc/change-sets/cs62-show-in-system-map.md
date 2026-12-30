@@ -32,7 +32,7 @@ A right click on a star, planet, moon or station in the system overview shows a 
 
 ## 3. Tests
 
-`CustomCodeBuildScripts/tests/show-in-system-map.sh` opens the menu for a moon, a planet, a station and the star. **Not run yet** (2026-12-30).
+`CustomCodeBuildScripts/tests/show-in-system-map.sh` opens the menu for a moon, a planet, a station and the star. **Not passed yet** (2026-12-30): in its first run Europa was right, and the test stopped at Earth, probably because it looked before the map had finished gliding there. The station and the star were not tried.
 
 ## History
 
