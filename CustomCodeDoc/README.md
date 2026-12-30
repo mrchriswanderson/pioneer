@@ -42,7 +42,7 @@ the `CustomCode*` folders, `wiki/` and `business-brain/`. **What this is not:** 
 | Read the draft for four tracks (science, military, trade, faith) that build up the universe, and for NPC captains with careers. Not decided | [2026-12-29-tracks-and-captains.md](2026-12-29-tracks-and-captains.md) |
 | Read the draft for industry: refining, fuel from planets, making parts, and plants that you build or buy, up to a station of your own. Not decided | [2026-12-29-industry.md](2026-12-29-industry.md) |
 | Read the draft of the relics' back story: two stories, how they play and end, and four ways to send a message between stars, and the way into a new galaxy. Partly decided | [2026-12-29-relic-stories.md](2026-12-29-relic-stories.md) |
-| Read the draft of a map that you discover: what is hidden, how planets are found, maps to trade, who names things and who found them, finds that help you travel. Partly decided | [2026-12-29-map-discovery.md](2026-12-29-map-discovery.md) |
+| Read the draft of a map that you discover: what is hidden, how planets are found, maps to trade, who names things and who found them, the living map, explorers and their logs, finds that help you travel. Partly decided | [2026-12-29-map-discovery.md](2026-12-29-map-discovery.md) |
 | Switch on head tracking, or read what a later release could add | [head-tracking.md](head-tracking.md) |
 | Know how the game makes missions and stories today | [how-missions-work.md](how-missions-work.md) |
 | Read the plan for an AI that makes missions and stories | [2026-12-26-mission-and-story-agent.md](2026-12-26-mission-and-story-agent.md) |
