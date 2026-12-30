@@ -302,6 +302,7 @@ The saved size is in the game's own form: its layout for tables, CBOR and gzip.
 | **Trust opens the shelf** (B-139) | Rank 3 is one way to earn it |
 | **AI captains** (B-036) | The same list. An AI captain is an entry whose decisions come from a model |
 | **A captain's memory** (B-080) | The last ten things grow into it |
+| **The living map** (B-192, [map design](2026-12-29-map-discovery.md) sec. 4.3) | Captains explore along a road, find things first, and carry maps of their home. Camps at the end of a road become building sites. Explorers whose journey an AI played before the release (B-193, sec. 4.4 there) are kept in the same form |
 | **Rivals in research** (tree, sec. 10.4) | Science captains, from step 2 on |
 
 ## 8. What can go wrong
@@ -344,5 +345,6 @@ The saved size is in the game's own form: its layout for tables, CBOR and gzip.
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | Sec. 7.1: how the captains fit with the living map (B-192). |
 | 2026-12-29 | The open questions become working assumptions, and three more join them. New: a high rank costs trust in the rival track (sec. 2.2). Chris has decided none of them. |
 | 2026-12-29 | First version (Chris: "Maybe that is the tracks we can built up and have a skill point and concept for different events and building up of the universe and time goes on"). |

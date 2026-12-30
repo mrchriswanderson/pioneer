@@ -80,7 +80,7 @@ well-known "First Ash", but the game Ashen also has old ash that remembers.
 
 - **Steps 1 to 4 need no aliens at all.** They can be built first, and they are a whole story of their own.
 - **Step 5 is a door.** Behind it lies the rare intelligent life. How much of it you ever meet is a separate question (B-159).
-- **The way in can be the player's grandfather.** He went looking for this, and sleeps somewhere on the way ([map design](2026-12-29-map-discovery.md) sec. 5.1).
+- **The way in can be the player's grandfather.** He went looking for this, and sleeps somewhere on the way ([map design](2026-12-29-map-discovery.md) sec. 5.1). The logs of lost explorers (sec. 4.4 there) can lead to each step.
 
 ## 4. How it plays (Proposed)
 
