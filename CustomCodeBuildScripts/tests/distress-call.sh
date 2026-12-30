@@ -15,6 +15,7 @@
 #     pump      hydrogen in the hold: no call
 #     pirate    a pirate hears the call and asks for cargo
 #     empty     a system without a station: a trader comes and fills the hyperdrive too
+#     lost      the ship is shot down while help is on its way: the call ends, and the pod cannot call
 #     practice  combat practice has no distress call
 #   "distress-call.sh station" plays only that part ("load" needs the save of "station").
 #   Started by CustomCodeBuildScripts/test-mac.sh.
@@ -51,6 +52,7 @@ local Commodities = require 'Commodities'
 local Event = require 'Event'
 local Game = require 'Game'
 local PlayerState = require 'PlayerState'
+local Space = require 'Space'
 local Timer = require 'Timer'
 local DistressCall = require 'modules.DistressCall.DistressCall'
 local LogBook = require 'modules.LogBook.LogBook'
@@ -109,6 +111,14 @@ local function watch()
 		say('question: %s', DistressCall.describe(1))
 		DistressCall.accept(1)
 		say('money after yes: %.0f', PlayerState.GetMoney())
+	elseif accepted and not saved and WHAT == 'lost' then
+		saved = true
+		rate = '1x'
+		say('before the loss: call open %s, chosen %s', tostring(state() ~= nil), tostring(state().chosen ~= nil))
+		P:SetHullPercent(0)
+		local e = Space.SpawnShipNear('coronatrix', P, 1, 1)
+		Practice.install(e, Practice.PLAYER)
+		e:AIKill(P)
 	elseif accepted and not saved and WHAT == 'station' then
 		saved = true
 		Game.SaveGame('help-comes')
@@ -153,6 +163,19 @@ Event.Register('onEnterSystem', function(P)
 	if not P:IsPlayer() or WHAT ~= 'empty' then return end
 	say('in %s with %d stations', Game.system.name, #Game.system:GetStationPaths())
 	P:GetInstalledHyperdrive():SetFuel(P, 0)
+end)
+Event.Register('onPlayerShipLost', function(P)
+	Timer:CallAt(Game.time + 3, function()
+		local ok = pcall(DistressCall.call)
+		say('in the pod: ship %s, call open %s, can call %s, called %s', P.shipId, tostring(state() ~= nil), tostring(DistressCall.status() ~= nil), tostring(ok))
+	end)
+end)
+Event.Register('onPlayerDocked', function(P)
+	if WHAT ~= 'lost' or not saved then return end
+	Timer:CallAt(Game.time + 3, function()
+		say('at the station: ship %s, call open %s, money %.0f', P.shipId, tostring(state() ~= nil), PlayerState.GetMoney())
+		say('done'); ended = true
+	end)
 end)
 Event.Register('onShipDestroyed', function(ship) if ship:IsPlayer() then say('the player is dead'); say('done') end end)
 
@@ -217,7 +240,7 @@ helped() {
 
 cd "$ROOT"
 PARTS=("$@")
-[ ${#PARTS[@]} -gt 0 ] || PARTS=(station load poor pump pirate empty practice)
+[ ${#PARTS[@]} -gt 0 ] || PARTS=(station load poor pump pirate empty lost practice)
 for part in "${PARTS[@]}"; do
   echo "$part"
   case "$part" in
@@ -246,6 +269,11 @@ for part in "${PARTS[@]}"; do
       expect 'can call: no star with a station'
       expect 'answer from a trader'
       expect 'empty: fuel [0-9]+, paid [1-9].*drive full, call open false' ;;
+    lost)
+      play lost -sa=0,0,0,0,16
+      expect 'before the loss: call open true, chosen true'
+      expect 'in the pod: ship escape_pod, call open false, can call false, called false'
+      expect 'at the station: ship lunarshuttle, call open false, money 49[0-9][0-9]' ;;
     practice)
       play practice -game
       expect 'practice: no call' ;;

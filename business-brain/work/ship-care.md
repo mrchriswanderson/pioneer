@@ -30,7 +30,8 @@ here, tell the player where it is on the station's screen.
 - Fuel is heavy. A lighter ship flies and jumps farther. That is for experts: fill up until you know the route.
 - **Never jump to an empty system without the fuel to come back.** No station there means no fuel.
 - **Out of fuel in space: `pioneer_distress`.** Below 5% in the main tank, or stranded without a star in reach, the ship can call for help. A station, a trader or a friendly band brings
-  fuel to fill the main tank to half. It costs much more than at a station, takes hours or days, and pirates may hear the call. The player decides about the call and about the offer.
+  fuel to fill the main tank to half. It costs much more than at a station, takes hours or days, and pirates may hear the call. The player decides about the call and about the offer,
+  unless you have full autonomy.
 
 ## 2. Repairs
 
@@ -68,6 +69,20 @@ Hire when the ship has room and the job pays for it, not before.
 | **Trade computer** ($400) | No comparison of prices with other places |
 
 Prices are the basic ones. The station's shop shows the real one.
+
+**To change a part** at a station:
+
+1. `pioneer_station` with `installed`: the parts, what each one brings, what the ship loses without it, and the empty places.
+2. `equipment` with that part: what can take its place, and the cost after the old one is sold.
+3. `pioneer_deal` with `swap_equipment`. If the new part does not go in, the old one stays. `buy_equipment` is for an empty place, `sell_equipment` for a part
+   that nobody needs any more.
+
+- **A station pays 80% of the price.** Selling a part and buying it back costs a fifth of it, so do not try things out.
+- **A larger part needs room,** and it is heavier: the ship flies and jumps less far.
+- **A new hyperdrive has an empty tank.** Fill it before you leave.
+- **Never sell what the ship needs to fly home:** the autopilot, the only hyperdrive, or the hull shielding on a planet with thick air. Look at the accepted
+  missions too. The game names what is lost, but the choice is yours or the player's.
+- A mining cannon takes the place of a laser. Swap back before a dangerous trip.
 
 ## 6. When the ship is lost, and what protects it
 

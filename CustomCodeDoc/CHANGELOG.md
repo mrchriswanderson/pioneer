@@ -31,7 +31,7 @@ metadata:
 ## 2026-12-29 -- The escape pod
 
 **Work item:** B-121
-**Status:** `COMMITTED` on its branch, for r3.1
+**Status:** `LIVE-VERIFIED` in hidden games, for r3.1. Not yet tried with a real AI
 
 - [cs29](change-sets/cs29-escape-pod.md): losing the ship no longer ends the game. A pod saves everybody, a ship picks it up, and the player starts again at a station with a simple ship.
   Money, reputation, the Log Book and the AI's memory stay. The ship, its equipment and its cargo are lost.
@@ -43,6 +43,83 @@ metadata:
 
 - [cs30](change-sets/cs30-age.md): every person has a birth date, and time awake is counted apart from calendar time. The player starts at 25. The player's page, the crew list, the hiring
   advert and the AI show the age. It changes nothing else. People in older saved games get an age that then stays.
+
+## 2026-12-29 -- The AI sees what the radar screen shows
+
+**Work item:** B-167
+**Status:** `LIVE-VERIFIED` in a hidden game, for r3.1. Not yet tried with a real AI
+
+- [cs37](change-sets/cs37-ai-sees-radar.md): the copilot has the tool `pioneer_radar`, and sees ships, cargo, missiles and hyperspace clouds up to 1,000,000 km, as the player does. Before, it knew ships
+  up to 100 km. Scans, fights and warnings keep their distances.
+
+## 2026-12-29 -- Find my ship, on the system map
+
+**Work item:** B-171
+**Status:** `COMMITTED`, for r3.1. Measured in a hidden game; nobody has looked at the button, the rings or the key yet
+
+- [cs38](change-sets/cs38-find-my-ship.md): a button and the key **H** center the system map on the player's ship, also in the flat atlas and when the map shows another star. On the galaxy map they go to the system where the ship is.
+
+## 2026-12-29 -- r3 is published
+
+**Work item:** sec. 4.1 of the [backlog](backlog.md)
+**Status:** `LIVE-VERIFIED`
+
+- [r3](https://github.com/mrchriswanderson/pioneer/releases/tag/r3), from `3d99b79b7` on `master`: everything below that says "for r3". Chris flew a build from the same day, without the ship parts, and mining worked (2026-12-29).
+- All nine tests and the copilot's own tests passed on this build, and the packed app was started once in a hidden window. The files were downloaded from the page again, and their checksums are right.
+- The release page lists what is untested, such as Codex, and a real AI that changes ship parts.
+- `master` says `r3.1-dev` now.
+
+## 2026-12-29 -- The AI sells, buys and swaps parts of the ship
+
+**Work item:** B-180
+**Status:** `LIVE-VERIFIED` in a test copy, for r3. Not yet tried with a real AI
+
+- [cs40](change-sets/cs40-ship-parts.md): the AI copilot sees the parts in the ship and what they bring, sells one, or swaps it for a better one in one step. The player is asked before a part leaves the ship.
+- Fixed: when the AI bought a part while the player had the station's shop open, the shop kept its old list.
+
+## 2026-12-29 -- A README and a bug page of our own
+
+**Work item:** B-054
+**Status:** `COMMITTED`
+
+- [cs39](change-sets/cs39-our-readme.md): the front page says that this is an independent, changed version, made with AI, for the Mac first, and no longer sends our players to Pioneer's bug page. Bugs and ideas now go to GitHub Issues of this repository, with a short form.
+
+## 2026-12-29 -- A draft plan for a name and a look of our own
+
+**Work item:** B-054, B-179
+**Status:** `COMMITTED`, documents only
+
+- [2026-12-29-own-identity.md](2026-12-29-own-identity.md): where Pioneer's name, logo and links are, what must stay, the order and the cost. Nothing is decided.
+
+## 2026-12-29 -- What the AI asks about, in five steps
+
+**Work item:** B-165, B-166
+**Status:** `LIVE-VERIFIED` in a test copy, for r3
+
+- [cs36](change-sets/cs36-full-autonomy.md): the box **AI asks about** replaces **AI takes jobs**: all jobs, risky and illegal jobs, only illegal jobs, no jobs, or nothing (full autonomy).
+- Fixed: the AI could pay a client who wants money first for the place of lost cargo, without a question and above the limit.
+
+## 2026-12-29 -- The text size of the AI copilot window
+
+**Work item:** B-164
+**Status:** `LIVE-VERIFIED` in a test copy, for r3
+
+- [cs35](change-sets/cs35-copilot-text-size.md): **-** and **+** in the top right corner of the window. The window follows its text, and the game remembers the size.
+
+## 2026-12-29 -- The AI may take any job
+
+**Work item:** B-163
+**Status:** `LIVE-VERIFIED` in a test copy, for r3
+
+- [cs34](change-sets/cs34-ai-takes-jobs.md): **AI takes jobs** in the copilot's window lets the AI accept every mission without a question, also risky or illegal ones, and more than five.
+- The mission writer's instructions about life on other worlds now match the storyteller's brief: everybody whom a pilot meets is human, and other intelligent life is only a hint.
+
+## 2026-12-29 -- The AI mines asteroids
+
+**Work item:** B-156
+**Status:** `LIVE-VERIFIED` in test copies, for r3
+
+- [cs32](change-sets/cs32-ai-mining.md): with a mining cannon and a cargo scoop, one order to the copilot aims at the ground of an asteroid, fires, and catches the pieces until the hold is full.
 
 ## 2026-12-29 -- The game saves by itself
 

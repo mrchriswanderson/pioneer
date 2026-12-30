@@ -64,7 +64,8 @@ It is a toll taker (cs11): it wants a part of the cargo and leaves with it, or a
 
 - `status` has `distress` when a call is possible or running. The AI's wait ends when the tank is nearly empty, for each answer, and when the help arrives.
 - The tool `pioneer_distress`: `look`, `call`, `accept` and `call_off`.
-- **`call` and `accept` always ask the player**, whatever "AI spends" says: the first brings danger, the second costs money. Neither needs the permission to fly.
+- **`call` and `accept` ask the player**, whatever "AI spends" says: the first brings danger, the second costs money. Neither needs the permission to fly. Only in full autonomy
+  ([cs36](cs36-full-autonomy.md)) the AI decides by itself, as everywhere.
 
 ## 7. Left out of this first version
 

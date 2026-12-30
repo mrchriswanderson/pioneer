@@ -88,7 +88,7 @@ place first (sec. 6.1).
 | Read / Do | Option | Code | Who decides | Today |
 | --- | --- | --- | --- | --- |
 | Read | Shields, hull and weapon temperature | `src/lua/LuaShip.cpp:1512` to `1515` | -- | No |
-| Read | Equipment installed, free slots and space | `data/libs/EquipSet.lua` | -- | Autopilot and hyperdrive only |
+| Read | Equipment installed, free slots and space | `data/libs/EquipSet.lua` | -- | Yes |
 | Read | Cargo and free space | `CargoManager` | -- | Yes |
 | Read | Passengers and free berths | `data/libs/Passengers.lua` | -- | No |
 | Read | Jump range now, and with full tanks | `Ship.GetHyperspaceRange`, `data/libs/Ship.lua:236` | -- | No |
@@ -190,9 +190,9 @@ number of kills. Taxi and find a person need free berths; cargo needs free space
 
 | Read / Do | Option | Code | Who decides | Today |
 | --- | --- | --- | --- | --- |
-| Read | What is on sale, price, does it fit | `data/pigui/libs/equipment-outfitter.lua:224` | -- | No |
-| Do | Buy and install | `data/pigui/libs/ship-equipment.lua:57` | Limit | No |
-| Do | Remove and sell | `data/pigui/libs/ship-equipment.lua:78` | Ask | No |
+| Read | What is on sale, price, does it fit | `data/pigui/libs/equipment-outfitter.lua:224` | -- | Yes |
+| Do | Buy and install | `data/pigui/libs/ship-equipment.lua:57` | Limit | Yes |
+| Do | Remove and sell | `data/pigui/libs/ship-equipment.lua:78` | Ask | Yes |
 | Read | Ships on sale, value of the own ship | `data/libs/SpaceStation.lua:371`, `data/pigui/modules/station-view/04-shipMarket.lua:150` | -- | No |
 | Do | Buy another ship. The old one is traded in | `data/pigui/modules/station-view/04-shipMarket.lua:163` | Ask | No |
 
@@ -239,7 +239,8 @@ station. The AI should know them **before** it acts, so that it can ask.
 | --- | --- | --- | --- |
 | **Mapping** | Choose the scan and the sensor, read the height range and the progress, fly an orbit at that height | `data/modules/Scout/ScanManager.lua:388`, `401`, `440` | No |
 | **Fuel scooping** | Fly fast through a gas giant's upper air. The three orbits are not made for this | `src/Ship.cpp:1344` | No |
-| **Mining, cargo scooping** | Laser on an asteroid, then collect | `data/modules/Scoop/`, mining code | No |
+| **Mining** | Cannon on an asteroid, then collect | [cs32](change-sets/cs32-ai-mining.md) | Yes, in r3 |
+| **Cargo scooping** for a mission | Collect goods that drift in space | `data/modules/Scoop/` | No |
 | **Search and rescue** | Find the ship, then stay within 50 m. The autopilot's approach to a flying ship aims about 1.4 km away | `src/Ship-AI.cpp:102`, `data/modules/SearchRescue/` | No |
 
 These four need **new autopilots**, because no function of the game flies them. That makes them the most expensive part of this list.

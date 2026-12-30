@@ -216,8 +216,9 @@ rest of r2 is ready, r2 is published without it, and it follows in r3.
 | **Beings** | The game's code allows up to ten species for a face, but there are pictures for **one**, humans (`data/facegen/species_0`) | Pictures for each new species, which an agent cannot make through this link |
 | **History** | [The timeline and the story](../wiki/pioneer-universe.md) in the wiki, CC BY-SA 3.0 | A short version for agents: B-065 |
 
-**Beings are a choice for Chris.** Upstream asks for [no aliens](../wiki/custom-systems.md#design-philosophy) in its star systems, only "tasteful hints to mysteries". Our fork may
-decide differently. Until then the agent writes about humans, and may hint.
+**Beings: decided by Chris on 2026-12-29.** Creatures and plants come first, and intelligent life is a rare mystery to find (B-159). Upstream asks for [no aliens](../wiki/custom-systems.md#design-philosophy)
+in its star systems, only "tasteful hints to mysteries", so our fork differs here. Until the game has such life, the agent writes about humans and may hint
+([brief](../business-brain/storyteller-brief.md) sec. 3).
 
 **The storybook's own knowledge base** is the captains' one (B-065) plus a part that only the storybook reads: secrets, plans of the groups, and what has happened in
 this game. The copilot must not see that part, or it knows the end of every story.
@@ -372,6 +373,7 @@ give an agent ideas, but we would write our own tables first and need no credit 
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | Sec. 6.2: creatures and plants first, intelligent life as a rare mystery (Chris). |
 | 2026-12-26 | Approved for r2 as the last item (Chris). Sec. 7, missions in files, and sec. 8, projects by others. Sec. 1 is now a document of its own (Chris: "Maybe there is an open source project for story lines and design we could use"). |
 | 2026-12-26 | Sec. 3.1: compared with the knowledge base. The agent needs a brief of its own. |
 | 2026-12-26 | First version (Chris: "let's review what the work would be for that, as I think that's key to at least have a mission agent as part of this engine for the release r2"). |

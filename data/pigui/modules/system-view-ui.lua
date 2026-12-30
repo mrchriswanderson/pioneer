@@ -20,6 +20,7 @@ local layout = require 'pigui.libs.window-layout'
 local Sidebar = require 'pigui.libs.sidebar'
 
 local systemEconView = require 'pigui.modules.system-econ-view'.New()
+local FindMyShip = require 'pigui.modules.find-my-ship' -- FORK: cs38 -- CustomCodeDoc/change-sets/cs38-find-my-ship.md
 
 local player = nil
 local colors = ui.theme.colors
@@ -326,6 +327,12 @@ local function showDvLine(leftIcon, resetIcon, rightIcon, key, Formatter, leftTo
 end
 
 local time_selected_button_icon = icons.time_center
+
+-- FORK: cs38 -- the map shows the ship where it is now
+function FindMyShip.onFound()
+	selectedObject = Game.player
+	time_selected_button_icon = icons.time_center
+end
 
 local function timeButton(icon, tooltip, factor)
 	if ui.mainMenuButton(icon, tooltip) then
@@ -739,6 +746,8 @@ function Windows.edgeButtons.Show()
 			systemView:SetSystemSelectionMode("SELECTED_SYSTEM")
 		end
 
+		FindMyShip.button() -- FORK: cs38
+
 		-- view control buttons (reset, rotate, zoom)
 		if ui.mainMenuButton(icons.reset_view, luc.RESET_ORIENTATION_AND_ZOOM) then
 			systemView:SetVisibility("RESET_VIEW")
@@ -1052,6 +1061,13 @@ local function displayOnScreenObjects()
 		end
 
 		drawGroupIcons(mainCoords, getBodyIcon(mainObject, true, isOrrery), getColor(mainObject), bodyIconSize, group, isSelected)
+
+		-- FORK: cs38 -- the atlas has no ships, there it is the body that FindPlayerShip selected
+		if isOrrery and group.hasPlayer then
+			FindMyShip.mark(mainCoords, 0)
+		elseif not isOrrery and FindMyShip.isAtlasBody(mainObject.ref) then
+			FindMyShip.mark(mainCoords, group.screenSize)
+		end
 
 		local mp = ui.getMousePos()
 		local label = getLabel(mainObject)
