@@ -24,7 +24,7 @@ can undo a change without any error.
 | cs06 | The version on the screen | `COMMITTED` | [cs06-version-on-screen.md](cs06-version-on-screen.md) | B-074 |
 | cs07 | Missions with a story, and the agent that writes them | `LIVE-VERIFIED` | [cs07-story-missions.md](cs07-story-missions.md) | B-069 |
 | cs08 | Scanning ships, pilots with different skill, the chance of winning | `COMMITTED` | [cs08-scan-and-pilots.md](cs08-scan-and-pilots.md) | B-072, B-075, B-076 |
-| cs55 | A button with a brain that hides and shows the window of the AI copilot | `COMMITTED` | [cs55-ai-button.md](cs55-ai-button.md) | B-245 |
+| cs55 | A button with a brain that hides and shows the window of the AI copilot | `LIVE-VERIFIED` | [cs55-ai-button.md](cs55-ai-button.md) | B-245 |
 | cs47 | Ships that are gone are taken off the lists of the scripts, and are not saved | `LIVE-VERIFIED` | [cs47-gone-ships.md](cs47-gone-ships.md) | B-203 |
 | cs45 | The AI trades the ship for another one | `LIVE-VERIFIED` | [cs45-trade-ships.md](cs45-trade-ships.md) | B-182 |
 | cs42 | A button on the bar at the top that opens the map with the ship in the middle | `LIVE-VERIFIED` | [cs42-find-my-ship-in-flight.md](cs42-find-my-ship-in-flight.md) | B-171 |

@@ -23,7 +23,7 @@ metadata:
 ## 2026-12-30 -- A button for the AI copilot, for r4
 
 **Work item:** B-245, [issue 160](https://github.com/mrchriswanderson/pioneer/issues/160)
-**Status:** `COMMITTED`, not run in a game yet
+**Status:** `LIVE-VERIFIED` in hidden games
 
 - A button with a brain at the bottom of every screen hides and shows the window of the AI copilot. The window comes back as it was, folded or not, and the choice is kept.
 - (Proposed) A mark on the button when the AI asks or has written something, or a pirate wants cargo, and the window cannot be seen. See [cs55](change-sets/cs55-ai-button.md).

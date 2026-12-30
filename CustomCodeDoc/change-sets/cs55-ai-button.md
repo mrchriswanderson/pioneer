@@ -13,7 +13,7 @@ metadata:
 | --- | --- |
 | **Change set** | cs55 |
 | **Work item** | B-245, [issue 160](https://github.com/mrchriswanderson/pioneer/issues/160) |
-| **Status** | `COMMITTED`. **Not run in a game yet** |
+| **Status** | `LIVE-VERIFIED` in hidden games (2026-12-30), for r4, not confirmed. Chris has not judged the look yet |
 | **Touches** | `data/pigui/modules/autopilot-window.lua`, `data/pigui/modules/system-view-ui.lua`, `data/pigui/views/map-sector-view.lua`. Ours: `data/pigui/modules/ai-button.lua`, `data/icons/ai-brain.svg`, `data/modules/AIBridge/AIBridge.lua` |
 | **Related** | [cs03](cs03-ai-bridge.md), the window itself, and [cs35](cs35-copilot-text-size.md), its text size |
 
@@ -33,7 +33,7 @@ Chris asked for it on 2026-12-30: a brain as a simple icon, with a tooltip, righ
 | Dot | Why |
 | --- | --- |
 | Red | A pirate wants cargo. The time runs, and the button to drop it is in the window |
-| Yellow | The AI has a question |
+| Orange | The AI has a question |
 | Green | The AI has written since the window was last open |
 
 The window never opens by itself, and there is no key for it. Both would be small additions.
@@ -48,11 +48,13 @@ The window never opens by itself, and there is no key for it. Both would be smal
 ## 3. Tests
 
 `CustomCodeBuildScripts/tests/ai-button.sh` answers for the player that the button was clicked: at the station, on the ship's information, the system map, the atlas, the galaxy map and the flight
-screen. It also checks a folded window, the green and the yellow dot, and `config.ini`.
+screen. It also checks a folded window, the green and the orange dot, and `config.ini`.
 
-**Not run yet.** The brain was looked at in a picture made with the game's own SVG library, at 24, 32 and 64 pixels.
+**It passes** (2026-12-30, 31 s).
 
-**Not covered by the test:** a real mouse click, the red dot, small screens, and how it looks.
+Seen in pictures from a hidden game of 1280 x 720: the button on all six screens, with the window shown, hidden and folded, and the three dots. Nothing was cut off. For the pictures a script switched the dots on.
+
+**Not tried:** a real mouse click, the tooltip on the screen, a real pirate behind the red dot, an open speed limiter beside the button, a restart with the window hidden, and screens smaller than 1280 x 720.
 
 ## History
 
