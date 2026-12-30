@@ -24,7 +24,7 @@ LOG="$HOME/destination.txt"
 ERRORS='^(Error|Fatal)|[.]lua:[0-9]+: |BOX '
 mkdir -p "$USER_FOLDER/data/modules"
 cat > "$USER_FOLDER/data/modules/DestinationTest.lua" <<'LUA'
-local Event, Game, Space = require 'Event', require 'Game', require 'Space'
+local Equipment, Event, Game, Space = require 'Equipment', require 'Event', require 'Game', require 'Space'
 local ui = require 'pigui'
 local TimeInfo = require 'pigui.modules.time-info'
 local icons = ui.theme.icons
@@ -35,9 +35,15 @@ local function first(test) for _, b in ipairs(Space.GetBodies('SpaceStation')) d
 
 -- What was drawn since the step began: the lines about a target, and the colors of the frames
 local lines, frames = {}, {}
+local drawn, twice = {}, {} -- in this picture; and what one picture had two times
 local real = { text = ui.addStyledText, icon = ui.addIcon, button = ui.button }
 ui.addStyledText = function(pos, h, v, text, color, ...)
-	if tostring(text):find(' to .+, ') or tostring(text):find('target: ') then lines[text:gsub(', [^,]*$', '')] = color end
+	if tostring(text):find(' to .+, ') or tostring(text):find('target: ') then
+		lines[text:gsub(', [^,]*$', '')] = color
+		local key = text .. tostring(color)
+		if drawn[key] then twice[text] = true end
+		drawn[key] = true
+	end
 	return real.text(pos, h, v, text, color, ...)
 end
 ui.addIcon = function(pos, icon, color, ...)
@@ -102,13 +108,23 @@ local function check(c, view)
 		-- on the flight screen a frame may be out of sight, behind the ship
 		if view ~= 'flight screen' and not frames[tostring(color)] then say('FAIL %s: no frame for "%s"', name, text) end
 	end
+	for text in pairs(twice) do say('FAIL %s: "%s" is drawn more than once', name, text) end
 	table.sort(seen)
 	say('checked: %s [%s]', name, table.concat(seen, ' | '))
 end
 
 local case, view, phase, since, started = 1, 1, 'start', nil, false
-Event.Register('onGameStart', function() P = Game.player started = true end)
+Event.Register('onGameStart', function()
+	P = Game.player
+	started = true
+	if (P['autopilot_cap'] or 0) > 0 then return end
+	local set, autopilot = P:GetComponent('EquipSet'), Equipment.Get('misc.autopilot'):Instance() -- the AI needs one
+	local slot = set:GetFreeSlotForEquip(autopilot)
+	if not slot or not set:Install(autopilot, slot) then say('FAIL the autopilot does not fit') end
+	P:UpdateEquipStats()
+end)
 ui.registerModule('game', { id = 'destination-test', draw = function()
+	drawn = {}
 	local c = cases[case]
 	if not started or not c then return end
 	local now = ui.getTime()
@@ -124,7 +140,7 @@ ui.registerModule('game', { id = 'destination-test', draw = function()
 		views[view][2]()
 		phase, since = 'settle', now
 	elseif phase == 'settle' and now - since > 0.7 then
-		lines, frames = {}, {}
+		lines, frames, twice = {}, {}, {}
 		phase, since = 'look', now
 	elseif phase == 'look' and now - since > 0.7 then
 		check(c, views[view][1])
@@ -152,8 +168,10 @@ ask_to_fly() {
   sed -n 's/.*"token": *"\([^"]*\)".*/X-Pioneer-Token: \1/p' "$info" > "$HOME/token"
   id=$(call '{"client":"test","method":"status","params":{}}' | sed -n 's/.*"game":"\([^"]*\)".*/\1/p')
   handle=$(call "{\"client\":\"test\",\"method\":\"nearby\",\"params\":{\"name\":\"Phobos\"},\"game\":\"$id\"}" | grep -o '"handle":"[^"]*"' | head -n 1 | cut -d'"' -f4)
-  call "{\"client\":\"test\",\"method\":\"fly\",\"params\":{\"action\":\"fly_to\",\"target\":\"$handle\"},\"game\":\"$id\"}" | cut -c1-300
+  call "{\"client\":\"test\",\"method\":\"fly\",\"params\":{\"action\":\"fly_to\",\"target\":\"$handle\"},\"game\":\"$id\"}" > "$HOME/answer"
+  cut -c1-300 "$HOME/answer"
   echo
+  if grep -q '"error":"' "$HOME/answer"; then echo "DESTTEST FAIL the AI cannot fly" >> "$LOG"; fi
 }
 
 ASKED=false

@@ -5,11 +5,13 @@
 -- Where the ship is going, and who flies it: the autopilot or the AI copilot. Also who chose the navigation target.
 -- The colors are those of time-info.lua. system-view-ui.lua and flight-ui/indicators.lua draw with it.
 
+local Engine = require 'Engine'
 local Game = require 'Game'
 local ui = require 'pigui'
 local TimeInfo = require 'pigui.modules.time-info'
 
 local colors = ui.theme.colors
+local THING = Engine.GetEnumValue('ProjectableTypes', 'OBJECT') -- an icon of a body, not of a point on an orbit
 
 local Destination = {
 	-- AIBridge.lua sets this: the program that the AI copilot flies now, or nil
@@ -59,19 +61,29 @@ local function drawText(pos, text, color)
 end
 Destination.drawText = drawText
 
--- Does this icon of a map stand for the body? 'objects' are all things that share the icon
-function Destination.isIn(body, mainObject, objects)
+-- Does this icon of a map stand for the body? 'objects' are all things that share the icon.
+-- The atlas draws a port on the ground at its planet.
+-- The ends of a body's orbit have icons with the same 'ref': they are not the body
+function Destination.isIn(body, mainObject, objects, atlas)
 	local system_body = body:GetSystemBody()
+	if atlas and system_body and system_body.type == 'STARPORT_SURFACE' then system_body = system_body.parent end
 	for _, object in ipairs(objects or { mainObject }) do
-		if object.ref == body or system_body and object.ref == system_body then return true end
+		if object.type == THING and (object.ref == body or system_body and object.ref == system_body) then return true end
 	end
 	return false
 end
 
--- Both maps: the line below an icon. radius: how large the icon is, in pixels
-function Destination.drawOnMap(center, radius, body)
-	local text, color = Destination.describe(body)
-	if text then drawText(center + Vector2(0, radius + ui.rescaleUI(6)), text, color) end
+-- Both maps: the lines below an icon. radius: how large the icon is, in pixels.
+-- Two when the destination and another target share the icon, as moons do on a map of the whole star system
+function Destination.drawOnMap(center, radius, bodies)
+	local pos = center + Vector2(0, radius + ui.rescaleUI(6))
+	for _, body in ipairs(bodies) do
+		local text, color = Destination.describe(body)
+		if text then
+			drawText(pos, text, color)
+			pos = pos + Vector2(0, ui.fonts.pionillium.medium.size * 1.2)
+		end
+	end
 end
 
 return Destination

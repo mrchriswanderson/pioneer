@@ -43,7 +43,14 @@ metadata:
 
 ## 4. Tests
 
-`CustomCodeBuildScripts/tests/destination.sh`. **Not run yet** (2026-12-30): the code compiles, and nothing was seen in a game.
+`CustomCodeBuildScripts/tests/destination.sh` flies nine cases in a hidden game and looks at each on the flight screen, the system map and the system overview: no target, a target of the player, the autopilot to a moon, into an orbit, to a port and to a station, another target picked in flight, the AI copilot, and the flight stopped. **All 27 checks passed on 2026-12-30**, in a copy of the test with a larger window and longer looks, for pictures.
+
+The first runs found two bugs, both repaired:
+
+- **Two moons share one icon** on a map of the whole star system, and only one of the two lines was drawn. Now both are, one below the other.
+- **The same line was drawn several times,** a little shifted. The highest and lowest point of an orbit have icons of their own, and these counted as the body too. The test now fails when one picture has a line twice.
+
+**Not tested:** a target in a fight, a jump, mining, and the color after loading a game.
 
 ## History
 

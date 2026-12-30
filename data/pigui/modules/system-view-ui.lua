@@ -1076,11 +1076,13 @@ local function displayOnScreenObjects()
 
 		-- FORK: cs57 -- what stands at the destination, and at the navigation target
 		local navTarget = player:GetNavTarget()
-		local goes_here = destination and Destination.isIn(destination, mainObject, group.objects)
-		if goes_here and destination ~= navTarget then group.destinationColor = who.color end
-		if goes_here or group.hasNavTarget then
-			table.insert(destination_lines, { mainCoords, isOrrery and indicatorSize.y / 2 or group.screenSize, goes_here and destination or navTarget })
+		local here = {}
+		if destination and Destination.isIn(destination, mainObject, group.objects, not isOrrery) then
+			table.insert(here, destination)
+			if destination ~= navTarget then group.destinationColor = who.color end
 		end
+		if navTarget and navTarget ~= destination and Destination.isIn(navTarget, mainObject, group.objects, not isOrrery) then table.insert(here, navTarget) end
+		if here[1] then table.insert(destination_lines, { mainCoords, isOrrery and indicatorSize.y / 2 or group.screenSize, here }) end
 
 		drawGroupIcons(mainCoords, getBodyIcon(mainObject, true, isOrrery), getColor(mainObject), bodyIconSize, group, isSelected)
 
