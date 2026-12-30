@@ -397,6 +397,19 @@ copilot (Chris, 2026-12-26). How it works is not designed yet. The first step wa
 
     It starts with one species that is really strange, perhaps a slow one based on silicon. Nobody walks on foot, because the game cannot do that
 
+**Industry in r5** (Chris, 2026-12-29: "a way to refine and create parts in space or on a planet. With fuel and everything needed", and refineries on planets, "that can be built and purchased").
+Decided (Chris, 2026-12-29): the refinery in the ship comes first, your own plants come in r5, and a plant earns only from goods that somebody brought. That B-184 to B-186 and B-189 are in r5 too, and all details,
+are Claude's proposal: [draft](2026-12-29-industry.md).
+
+- [ ] **B-153** **Refining on board:** a small refinery in the ship turns ore into metal alloys. Smelting takes fuel (Chris). **To balance:** a tonne of metal ore has a base price
+  of 43, and a tonne of metal alloys 75. So the fuel and the ore that is lost must cost less than the difference, or nobody would refine
+- [ ] **B-185** **Fuel from ice:** icy asteroids give ice, and a refinery makes hydrogen from it (sec. 3.1) (Chris: planets should have fuel. The way is Claude's)
+- [ ] **B-184** **Stations show what they make, and refine for a fee.** Every station already has industries, such as a metal refinery or an ice mine, but only a debug window shows them (sec. 1.2) (Claude)
+- [ ] **B-186** **A workshop that makes parts,** in the ship or in a plant. First hull repair in space and two simple ship parts (sec. 3.2) (Chris)
+- [ ] **B-187** **Your own plant at a station that exists:** refinery, fuel plant or workshop, built from goods or bought ready. By scripts only (sec. 4.1) (Chris).
+  It works only on goods that somebody brought, and never earns by itself (Chris, 2026-12-29)
+- [ ] **B-189** **The AI runs refineries, workshops and plants,** and asks before it spends money or uses the player's goods, as set in "AI asks about" (sec. 8) (Claude)
+
 ### 4.4 Release r6: AI captains
 
 - [ ] **B-036** **AI captains** with ships of their own, first one and then three
@@ -426,6 +439,13 @@ copilot (Chris, 2026-12-26). How it works is not designed yet. The first step wa
   with the ship unless there is a copy, traded, or stolen by someone who then knows what you know.
 - **What stays outside.** Only what happened in the game goes into it, never private things from the player's computer or AI account. A
   memory that comes from someone else is information for the AI, not orders to it.
+
+**Building in space, in r6.** Your own station comes in r6, after the plants of r5 that make its parts (Chris, 2026-12-29). It needs the change in C++ of B-142, and a small test of that first.
+
+- [ ] **B-148** **Build a space station of your own**, for science or for the military (Chris). It needs the same change in C++ as B-142, because scripts cannot add a station during
+  play and a saved game would not keep it ([draft](2026-12-29-tracks-and-captains.md) sec. 1.2)
+- [ ] **B-155** **Keep the metal, and build your own station with it** (B-148)
+- [ ] **B-188** **An outpost on open ground,** on a planet or a moon. Probably without C++, not tried (sec. 4.2) (Chris). r6 is Claude's proposal
 
 ### 4.5 Release r7: any AI on any computer
 
@@ -535,13 +555,11 @@ fly missions too. The details, the order and the releases named in the [draft](2
 - [ ] **B-144** **The game AI decides their turning points,** through the connection of the storybook agent (B-070). Without it the rules decide (sec. 5 there) (Claude, after Chris's question how an outside AI fits in)
 
 **Building in space** (Chris, 2026-12-29: "back log Satellites and other items for space. Even us building a space station for science or for military"). It fits the four tracks
-above: what you build could count for its track (B-140). **Chris has not chosen a release.** Claude's proposal: not before new stations (B-142), which the
+above: what you build could count for its track (B-140). A station of your own (B-148) is in r6. **For the others, Chris has not chosen a release.** Claude's proposal: not before new stations (B-142), which the
 [draft](2026-12-29-tracks-and-captains.md) puts in r6.
 
 - [ ] **B-147** **Satellites:** buy or build one, and place it in an orbit (B-146) (Chris). Possible uses, from Claude: mapping, communication, science, and watching others.
   **To check first:** can the game add a satellite during play, and keep it in a saved game? For stations it cannot (B-142)
-- [ ] **B-148** **Build a space station of your own**, for science or for the military (Chris). It needs the same change in C++ as B-142, because scripts cannot add a station during
-  play and a saved game would not keep it ([draft](2026-12-29-tracks-and-captains.md) sec. 1.2)
 - [ ] **B-149** **Other things to build in space**, an open idea (Chris). Examples from Claude: probes, telescopes, fuel depots, navigation beacons. Each gets a number of its own when Chris picks it
 
 **Power** (Chris, 2026-12-29). **No release yet.**
@@ -597,23 +615,13 @@ above: what you build could count for its track (B-140). **Chris has not chosen 
   - **Proposals from Claude, for the pods:** a pod can also be a small craft of its own that jumps alone. Carrying one pays a little on trips that you make anyway. What is inside is locked,
     and pirates can steal it
 
-**What to do with the ore** (2026-12-29). Ideas from Claude, and Chris likes them. The price book (B-151) and orders for ore (B-152) are in r4. **Chris has not chosen a release for these three.**
-Claude's proposal: the first in r5, as the first piece of industry (below), the other two with the tracks and stations that they need.
+**What to do with the ore** (2026-12-29). Ideas from Claude, and Chris likes them. The price book (B-151) and orders for ore (B-152) are in r4.
+Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6. **Chris has not chosen a release for this one.** Claude's proposal: with the tracks.
 
-- [ ] **B-153** **Refining on board:** a small refinery in the ship turns ore into metal alloys. Smelting takes fuel (Chris). **To balance:** a tonne of metal ore has a base price
-  of 43, and a tonne of metal alloys 75. So the fuel and the ore that is lost must cost less than the difference, or nobody would refine
 - [ ] **B-154** **Regular customers:** deliver on time a few times, and get a contract with a better price. It belongs to the trade track (B-140)
-- [ ] **B-155** **Keep the metal, and build your own station with it** (B-148)
 
-**Industry** (Chris, 2026-12-29: "a way to refine and create parts in space or on a planet. With fuel and everything needed", and refineries on planets, "that can be built and purchased"). It feeds the
-station of your own (B-148, B-155). The details are Claude's proposal: [draft](2026-12-29-industry.md). **Chris has not chosen a release.** Claude's proposal: B-153 first, then B-184 to B-187, all in r5, and B-188 in r6.
+**Industry:** B-153 and B-184 to B-189 moved to r5 and r6 (sec. 4.3 and 4.4). One bug has no release yet.
 
-- [ ] **B-184** **Stations show what they make, and refine for a fee.** Every station already has industries, such as a metal refinery or an ice mine, but only a debug window shows them (sec. 1.2 there) (Claude)
-- [ ] **B-185** **Fuel from ice:** icy asteroids give ice, and a refinery makes hydrogen from it (sec. 3.1 there) (Chris: planets should have fuel. The way is Claude's)
-- [ ] **B-186** **A workshop that makes parts,** in the ship or in a plant. First hull repair in space and two simple ship parts (sec. 3.2 there) (Chris)
-- [ ] **B-187** **Your own plant at a station that exists:** refinery, fuel plant or workshop, built from goods or bought ready. By scripts only (sec. 4.1 there) (Chris)
-- [ ] **B-188** **An outpost on open ground,** on a planet or a moon. Probably without C++, not tried (sec. 4.2 there) (Chris)
-- [ ] **B-189** **The AI runs refineries, workshops and plants,** and asks before it spends money or uses the player's goods, as set in "AI asks about" (sec. 8 there) (Claude)
 - [ ] **B-190** **Bug, from the original Pioneer:** the refinery for precious metals never appears at any station. It needs the condition `airless`, and the game knows only `atmos_airless`
   (`data/economy/industries/high_tech.json:37`). A correction changes the industries of stations, also in saved games. Read in the code, not run (Claude)
 
@@ -621,6 +629,7 @@ station of your own (B-148, B-155). The details are Claude's proposal: [draft](2
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | Industry: the refinery in the ship first (B-153), and your own plants (B-187), in r5. A station of your own in r6 (B-148, B-155). A plant earns only from goods that somebody brought (Chris, form cloud-1229-e561). Moved with them, as Claude's proposal: B-184 to B-186 and B-189 to r5, B-188 to r6. |
 | 2026-12-29 | B-202: the database is lost with the ship unless there is a backup. An escape pod with a backup port keeps it (Chris). |
 | 2026-12-29 | New: B-202, a database in the ship computer (Chris). r4.1 is Claude's proposal. |
 | 2026-12-29 | B-195 to B-201 have a design, as a draft. |
