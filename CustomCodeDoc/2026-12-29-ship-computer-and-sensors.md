@@ -473,7 +473,10 @@ It was run on 2026-12-29 with the game's own Lua, outside the game, with a stand
 | **The library** (sec. 5.4) | It holds programs, outside the saved game |
 | **A captain's memory** (B-080, r6) | It is what the AI learned, in its own words, and too slow for a fight. It belongs to the captain, not to the ship |
 
-**Open, for Chris:** the release, and whether the records are lost with the ship, as its programs and `memory` would be (sec. 5.4), or whether the AI can keep a copy.
+**When the ship is lost, the records are lost too, unless there is a backup** (Chris, 2026-12-29: "We should also have systems we can do backups to like real computers. So if a ship is destroyed the life pod could keep the
+data, if it has a backup port."). So the escape pod (B-121) keeps the data only when it has a backup port. How backups work gets a design and a backlog entry of its own.
+
+**Open, for Chris:** the release.
 
 ## 6. Is Lua safe enough?
 
@@ -842,6 +845,7 @@ drone 2   working              4 ships are known only through the array
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | Sec. 5.6: the records are lost with the ship, unless there is a backup. An escape pod with a backup port keeps them (Chris). |
 | 2026-12-29 | New: a database in the ship computer, sec. 5.6 (Chris wants it). The details and the release are a proposal. |
 | 2026-12-29 | Chris decided question 10: your own array with drones and satellites, a station's for a fee, and a friendly band's by a deal. |
 | 2026-12-29 | Chris decided questions 7 to 9: the radar screen shows only what sensors pick up, arrays come in r4.1, and drones can be shot. New: linking into an array (sec. 11.7), its state (sec. 11.8), and the [catalog of sensor parts](2026-12-29-sensor-parts.md), with a ping scanner and cloaks. |
