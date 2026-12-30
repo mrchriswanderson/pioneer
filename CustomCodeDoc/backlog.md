@@ -37,7 +37,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-260**. B-245, B-247, B-248, B-250 to B-255, B-257 and B-232 to B-235 are taken by work that is not merged yet.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-263**. B-260 is free too. B-245, B-247, B-248, B-250 to B-255 and B-232 to B-235 are taken by work that is not merged yet.
   B-181, B-215 and B-221 to B-224 are taken by work that is not merged yet, and B-216 to B-219 are kept for the work on mined rocks. B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -619,6 +619,16 @@ Wanted, or only an idea. The label at the end says whose.
 - [ ] **B-115** **Bug, from the original Pioneer:** six more questions and orders of the game's scripts lack the check for an open flight that B-109 added, such as
   `Game.GetDateTime()`. Found by reading the code, not by a crash ([cs21](change-sets/cs21-game-log.md) sec. 3) (Claude)
 
+**From Pioneer's own lists** (Chris, 2026-12-30: "we can review these items as part of our backlog also"). Chris chooses what we take. A chosen item gets a number of its own, or joins one that fits.
+
+- [ ] **B-257** **Pioneer's wishes for the screens,** pioneerspacesim/pioneer#5319: 37 items, of which 9 are done, 3 planned by us, 14 new and worth it, and 11 not for us: [issue 183](https://github.com/mrchriswanderson/pioneer/issues/183).
+  Among the new ones are the nodes of Kerbal Space Program, which Chris asked about on 2026-12-30. (Proposed) Two steps: in r4, points on the line where the autopilot turns around, brakes and arrives, with countdowns, together with B-256.
+  Later, burns of your own that you place and pull on the line, and that the autopilot or the copilot flies, with the real burn time counted (with B-030)
+- [ ] **B-261** **Pioneer's 12 planned and started issues:** one is repaired here (B-081) and one in part. For ten our code is the same, read and not tried. Each has an open pull request there. (Proposed) Take the repairs for six of them soon:
+  [issue 182](https://github.com/mrchriswanderson/pioneer/issues/182)
+- [ ] **B-262** **Bug, from the original Pioneer, also in r2.1, r3 and r3.1:** a game that is saved while a beam laser fires cannot be opened again. Read in the code, not seen by us. A repair exists in pioneerspacesim/pioneer#6496. The release waits
+  for Chris: [issue 181](https://github.com/mrchriswanderson/pioneer/issues/181)
+
 **Age, time and technology** (Chris, 2026-12-29). They belong to B-130 and B-137 in r5, to B-131 in r6, and to B-132, B-134 and B-194 in r8, and are **still being discussed**.
 
 - [ ] **B-133** **Old age:** crew and friends can die of it. The player can retire and go on with a successor, so the game does not end. Decided by Chris.
@@ -738,6 +748,7 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | New, with no release yet: B-257 and B-261, two lists of Pioneer that we go through (Chris), and the bug B-262, a saved game that cannot be opened again. |
 | 2026-12-30 | New, with no release yet: the bugs B-258, colors of the ship from the cockpit, and B-259, decimals in the system editor. The original Pioneer has both. |
 | 2026-12-30 | New: B-256, a marker where the autopilot or the AI copilot is heading, with the time until arrival (Chris). The releases wait for Chris. |
 | 2026-12-30 | New: B-249, how fast time runs, at a glance (Chris). r3.2 is a proposal. |
