@@ -20,6 +20,13 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-29 -- A draft for industry
+
+**Work item:** B-184 to B-190, and B-153, B-155
+**Status:** `AWAITING REVIEW`, documents only
+
+- [2026-12-29-industry.md](2026-12-29-industry.md): refining, fuel from ice, parts, and plants that you build or buy, up to a station of your own. Nothing is decided, and nothing was run in the game.
+
 ## 2026-12-29 -- Find my ship, while flying
 
 **Work item:** B-171
