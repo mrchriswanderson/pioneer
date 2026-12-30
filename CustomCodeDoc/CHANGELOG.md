@@ -20,6 +20,13 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-29 -- Stations order ore
+
+**Work item:** B-152
+**Status:** `COMMITTED` on a branch for r4, not tried in the game
+
+- [cs50](change-sets/cs50-ore-orders.md): a station asks for metal ore or carbon ore on the Bulletin Board, by a date and at a fixed price above the market. It may come in parts, and each part is paid at once.
+
 ## 2026-12-29 -- The first officer has a price book
 
 **Work item:** B-151
