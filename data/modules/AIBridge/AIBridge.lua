@@ -38,6 +38,7 @@ local Alliances = require 'modules.Alliances.Alliances' -- cs18
 local Masks = require 'modules.Masks.Masks' -- cs14
 local PirateTypes = require 'modules.PirateTypes.PirateTypes' -- cs12
 local EscapePod = require 'modules.EscapePod.EscapePod' -- cs29
+local DistressCall = require 'modules.DistressCall.DistressCall' -- cs33
 
 local QUIET_S = 20       -- after this long without a call the AI counts as idle
 local CLIENT_S = 120    -- after this long without a call another AI may take over
@@ -325,6 +326,13 @@ local function demand()
 		choices = "pioneer_fight 'drop_cargo' pays it, and the ship then leaves for good. 'escape', 'jump_away' or 'attack' mean no" }
 end
 
+-- cs33: a call for help, when the ship has no fuel. The player says yes to the call, because pirates may hear it, and to the price
+local function distress()
+	local d = DistressCall.status()
+	if d and d.answers then d.answers = array(d.answers) end
+	return d
+end
+
 -- cs30: who is on board. 'age' is that of the body, in years, without time in hibernation
 local function people()
 	local out = array()
@@ -362,6 +370,7 @@ local function status(a)
 		program = programInfo(S.program),
 		standing_order = S.orders,
 		pirate_demands = demand(),
+		distress = distress(),
 		standing_here = not Practice.active and Standing.here() or nil,
 		may_spend_alone = spending(),
 		full_autonomy = jobs.asks == 'full' and 'on: the game asks the player about nothing, so decide by yourself' or nil, -- cs36
@@ -1163,7 +1172,7 @@ local function watch()
 
 	local new, distance
 	for _, s in ipairs(Space.GetBodiesNear(P, RADAR_RANGE, 'Ship')) do
-		if s ~= P and not S.met[s] and not S.attackers[s] and s:GetFlightState() == 'FLYING' then
+		if s ~= P and s ~= DistressCall.helper() and not S.met[s] and not S.attackers[s] and s:GetFlightState() == 'FLYING' then
 			local d = P:DistanceTo(s)
 			if d < RADAR_RANGE and (not distance or d < distance) then new, distance = s, d end
 		end
@@ -1473,6 +1482,26 @@ local function alliance(a)
 	return proposeDeal(band, a.deal)
 end
 
+-- cs33
+local function distressCall(a)
+	if a.action == 'look' then return distress() or { note = 'the ship has fuel, so no call is needed' } end
+	if a.action == 'call_off' then DistressCall.callOff(); return { called_off = true } end
+	if a.action == 'call' then
+		local d = distress()
+		if not d or not d.can_call then
+			error((not d and 'the ship has fuel' or d.hydrogen_in_the_hold_t and 'there is hydrogen in the hold: the player can pump it into the tank, on the cargo page of the ship information'
+				or 'the call is out already') .. '. Nothing was done.', 0)
+		end
+		return ask('Send a distress call. It is free, but pirates may hear it, danger ' .. DistressCall.risk(), DistressCall.call)
+	end
+	if a.action ~= 'accept' or not a.offer then error("'action' is look, call, accept with the number of an 'offer', or call_off. Nothing was done.", 0) end
+	local n, chosen = a.offer, DistressCall.offer(a.offer)
+	return ask(DistressCall.describe(n), function()
+		if DistressCall.offer(n) ~= chosen then error('that answer is from an older call', 0) end
+		DistressCall.accept(n)
+	end)
+end
+
 -- ---------------------------------------------------------------------------------------------------------------------
 -- Knowing the enemy: a scan, a guess of the pilot, the chance of winning, and a log of the fights in the saved game
 
@@ -1752,6 +1781,8 @@ local commands = {
 	end },
 
 	alliance = { args = { action = 'string', group = 'string', deal = 'string' }, run = alliance },
+
+	distress = { args = { action = 'string', offer = 'number' }, run = distressCall }, -- cs33
 
 	practice = { args = { scenario = 'string' }, run = function(a) return Practice.start(a.scenario) end },
 
@@ -2238,6 +2269,9 @@ Event.Register('onPlayerShipLost', function()
 	endFight('lost the ship')
 	S.attackers, S.shown = {}, {}
 end)
+
+-- cs33
+DistressCall.news = function(text, wake) if S then event(text, wake); chatLine('note', text) end end
 
 -- cs11
 TollTakers.news = function(text, wake) if S then event(text, wake); chatLine('note', text) end end
