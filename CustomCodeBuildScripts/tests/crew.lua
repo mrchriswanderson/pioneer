@@ -30,7 +30,7 @@ local texts = {}
 stub.Lang = { GetResource = function(name)
 	if not texts[name] then
 		local all, f = {}, io.open('data/lang/' .. name .. '/en.json')
-		if f then f:close(); for key, text in read('data/lang/' .. name .. '/en.json'):gmatch('"([%w_]+)"%s*:%s*{[^{}]-"message"%s*:%s*"(.-)"%s*}') do all[key] = text end end
+		if f then f:close(); for key, text in read('data/lang/' .. name .. '/en.json'):gmatch('"([%w_]+)"%s*:%s*{%s*"description".-"message"%s*:%s*"(.-)"%s*}') do all[key] = text end end
 		texts[name] = setmetatable(all, { __index = { get = function(self, key) return rawget(self, key) end } })
 	end
 	return texts[name]
@@ -45,7 +45,9 @@ stub.Event = { Register = function(name, run) events[name] = events[name] or {};
 local function happens(name, ...) for _, run in ipairs(events[name] or {}) do run(...) end end
 local function pump() while #later > 0 do happens(table.unpack(table.remove(later, 1))) end end
 local timers = {}
-stub.Timer = { CallAt = function(_, at, run) timers[#timers + 1] = { at = at, run = run } end }
+stub.Commodities = { metal_alloys = { name = 'metal_alloys' } } -- cs73
+local clock -- the look at the crew's work
+stub.Timer = { CallEvery = function(_, _, run) clock = run end, CallAt = function(_, at, run) timers[#timers + 1] = { at = at, run = run } end }
 
 local cash, crimes, said = 0, {}, nil
 stub.PlayerState = setmetatable({ GetMoney = function() return cash end, AddMoney = function(x) cash = cash + x end, AddCrime = function(name, fine) crimes[#crimes + 1] = { name, fine } end,
@@ -62,6 +64,7 @@ station.GetSystemBody = function() return { type = 'STARPORT_SURFACE', parent = 
 stub.Ship = { exists = function() return true end, IsPlayer = function(self) return self.isPlayer end, UpdateEquipStats = function() end,
 	setprop = function(self, k, v) rawset(self, k, v) end, unsetprop = function(self, k) rawset(self, k, nil) end, hasprop = function(self, k) return rawget(self, k) ~= nil end,
 	GetFlightState = function(self) return self.dock and 'DOCKED' or 'FLYING' end, GetDockedWith = function(self) return self.dock end, GetAlertState = function() return nil end,
+	GetThrusterState = function() return { x = 0, y = 0, z = 0 } end,
 	GetCurrentAICommand = function() return nil end, GetHullPercent = function() return 100 end }
 local shipMeta = { __index = stub.Ship }
 local P
@@ -86,6 +89,7 @@ for _, name in ipairs { 'TollTakers.TollTakers', 'PirateTypes.PirateTypes' } do 
 
 local real = { utils = 'data/libs/utils.lua', HullConfig = 'data/libs/HullConfig.lua', EquipSet = 'data/libs/EquipSet.lua', EquipType = 'data/libs/EquipType.lua', Equipment = 'data/libs/Equipment.lua',
 	['.Types'] = 'data/modules/Equipment/Types.lua', Passengers = 'data/libs/Passengers.lua', Character = 'data/libs/Character.lua', CharacterAge = 'data/libs/CharacterAge.lua', Ship = 'data/libs/Ship.lua',
+	['modules.CrewWork.CrewWork'] = 'data/modules/CrewWork/CrewWork.lua', ['modules.CrewWork.HullRepair'] = 'data/modules/CrewWork/HullRepair.lua',
 	['modules.CrewContracts.CrewContracts'] = 'data/modules/CrewContracts/CrewContracts.lua', ['modules.AIBridge.Crew'] = 'data/modules/AIBridge/Crew.lua' }
 local loaded = {}
 package.core = { Ship = stub.Ship, Game = stub.Game }
@@ -150,7 +154,7 @@ local function begin(ship, asks, allowed)
 	stub.Game.player = P
 	local set = EquipSet.New(P)
 	local parts = { EquipSet = set, GunManager = { MountWeapon = function() end, UnmountWeapon = function() end, SetGroupFireWithoutTargeting = function() end, AddWeaponMount = function() return true end },
-		CargoManager = { GetFreeSpace = function() return 16 end, OnShipTypeChanged = function() end, commodities = {} } }
+		CargoManager = { CountCommodity = function() return P.alloys end, RemoveCommodity = function(_, _, x) x = math.min(x, P.alloys); P.alloys = P.alloys - x; return x end, GetFreeSpace = function() return 16 end, OnShipTypeChanged = function() end, commodities = {} } }
 	P.GetComponent = function(_, name) return parts[name] end
 	happens('onGameStart')
 	happens('onCreateBB', station)
@@ -443,6 +447,93 @@ click(0); click(1)
 has('the window says it too', shown, 'live in one of your passenger cabins')
 click(1)
 check('and it works', aboard(ana) and P:GetCrewInCabins() == 1)
+
+-- ---------------------------------------------------------------------------------------------------------------------
+-- The hull repair that takes time (cs73). crew-work.lua tests the time line itself
+
+local CrewWork = require 'modules.CrewWork.CrewWork'
+for id, def in pairs(stub.ShipDef) do def.hullMass = def.raw.hull_mass end
+local function broken(alloys)
+	local mass = stub.ShipDef[P.shipId].hullMass
+	P.hullMassLeft, P.alloys = mass / 2, alloys
+	P.SetHullPercent = function(self, x) self.hullMassLeft = mass * x / 100 end
+end
+begin 'xylophis'
+broken(2)
+text = order { action = 'repair_hull' }
+has('the repair is a question', text, 'asked_the_player')
+has('with the alloys', text, '2 t of our metal alloys')
+has('and the hours', text, 'hours')
+check('nothing runs before the Yes', #CrewWork.jobs() == 0)
+press 'Yes, do it'
+check('after Yes it runs', #CrewWork.jobs() == 1)
+check('the AI guides it', CrewWork.jobs()[1].guided == true)
+text = order { action = 'list' }
+has('the list shows it', text, '"hours_left"')
+has('and who works', text, '"works_on"')
+_, why = order { action = 'repair_hull' }
+check('not twice', why ~= nil, why)
+stub.Game.time = stub.Game.time + 100 * 3600; clock()
+check('it ends', #CrewWork.jobs() == 0 and P.alloys == 0)
+_, why = order { action = 'stop_work' }
+has('nothing is left to stop', why, 'nobody works')
+_, why = order { action = 'repair_hull' }
+has('no alloys', why, 'metal alloys')
+
+-- In flight, where there is no station
+begin 'xylophis'
+broken(2)
+P.dock = nil
+text, why = order { action = 'repair_hull' }
+has('the captain is asked in flight too', text or why, 'asked_the_player')
+press 'Yes, do it'
+check('and the work starts there', #CrewWork.jobs() == 1)
+text, why = order { action = 'list' }
+has('the list works in flight', text or why, '"hours_left"')
+has('and so does the stop', order { action = 'stop_work' }, '"stopped"')
+
+-- In full autonomy the captain is asked all the same, and a hired engineer says yes by themselves
+begin('xylophis', 'full')
+broken(2)
+text = order { action = 'repair_hull' }
+has('the captain is asked', text, 'asked_the_player')
+press 'No'
+check('and may say no', #CrewWork.jobs() == 0)
+begin('xylophis', 'full')
+broken(2)
+order { action = 'hire', person = handle 'Ana' }
+check('Ana is there', aboard(ana))
+text = order { action = 'repair_hull' }
+has('Ana is not asked', text, '"done"')
+check('and works alone', #CrewWork.jobs() == 1 and #CrewWork.jobs()[1].people == 1 and CrewWork.jobs()[1].people[1] == ana)
+
+-- The crew page: every button that it has, and pressing one of them
+local page, buttons, wanted
+stub['pigui.views.info-view'] = { registerView = function(_, view) page = view end }
+stub.pigui.withStyleVars = function(_, draw) draw() end
+stub.pigui.withFont = function(a, b, c) (c or b)() end
+stub.pigui.getColumnWidth = function() return 800 end
+stub.pigui.theme.icons, stub.pigui.fonts = {}, anything
+local realButton = stub.pigui.button
+local function show(press)
+	buttons, wanted = {}, press
+	stub.pigui.button = function(label) buttons[#buttons + 1] = label; return wanted ~= nil and label:find(wanted, 1, true) ~= nil end
+	page.draw(); pump()
+	stub.pigui.button = realButton
+	return table.concat(buttons, '|')
+end
+dofile 'data/pigui/modules/info-view/05-crew.lua'
+has('the page has a pause', show(), 'Pause##pause1')
+show 'Pause'
+check('and it works', CrewWork.jobs()[1].paused == true)
+has('then the job can go on', show 'Go on', 'Go on##pause1')
+check('it goes on', not CrewWork.jobs()[1].paused)
+show 'Stop'
+check('the player can stop it', #CrewWork.jobs() == 0)
+has('and start it, with the hours and the people', show 'Repair the hull', '2 t of metal alloys: ')
+check('it runs', #CrewWork.jobs() == 1)
+has('the AI can stop it', order { action = 'stop_work' }, '"stopped"')
+check('and it has stopped', #CrewWork.jobs() == 0)
 
 print(string.format('%s  %d of %d checks', failed == 0 and 'PASS' or 'FAIL', tests - failed, tests))
 os.exit(failed == 0 and 0 or 1)

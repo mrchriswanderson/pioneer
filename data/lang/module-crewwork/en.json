@@ -1,0 +1,94 @@
+{
+  "BUSY": {
+    "description": "Why no repair can start. {name} is a person",
+    "message": "{name} works on something else"
+  },
+  "GO_ON": {
+    "description": "A button that lets a waiting repair go on",
+    "message": "Go on"
+  },
+  "HULL": {
+    "description": "Name of a repair. {tons} is a number of tons",
+    "message": "Hull, {tons} t of metal alloys"
+  },
+  "HULL_DONE": {
+    "description": "Message when the repair is over",
+    "message": "The hull repair is done. The hull is at {percent}%."
+  },
+  "HULL_IS_FINE": {
+    "description": "Why no repair can start",
+    "message": "the hull needs no repair"
+  },
+  "LEFT": {
+    "description": "Behind a repair that runs. {hours} is a time such as 3.6, {names} one or more people",
+    "message": "{hours} h left, {names}"
+  },
+  "NOBODY_FREE": {
+    "description": "Why no repair can start",
+    "message": "nobody on board is free"
+  },
+  "NOBODY_LEFT": {
+    "description": "Message. {job} is the name of a repair",
+    "message": "Work has ended, because nobody who did it is on board any more: {job}"
+  },
+  "NO_ALLOYS": {
+    "description": "Why no repair can start",
+    "message": "there are no metal alloys in the hold"
+  },
+  "NO_REPAIR": {
+    "description": "Shown in place of the repair button. {why} is one of the texts here",
+    "message": "No hull repair now: {why}."
+  },
+  "PAUSE": {
+    "description": "A button that lets a repair wait",
+    "message": "Pause"
+  },
+  "REPAIR_HULL": {
+    "description": "A button. {tons} is a number of tons, {hours} a time such as 3.6, {names} one or more people",
+    "message": "Repair the hull with {tons} t of metal alloys: {hours} h, {names}"
+  },
+  "RUNS_ALREADY": {
+    "description": "Why no repair can start",
+    "message": "somebody works on that already"
+  },
+  "STOP": {
+    "description": "A button that ends a repair before it is done",
+    "message": "Stop"
+  },
+  "TOO_HARD": {
+    "description": "Why a repair cannot start or go on. {level} is a number",
+    "message": "it needs somebody with engineering level {level}"
+  },
+  "TOO_MANY": {
+    "description": "Why no repair can start",
+    "message": "there is no room for so many people at this job"
+  },
+  "WAITS": {
+    "description": "Behind a repair that does not go on now. {why} is one of the texts here",
+    "message": "waits: {why}"
+  },
+  "WAITS_ALLOYS": {
+    "description": "Why a repair does not go on now",
+    "message": "there are no metal alloys left"
+  },
+  "WAITS_ENGINES": {
+    "description": "Why a repair does not go on now",
+    "message": "the engines are burning"
+  },
+  "WAITS_FIGHT": {
+    "description": "Why a repair does not go on now",
+    "message": "somebody is shooting"
+  },
+  "WAITS_FOR_YOU": {
+    "description": "Why a repair does not go on now",
+    "message": "you paused it"
+  },
+  "WAITS_JUMP": {
+    "description": "Why a repair does not go on now",
+    "message": "work outside is not possible during a jump"
+  },
+  "WORK": {
+    "description": "Heading on the crew page, over the list of repairs that run",
+    "message": "Work on board"
+  }
+}

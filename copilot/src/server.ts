@@ -169,11 +169,11 @@ function build(): McpServer {
   }, (args) => safely(async () => answer(await game.call("deal", args))));
 
   server.registerTool("pioneer_crew", {
-    description: "The crew. 'list' (also in flight): who is on board, with skills, wage, what we owe and the free places. At a station: 'candidates' for hire with the wage they ask, 'test' one of them, 'haggle' once for a lower wage, 'hire' and 'dismiss'. " +
-      "The game asks the player about each hire and each dismissal: use pioneer_wait for the answer. A test and a try at a lower wage are possible once for each candidate and visit.",
+    description: "The crew. 'list' (also in flight): who is on board, with skills, wage, what we owe and the free places. At a station: 'candidates' for hire with the wage they ask, 'test' one of them, 'haggle' once for a lower wage, 'hire' and 'dismiss'. Anywhere: 'repair_hull' with metal alloys from the hold, which takes hours of game time, and 'stop_work'; 'list' shows how far the work is. " +
+      "The game asks the player about each hire, dismissal and repair: use pioneer_wait for the answer. A test and a try at a lower wage are possible once for each candidate and visit.",
     inputSchema: z.strictObject({
-      action: z.enum(["list", "candidates", "test", "haggle", "hire", "dismiss"]),
-      person: person.optional().describe("A handle from 'candidates' or 'list', such as person:3. For all but 'list' and 'candidates'"),
+      action: z.enum(["list", "candidates", "test", "haggle", "hire", "dismiss", "repair_hull", "stop_work"]),
+      person: person.optional().describe("A handle from 'candidates' or 'list', such as person:3. For all but 'list' and 'candidates'. For 'repair_hull': who does it alone; left out, the best ones do it together. For 'stop_work': only needed with several jobs"),
       wage: z.int().min(1).max(100000).optional().describe("Only for 'hire': dollars a week. What they ask if left out; more after a refusal"),
       lower_by: z.union([z.literal(5), z.literal(10)]).optional().describe("Only for 'haggle': dollars a week. 5 if left out"),
       sure: z.boolean().optional().describe("Only for 'dismiss', after the game refused it once in full autonomy, and you still want it"),

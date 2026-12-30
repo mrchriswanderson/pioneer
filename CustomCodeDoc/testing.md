@@ -40,6 +40,7 @@ name it: `CustomCodeBuildScripts/test-mac.sh --no-build renderer`.
 | `find-my-ship` | The system map centers on the ship: docked, in orbit, in the flat atlas, when it showed another star, and with the button on the bar at the top of the screen | 90 s |
 | `ship-parts` | The AI copilot's orders to sell, buy and swap parts of the ship: the prices, the questions, what is refused, and that the old part comes back when the new one does not go in. The same for a trade of the whole ship. It starts no game: the station and the money are stand-ins | 60 s |
 | `crew` | Hiring and dismissing, by the AI's orders and in the advert's window: the questions, one test and one lower offer, refusals, debts, and full autonomy. Crew in passenger cabins, also in another ship. It starts no game: the dice, the station and the money are stand-ins | 60 s |
+| `crew-work` | Work of the crew that takes time: the hours by skill and hands, what interrupts it, saving, and the hull repair ton by ton. It starts no game: the clock, the ship and the people are stand-ins | 60 s |
 | `ai-radar` | The AI finds ships 50, 5,000 and 900,000 km away, as many as the radar draws, and only near ones without a radar. A far ship cannot be scanned | 120 s |
 | `gone-ships` | Ships that disappear are taken off the lists of our scripts: no warning at saving, and the game loads. A saved game that was damaged before cs47 loads too | 180 s |
 | `gone-cloud` | A hyperspace cloud that is selected on the system map becomes empty, or goes away: the game goes on, and nothing stays selected. The cloud of a ship that left shows its details for two days | 120 s |
@@ -89,6 +90,7 @@ Tried on 2026-12-25 with stand-ins:
 | 2026-12-29 | `escape-pod`. |
 | 2026-12-29 | `age`. |
 | 2026-12-29 | `find-my-ship`. |
+| 2026-12-30 | `crew-work`. |
 | 2026-12-30 | `crew`. |
 | 2026-12-29 | `ship-parts`. |
 | 2026-12-29 | `mining`. |

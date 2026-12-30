@@ -30,6 +30,7 @@ local Parts = require 'modules.AIBridge.Parts' -- cs40
 local Ships = require 'modules.AIBridge.Ships' -- cs45
 local Sensors = require 'modules.AIBridge.Sensors' -- cs37
 local Crew = require 'modules.AIBridge.Crew' -- cs70
+local CrewWork = require 'modules.CrewWork.CrewWork' -- cs73
 local LogBook = require 'modules.LogBook.LogBook' -- cs19
 local Stars = require 'modules.AIBridge.Stars' -- cs10
 local Serializer = require 'Serializer'
@@ -1376,8 +1377,9 @@ local function riskier(order)
 	return new > old or new == 2 and order.run_below_hull < S.agreed.run_below_hull
 end
 
-local function ask(text, run, byPlayer)
-	if fullAutonomy() and not byPlayer then -- cs36
+-- 'always' asks in full autonomy too: for what only the player can do, such as work with their own hands (cs73)
+local function ask(text, run, byPlayer, always)
+	if fullAutonomy() and not byPlayer and not always then -- cs36
 		run()
 		chatLine('note', 'The AI decided: ' .. text)
 		LogBook.event('The AI decided: ' .. text)
@@ -1832,7 +1834,7 @@ local commands = {
 	crew = { args = { action = 'string', person = 'string', wage = 'number', lower_by = 'number', sure = 'boolean' }, run = function(a) -- cs70
 		local before = S.offer
 		local out = Crew.run(a, { array = array, station = dockedStation, ask = ask, mayFly = mayFly, fullAutonomy = fullAutonomy, practice = function() return Practice.active end })
-		if S.offer and S.offer ~= before then S.offer.station = dockedStation() end -- the question goes when the ship leaves
+		if S.offer and S.offer ~= before then S.offer.station = Game.player:GetDockedWith() end -- the question goes when the ship leaves
 		return out
 	end },
 
@@ -2337,6 +2339,10 @@ end)
 
 -- cs33
 DistressCall.news = function(text, wake) if S then event(text, wake); chatLine('note', text) end end
+
+-- cs73: the end of a repair. The AI knows the manual, so while one is connected it guides the work
+CrewWork.news = function(text) if S then event(text, true); chatLine('note', text) end end
+CrewWork.guided = function() return client ~= nil and (#waits > 0 or Engine.nowTime - lastCall < CLIENT_S) end
 
 -- cs11
 TollTakers.news = function(text, wake) if S then event(text, wake); chatLine('note', text) end end

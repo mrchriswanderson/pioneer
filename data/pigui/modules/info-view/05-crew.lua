@@ -3,17 +3,18 @@
 
 local Game		= require 'Game'
 local Lang		= require 'Lang'
-local ShipDef	= require 'ShipDef'
 local InfoView	= require 'pigui.views.info-view'
 local PiGuiFace = require 'pigui.libs.face'
-local Commodities = require 'Commodities'
 local Hiring = require 'modules.CrewContracts.CrewContracts' -- FORK: cs70
+local CrewWork = require 'modules.CrewWork.CrewWork' -- FORK: cs73 -- CustomCodeDoc/change-sets/cs73-hull-repair-takes-time.md
+local HullRepair = require 'modules.CrewWork.HullRepair' -- FORK: cs73
 
 local ui = require 'pigui'
 local textTable = require 'pigui.libs.text-table'
 
 local l = Lang.GetResource("ui-core")
 local lcrew = Lang.GetResource("module-crewcontracts")
+local lwork = Lang.GetResource("module-crewwork") -- FORK: cs73
 local lage = Lang.GetResource("module-age") -- FORK: cs30 -- CustomCodeDoc/change-sets/cs30-age.md
 local pionillium = ui.fonts.pionillium
 local orbiteer = ui.fonts.orbiteer
@@ -54,41 +55,7 @@ end
 -- A table of task functions, keyed by their description, which will set feedback.
 -- They take no arguments, and are connected to buttons.
 local crewTasks = {
-	ATTEMPT_TO_REPAIR_HULL = function ()
-		-- Convoluted...
-		local hullMass = ShipDef[Game.player.shipId].hullMass
-		local hullMassLeft = Game.player.hullMassLeft
-		local hullDamage = hullMass - hullMassLeft
-		if hullDamage > 0 then
-			---@type CargoManager
-			local cargoMgr = Game.player:GetComponent('CargoManager')
-			local num_metal_alloys = cargoMgr:CountCommodity(Commodities.metal_alloys)
-
-			if num_metal_alloys <= 0 then
-				return l.NOT_ENOUGH_ALLOY_TO_ATTEMPT_A_REPAIR:interp({alloy = l.METAL_ALLOYS})
-			end
-
-			local crewMember, result = testCrewMember('engineering',true)
-			if crewMember then
-				local repair = math.min(
-					-- Need metal alloys for repair. Check amount.
-					math.ceil(hullDamage/(64 - result)), -- 65 > result > 3
-					num_metal_alloys
-				)
-				cargoMgr:RemoveCommodity(Commodities.metal_alloys, repair) -- These will now be part of the hull.
-				local repairPercent = math.min(math.ceil(100 * (repair + hullMassLeft) / hullMass), 100) -- Get new hull percentage...
-				Game.player:SetHullPercent(repairPercent)   -- ...and set it.
-				return l.HULL_REPAIRED_BY_NAME_NOW_AT_N_PERCENT:interp({name = crewMember.name,repairPercent = repairPercent})
-			else
-				local repairPercent = math.max(math.floor(100 * (hullMassLeft - 1) / hullMass), 1) -- Get new hull percentage...
-				Game.player:SetHullPercent(repairPercent)   -- ...and set it.
-				return l.HULL_REPAIR_ATTEMPT_FAILED_HULL_SUFFERED_MINOR_DAMAGE
-			end
-		else
-			return l.HULL_DOES_NOT_REQUIRE_REPAIR
-		end
-	end,
-
+	-- FORK: cs73 -- the hull repair takes time now, and has its own lines on this page: drawWork
 	DESTROY_ENEMY_SHIP = function ()
 		local crewMember = checkPilotLockout() and testCrewMember('piloting')
 		if not crewMember then
@@ -191,6 +158,28 @@ local function makeCrewList()
 	return t
 end
 
+-- FORK: cs73 -- the work that takes time, with its time lines, and the button for the hull repair
+local function drawWork()
+	ui.withFont(orbiteer.heading, function() ui.text(lwork.WORK .. ":") end)
+	local ended
+	for i, job in ipairs(CrewWork.jobs()) do
+		local why, left = CrewWork.waits(job), CrewWork.hoursLeft(job)
+		ui.text(CrewWork.label(job) .. ": " .. (why and lwork.WAITS:interp({ why = why }) or lwork.LEFT:interp({ hours = string.format("%.1f", left), names = CrewWork.names(job.people) })))
+		ui.progressBar(job.done, Vector2(ui.getColumnWidth() * 0.5, 0), string.format("%d%%", math.floor(job.done * 100)))
+		ui.sameLine()
+		if ui.button((job.paused and lwork.GO_ON or lwork.PAUSE) .. "##pause" .. i, Vector2(0, 0)) then CrewWork.pause(job, not job.paused) end
+		ui.sameLine()
+		if ui.button(lwork.STOP .. "##work" .. i, Vector2(0, 0)) then ended = job end
+	end
+	if ended then CrewWork.stop(ended) end
+
+	local plan, why = HullRepair.plan()
+	if not plan then ui.text(lwork.NO_REPAIR:interp({ why = why }))
+	elseif ui.button(lwork.REPAIR_HULL:interp({ tons = plan.data.tons, hours = string.format("%.1f", plan.hours), names = CrewWork.names(plan.people) }), Vector2(0, 0)) then
+		CrewWork.start(plan)
+	end
+end
+
 local function drawCrewList(crewList)
 	textTable.drawTable(7, nil, crewList) -- FORK: cs30, 6 without the age
 
@@ -202,6 +191,8 @@ local function drawCrewList(crewList)
 	end
 	ui.newLine()
 	ui.text(lastTaskResult)
+	ui.newLine()
+	drawWork() -- FORK: cs73
 end
 
 local crewFace = nil
