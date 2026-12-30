@@ -13,7 +13,7 @@ metadata:
 | --- | --- |
 | **Change set** | cs56 |
 | **Work item** | B-249, [issue 168](https://github.com/mrchriswanderson/pioneer/issues/168) |
-| **Status** | `AWAITING REVIEW`. r3.2 is a proposal. Seen to work in hidden games (2026-12-30), except what sec. 4 names |
+| **Status** | `LIVE-VERIFIED` in hidden games. Goes into r3.2 (Proposed). Seen to work in hidden games (2026-12-30), except what sec. 4 names |
 | **Touches** | `data/pigui/modules/time-window.lua`, `data/pigui/modules/settings-window.lua`, `data/lang/ui-core/en.json` |
 | **Files of ours** | `data/pigui/modules/time-info.lua`, `CustomCodeBuildScripts/tests/time-speed.sh`, and small additions to `data/modules/AIBridge/AIBridge.lua` |
 | **Related** | [B-232 and cs53](https://github.com/mrchriswanderson/pioneer/pull/145): why the autopilot slows time down |
@@ -36,7 +36,7 @@ The window at the bottom left is the same on the flight screen, at the station a
   asked for", because the AI can ask too.
 - **"Pulse the time button"** in the game options switches the pulse off (Proposed). It is kept in `config.ini` as `SteadyTimeButton=1`.
 
-**Its color says who set the speed, and a line above the date says who and why.** The line is only about how fast time runs (Chris). The colors and the words are (Proposed).
+**Its color says who set the speed, and a line above the date says who and why.** The line is only about how fast time runs (Chris). The colors and the words are decided (Chris, 2026-12-30: "Like the colors. And messages.").
 
 | Who | Color | The line |
 | --- | --- | --- |
