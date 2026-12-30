@@ -13,7 +13,7 @@ metadata:
 | --- | --- |
 | **Change set** | cs56 |
 | **Work item** | B-249, [issue 168](https://github.com/mrchriswanderson/pioneer/issues/168) |
-| **Status** | `AWAITING REVIEW`. r3.2 is a proposal. @@STATUS@@ |
+| **Status** | `AWAITING REVIEW`. r3.2 is a proposal. Seen to work in hidden games (2026-12-30), except what sec. 4 names |
 | **Touches** | `data/pigui/modules/time-window.lua`, `data/pigui/modules/settings-window.lua`, `data/lang/ui-core/en.json` |
 | **Files of ours** | `data/pigui/modules/time-info.lua`, `CustomCodeBuildScripts/tests/time-speed.sh`, and small additions to `data/modules/AIBridge/AIBridge.lua` |
 | **Related** | [B-232 and cs53](https://github.com/mrchriswanderson/pioneer/pull/145): why the autopilot slows time down |
@@ -65,7 +65,12 @@ The window at the bottom left is the same on the flight screen, at the station a
 down. It checks the texts, which button is light, how light, its color, the line, whether it pulses, the frame, and the setting. The AI sets its speed through the real API. For the autopilot a stand-in
 gives the reason, because cs53 is not merged.
 
-@@RESULT@@
+**It passes** (2026-12-30, about 45 s). The scripts were tried with the program of another build, because only scripts changed. That build has no cs54.
+
+Seen in pictures of 1280 x 720: all four colors, the line, the frame, paused, and the system map. Nothing was cut off or covered.
+
+**Not tried:** the autopilot's real reason, together with cs53. A real mouse click, the tooltip, and the box in the game options on the screen. The lines for a ship close by, shots, turning, the station, a jump and an
+unknown ship. Screens smaller than 1280 x 720. People who do not see colors well have not looked at the colors.
 
 ## History
 

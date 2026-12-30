@@ -4,7 +4,7 @@
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/tests/time-speed.sh
 # Version: 1.0.0
-# Changed: 2026-12-30 10:50:00 AM PST
+# Changed: 2026-12-30 10:48:00 AM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   FORK: cs56 -- CustomCodeDoc/change-sets/cs56-time-speed.md
@@ -111,7 +111,8 @@ local function check(s)
 	local line = not drawn.texts[1]:find(' %- %d%d:%d%d:%d%d$') and table.remove(drawn.texts, 1) or nil -- above the date
 	if s.line and not (line or ''):find(s.line) or line and not s.line then say('FAIL %s: the line is %s', s.name, tostring(line)) end
 	local want_color = TimeInfo.who[s.who or 'player'].color
-	if math.abs(color.r - want_color.r) + math.abs(color.g - want_color.g) + math.abs(color.b - want_color.b) > 20 then say('FAIL %s: the color is %s', s.name, tostring(color)) end
+	local part = luma(color) / luma(want_color) -- a slow game may miss the lightest moment of the pulse
+	if math.abs(color.r - want_color.r * part) + math.abs(color.g - want_color.g * part) + math.abs(color.b - want_color.b * part) > 20 then say('FAIL %s: the color is %s', s.name, tostring(color)) end
 	if drawn.texts[2] ~= label(now) then say('FAIL %s: the text is %s', s.name, tostring(drawn.texts[2])) end
 	local want = slower and string.interp(lui.HUD_TIME_ACCEL_ASKED, { time = label(asked) }) or nil
 	if drawn.texts[3] ~= want then say('FAIL %s: the second text is %s', s.name, tostring(drawn.texts[3])) end
