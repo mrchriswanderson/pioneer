@@ -33,7 +33,7 @@ Chris, 2026-12-30: "can you change the color of the AI Copilot targeted object t
 
 ## 3. The line in the comms log
 
-`target-log.lua` looks at where the ship flies and at the navigation target.
+`data/pigui/modules/flight-ui/target-log.lua` looks at where the ship flies and at the navigation target.
 
 - **A target counts after one second,** so clicking through several gives one line.
 - **Nothing is told twice.** When a flight ends, its target stays the navigation target, and that is no news.
