@@ -18,7 +18,7 @@ run does not say that the game looks right.
 CustomCodeBuildScripts/test-mac.sh
 ```
 
-Expected at the end: `Total: 0 FAIL, 15 PASS`. The tests take about two minutes; the first build takes a few minutes. For one test,
+Expected at the end: `Total: 0 FAIL, 16 PASS`. The tests take about two minutes; the first build takes a few minutes. For one test,
 name it: `CustomCodeBuildScripts/test-mac.sh --no-build renderer`.
 
 | Test | Checks | Limit |
@@ -33,6 +33,7 @@ name it: `CustomCodeBuildScripts/test-mac.sh --no-build renderer`.
 | `distress-call` | A ship without fuel gets help and pays: from a station, without a station, with too little money, after loading. A pirate may come. The call ends when the ship is lost. Not in combat practice | 300 s |
 | `age` | Everybody has an age, also from a saved game without ages, and keeps it. The screens, the hiring advert and the AI show it. A trip through hyperspace counts | 150 s |
 | `mining` | The starter ship with a mining cannon mines a ton on an asteroid without damage, and stops above the ground. A planet and an asteroid with a station are refused | 180 s |
+| `mined-rocks` | Mined pieces are rocks, one stone for each kind. Cargo from a hold is a box. Both stay the same after saving and loading | 240 s |
 | `find-my-ship` | The system map centers on the ship: docked, in orbit, in the flat atlas, when it showed another star, and with the button on the bar at the top of the screen | 90 s |
 | `ship-parts` | The AI copilot's orders to sell, buy and swap parts of the ship: the prices, the questions, what is refused, and that the old part comes back when the new one does not go in. The same for a trade of the whole ship. It starts no game: the station and the money are stand-ins | 60 s |
 | `ai-radar` | The AI finds ships 50, 5,000 and 900,000 km away, as many as the radar draws, and only near ones without a radar. A far ship cannot be scanned | 120 s |
@@ -71,6 +72,7 @@ Tried on 2026-12-25 with stand-ins:
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | `mined-rocks`. |
 | 2026-12-29 | `gone-ships`. |
 | 2026-12-29 | `distress-call`. |
 | 2026-12-29 | `escape-pod`. |
