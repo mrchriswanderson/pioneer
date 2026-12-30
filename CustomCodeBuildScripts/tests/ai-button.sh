@@ -25,7 +25,7 @@ LOG="$HOME/ai-button.txt"
 ERRORS='^(Error|Fatal)|[.]lua:[0-9]+: |BOX '
 mkdir -p "$USER_FOLDER/data/modules"
 cat > "$USER_FOLDER/data/modules/AiButtonTest.lua" <<'LUA'
-local Event, Game = require 'Event', require 'Game'
+local Event, Game, PlayerState = require 'Event', require 'Game', require 'PlayerState'
 local ui = require 'pigui'
 local AiButton = require 'pigui.modules.ai-button'
 
@@ -74,7 +74,10 @@ step('the AI asks', nil, { window = false, kind = 'question', ask = true })
 step('hidden on another screen', view 'SectorView', { window = false, kind = 'question' })
 
 local at, since, started = 1, nil, false
-Event.Register('onGameStart', function() started = true end)
+Event.Register('onGameStart', function()
+	PlayerState.AddMoney(1000) -- a game that starts by command has no money, and the AI asks only about what the player can pay
+	started = true
+end)
 ui.registerModule('game', { id = 'ai-button-test', draw = function()
 	local s = steps[at]
 	if not started or not s then return end
@@ -135,6 +138,7 @@ ask() {
     -d "{\"client\":\"test\",\"method\":\"$1\",\"params\":$2${GAME_ID:+,\"game\":\"$GAME_ID\"}}" "http://127.0.0.1:$port/rpc") || fail "$1: no answer"
   GAME_ID=$(sed -n 's/.*"game":"\([^"]*\)".*/\1/p' <<< "$answer")
   echo "$1: ${answer:0:300}"
+  grep -q '"ok":true' <<< "$answer" || fail "$1: refused"
 }
 
 GAME_ID=
