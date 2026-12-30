@@ -3,8 +3,8 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/tests/ship-parts.sh
-# Version: 1.1.0
-# Changed: 2026-12-29 02:10:18 PM PST
+# Version: 1.2.0
+# Changed: 2026-12-30 02:43:42 PM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   FORK: cs40 -- CustomCodeDoc/change-sets/cs40-ship-parts.md
@@ -29,4 +29,5 @@ cc -w -DLUA_USE_POSIX -I"$LUA" -o "$HOME/lua" $(find "$LUA" -name 'l*.c' ! -name
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # 2026-12-29 - 1.0.0: First version, for cs40.
 # 2026-12-29 - 1.1.0: The trade of a whole ship, for cs45.
+# 2026-12-30 - 1.2.0: Spare parts in the hold, for cs65.
 #-------------------------------------------------------------------------------------/

@@ -19,6 +19,10 @@ local Lang = require 'Lang'
 local l = Lang.GetResource("ui-core")
 local le = Lang.GetResource("equipment-core")
 local ls = Lang.GetResource("ships")
+-- FORK: cs65 -- CustomCodeDoc/change-sets/cs65-parts-in-the-hold.md
+local SpareParts = require 'SpareParts'
+local CargoManager = require 'CargoManager'
+local lsp = Lang.GetResource("module-spareparts")
 
 local ui = require 'pigui'
 local colors = ui.theme.colors
@@ -76,6 +80,13 @@ end
 
 ---@param equip EquipType
 function EquipmentWidget:onSellItem(equip)
+	-- FORK: cs65
+	if self.selectedSpare then
+		assert(self.selectedSpare == equip)
+		if SpareParts.sell(self.ship, self.station, equip, self.market:getSellPrice(equip)) then self:clearSelection() end
+		return self:buildSections()
+	end
+
 	assert(self.selectedEquip)
 	assert(self.selectedEquip == equip)
 
@@ -118,6 +129,20 @@ function EquipmentWidget:Constructor(id)
 	self.market:hookMessage("onSellItem", function(_, item)
 		self:onSellItem(item)
 
+		self.market.replaceEquip = self.selectedEquip
+		self.market:refresh()
+	end)
+
+	-- FORK: cs65
+	self.market:hookMessage("onBuyIntoHold", function(_, item)
+		SpareParts.buy(self.ship, self.station, item, self.market:getBuyPrice(item))
+		self:buildSections()
+		self.market:refresh()
+	end)
+
+	self.market:hookMessage("onTakeOut", function(_, item)
+		if self.selectedEquip == item and SpareParts.store(self.ship, item) then self.selectedEquip = nil end
+		self:buildSections()
 		self.market.replaceEquip = self.selectedEquip
 		self.market:refresh()
 	end)
@@ -167,6 +192,20 @@ function EquipmentWidget:clearSelection()
 	self.selectedEquip = nil
 	self.selectedSlot = nil
 	self.selectionActive = false
+	self.selectedSpare, self.market.holdMode = nil, nil -- FORK: cs65
+end
+
+-- FORK: cs65. A spare in the hold, or without one the shop for the hold
+function EquipmentWidget:onSelectSpare(part)
+	local mode = part and 'spare' or 'shop'
+	local again = self.market.holdMode == mode and self.selectedSpare == part
+	self:clearSelection()
+	if again or not self.station then return end
+
+	self.selectionActive, self.selectedSpare = true, part
+	self.market.holdMode, self.market.filterSlot, self.market.replaceEquip = mode, nil, part
+	self.market.canReplaceEquip, self.market.canSellEquip = false, part ~= nil
+	self.market:refresh()
 end
 
 ---@param slotData UI.EquipCard.Data
@@ -180,12 +219,13 @@ function EquipmentWidget:onSelectSlot(slotData, children)
 	local isSelected = self.selectedEquip == slotData.equip
 		and self.selectedSlot == slotData.slot
 
-	if self.selectionActive and isSelected then
+	if self.selectionActive and isSelected and not self.market.holdMode then -- FORK: cs65
 		self:clearSelection()
 		return
 	end
 
 	if self.station then
+		self.selectedSpare, self.market.holdMode = nil, nil -- FORK: cs65
 		self.selectedSlot = slotData.slot
 		self.selectedEquip = slotData.equip
 		self.selectionActive = true
@@ -339,6 +379,15 @@ function EquipmentWidget:buildSections()
 		weight = equipWeight,
 		isMiscEquip = true
 	})
+
+	-- FORK: cs65
+	self.spares = { name = lsp.SPARES, items = {}, count = 0, weight = 0 }
+	for _, part in ipairs(self.ship:GetComponent("CargoManager"):GetParts()) do
+		local card = EquipCard.getDataForEquip(part)
+		card.type = lsp.SPACE:interp({ space = string.format("%.1f", CargoManager.SpaceOfPart(part)) })
+		table.insert(self.spares.items, card)
+		self.spares.count, self.spares.weight = self.spares.count + 1, self.spares.weight + part.mass
+	end
 end
 
 equipmentInfoTab = {
@@ -350,6 +399,7 @@ equipmentInfoTab = {
 				self:drawSlotGroup(section)
 			end
 
+			self:drawSpares() -- FORK: cs65
 		end)
 	end
 }
@@ -480,6 +530,21 @@ function EquipmentWidget:drawOpenHeader(id, defaultOpen, fun)
 	end
 end
 
+-- FORK: cs65. The spares in the hold, and at a station the way to buy one
+function EquipmentWidget:drawSpares()
+	if not self.station and self.spares.count == 0 then return end
+	self:drawSectionHeader(self.spares, function()
+		for _, card in ipairs(self.spares.items) do
+			if self:drawEquipmentItem(card, self.selectedSpare == card.equip) then self:message("onSelectSpare", card.equip) end
+		end
+		if self.station then
+			local card = EquipCard.getDataForEquip(nil)
+			card.name = lsp.BUY_SPARE
+			if self:drawEquipmentItem(card, self.market.holdMode == 'shop') then self:message("onSelectSpare", nil) end
+		end
+	end)
+end
+
 function EquipmentWidget:drawSlotGroup(list)
 	local drawList = function()
 		for i, card in ipairs(list.items) do
@@ -503,7 +568,7 @@ function EquipmentWidget:drawSlotGroup(list)
 
 		if self.showEmptySlots and list.isMiscEquip then
 			local card = EquipCard.getDataForEquip(nil)
-			local isSelected = self.selectionActive and not self.selectedSlot and not self.selectedEquip
+			local isSelected = self.selectionActive and not self.selectedSlot and not self.selectedEquip and not self.market.holdMode -- FORK: cs65
 
 			if self:drawEquipmentItem(card, isSelected) then
 				self:message("onSelectSlot", card)
@@ -613,6 +678,7 @@ function EquipmentWidget:refresh()
 	self.selectedEquip = nil
 	self.selectedSlot = nil
 	self.selectionActive = false
+	self.selectedSpare, self.market.holdMode = nil, nil -- FORK: cs65
 
 	local shipDef = ShipDef[self.ship.shipId]
 	self.modelSpinner:setModel(shipDef.modelName, self.ship:GetSkin(), self.ship.model.pattern)

@@ -10,6 +10,7 @@ local StationView = require 'pigui.views.station-view'
 local Passengers = require 'Passengers'
 local Commodities = require 'Commodities'
 local CommodityType = require 'CommodityType'
+local CargoManager = require 'CargoManager' -- FORK: cs65
 local PlayerState   = require 'PlayerState'
 
 local l = Lang.GetResource("ui-core")
@@ -84,6 +85,15 @@ local function cargolist ()
 		-- jettison button
 		ui.tableNextColumn()
 		jettison(entry.commodity)
+	end
+
+	-- FORK: cs65 -- CustomCodeDoc/change-sets/cs65-parts-in-the-hold.md
+	for _, part in ipairs(Game.player:GetComponent('CargoManager'):GetParts()) do
+		ui.tableNextRow()
+		ui.tableNextColumn()
+		ui.text(string.format("%.1f t", CargoManager.SpaceOfPart(part)))
+		ui.tableNextColumn()
+		ui.text(part:GetName())
 	end
 
 	ui.endTable()

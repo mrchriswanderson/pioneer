@@ -1,0 +1,50 @@
+{
+  "BUY_INTO_HOLD": {
+    "description": "Button. {name} is a ship part",
+    "message": "Buy {name} into the hold"
+  },
+  "BUY_SPARE": {
+    "description": "Card that opens the list of parts to buy into the cargo hold",
+    "message": "Buy a spare part"
+  },
+  "IN_HOLD": {
+    "description": "Stands before the name of the selected spare part",
+    "message": "In the hold"
+  },
+  "NOT_ROOMS": {
+    "description": "Why a part cannot go into the hold",
+    "message": "cabins, cargo racks and missile mounts are too bulky"
+  },
+  "NOT_THRUSTERS": {
+    "description": "Why a part cannot go into the hold",
+    "message": "thrusters belong to the hull"
+  },
+  "NOT_WITHOUT": {
+    "description": "Why an installed part cannot be taken out",
+    "message": "the ship cannot be without it, or something is in it"
+  },
+  "NO_ROOM": {
+    "description": "Why a part cannot go into the hold",
+    "message": "the hold has no room for it"
+  },
+  "ONE_SPARE": {
+    "description": "Heading when a spare part in the cargo hold is selected",
+    "message": "Spare part in the hold"
+  },
+  "SHOP": {
+    "description": "Heading of the list of parts to buy into the cargo hold",
+    "message": "Buy a spare part into the hold"
+  },
+  "SPACE": {
+    "description": "How much of the cargo hold a part takes. {space} is a number",
+    "message": "hold {space}"
+  },
+  "SPARES": {
+    "description": "Heading: ship parts that lie in the cargo hold",
+    "message": "Spare parts in the hold"
+  },
+  "TAKE_OUT": {
+    "description": "Button. {name} is a ship part that is installed now",
+    "message": "Take {name} out into the hold"
+  }
+}

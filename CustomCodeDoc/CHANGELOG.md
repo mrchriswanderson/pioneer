@@ -20,6 +20,14 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-30 -- Spare parts in the hold (cs65)
+
+**Work item:** B-312, step 1, [issue 266](https://github.com/mrchriswanderson/pioneer/issues/266)
+**Status:** `COMMITTED`, not tried in the game yet
+
+- A ship part can be bought into the hold, taken out of the ship into the hold, and sold from there, by the player and by the first officer. It takes the larger of its volume and its mass.
+- [The design](2026-12-30-spare-parts.md) is a plan of four steps now: store, replace at a yard, replace without a yard, repair.
+
 ## 2026-12-30 -- Keep your parts when you trade in your ship, a design
 
 **Work item:** B-309 and B-312, [issue 260](https://github.com/mrchriswanderson/pioneer/issues/260)

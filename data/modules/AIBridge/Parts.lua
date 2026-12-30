@@ -16,6 +16,7 @@ local Game = require 'Game'
 local Lang = require 'Lang'
 local PlayerState = require 'PlayerState'
 local ShipDef = require 'ShipDef'
+local SpareParts = require 'SpareParts' -- cs65
 
 local Parts = {}
 
@@ -38,6 +39,16 @@ local function find(handle)
 		if handles[part] == handle then return part end
 	end
 	error("there is no part '" .. tostring(handle) .. "' in the ship. pioneer_station 'installed' lists them. Nothing was done.", 0)
+end
+
+-- cs65: the spares in the hold
+local function hold() return Game.player:GetComponent('CargoManager') end
+
+local function findSpare(handle)
+	for _, part in ipairs(hold():GetParts()) do
+		if handles[part] == handle then return part end
+	end
+	error("there is no spare part '" .. tostring(handle) .. "' in the hold. pioneer_station 'installed' lists the spares. Nothing was done.", 0)
 end
 
 -- Every place of the ship, also those that a part brings along, such as a missile rack. Each with its part, or without one
@@ -131,6 +142,33 @@ local function choose(station, name, old)
 	end
 	if item.stock < 1 then error('it is sold out here. Nothing was done.', 0) end
 	return item
+end
+
+-- cs65: one thing on sale, for the hold. It may be too large for this ship. Some parts have one name in several sizes: then the largest that
+-- the ship has a place for, unless 'size' says another
+local function sized(part) return part.slot and ', size ' .. part.slot.size or '' end
+
+local function chooseSpare(station, name, size)
+	local want, exact, close = name:lower(), nil, {}
+	local function better(new, old)
+		local fits, did = set():HasCompatibleSlotForEquipment(new), set():HasCompatibleSlotForEquipment(old)
+		if fits ~= did then return fits end
+		return (new.slot and new.slot.size or 0) > (old.slot and old.slot.size or 0)
+	end
+	for _, part in pairs(Equipment.new) do
+		local label = part:GetName():lower()
+		if part.purchasable and station:GetEquipmentStock(part) and label:find(want, 1, true) and (not size or part.slot and part.slot.size == size) then
+			close[#close + 1] = part
+			if label == want and (not exact or better(part, exact)) then exact = part end
+		end
+	end
+	local part = exact or #close == 1 and close[1]
+	if not part then
+		error((#close == 0 and "this shop has no equipment named '" or "more than one has the name '") .. name .. "'" .. (size and ' in size ' .. size or '') .. '. Use a full name from pioneer_station. Nothing was done.', 0)
+	end
+	if station:GetEquipmentStock(part) < 1 then error('it is sold out here. Nothing was done.', 0) end
+	if part.SpecializeForShip then part = part:Instance(); part:SpecializeForShip(set().config) end
+	return part
 end
 
 -- ---------------------------------------------------------------------------------------------------------------------
@@ -284,6 +322,38 @@ Parts.deals = {
 			refreshScreen()
 		end }
 	end,
+
+	-- cs65: into the hold, out of the ship into the hold, and from the hold to the shop
+	buy_spare = function(station, a)
+		local part = chooseSpare(station, a.name, a.size)
+		local why = SpareParts.cannotCarry(Game.player, part)
+		if why then error(part:GetName() .. ' cannot go into the hold: ' .. Lang.GetResource('module-spareparts')[why] .. '. Nothing was done.', 0) end
+		local price = buyPrice(station, part)
+		return { cost = price, text = string.format('Buy into the hold: %s%s, it takes %.1f of the hold', part:GetName(), sized(part), hold().SpaceOfPart(part)), run = function()
+			if not SpareParts.buy(Game.player, station, part, price) then error('it could not be put into the hold', 0) end
+			refreshScreen()
+		end }
+	end,
+
+	store_equipment = function(station, a)
+		local part = find(a.part)
+		local why = stuck(part, placeOf(part)) or SpareParts.cannotCarry(Game.player, part)
+		if why then error(part:GetName() .. ' cannot be taken out into the hold: ' .. (Lang.GetResource('module-spareparts')[why] or why) .. '. Nothing was done.', 0) end
+		local loses = losses(part)
+		return { cost = 0, loses = loses, text = warned(string.format('Take out into the hold: %s, it takes %.1f of the hold', part:GetName(), hold().SpaceOfPart(part)), loses), run = function()
+			if not SpareParts.store(Game.player, part) then error('it could not be put into the hold', 0) end
+			refreshScreen()
+		end }
+	end,
+
+	sell_spare = function(station, a)
+		local part = findSpare(a.part)
+		local price = sellPrice(station, part)
+		return { cost = -price, text = 'Sell from the hold: ' .. part:GetName(), run = function()
+			if not SpareParts.sell(Game.player, station, part, price) then error('it is not in the hold', 0) end
+			refreshScreen()
+		end }
+	end,
 }
 
 -- ---------------------------------------------------------------------------------------------------------------------
@@ -308,9 +378,13 @@ function Parts.installed(array)
 		end
 	end
 	table.sort(parts, function(x, y) return x.place < y.place or x.place == y.place and tonumber(x.part:sub(6)) < tonumber(y.part:sub(6)) end)
-	return { station = station and station.label or nil, installed = parts, empty_places = empty, free_volume_m3 = round(set():GetFreeVolume(), 1), money = round(PlayerState.GetMoney()),
+	local spares = array() -- cs65
+	for _, part in ipairs(hold():GetParts()) do
+		spares[#spares + 1] = { part = handleOf(part), name = part:GetName(), size = sizeOf(part), mass_t = round(part.mass, 2), hold = round(hold().SpaceOfPart(part), 1), sells_for = station and round(sellPrice(station, part)) or nil }
+	end
+	return { station = station and station.label or nil, installed = parts, spares_in_the_hold = spares, hold_of_all_spares = hold():GetPartsSpace(), free_hold = round(hold():GetFreeSpace(), 1), empty_places = empty, free_volume_m3 = round(set():GetFreeVolume(), 1), money = round(PlayerState.GetMoney()),
 		note = (station and '' or 'the ship is not docked, so there are no prices. ') .. "'ship_loses' is what the ship or a mission misses without the part. pioneer_station 'equipment' with a 'part' shows what can take its place, "
-			.. "and pioneer_deal has 'sell_equipment' and 'swap_equipment'" }
+			.. "and pioneer_deal has 'sell_equipment', 'swap_equipment', and 'store_equipment', which takes a part out into the hold. A spare in the hold does nothing for the ship" }
 end
 
 -- What the shop sells. With a.part: what can take the place of that part, and the cost after the old one is sold

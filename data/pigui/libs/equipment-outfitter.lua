@@ -22,6 +22,9 @@ local EquipCard = require 'pigui.libs.equip-card'
 
 local l = Lang.GetResource("ui-core")
 local le = Lang.GetResource("equipment-core")
+-- FORK: cs65 -- CustomCodeDoc/change-sets/cs65-parts-in-the-hold.md
+local SpareParts = require 'SpareParts'
+local lsp = Lang.GetResource("module-spareparts")
 
 local compare = function(a, b, invert)
 	local n = invert and b - a or a - b
@@ -179,12 +182,9 @@ Outfitter.SortFuncs = {
 		return a.price < b.price or (a.price == b.price and a.name < b.name)
 	end,
 	default = function(a, b)
-		if a.equip.slot then
-			return a.equip.slot.size < b.equip.slot.size
-				or (a.equip.slot.size == b.equip.slot.size and a.name < b.name)
-		else
-			return a.name < b.name
-		end
+		-- FORK: cs65. The shop for the hold shows parts with and without a slot in one list
+		local x, y = a.equip.slot and a.equip.slot.size or 0, b.equip.slot and b.equip.slot.size or 0
+		return x < y or (x == y and a.name < b.name)
 	end
 }
 
@@ -197,6 +197,8 @@ function Outfitter:Constructor()
 	self.replaceEquip = nil ---@type EquipType?
 	self.canReplaceEquip = false
 	self.canSellEquip = false
+	-- FORK: cs65. 'shop': buy into the hold. 'spare': replaceEquip lies in the hold. nil: the places of the ship
+	self.holdMode = nil ---@type string?
 
 	self.sortId = nil ---@type string?
 	self.sortState = nil ---@type integer?
@@ -224,6 +226,7 @@ end
 function Outfitter:getAvailableEquipment()
 	local shipConfig = self.ship:GetComponent('EquipSet').config
 	local slotCount = self.filterSlot and self.filterSlot.count
+	if self.holdMode == 'spare' then return {} end -- FORK: cs65
 
 	return utils.map_table(Equipment.new, function(id, equip)
 
@@ -231,7 +234,10 @@ function Outfitter:getAvailableEquipment()
 			return id, nil
 		end
 
-		if not EquipSet.CompatibleWithSlot(equip, self.filterSlot) then
+		-- FORK: cs65. The hold takes parts for every place
+		if self.holdMode then
+			if SpareParts.never(equip) then return id, nil end
+		elseif not EquipSet.CompatibleWithSlot(equip, self.filterSlot) then
 			return id, nil
 		end
 
@@ -322,7 +328,11 @@ function Outfitter:buildEquipmentList()
 
 		self:modifyEquipmentStats(data)
 
-		if self.filterSlot then
+		data.noHold = SpareParts.cannotCarry(self.ship, equip) -- FORK: cs65
+		if self.holdMode then
+			data.isCompatible = true
+			data.canInstall = not data.noHold
+		elseif self.filterSlot then
 			data.isCompatible = EquipSet.CompatibleWithSlot(equip, self.filterSlot)
 			data.canInstall = data.isCompatible and equipSet:CanInstallInSlot(self.filterSlot, equip)
 		else
@@ -421,6 +431,15 @@ function Outfitter:onSellItem(item)
 	self.selectedEquip = nil
 end
 
+-- FORK: cs65
+function Outfitter:onBuyIntoHold(item)
+	self.selectedEquip = nil
+end
+
+function Outfitter:onTakeOut(item)
+	self.selectedEquip = nil
+end
+
 function Outfitter:onSetSort(id, state)
 	self.sortId = id
 	self.sortState = state
@@ -479,6 +498,31 @@ function Outfitter:drawSellButton(data)
 	local variant = self.canSellEquip and ui.theme.buttonColors.dark or ui.theme.buttonColors.disabled
 	if customButton(l.SELL_EQUIP % data, icon, price_text, variant) and self.canSellEquip then
 		self:message("onSellItem", data.equip)
+	end
+end
+
+-- FORK: cs65. The hold: buy a part into it, and take the installed one out into it. 'why' says why not
+local function holdButton(label, icon, info, why)
+	local clicked = customButton(label, icon, why and lsp[why] or info, why and ui.theme.buttonColors.disabled or ui.theme.buttonColors.dark)
+	return clicked and not why
+end
+
+---@param data UI.EquipmentOutfitter.EquipData
+function Outfitter:drawBuyIntoHoldButton(data)
+	local price = self:getBuyPrice(data.equip)
+	local label, info = lsp.BUY_INTO_HOLD:interp({ name = data.name }), ui.Format.Money(price)
+	if data.outOfStock or PlayerState.GetMoney() < price then
+		customButton(label, icons.cargo_crate, info, ui.theme.buttonColors.disabled)
+	elseif holdButton(label, icons.cargo_crate, info, data.noHold) then
+		self:message("onBuyIntoHold", data.equip)
+	end
+end
+
+---@param data UI.EquipCard.Data
+function Outfitter:drawTakeOutButton(data)
+	local why = not self.canSellEquip and 'NOT_WITHOUT' or SpareParts.cannotCarry(self.ship, data.equip)
+	if holdButton(lsp.TAKE_OUT:interp({ name = data.name }), icons.cargo_crate, "", why) then
+		self:message("onTakeOut", data.equip)
 	end
 end
 
@@ -574,7 +618,7 @@ function Outfitter:renderCompareStats()
 		ui.sameLine()
 
 		ui.group(function()
-			ui.textAligned(l.EQUIPPED .. ":", 1.0)
+			ui.textAligned((self.holdMode and lsp.IN_HOLD or l.EQUIPPED) .. ":", 1.0) -- FORK: cs65
 
 			ui.withFont(pionillium.heading, function()
 				ui.textAligned(self.currentEquip.name, 1.0)
@@ -638,7 +682,8 @@ function Outfitter:render()
 				ui.sameLine()
 
 				ui.alignTextToFramePadding()
-				ui.text(self.replaceEquip and l.REPLACE_EQUIPMENT or l.AVAILABLE_FOR_PURCHASE)
+				ui.text(self.holdMode == 'shop' and lsp.SHOP or self.holdMode and lsp.ONE_SPARE -- FORK: cs65
+					or self.replaceEquip and l.REPLACE_EQUIPMENT or l.AVAILABLE_FOR_PURCHASE)
 			end)
 
 			ui.withFont(pionillium.details, function()
@@ -652,12 +697,15 @@ function Outfitter:render()
 		local buttonLineHeight = 0.0
 		local spacing = ui.getItemSpacing()
 
+		-- FORK: cs65. Two buttons for each, and one in the hold
+		local buttons = self.holdMode and 1 or 2
+
 		if self.selectedEquip then
-			buttonLineHeight = buttonLineHeight + getCustomButtonHeight() + spacing.y
+			buttonLineHeight = buttonLineHeight + (getCustomButtonHeight() + spacing.y) * buttons
 		end
 
 		if self.currentEquip then
-			buttonLineHeight = buttonLineHeight + getCustomButtonHeight() + spacing.y
+			buttonLineHeight = buttonLineHeight + (getCustomButtonHeight() + spacing.y) * buttons
 		end
 
 		if buttonLineHeight > 0.0 then
@@ -675,7 +723,7 @@ function Outfitter:render()
 				local doubleClicked = clicked and ui.isMouseDoubleClicked(0)
 
 				if doubleClicked and data.available then
-					self:message("onBuyItem", data.equip)
+					self:message(self.holdMode and "onBuyIntoHold" or "onBuyItem", data.equip) -- FORK: cs65
 				end
 			end
 		end)
@@ -686,11 +734,13 @@ function Outfitter:render()
 		end
 
 		if self.selectedEquip then
-			self:drawBuyButton(self.selectedEquip)
+			if not self.holdMode then self:drawBuyButton(self.selectedEquip) end -- FORK: cs65
+			self:drawBuyIntoHoldButton(self.selectedEquip)
 		end
 
 		if self.currentEquip then
 			self:drawSellButton(self.currentEquip)
+			if not self.holdMode then self:drawTakeOutButton(self.currentEquip) end -- FORK: cs65
 		end
 
 	end)

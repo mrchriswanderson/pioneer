@@ -3,8 +3,8 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/verify-fork.sh
-# Version: 1.36.0
-# Changed: 2026-12-30 11:23:13 AM PST
+# Version: 1.37.0
+# Changed: 2026-12-30 02:43:42 PM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   Is this fork still in order? Run it before every hand-off and during every upstream merge.
@@ -231,6 +231,11 @@ check_guards() {
   g "cs54 the panel and the menu look first" 2 'FORK: cs54' data/pigui/modules/system-view-ui.lua
   g "cs58 a beam in a saved game is loaded as a beam" 1 '!jsonObj\["projectile"\].count("life_span")' src/Body.cpp
   g "cs58 a beam saves how it moves" 2 '"base_vel"' src/Beam.cpp
+  g "cs65 the hold counts the spare parts" 1 'function CargoManager:HasRoomForPart' data/libs/CargoManager.lua
+  g "cs65 the shop has the hold" 1 'function Outfitter:drawTakeOutButton' data/pigui/libs/equipment-outfitter.lua
+  g "cs65 the ship's page lists the spares" 1 'self:drawSpares() -- FORK: cs65' data/pigui/libs/ship-equipment.lua
+  g "cs65 the cargo page lists them" 1 'CargoManager.SpaceOfPart(part)' data/pigui/modules/info-view/03-econ-trade.lua
+  g "cs65 the cargo list in flight too" 1 'cargoMgr:GetPartsSpace() > 0' data/pigui/modules/sidebar/cargo.lua
   g "cs56 the speed stands beside the date" 1 'ui.textShadowed(speed)' data/pigui/modules/time-window.lua
   g "cs56 the button of the current speed" 1 'runningButton(name, who.color), button_size' data/pigui/modules/time-window.lua
   g "cs56 the distances that time-info.lua repeats" 5 'dist < 1000.0\|dist < std::min(rad + 0.0001 \* AU, rad \* 1.1)\|dist < std::min(rad + 0.001 \* AU, rad \* 2.5)\|dist < std::min(rad + 0.01 \* AU, rad \* 5.0)\|dist < std::min(rad + 0.1 \* AU, rad \* 500.0)' src/Game.cpp
@@ -322,4 +327,5 @@ echo "Total: $FAILS FAIL, $WARNS WARN"
 # 2026-12-30 - 1.32.0: Guards for cs54.
 # 2026-12-30 - 1.34.0: Guards for cs56.
 # 2026-12-30 - 1.36.0: Guards for cs58.
+# 2026-12-30 - 1.37.0: Guards for cs65.
 #-------------------------------------------------------------------------------------/
