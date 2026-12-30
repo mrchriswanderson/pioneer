@@ -1,6 +1,6 @@
 ---
 name: 2026-12-29-sensor-parts
-description: The catalog for r4 and r5 -- the sensors that a ship can buy, the upgrade modules that go into them, a mineral scanner for mining, a ping scanner, four levels of cloaking, their ranges, errors, prices and tech levels, what a new ship starts with, and how each of them shows on the radar screen. Read it before any work on B-041, B-042, B-168, B-169, B-170, B-173, B-174, B-176 or B-225, or on what the radar screen shows.
+description: The catalog for r4 and r5 -- the sensors that a ship can buy, the upgrade modules that go into them, a mineral scanner for mining, a ping scanner, four levels of cloaking, their ranges, errors, prices and tech levels, what a new ship starts with, and how each of them shows on the radar screen. Read it before any work on B-041, B-042, B-168, B-169, B-170, B-173, B-174, B-176, B-225 or B-226, or on what the radar screen shows.
 metadata:
   status: draft -- the main choices are made (Chris, 2026-12-29); the parts and numbers are a proposal, nothing is built
   owner: Chris
@@ -19,6 +19,7 @@ metadata:
 | **What can I buy?** | Five radars, two silent sensors, three mineral scanners, and five modules that upgrade a sensor. Two ping scanners come in r5 (sec. 2, 3 and 11) |
 | **What does a ping do?** | One loud shout. The answer is blurred marks: something is there, and you find out what. It follows nothing (sec. 2.3) |
 | **How do I know what a loose rock is made of?** | With a mineral scanner, or by eye when it is close. The radar shows only that metal is a bit brighter (sec. 11) |
+| **Does the radar show how large a thing is?** | From r4 on, yes, as an estimate from its echo. Metal looks larger, a coated ship smaller (sec. 5.4) |
 | **Can others see me?** | Yes, by the same rules, and better sensors see you earlier (sec. 6.1) |
 | **Can I hide?** | Yes, from r5, in four levels, from "quiet" to a rare relic cloak. None hides you from everything (sec. 6.2) |
 | **What does a new ship have?** | Today's radar. It sees ships up to 100 km away (sec. 4) |
@@ -171,7 +172,7 @@ the sensors are worth nothing, because everybody looks there.
 
 | Known by | On the radar screen | Example of its label |
 | --- | --- | --- |
-| **Your radar** | A solid square, as today | `small ship, 42 km`. With a target scanner: `Pumpkinseed, 42 km` |
+| **Your radar** | A solid square, as today | `small ship, about 15 m, 42 km` (sec. 5.4). With a target scanner: `Pumpkinseed, 42 km` |
 | **A transponder** | A solid square, smaller | `MV Dorothea, 80,000 km, says so itself` |
 | **Your radar, some seconds ago** | The square fades, and a circle around it grows: the ship is somewhere in it. Gone after 10 s, or 20 s with a track filter | `42 km +/- 1 km, 6 s ago` |
 | **Infrared or the warning receiver alone** | A line from the middle to the rim, without an end: the direction is known, the distance is not | `burning engine, distance unknown` |
@@ -190,13 +191,70 @@ Radar 100 km, heard from 1,000 km  |  Infrared  |  Array 3 of 3, 12 s
 Radar OFF                          |  Infrared  |  Array WEAK, 2 of 3, 14 s
 ```
 
-**What the AI reads** is the same: for each ship `seen_by`, `distance`, `error` and `age`, and for each sensor its range, its state, its modules, and from how far it is heard. It cannot know more than the screen.
+**What the AI reads** is the same: for each ship `seen_by`, `distance`, `error`, `age` and the size (sec. 5.4), and for each sensor its range, its state, its modules, and from how far it is heard. It cannot know more than the screen.
 
 ### 5.3 What could break
 
 - **Jobs that need a far ship.** Some missions send you to a ship. If its transponder is off, the job has to say where it was last seen. Each kind of mission has to be checked before the screen changes.
 - **Pirates.** They must live by the same list, or they have perfect eyes and you do not (B-042). That is why the screen changes in the same step.
 - **Upstream's files.** The radar screen, the marks and the map belong to upstream, so this needs a [change set](change-sets/README.md).
+
+### 5.4 The size of a thing
+
+It is B-226, for r4. Chris, 2026-12-30: "For real radar, we should provide a size of an object, what does the radar provide today?" That there is a size is Chris's wish. How it works is **(Proposed)**.
+
+**Today there is none.** Read in the code, not run: the screen shows where a thing is, a color for its kind (ship, cargo, missile, station), and its name under the mouse. All marks are equally large. The AI gets no size either, but it gets the exact type
+of every ship, which is more than a radar could know. r3.2 adds a size for mined rocks (B-217).
+
+**From r4 on, every contact of the radar has a size:** ships, rocks, cargo and missiles.
+
+1. **Far away it is an estimate from the strength of the echo.** So the material counts as well as the size:
+
+   | Thing | Looks as large as |
+   | --- | --- |
+   | A ship, a box, a missile, a rock of metal ore or metal alloys | It is |
+   | A rock of plain stone, of carbon ore or with precious metals | Half its size |
+   | A ship with a coating (sec. 6.2) | A quarter of its size. This follows from its range: found from half as far means a sixteenth of the echo |
+
+2. **Nearer than 10 km the radar also measures the length itself,** as good radars really do. The size is then right within 10% for everything. A strong echo for its length means metal: that is the brighter dot of sec. 11. Farther away, nobody can
+   tell a small metal rock from a large stone.
+3. **A better radar guesses more exactly:**
+
+   | Radar | Error of the size, far away |
+   | --- | --- |
+   | **Radar**, today's | 50% either way |
+   | **Fast radar** | 35% |
+   | **Long radar** | 25% |
+   | **Combat and survey radar** | 20% |
+   | **With a track filter** | Half of that |
+
+4. **The error stays the same for one contact,** as long as it is on the screen. A number that jumps with each look would be hard to read, and an average over many looks would make a cheap radar exact.
+
+**On the screen** it is a word and a number in the label: `small ship, about 15 m, 42 km`. The square does not change, because a smaller square already means a transponder.
+
+| Word | Length | Ships, for example |
+| --- | --- | --- |
+| **Small** | Up to 20 m | Kanara 8 m, Pumpkinseed 16 m, Coronatrix 18 m |
+| **Medium** | 20 to 40 m | Sinonatrix 22 m, Wave 23 m, Natrix 38 m |
+| **Large** | More than 40 m | Bluenose 43 m, Lodos 59 m, Malabar 67 m |
+
+The lengths are read from the collision models of the ships. With an error of 50%, a medium ship can be called small or large. So "large" is a reason to look closer, not a fact.
+
+**What other sensors say about the size:**
+
+| Known by | Size |
+| --- | --- |
+| **A transponder** | It names the kind of ship, and so the size. It is only what the ship says |
+| **A target scanner, or nearer than 10 km** | The real one |
+| **Infrared or the warning receiver alone, or a ping** (r5) | None |
+| **An array** (r4.1) | As from the best radar that sees the thing |
+
+- **What this adds to the game:** a raider with a coating looks like a harmless small ship until it is near. And a mask changes what the target scanner says, but not the echo: a "strong" ship that looks 8 m long is worth a doubt.
+- **The AI reads the same,** and no more: `size_m`, `size_error_percent` and the word. Programs get the size in `tracks`. **The exact type of a silent ship has to go** from `pioneer_radar`, and from the estimate of a fight, until the ship is identified
+  (sec. 6.4). Before that, the estimate has to use what ships of that size usually carry.
+- **Pirates guess our size too,** by the same rules (B-042). A pirate may leave a large ship alone, or look for one.
+
+**Done when:** each contact of the radar has a size on the screen, the AI reads the same number, the same ship has a smaller error with a combat radar than with today's, and a rock of metal looks larger than a stone of the same size at 15 km.
 
 ## 6. Being seen, and hiding
 
@@ -267,7 +325,7 @@ What the screen, the AI and the programs know about a ship grows in steps (the p
 | Level | You know | Comes from |
 | --- | --- | --- |
 | **1. Something is there** | A direction, perhaps a rough distance. It may be a ship or a thing that floats | Ping, warning receiver, infrared alone |
-| **2. Known** | Place, speed and size: small, medium or large | Radar, infrared together with a radar, an array of two or more |
+| **2. Known** | Place, speed and an estimated size (sec. 5.4) | Radar, infrared together with a radar, an array of two or more |
 | **3. Identified** | The kind of ship, its name, and its state | A target scanner, or nearer than 10 km. A transponder says name and kind too, but that is only what the ship says |
 
 A mask makes level 3 false. A cloak keeps you from level 1.
@@ -497,8 +555,8 @@ The rest of this section is **(Proposed)**.
 
 | You have | On the radar screen | Its label |
 | --- | --- | --- |
-| **Radar only** | A dot. Metal ore and metal alloys are a bit brighter, everything else is plain | `rock, 3.2 km` or `rock, bright echo, 3.2 km` |
-| **A mineral scanner, and the rock is in range** | The color of its kind, as in r3.2 | `metal ore, 1.4 km` |
+| **Radar only** | A dot. Metal ore and metal alloys are a bit brighter, everything else is plain | `rock, about 2 m, 3.2 km` or `rock, about 2 m, bright echo, 3.2 km` |
+| **A mineral scanner, and the rock is in range** | The color of its kind, as in r3.2 | `metal ore, about 2 m, 1.4 km` |
 | **Your eyes, nearer than 200 m** | The color too, from then on | `metal ore, 150 m` |
 
 - **Precious metals look plain,** because they are thin veins of gold in quartz: nearly all of the rock is stone. So the best find hides among the rubbish, and the scanner is worth its money. The other choice is that they are bright as well. Then
@@ -569,6 +627,7 @@ r3.2 to r4: a message in the game should explain it once.
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | New for r4: the radar shows the size of a thing, sec. 5.4 (Chris's wish; how it works is a proposal). |
 | 2026-12-30 | New for r4: the mineral scanner, sec. 11 (Chris agreed). The three parts, the numbers and the mining without a scanner are a proposal. |
 | 2026-12-29 | Chris moved debris and lost cargo to r5 too, together with the ping scanner. |
 | 2026-12-29 | Chris moved the ping scanner, cloaking and the fines for dumping to r5. Debris and lost cargo stay in r4. |

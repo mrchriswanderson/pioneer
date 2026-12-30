@@ -20,6 +20,13 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-30 -- The radar shows the size of a thing, for r4
+
+**Work item:** B-226
+**Status:** `COMMITTED`, documents only
+
+- [2026-12-29-sensor-parts.md](2026-12-29-sensor-parts.md) sec. 5.4: every contact gets a size, estimated from its echo, and the AI reads the same.
+
 ## 2026-12-30 -- A mineral scanner for r4
 
 **Work item:** B-225
