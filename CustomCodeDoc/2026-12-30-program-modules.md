@@ -21,7 +21,7 @@ metadata:
 | **What is new for a program?** | Three words: `run`, `done` and `switch` (sec. 2) |
 | **Does it fit into the first computer?** | One module at a time does. Filling the hold by itself needs 6 KB, the whole trip 9 to 10 KB, and the first computer has 4 (sec. 3) |
 | **What does the player see?** | A panel with the modules, what runs now, and why (sec. 4) |
-| **What waits for Chris?** | Three questions (sec. 7) |
+| **What waits for Chris?** | Nothing here: the three questions are answered (sec. 7). The database has three of its own ([design](2026-12-29-ship-computer-and-sensors.md) sec. 5.6) |
 
 ## 1. How it is today
 
@@ -94,15 +94,15 @@ another one, and could not.
 - **The storage is the fifth socket** that the design already has for the database (sec. 5.6 there). It now needs room for programs too. First guess for a Mark 1: 16 KB, for some programs like this one and some records.
 - **Programs still come in through the port,** once, 1 s for each KB. This one has 3 KB of text. After that there is no loading by hand, and that is the wish of Chris.
 
-**The database (B-202) stands beside the programs,** in the same storage. All modules read it with `records`, as designed. It is larger than `shared`, and outlives the program:
+**The database (B-202) stands beside the programs,** in the same storage. All modules read and write it with `db.get`, `db.find` and `db.put` (sec. 5.6 of the design). It is larger than `shared`, and outlives the program:
 
 | | Belongs to | Example |
 | --- | --- | --- |
 | **`memory`** | One module, while it runs | "The third step" |
 | **`shared`** | One program | "This round only the best goods" |
-| **`records`** | The ship, for all programs and the AI | "At Amalthea 60 t of ore float around", "This ship attacked us before" |
+| **`db`** | The ship, for all programs and the AI | "At Amalthea 60 t of ore float around", "This ship attacked us before" |
 
-For mining the records need places, and not only ships. The ore that waits at a moon (B-280) is the first one of that kind.
+Ships are only one type of record. For mining the types `place` and `price` matter: the ore that waits at a moon (B-280), and the station that pays most.
 
 ## 4. The Computer panel
 
@@ -280,24 +280,26 @@ end
 | Release | What |
 | --- | --- |
 | **r4, first** | Modules with `run`, `done` and `switch`, the storage, the panel, `pioneer_computer` for modules, and mining with `fill` and its parts |
-| **r4, then** | `approach`, `leave`, `sell` and `trip`, when questions 1 and 3 are answered |
-| **r4.1** | The database (B-202), with places too |
+| **r4, then** | The database (B-202), and `approach`, `leave`, `sell` and `trip`, so the whole mining trip (Chris) |
 | **Later** | One module used by several programs, and modules that the player buys, finds or trades |
 
 **How big it is:** the modules in the closed room are small, because the trial already works. The panel is medium. Orders outside combat practice, with everything they have to be checked for, are the largest part, and the design needs them anyway (step 2 in its sec. 9).
 
 **Done when:** a program with modules fills a hold in the game, the player starts `clean` alone with one click, a saved game goes on in the same module, and an AI that knows only the manual writes a module that works.
 
-## 7. To decide
+## 7. What Chris decided
+
+All on 2026-12-30:
 
 | # | Question | Options | Recommended | Decision |
 | --- | --- | --- | --- | --- |
-| 1 | **What may a program do with money?** Today: nothing | A. Sell what it mined, and buy fuel up to a sum that the player agrees to before the flight. B. Only sell. C. Nothing: it docks, and the player or the AI sells | A. With B and C a trip of several rounds ends when the fuel is low | |
-| 2 | **When does the database come?** | A. In r4.1, as planned. In r4 a program keeps its notes in `shared`. B. In r4 | A. Mining and fighting work without it, and r4 is large | |
-| 3 | **Is the whole mining trip in r4?** | A. Yes, after the part that fills the hold. B. Only filling the hold, and the trip in r4.1 | A. It is what makes the modules worth it | |
+| 1 | **What may a program do with money?** Today: nothing | A. Sell what it mined, and buy fuel up to a sum that the player agrees to before the flight. B. Only sell. C. Nothing: it docks, and the player or the AI sells | A. With B and C a trip of several rounds ends when the fuel is low | **A** |
+| 2 | **When does the database come?** | A. In r4.1, as planned. In r4 a program keeps its notes in `shared`. B. In r4 | A. Mining and fighting work without it, and r4 is large | **B**, as a simple store: "something with a type with a key pair" |
+| 3 | **Is the whole mining trip in r4?** | A. Yes, after the part that fills the hold. B. Only filling the hold, and the trip in r4.1 | A. It is what makes the modules worth it | **A** |
 
 ## History
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | Chris answered the three questions: money A, the database in r4, and the whole trip in r4. |
 | 2026-12-30 | First version, after Chris asked for modules, a database and a Computer panel. |
