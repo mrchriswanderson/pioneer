@@ -279,6 +279,9 @@ A small release right after r3 (Chris, 2026-12-29). The parts go into master one
 - [ ] **B-167** **The AI sees everything that the player's radar screen shows** (Chris, 2026-12-29), up to 1,000,000 km instead of 100 km. Built, and its test in a hidden game passes
   ([cs37](change-sets/cs37-ai-sees-radar.md)). Open: Chris tries it with an AI
 
+- [x] **B-182** **The AI buys and sells ships** (Chris, 2026-12-29: "We need to allow the AI Agent to buy ships", "And sell ships"). The player has one ship at a time, so to sell it is to trade it in
+  for another one. Tried in hidden games ([cs45](change-sets/cs45-trade-ships.md)). Open: Chris tries it with an AI
+
 **After the pod works:** ship insurance (B-122) comes in r5 (Chris, 2026-12-29).
 
 ### 4.2 Release r4: the ship computer
@@ -571,6 +574,7 @@ Claude's proposal: the first after r4, the other two with the tracks and station
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | New in r3.1: B-182, the AI buys and sells ships (Chris). |
 | 2026-12-29 | B-174, debris and lost cargo, moves to r5 too, together with the ping scanner (Chris). The bug B-177 stays in r4. |
 | 2026-12-29 | Moved to r5 (Chris): ship insurance (B-122), fines for dumping (B-176), the ping scanner (B-169), ghost ships (B-099) and cloaking (B-170). Debris and lost cargo (B-174) stay in r4. B-178: Steam's waiting times. |
 | 2026-12-29 | B-171 also gets a button on the bar that one sees while flying (Chris). |

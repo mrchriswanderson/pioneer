@@ -23,6 +23,17 @@ end
 local ship = json(read 'data/ships/coronatrix.json')
 local stub = {}
 stub.ShipDef = { coronatrix = { id = 'coronatrix', tag = 'SHIP', equipCapacity = 60, raw = ship, cargo = 16, basePrice = 50349, fuelTankMass = 20, atmosphericPressureLimit = 1.2 } }
+-- For the trade of a whole ship (cs45): the real ships
+local function shipDef(id)
+	local raw = json(read('data/ships/' .. id .. '.json'))
+	local thrust = { FORWARD = 2e7, REVERSE = 1e7, UP = 1e7 }
+	stub.ShipDef[id] = { id = id, name = raw.name, tag = 'SHIP', shipClass = raw.ship_class, equipCapacity = raw.capacity, raw = raw, cargo = raw.cargo, basePrice = raw.price, minCrew = raw.min_crew, maxCrew = raw.max_crew,
+		hyperdriveClass = raw.hyperdrive_class or 0, hullMass = raw.hull_mass, fuelTankMass = raw.fuel_tank_mass, atmosphericPressureLimit = raw.atmospheric_pressure_limit, effectiveExhaustVelocity = 1e7, linearThrust = thrust }
+end
+local own, allShips = stub.ShipDef.coronatrix, { 'coronatrix', 'natrix', 'pumpkinseed', 'varada', 'molamola', 'dsminer', 'skipjack', 'malabar', 'xylophis',
+	'ac33', 'bluenose', 'bowfin', 'deneb', 'kanara_civ', 'lodos', 'lunarshuttle', 'molaramsayi', 'nerodia', 'sinonatrix', 'storeria', 'vatakara', 'venturestar', 'wave' }
+for _, id in ipairs(allShips) do shipDef(id) end
+for k, v in pairs(own) do stub.ShipDef.coronatrix[k] = v end
 stub.Serializer = setmetatable({}, { __index = function() return function() end end })
 stub.Commodities = { hydrogen = { name = 'hydrogen' }, military_fuel = { name = 'military_fuel' }, radioactives = { name = 'radioactives' } }
 stub.Economy = { BaseResellPriceModifier = 0.8, TradeFeeSplit = 2 }
@@ -82,7 +93,7 @@ stub['modules.StoryMissions.Bridge'] = { update = function() end, draw = functio
 for _, name in ipairs { 'TollTakers.TollTakers', 'PirateTypes.PirateTypes' } do stub['modules.' .. name] = { demand = function() end } end
 
 local real = { utils = 'data/libs/utils.lua', HullConfig = 'data/libs/HullConfig.lua', EquipSet = 'data/libs/EquipSet.lua', EquipType = 'data/libs/EquipType.lua', Equipment = 'data/libs/Equipment.lua',
-	['.Types'] = 'data/modules/Equipment/Types.lua', ['modules.AIBridge.Parts'] = 'data/modules/AIBridge/Parts.lua' }
+	['.Types'] = 'data/modules/Equipment/Types.lua', ['modules.AIBridge.Parts'] = 'data/modules/AIBridge/Parts.lua', ['modules.AIBridge.Ships'] = 'data/modules/AIBridge/Ships.lua', Passengers = 'data/libs/Passengers.lua' }
 local loaded = {}
 package.core = stub
 function logWarning(text) print('warning: ' .. text) end
@@ -280,6 +291,177 @@ install('hull.atmospheric_shielding_s1', 'hull_1')
 check('shielding is no loss in thin air', select(2, handle(name 'hull.atmospheric_shielding_s1')).ship_loses == nil)
 here.parent.surfacePressure = 2
 has('it is in thick air', select(2, handle(name 'hull.atmospheric_shielding_s1')).ship_loses, 'crush')
+
+-- ---------------------------------------------------------------------------------------------------------------------
+-- cs45: a trade of the whole ship
+
+local old = stub.ShipDef.coronatrix
+for id, def in pairs(stub.ShipDef) do
+	local drive
+	for _, slot in pairs(def.raw.equipment_slots) do if slot.default and slot.default:find '^hyperspace' then drive = true end end
+	check(id .. ': a ship with a drive is sold with it. If not, Ships.lua needs the second pass of the ship market', drive or def.hyperdriveClass == 0)
+end
+
+local sales, crew, skin
+station.GetShipsOnSale = function() return sales end
+station.ReplaceShipOnSale = function(_, was, new) for n, s in ipairs(sales) do if s == was then sales[n] = new; return end end; table.insert(sales, new) end
+P.GetSkin = function() return skin end
+P.SetSkin = function(_, s) skin = s end
+P.SetLabel = function(_, s) P.label = s end
+P.SetFuelPercent = function(_, x) P.fuel = x end
+P.CrewNumber = function() return crew end
+P.model = { pattern = 7, SetPattern = function(self, n) self.pattern = n end }
+P.GetInstalledHyperdrive = function() return set:GetInstalledOfType('hyperdrive')[1] end
+P.SetShipType = function(_, id)
+	P.shipId = id
+	set:OnShipTypeChanged()
+	P.cargo_cap, P.hullPercent = stub.ShipDef[id].cargo, 100
+end
+local oldPrice = old.basePrice
+
+local function market(asks, limit, allowed)
+	P.shipId, P.label, P.hullPercent, P.fuel, crew, skin = 'coronatrix', 'MINE', 100, 50, 1, 'my skin'
+	P.model.pattern = 7
+	begin(asks, limit, allowed)
+	here.parent.gravity = 3.7
+	refreshed, sales = 0, {}
+	stub['pigui.views.station-view'].tabs[1].id = 'shipMarketView'
+	for n, id in ipairs(allShips) do sales[n] = { def = stub.ShipDef[id], skin = 'skin ' .. id, label = 'NEW-' .. id, pattern = n } end
+	order('station', { show = 'ships' })
+	cash = 1000000
+end
+local Ships = require 'modules.AIBridge.Ships'
+local function listed(id, one)
+	for _, s in ipairs(Ships.onSale(station, {}, function(t) return t or {} end).ships) do
+		if s.type == stub.ShipDef[id].name then return one and Ships.onSale(station, { ship = s.ship }, function(t) return t or {} end).ships[1] or s end
+	end
+end
+-- The same sums as in 04-shipMarket.lua
+local function newPrice(id)
+	local sum = stub.ShipDef[id].basePrice
+	for _, slot in pairs(require 'HullConfig'.GetHullConfig(id).slots) do
+		local e = slot.default and Equipment.Get(slot.default):Instance()
+		if e then
+			if e.SpecializeForShip then e:SpecializeForShip(require 'HullConfig'.GetHullConfig(id)) end
+			if slot.count then e:SetCount(slot.count) end
+			sum = sum + e.price
+		end
+	end
+	return sum
+end
+local function oldValue()
+	local sum = oldPrice * 0.65 * P.hullPercent / 100
+	for _, e in pairs(set:GetInstalledEquipment()) do sum = sum + e.price * 0.8 end
+	return math.ceil(sum)
+end
+
+-- What the AI sees
+market('risky', 0)
+text = order('station', { show = 'ships' })
+has('the list has a ship', text, 'Natrix')
+has('and what ours brings', text, 'trade_in')
+local natrix = listed('natrix', true)
+check('at the right price', natrix.price == math.floor(newPrice 'natrix' + 0.5), natrix.price)
+check('and the right cost', natrix.cost_after_trade_in == math.floor(newPrice 'natrix' - oldValue() + 0.5), natrix.cost_after_trade_in)
+check('and its hold', natrix.cargo_t == 124)
+has('it says that a crew is missing', natrix.before_you_buy, 'hires 1')
+has('and the autopilot', natrix.before_you_buy, 'no autopilot')
+has('and the weapon', natrix.before_you_buy, 'without: weapon')
+check('it has the parts it comes with', #natrix.comes_with >= 2)
+check('a name narrows the list', #Ships.onSale(station, { name = 'pumpk' }, function(t) return t or {} end).ships == 1)
+
+-- No, and Yes
+market('none', 5000000)
+text = deal { action = 'trade_ship', ship = listed('molamola').ship }
+has('a trade is always asked', text, 'asked_the_player')
+has('with the name of our ship', text, 'MINE')
+has('and what is missing', text, 'CAREFUL')
+press 'No'
+check('after No nothing has changed', P.shipId == 'coronatrix' and P.label == 'MINE' and cash == 1000000 and installed(LASER1) and #sales == #allShips)
+local cost = newPrice 'molamola' - oldValue()
+P.usedCargo = 10
+deal { action = 'trade_ship', ship = listed('molamola').ship }
+press 'Yes, do it'
+check('after Yes it is the new ship', P.shipId == 'molamola' and P.label == 'NEW-molamola' and skin == 'skin molamola' and P.model.pattern == 5, P.shipId)
+check('at the difference', math.abs(1000000 - cash - cost) < 0.01, cash)
+check('the old parts are gone', not installed(LASER1) and not installed 'misc.autopilot')
+check('the new ones are in it', installed 'thruster.default_s2' and installed(DRIVE2))
+check('the tank is full, and the cargo is still there', P.fuel == 100 and P.usedCargo == 10)
+local mine
+for _, s in ipairs(sales) do if s.label == 'MINE' then mine = s end end
+check('our old ship is on sale now', mine and mine.def.id == 'coronatrix' and mine.skin == 'my skin' and mine.pattern == 7 and #sales == #allShips)
+check('and the screen of the market is read anew', refreshed == 1, refreshed)
+
+-- A cheaper ship brings money. Damage makes ours cheaper
+market('full', 0)
+cost = newPrice 'varada' - oldValue()
+check('the test has a cheaper ship', cost < 0)
+local ship1 = listed('varada').ship
+ok, why = deal { action = 'trade_ship', ship = ship1 }
+check('in full autonomy it is refused once', not ok and P.shipId == 'coronatrix'); has('with the reasons', why, 'sure: true')
+check('with sure it goes', deal { action = 'trade_ship', ship = ship1, sure = true } and P.shipId == 'varada')
+check('and brings money', math.abs(cash - 1000000 + cost) < 0.01 and cash > 1000000, cash)
+check('an old handle buys nothing', not deal { action = 'trade_ship', ship = ship1, sure = true } and P.shipId == 'varada')
+market('risky', 0)
+local whole = listed('varada').cost_after_trade_in
+P.hullPercent = 50
+check('a damaged hull brings less', math.abs(listed('varada').cost_after_trade_in - whole - oldPrice * 0.65 / 2) <= 1)
+
+-- What is refused
+local function refused(what, id, part)
+	local before, had = P.shipId, cash
+	local _, no = deal { action = 'trade_ship', ship = listed(id).ship, sure = true }
+	has(what, no, part)
+	check(what .. ', and nothing has changed', P.shipId == before and cash == had and installed(LASER1) ~= nil)
+end
+market('full', 0)
+P.usedCargo = 5
+refused('too much cargo', 'pumpkinseed', '5 t of cargo')
+check('the list says so too', listed('pumpkinseed').cannot_be_bought ~= nil and listed('natrix').cannot_be_bought == nil)
+P.usedCargo, crew = 0, 2
+refused('too much crew', 'varada', 'crew of 1')
+crew, P.cabin_occupied_cap = 1, 1
+refused('passengers', 'natrix', 'passengers')
+P.cabin_occupied_cap, cash = nil, 100
+refused('too little money', 'natrix', 'the player has')
+_, why = deal { action = 'trade_ship' }
+has('a ship is needed', why, "'ship' is needed")
+_, why = deal { action = 'trade_ship', ship = 'sale:9999' }
+has('an unknown ship', why, 'no ship')
+
+-- Between the question and the Yes
+market('none', 0)
+deal { action = 'trade_ship', ship = listed('molamola').ship }
+P.shipId, P.label = 'natrix', 'BOUGHT BY HAND'
+press 'Yes, do it'
+check('the Yes was not for another ship of the player', P.shipId == 'natrix' and cash == 1000000, P.shipId)
+market('none', 0)
+deal { action = 'trade_ship', ship = listed('molamola').ship }
+P.usedCargo = 100
+press 'Yes, do it'
+check('new cargo that has no room stops it', P.shipId == 'coronatrix' and cash == 1000000)
+market('none', 0)
+deal { action = 'trade_ship', ship = listed('molamola').ship }
+table.remove(sales, 5)
+press 'Yes, do it'
+check('a ship that is sold in the meantime stops it', P.shipId == 'coronatrix' and cash == 1000000)
+
+-- The place and the missions
+market('risky', 0)
+check('no danger in thin air', not listed('molamola', true).before_you_buy:find 'DANGER')
+here.parent.surfacePressure = 500
+has('thick air', listed('molamola', true).before_you_buy, 'would crush')
+here.parent.surfacePressure, here.parent.gravity = 0.01, 5000
+has('strong gravity', listed('molamola', true).before_you_buy, 'too weak to rise')
+here.parent.gravity = 3.7
+has('no hyperdrive', listed('varada', true).before_you_buy, 'no hyperdrive')
+mission { type = 'Combat' }
+has('a fight', listed('molamola', true).before_you_buy, 'JOB needs a weapon')
+missions[1] = nil; mission { type = 'CargoRun', pickup = true, amount = 20 }
+has('a cargo to pick up', listed('varada', true).before_you_buy, 'more cargo space')
+check('and a ship with room for it', not listed('natrix', true).before_you_buy:find 'more cargo space')
+missions[1] = nil; mission { type = 'Taxi' }
+check('other missions need nothing', not listed('natrix', true).before_you_buy:find 'JOB')
 
 print(string.format('%s  %d of %d checks', failed == 0 and 'PASS' or 'FAIL', tests - failed, tests))
 os.exit(failed == 0 and 0 or 1)

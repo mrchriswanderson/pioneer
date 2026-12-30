@@ -26,6 +26,7 @@ local Scan = require 'modules.AIBridge.Scan'
 local Memory = require 'modules.AIBridge.Memory' -- cs19
 local Mining = require 'modules.AIBridge.Mining' -- cs32
 local Parts = require 'modules.AIBridge.Parts' -- cs40
+local Ships = require 'modules.AIBridge.Ships' -- cs45
 local Sensors = require 'modules.AIBridge.Sensors' -- cs37
 local LogBook = require 'modules.LogBook.LogBook' -- cs19
 local Stars = require 'modules.AIBridge.Stars' -- cs10
@@ -776,6 +777,7 @@ local deals = {
 }
 
 for name, deal in pairs(Parts.deals) do deals[name] = deal end -- cs40
+deals.trade_ship = Ships.trade -- cs45
 
 -- One question for everything the ship needs. What is left out for want of money is said in the question.
 local CARE = { 'refuel', 'pay_fine', 'repair', 'refuel_hyperdrive', 'service_hyperdrive' }
@@ -929,6 +931,7 @@ local function concern(station, a, deal)
 		if a.action == 'sell' and (purse.bought[findGoods(a.name).name] or 0) < a.amount then return "it is the player's cargo" end
 	end
 	if a.action == 'sell_equipment' or a.action == 'swap_equipment' then return "it is a part of the player's ship" end -- cs40
+	if a.action == 'trade_ship' then return "it is the player's ship" end -- cs45
 	if deal.cost > 0.005 and purse.spent + deal.cost > purse.limit then
 		return purse.limit == 0 and 'the player decides about money' or 'it is more than the ' .. money(purse.limit) .. ' for one stop'
 	end
@@ -954,6 +957,7 @@ local function propose(a)
 	end
 	if (a.action == 'buy_equipment' or a.action == 'swap_equipment') and not a.name then error("'name' is needed. Nothing was done.", 0) end
 	if (a.action == 'sell_equipment' or a.action == 'swap_equipment') and not a.part then error("'part' is needed: a handle from pioneer_station 'installed'. Nothing was done.", 0) end -- cs40
+	if a.action == 'trade_ship' and not a.ship then error("'ship' is needed: a handle from pioneer_station 'ships'. Nothing was done.", 0) end -- cs45
 	if a.action == 'accept_mission' and not a.ad then error("'ad' is needed. Nothing was done.", 0) end
 	local deal = make(station, a)
 	if deal.cost > PlayerState.GetMoney() then
@@ -1752,16 +1756,17 @@ local commands = {
 		return out
 	end },
 
-	station = { args = { show = 'string', ad = 'string', name = 'string', part = 'string' }, run = function(a)
+	station = { args = { show = 'string', ad = 'string', name = 'string', part = 'string', ship = 'string' }, run = function(a)
 		if a.show == 'board' then return board(a) end
 		if a.show == 'prices' then return prices(a) end
 		if a.show == 'missions' then return missions() end
 		if a.show == 'equipment' then return Parts.shop(dockedStation(), a, array, hasRadar()) end
 		if a.show == 'installed' then return Parts.installed(array) end -- cs40
-		error("'show' must be board, prices, missions, equipment or installed. Nothing was done.", 0)
+		if a.show == 'ships' then return Ships.onSale(dockedStation(), a, array) end -- cs45
+		error("'show' must be board, prices, missions, equipment, installed or ships. Nothing was done.", 0)
 	end },
 
-	deal = { args = { action = 'string', ad = 'string', name = 'string', amount = 'number', part = 'string', sure = 'boolean' }, run = propose },
+	deal = { args = { action = 'string', ad = 'string', name = 'string', amount = 'number', part = 'string', ship = 'string', sure = 'boolean' }, run = propose },
 
 	check = { args = { target = 'string' }, run = check },
 
