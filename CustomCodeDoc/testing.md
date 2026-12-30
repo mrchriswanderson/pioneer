@@ -18,8 +18,10 @@ run does not say that the game looks right.
 CustomCodeBuildScripts/test-mac.sh
 ```
 
-Expected at the end: `Total: 0 FAIL, 15 PASS`. The tests take about two minutes; the first build takes a few minutes. For one test,
+Expected at the end: `Total: 0 FAIL, 15 PASS`. The tests run one after the other, which takes some 20 minutes. The first build takes a few minutes more. For one test,
 name it: `CustomCodeBuildScripts/test-mac.sh --no-build renderer`.
+
+**`--together` runs all tests at the same time.** That opens some ten games at once. Use it only on a Mac that nobody is using: it slows everything down, and tests can fail only because they ran out of time.
 
 | Test | Checks | Limit |
 | --- | --- | --- |
@@ -52,7 +54,7 @@ name it: `CustomCodeBuildScripts/test-mac.sh --no-build renderer`.
   2. end with status 0 only when it passed;
   3. use `$ROOT` for the repository, and `$HOME`, an empty folder of its own, for files;
   4. start the game with `HiddenWindow=1`, as `tests/game.sh` does;
-  5. not need another test: all of them run at the same time.
+  5. not need another test: with `--together` all of them run at the same time.
 
 ## 3. When a test fails
 
@@ -71,6 +73,7 @@ Tried on 2026-12-25 with stand-ins:
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | The tests run one after the other, unless you ask for `--together`. |
 | 2026-12-29 | `gone-ships`. |
 | 2026-12-29 | `distress-call`. |
 | 2026-12-29 | `escape-pod`. |

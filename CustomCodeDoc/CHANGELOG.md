@@ -20,6 +20,12 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-30 -- The tests run one after the other
+
+**Status:** `COMMITTED`
+
+- `test-mac.sh` no longer opens some ten hidden games at once. That slowed down the game that Chris was playing, and tests failed only because of the load. `--together` still does it.
+
 ## 2026-12-30 -- Warp by program, more on the system map, and scan detectors, for r4
 
 **Work item:** B-236 to B-241

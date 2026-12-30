@@ -3,12 +3,12 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/test-mac.sh
-# Version: 1.0.0
-# Changed: 2026-12-25 06:46:35 PM PST
+# Version: 1.1.0
+# Changed: 2026-12-30 09:45:00 AM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
-#   Builds the game on a Mac and runs all our tests, at the same time. A test that does not
-#   finish in its time limit is stopped and fails.
+#   Builds the game on a Mac and runs all our tests, one after the other, so that somebody can
+#   play meanwhile. A test that does not finish in its time limit is stopped and fails.
 #
 #   Each file in CustomCodeBuildScripts/tests/ is one test. To add one, put a script there:
 #   sec. 2 of the document below. A C++ test is a file in src/test/; nothing else is needed.
@@ -20,6 +20,7 @@
 #     CustomCodeBuildScripts/test-mac.sh              # build, then run every test
 #     CustomCodeBuildScripts/test-mac.sh unit game    # build, then run only these
 #     CustomCodeBuildScripts/test-mac.sh --no-build   # run with what is in build/ now
+#     CustomCodeBuildScripts/test-mac.sh --together   # all at the same time: some ten games at once
 #     CustomCodeBuildScripts/test-mac.sh --brief      # show only FAIL
 #     CustomCodeBuildScripts/test-mac.sh --list       # show the tests and their time limits
 #     CustomCodeBuildScripts/test-mac.sh --help
@@ -52,6 +53,7 @@ limit_of() { sed -n 's/^# *Limit: \([0-9][0-9]*\) seconds.*/\1/p' "$TESTS/$1.sh"
 
 BUILD=true
 BRIEF=false
+TOGETHER=false
 LIST=false
 NAMES=()
 while [ $# -gt 0 ]; do
@@ -60,6 +62,7 @@ while [ $# -gt 0 ]; do
     -V|--version) version; exit 0 ;;
     --no-build)   BUILD=false ;;
     --brief)      BRIEF=true ;;
+    --together)   TOGETHER=true ;;
     --list)       LIST=true ;;
     -*)           wrong_usage "unknown option '$1'" ;;
     *)            [ -f "$TESTS/$1.sh" ] || wrong_usage "there is no test '$1'"
@@ -134,7 +137,11 @@ trap clean_up EXIT
 trap 'exit 130' INT TERM
 
 if [ "$BUILD" = true ]; then build; fi
-for name in "${NAMES[@]}"; do run_test "$name" 2>/dev/null & done
+for name in "${NAMES[@]}"; do
+  run_test "$name" 2>/dev/null &
+  # Always in the background, so that Ctrl-C ends the wait and stops the test
+  [ "$TOGETHER" = true ] || wait
+done
 wait
 
 FAILS=0
@@ -157,4 +164,5 @@ echo "Total: $FAILS FAIL, $((${#NAMES[@]} - FAILS)) PASS"
 # Change Log (oldest first; add new entries at the end)
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # 2026-12-25 - 1.0.0: First version (Chris: "we should have a test suite to run").
+# 2026-12-30 - 1.1.0: One test after the other. All at once only with --together: it slowed down the game that Chris played.
 #-------------------------------------------------------------------------------------/
