@@ -35,7 +35,7 @@ local own, allShips = stub.ShipDef.coronatrix, { 'coronatrix', 'natrix', 'pumpki
 for _, id in ipairs(allShips) do shipDef(id) end
 for k, v in pairs(own) do stub.ShipDef.coronatrix[k] = v end
 stub.Serializer = setmetatable({}, { __index = function() return function() end end })
-stub.Commodities = { hydrogen = { name = 'hydrogen' }, military_fuel = { name = 'military_fuel' }, radioactives = { name = 'radioactives' } }
+stub.Commodities = { hydrogen = { name = 'hydrogen' }, military_fuel = { name = 'military_fuel' }, radioactives = { name = 'radioactives' }, metal_alloys = { name = 'metal_alloys' } }
 stub.Economy = { BaseResellPriceModifier = 0.8, TradeFeeSplit = 2 }
 stub.Format = { Money = function(x) return string.format('$%.2f', x) end, Date = function() return 'a day' end }
 local texts = {}
@@ -95,14 +95,14 @@ for _, name in ipairs { 'TollTakers.TollTakers', 'PirateTypes.PirateTypes' } do 
 
 -- The time line of the crew's work (cs73)
 local ticks, heard, dice, crewSave, crewLoad = {}, {}, 0.9, nil, nil
-stub.Timer = setmetatable({ CallEvery = function(_, every, run) if every == 60 then ticks[1] = run end end }, { __index = anything })
+stub.Timer = setmetatable({ CallEvery = function(_, every, run) if every == 60 then ticks[1] = run elseif every == 30 then ticks[2] = run end end }, { __index = anything })
 stub.Comms = setmetatable({ Message = function(text) heard[#heard + 1] = text end }, { __index = anything })
 stub.Engine.rand.Number = function() return dice end
 local register = stub.Serializer.Register
 stub.Serializer = setmetatable({ Register = function(self, name, save, load) if name == 'CrewWork' then crewSave, crewLoad = save, load end return register(self, name, save, load) end }, { __index = function() return function() end end })
 local real = { utils = 'data/libs/utils.lua', HullConfig = 'data/libs/HullConfig.lua', EquipSet = 'data/libs/EquipSet.lua', EquipType = 'data/libs/EquipType.lua', Equipment = 'data/libs/Equipment.lua',
 	['.Types'] = 'data/modules/Equipment/Types.lua', ['modules.AIBridge.Parts'] = 'data/modules/AIBridge/Parts.lua', ['modules.AIBridge.Ships'] = 'data/modules/AIBridge/Ships.lua', Passengers = 'data/libs/Passengers.lua',
-	CargoManager = 'data/libs/CargoManager.lua', SpareParts = 'data/libs/SpareParts.lua', ShipTrade = 'data/libs/ShipTrade.lua', ['modules.AIBridge.Crew'] = 'data/modules/AIBridge/Crew.lua', ['modules.CrewWork.Rules'] = 'data/modules/CrewWork/Rules.lua', ['modules.CrewWork.CrewWork'] = 'data/modules/CrewWork/CrewWork.lua',
+	CargoManager = 'data/libs/CargoManager.lua', SpareParts = 'data/libs/SpareParts.lua', ShipTrade = 'data/libs/ShipTrade.lua', ['modules.AIBridge.Crew'] = 'data/modules/AIBridge/Crew.lua', PartHealth = 'data/libs/PartHealth.lua', ['modules.CrewWork.PartMend'] = 'data/modules/CrewWork/PartMend.lua', ['modules.CrewWork.PartDamage'] = 'data/modules/CrewWork/PartDamage.lua', ['modules.CrewWork.Rules'] = 'data/modules/CrewWork/Rules.lua', ['modules.CrewWork.CrewWork'] = 'data/modules/CrewWork/CrewWork.lua',
 	['modules.CrewWork.HullRepair'] = 'data/modules/CrewWork/HullRepair.lua', ['modules.CrewWork.PartFit'] = 'data/modules/CrewWork/PartFit.lua', ['pigui.libs.keep-parts'] = 'data/pigui/libs/keep-parts.lua' }
 local loaded = {}
 package.core = stub
@@ -1056,6 +1056,98 @@ _, why = crewOrder { action = 'fit_part', part = spareHandle(LASER1) }
 has('the AI hears why not', why, 'on the hull')
 _, why = crewOrder { action = 'fit_part' }
 has('it needs a part', why, "'part' is needed")
+
+-- ---------------------------------------------------------------------------------------------------------------------
+-- cs74: damaged parts and their repair
+
+local PartHealth, PartMend, alloys = require 'PartHealth', require 'modules.CrewWork.PartMend', stub.Commodities.metal_alloys
+require 'modules.CrewWork.PartDamage'
+local function hits(name, ...) events[name][#events[name]](...) end -- only the script of the damage hears of it
+local hull = 100
+P.GetHullPercent = function() return hull end
+local function damaged() return #PartHealth.damaged(P) end
+local function fresh(state, ...)
+	hull = 100
+	flight(state, ...)
+	hits 'onGameEnd'; hits 'onGameStart'
+	heard = {}
+end
+
+-- Hits
+fresh('FLYING', captain)
+start = all()
+hull = 96; hits('onShipHit', P)
+check('a small hit damages no part', damaged() == 0)
+hull = 94; hits('onShipHit', {})
+check('a hit on another ship is not ours', damaged() == 0)
+hits('onShipHit', P)
+check('5% of the hull damage one part', damaged() == 1)
+local hurt = PartHealth.damaged(P)[1].part
+check('it loses 10 to 30%', near(PartHealth.of(hurt), 1 - 0.1 - 0.2 * 0.9), PartHealth.of(hurt))
+check('and is worth less', near(hurt.price, hurt:GetPrototype().price * PartHealth.of(hurt)))
+check('nothing else has changed: it still works', all() == start)
+has('the game says so', lastWords(), 'is damaged')
+hull = 100; ticks[2](); hull = 97; ticks[2]()
+check('a repaired hull does not count as damage', damaged() == 1 and near(PartHealth.of(hurt), 0.72))
+for _ = 1, 40 do hull = 100; ticks[2](); hull = 20; hits('onShipCollided', P) end
+for _, d in ipairs(PartHealth.damaged(P)) do
+	local cap = d.part.capabilities or {}
+	check('never below 10%, and no drive, thruster or room: ' .. d.part:GetName(), PartHealth.of(d.part) >= 0.1 and not cap.hyperclass and not SpareParts.never(d.part), PartHealth.of(d.part))
+end
+P.shipId = 'molamola'; hull = 10; local count = damaged(); local worst = PartHealth.of(hurt); ticks[2]()
+check('another ship with a weak hull is no hit', damaged() == count and PartHealth.of(hurt) == worst)
+P.shipId = 'coronatrix'
+
+-- The yard
+fresh('DOCKED', captain)
+cash = 100000
+local laser = installed(LASER1)
+PartHealth.set(laser, 0.4)
+local full = laser:GetPrototype().price
+text = order('station', { show = 'installed' })
+has('the AI sees it', text, 'condition_percent'); has('and what the yard asks', text, 'yard_repairs_for')
+P.dock.techLevel = 1
+_, why = deal { action = 'repair_part', part = handle(laser:GetName()) }
+check('a yard with a low level cannot', PartHealth.level(laser) == 1 or type(why) == 'string' and why:find('tech level', 1, true), why)
+P.dock.techLevel = 11
+check('the yard repairs it', deal { action = 'repair_part', part = handle(laser:GetName()) })
+check('for what is missing', PartHealth.of(laser) == 1 and near(cash, 100000 - full * 0.6) and near(laser.price, full), cash)
+_, why = deal { action = 'repair_part', part = handle(laser:GetName()) }
+has('a good part is not repaired', why, 'not damaged')
+
+-- The crew
+fresh('FLYING', captain)
+add 'sensor.radar'
+radar = spare 'sensor.radar'
+PartHealth.set(radar, 0.5)
+local function noMend(p, who) local plan, reason = PartMend.plan(p, who); return plan and 'possible' or reason end
+has('it takes metal alloys', noMend(radar), '1 t of metal alloys')
+hold():AddCommodity(alloys, 2)
+job = PartMend.plan(radar)
+check('the captain can repair a radar in flight', job and near(job.hours, 2 + 4 * radar.mass * 0.5), job and job.hours)
+CrewWork.start(job); pass(job.hours - 0.1)
+check('nothing changes before it is done', PartHealth.of(radar) == 0.5 and hold():CountCommodity(alloys) == 2)
+data = crewSave()
+for _, j in ipairs(data.jobs) do for k, v in pairs(j.data) do check('the job saves no part: ' .. k, type(v) == 'string' or type(v) == 'number', type(v)) end end
+pass(0.2)
+check('then it is at 75%, for 1 t of alloys', PartHealth.of(radar) == 0.75 and hold():CountCommodity(alloys) == 1)
+has('better than that takes a yard', noMend(radar), 'only a yard')
+PartHealth.set(radar, 0.5); radar.tech_level = 4 -- repairing takes 3
+dice = 0.1; job = PartMend.plan(radar); CrewWork.start(job)
+check('one level short may fail', job.may_fail)
+pass(job.hours + 0.1)
+check('bad luck costs the alloys only', PartHealth.of(radar) == 0.5 and hold():CountCommodity(alloys) == 0)
+hold():AddCommodity(alloys, 2); dice = 0.9
+laser = installed(LASER1); PartHealth.set(laser, 0.5)
+check('a laser on the hull waits for a landing', noMend(laser) == lsp.OUTSIDE_IN_FLIGHT, noMend(laser))
+P.GetFlightState = function() return 'LANDED' end
+has('a new captain is not good enough for a laser with a high level', (function() laser.tech_level = 9; local r = noMend(laser); laser.tech_level = nil; return r end)(), 'level')
+crewOrder { action = 'repair_part', part = spareHandle 'sensor.radar' }
+check('the captain is asked in full autonomy', #CrewWork.jobs() == 0)
+press 'Yes, do it'
+check('and the work starts after Yes', #CrewWork.jobs() == 1)
+hold():RemovePart(radar); pass(20)
+has('a part that is gone stops the work', CrewWork.waits(CrewWork.jobs()[1]) or 'no wait', 'not on board')
 
 print(string.format('%s  %d of %d checks', failed == 0 and 'PASS' or 'FAIL', tests - failed, tests))
 os.exit(failed == 0 and 0 or 1)

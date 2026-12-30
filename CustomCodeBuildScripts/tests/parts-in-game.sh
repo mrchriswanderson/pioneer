@@ -3,17 +3,18 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/tests/parts-in-game.sh
-# Version: 1.0.0
+# Version: 1.1.0
 # Changed: 2026-12-30 03:15:00 PM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
-#   FORK: cs64 to cs67 -- CustomCodeDoc/2026-12-30-spare-parts.md
+#   FORK: cs64 to cs67, cs74 -- CustomCodeDoc/2026-12-30-spare-parts.md
 #   Ship parts in the real game, in a hidden window, docked at Cydonia:
 #     trade   saves the game, puts a laser into the hold and swaps it into the ship on the equipment
 #             page, keeps parts in the ship market, buys a Mola Mola, and saves again
 #             The captain starts to fit a radar from the hold
 #     load    opens that save: the same parts, in the ship and in the hold, and the same mass. The
 #             captain goes on, and some hours later the radar is in its place
+#     flight  a good engineer fits a hyperdrive in orbit, the hull is hit, and parts are damaged
 #     before  opens the first save, which has no list of spare parts, as saves from before cs65
 #   The rules have their own test without a game: ship-parts.sh.
 #
@@ -77,6 +78,7 @@ local Game = require 'Game'
 local Lang = require 'Lang'
 local ModelSkin = require 'SceneGraph.ModelSkin'
 local PartFit = require 'modules.CrewWork.PartFit'
+local PartHealth = require 'PartHealth'
 local PlayerState = require 'PlayerState'
 local ShipDef = require 'ShipDef'
 local Timer = require 'Timer'
@@ -92,6 +94,7 @@ local function check(what, ok) say('%s: %s', ok and 'ok' or 'FAIL', what) end
 local function set() return Game.player:GetComponent 'EquipSet' end
 local function hold() return Game.player:GetComponent 'CargoManager' end
 local function find(parts, id) for _, p in pairs(parts) do if p:GetPrototype() == Equipment.Get(id) then return p end end end
+local function near(a, b) return math.abs(a - b) < 0.01 end
 local function installed(id) return find(set():GetInstalledEquipment(), id) end
 local function spare(id) return find(hold():GetParts(), id) end
 
@@ -173,7 +176,7 @@ if WHAT == 'trade' then
 		function() press = lsp.KEEP_ALL end,
 		'kept',
 		function() press = l.BUY_SHIP end,
-		function() press = l.OK end, -- the shop says thanks, and that box takes all keys
+		function() press = 'OK' end, -- the shop says thanks, and that box takes all keys
 		'bought',
 		function()
 			check('it is the new ship', Game.player.shipId == 'molamola')
@@ -181,6 +184,13 @@ if WHAT == 'trade' then
 			check('and works', (Game.player.autopilot_cap or 0) > 0)
 			hold():AddPart(Equipment.Get 'sensor.radar':Instance())
 			hold():AddPart(cannon)
+			hold():AddCommodity(require 'Commodities'.metal_alloys, 3)
+			PartHealth.set(installed 'misc.autopilot', 0.5)
+			PartHealth.set(cannon, 0.4)
+			StationView:SwitchTo('shipRepairs')
+		end,
+		'yard',
+		function()
 			local plan, why = PartFit.plan(spare 'sensor.radar')
 			check('the captain starts to fit the radar: ' .. tostring(why), plan and CrewWork.start(plan))
 			say('state %s', state())
@@ -199,15 +209,52 @@ elseif WHAT == 'load' then
 			check('the spares are there', spare(LASER) and spare 'sensor.radar')
 			check('the work goes on', #CrewWork.jobs() == 1 and not CrewWork.waits(CrewWork.jobs()[1]))
 			radar = spare 'sensor.radar'
+			check('the damage is as before', near(PartHealth.of(installed 'misc.autopilot'), 0.5) and near(PartHealth.of(spare(LASER)), 0.4))
 			Game.SetTimeAcceleration('1000x')
 			return 12 * 3600
 		end,
 		function()
 			Game.SetTimeAcceleration('1x')
 			check('the radar is in its place, and works', installed 'sensor.radar' == radar and not spare 'sensor.radar' and #CrewWork.jobs() == 0 and (Game.player.radar_cap or 0) > 0)
+			local pilot, cash = installed 'misc.autopilot', PlayerState.GetMoney()
+			check('the yard repairs the autopilot', PartHealth.yardRepair(Game.player:GetDockedWith(), pilot) and PartHealth.of(pilot) == 1 and near(PlayerState.GetMoney(), cash - pilot.price / 2))
 			check('the ship starts', Game.player:Undock())
 		end,
 		function() check('and flies', Game.player.flightState ~= 'DOCKED') end,
+	}
+elseif WHAT == 'flight' then
+	local drive
+	steps = {
+		function()
+			check('the ship is in space', Game.player:GetFlightState() == 'FLYING')
+			hold():AddPart(Equipment.Get 'hyperspace.hyperdrive_1':Instance())
+			drive = spare 'hyperspace.hyperdrive_1'
+			local plan, why = PartFit.plan(drive)
+			check('a new captain cannot fit a hyperdrive: ' .. tostring(why), not plan)
+			for c in Game.player:EachCrewMember() do c.engineering = 35 end
+			plan, why = PartFit.plan(drive)
+			check('a good engineer can: ' .. tostring(why), plan and CrewWork.start(plan))
+			Game.SetTimeAcceleration('1000x')
+			return 10 * 3600
+		end,
+		function()
+			Game.SetTimeAcceleration('1x')
+			check('the hyperdrive is in its place', set():GetInstalledOfType('hyperdrive')[1] == drive and #hold():GetParts() == 0)
+			for _, id in ipairs { 'misc.autopilot', 'sensor.radar' } do
+				local part = Equipment.Get(id):Instance()
+				for _, slot in pairs(set().slotCache) do if not set():GetItemInSlot(slot) and require 'EquipSet'.CompatibleWithSlot(part, slot) then set():Install(part, slot) break end end
+			end
+			Game.player:SetHullPercent(70)
+			return 40
+		end,
+		function()
+			local hurt = PartHealth.damaged(Game.player)
+			check('the hits have damaged parts, and no hyperdrive', #hurt > 0 and PartHealth.of(drive) == 1)
+			hold():AddCommodity(require 'Commodities'.metal_alloys, 3)
+			Game.SetView('InfoView')
+			require 'pigui.views.info-view':SwitchTo('crew')
+		end,
+		'flight',
 	}
 else
 	steps = {
@@ -249,7 +296,9 @@ end })
 -- The main menu, for the parts that open a save
 local loading
 ui.registerModule('mainMenu', { id = 'parts-test', draw = function()
-	if WHAT ~= 'trade' and not loading then loading = true; Game.LoadGame(WHAT == 'load' and 'parts' or 'before') end
+	if WHAT == 'trade' or loading then return end
+	loading = true
+	if WHAT == 'flight' then Game.StartGame(require 'SystemPath'.New(0, 0, 0, 0, 1), 0, 'coronatrix') else Game.LoadGame(WHAT == 'load' and 'parts' or 'before') end
 end })
 LUA
 
@@ -305,6 +354,7 @@ play trade -sa=0,0,0,0,18
 play load -game
 [ "$(sed -n 's/^.*PARTSTEST state //p' "$HOME/trade.txt")" = "$(sed -n 's/^.*PARTSTEST state //p' "$HOME/load.txt")" ] || {
   grep 'PARTSTEST state' "$HOME/trade.txt" "$HOME/load.txt"; fail "the save has other parts than the ship had"; }
+play flight -game
 play before -game
 
 echo "Parts go into the hold, into the ship and along to a new one, and a save keeps them."
@@ -312,5 +362,6 @@ echo "Parts go into the hold, into the ship and along to a new one, and a save k
 #=====================================================================================\
 # Change Log (oldest first; add new entries at the end)
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
-# 2026-12-30 - 1.0.0: First version, for cs64 to cs66.
+# 2026-12-30 - 1.0.0: First version, for cs64 to cs67.
+# 2026-12-30 - 1.1.0: Damaged parts and work in flight, for cs74.
 #-------------------------------------------------------------------------------------/

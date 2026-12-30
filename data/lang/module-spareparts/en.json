@@ -23,6 +23,14 @@
     "description": "A warning after a job on the crew page",
     "message": "they may damage it"
   },
+  "CREW_MEND": {
+    "description": "A button on the crew page",
+    "message": "Repair {name}, {percent}%, with {tons} t of metal alloys: {hours} h, {names}"
+  },
+  "CREW_MEND_CANNOT": {
+    "description": "A line on the crew page",
+    "message": "{name}, {percent}%, cannot be repaired here: {why}"
+  },
   "FIT": {
     "description": "Button. {name} is a ship part that lies in the cargo hold",
     "message": "Fit {name} from the hold"
@@ -91,6 +99,38 @@
     "description": "Why a yard cannot fit a part. {level} and {yard} are tech levels",
     "message": "this yard has tech level {yard}, and fitting it needs {level}"
   },
+  "MEND_ALLOYS": {
+    "description": "Why a part cannot be repaired",
+    "message": "it takes {tons} t of metal alloys from the hold"
+  },
+  "MEND_DONE": {
+    "description": "A message",
+    "message": "{name} is repaired to {percent}%."
+  },
+  "MEND_FAILED": {
+    "description": "A message. {tons} is the weight of metal alloys",
+    "message": "The repair of {name} did not work. {tons} t of metal alloys are used up."
+  },
+  "MEND_FINE": {
+    "description": "Why a part cannot be repaired",
+    "message": "it is not damaged"
+  },
+  "MEND_GONE": {
+    "description": "Why a repair waits",
+    "message": "the part is not on board any more, or it is repaired"
+  },
+  "MEND_JOB": {
+    "description": "A job of the crew. {name} is a ship part",
+    "message": "Repair {name}"
+  },
+  "MEND_NOT_DONE": {
+    "description": "A message. {why} is a reason",
+    "message": "{name} could not be repaired: {why}. Nothing has changed."
+  },
+  "MEND_YARD": {
+    "description": "Why the crew cannot repair a part. {percent} is the best that they can reach",
+    "message": "only a yard makes it better than {percent}%"
+  },
   "NOT_IN_HOLD": {
     "description": "Why the crew cannot fit a part",
     "message": "it is not in the hold"
@@ -143,6 +183,10 @@
     "description": "Why the crew cannot fit a part in flight",
     "message": "its place is outside, on the hull: land first"
   },
+  "PART_DAMAGED": {
+    "description": "A message after a hit. {name} is a ship part, {percent} its condition",
+    "message": "{name} is damaged: {percent}% left."
+  },
   "PLACE_TAKEN": {
     "description": "Why a part does not fit in the new ship",
     "message": "its place has a part that is as good"
@@ -166,6 +210,18 @@
   "YARD_MAKES_IT": {
     "description": "Why the crew cannot fit a cargo scoop",
     "message": "it was made for another ship, and only a yard can change that"
+  },
+  "YARD_MEND": {
+    "description": "A button on the repair page of a station. {price} is money",
+    "message": "Repair {name}, {percent}%, for {price}"
+  },
+  "YARD_MEND_HEADING": {
+    "description": "A heading on the repair page of a station",
+    "message": "Damaged parts"
+  },
+  "YARD_MEND_LEVEL": {
+    "description": "A line on the repair page of a station. {level} is a tech level",
+    "message": "{name}, {percent}%: this takes a yard of tech level {level}"
   },
   "YARD_ONLY": {
     "description": "Why the crew cannot fit a part. {tons} is a weight in tons",

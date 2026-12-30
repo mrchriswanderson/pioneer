@@ -13,6 +13,7 @@ local Game = require 'Game'
 local Hiring = require 'modules.CrewContracts.CrewContracts'
 local HullRepair = require 'modules.CrewWork.HullRepair' -- cs73
 local PartFit = require 'modules.CrewWork.PartFit' -- cs67
+local PartMend = require 'modules.CrewWork.PartMend' -- cs74
 local Parts = require 'modules.AIBridge.Parts' -- cs67
 local PlayerState = require 'PlayerState'
 local ShipDef = require 'ShipDef'
@@ -257,12 +258,30 @@ local function stopWork(a)
 	return { stopped = label, note = 'what is finished stays' }
 end
 
-local actions = { repair_hull = repair, fit_part = fitPart, stop_work = stopWork, list = list, candidates = candidates, test = test, haggle = haggle, hire = hire, dismiss = dismiss }
+-- cs74: people on board repair a damaged part. Again somebody has to say yes
+local function repairPart(a, tools)
+	if not a.part then no "'part' is needed: a damaged part from pioneer_station 'installed'" end
+	local part, who = Parts.findAny(a.part), named(a)
+	if not who and tools.fullAutonomy() and PartMend.plan(part, 'crew') then who = 'crew' end
+	local plan, why = PartMend.plan(part, who)
+	if not plan then no(why) end
+	local text = string.format('Repair %s with %d t of metal alloys: %s, about %.1f hours. Work waits while the engines burn%s', part:GetName(), plan.data.alloys, CrewWork.names(plan.people), plan.hours,
+		plan.may_fail and '. CAREFUL: it is hard for them, and in 1 of 4 tries only the alloys are gone' or '')
+	return tools.ask(text, function()
+		local now, reason = PartMend.plan(part, plan.people)
+		if not now then error(reason, 0) end
+		local job, problem = CrewWork.start(now)
+		if not job then error(problem, 0) end
+		return 'The work has started.'
+	end, false, withCaptain(plan.people))
+end
+
+local actions = { repair_part = repairPart, repair_hull = repair, fit_part = fitPart, stop_work = stopWork, list = list, candidates = candidates, test = test, haggle = haggle, hire = hire, dismiss = dismiss }
 
 -- 'tools' are the functions of AIBridge.lua that this file needs: array, station, ask, mayFly, fullAutonomy
 function Crew.run(a, tools)
 	local action = actions[a.action]
-	if not action then no "'action' must be list, candidates, test, haggle, hire, dismiss, repair_hull, fit_part or stop_work" end
+	if not action then no "'action' must be list, candidates, test, haggle, hire, dismiss, repair_hull, fit_part, repair_part or stop_work" end
 	if tools.practice() and action ~= list then no 'not in a practice game' end
 	return action(a, tools)
 end

@@ -90,7 +90,7 @@ for _, name in ipairs { 'TollTakers.TollTakers', 'PirateTypes.PirateTypes' } do 
 local real = { utils = 'data/libs/utils.lua', HullConfig = 'data/libs/HullConfig.lua', EquipSet = 'data/libs/EquipSet.lua', EquipType = 'data/libs/EquipType.lua', Equipment = 'data/libs/Equipment.lua',
 	['.Types'] = 'data/modules/Equipment/Types.lua', Passengers = 'data/libs/Passengers.lua', Character = 'data/libs/Character.lua', CharacterAge = 'data/libs/CharacterAge.lua', Ship = 'data/libs/Ship.lua',
 	['modules.CrewWork.PartFit'] = 'data/modules/CrewWork/PartFit.lua', SpareParts = 'data/libs/SpareParts.lua', ShipTrade = 'data/libs/ShipTrade.lua',
-	['modules.CrewWork.Rules'] = 'data/modules/CrewWork/Rules.lua', ['modules.CrewWork.CrewWork'] = 'data/modules/CrewWork/CrewWork.lua', ['modules.CrewWork.HullRepair'] = 'data/modules/CrewWork/HullRepair.lua',
+	PartHealth = 'data/libs/PartHealth.lua', ['modules.CrewWork.PartMend'] = 'data/modules/CrewWork/PartMend.lua', ['modules.CrewWork.Rules'] = 'data/modules/CrewWork/Rules.lua', ['modules.CrewWork.CrewWork'] = 'data/modules/CrewWork/CrewWork.lua', ['modules.CrewWork.HullRepair'] = 'data/modules/CrewWork/HullRepair.lua',
 	['modules.CrewContracts.CrewContracts'] = 'data/modules/CrewContracts/CrewContracts.lua', ['modules.AIBridge.Crew'] = 'data/modules/AIBridge/Crew.lua' }
 local loaded = {}
 package.core = { Ship = stub.Ship, Game = stub.Game }

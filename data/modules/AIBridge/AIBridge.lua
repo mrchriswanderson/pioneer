@@ -978,7 +978,7 @@ local function propose(a)
 	if (a.action == 'buy_equipment' or a.action == 'swap_equipment') and not a.name then error("'name' is needed. Nothing was done.", 0) end
 	if (a.action == 'sell_equipment' or a.action == 'swap_equipment') and not a.part then error("'part' is needed: a handle from pioneer_station 'installed'. Nothing was done.", 0) end -- cs40
 	if a.action == 'buy_spare' and not a.name then error("'name' is needed. Nothing was done.", 0) end -- cs65
-	if (a.action == 'store_equipment' or a.action == 'sell_spare' or a.action == 'fit_spare') and not a.part then error("'part' is needed: a handle from pioneer_station 'installed'. Nothing was done.", 0) end -- cs65
+	if (a.action == 'store_equipment' or a.action == 'sell_spare' or a.action == 'fit_spare' or a.action == 'repair_part') and not a.part then error("'part' is needed: a handle from pioneer_station 'installed'. Nothing was done.", 0) end -- cs65
 	if a.action == 'trade_ship' and not a.ship then error("'ship' is needed: a handle from pioneer_station 'ships'. Nothing was done.", 0) end -- cs45
 	if a.action == 'accept_mission' and not a.ad then error("'ad' is needed. Nothing was done.", 0) end
 	local deal = make(station, a)

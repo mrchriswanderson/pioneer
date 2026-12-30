@@ -79,6 +79,7 @@ Prices are the basic ones. The station's shop shows the real one.
    that nobody needs any more.
 
 - **To keep a part, put it into the hold** with `store_equipment`, or swap it with `fit_spare` and `instead_of`. Fitting a part from the hold costs 10% of its price.
+- **Hits and crashes damage parts.** They still work, and are worth less. At a station `repair_part` makes one as new. Without a yard, ask the crew with `repair_part` in `pioneer_crew`: up to 75%, with metal alloys.
 - **A station pays 80% of the price.** Selling a part and buying it back costs a fifth of it, so do not try things out.
 - **A larger part needs room,** and it is heavier: the ship flies and jumps less far.
 - **A new hyperdrive has an empty tank.** Fill it before you leave.

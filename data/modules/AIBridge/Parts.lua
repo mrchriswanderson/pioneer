@@ -16,6 +16,8 @@ local Game = require 'Game'
 local Lang = require 'Lang'
 local PlayerState = require 'PlayerState'
 local PartFit = require 'modules.CrewWork.PartFit' -- cs67
+local PartHealth = require 'PartHealth' -- cs74
+local PartMend = require 'modules.CrewWork.PartMend' -- cs74
 local ShipDef = require 'ShipDef'
 local SpareParts = require 'SpareParts' -- cs65
 
@@ -267,6 +269,12 @@ local function refreshScreen()
 	if tab and (tab.id == 'equipmentMarketView' or tab.id == 'shipMarketView') then view:refreshTab(view.currentTab) end
 end
 Parts.refreshScreen = refreshScreen
+-- cs74: a part in the ship or in the hold
+function Parts.findAny(handle)
+	for _, part in ipairs(hold():GetParts()) do if handles[part] == handle then return part end end
+	return find(handle)
+end
+
 Parts.handleOf, Parts.find, Parts.findSpare = handleOf, find, findSpare -- cs64, cs67
 
 local function instance(equip) return equip:isProto() and equip:Instance() or equip end
@@ -370,6 +378,18 @@ Parts.deals = {
 		end }
 	end,
 
+	-- cs74: the yard makes a damaged part as new
+	repair_part = function(station, a)
+		local part = Parts.findAny(a.part)
+		if PartHealth.of(part) == 1 then error(part:GetName() .. ' is not damaged. Nothing was done.', 0) end
+		local cost = PartHealth.yardCost(station, part)
+		if not cost then error(string.format('%s takes a yard of tech level %d, and this one has %s. Nothing was done.', part:GetName(), PartHealth.level(part), tostring(station.techLevel)), 0) end
+		return { cost = cost, text = string.format('The yard repairs %s, which is at %d%%', part:GetName(), PartHealth.of(part) * 100), run = function()
+			if not PartHealth.yardRepair(station, part) then error('it could not be repaired', 0) end
+			refreshScreen()
+		end }
+	end,
+
 	sell_spare = function(station, a)
 		local part = findSpare(a.part)
 		local price = sellPrice(station, part)
@@ -387,15 +407,26 @@ local function round(x, n) local m = 10 ^ (n or 0); return math.floor(x * m + 0.
 local function clean(text) return text and tostring(text):gsub('%s+', ' '):match('^ ?(.-) ?$') or nil end
 local function sizeOf(part) return part.slot and part.slot.size or nil end
 
+-- cs74: what to add about a part that is damaged
+local function damage(part, entry)
+	if PartHealth.of(part) == 1 then return entry end
+	local station = Game.player:GetDockedWith()
+	local plan, why = PartMend.plan(part)
+	local cost = station and PartHealth.yardCost(station, part)
+	entry.condition_percent, entry.yard_level_to_repair, entry.yard_repairs_for = math.floor(PartHealth.of(part) * 100), PartHealth.level(part), cost and round(cost) or nil
+	entry.crew_can_repair_in_hours, entry.crew_cannot_repair_because = plan and round(plan.hours, 1) or nil, why
+	return entry
+end
+
 -- The parts in the ship and its empty places. Prices only at a station
 function Parts.installed(array)
 	local station, parts, empty = Game.player:GetDockedWith(), array(), {}
 	for _, p in ipairs(places()) do
 		if p.part then
-			parts[#parts + 1] = {
+			parts[#parts + 1] = damage(p.part, {
 				part = handleOf(p.part), name = p.part:GetName(), place = placeName(p.slot), inside = p.inside and handleOf(p.inside) or nil, size = sizeOf(p.part), mass_t = round(p.part.mass, 2),
 				sells_for = station and round(sellPrice(station, p.part)) or nil, cannot_be_sold = stuck(p.part, p.slot), ship_loses = losses(p.part),
-			}
+			})
 		else
 			local key = placeName(p.slot) .. ', size ' .. p.slot.size
 			empty[key] = (empty[key] or 0) + 1
@@ -405,9 +436,9 @@ function Parts.installed(array)
 	local spares = array() -- cs65
 	for _, part in ipairs(hold():GetParts()) do
 		local plan, why = PartFit.plan(part) -- cs67
-		spares[#spares + 1] = { part = handleOf(part), name = part:GetName(), size = sizeOf(part), mass_t = round(part.mass, 2), hold = round(hold().SpaceOfPart(part), 1), sells_for = station and round(sellPrice(station, part)) or nil,
+		spares[#spares + 1] = damage(part, { part = handleOf(part), name = part:GetName(), size = sizeOf(part), mass_t = round(part.mass, 2), hold = round(hold().SpaceOfPart(part), 1), sells_for = station and round(sellPrice(station, part)) or nil,
 			fits_this_ship = part.slot == nil or set():HasCompatibleSlotForEquipment(part), yard_level_to_fit = SpareParts.fitLevel(part),
-			crew_can_fit_in_hours = plan and round(plan.hours, 1) or nil, crew_cannot_fit_because = why } -- cs66
+			crew_can_fit_in_hours = plan and round(plan.hours, 1) or nil, crew_cannot_fit_because = why }) -- cs66
 	end
 	return { yard_level = station and station.techLevel or nil, station = station and station.label or nil, installed = parts, spares_in_the_hold = spares, hold_of_all_spares = hold():GetPartsSpace(), free_hold = round(hold():GetFreeSpace(), 1), empty_places = empty, free_volume_m3 = round(set():GetFreeVolume(), 1), money = round(PlayerState.GetMoney()),
 		note = (station and '' or 'the ship is not docked, so there are no prices. ') .. "'ship_loses' is what the ship or a mission misses without the part. pioneer_station 'equipment' with a 'part' shows what can take its place, "

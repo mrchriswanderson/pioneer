@@ -66,6 +66,13 @@ metadata:
 - Chris's answers (form Mac-1230-3fd2): hiring by the AI and crew in cabins in r4, tired people work worse in r7 (B-326, [issue 278](https://github.com/mrchriswanderson/pioneer/issues/278)).
 - Two bugs of the original Pioneer, found by reading: B-324, [issue 273](https://github.com/mrchriswanderson/pioneer/issues/273), and B-325, [issue 274](https://github.com/mrchriswanderson/pioneer/issues/274).
 
+## 2026-12-30 -- Damaged parts, and their repair (cs74)
+
+**Work item:** B-312, step 4, [issue 266](https://github.com/mrchriswanderson/pioneer/issues/266)
+**Status:** `COMMITTED`, not tried in the game yet
+
+- Hits and crashes damage parts. They still work, and are worth less. A yard makes them as new, and people on board bring them to 75% with metal alloys.
+
 ## 2026-12-30 -- The crew fits a part without a yard (cs67)
 
 **Work item:** B-312, step 3, [issue 266](https://github.com/mrchriswanderson/pioneer/issues/266)
