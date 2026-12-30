@@ -54,6 +54,7 @@ the `CustomCode*` folders, `wiki/` and `business-brain/`. **What this is not:** 
 | Read the draft for stray clouds, hyperspace clouds that lead to a random place, and for fuel, parts and technology that may not fit far from home. Partly decided | [2026-12-30-stray-clouds.md](2026-12-30-stray-clouds.md) |
 | Read the draft for engines that fail and a tow when the ship cannot move: which ships still fly, repair, the autopilot. Partly decided | [2026-12-30-damage-and-towing.md](2026-12-30-damage-and-towing.md) |
 | Read the draft for the crew: why to manage one, hiring by the AI, a job for each skill, repair times, tuned sensors, variables with reasons, cabins, and what happens after the escape pod. Partly decided | [2026-12-30-crew.md](2026-12-30-crew.md) |
+| Read the draft for a trading network: goods, parts, ships and missions at other stations with light delay, networks that differ by faction, and a trading computer. Three questions wait for Chris | [2026-12-30-trading-network.md](2026-12-30-trading-network.md) |
 | Read the draft for life support: air, water and food for the people on board, one number, what can fail, the ways out. Partly decided | [2026-12-30-life-support.md](2026-12-30-life-support.md) |
 | Read the draft for the rules page of a new game: how hard life support and failing parts are, where the choices are kept, old saved games. Partly decided | [2026-12-30-game-rules.md](2026-12-30-game-rules.md) |
 | See what the 293 open issues of the original Pioneer mean for our game: problems we share, wishes worth taking, and the ten best. Nothing decided | [2026-12-30-pioneer-open-issues.md](2026-12-30-pioneer-open-issues.md) |
@@ -115,6 +116,7 @@ steps marked **(operator)** in [upstream-merge-and-review.md](upstream-merge-and
 | When | What |
 | --- | --- |
 | 2026-12-30 | The draft for the crew joins the index. |
+| 2026-12-30 | The draft for a trading network and a trading computer joins the index. |
 | 2026-12-30 | The draft for the rules of a game joins the index. |
 | 2026-12-30 | The draft for life support joins the index. |
 | 2026-12-30 | The draft for failing engines and a tow joins the index. |
