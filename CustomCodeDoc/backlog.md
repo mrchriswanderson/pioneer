@@ -37,7 +37,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-243**. B-232 to B-235 are taken by work that is not merged yet.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-245**. B-232 to B-235 and B-243 are taken by work that is not merged yet.
   B-181, B-215 and B-221 to B-224 are taken by work that is not merged yet, and B-216 to B-219 are kept for the work on mined rocks. B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -670,6 +670,9 @@ above: what you build could count for its track (B-140). A station of your own (
   on your map. The dates follow a timetable (Chris, 2026-12-29: "Yes, that is it. Ships logs to help find scanned parts of the map"). Claude proposes that the AI plays the journeys before a release, and that
   living explorers during a game come later with B-036 and B-037. The first piece is one explorer, one route, one wreck and one log, proposed for r5. It needs one wreck, not all of B-174
   ([draft](2026-12-29-map-discovery.md) sec. 4.4). **Chris has not chosen a release**
+- [ ] **B-244** **The Hypercloud Analyzer becomes part of the story and of mapping:** it reads where a ship jumped to, and that shows you new places and leads you along a story (Chris, 2026-12-30: "So part of the story line and mapping
+  process"). The part is in the game already. (Proposed) A reading puts an unknown system on your map as a rumor (B-172), story ships leave a trail, and the AI reads it too, with the part on board. Later better analyzers, and false trails
+  with cloaking (B-170). Clouds last two days, so a trail tells of ships that fly now. r5 is a proposal, and B-243 must be repaired first: [draft](2026-12-29-map-discovery.md) sec. 4.5. **Chris has not chosen a release**
 
 **Drones** (Chris, 2026-12-29: "I want to add drones at some point with programming computers"). **No release yet.**
 
@@ -719,6 +722,7 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | New, with no release yet: B-244, the Hypercloud Analyzer as part of the story and of mapping (Chris). r5 is a proposal. |
 | 2026-12-30 | B-240 is cut down: the icon of a planet goes away when its true size is larger, and icons stay small when zoomed out (Chris). |
 | 2026-12-30 | New: B-241, your own ship on the system overview (Chris). r4 is a proposal. |
 | 2026-12-30 | New: B-236, a program that watches the warp, B-237, details of a ship on the system map, B-238, scan detectors, B-239, rocks and other things on that map, and B-240, large bodies that look large there (Chris). r4 is a proposal for all five. |
