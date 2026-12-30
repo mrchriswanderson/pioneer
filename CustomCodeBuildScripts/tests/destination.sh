@@ -35,9 +35,16 @@ local function first(test) for _, b in ipairs(Space.GetBodies('SpaceStation')) d
 
 -- What was drawn since the step began: the lines about a target, and the colors of the frames
 local lines, frames, full = {}, {}, {}
+local names, target_drawn, above = {}, false, nil -- cs72: the names beside the icons of the flight screen, and one that is drawn above the target
 local drawn, twice = {}, {} -- in this picture; and what one picture had two times
 local real = { text = ui.addStyledText, icon = ui.addIcon, button = ui.button }
 ui.addStyledText = function(pos, h, v, text, color, ...)
+	if color == ui.theme.colors.black then return real.text(pos, h, v, text, color, ...) end -- the edge around a target
+	if h == ui.anchor.left and v == ui.anchor.center and (...) == ui.fonts.pionillium.small then -- cs72: a name beside an icon
+		local name = text:gsub(' %(%d+%)$', '')
+		names[name] = color
+		if color ~= ui.theme.colors.frame then target_drawn = true elseif target_drawn then above = text end
+	end
 	if tostring(text):find(' to .+, ') or tostring(text):find('target: ') then
 		local short = text:gsub(', .*$', '')
 		lines[short] = color
@@ -51,6 +58,21 @@ end
 ui.addIcon = function(pos, icon, color, ...)
 	if icon == icons.square or icon == icons.square_dashed then frames[tostring(color)] = true end
 	return real.icon(pos, icon, color, ...)
+end
+-- The target is often behind the ship. Then it gets an icon at a fixed place, as the first of all
+local real_groups = ui.getProjectedBodiesGrouped
+ui.getProjectedBodiesGrouped = function(...)
+	local groups = real_groups(...)
+	local to, nav = Game.player:GetAIDestination(), Game.player:GetNavTarget()
+	for _, body in ipairs({ to or nav, to and nav ~= to and nav or nil }) do
+		local seen = false
+		for _, group in ipairs(groups) do for _, b in ipairs(group.bodies) do seen = seen or b == body end end
+		if not seen then
+			table.insert(groups, 1, { mainBody = body, bodies = { body }, multiple = false, hasNavTarget = body == nav,
+				screenCoordinates = Vector2(400, body == to and 200 or 240) })
+		end
+	end
+	return groups
 end
 local allow = false -- the player lets the AI fly
 ui.button = function(name, ...)
@@ -131,9 +153,31 @@ local function check(c, view)
 		-- on the flight screen a frame may be out of sight, behind the ship
 		if view ~= 'flight screen' and not frames[tostring(color)] then say('FAIL %s: no frame for "%s"', name, text) end
 	end
+	if view == 'flight screen' then -- cs72
+		for _, t in ipairs({ { c.to, c.who }, { c.nav, c.nav_who or 'player' } }) do
+			local label, color = t[1] and t[1]().label, t[1] and TimeInfo.who[t[2]].color
+			if label and tostring(names[label]) ~= tostring(color) then say('FAIL %s: the name %s in %s, wanted %s', name, label, tostring(names[label]), tostring(color)) end
+		end
+		if above then say('FAIL %s: "%s" is drawn above the target', name, above) end
+		say('names: %s', name)
+	end
 	for text in pairs(twice) do say('FAIL %s: "%s" is drawn more than once', name, text) end
 	table.sort(seen)
 	say('checked: %s [%s]', name, table.concat(seen, ' | '))
+end
+
+-- cs72: one line in the comms log for each new target, and none when a flight ends or goes to the target of the same pilot
+local function check_log()
+	local want = { 'You target ' .. moon().label, 'Autopilot targets ' .. moon().label, 'You target ' .. other().label,
+		'Autopilot targets ' .. port().label, 'Autopilot targets ' .. station().label, 'AI copilot targets ' .. other().label }
+	local got = {}
+	for _, line in ipairs(Game.GetCommsLines()) do
+		if line.text:find(' targets? ') then table.insert(got, line.text) end
+	end
+	for i = 1, math.max(#want, #got) do
+		if not want[i] or not got[i] or got[i]:sub(1, #want[i] + 2) ~= want[i] .. ', ' then say('FAIL line %d of the comms log: "%s", wanted "%s"', i, tostring(got[i]), tostring(want[i])) end
+		say('comms log: "%s"', tostring(got[i]))
+	end
 end
 
 local case, view, phase, since, started = 1, 1, 'start', nil, false
@@ -147,7 +191,7 @@ Event.Register('onGameStart', function()
 	P:UpdateEquipStats()
 end)
 ui.registerModule('game', { id = 'destination-test', draw = function()
-	drawn = {}
+	drawn, target_drawn = {}, false
 	local c = cases[case]
 	if not started or not c then return end
 	local now = ui.getTime()
@@ -163,7 +207,7 @@ ui.registerModule('game', { id = 'destination-test', draw = function()
 		views[view][2]()
 		phase, since = 'settle', now
 	elseif phase == 'settle' and now - since > 0.7 then
-		lines, frames, twice, full = {}, {}, {}, {}
+		lines, frames, twice, full, names, above = {}, {}, {}, {}, {}, nil
 		before = { time = Game.time }
 		for _, body in ipairs({ moon(), other(), port(), station() }) do before[body] = P:DistanceTo(body) end
 		phase, since = 'look', now
@@ -172,7 +216,7 @@ ui.registerModule('game', { id = 'destination-test', draw = function()
 		for _, get in ipairs({ c.to or false, c.nav or false }) do if get then check_speed(c.name .. ', ' .. views[view][1], get()) end end
 		view, phase = view + 1, 'view'
 		if not views[view] then case, view, phase = case + 1, 1, 'act' end
-		if not cases[case] then say('ready') end
+		if not cases[case] then check_log() say('ready') end
 	end
 end })
 LUA

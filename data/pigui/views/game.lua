@@ -89,6 +89,7 @@ function gameView:updateModules()
 end
 
 local getBodyIcon = require 'pigui.modules.flight-ui.body-icons'
+local Destination = require 'pigui.modules.destination' -- FORK: cs72 -- CustomCodeDoc/change-sets/cs72-clear-target.md
 
 local function setTarget(body)
 	if body:IsShip() or body:IsMissile() then
@@ -114,20 +115,21 @@ local function displayOnScreenObjects()
 	-- make click_radius sufficiently smaller than the cluster size
 	-- to prevent overlap of selection regions
 
-	local bodies_grouped = ui.getProjectedBodiesGrouped(cluster_size, IN_SPACE_INDICATOR_SHIP_MAX_DISTANCE)
+	local bodies_grouped = Destination.markGroups(ui.getProjectedBodiesGrouped(cluster_size, IN_SPACE_INDICATOR_SHIP_MAX_DISTANCE)) -- FORK: cs72
 
 	for _,group in ipairs(bodies_grouped) do
 		local mainBody = group.mainBody
 		local mainCoords = group.screenCoordinates
 
-		ui.addIcon(mainCoords, getBodyIcon(mainBody, true), colors.frame, iconsize, ui.anchor.center, ui.anchor.center)
+		local draw, color = group.target_color and Destination or ui, group.target_color or colors.frame -- FORK: cs72
+		draw.addIcon(mainCoords, getBodyIcon(mainBody, true), color, iconsize, ui.anchor.center, ui.anchor.center)
 
 		if should_show_label then
 			local label = mainBody:GetLabel()
 			if group.multiple then
 				label = label .. " (" .. #group.bodies .. ")"
 			end
-			ui.addStyledText(mainCoords + Vector2(label_offset,0), ui.anchor.left, ui.anchor.center, label , colors.frame, pionillium.small)
+			draw.addStyledText(mainCoords + Vector2(label_offset,0), ui.anchor.left, ui.anchor.center, label , color, pionillium.small)
 		end
 		local mp = ui.getMousePos()
 		-- mouse release handler for radial menu
