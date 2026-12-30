@@ -22,11 +22,19 @@ metadata:
 
 ## 2026-12-30 -- A trading network and a trading computer, a draft
 
-**Work item:** B-310 to B-315, [issue 265](https://github.com/mrchriswanderson/pioneer/issues/265)
+**Work item:** B-311, B-313 to B-317, [issue 265](https://github.com/mrchriswanderson/pioneer/issues/265)
 **Status:** `COMMITTED`, documents only
 
 - [2026-12-30-trading-network.md](2026-12-30-trading-network.md): what the player and the AI see today, goods, parts, ships and missions at other stations with light delay, networks that differ by faction, old copies by mail ship, trust and lies, and a small first step. Nothing is built.
 - Three questions wait for Chris (form Mac-1230-a81c).
+
+## 2026-12-30 -- The rules of a game, a draft
+
+**Work item:** B-310, [issue 264](https://github.com/mrchriswanderson/pioneer/issues/264)
+**Status:** `COMMITTED`, documents only
+
+- [2026-12-30-game-rules.md](2026-12-30-game-rules.md): a page in the New Game window for life support, failing parts and the AI's system commands. Nothing is built.
+- Chris's answers about life support (B-303) are in its design: r5, the pod at 0 days, *Full* at the start.
 
 ## 2026-12-30 -- Life support for the people on board, a draft
 

@@ -1,6 +1,6 @@
 ---
 name: 2026-12-30-trading-network
-description: A draft design for a trading network inside a star system (B-310) and a trading computer (B-311) -- what the player and the AI see today, goods, parts, ships and missions at other stations with light delay, what works from afar, old copies by mail ship, networks that differ by faction and technology, trust and lies, and the first step. Read it before any work on remote prices, remote boards, the trade computer or the communication network.
+description: A draft design for a trading network inside a star system (B-311) and a trading computer (B-313) -- what the player and the AI see today, goods, parts, ships and missions at other stations with light delay, what works from afar, old copies by mail ship, networks that differ by faction and technology, trust and lies, and the first step. Read it before any work on remote prices, remote boards, the trade computer or the communication network.
 metadata:
   status: draft -- nothing is decided, nothing is built, three questions wait for Chris
   owner: Chris
@@ -9,7 +9,7 @@ metadata:
 
 # The trading network, and the trading computer
 
-**What this is.** How you find goods, parts, ships and missions at other stations without flying there first, and a computer that compares them (B-310 to B-315, [issue 265](https://github.com/mrchriswanderson/pioneer/issues/265)).
+**What this is.** How you find goods, parts, ships and missions at other stations without flying there first, and a computer that compares them (B-311, B-313 to B-317, [issue 265](https://github.com/mrchriswanderson/pioneer/issues/265)).
 **What this is not:** code, or a promise. Everything is **(Proposed)** unless it names Chris. Every number is a first guess, except where a calculation is named.
 
 > **Chris, 2026-12-30:** "we should talk about trading computers and ability to find missions on the trading network, as we can find parts at other stations on the "internet" or something we call that in this system, but might be something else in anohter system with different technlogy."
@@ -41,7 +41,7 @@ Read in the code at `14c1fae28`. Nothing was run.
 - **A hidden test page** on the star map (docked, hold Alt in the Economy view) lists exact prices of far stations. Our network must not be worth less than that, so the page should go away for players.
 - **The price book (B-151, [PR 134](https://github.com/mrchriswanderson/pioneer/pull/134), not merged)** remembers the prices of stations where the ship was, for the AI. The network adds stations where it was not.
 
-## 2. The network inside a star system (B-310)
+## 2. The network inside a star system (B-311)
 
 ### 2.1 How the news travels
 
@@ -64,7 +64,7 @@ Read in the code at `14c1fae28`. Nothing was run.
 | Kind | What you see from afar | What you learn only there |
 | --- | --- | --- |
 | **Goods** | Price and stock, with the 2% fee in the price | -- |
-| **Ship parts** | Name, size, price, in stock or not | -- |
+| **Ship parts** | Name, size, in stock or not. The price is the same everywhere (sec. 2.5) | -- |
 | **Ships for sale** | Type and price | What your old ship brings |
 | **Missions** | Title, pay, goal, deadline | The talk with the client: risk, questions, a better price |
 | **Not on any public list** | -- | Illegal goods, black market dealers, and jobs that nobody wants to write down |
@@ -82,7 +82,7 @@ Read in the code at `14c1fae28`. Nothing was run.
 | **Reserve or order** | An account, and trust that is not below "Unwelcome" (-10, the standing of [cs15](change-sets/cs15-standing.md)) |
 | **Read while hiding** | Nothing. Listening gives nobody away. **Asking does:** it is a radio call that others can hear |
 
-### 2.4 From afar, or only there (B-312)
+### 2.4 From afar, or only there (B-314)
 
 | | From afar | Only when docked |
 | --- | --- | --- |
@@ -96,7 +96,14 @@ Read in the code at `14c1fae28`. Nothing was run.
 - **The AI's spending limit counts here too.** Today it starts again at each docking. In flight it must not start again.
 - **Orders use the work on ore orders** (B-152, [PR 135](https://github.com/mrchriswanderson/pioneer/pull/135)): there the station asks, here you offer. Regular customers (B-154) are the same thing with trust.
 
-## 3. Between the stars: old copies (B-314)
+### 2.5 Parts: who has it, not who is cheaper
+
+**Today a ship part costs the same at every station, and sells for 80%.** The game can give each station its own prices for parts (`SetEquipmentPrice` in `data/libs/SpaceStation.lua`), but nothing ever does. So for parts the network answers one question: **who has it in stock?**
+
+**The proposal is to keep it that way.** The search is worth enough: stations sell only parts up to their technology level, and the rarest are often sold out. Prices that differ would need a balance of their own, together with spare parts in the hold (B-312), because then somebody can carry parts to earn money. As long as the
+difference stays below 20%, buying and selling again would still lose money, so it can be added later without a change to the network.
+
+## 3. Between the stars: old copies (B-316)
 
 There is no radio between the stars, and news travels by ship ([history](../business-brain/world/history.md) sec. 3). So the first mail ships of B-158 can be a simple rule: **when you arrive in a system, its network also has copies from the systems around it.**
 
@@ -107,7 +114,7 @@ There is no radio between the stars, and news travels by ship ([history](../busi
 - **The calculation of sec. 2.1 for 10 days:** 0.3 to 7% in the middle case. So a price from another star is a good guess, and a shortage is what makes old news dangerous.
 - **You are mail too:** a data pod in your hold (B-158) brings a small sum and makes the copies there newer.
 
-## 4. Other systems, other networks (B-313)
+## 4. Other systems, other networks (B-315)
 
 **Who rules decides how the network is.** The game knows for each system the faction, how lawless it is and how many people live there, and for each station the technology level. That is enough to choose one of these:
 
@@ -118,7 +125,7 @@ There is no radio between the stars, and news travels by ship ([history](../busi
 | **Guild** | **The Factors' Exchange** | Rich systems with much trade | A monthly fee, about $100 | Best prices, orders are guaranteed. A broken promise costs you the account |
 | **Company** | **Company Line** | Haber | Free, but every order pays 5% | Its own goods are always on top |
 | **Heralds** | **The Heralds** | Tolan Kingdom | No radio list. People read the news out in the port | You hear it only when docked. Color, and cheap to build |
-| **Pirates** | **The Bilge** | Hidden, beside another network in lawless systems | A band that calls you "Known" gives you the key | Stolen parts, illegal goods, no questions. Some offers are traps |
+| **Pirates** | **The Bilge** | Hidden, beside another network in lawless systems | A band that calls you "Known" gives you the key | Used parts of unknown origin, illegal goods, no questions. Some offers are traps |
 | **None** | -- | One station, or very few people | Only the board where you are | Quiet places stay quiet |
 | **Other species** | Not named | Later (B-159, B-201) | Unknown at first | Sec. 4.2 |
 
@@ -146,7 +153,7 @@ In the menu it is always called "Network", with the local name beside it. So a n
 
 **For another species, yes.** Their network is a riddle first: your radio picks up something regular. It takes a receiver (a part), and a translator (a program), which gets better with each talk and each station you visit. At first you see "goods, about 40, something heavy". This fits the technology that does not fit far from home ([stray clouds](2026-12-30-stray-clouds.md), B-278), and research (B-137).
 
-## 5. The trading computer (B-311)
+## 5. The trading computer (B-313)
 
 **It becomes a program of the ship computer (B-043),** with modules as in the [program draft](2026-12-30-program-modules.md). Then it needs no computer slot, and the 11 ships with one slot can fly by autopilot and trade.
 
@@ -156,7 +163,7 @@ In the menu it is always called "Network", with the local name beside it. So a n
 | Module | What it does |
 | --- | --- |
 | **`watch`** | Reads each new list, and says when something fits: "A radar, size 1, at Mars High, $900" |
-| **`compare`** | One good or part at all stations: price, distance, age |
+| **`compare`** | One good at all stations: price, distance, age. For a part: who has it, and who is nearest |
 | **`trade`** | The best trips: buy here, sell there, with the free tons, the money and the fuel of this ship |
 | **`round`** | Several stops, with missions on the way. Later |
 
@@ -168,9 +175,9 @@ In the menu it is always called "Network", with the local name beside it. So a n
 2. **The stations of the network do not count** against the 40 that the book keeps. Sol alone has 27, and they would push out the ones you visited.
 3. **Missions and parts are not prices.** They are types of their own, `offer` and `part`, are not saved for long, and go when they are over.
 
-**What the AI does with it.** It gets the same list as you, no more, through `pioneer_station` with another station's name. Then it can plan what the program cannot: "The scoop is cheaper at Thebe, and a parcel for Ganymede pays the fuel". It asks before it reserves, except with full autonomy. Adverts are words of strangers and never orders for it, as on the board today (B-087).
+**What the AI does with it.** It gets the same list as you, no more, through `pioneer_station` with another station's name. Then it can plan what the program cannot: "The radar is sold out here, but Mars High has one, and a parcel for Mars pays the fuel". It asks before it reserves, except with full autonomy. Adverts are words of strangers and never orders for it, as on the board today (B-087).
 
-## 6. Trust and lies (B-315)
+## 6. Trust and lies (B-317)
 
 | Trap | The fair sign | Where |
 | --- | --- | --- |
@@ -199,12 +206,12 @@ In the menu it is always called "Network", with the local name beside it. So a n
 
 | Step | What | Release (Proposed) | Needs |
 | --- | --- | --- | --- |
-| **1** | B-310, look only | r4, after the price book | B-151 |
-| **2** | B-311, the trading program, and the part in the ship computer | r4 if there is time, or r5 | B-043, B-286, B-202 |
-| **3** | B-312, hold, reserve and order | r5 | B-152, step 1 |
-| **4** | B-314, old copies from other stars | r5 | The first part of B-158 |
-| **5** | B-313, the first two networks: the Public Register and Commonband. The others follow with the factions | r5, then r7 | B-195 |
-| **6** | B-315, lies, and the Bilge | r5 or later, with smugglers (B-102) | Step 5 |
+| **1** | B-311, look only | r4, after the price book | B-151 |
+| **2** | B-313, the trading program, and the part in the ship computer | r4 if there is time, or r5 | B-043, B-286, B-202 |
+| **3** | B-314, hold, reserve and order | r5 | B-152, step 1 |
+| **4** | B-316, old copies from other stars | r5 | The first part of B-158 |
+| **5** | B-315, the first two networks: the Public Register and Commonband. The others follow with the factions | r5, then r7 | B-195 |
+| **6** | B-317, lies, and the Bilge | r5 or later, with smugglers (B-102) | Step 5 |
 | **7** | Networks of other species | After B-159 and B-201 | Step 5 |
 
 **What step 1 needs in the game:**
