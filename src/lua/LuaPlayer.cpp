@@ -683,6 +683,25 @@ static int l_player_is_ship_drifting(lua_State *l)
 	return 1;
 }
 
+/*
+ * Method: LaunchEscapePod
+ *
+ * FORK: cs29 -- CustomCodeDoc/change-sets/cs29-escape-pod.md
+ *
+ * Destroys the player's ship. The player flies on in an escape pod, which nothing can damage.
+ *
+ * > player:LaunchEscapePod(type)
+ */
+static int l_player_launch_escape_pod(lua_State *l)
+{
+	Player *player = LuaObject<Player>::CheckFromLua(1);
+	const char *type = luaL_checkstring(l, 2);
+	if (!ShipType::Get(type))
+		return luaL_error(l, "Unknown ship type '%s'", type);
+	player->LaunchEscapePod(type);
+	return 0;
+}
+
 template <>
 const char *LuaObject<Player>::s_type = "Player";
 
@@ -729,6 +748,7 @@ void LuaObject<Player>::RegisterClass()
 		{ "SetSpeedLimit", l_player_set_speed_limit },
 		{ "SetSpeedLimiterActive", l_player_set_speed_limiter_active },
 		{ "IsShipDrifting", l_player_is_ship_drifting },
+		{ "LaunchEscapePod", l_player_launch_escape_pod }, // FORK: cs29
 		{ 0, 0 }
 	};
 

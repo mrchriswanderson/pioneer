@@ -21,7 +21,7 @@ copilot that talks with the player and flies the ship.
 | [r1](https://github.com/mrchriswanderson/pioneer/releases/tag/r1) | The Mac game with the AI copilot: it flew to Los Angeles and docked | Published 2026-12-26. B-014 is still open |
 | [r2](https://github.com/mrchriswanderson/pioneer/releases/tag/r2) | The copilot at the station: prices, missions, jobs by prompt. Then combat, and jumps to other stars | Published 2026-12-28. Codex is untested (B-014) |
 | [r2.1](https://github.com/mrchriswanderson/pioneer/releases/tag/r2.1) | r2 with three bugs fixed: B-096, B-106, B-107 | Published 2026-12-28 |
-| [r3](https://github.com/mrchriswanderson/pioneer/releases/tag/r3) | Fly and fight for real: ships that turn like real ships, pirates, friends and deception, new missions, a Log Book, mining, and an AI that changes ship parts | Published 2026-12-29. Still open: B-111, B-161, sec. 4.1 |
+| [r3](https://github.com/mrchriswanderson/pioneer/releases/tag/r3) | Fly and fight for real: ships that turn like real ships, pirates, friends and deception, new missions, a Log Book, mining, and an AI that changes ship parts | Published 2026-12-29. Still open: B-111, sec. 4.1 |
 | **r3.1** | A small release: an escape pod, everyone's age, and a distress call | Next, being built now, sec. 4.1.1 |
 | **r4** | The ship computer, its programs and its sensors | Planned, sec. 4.2 |
 | **r4.1** | A small release: drones and connected sensor arrays (Chris, 2026-12-29) | Planned, sec. 4.2.1 |
@@ -37,7 +37,6 @@ copilot that talks with the player and flies the ship.
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
 - **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-181**.
-  B-167 and B-171 are kept for r3.1: the AI sees what the radar screen shows, and Find my ship.
   B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -237,8 +236,7 @@ the one in `src/Ship.cpp`.
 
 **Wiki**
 
-- [ ] **B-161** **Wiki pages for players about r3** (Chris, 2026-12-29). Written: eight pages in [wiki/](../wiki/whats-new-in-r3.md). Left: publish them to the GitHub wiki when r3 is out, and
-  change "Coming in r3" on [Thrusters](../wiki/thrusters.md)
+- [x] **B-161** **Wiki pages for players about r3** (Chris, 2026-12-29). Written: eight pages in [wiki/](../wiki/whats-new-in-r3.md). On the GitHub wiki since r3 was published
 
 **Saving**
 
@@ -263,16 +261,23 @@ the one in `src/Ship.cpp`.
 
 #### 4.1.1 Release r3.1: an escape pod, everyone's age, and a distress call
 
-A small release right after r3 (Chris, 2026-12-29). All parts are being built now, and go into master when r3 is published.
+A small release right after r3 (Chris, 2026-12-29). The parts go into master one by one.
 
-- [ ] **B-121** **An escape pod:** losing the ship is no longer the end of the game. Every ship has a pod. The player loses the ship, its equipment and
-  the cargo, but not the money (Chris, 2026-12-29)
-- [ ] **The first part of B-130, tracking age:** everyone has an age, and the game shows it. It changes nothing else yet (Chris, 2026-12-29)
-- [ ] **B-160** **A distress call for a ship without fuel** (Chris, 2026-12-29). Today a ship that runs dry can call nobody. Change set cs33, being built. How it works is Claude's design,
+- [x] **B-121** **An escape pod:** losing the ship is no longer the end of the game. Every ship has a pod. The player loses the ship, its equipment and
+  the cargo, but not the money (Chris, 2026-12-29). Built, and its tests in hidden games pass: [cs29](change-sets/cs29-escape-pod.md)
+- [x] **The first part of B-130, tracking age:** everyone has an age, and the game shows it. It changes nothing else yet (Chris, 2026-12-29).
+  [cs30](change-sets/cs30-age.md)
+- [x] **B-160** **A distress call for a ship without fuel** (Chris, 2026-12-29). Before this, a ship that ran dry could call nobody. Built, and its tests in hidden games pass:
+  [cs33](change-sets/cs33-distress-call.md). How it works is Claude's design,
   for Chris to judge: a station, a passing trader or a friendly band of pirates answers, and brings hydrogen for a price
 - [ ] **The first part of B-179, star colors of our own** (Chris, 2026-12-29), in place of code with no clear license. Change set cs41, built, waits for a look in a test game
+- [ ] **B-171** **Find my ship:** a button on the map views that centers on the ship (Chris, 2026-12-29: "Can we get a button to center on our ship, as I've lost my ship?"), and the key **H**
+  ([cs38](change-sets/cs38-find-my-ship.md)). Built, and its test in a hidden game passes. Open: Chris looks at it
 
-**After the pod works:** ship insurance (Chris, 2026-12-29). It has no release yet.
+- [ ] **B-167** **The AI sees everything that the player's radar screen shows** (Chris, 2026-12-29), up to 1,000,000 km instead of 100 km. Built, and its test in a hidden game passes
+  ([cs37](change-sets/cs37-ai-sees-radar.md)). Open: Chris tries it with an AI
+
+**After the pod works:** ship insurance (B-122, Chris, 2026-12-29). It has no release yet, see sec. 5.
 
 ### 4.2 Release r4: the ship computer
 
@@ -469,6 +474,8 @@ Wanted, or only an idea. The label at the end says whose.
   [the steps](../business-brain/guides/set-up-your-captain.md) and [the page](../business-brain/guides/where-we-are-heading.md); nobody has followed the steps from
   start to end yet
 - [ ] **B-068** **Videos on how to play**, on YouTube. **Planned:** [six videos, three with a script](../business-brain/guides/videos/README.md); none is recorded
+- [ ] **B-122** **Insurance for the ship,** once the escape pod works (Chris, 2026-12-29)
+- [ ] **B-123** A pirate or a friend picks up the escape pod, for the story releases (Claude)
 - [ ] **B-073** **A star atlas** that records who found each place first (Claude)
 - [ ] **B-115** **Bug, from the original Pioneer:** six more questions and orders of the game's scripts lack the check for an open flight that B-109 added, such as
   `Game.GetDateTime()`. Found by reading the code, not by a crash ([cs21](change-sets/cs21-game-log.md) sec. 3) (Claude)
@@ -565,6 +572,10 @@ Claude's proposal: the first after r4, the other two with the tracks and station
 | When | What |
 | --- | --- |
 | 2026-12-29 | New in r3.1: the first part of B-179, star colors of our own (Chris). |
+| 2026-12-29 | B-121 has a design. Numbers for ship insurance (B-122) and for a pirate or a friend who picks up the pod (B-123). |
+| 2026-12-29 | Ticked: B-121, the escape pod (cs29). Seen by Claude in test copies, not yet flown with a real AI. |
+| 2026-12-29 | New in r3.1: B-167, the AI sees what the radar screen shows (Chris). |
+| 2026-12-29 | New in r3.1: B-171, a button that finds the ship on the system map (Chris). |
 | 2026-12-29 | New, with no release yet: B-179, a clear source for every file. B-054, a name of our own, has a draft plan. |
 | 2026-12-29 | New in r7: B-178, the game on Steam. Until then, releases are on GitHub only (Chris). |
 | 2026-12-29 | New in r4: B-177, a bug: traders never drop cargo when they are attacked. |
@@ -575,6 +586,7 @@ Claude's proposal: the first after r4, the other two with the tracks and station
 | 2026-12-29 | B-172, the map that you discover, goes to r5. Decided too: what is hidden at the start, and who names things (Chris). |
 | 2026-12-29 | New, with no release yet: B-172, a map that you discover, and finds that help you travel (Chris). A first [design](2026-12-29-map-discovery.md) is a draft. |
 | 2026-12-29 | New release r4.1: drones and connected sensor arrays, B-162. New in r4: B-168, sensor parts, upgrade modules, and a radar screen that shows only what they pick up (Chris). Also new: B-169, a ping scanner, and B-170, cloaking in levels (Chris). |
+| 2026-12-29 | Ticked: B-160, the distress call. Seen by Claude in hidden games, not yet flown with a real AI. |
 | 2026-12-29 | r3 is published (Chris). r3.1 is next. |
 | 2026-12-29 | New in r3: B-180, the AI changes the parts of the ship (Chris). |
 | 2026-12-29 | New in r3: B-165, what the AI asks about, in five steps (Chris), and the bug B-166. Ticked: seen by Claude in a test copy, not yet flown with a real AI. |
@@ -600,6 +612,7 @@ Claude's proposal: the first after r4, the other two with the tracks and station
 | 2026-12-29 | B-137: the AI's part in research, and what sets the speed of new technology (Chris). |
 | 2026-12-29 | Chris's answers about technology: B-134 goes to r8 and costs only money for now. Military parts do not get easier to build (B-132). New: research (B-137), and two first scenes (B-138, B-139). |
 | 2026-12-29 | B-132, technology that changes, goes to r8. It spreads along trade routes and can be lost. B-134: what reversing age costs (Chris). New: B-135 and B-136, from the first draft of the technology tree. |
+| 2026-12-29 | Ticked: the first part of B-130, tracking age (cs30). Seen by Claude in test copies. |
 | 2026-12-29 | r3.1 is a small release after r3: the escape pod (B-121) and the first part of B-130, tracking age. B-130 goes to r5 and B-131 to r8. B-132 is confirmed. New: old age (B-133) and reversing it (B-134) (Chris). |
 | 2026-12-29 | New, no release yet: people have an age (B-130), hibernation for long trips (B-131), and technology that changes over the years (B-132) (Chris). |
 | 2026-12-29 | B-040 to B-043: sockets inside the computer, places for sensors, real light, equal limits for pirates, and program changes in a fight (Chris). |

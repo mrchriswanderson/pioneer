@@ -26,6 +26,7 @@ local Scan = require 'modules.AIBridge.Scan'
 local Memory = require 'modules.AIBridge.Memory' -- cs19
 local Mining = require 'modules.AIBridge.Mining' -- cs32
 local Parts = require 'modules.AIBridge.Parts' -- cs40
+local Sensors = require 'modules.AIBridge.Sensors' -- cs37
 local LogBook = require 'modules.LogBook.LogBook' -- cs19
 local Stars = require 'modules.AIBridge.Stars' -- cs10
 local Serializer = require 'Serializer'
@@ -36,6 +37,8 @@ local TollTakers = require 'modules.TollTakers.TollTakers' -- cs11
 local Alliances = require 'modules.Alliances.Alliances' -- cs18
 local Masks = require 'modules.Masks.Masks' -- cs14
 local PirateTypes = require 'modules.PirateTypes.PirateTypes' -- cs12
+local EscapePod = require 'modules.EscapePod.EscapePod' -- cs29
+local DistressCall = require 'modules.DistressCall.DistressCall' -- cs33
 
 local QUIET_S = 20       -- after this long without a call the AI counts as idle
 local CLIENT_S = 120    -- after this long without a call another AI may take over
@@ -186,10 +189,11 @@ end
 
 -- ---------------------------------------------------------------------------------------------------------------------
 -- What the ship's sensors know. Combat uses only this, not all that the game knows: other sensors can then change it.
+-- cs37: these two are how far a scan, a fight and the warnings reach. What the AI sees on the radar is in Sensors.lua, and reaches much farther
 
 local RADAR_RANGE, EYE_RANGE = 1e5, 1e4  -- metres. Without a radar only what can be seen
 
-local function hasRadar() return (Game.player["radar_cap"] or 0) > 0 end
+local hasRadar = Sensors.hasRadar
 
 local function shipHandle(s)
 	if not S.handles[s] then S.shipCount = S.shipCount + 1; S.handles[s] = 'ship:' .. S.shipCount end
@@ -204,30 +208,43 @@ local function look(s)
 end
 Scan.look = function(s) return S and look(s) or nil end -- cs14: the target scanner on the screen reads the same report
 
+-- One ship, d metres away. Only a near one is looked at: a far one is a name, a type and a place, until it is scanned
+local function contact(s, d)
+	local P = Game.player
+	local away, near = P:GetPositionRelTo(s), d < (hasRadar() and RADAR_RANGE or EYE_RANGE)
+	local c = { handle = shipHandle(s), name = s.label, type = near and look(s).type.value or s.shipId, flight_state = s:GetFlightState(), distance_km = km(d),
+		closing_speed_m_s = round(-away:dot(P:GetVelocityRelTo(s)) / math.max(away:length(), 1)), has_hit_us = S.attackers[s] and true or nil }
+	if near and scannerLevel() > 0 then c.hull_percent, c.shields_percent = round(S.known[s].hull_percent.value), round(S.known[s].shields_percent.value) end
+	return c
+end
+
+-- The ships in reach of a scan, for a fight and for the warnings
 local function contacts()
 	local P, found = Game.player, {}
-	local range, scanner = hasRadar() and RADAR_RANGE or EYE_RANGE, scannerLevel() > 0
+	local range = hasRadar() and RADAR_RANGE or EYE_RANGE
 	for _, s in ipairs(Space.GetBodies('Ship')) do
 		local d = s ~= P and P:DistanceTo(s)
-		if d and d < range then
-			local away = P:GetPositionRelTo(s)
-			local c = { handle = shipHandle(s), name = s.label, type = look(s).type.value, flight_state = s:GetFlightState(), distance_km = km(d),
-				closing_speed_m_s = round(-away:dot(P:GetVelocityRelTo(s)) / math.max(away:length(), 1)), has_hit_us = S.attackers[s] and true or nil }
-			if scanner then c.hull_percent, c.shields_percent = round(S.known[s].hull_percent.value), round(S.known[s].shields_percent.value) end
-			c.d = d; found[#found + 1] = c
-		end
+		if d and d < range then found[#found + 1] = { s = s, d = d } end
 	end
 	table.sort(found, function(x, y) return x.d < y.d end)
 	local out = array()
-	for i = 1, math.min(#found, 10) do found[i].d = nil; out[i] = found[i] end
+	for i = 1, math.min(#found, 10) do out[i] = contact(found[i].s, found[i].d) end
 	return out
+end
+
+-- cs37: what the player's screen shows, for the AI
+local function onRadar(a)
+	return Sensors.list(a, array, function(t)
+		if t.kind == 'ship' then return contact(t.body, t.d) end
+		return { kind = t.kind, name = t.name, distance_km = km(t.d) }
+	end)
 end
 
 local function findShip(handle)
 	for s, h in pairs(S.handles) do
 		if h == handle and s:exists() then return s end
 	end
-	error("there is no ship '" .. tostring(handle) .. "' any more. Look at ships_near in pioneer_status with all: true. Nothing was done.", 0)
+	error("there is no ship '" .. tostring(handle) .. "' any more. Look with pioneer_radar. Nothing was done.", 0)
 end
 
 -- Weapons and ECM are a crime where a station enforces the law
@@ -309,6 +326,22 @@ local function demand()
 		choices = "pioneer_fight 'drop_cargo' pays it, and the ship then leaves for good. 'escape', 'jump_away' or 'attack' mean no" }
 end
 
+-- cs33: a call for help, when the ship has no fuel. The player says yes to the call, because pirates may hear it, and to the price
+local function distress()
+	local d = DistressCall.status()
+	if d and d.answers then d.answers = array(d.answers) end
+	return d
+end
+
+-- cs30: who is on board. 'age' is that of the body, in years, without time in hibernation
+local function people()
+	local out = array()
+	for c in Game.player:EachCrewMember() do
+		out[#out + 1] = { name = c.name, title = c.title, is_the_player = c.player or nil, age = c:GetAge(), born = c:GetBirthday() }
+	end
+	return out
+end
+
 local function status(a)
 	local P = Game.player
 	local y, mo, d, h, mi = Game.GetDateTime()
@@ -337,6 +370,7 @@ local function status(a)
 		program = programInfo(S.program),
 		standing_order = S.orders,
 		pirate_demands = demand(),
+		distress = distress(),
 		standing_here = not Practice.active and Standing.here() or nil,
 		may_spend_alone = spending(),
 		full_autonomy = jobs.asks == 'full' and 'on: the game asks the player about nothing, so decide by yourself' or nil, -- cs36
@@ -345,7 +379,10 @@ local function status(a)
 		waiting_for_players_yes = S.offer and S.offer.text or nil,
 		last_program = programInfo(S.last),
 	}
-	if a.all then out.places, out.ships_near, out.cargo = nearby({ limit = 10 }).places, contacts(), cargo()
+	if a.all then out.places, out.cargo = nearby({ limit = 10 }).places, cargo()
+		local seen = onRadar({ kind = 'ship' }) -- cs37
+		out.ships_near, out.on_the_screen = seen.seen, seen.on_the_screen
+		out.on_board = people() -- cs30
 		out.standing = array(Standing.all())
 	elseif P:GetAlertState() or S.program and S.program.action == 'attack' then out.ships_near = contacts() end
 	return out
@@ -1135,7 +1172,7 @@ local function watch()
 
 	local new, distance
 	for _, s in ipairs(Space.GetBodiesNear(P, RADAR_RANGE, 'Ship')) do
-		if s ~= P and not S.met[s] and not S.attackers[s] and s:GetFlightState() == 'FLYING' then
+		if s ~= P and s ~= DistressCall.helper() and not S.met[s] and not S.attackers[s] and s:GetFlightState() == 'FLYING' then
 			local d = P:DistanceTo(s)
 			if d < RADAR_RANGE and (not distance or d < distance) then new, distance = s, d end
 		end
@@ -1406,6 +1443,10 @@ local function fight(a)
 	local limit = a.run_below_hull or 40
 	if limit < 0 or limit > 95 then error("'run_below_hull' is from 0 to 95. Nothing was done.", 0) end
 	local target = findShip(a.target)
+	-- cs37: a handle can now come from far away. As before, a fight is only with a ship that is, or once was, near enough to look at
+	if not S.known[target] and not S.attackers[target] and P:DistanceTo(target) >= (hasRadar() and RADAR_RANGE or EYE_RANGE) then
+		error('that ship is too far away for a fight. Nothing was done.', 0)
+	end
 	if #P:GetComponent('EquipSet'):GetInstalledOfType('weapon') == 0 then error('this ship has no laser. Escape, or dock. Nothing was done.', 0) end
 	if P:GetFlightState() ~= 'FLYING' then error('the ship is not in open space. Nothing was done.', 0) end
 	if P:GetHullPercent() < limit then error('the hull is already below that limit. Nothing was done.', 0) end
@@ -1441,6 +1482,26 @@ local function alliance(a)
 	return proposeDeal(band, a.deal)
 end
 
+-- cs33
+local function distressCall(a)
+	if a.action == 'look' then return distress() or { note = 'the ship has fuel, so no call is needed' } end
+	if a.action == 'call_off' then DistressCall.callOff(); return { called_off = true } end
+	if a.action == 'call' then
+		local d = distress()
+		if not d or not d.can_call then
+			error((not d and 'the ship has fuel' or d.hydrogen_in_the_hold_t and 'there is hydrogen in the hold: the player can pump it into the tank, on the cargo page of the ship information'
+				or 'the call is out already') .. '. Nothing was done.', 0)
+		end
+		return ask('Send a distress call. It is free, but pirates may hear it, danger ' .. DistressCall.risk(), DistressCall.call)
+	end
+	if a.action ~= 'accept' or not a.offer then error("'action' is look, call, accept with the number of an 'offer', or call_off. Nothing was done.", 0) end
+	local n, chosen = a.offer, DistressCall.offer(a.offer)
+	return ask(DistressCall.describe(n), function()
+		if DistressCall.offer(n) ~= chosen then error('that answer is from an older call', 0) end
+		DistressCall.accept(n)
+	end)
+end
+
 -- ---------------------------------------------------------------------------------------------------------------------
 -- Knowing the enemy: a scan, a guess of the pilot, the chance of winning, and a log of the fights in the saved game
 
@@ -1457,6 +1518,18 @@ local function notePilot(ship)
 	seen.entry.pilot, seen.entry.sure_percent = level, percent(sure)
 	local truth = S.known[ship] and Scan.truth(S.known[ship]) -- cs14
 	if truth then event(truth); chatLine('note', truth) end
+end
+
+local function endFight(lost) -- cs29: 'lost' when the player's ship was destroyed
+	local f, P = S.fight, Game.player
+	if not f then return end
+	S.fight = nil
+	for s in pairs(S.attackers) do notePilot(s) end
+	local entry = { date = Format.Date(f.at), seconds = round(Game.time - f.started), hull_lost_percent = math.max(0, round(f.hull - P:GetHullPercent())),
+		enemies = f.enemies, result = lost or f.destroyed == #f.enemies and 'won' or f.destroyed > 0 and 'got away, some destroyed' or 'got away' }
+	table.insert(fightLog, entry)
+	while #fightLog > LOG_KEPT do table.remove(fightLog, 1) end
+	LogBook.fight(f.enemies, f.destroyed, entry.hull_lost_percent, lost) -- cs19
 end
 
 -- Every second: how well does each attacker hit?
@@ -1476,16 +1549,7 @@ local function watchFight()
 			seen.now = nil
 		end
 	end
-	local f = S.fight
-	if f and (not near or P:GetDockedWith()) then
-		S.fight = nil
-		for s in pairs(S.attackers) do notePilot(s) end
-		local entry = { date = Format.Date(f.at), seconds = round(Game.time - f.started), hull_lost_percent = math.max(0, round(f.hull - P:GetHullPercent())),
-			enemies = f.enemies, result = f.destroyed == #f.enemies and 'won' or f.destroyed > 0 and 'got away, some destroyed' or 'got away' }
-		table.insert(fightLog, entry)
-		while #fightLog > LOG_KEPT do table.remove(fightLog, 1) end
-		LogBook.fight(f.enemies, f.destroyed, entry.hull_lost_percent) -- cs19
-	end
+	if S.fight and (not near or P:GetDockedWith()) then endFight() end
 end
 
 local function noteAttacker(by)
@@ -1521,12 +1585,12 @@ local function scan(a)
 			for _, c in ipairs(near) do targets[#targets + 1] = c.flight_state == 'FLYING' and findShip(c.handle) or nil end
 		end
 	end
-	if #targets == 0 then return { ships = array(), note = 'no ship is in reach of the sensors' } end
+	if #targets == 0 then return { ships = array(), note = 'no ship is near enough to scan. pioneer_radar shows those farther away' } end
 	local ships, reports, seen, range = array(), {}, {}, hasRadar() and RADAR_RANGE or EYE_RANGE
 	for i, s in ipairs(targets) do
 		-- out of reach, only what was found before counts
 		local known = P:DistanceTo(s) < range and look(s) or S.known[s]
-		if not known then error('that ship is out of reach of the sensors. Nothing was done.', 0) end
+		if not known then error(string.format('that ship is too far away to scan: %g km, and a scan reaches %g km. Nothing was done.', km(P:DistanceTo(s)), km(range)), 0) end
 		reports[i], seen[i] = known, S.shown[s] or {}
 		S.met[s] = true
 		local all, level, sure = Scan.pilot(seen[i])
@@ -1681,6 +1745,13 @@ local commands = {
 
 	nearby = { args = { name = 'string', kind = 'string', limit = 'number' }, run = nearby },
 
+	radar = { args = { target = 'string', name = 'string', kind = 'string', flying = 'boolean', distance_km = 'number', limit = 'number', skip = 'number' }, run = function(a) -- cs37
+		local one = a.target and findShip(a.target)
+		local out = onRadar({ body = one, name = a.name, kind = a.kind, flying = a.flying, distance_km = a.distance_km, limit = a.limit, skip = a.skip })
+		if one and out.found == 0 then error(one.label .. ' is out of sight now. Nothing was done.', 0) end
+		return out
+	end },
+
 	station = { args = { show = 'string', ad = 'string', name = 'string', part = 'string' }, run = function(a)
 		if a.show == 'board' then return board(a) end
 		if a.show == 'prices' then return prices(a) end
@@ -1710,6 +1781,8 @@ local commands = {
 	end },
 
 	alliance = { args = { action = 'string', group = 'string', deal = 'string' }, run = alliance },
+
+	distress = { args = { action = 'string', offer = 'number' }, run = distressCall }, -- cs33
 
 	practice = { args = { scenario = 'string' }, run = function(a) return Practice.start(a.scenario) end },
 
@@ -2119,7 +2192,7 @@ Event.Register('onShipDestroyed', function(ship)
 end)
 -- One script can listen to an event only once, so everything about a hit is here
 Event.Register('onShipHit', function(ship, by)
-	if not S or not ship:IsPlayer() then return end
+	if not S or not ship:IsPlayer() or EscapePod.active() then return end -- cs29: shots at the pod do no harm
 	local hull, first = ship:GetHullPercent(), false
 	if by and by:exists() and by:isa('Ship') and by ~= ship and not S.attackers[by] and not Alliances.helps(by) then
 		shipHandle(by)
@@ -2186,6 +2259,19 @@ Standing.news = function(text, wake, keep) if S then event(text, wake); chatLine
 
 -- cs14
 Masks.news = function(text) if S then event(text); chatLine('note', text) end end
+
+-- cs29: the ship is lost, and everybody is in the escape pod. The AI keeps its permission, its orders and its memory
+EscapePod.news = function(text, wake) if S then event(text, wake); chatLine('note', text) end end
+Event.Register('onPlayerShipLost', function()
+	if not S then return end
+	finish('failed', 'the ship is lost')
+	S.react, S.offer = nil, nil
+	endFight('lost the ship')
+	S.attackers, S.shown = {}, {}
+end)
+
+-- cs33
+DistressCall.news = function(text, wake) if S then event(text, wake); chatLine('note', text) end end
 
 -- cs11
 TollTakers.news = function(text, wake) if S then event(text, wake); chatLine('note', text) end end

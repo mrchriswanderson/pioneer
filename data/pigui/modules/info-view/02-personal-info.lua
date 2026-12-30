@@ -16,6 +16,7 @@ local icons = ui.theme.icons
 local textTable = require 'pigui.libs.text-table'
 
 local l = Lang.GetResource("ui-core")
+local lage = Lang.GetResource("module-age") -- FORK: cs30 -- CustomCodeDoc/change-sets/cs30-age.md
 
 local itemSpacing = ui.rescaleUI(Vector2(6, 12), Vector2(1920, 1200))
 
@@ -23,6 +24,14 @@ local face = nil
 
 local function drawPlayerInfo()
     local player = Character.persistent.player
+
+	-- FORK: cs30
+	textTable.withHeading(l.PERSONAL_INFORMATION, orbiteer.heading, {
+		{ lage.AGE .. ":", tostring(player:GetAge()) },
+		{ lage.BORN .. ":", player:GetBirthday() },
+	})
+
+	ui.newLine()
 
 	textTable.withHeading(l.COMBAT, orbiteer.heading, {
 		{ l.RATING, l[player:GetCombatRating()] },

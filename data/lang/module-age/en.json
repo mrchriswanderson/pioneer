@@ -1,0 +1,10 @@
+{
+  "AGE": {
+    "description": "How old a person is, in years. A label, and the heading of a column",
+    "message": "Age"
+  },
+  "BORN": {
+    "description": "Label of a person's date of birth",
+    "message": "Born"
+  }
+}

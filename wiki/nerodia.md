@@ -60,7 +60,7 @@ It's main role is mid to long range bulk cargo transportation. Due to it's low m
 
 ## Thrusters and turning
 
-> **Coming in r3 of our fork.** In r2 the place of the thrusters does not count yet. How it works: [Thrusters](thrusters.md).
+> **New in r3 of our fork.** Before r3, the place of the thrusters did not count. How it works: [Thrusters](thrusters.md).
 
 Time to turn around, by 180 degrees, calculated from the thrusters in the model:
 

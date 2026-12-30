@@ -34,6 +34,7 @@ public:
 	void DoFixspeedTakeoff(SpaceStation *from = nullptr);
 
 	virtual void SetShipType(const ShipType::Id &shipId) override;
+	void LaunchEscapePod(const ShipType::Id &podId); // FORK: cs29 -- CustomCodeDoc/change-sets/cs29-escape-pod.md
 
 	PlayerShipController *GetPlayerController() const;
 	//XXX temporary things to avoid causing too many changes right now

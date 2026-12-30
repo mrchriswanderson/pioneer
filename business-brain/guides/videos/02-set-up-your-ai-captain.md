@@ -20,7 +20,7 @@ metadata:
 | 0:55 | Open the app. The macOS warning. **Done**, Settings, **Open Anyway** | "The Mac stops it, because this is a hobby project and not signed with Apple. This is how you allow it. Only do this for software whose source you trust." |
 | 1:30 | Terminal: `npm ci --ignore-scripts` | "Open the Terminal in the copilot folder and paste this line. It gets the parts that the copilot needs." |
 | 2:00 | Terminal: `claude mcp add ...` and `claude mcp list` | "This line tells Claude where the copilot is. And this one checks it. If you see 'pioneer', the cable is plugged in." |
-| 2:40 | The two `git` lines. The folder opens | "Now we give it something to know. We call it the Business Brain. It is what you would tell a new intern on the first day: refuel every time, look at the hull, and there is no insurance." |
+| 2:40 | The two `git` lines. The folder opens | "Now we give it something to know. We call it the Business Brain. It is what you would tell a new intern on the first day: refuel every time, look at the hull, and nobody pays for a lost ship." |
 | 3:20 | The six captains on GitHub | "And you choose who it is. Quill is careful. Brakk is not. For the first flight I take Pip, the intern, because Pip explains everything." |
 | 3:50 | Start the AI app in the `business-brain` folder. Type the sentence from the guide | "Start your AI in this folder, and say: be my copilot in Pioneer, as Pip, and keep listening for me in the game." |
 | 4:20 | In the game: new game, Mars. The window. The first hello | "There it is. From now on I write in the game." |

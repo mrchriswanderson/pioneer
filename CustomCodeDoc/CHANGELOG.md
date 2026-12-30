@@ -27,6 +27,45 @@ metadata:
 
 - [cs41](change-sets/cs41-star-colors.md): the color of a star comes from published physics, in code of our own, in place of code with no clear license. Stars look paler and closer to nature.
 
+## 2026-12-29 -- A distress call for a ship without fuel
+
+**Work item:** B-160
+**Status:** `LIVE-VERIFIED` in hidden games, for r3.1. Not yet tried with a real AI
+
+- [cs33](change-sets/cs33-distress-call.md): a ship that runs dry can call for help. A station, a passing trader or a friendly band of pirates brings hydrogen for a price. Pirates may hear the
+  call too. The copilot has the tool `pioneer_distress`, and the player decides about the call and the price.
+
+## 2026-12-29 -- The escape pod
+
+**Work item:** B-121
+**Status:** `LIVE-VERIFIED` in hidden games, for r3.1. Not yet tried with a real AI
+
+- [cs29](change-sets/cs29-escape-pod.md): losing the ship no longer ends the game. A pod saves everybody, a ship picks it up, and the player starts again at a station with a simple ship.
+  Money, reputation, the Log Book and the AI's memory stay. The ship, its equipment and its cargo are lost.
+
+## 2026-12-29 -- Everybody has an age
+
+**Work item:** B-130, its first part
+**Status:** `LIVE-VERIFIED` in test copies, for r3.1
+
+- [cs30](change-sets/cs30-age.md): every person has a birth date, and time awake is counted apart from calendar time. The player starts at 25. The player's page, the crew list, the hiring
+  advert and the AI show the age. It changes nothing else. People in older saved games get an age that then stays.
+
+## 2026-12-29 -- The AI sees what the radar screen shows
+
+**Work item:** B-167
+**Status:** `LIVE-VERIFIED` in a hidden game, for r3.1. Not yet tried with a real AI
+
+- [cs37](change-sets/cs37-ai-sees-radar.md): the copilot has the tool `pioneer_radar`, and sees ships, cargo, missiles and hyperspace clouds up to 1,000,000 km, as the player does. Before, it knew ships
+  up to 100 km. Scans, fights and warnings keep their distances.
+
+## 2026-12-29 -- Find my ship, on the system map
+
+**Work item:** B-171
+**Status:** `COMMITTED`, for r3.1. Measured in a hidden game; nobody has looked at the button, the rings or the key yet
+
+- [cs38](change-sets/cs38-find-my-ship.md): a button and the key **H** center the system map on the player's ship, also in the flat atlas and when the map shows another star. On the galaxy map they go to the system where the ship is.
+
 ## 2026-12-29 -- r3 is published
 
 **Work item:** sec. 4.1 of the [backlog](backlog.md)

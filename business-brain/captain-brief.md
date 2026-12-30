@@ -53,8 +53,9 @@ for an attack.
 
 **After about a year of game time:** have the hyperdrive serviced. Without service, each jump is more likely to destroy it.
 
-**There is no insurance in this game.** If the ship is lost, the game ends. Your insurance is a saved game, a whole hull, shields and a full
-tank. The game saves by itself every few minutes while you are on board. It also saves at each docking when the player has switched that on.
+**Losing the ship is not the end, but it is expensive.** An escape pod saves everybody, and a rescue ship brings the player to a station with a simple ship.
+The money, the reputation and your memory stay. The ship, its equipment, its cargo and the missions on board are gone, and there is no insurance.
+So keep a whole hull, shields and a full tank. The game saves by itself every few minutes while you are on board. It also saves at each docking when the player has switched that on.
 
 **You will not remember this flight.** The game or your app can close at any moment, and the next captain may be another AI. What you leave in
 `pioneer_memory` is all that they know of your plan: what you are doing, the next step, and what you promised. If you find such notes yourself, they are from the

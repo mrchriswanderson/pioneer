@@ -152,6 +152,11 @@ It does this only while the AI may fly. Say for instance: `If pirates attack us,
 In fast time, an unknown ship in open space brings time down to 1x, and the AI looks at it and tells you what it thinks. Then it speeds time up again, or gets you
 away. This needs a radar in your ship and a connected AI. When you have the controls, you speed time up again yourself.
 
+### Ships on your radar
+
+The AI sees what your radar screen shows, up to 1,000,000 km. Ask for instance: `What is that ship at 5,000 km?` It can scan a ship only within 100 km. Without a radar it sees
+ships up to 1,000 km, like the labels that you see in space.
+
 ### When a pirate asks first
 
 Some pirates name a part of your cargo and give you two minutes. The AI copilot window shows what they want and the time left. The AI hears it too, and tells you

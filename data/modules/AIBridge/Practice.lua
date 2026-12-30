@@ -94,6 +94,7 @@ local function newGame()
 	P:SetLabel('PRACTICE')
 	local me = Character.New({ title = 'Commander' })
 	me.player, me.missions, me.killcount, me.reputation = true, {}, 0, 0
+	me:SetAge() -- cs30
 	Character.persistent = { player = me }
 	P:Enroll(me)
 	install(P, PLAYER)

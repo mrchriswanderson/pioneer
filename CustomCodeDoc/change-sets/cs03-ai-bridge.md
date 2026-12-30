@@ -94,7 +94,7 @@ only sets the rules before.
 
 | Part | Does |
 | --- | --- |
-| `contacts()` | What the sensors know: ships within 100 km with a radar, 10 km without one; hull and shields only with a target scanner. Combat reads nothing else, so that other sensors can later change it |
+| `contacts()` | What a scan and a fight reach, not all that the AI sees ([cs37](cs37-ai-sees-radar.md)): ships within 100 km with a radar, 10 km without one; hull and shields only with a target scanner. Combat reads nothing else, so that other sensors can later change it |
 | `react()` | The standing order, at the first hit of each attacker: `escape` (the start setting), `attack` or `report`. Only while the AI may fly |
 | `attack()` | `Ship:AIKill`, the autopilot of the pirates. Lasers only |
 | `updateFight()` | Ends the fight when the target is destroyed or gone, and turns it into an escape when the hull is below `run_below_hull` |

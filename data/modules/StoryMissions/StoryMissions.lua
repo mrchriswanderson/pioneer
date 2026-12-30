@@ -584,6 +584,18 @@ end
 Event.Register('onCreateBB', onCreateBB)
 Event.Register('onUpdateBB', onUpdateBB)
 Event.Register('onPlayerDocked', onPlayerDocked)
+-- cs29: the ship is lost, and with it the cargo or the passenger. Nobody blames the player
+Event.Register('onPlayerShipLost', function()
+	for i = #S.missions, 1, -1 do
+		local m = S.missions[i]
+		if m.amount or m.passenger then
+			if m.passenger then Passengers.DisembarkPassenger(Game.player, m.client) end
+			m:Remove()
+			table.remove(S.missions, i)
+			ended(m.title, m.by, "the player's ship was lost on the way")
+		end
+	end
+end)
 Event.Register('onLeaveSystem', function(ship) if ship:IsPlayer() then onLeaveSystem() end end)
 Event.Register('onEnterSystem', onEnterSystem)
 
