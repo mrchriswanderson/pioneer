@@ -1266,7 +1266,7 @@ local function updateProgram()
 		return finish(ok and 'reached' or 'ended', ok and yes or no)
 	end
 	-- a command of the mining may have ended in this very frame, and its event comes in the next one
-	p.idle = not P:GetCurrentAICommand() and not Game.paused and (p.idle or 0) + 1 or 0
+	p.idle = not P:GetCurrentAICommand() and not Game.paused and not p.holding and (p.idle or 0) + 1 or 0
 	if p.frames > 5 and p.idle > (p.action == 'mine' and 10 or 0) then
 		finish('stopped', 'the autopilot was switched off in the game')
 	end

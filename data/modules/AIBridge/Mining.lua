@@ -108,6 +108,9 @@ local function wanted(p, piece)
 end
 
 -- cs52: the heaviest piece that is caught whole
+-- cs61: seconds. p.holding: the program itself holds the ship without the autopilot, so nobody has switched it off
+local BRAKE_S = 20
+
 local function limit(p) return math.min(hold():GetFreeSpace(), p.max_tons or math.huge) end
 
 -- The nearest piece that is worth catching. One that must be broken first counts as farther away than all that fit.
@@ -155,12 +158,15 @@ end
 -- cs52: all good pieces of a shot come first, then its rubbish, and then the next shot. When the hold is full, only the rubbish
 -- cs61: before a new shot come the rocks that the ship left here on another visit, a few at a time
 local function goOn(p)
+	p.holding = nil
 	local piece, rubbish = choose(p)
 	if (not piece or rubbish) and not p.ended and p.floating ~= false then
 		local keep = nil
 		if p.turn ~= 'ore' then keep = p.keep end
 		if Sites.place(p.target, keep, limit(p)) > 0 then
 			p.piece, p.done, p.step, p.wait_until = nil, nil, 'collecting', Game.time + 1 -- the game finds new rocks one step later
+			p.holding = true
+			Mining.hover() -- or the autopilot fires in this second
 			Mining.site(p)
 			return true
 		end
@@ -289,10 +295,22 @@ function Mining.update(p)
 	local station = working and stationNear(P)
 	if station then return 'stopped', station .. ' is near, where weapons are a crime' end
 
-	-- cs61: collect first. The ship has come down to the place, and has not fired yet
-	if working and not p.arrived and P:GetAltitudeRelTo(p.target) < 1500 and P:GetVelocityRelTo(p.target):length() < 20 then
-		p.arrived = true
-		if p.floating ~= false and p.mined.floating then goOn(p); return end
+	-- cs61: collect first. The autopilot fires while the ship still comes down, so the ship stops before that
+	if working and not p.arrived and P:GetAltitudeRelTo(p.target) < 1500 then
+		local keep = nil
+		if p.turn ~= 'ore' then keep = p.keep end
+		if p.floating == false or Sites.floating(p.target, keep) == 0 then
+			p.arrived = true
+		else
+			if not p.brake_until then
+				p.brake_until, p.step, p.holding = Game.time + BRAKE_S, 'slowing down', true
+				Mining.hover()
+			end
+			if P:GetVelocityRelTo(p.target):length() >= 20 and Game.time < p.brake_until then return end
+			p.arrived = true
+			goOn(p)
+			return
+		end
 	end
 	if p.wait_until then
 		if Game.time < p.wait_until then return end

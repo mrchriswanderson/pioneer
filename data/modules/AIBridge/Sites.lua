@@ -53,6 +53,13 @@ function Sites.floating(body, keep)
 	return tons, worth, goods
 end
 
+-- Remembers so many tons of ore at an asteroid
+function Sites.add(body, name, tons)
+	local s, all = site(body), Sites.floating(body)
+	local t = math.min(tons, Sites.MOST_T - all)
+	if t > 0 then s.goods[name] = (s.goods[name] or 0) + t end
+end
+
 -- Takes away the rocks at asteroids that the ship has left. Rubbish and boxes stay, as before, until their time is over
 function Sites.gather()
 	local P = Game.player
@@ -62,9 +69,7 @@ function Sites.gather()
 		if c:exists() and c:IsRock() and c ~= target then
 			local moon, kind = c.frameBody, Rocks.kindOf(c)
 			if kind and kind ~= Commodities.rubbish and isAsteroid(moon) and P:GetAltitudeRelTo(moon) > Sites.LEFT then
-				local s, all = site(moon), Sites.floating(moon)
-				local t = math.min(c:GetTons(), Sites.MOST_T - all)
-				if t > 0 then s.goods[kind.name] = (s.goods[kind.name] or 0) + t end
+				Sites.add(moon, kind.name, c:GetTons())
 				Space.TakeRock(c)
 			end
 		end

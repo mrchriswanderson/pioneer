@@ -13,7 +13,7 @@ metadata:
 | --- | --- |
 | **Change set** | cs61 |
 | **Work item** | B-280, [issue 212](https://github.com/mrchriswanderson/pioneer/issues/212), and the bugs B-283, [issue 218](https://github.com/mrchriswanderson/pioneer/issues/218), and B-284, [issue 219](https://github.com/mrchriswanderson/pioneer/issues/219) |
-| **Status** | `COMMITTED`, compiled, not run in a game yet. For r3.2, in the test copy after test 3 (Chris) |
+| **Status** | `COMMITTED`, seen to work in a hidden game, but not yet through the AI's connection. For r3.2, in the test copy after test 3 (Chris) |
 | **Touches, upstream's** | `src/lua/LuaSpace.cpp` |
 | **Files of ours** | `data/modules/AIBridge/Sites.lua`, and additions to `Mining.lua` and `AIBridge.lua` there, `src/MinedPiece.h`, `src/MinedPiece.cpp`, `copilot/src/server.ts`, `business-brain/work/mining.md`, the test `loose-ore` |
 
@@ -49,8 +49,17 @@ Calculated, not flown, with the flights, for a hold of 32 t: about $41,000 an ho
 
 - `Sites.lua` has the tons, the turns and the numbers. It looks every 10 seconds of game time for rocks that are left behind.
 - New for scripts: `Space.SpawnRock` and `Space.TakeRock`. A new rock is found by the game one step later, so the program waits a second.
+- The ship stops below 1,500 m before it collects, because the autopilot fires while it still comes down. While it stops or waits for rocks, no autopilot is on, and `holding` tells `AIBridge.lua` that nobody switched it off.
 - `Mining.lua`: `goOn` asks for remembered rocks before a new shot, and `wanted` follows the turn.
 
 ## 5. Tests
 
-`CustomCodeBuildScripts/tests/loose-ore.sh`: three visits with a saved game between them. It has not passed yet. Seen on 2026-12-30: after the first visit 38 t of 38 t were remembered, also in the saved game, and the next visit chose the turn of the ore. The collecting itself has not been seen. Not covered: a real AI, and docking at a real station.
+`CustomCodeBuildScripts/tests/loose-ore.sh`: three visits with a saved game between them. It passes (2026-12-30):
+
+| Visit | What happened |
+| --- | --- |
+| First, best goods | 40 t of ore stayed, and 40 t were remembered, also in the saved game |
+| Second, the ore | 16 t caught without a shot at the ground, and the hold was full. 24 t stayed remembered |
+| Third, best goods | Precious metals only |
+
+`ai-rocks` got a last part, where the mining of the AI collects remembered ore. **That part has not run yet.** Not covered: a real AI, docking at a real station, and the names of goods at the market.
