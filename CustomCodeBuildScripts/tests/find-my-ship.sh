@@ -3,15 +3,16 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/tests/find-my-ship.sh
-# Version: 1.0.1
-# Changed: 2026-12-29 12:48:01 PM PST
+# Version: 1.1.0
+# Changed: 2026-12-29 05:37:19 PM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   FORK: cs38 -- CustomCodeDoc/change-sets/cs38-find-my-ship.md
 #   Looks for the player's ship on the system map, in a hidden window: docked at Cydonia, in the
-#   flat atlas, while the map shows another star, in orbit around Mars, and on the galaxy map. It fails
+#   flat atlas, while the map shows another star, in orbit around Mars, on the galaxy map, and
+#   with the button on the bar at the top of the screen, docked and in flight. It fails
 #   when the ship, or in the atlas its planet, is not in the middle of the screen after two seconds.
-#   It does not press the key, and does not look at the picture.
+#   It does not use the mouse or a key, and does not look at the picture.
 #   Started by CustomCodeBuildScripts/test-mac.sh.
 #
 #   Limit: 90 seconds
@@ -75,13 +76,46 @@ local function take_off()
 end
 local function flying() return Game.player.flightState == 'FLYING' end
 
+-- The button on the bar at the top of the screen: the bar draws it, and here it answers that somebody clicked on it
+local press_bar = false
+local real_button = ui.mainMenuButton
+ui.mainMenuButton = function(icon, tooltip, ...)
+	local clicked = real_button(icon, tooltip, ...)
+	if press_bar and tooltip:find('##flight_bar', 1, true) then
+		press_bar = false
+		return true
+	end
+	return clicked
+end
+
+-- When the rings around the ship were last drawn
+local marking, ring_at = false, nil
+local real_mark, real_circle = FindMyShip.mark, ui.addCircle
+FindMyShip.mark = function(...)
+	marking = true
+	real_mark(...)
+	marking = false
+end
+ui.addCircle = function(...)
+	if marking then ring_at = ui.getTime() end
+	return real_circle(...)
+end
+
+local function check_bar(name)
+	if press_bar then say('FAIL %s: the bar has no button', name) end
+	if Game.CurrentView() ~= 'SystemView' or Game.systemView:GetDisplayMode() ~= 'Orrery' then say('FAIL %s: the system map is not open', name) end
+	if not ring_at or ui.getTime() - ring_at > 0.5 then say('FAIL %s: no rings around the ship', name) end
+end
+
 -- Each step starts and waits, when it has to, then prepares, then finds the ship, then checks
 local steps = {
 	{ name = 'docked', prepare = function() Game.SetView('SystemView') Game.systemView:SetDisplayMode('Orrery') end },
+	{ name = 'bar, docked', bar = true, prepare = function() Game.SetView('StationView') end },
 	{ name = 'docked, atlas', atlas = true, prepare = function() Game.systemView:SetDisplayMode('Atlas') end },
 	{ name = 'atlas of another star', atlas = true, prepare = other_star },
 	{ name = 'map of another star', prepare = function() Game.systemView:SetDisplayMode('Orrery') other_star() end },
 	{ name = 'in orbit', start = take_off, ready = flying, prepare = function() Game.systemView:ResetViewpoint() Space.PutShipIntoOrbit(Game.player, mars()) end },
+	{ name = 'bar, in flight, after the atlas of another star', bar = true, prepare = function() Game.systemView:SetDisplayMode('Atlas') other_star() Game.SetView('WorldView') end },
 	{ name = 'galaxy map', galaxy = true, prepare = function() other_star() Game.SetView('SectorView') end },
 	{ name = 'in orbit, atlas', atlas = true, prepare = function() Game.SetView('SystemView') Game.systemView:SetDisplayMode('Atlas') end },
 }
@@ -101,9 +135,10 @@ ui.registerModule('game', { id = 'find-my-ship-test', draw = function()
 		s.prepare()
 		phase, since = 'find', now
 	elseif phase == 'find' and now - since > 1 then
-		FindMyShip.find()
+		if s.bar then press_bar, ring_at = true, nil else FindMyShip.find() end
 		phase, since = 'check', now
 	elseif phase == 'check' and now - since > 2 then
+		if s.bar then check_bar(s.name) end
 		if s.galaxy then check_galaxy(s.name) else check(s.name, s.atlas) end
 		step, phase, since = step + 1, 'start', now
 		if not steps[step] then say('ready') end
@@ -133,11 +168,12 @@ if grep -qE "$ERRORS|FINDTEST FAIL" "$LOG" || [ "$status" -ne 0 ]; then
   echo "[find-my-ship] Error: an error at the end, or exit status $status" >&2
   exit 1
 fi
-echo "The map finds the ship: docked, in orbit, in the atlas and from another star."
+echo "The map finds the ship: docked, in orbit, in the atlas, from another star and with the button on the bar."
 
 #=====================================================================================\
 # Change Log (oldest first; add new entries at the end)
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # 2026-12-29 - 1.0.0: First version, for cs38.
 # 2026-12-29 - 1.0.1: The ship takes off before it is put into orbit.
+# 2026-12-29 - 1.1.0: The button on the bar at the top of the screen (cs42).
 #-------------------------------------------------------------------------------------/

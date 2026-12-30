@@ -5,6 +5,7 @@ local Game = require 'Game'
 local Lang = require 'Lang'
 local lui = Lang.GetResource("ui-core");
 local ui = require 'pigui'
+local FindMyShip = require 'pigui.modules.find-my-ship' -- FORK: cs42 -- CustomCodeDoc/change-sets/cs42-find-my-ship-in-flight.md
 local Vector2 = _G.Vector2
 
 local player = nil
@@ -68,6 +69,10 @@ local function buttons_map(current_view)
 		end
 	end
 
+	-- FORK: cs42 -- one click opens the system map with the ship in the middle
+	ui.sameLine()
+	if FindMyShip.barButton() then current_map_view = "SystemView" end
+
 	if ui.noModifierHeld() and ui.isKeyReleased(ui.keys.f2) then
 		if onmap then
 			Game.SetView("WorldView")
@@ -107,7 +112,7 @@ local function displayFxWindow()
 	player = Game.player
 	local current_view = Game.CurrentView()
 
-	local numButtons = Game.player:IsDocked() and 6 or 5
+	local numButtons = Game.player:IsDocked() and 7 or 6 -- FORK: cs42 -- one more
 	local window_width = mainButtonSize.x * numButtons + ui.getItemSpacing().x * (numButtons - 1) + ui.getWindowPadding().x * 2
 	local window_height = mainButtonSize.y + ui.getWindowPadding().y * 2
 	ui.setNextWindowSize(Vector2(window_width, window_height), "Always")
