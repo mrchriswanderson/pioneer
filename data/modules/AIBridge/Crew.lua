@@ -44,7 +44,8 @@ local function asks(c) return talk(c).wage or c.estimatedWage end
 
 -- ---------------------------------------------------------------------------------------------------------------------
 
-local function freePlaces() return math.max(0, ShipDef[Game.player.shipId].maxCrew - Game.player:CrewNumber()) end
+-- Seats and cabins together, and how many of them are seats (cs71)
+local function freePlaces() return Game.player:GetFreeCrewPlaces() end
 
 local function wages()
 	local week, owed = 0, 0
@@ -88,7 +89,8 @@ local function list(_, tools)
 		}
 	end
 	local week, owed = wages()
-	return { crew = people, free_places = freePlaces(), needed_to_launch = def.minCrew, wages_per_week = round(week), we_owe = owed > 0 and round(owed) or nil, money = round(PlayerState.GetMoney()),
+	local places, seats = freePlaces()
+	return { crew = people, free_places = places, free_seats = seats, crew_in_passenger_cabins = Game.player:GetCrewInCabins(), needed_to_launch = def.minCrew, wages_per_week = round(week), we_owe = owed > 0 and round(owed) or nil, money = round(PlayerState.GetMoney()),
 		note = 'a skill of 34 is average, 45 is very good. The player has 15 at the start' }
 end
 
@@ -101,8 +103,9 @@ local function candidates(_, tools)
 			test = t.tested, may_be_asked_for_less = not t.haggled, said_no_to = t.refused and round(t.refused) or nil }
 	end
 	local week = wages()
-	return { station = station.label, candidates = people, free_places = freePlaces(), wages_per_week_now = round(week), money = round(PlayerState.GetMoney()),
-		note = #people == 0 and 'nobody is for hire here now' or "the wage counts all four skills, also those we do not need. 'test' shows them, roughly. " .. (freePlaces() == 0 and 'THERE IS NO FREE PLACE for one more on this ship' or "'hire' asks the player") }
+	local places, seats = freePlaces()
+	return { station = station.label, candidates = people, free_places = places, free_seats = seats, wages_per_week_now = round(week), money = round(PlayerState.GetMoney()),
+		note = #people == 0 and 'nobody is for hire here now' or "the wage counts all four skills, also those we do not need. 'test' shows them, roughly. " .. (places == 0 and 'THERE IS NO FREE PLACE for one more on this ship: no seat and no free passenger cabin' or seats == 0 and "All seats are taken, so one more would live in a passenger cabin. 'hire' asks the player" or "'hire' asks the player") }
 end
 
 -- ---------------------------------------------------------------------------------------------------------------------
@@ -136,17 +139,21 @@ local function hire(a, tools)
 	if wage ~= wage or wage < asks(c) then no(c.name .. ' asks for ' .. money(asks(c)) .. " a week. For less, use 'haggle' first") end
 	if wage > asks(c) + 100 then no 'that is more than $100 above what they ask' end
 	if t.refused and wage <= t.refused then no(c.name .. ' said no to ' .. money(t.refused) .. ' a week. Only a higher wage is a new offer') end
-	if freePlaces() == 0 then no 'there is no free place on this ship for one more' end
+	if freePlaces() == 0 then no 'there is no free place on this ship for one more: no seat and no free passenger cabin' end
+	local _, seats = freePlaces()
 
 	local week = wages() + wage
 	local text = string.format('Hire %s, age %d, for %s a week%s', called(c), c:GetAge(), money(wage), week > wage and '. All wages are then ' .. money(week) .. ' a week' or '')
+	if seats == 0 then text = text .. '. There is no free seat, so ' .. c.name .. ' lives in a passenger cabin, and that place is not free for passengers' end
 	local weeks = math.floor(PlayerState.GetMoney() / week)
 	if weeks < FEW_WEEKS then text = text .. string.format('. CAREFUL: our money pays that for %d week%s', weeks, weeks == 1 and '' or 's') end
 
 	return tools.ask(text, function()
 		if Game.player:GetDockedWith() ~= station then error('the ship has left the station', 0) end
 		if candidate(station, a.person) ~= c or asks(c) > wage then error(c.name .. ' now asks for more', 0) end
-		if freePlaces() == 0 then error('there is no free place any more', 0) end
+		local places, seatsNow = freePlaces()
+		if places == 0 then error('there is no free place any more', 0) end
+		if seats > 0 and seatsNow == 0 then error('the last seat is taken now, and only a cabin is free', 0) end
 		if wage > asks(c) then Hiring.raise(c, asks(c), wage - asks(c)); t.wage = nil end
 		local answer = Hiring.signOn(station, c, wage)
 		if answer == 'refused' then

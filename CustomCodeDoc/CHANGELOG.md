@@ -20,6 +20,15 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-30 -- Crew in passenger cabins (cs71)
+
+**Work item:** B-322, [issue 272](https://github.com/mrchriswanderson/pioneer/issues/272)
+**Status:** `AWAITING REVIEW`, for r4
+
+- A crew member lives in a passenger cabin when all seats are taken, so a Coronatrix can have a crew of two beside the player.
+- After the escape pod, those who find a seat or a cabin in the new ship stay.
+- Tested without the game only: [cs71](change-sets/cs71-crew-in-cabins.md).
+
 ## 2026-12-30 -- The AI hires crew (cs70)
 
 **Work item:** B-059, [issue 269](https://github.com/mrchriswanderson/pioneer/issues/269)

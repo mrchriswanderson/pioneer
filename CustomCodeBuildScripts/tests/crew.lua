@@ -128,6 +128,13 @@ local function press(label)
 	pump()
 end
 
+-- The places for a cabin in a ship
+local function HullConfigSlots(id)
+	local out = {}
+	for k, slot in pairs(require 'HullConfig'.GetHullConfig(id).slots) do if slot.type:find '^cabin' then out[k] = slot end end
+	return out
+end
+
 local function person(name, skill, title)
 	local c = { name = name, title = title }
 	c.engineering, c.piloting, c.navigation, c.sensors, c.intelligence, c.lawfulness, c.playerRelationship = skill, 34, 34, 34, 34, 34, 34
@@ -156,6 +163,14 @@ local function begin(ship, asks, allowed)
 	saved { asks_about = asks or 'risky', spend_limit = 0 }
 	pump()
 	if allowed ~= false then press 'Let the AI fly' end
+end
+
+-- A passenger cabin in the ship (cs71)
+local function cabin(id, slot)
+	local set = P:GetComponent('EquipSet')
+	local e = Equipment.Get(id):Instance()
+	assert(set:Install(e, set:GetSlotHandle(slot)), id)
+	return e
 end
 
 local n = 0
@@ -357,6 +372,77 @@ click(1); has('hired', shown, 'settled on board')
 check('by hand it works as before', aboard(ana) and ana.contract.wage == 85 and #Hiring.peopleAt(station) == 2)
 click(0); click(1); click(1)
 has('no room for the next one', shown, 'space for me')
+
+-- ---------------------------------------------------------------------------------------------------------------------
+-- Crew in passenger cabins (cs71)
+
+local Passengers = require 'Passengers'
+begin 'coronatrix'
+check('no place without a cabin', P:GetFreeCrewPlaces() == 0)
+local one, two = cabin('misc.cabin_s1', 'cabin_s1_1'), cabin('misc.cabin_s1', 'cabin_s1_2')
+check('two cabins are two places', P:GetFreeCrewPlaces() == 2, P:GetFreeCrewPlaces())
+has('the list says where', order { action = 'candidates' }, 'would live in a passenger cabin')
+text = order { action = 'hire', person = handle 'Ana' }
+has('the question says it', text, 'Ana lives in a passenger cabin')
+press 'Yes, do it'
+check('Ana is on board, in a cabin', aboard(ana) and P:GetCrewInCabins() == 1 and Passengers.CheckEmbarked(P, { ana }) == 1)
+check('one cabin is left for passengers', Passengers.CountFreeBerths(P) == 1)
+check('the ship may launch', P:HasCorrectCrew())
+local hers = one:HasPassenger(ana) and one or two
+check('the cabin of Ana cannot be sold', not hers:CanBeSold())
+local guest = person('Guest', 15)
+Passengers.EmbarkPassenger(P, guest)
+check('a passenger takes the last place', P:GetFreeCrewPlaces() == 0 and P:GetCrewInCabins() == 1)
+_, why = order { action = 'hire', person = handle 'Tom' }
+has('and then nobody can come', why, 'no free passenger cabin')
+order { action = 'dismiss', person = handle 'Ana' }; press 'Yes, do it'
+check('Ana leaves the cabin', not aboard(ana) and Passengers.CheckEmbarked(P, { ana }) == 0 and hers:CanBeSold())
+check('the passenger stays', Passengers.CheckEmbarked(P, { guest }) == 1 and Passengers.CountOccupiedBerths(P) == 1)
+
+-- Seats come first, and a seat that gets free is taken
+begin 'xylophis'
+cabin('misc.cabin_s1', next(HullConfigSlots 'xylophis'))
+order { action = 'hire', person = handle 'Ana' }; press 'Yes, do it'
+check('Ana has the seat', P:GetCrewInCabins() == 0)
+order { action = 'hire', person = handle 'Tom' }; press 'Yes, do it'
+check('Tom has the cabin', P:GetCrewInCabins() == 1 and Passengers.CheckEmbarked(P, { tom }) == 1)
+check('three are a correct crew', P:HasCorrectCrew() and P:CrewNumber() == 3)
+order { action = 'dismiss', person = handle 'Ana' }; press 'Yes, do it'
+check('Tom moves to the seat', P:GetCrewInCabins() == 0 and Passengers.CountFreeBerths(P) == 1 and P:HasCorrectCrew())
+
+-- The seat is taken between the question and the Yes
+begin 'xylophis'
+cabin('misc.cabin_s1', next(HullConfigSlots 'xylophis'))
+order { action = 'hire', person = handle 'Ana' }
+Hiring.signOn(station, tom, 20); pump()
+press 'Yes, do it'
+check('no cabin without saying so', not aboard(ana) and P:GetCrewInCabins() == 0)
+
+-- Another ship: the cabins of the old one are gone. This is what the escape pod does
+begin 'coronatrix'
+cabin('misc.cabin_s1', 'cabin_s1_1'); cabin('misc.cabin_s1', 'cabin_s1_2')
+order { action = 'hire', person = handle 'Ana' }; press 'Yes, do it'
+order { action = 'hire', person = handle 'Tom' }; press 'Yes, do it'
+check('three people in a Coronatrix', P:CrewNumber() == 3 and P:GetCrewInCabins() == 2)
+P.shipId = 'lunarshuttle'
+P:OnShipTypeChanged()
+check('all are still crew, and nobody is in a cabin that is gone', P:CrewNumber() == 3 and P:GetCrewInCabins() == 0 and Passengers.CountOccupiedBerths(P) == 0, Passengers.CountOccupiedBerths(P))
+check('two have no place', P:HouseCrew() == 2, P:HouseCrew())
+check('so the ship cannot launch', not P:HasCorrectCrew())
+cabin('misc.cabin_s1', 'cabin_s1_rear2')
+check('with a cabin it is one', P:HouseCrew() == 1 and P:GetCrewInCabins() == 1)
+
+-- Other ships know only seats
+local other = setmetatable({ shipId = 'coronatrix', cabin_cap = 2 }, shipMeta)
+check('a ship of somebody else has only its seats', other:GetFreeCrewPlaces() == 1 and other:Enroll(setmetatable(person('Pilot', 40), Character.meta)) and not other:Enroll(setmetatable(person('Second', 40), Character.meta)))
+
+-- By hand
+begin 'coronatrix'
+cabin('misc.cabin_s1', 'cabin_s1_1')
+click(0); click(1)
+has('the window says it too', shown, 'live in one of your passenger cabins')
+click(1)
+check('and it works', aboard(ana) and P:GetCrewInCabins() == 1)
 
 print(string.format('%s  %d of %d checks', failed == 0 and 'PASS' or 'FAIL', tests - failed, tests))
 os.exit(failed == 0 and 0 or 1)

@@ -78,7 +78,7 @@ local function stuck(def)
 	local P = Game.player
 	if P:CrewNumber() > def.maxCrew then return string.format('it has room for a crew of %d, and we are %d', def.maxCrew, P:CrewNumber()) end
 	if P.usedCargo > def.cargo then return string.format('it holds %d t, and we carry %d t of cargo', def.cargo, P.usedCargo) end
-	if Passengers.CountOccupiedBerths(P) > 0 then return 'there are passengers in the cabins, and they cannot move to the new ship' end
+	if Passengers.CountOccupiedBerths(P) > P:GetCrewInCabins() --[[ cs71 ]] then return 'there are passengers in the cabins, and they cannot move to the new ship' end
 end
 
 -- What the parts of a new ship can do, all together

@@ -16,6 +16,7 @@ local CommodityType = require 'CommodityType'
 local Character = require 'Character'
 local Comms = require 'Comms'
 local EquipSet = require 'EquipSet'
+local utils = require 'utils' -- FORK: cs71
 
 local l = Lang.GetResource("ui-core")
 
@@ -40,6 +41,7 @@ function Ship:Constructor()
 end
 
 function Ship:OnShipTypeChanged()
+	self:HouseCrew(true) -- FORK: cs71, before the cabins of the old ship are gone
 	-- immediately update any needed components or properties
 	self:GetComponent('EquipSet'):OnShipTypeChanged()
 	-- Reinitialize cargo-related ship properties when changing ship type
@@ -450,6 +452,60 @@ function Ship:GetGPS()
 end
 
 --
+-- FORK: cs71 -- CustomCodeDoc/change-sets/cs71-crew-in-cabins.md
+-- The player's crew sit in the seats of the ship first. When those are full, they live in passenger cabins, in the same way as a
+-- passenger. Such a cabin is not free for passengers and cannot be sold, and saved games keep it.
+
+-- Those of the crew who live in a cabin
+local function crewInCabins(ship)
+	local out = {}
+	if not ship:IsPlayer() then return out end
+	local Passengers = require 'Passengers'
+	for _, c in ipairs(CrewRoster[ship] or {}) do
+		if Passengers.CheckEmbarked(ship, { c }) > 0 then table.insert(out, c) end
+	end
+	return out
+end
+
+-- Method: GetCrewInCabins
+--
+-- How many of the crew live in passenger cabins
+function Ship:GetCrewInCabins() return #crewInCabins(self) end
+
+-- Method: GetFreeCrewPlaces
+--
+-- How many more people can join the crew, and how many of those places are seats. The others are places in passenger cabins
+function Ship:GetFreeCrewPlaces()
+	local seats = math.max(0, ShipDef[self.shipId].maxCrew - #(CrewRoster[self] or {}))
+	if not self:IsPlayer() then return seats, seats end
+	return seats + math.max(0, require 'Passengers'.CountFreeBerths(self)), seats
+end
+
+-- Method: HouseCrew
+--
+-- Gives everybody without a seat a place in a cabin, and frees the cabins that nobody of the crew needs. With 'leave' all
+-- come out of the cabins. 'gone' has just left the crew. Returns how many have no place
+function Ship:HouseCrew(leave, gone)
+	local crew = CrewRoster[self]
+	if not crew or not self:IsPlayer() then return 0 end
+	local Passengers = require 'Passengers'
+	if gone and Passengers.CheckEmbarked(self, { gone }) > 0 then Passengers.DisembarkPassenger(self, gone) end
+	local inside = crewInCabins(self)
+	local need = leave and 0 or math.max(0, #crew - ShipDef[self.shipId].maxCrew)
+	while #inside > need do Passengers.DisembarkPassenger(self, table.remove(inside)) end
+	-- Those who came last
+	for i = #crew, 1, -1 do
+		if #inside >= need then break end
+		local c = crew[i]
+		if not c.player and not utils.contains(inside, c) then
+			if not Passengers.EmbarkPassenger(self, c) then break end
+			table.insert(inside, c)
+		end
+	end
+	return need - #inside
+end
+
+--
 -- Method: Enroll
 --
 -- Enroll a [Character] as a member of the ship's crew
@@ -488,11 +544,12 @@ Ship.Enroll = function (self,newCrewMember)
 		error("Ship:Enroll: newCrewMember must be a Character object")
 	end
 	if not CrewRoster[self] then CrewRoster[self] = {} end
-	if #CrewRoster[self] < ShipDef[self.shipId].maxCrew
+	if self:GetFreeCrewPlaces() > 0 -- FORK: cs71
 	and isNotAlreadyEnrolled(newCrewMember)
 	then
 		newCrewMember:CheckOut() -- Don't want other scripts using our crew for missions etc
 		table.insert(CrewRoster[self],newCrewMember)
+		self:HouseCrew() -- FORK: cs71
 		Event.Queue('onJoinCrew',self,newCrewMember) -- Signal any scripts that care!
 		return true
 	else
@@ -533,6 +590,7 @@ Ship.Dismiss = function (self,crewMember)
 		if crewMember == existingCrewMember
 		then
 			table.remove(CrewRoster[self],key)
+			self:HouseCrew(false, crewMember) -- FORK: cs71
 			Event.Queue('onLeaveCrew',self,crewMember) -- Signal any scripts that care!
 			crewMember:Save() -- Crew member can pop up elsewhere
 			return true
@@ -605,7 +663,7 @@ end
 Ship.HasCorrectCrew = function (self)
 	return (CrewRoster[self] and (
 		#CrewRoster[self] >= ShipDef[self.shipId].minCrew and
-		#CrewRoster[self] <= ShipDef[self.shipId].maxCrew
+		#CrewRoster[self] <= ShipDef[self.shipId].maxCrew + #crewInCabins(self) -- FORK: cs71
 	))
 end
 
