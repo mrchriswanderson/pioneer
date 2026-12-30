@@ -1,5 +1,5 @@
-# Made by CustomCodeBuildScripts/mined-rocks/export.mjs
 version 2
+# Made by CustomCodeBuildScripts/mined-rocks/export.mjs
 
 material "rock" {
 	shader "multi"

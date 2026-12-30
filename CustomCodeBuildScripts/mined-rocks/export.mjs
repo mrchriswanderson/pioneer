@@ -4,6 +4,7 @@
 //
 // For each shape three meshes, finer and coarser. For each kind three textures: color, shine and bumps. And for each
 // pair a .model file, mined_<kind>_<number of the shape>, which src/MinedPiece.cpp asks for.
+import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -69,14 +70,16 @@ function dds(picture) {
 
 fs.mkdirSync(folder, { recursive: true });
 const write = (name, data) => fs.writeFileSync(path.join(folder, name), data);
-SHAPES.forEach((s, i) => { const point = shape(s); for (const [name, n] of DETAIL) write(`rock_${i+1}_${name}.obj`, obj(mesh(point, n))); });
-for (const k of KINDS) {
+const only = process.argv[2];                                   // this program starts itself once for each kind, all at the same time
+if (!only) for (const k of KINDS) spawn(process.execPath, [fileURLToPath(import.meta.url), k.key], { stdio: 'inherit' }).on('exit', code => { if (code) process.exitCode = 1; });
+if (!only) SHAPES.forEach((s, i) => { const point = shape(s); for (const [name, n] of DETAIL) write(`rock_${i+1}_${name}.obj`, obj(mesh(point, n))); });
+for (const k of KINDS.filter(q => q.key === only)) {
 	const s = surface(k), picture = rgb => ({ w: s.w, h: s.h, rgb });
 	write(k.key+'_diff.dds', dds(picture(s.color)));
 	write(k.key+'_spec.dds', dds(half(picture(s.shine))));
 	write(k.key+'_norm.dds', dds(picture(s.bumps)));
-	SHAPES.forEach((_, i) => write(`mined_${k.key}_${i+1}.model`, `# Made by CustomCodeBuildScripts/mined-rocks/export.mjs
-version 2
+	SHAPES.forEach((_, i) => write(`mined_${k.key}_${i+1}.model`, `version 2
+# Made by CustomCodeBuildScripts/mined-rocks/export.mjs
 
 material "rock" {
 	shader "multi"

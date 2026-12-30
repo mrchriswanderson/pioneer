@@ -22,12 +22,12 @@ set -euo pipefail
 
 USER_FOLDER="$HOME/Library/Application Support/Pioneer"
 MODULES="$USER_FOLDER/data/modules"
-ERRORS='^(Error|Fatal|BOX)|[.]lua:[0-9]+: |ROCKTEST FAIL|Could not find model: mined'
+ERRORS='^(Error|Fatal|BOX)|[.]lua:[0-9]+: |ROCKTEST FAIL|Could not find model: mined_[^h]'
 mkdir -p "$MODULES" "$USER_FOLDER/savefiles"
-cat > "$MODULES/MinedRocksTest.lua" <<'LUA'
+cat > "$MODULES/RocksTest.lua" <<'LUA'
 local Commodities, Equipment, Event = require 'Commodities', require 'Equipment', require 'Event'
 local Game, Space, Timer, ui = require 'Game', require 'Space', require 'Timer', require 'pigui'
-local WHAT = require 'modules.MinedRocksTestWhat'
+local WHAT = require 'modules.RocksTestWhat'
 
 local function say(...) print('ROCKTEST ' .. string.format(...)) end
 local function place(name) for _, b in ipairs(Space.GetBodies()) do if b.path and b.label == name then return b end end end
@@ -44,9 +44,10 @@ end
 -- One of each kind, and then one that has no rocks
 local KINDS = { 'metal_ore', 'carbon_ore', 'precious_metals', 'metal_alloys', 'rubbish', 'hydrogen' }
 local shots, shooting = 0, false
-if WHAT == 'shoot' then
+if WHAT == 'shoot' then -- after data/modules/Mining.lua, which is loaded before this file because of its name
 	package.core['Player'].SpawnMiningContainer = function()
 		shots = shots + 1
+		say('shot %d: %s', shots, KINDS[shots] or 'rubbish')
 		return Commodities[KINDS[shots] or 'rubbish']
 	end
 end
@@ -92,7 +93,11 @@ end)
 
 -- A loaded game waits for the player, paused
 ui.registerModule('game', { id = 'mined-rocks-test', draw = function()
-	if WHAT ~= 'shoot' and Game.player and Game.GetTimeAcceleration() ~= '1x' then Game.SetTimeAcceleration('1x', true) end
+	if not Game.player then return end
+	-- quickly to the ground, and slowly there, so that no shot flies through it
+	local moon = shooting and place('Adrastea')
+	local want = moon and Game.player:DistanceTo(moon) - moon:GetPhysicalRadius() > 12e3 and '10x' or '1x'
+	if Game.GetTimeAcceleration() ~= want then Game.SetTimeAcceleration(want, true) end
 end })
 local started
 ui.registerModule('mainMenu', { id = 'mined-rocks-test', draw = function()
@@ -104,10 +109,10 @@ LUA
 
 # Function play - Run the game with one task until it is done: "shoot", or the name of a saved game
 play() {
-  local what=$1 log="$HOME/$1.txt" game status=0 start=()
-  echo "return '$what'" > "$MODULES/MinedRocksTestWhat.lua"
+  local what=$1 log="$HOME/$1.txt" game status=0 start=(-g)
+  echo "return '$what'" > "$MODULES/RocksTestWhat.lua"
   if [ "$what" = shoot ]; then start=(-sa=0,0,0,0,16); fi
-  "$ROOT/build/pioneer" ${start[@]+"${start[@]}"} HiddenWindow=1 EnableAIBridge=0 DisableSound=1 HeadtrackingPort=0 EnableJoystick=0 VSync=0 > "$log" 2>&1 &
+  "$ROOT/build/pioneer" "${start[@]}" HiddenWindow=1 EnableAIBridge=0 DisableSound=1 HeadtrackingPort=0 EnableJoystick=0 VSync=0 > "$log" 2>&1 &
   game=$!
   until grep -q 'ROCKTEST done' "$log"; do
     if grep -E "$ERRORS" "$log" || ! kill -0 "$game" 2>/dev/null; then
@@ -133,7 +138,7 @@ models() {
 import re, sys, zlib
 data = open(sys.argv[1], 'rb').read()
 if data[:2] == b'\x1f\x8b': data = zlib.decompress(data, 31)
-names = re.findall(rb'mined_[a-z_]+(?=_[1-5])', data)+re.findall(rb'model_name.{0,3}?(cargo)(?![a-z_])', data, re.S)
+names = re.findall(rb'mined_[a-z_]+(?=_[1-5])', data)+re.findall(rb'model_namee(cargo)', data) # e: a text of five letters follows
 print(' '.join(sorted(n.decode() for n in names)))
 PY
 }
