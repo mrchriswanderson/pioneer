@@ -21,7 +21,7 @@ local kept, shown = {}, nil -- the ticked parts, and the plan for the ship on th
 function KeepParts.reset() kept, shown = {}, nil end
 
 local function names(fitted)
-	local words, out = { autopilot = le.MISC_AUTOPILOT or 'Autopilot', radar = le.SENSOR_RADAR or 'Radar', hyperclass = le.SLOT_HYPERDRIVE or 'Hyperdrive' }, {}
+	local words, out = { autopilot = le.AUTOPILOT, radar = le.RADAR, hyperclass = le.SLOT_HYPERDRIVE }, {}
 	for _, cap in ipairs(ShipTrade.lacks(fitted)) do out[#out + 1] = words[cap] end
 	return table.concat(out, ', ')
 end
