@@ -28,6 +28,32 @@ metadata:
 - [cs51](change-sets/cs51-mined-rocks.md): five shapes, and a stone of its own for each of the five kinds. Rubbish has a dim gray dot on the radar.
 - The [backlog](backlog.md) has the new release r3.2, realistic mining (Chris), and ideas for dust, collector drones and parts for the cannon.
 
+## 2026-12-30 -- The AI sees the screen, a draft
+
+**Work item:** B-246, [issue 162](https://github.com/mrchriswanderson/pioneer/issues/162)
+**Status:** `COMMITTED`, documents only
+
+- [2026-12-30-ai-pictures-and-screen.md](2026-12-30-ai-pictures-and-screen.md): the copilot takes a picture of the game on request, and later shows things on the screen and keeps pictures in the Log Book. Nothing is built.
+
+## 2026-12-30 -- Warp by program, more on the system map, and scan detectors, for r4
+
+**Work item:** B-236 to B-241
+**Status:** `COMMITTED`, documents only
+
+- [Design](2026-12-29-ship-computer-and-sensors.md) sec. 5.7: a program slows time down by rules of its own, on top of the autopilot (B-232). The timing is calculated. Nothing is built.
+- [Sensor parts](2026-12-29-sensor-parts.md) sec. 5.5: a click on the info panel of the system map shows more about a ship. Nothing is built.
+- Sec. 5.6 there: the map can show rocks and other loose things too. Nothing is built.
+- Sec. 5.7 there: on the system map, a planet's icon goes away when its true size is larger. Nothing is built.
+- Sec. 5.8 there: your own ship on the system overview. Nothing is built.
+- Sec. 6.5 there: detectors that tell who scans us, and from where. Other ships have them too. Nothing is built.
+
+## 2026-12-30 -- The info panel of the system map survives an empty cloud
+
+**Work item:** B-243
+**Status:** `AWAITING REVIEW`, for r3.2, seen to work in hidden games
+
+- [cs54](change-sets/cs54-gone-cloud.md): a hyperspace cloud does not stay selected on the system map when its ship has come out or the cloud is gone. Before, the info panel went blank until the game was started again. An open menu of a ship or cloud that is gone closes.
+
 ## 2026-12-30 -- r3.1 is published
 
 **Work item:** sec. 4.1.1 of the [backlog](backlog.md)

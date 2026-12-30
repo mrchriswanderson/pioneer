@@ -32,6 +32,7 @@ for physics, the list of sensors and relic matter. **What this is not:** code. E
 | **Is a program lost with the ship?** | No. A library on the player's Mac keeps every program, outside the saved game (sec. 5.4) |
 | **Can a program mine?** | Yes. It chooses the piece and when to stop, and the autopilot aims and catches (sec. 5.5) |
 | **Can the computer remember whom we met?** | Later: a database in the ship computer, which programs read in real time (sec. 5.6, proposed for r4.1) |
+| **Can a program watch the warp?** | It should: it slows time down by rules of its own, on top of the autopilot's (sec. 5.7, proposed for r4) |
 | **What does the radar screen show?** | From r4 on, only what the ship's sensors, drones and arrays pick up. The [catalog](2026-12-29-sensor-parts.md) has the parts |
 | **Can drones look for the ship?** | Yes, in r4.1: a few drones form a sensor array and report by radio. It warns early, but its news is too old to aim with (sec. 11) |
 | **What is still open?** | Two of the relic devices, and they can wait (sec. 10) |
@@ -249,7 +250,7 @@ end
 - When the AI arms a program that may attack, the game asks the player, as with today's standing order.
 - **Take controls** stops it at once. The program stays loaded, and flies again only when it is armed again.
 - A program cannot spend money, take missions, change settings, or use files or the network. It cannot see the library either: the game reads and writes it.
-- At fast time a program only watches. When a threat appears, the game goes back to 1x before the program acts.
+- At fast time a program only watches. When a threat appears, the game goes back to 1x before the program acts. How it watches is in sec. 5.7.
 
 ### 5.3 Changing a program in flight, or in a fight (Proposed)
 
@@ -477,6 +478,87 @@ It was run on 2026-12-29 with the game's own Lua, outside the game, with a stand
 data, if it has a backup port."). So the escape pod (B-121) keeps the data only when it has a backup port. How backups work gets a design and a backlog entry of its own.
 
 **Open, for Chris:** the release.
+
+### 5.7 A program that watches the warp (B-236)
+
+Chris, 2026-12-30: "If we have a computer program running, do we also want the program to have an autopilot watch for warping?" "Warp" is the time acceleration of the game, from 1x to 10000x. **Everything here is Claude's proposal,** for r4, and nothing is built.
+
+**The short answer:** yes. The autopilot keeps every ship safe without a program. A program adds rules of its own, and it reacts within two pictures on the screen, while an AI needs seconds.
+
+**Who may do what:**
+
+| Who | What | From |
+| --- | --- | --- |
+| **The game** | 10x at most with a ship within 100 km, 1x when somebody shoots at us, slower near planets and stations | Today, in `src/Game.cpp` |
+| **The watch** | 1x when an unknown ship comes near in open space, but **only while an AI listens** | Today (B-092) |
+| **The autopilot** | Slows down for its goal and for things near its path, and goes back to the old speed afterwards | B-232, being built |
+| **A program** | Its own rules on top, also when no AI is there | This section |
+| **The AI** | May override the slowdown of the autopilot for one object, with a reason (Chris). The same for the slowdown of a program (Proposed) | B-232 |
+| **The player** | Always wins | Today |
+
+**The lowest speed counts.** A program can make time slower, never faster than the player or the AI has chosen. It has one way to stay fast, `pass`, and that is the override of the AI, for one object. It is refused for a thing on our course.
+
+**What a program can do today:** nothing about warp. In the first piece (cs28) it cannot read the warp, it has no order for it, and at anything but 1x the computer only waits. So all of this is new:
+
+| New | What |
+| --- | --- |
+| **`warp()`** | A second function next to `look()`. The game calls it at fast time, `look()` at 1x |
+| **`ship.warp`, `ship.warp_most`** | The speed now, and the fastest one at which the sensors still warn in time |
+| **`ship.goal_distance`, `ship.goal_s`** | How far the goal of the autopilot is, and the seconds until then |
+| **`order.warp(most, why)`** | Not faster than this, for as long as the program repeats it. Then the old speed comes back |
+| **`order.wake(why)`** | 1x, and the AI and the player are told. The old speed comes back when they choose it, or after 90 s without an answer, as with the watch of today |
+| **`order.pass(id, why)`** | Stay fast past this one thing |
+
+**In `warp()` there are no other orders** except `tell`. A program that wants to fight or run calls `wake`, and `look()` does the rest at 1x.
+
+**An example.** It ran with the Lua of the game, outside the game, with made-up contacts, and did what it should:
+
+```lua
+local LOW_FUEL, NEAR = 20, 50000
+memory.seen = memory.seen or {}
+
+function warp()
+  if ship.fuel < LOW_FUEL and not memory.told then
+    memory.told = true
+    order.wake('fuel is below ' .. LOW_FUEL .. '%')
+  end
+  for _, t in ipairs(tracks) do
+    if not memory.seen[t.id] then
+      memory.seen[t.id] = true
+      if t.kind == 'rock' then order.pass(t.id, 'a rock, and not on our course')
+      else order.wake('new contact ' .. t.id) end
+    elseif t.kind ~= 'rock' and t.distance and t.distance < NEAR and t.closing > 0 then
+      order.warp('10x', t.id .. ' comes nearer')
+    end
+  end
+end
+```
+
+**Does a program have enough time at high warp?** The computer is quick enough. **The radar is the problem.** At 10000x, 167 seconds of the game pass between two pictures on the screen, and scripts run once for each picture. The delays of the parts
+(sec. 3) are shorter than that, so they no longer matter. Calculated with the chain of cs28, one contact, today's radar and 60 pictures a second:
+
+| Warp | From the contact to the order, at most | Pictures | Fastest approach that is still seen in time |
+| --- | --- | --- | --- |
+| **1x** | 1.3 s | 80 | 37 km/s |
+| **10x** | 1.7 s | 10 | 30 km/s |
+| **100x** | 3.3 s | 2 | 15 km/s |
+| **1000x** | 33 s | 2 | 1.5 km/s |
+| **10000x** | 333 s | 2 | 0.15 km/s |
+
+The last column is for a radar that reaches 100 km, as all three do, and it leaves half of that way for the reaction. With fewer pictures a second, it gets worse. An AI that thinks for 5 seconds at 10000x loses almost 14 hours.
+
+**Three rules follow:**
+
+1. **Slow down before, not after.** The way to a goal, a planet or a station is known without a radar, so the slowdown can be planned. The autopilot does that.
+2. **`ship.warp_most` tells the truth about the sensors.** The game calculates it from the reach of the sensors and our own speed. The program or the player decides what to do with it: nobody is forced to crawl through empty space.
+3. **Sensors that reach farther allow a faster warp.** That is a good reason to buy them, and for a sensor array (sec. 11): with ten times the reach, everything in the last column is ten times as fast.
+
+- **A very fast pass is mostly harmless.** A ship that wants to fight has to match our speed, and then it is slow enough to be seen.
+- **A program sees only what the ship's sensors see,** as everywhere else.
+- **Every change is written down** with its reason: in the window of the ship computer, and for the AI.
+- **When a program fails,** the autopilot and the game still slow down. So a bad program costs time, not the ship. Only `pass` could do harm, and that is why it is refused for a thing on our course.
+
+**Order of work:** after B-232, because it uses the same slowdown, and after programs may fly outside practice (step 2 in sec. 9). **Done when** a program without an AI slows down for a new contact at 1000x, and the old speed comes back.
 
 ## 6. Is Lua safe enough?
 
@@ -845,6 +927,7 @@ drone 2   working              4 ships are known only through the array
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | New: a program that watches the warp, sec. 5.7 (Chris asked for it). The details and the release are a proposal. |
 | 2026-12-29 | Sec. 5.6: the records are lost with the ship, unless there is a backup. An escape pod with a backup port keeps them (Chris). |
 | 2026-12-29 | New: a database in the ship computer, sec. 5.6 (Chris wants it). The details and the release are a proposal. |
 | 2026-12-29 | Chris decided question 10: your own array with drones and satellites, a station's for a fee, and a friendly band's by a deal. |
