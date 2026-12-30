@@ -34,6 +34,23 @@ metadata:
 
 - [cs59](change-sets/cs59-rock-names.md): the target, the 5 nearest rocks and the 5 nearest valuable ones show their names on the flight screen. The others are dots, with the name under the mouse.
 
+## 2026-12-30 -- More than one window, and a lock for the screen, two drafts
+
+**Work item:** B-247, [issue 164](https://github.com/mrchriswanderson/pioneer/issues/164), B-248, [issue 167](https://github.com/mrchriswanderson/pioneer/issues/167), and B-246
+**Status:** `COMMITTED`, documents only
+
+- [2026-12-30-more-than-one-window.md](2026-12-30-more-than-one-window.md): a second screen in a web browser, and pull-out panels. Nothing is built.
+- [2026-12-30-ai-pictures-and-screen.md](2026-12-30-ai-pictures-and-screen.md) sec. 8.1: a lock with three steps for an AI that changes the screen. Nothing is built.
+
+## 2026-12-30 -- Programs with modules, and a Computer panel, a draft
+
+**Work item:** B-286 and B-202, [issue 226](https://github.com/mrchriswanderson/pioneer/issues/226), and B-288, [issue 237](https://github.com/mrchriswanderson/pioneer/issues/237)
+**Status:** `COMMITTED`, documents only
+
+- [2026-12-30-program-modules.md](2026-12-30-program-modules.md): a program of the ship computer gets parts that start each other and are chosen in a panel. A mining program with ten modules ran outside the game. Nothing is built.
+- [Design](2026-12-29-ship-computer-and-sensors.md) sec. 5.6: the database is a simple store with a type and a key, for r4. Look-ups were measured outside the game. Nothing is built.
+- The same design, sec. 5.9 and 9.1: a program sees what is on board and how the autopilot flies, and we test by playing with programs that the AI writes. Nothing is built.
+
 ## 2026-12-30 -- Rocks with real weight, and a gentle catch
 
 **Work item:** B-217
@@ -76,7 +93,7 @@ metadata:
 
 ## 2026-12-30 -- Warp by program, more on the system map, and scan detectors, for r4
 
-**Work item:** B-236 to B-241
+**Work item:** B-236 to B-241, and B-279
 **Status:** `COMMITTED`, documents only
 
 - [Design](2026-12-29-ship-computer-and-sensors.md) sec. 5.7: a program slows time down by rules of its own, on top of the autopilot (B-232). The timing is calculated. Nothing is built.
@@ -84,6 +101,7 @@ metadata:
 - Sec. 5.6 there: the map can show rocks and other loose things too. Nothing is built.
 - Sec. 5.7 there: on the system map, a planet's icon goes away when its true size is larger. Nothing is built.
 - Sec. 5.8 there: your own ship on the system overview. Nothing is built.
+- Sec. 5.9 there: a filter that shows only hostile ships on the system map. Nothing is built.
 - Sec. 6.5 there: detectors that tell who scans us, and from where. Other ships have them too. Nothing is built.
 
 ## 2026-12-30 -- The info panel of the system map survives an empty cloud
