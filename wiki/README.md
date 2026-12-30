@@ -67,6 +67,8 @@ reviews code and design. **What this is not:** our own documents. Those are in `
 | [How the autopilot flies and brakes](how-the-autopilot-flies.md) | 2026 | our own page | From r3.2: when it starts to brake, why a heavy ship needs more room, and what to do when an approach is too fast. |
 | [Orbit planner](orbit-planner.md) | 2026 | our own page | What the Orbit planner on the system map is for, what each of its rows does, and one example. |
 | [Playing with your AI](playing-with-your-ai.md) | 2026 | our own page | What to say to the AI copilot, what it can and cannot do, and what it asks first. |
+| [Programming the ship computer](programming-the-ship-computer.md) | 2026 | our own page | **Planned for r4.** A guide for players who have never programmed: a first program, Lua in five minutes, modules, the database and the Computer panel. |
+| [Ship computer reference](ship-computer-reference.md) | 2026 | our own page | **Planned for r4.** Every word that a program can use, on one page. |
 | [Fighting and staying alive](fighting-and-staying-alive.md) | 2026 | our own page | Run or fight, shields, guns, missiles, the law, and what happens when the ship is lost. |
 | [Making money](making-money.md) | 2026 | our own page | Deliveries, cargo runs, trading, taxi, mining and fighting compared. |
 | [Buying ships and parts](buying-ships-and-parts.md) | 2026 | our own page | What to upgrade first, and which ship comes next. |
