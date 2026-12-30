@@ -12,6 +12,8 @@ metadata:
 
 # Tutorials
 
+> **By our fork:** most lessons below are from 2013 and show an older game. New players start better with [Your first hour](your-first-hour.md).
+
 ## Spaceflight
 
 ### [Basic spaceflight](basic-flight.md)

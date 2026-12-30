@@ -2,7 +2,7 @@
 name: map-discovery
 description: Draft design for a map that you discover (B-172) -- what is hidden and what is public, how planets are found, maps that people own, sell and fake, finds that help you travel, and what it costs in the engine and may break. Read it before you change what the galaxy map, the system map or the copilot shows about a star system.
 metadata:
-  status: draft -- decided by Chris (2026-12-29) are the seven answers in sec. 8, the finder's name on the map (sec. 4.2) and the wish for a living map with explorers and their logs (sec. 4.3 and 4.4); the rest is a proposal, and nothing is built or tested
+  status: draft -- decided by Chris (2026-12-29) are the seven answers in sec. 8, the finder's name on the map (sec. 4.2) and the wish for a living map with explorers and their logs (sec. 4.3 and 4.4), and (2026-12-30) the wish that the Hypercloud Analyzer is part of the story and of mapping (sec. 4.5); the rest is a proposal, and nothing is built or tested
   owner: Chris
   written: 2026-12-29
 ---
@@ -23,6 +23,7 @@ see everything compared to maybe a discovery of each of the planets throughout t
 | **Who gets the credit?** | The first pilot to find something. Their name stands beside it on the map (decided, sec. 4.2) |
 | **How do you find things?** | Large planets by looking from far away, small ones by going near, hidden things with better sensors, and some with a map from somebody else |
 | **Does the map change?** | Yes. People give you maps of their home, and travelers make the known part grow (wanted by Chris, sec. 4.3). The logs of lost explorers fill gaps (sec. 4.4) |
+| **Can you follow others?** | Yes. The Hypercloud Analyzer reads where a ship jumped to, and that puts a place on your map (wanted by Chris, sec. 4.5) |
 | **What is a map worth?** | You sell it, trade it, publish it, or keep it. It can be old, or a lie |
 | **What does it cost to build?** | The first part is mostly scripts, with a small change in C++ (sec. 6) |
 | **The biggest trap** | The game's own "unexplored" flag also removes the people. So we must not use it to hide places (sec. 1) |
@@ -300,6 +301,64 @@ entries, and get five systems on your map, one of them wrong. The last entry nam
 - **Effort:** two or three change sets after that list, a guess.
 - **Then more explorers.** A new release can bring new ones, whose journeys take place in that very year.
 
+### 4.5 Trails in hyperspace: the Hypercloud Analyzer
+
+**From Chris** (2026-12-30): "So we can use the 'Hypercloud Analyzer' to get details on other jump and location story line to as part of the game and scanning. So part of the story line and mapping process." So the analyzer becomes a
+way to find places and to follow a story (B-244). The details are **(Proposed)**.
+
+**The idea in one line:** every ship that jumps leaves a cloud, and whoever can read it learns of a place.
+
+**In the game today** (read at `44140bf3c`, not run):
+
+| Today | Where |
+| --- | --- |
+| **A red cloud stays where a ship jumped away.** A blue one shows where a ship will come out | `src/HyperspaceCloud.cpp` |
+| **A cloud lasts two days** | `HYPERCLOUD_DURATION`, same file |
+| **With the analyzer you read** the ship's type and mass, where it goes or comes from, and the date of arrival | `flight-ui/target-scanner.lua`, `system-view-ui.lua` |
+| **A red cloud can be read for its whole two days,** a blue one only until its ship comes out. Then it is empty | `HyperspaceCloud::TimeStepUpdate` |
+| **One click sets your own jump to follow a red cloud** | `data/pigui/libs/radial-menu.lua:74` |
+| **There is one analyzer:** base price $1,500, tech level 10. A comment in the code already thinks of several levels | `Equipment/Utility.lua:52`, `system-view-ui.lua:469` |
+| **The AI sees that a cloud is there,** and not what is in it | `data/modules/AIBridge/Sensors.lua` |
+
+#### What it could do
+
+1. **A cloud puts a place on your map.** If it leads to a system that you do not know, or comes from one, that system becomes a rumor (level 1, sec. 2): "a freighter went there on 4 May". It stays a rumor until you look for yourself.
+2. **Story clouds make a trail.** The ship of a story jumps from star to star, and you read each cloud to find the next one.
+3. **Better analyzers.** The second level also reads a blue cloud after its ship has come out. The third one says which ship it was, if you have met it (B-202).
+4. **False trails.** Pirates and smugglers hide where they went, or fake it. Later, with cloaking (B-170). A better analyzer notices that something is wrong.
+5. **The AI reads what you can read,** and only with the analyzer on board. Without one it says so.
+
+#### Which stories fit
+
+**Two days are short.** So a cloud tells of a ship that flies now, and never of one that passed years ago:
+
+| Story | The trail |
+| --- | --- |
+| **The grandfather** (sec. 5.1), asleep for decades | Not his own clouds. But somebody else is looking for him, or carries a part of his map, and you follow that ship |
+| **A lost explorer** (sec. 4.4) | Clouds only when the journey is under way at your date. An old journey has its log |
+| **A living explorer or captain** (B-143, B-193) | You follow them to the end of the known part, or race them |
+| **A pirate who fled, a smuggler** | To the base that is on nobody's map (sec. 2) |
+
+#### What to watch for
+
+- **Only the system where you are is real.** When you jump, the game forgets every cloud there, except those of ships that go to the same place as you. So a script must place the next cloud when you arrive. It can do that: it puts the
+  ship there and lets it jump. That needs a ship with the range and the fuel for it.
+- **Your jump takes days, too.** The next cloud must be fresh when you come, whenever that is. So the story ship waits for you in secret, and the trail does not get cold by bad luck. It may get cold if you stay away for too long.
+- **A slow ship may get lost.** If you arrive before the ship that you follow, and it jumped more than two days ago, the code seems to delete it together with its cloud. **To test** before a story depends on it.
+- **Near Sol a cloud tells little,** because everything there is on the map anyway. It is worth most at the edge of the known part.
+- **Around a lonely star no traders fly** (`TradeShips/Flow.lua:108`). So a cloud there means that somebody had a reason to come.
+- **An origin can be an empty star** (sec. 4.3). The rumor says only that a ship came from there, and not that people live there.
+- **No dead end without the part.** The analyzer is sold only at tech level 10. Whoever gives you a story with a trail lends you one, or there is a second way to the next place.
+- **The system map can close the game** when a chosen cloud's ship comes out (B-243). That must be repaired first.
+
+#### The smallest piece to play
+
+**One ship, three jumps.** Somebody in port wants to know where a certain ship goes. You read its cloud, follow it over two known stars, and the third one is on nobody's map. Something is there.
+
+- **It needs** the list of what you know (sec. 6), one mission script, and one line that turns a reading into a rumor. **Scripts only,** by today's knowledge.
+- **Effort:** one or two change sets after that list, a guess.
+- **Release:** r5 with the first part of B-172 is a proposal, and r5 is already full. Points 3 and 4 come later.
+
 ## 5. Finds that help you travel
 
 Chris wants maps and other items that you find. Each one opens a way, and none makes the ship stronger for good.
@@ -403,6 +462,7 @@ Still open:
 | 12 | **When does an AI live the journey?** | Before the release first, during your game later (sec. 4.4) |
 | 13 | **Whose name stands beside a star from a log?** | The explorer's, and below it yours as the one who found the log |
 | 14 | **Who is the first explorer?** | Somebody who knew the grandfather, so the two trails meet |
+| 15 | **When does the Hypercloud Analyzer fill the map?** | r5, with one short trail (sec. 4.5). Better analyzers and false trails later |
 
 **A possible order:**
 
@@ -426,6 +486,7 @@ Still open:
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | New: sec. 4.5, the Hypercloud Analyzer as a part of the story and of mapping (wanted by Chris, the design is a proposal). |
 | 2026-12-29 | Sec. 4.4: logs and maps are on a PMU, in r5 (Chris). |
 | 2026-12-29 | New: sec. 4.3, the living map, and sec. 4.4, explorers and the logs of their ships (both wanted by Chris, the designs are proposals). |
 | 2026-12-29 | Decided (Chris): the first finder's name stands beside a discovery. New: sec. 4.2. |
