@@ -795,6 +795,9 @@ static vector3d GetVelInFrame(FrameId frameId, FrameId targetId, const vector3d 
 	return target->GetOrientRelTo(frameId) * vel + target->GetVelocityRelTo(frameId);
 }
 
+// FORK: cs53
+const Body *AICmdDock::GetGoal() const { return m_target; }
+
 // FORK: cs53 -- CustomCodeDoc/change-sets/cs53-autopilot-arrival.md
 // A moon or an orbital station falls around the same body as the ship does. This is its acceleration, in the ship's frame.
 // Zero for a target that stands still there, such as a place on the ground.
@@ -1241,7 +1244,7 @@ bool AICmdFlyTo::TimeStepUpdate()
 	double maxdecel = m_state ? m_prop->GetAccelFwd() : m_prop->GetAccelRev();
 	// FORK: cs53 -- the gravity here helps or hurts only as far as the target does not fall with the ship
 	const vector3d shipfall = -m_dBody->GetPosition().Normalized() * GetGravityAtPos(m_dBody->GetFrame(), m_dBody->GetPosition());
-	const vector3d targfall = GetTargetFall(m_dBody->GetFrame(), targframeId, targpos);
+	const vector3d targfall = reldir * GetTargetFall(m_dBody->GetFrame(), targframeId, targpos).Dot(reldir); // only along the way: sideways it would lead nearer to the planet
 	maxdecel = AutopilotArrival::BrakingAccel(maxdecel, reldir, shipfall, targfall);
 	bool bZeroDecel = false;
 	if (maxdecel < 0) {

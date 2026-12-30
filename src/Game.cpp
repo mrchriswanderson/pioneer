@@ -29,6 +29,7 @@
 #include "SectorView.h"
 #include "Sensors.h"
 #include "Sfx.h"
+#include "ShipAICmd.h" // FORK: cs53
 #include "Space.h"
 #include "SpaceStation.h"
 #include "SystemView.h"
@@ -393,6 +394,7 @@ void Game::SlowDownForAutopilot(TimeAccel &accel)
 	SlowedFor why;
 	double seconds = INFINITY;
 	bool ignoredIsNear = false;
+	const Body *goal = m_player->GetAICommand() ? m_player->GetAICommand()->GetGoal() : nullptr;
 	for (const Body *b : m_space->GetBodies()) {
 		const bool terrain = b->IsType(ObjectType::TERRAINBODY);
 		if (!terrain && !b->IsType(ObjectType::SPACESTATION)) continue;
@@ -405,7 +407,7 @@ void Game::SlowDownForAutopilot(TimeAccel &accel)
 		}
 		const vector3d toBody = b->GetPositionRelTo(m_player->GetFrame()) - m_player->GetPosition();
 		const vector3d vel = m_player->GetVelocity() - b->GetVelocityRelTo(m_player->GetFrame());
-		const double reach = AutopilotArrival::SecondsToReach(toBody, vel, radius);
+		const double reach = b == goal ? AutopilotArrival::SecondsToGoal(toBody, vel, radius) : AutopilotArrival::SecondsToReach(toBody, vel, radius);
 		if (!m_ignoredBody.empty() && b->GetLabel() == m_ignoredBody) {
 			ignoredIsNear = std::isfinite(reach);
 			continue;

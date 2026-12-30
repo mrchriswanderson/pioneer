@@ -12,9 +12,9 @@ metadata:
 | | |
 | --- | --- |
 | **Change set** | cs53 |
-| **Work item** | B-232 |
-| **Status** | `COMMITTED`. **Not yet seen in a running game,** see sec. 5 |
-| **Touches** | `src/ShipAICmd.cpp`, `src/Game.cpp`, `src/Game.h`, `src/lua/LuaGame.cpp`, `data/meta/CoreObject/Game.meta.lua` |
+| **Work item** | B-232, [issue 146](https://github.com/mrchriswanderson/pioneer/issues/146) |
+| **Status** | `COMMITTED`, and flown in the game: sec. 5 |
+| **Touches** | `src/ShipAICmd.cpp`, `src/ShipAICmd.h`, `src/Game.cpp`, `src/Game.h`, `src/lua/LuaGame.cpp`, `data/meta/CoreObject/Game.meta.lua` |
 | **Files of ours** | `src/AutopilotArrival.h`, `src/test/TestAutopilotArrival.cpp`, `CustomCodeBuildScripts/tests/autopilot-arrival.sh`, and small additions to `data/modules/AIBridge/AIBridge.lua` and `copilot/src/server.ts` |
 | **Related** | [Ships turn like real ships](cs16-ship-turning.md), [the escape pod](cs29-escape-pod.md) |
 
@@ -41,12 +41,13 @@ A ship that brakes evenly needs these seconds of game time:
 
 | Time may run at | When at least this is left |
 | --- | --- |
-| 10,000x | 28 hours |
-| 1,000x | 3 hours |
-| 100x | 17 minutes |
-| 10x | 2 minutes |
+| 10,000x | 10 hours |
+| 1,000x | 1 hour |
+| 100x | 5 minutes |
+| 10x | 30 seconds |
 
-- **The numbers are (Proposed)** and in one place, `SECONDS_FOR` in `src/AutopilotArrival.h`. They leave at least some 10 real seconds.
+- **The goal of the autopilot always counts,** also when the ship flies a little sideways or around a moon. Other bodies count when they are near the ship's path.
+- **The numbers are in one place,** `SECONDS_FOR` in `src/AutopilotArrival.h`. Chris agreed to these five steps on 2026-12-30, after the first, longer limits kept time at 1x for too long.
 - **The chosen speed comes back** when the way is clear, with a margin of 25%, so that time does not jump up and down.
 - **Another speed that is chosen during the flight** is the one that comes back.
 - **After shots or a missile** time stays at 1x until the player or the AI asks for more (Proposed).
@@ -73,7 +74,14 @@ A ship that brakes evenly needs these seconds of game time:
   | Before, at 10x, 100x and 1,000x | 3.7 to 5.7 km/s. In the real crash: 4.1 |
   | Now, at 10x, 100x and 1,000x | 1.1 to 1.2 km/s |
 
-- **The test `autopilot-arrival`** flies this trip in a hidden game. **Written, but not run yet.** So these are untested: the flight in the game, the slowing of time, the messages, and the overruling.
+- **The flight of the crash was repeated in the game** (2026-12-30), from the same place and at 100x:
+
+  | Game | What happened |
+  | --- | --- |
+  | r3.1 | The ship hit Thebe at 3.7 km/s |
+  | With cs53 | 1.2 km/s at 196 km from Thebe. Time slowed to 10x and then 1x, and the ship docked, with its hull at 100% |
+
+- **The test `autopilot-arrival`** flies a similar trip with another ship. It also checks that the old speed comes back, that the AI hears both, and that the AI can overrule the slowdown for one body.
 
 ## 6. Later
 

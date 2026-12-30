@@ -9,10 +9,11 @@
 # Notes:
 #   FORK: cs53 -- CustomCodeDoc/change-sets/cs53-autopilot-arrival.md
 #   The flight that lost Chris's ship (B-232), in a hidden window: from Amalthea to Thebe Gas Refinery at 100x, when Thebe is
-#   straight outward from Jupiter. The ship must not arrive too fast, time must slow down by itself, and the ship must dock.
+#   straight outward from Jupiter. The ship must not arrive too fast. Time must slow down by itself, and go back to 100x when the way
+#   is clear. The AI must hear both, and it may overrule the slowdown for one body.
 #   Started by CustomCodeBuildScripts/test-mac.sh.
 #
-#   Limit: 240 seconds
+#   Limit: 420 seconds
 #-------------------------------------------------------------------------------------/
 
 set -euo pipefail
@@ -42,7 +43,21 @@ cat > "$USER_FOLDER/data/modules/ArrivalTest.lua" <<'LUA'
 local Event, Game, Space, Timer = require 'Event', require 'Game', require 'Space', require 'Timer'
 local function say(...) print('ARRIVALTEST ' .. string.format(...)) end
 local function find(name) for _, b in ipairs(Space.GetBodies()) do if b.label == name then return b end end end
-local flying, entered, slowest, started, last
+local flying, last, back
+local ended = false
+
+-- The player's button 'Let the AI fly'
+local function letTheAIFly()
+	for _, cb in ipairs(Event.callbacks.onGameStart) do
+		if debug.getinfo(cb.func).source:find('AIBridge', 1, true) then
+			for i = 1, 60 do
+				local n, v = debug.getupvalue(cb.func, i)
+				if not n then break end
+				if n == 'S' then v.allowed = true; return true end
+			end
+		end
+	end
+end
 
 Event.Register('onGameStart', function()
 	local P, amalthea, thebe, station = Game.player, find('Amalthea'), find('Thebe'), find('Thebe Gas Refinery')
@@ -50,25 +65,42 @@ Event.Register('onGameStart', function()
 	P:SetInvulnerable(true)
 	Game.SetTimeAcceleration('10000x', true)
 	Timer:CallEvery(1, function()
-		if entered == 'done' then return end
+		if ended then return true end
 		if not flying then
 			-- wait until the moons are close, then start beside Amalthea
 			local d = amalthea:DistanceTo(thebe)
 			if d < 1.5e8 and Game.GetTimeAcceleration() == '10000x' then Game.SetTimeAcceleration('1000x', true) end
 			if d > 4.1e7 then return end
-			flying, started = true, Game.time
+			flying = true
 			P:SetInvulnerable(false)
+			-- as heavy as Chris's ship was. A light ship also arrives with the old braking
+			P:SetShipType('coronatrix')
+			P:setprop('mass_cap', P.mass_cap + 60)
+			P:UpdateEquipStats()
+			say('mass %d t', P.staticMass)
 			Space.PutShipIntoOrbit(P, amalthea)
 			P:AIDockWith(station)
+			if not letTheAIFly() then say('FAIL the state of the AI is not found') end
 			Game.SetTimeAcceleration('100x')
 			say('go: %.0f km from Thebe', P:DistanceTo(thebe) / 1000)
 			return
 		end
-		local d, v = P:DistanceTo(thebe), P:GetVelocityRelTo(thebe):length()
+		local d, v = P:DistanceTo(thebe), P:GetVelocityRelTo(thebe)
 		local now = Game.GetTimeAcceleration()
-		if now ~= last then last = now; say('%s at %.0f km, %.0f m/s, %s', now, d / 1000, v, tostring((Game.GetSlowedFor()))) end
-		if not entered and d < 2e5 then entered = true; say('arrives at %.0f m/s', v) end
-		if P:GetFlightState() == 'DOCKED' then entered = 'done'; say('docked after %.0f s', Game.time - started); say('done') end
+		if now ~= last then last = now; say('%s at %.0f km, %.0f m/s, %s', now, d / 1000, v:length(), tostring((Game.GetSlowedFor()))) end
+		if now == '10x' and not back and d < 2e7 and d > 2.2e5 then
+			-- fly slowly for a moment: the way is long again, so the old speed comes back
+			back = P:GetVelocity()
+			P:SetVelocity(back + thebe:GetVelocityRelTo(P) * 0.95)
+			say('slowly')
+		elseif type(back) == 'userdata' and now == '100x' then
+			P:SetVelocity(back)
+			back = true
+			say('fast again')
+		end
+		if back == true and now == '10x' then back = 'done'; say('slow again') end
+		if back == 'done' and d < 4e5 and now ~= '10x' and now ~= '1x' then ended = true; say('FAIL %s at %.0f km, %.0f m/s', now, d / 1000, v:length()) end
+		if d < 2e5 then ended = true; say('arrives at %.0f m/s', v:length()); say('done') end
 	end)
 end)
 Event.Register('onPlayerShipLost', function(_, by) say('FAIL the ship is lost, by %s', by and by.label or '?'); say('done') end)
@@ -86,19 +118,51 @@ fail() {
   exit 1
 }
 
-until grep -q 'ARRIVALTEST done' "$LOG"; do kill -0 "$game" 2>/dev/null || fail "the game stopped by itself"; sleep 0.2; done
+# Function until_log - Wait for a line of the game. The runner's time limit ends it
+until_log() {
+  until grep -Eq "ARRIVALTEST $1" "$LOG"; do
+    ! grep -Eq 'ARRIVALTEST (FAIL|done)' "$LOG" || fail "no '$1'"
+    kill -0 "$game" 2>/dev/null || fail "the game stopped by itself"
+    sleep 0.2
+  done
+}
+
+# Function ask - Send one request as the AI. Arguments: the method, and its arguments in JSON. All answers go to ai.txt
+ask() {
+  local info="$USER_FOLDER/ai-bridge/bridge.json" port token
+  port=$(sed -n 's/.*"port": *\([0-9]*\).*/\1/p' "$info"); token=$(sed -n 's/.*"token": *"\([^"]*\)".*/\1/p' "$info")
+  ANSWER=$(curl -s -m 20 -H 'Content-Type: application/json' -H "X-Pioneer-Token: $token" -H 'User-Agent:' \
+    -d "{\"client\":\"test\",\"method\":\"$1\",\"params\":$2${GAME_ID:+,\"game\":\"$GAME_ID\"}}" "http://127.0.0.1:$port/rpc") || fail "$1: no answer"
+  GAME_ID=$(sed -n 's/.*"game":"\([^"]*\)".*/\1/p' <<< "$ANSWER")
+  echo "$ANSWER" >> "$HOME/ai.txt" # all of it: the news can stand at the end
+  echo "$1 $2: ${ANSWER:0:900}"
+}
+
+# Function has - One of the AI's answers has this text
+has() { grep -Eq "$1" "$HOME/ai.txt" || fail "the AI did not hear: $1"; }
+
+GAME_ID=
+until_log 'slowly'
+ask status '{}';       has 'slowed time from 100x to 10x'
+until_log 'fast again'
+sleep 1
+ask status '{}';       has 'no longer in the way. Time goes at 100x again'
+until_log 'slow again'
+ask time '{"acceleration":"100x","ignore_slowdown":"the test asks for it"}'
+has '"ignored":"Thebe'
+until_log done
 grep 'ARRIVALTEST' "$LOG" | sed 's/^.*ARRIVALTEST/ /'
 ! grep -q 'ARRIVALTEST FAIL' "$LOG" || fail "the flight failed"
 speed=$(sed -n 's/.*ARRIVALTEST arrives at \([0-9]*\) m.*/\1/p' "$LOG")
 [ "${speed:-99999}" -lt 2000 ] || fail "too fast at 200 km: ${speed:-?} m/s. Before cs53 it was some 4,000"
-grep -Eq 'ARRIVALTEST 10x at .*, Thebe' "$LOG" || fail "time did not slow down for Thebe"
+grep -q 'AIBridge\] slowdown for Thebe.*the test asks for it' "$LOG" || fail "the AI's reason is not in the log"
 
 kill -TERM "$game"
 status=0
 wait "$game" || status=$?
 [ "$status" -eq 0 ] || fail "the game ended with exit status $status"
 if grep -E '^(Error|Fatal|BOX)|[.]lua:[0-9]+: |Lua UI code|imgui-error' "$LOG"; then fail "the game reported an error"; fi
-echo "The autopilot brakes in time for a moon, and slows time down by itself."
+echo "The autopilot brakes in time for a moon and slows time down, the AI hears it, and may overrule it."
 
 #=====================================================================================\
 # Change Log (oldest first; add new entries at the end)

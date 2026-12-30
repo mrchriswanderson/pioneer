@@ -227,7 +227,7 @@ check_guards() {
   g "cs38 the system map has the button and the rings" 4 'FORK: cs38' data/pigui/modules/system-view-ui.lua
   g "cs38 the galaxy map has the button" 1 "^			FindMyShip.button()" data/pigui/views/map-sector-view.lua
   g "cs53 the autopilot knows that a moon falls too" 1 'BrakingAccel(maxdecel, reldir, shipfall, targfall)' src/ShipAICmd.cpp
-  g "cs53 markers in ShipAICmd.cpp" 5 'FORK: cs53' src/ShipAICmd.cpp
+  g "cs53 markers in ShipAICmd.cpp" 6 'FORK: cs53' src/ShipAICmd.cpp
   g "cs53 the autopilot slows time down" 1 'SlowDownForAutopilot(newTimeAccel);' src/Game.cpp
   g "cs53 scripts can ask why, and overrule it" 2 '}, // FORK: cs53' src/lua/LuaGame.cpp
   g "cs47 the police forget a target that is gone" 2 "dropGoneTarget() -- FORK: cs47" data/modules/PolicePatrol/PolicePatrol.lua

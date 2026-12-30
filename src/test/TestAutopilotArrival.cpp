@@ -35,6 +35,15 @@ TEST_CASE("Autopilot arrival: time")
 		CHECK(std::isinf(SecondsToReach(thebe, vector3d(0, 4000, 0), 50e3)));  // past it
 		CHECK(std::isinf(SecondsToReach(thebe, vector3d(0.0), 50e3)));
 	}
+	SUBCASE("the goal counts also when the ship flies sideways, or around it")
+	{
+		const vector3d goal(5000e3, 0, 0);
+		CHECK(std::isinf(SecondsToReach(goal, vector3d(15000, 5000, 0), 50e3)));
+		CHECK(SecondsToGoal(goal, vector3d(15000, 5000, 0), 50e3) == doctest::Approx(626.1).epsilon(0.001));
+		CHECK(std::isinf(SecondsToGoal(goal * 3.0, vector3d(-15000, 0, 0), 50e3)));
+		CHECK(SecondsToGoal(vector3d(100e3, 0, 0), vector3d(-1000, 0, 0), 0.0) == doctest::Approx(200.0));
+		CHECK(std::isinf(SecondsToGoal(goal, vector3d(0.0), 50e3)));
+	}
 	SUBCASE("on course to hit it, or only near it")
 	{
 		CHECK(OnCourseToHit(thebe, vector3d(4000, 0, 0), 50e3));
@@ -44,11 +53,15 @@ TEST_CASE("Autopilot arrival: time")
 	SUBCASE("the level goes down in time, and up only with a margin")
 	{
 		CHECK(FastestLevel(INFINITY, 0) == 4);
-		CHECK(FastestLevel(1100, 2) == 2);
-		CHECK(FastestLevel(1100, 1) == 1);
-		CHECK(FastestLevel(1300, 1) == 2);
-		CHECK(FastestLevel(1000, 2) == 1);
-		CHECK(FastestLevel(475, 2) == 1); // the crash of B-232: 1,000 km before the moon, 10x and not 100x
-		CHECK(FastestLevel(100, 4) == 0);
+		CHECK(FastestLevel(350, 2) == 2);
+		CHECK(FastestLevel(350, 1) == 1);
+		CHECK(FastestLevel(400, 1) == 2);
+		CHECK(FastestLevel(290, 2) == 1);
+		CHECK(FastestLevel(3700, 3) == 3);
+		CHECK(FastestLevel(3500, 3) == 2);
+		CHECK(FastestLevel(36100, 4) == 4);
+		CHECK(FastestLevel(35900, 4) == 3);
+		CHECK(FastestLevel(31, 1) == 1);
+		CHECK(FastestLevel(29, 4) == 0);
 	}
 }

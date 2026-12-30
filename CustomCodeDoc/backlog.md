@@ -37,7 +37,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-237**.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-239**.
   B-181, B-215 and B-221 to B-224 are taken by work that is not merged yet, and B-216 to B-219 are kept for the work on mined rocks. B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -290,8 +290,8 @@ A small release right after r3 (Chris, 2026-12-29). The parts go into master one
 
 #### 4.1.2 Release r3.2: bugs
 
-- [ ] **B-232** **Bug: the autopilot flew into a moon** (Chris, 2026-12-30). On the way outward from a planet to a moon it braked too late, at any time warp. r3.1 has the same code. Chris asked with it that the
-  autopilot slows time down by itself, goes back to the chosen speed, and tells the AI why; the AI may overrule it for one body. Written, not yet seen in a running game ([cs53](change-sets/cs53-autopilot-arrival.md))
+- [x] **B-232** **Bug: the autopilot flew into a moon** (Chris, 2026-12-30, [issue 146](https://github.com/mrchriswanderson/pioneer/issues/146)). On the way outward from a planet to a moon it braked too late, at any time warp. r3.1 has the same code. Chris asked with it that the
+  autopilot slows time down by itself, goes back to the chosen speed, and tells the AI why; the AI may overrule it for one body. The crash is repeated in r3.1, and the same flight now docks ([cs53](change-sets/cs53-autopilot-arrival.md))
 
 ### 4.2 Release r4: the ship computer
 

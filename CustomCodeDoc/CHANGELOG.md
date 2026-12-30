@@ -23,11 +23,12 @@ metadata:
 ## 2026-12-30 -- The autopilot no longer crashes into a moon
 
 **Work item:** B-232
-**Status:** `COMMITTED`, not yet seen in a running game
+**Status:** `COMMITTED`
 
 - **The bug:** on the way outward from Jupiter to a moon, the autopilot counted on Jupiter's gravity for braking, and arrived several km/s too fast. Chris's ship was lost that way. r3.1 has the same code.
 - **Time slows down by itself** while the autopilot flies, before the ship reaches something, and the chosen speed comes back afterwards (Chris). The AI and the player hear why, and the AI may
   overrule it for one body. See [cs53](change-sets/cs53-autopilot-arrival.md).
+- **Each bug now gets an issue on GitHub** (Chris): [README](README.md) sec. 3.
 
 ## 2026-12-30 -- r3.1 is published
 
