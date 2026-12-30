@@ -71,11 +71,38 @@ A shot at a rock of more than 1 t breaks it into 2 to 4 smaller ones, which fly 
 
 ## 6. What it earns
 
-@@EARN@@
+**No price has changed.** The value of a shot is calculated from the chances in `data/modules/Mining.lua` and the usual prices, for good ground (metallicity 0.7). The time of a shot, with the catching, is measured once for each cannon,
+in game time: 3 shots for 16 t in 57 seconds with 5 MW, and 4 shots for 50 t in 163 seconds with 17 MW.
+
+| | Before (cs32) | 5 MW | 17 MW |
+| --- | --- | --- | --- |
+| Good rocks for each shot | 0.7 | 1.4 | 3.2 |
+| Tons for each shot | 0.7 | 5.3 | 15.6 |
+| Worth of a shot | $105 | $390 | $1,050 |
+| Time for a shot | 22 s | 19 s | 41 s |
+| **An hour that is only mining,** with a hold that never fills | $17,000 | **About $75,000** | **About $90,000** |
+| **A full hold of 16 t** | $2,400, in 6 minutes | **$1,200, in 1 minute** | |
+
+So a small ship earns half as much for each load, because heavy ore fills the hold before there is gold in it, but it is full six times as fast. A big ship earns 4 to 5 times as much for each hour. An hour with the 5 MW cannon would be about 1,000 t, more
+than nearly every hold, so the flights to the station decide. They are not measured. **If it is too much,** `RollTons` in `src/MinedPiece.cpp` is the place to change it.
 
 ## 7. Tests
 
-@@TESTS@@
+In hidden games, 2026-12-30:
+
+| Tried | Result |
+| --- | --- |
+| A starter ship fills 16 t at Adrastea with 5 MW: the test `real-rocks` | 3 shots, 16 t, one rock broken, none missed, hull 100% |
+| A Venturestar with 17 MW | 50 t in 163 seconds. Earlier runs hung at the third shot: the autopilot waited for a turn that never ended (B-232). Fixed |
+| A rock of 6 t hits the ship at 80 m/s | 5.8% of the hull is gone. The rock was then caught in the same second. Fixed: it must bounce off first. **The fix was built, but this crash was not flown again** |
+| A shot at a big rock | It breaks, and the parts have its tons together |
+| The AI lists the rocks, breaks one and catches one: the test `ai-rocks` | Passes |
+| The radar and the labels, seen in pictures | The colors, sizes and tons are there |
+| Saved with rocks in space, and loaded: the test `mined-rocks` | All pieces, with their look and tons |
+| Copies of two saved games of Chris, with 44 and 83 loose pieces, 17 of them rocks of cs51 | Load, and each piece keeps 1 t |
+| All other game tests | Pass. They ran before the fix of B-232 |
+
+**Not tested:** a real AI; the tooltip with the mouse; `keep` and `max_tons` in a whole mining trip; an asteroid with strong gravity; a rock that hits a ship of somebody else; a saved game of this version in an older one.
 
 ## History
 
