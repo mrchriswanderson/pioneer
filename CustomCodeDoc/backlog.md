@@ -37,7 +37,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-286**. B-245, B-247, B-248, B-255, B-232, B-234, B-235, B-279, B-283 and B-284 are taken by work that is not merged yet.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-287**. B-245, B-255, B-232, B-234, B-235, B-283 and B-284 are taken by work that is not merged yet.
   B-181, B-215 and B-222 to B-224 are taken by work that is not merged yet. B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -345,20 +345,26 @@ can think and react in real time, and can take the controls at any moment. What 
   - *r4:* size, echo, spin, temperature, shape and material, each with its error. The ship computer compares them with a library and names a guess with a percentage. The AI reads the readings and what does not fit
   - *r4:* a better track filter links the radar to one object (Chris), and the AI writes programs for the radar as it does for flying (Chris)
   - **Common things in known space, such as rocks, are in the library from the start. New ones come from the logs and the technology of other ships** (Chris). Learning new ones: r5
-  - *r4.1:* the database (B-202) holds every object that was scanned. *r5:* mass and density
+  - *r4.1:* the database (B-202, r4) also holds every object that was scanned. *r5:* mass and density
   - The draft: [2026-12-29-sensor-parts.md](2026-12-29-sensor-parts.md) sec. 12
 - [ ] **B-228** **Six kinds of loose rock, each with readings of its own** (Chris, 2026-12-30: "different types of rocks and other items that are floating in space"). (Proposed) Plain stone, carbon, metal ore, metal, precious metal, and new:
   ice from icy asteroids, sold as water. Some look alike to the radar on purpose. r4 is a proposal and waits for Chris: [list](2026-12-29-sensor-parts.md) sec. 12.10
 - [ ] **B-233** **Bug, suspected** ([issue 147](https://github.com/mrchriswanderson/pioneer/issues/147)): at normal time the autopilot turns one axis after the other, and the engines wait. When the goal is behind the ship and exactly to its side, the first axis has nothing to do, and the
   turn never ends. The mining autopilot hung that way, and now turns all axes at once ([cs52](change-sets/cs52-real-rocks.md)). Other flights use the same turn in `Propulsion::AIFaceDirection`, as in the original game. Not seen there
+- [ ] **B-286** **Programs with modules, and a Computer panel to choose them** (Chris, 2026-12-30: "a full program and a menu for the modules so we do not need to load up each time"). Modules start each other, read one database (B-202), and wait in a storage when they do not run.
+  A mining program with ten modules ran outside the game. Decided by Chris: the whole mining trip is in r4, and a program may sell what it mined and buy fuel up to an agreed sum: [issue 226](https://github.com/mrchriswanderson/pioneer/issues/226), [draft](2026-12-30-program-modules.md)
+- [ ] **B-202** **A database in the ship computer,** a simple store: every record has a type, a key and a few values, such as ship, place and price (Chris, 2026-12-29 and 2026-12-30: "something with a type with a key pair", and r4). A program looks things up in real
+  time, such as "this ship attacked us before", which a language model cannot do. The AI and the player read and tidy the same records. Storage is limited, and a part to buy. It is lost with the ship unless there is a backup, and an escape pod with a backup port keeps the data (Chris).
+  Three questions wait for Chris: [design](2026-12-29-ship-computer-and-sensors.md) sec. 5.6. In r4.1 it also holds every object that was scanned (proposal): [catalog](2026-12-29-sensor-parts.md) sec. 12.7
 - [ ] **B-236** **A program of the ship computer watches the warp** (Chris, 2026-12-30: "do we also want the program to have an autopilot watch for warping?"). The autopilot keeps its own slowdown (B-232), and a program adds rules on top,
   such as slower for an unknown contact or for low fuel. It works without an AI too. r4 and the details are Claude's proposal. A radar that reaches 100 km warns too late at high warp: [design](2026-12-29-ship-computer-and-sensors.md) sec. 5.7
 - [ ] **B-237** **Details of a ship on the system map**, which should become "a go to place to do things" (Chris): a click on the info panel shows more, "like distance speed, mass" (Chris, 2026-12-30). Today it shows the type, and with a target scanner hyperdrive, mass and cargo. (Proposed) Also closing
   speed, course, time to reach it, hull and shields, how old and how sure each value is, and buttons to target it or fly there. Only what our sensors or its beacon provide. r4 waits for Chris: [design](2026-12-29-sensor-parts.md) sec. 5.5
 - [ ] **B-238** **Scan detectors, for us and for others** (Chris, 2026-12-30: "know what direction a scanner came from and maybe event the soiurce of the scan with a good enough detector"). (Proposed) Three levels: direction and kind of
   scan, then a rough distance, then which ship it is, if we have met it (r4.1, with B-202). Raiders, veterans and police carry them too, and react when we scan them. r4 waits for Chris: [design](2026-12-29-sensor-parts.md) sec. 6.5
-- [ ] **B-239** **Rocks and other things on the system map:** an "Object Display Mode" with None, All Objects, Large Objects, and Large Objects with Orbits (Chris, 2026-12-30). Today the map shows no loose things at all. (Proposed) Only what our sensors
-  know, a click opens the details of B-237, and the AI gets the same list. r4 waits for Chris. It is worth most with the things of B-174 (r5): [design](2026-12-29-sensor-parts.md) sec. 5.6
+- [ ] **B-239** **Rocks and other things on the system map:** a button of its own, on and off like the ships, and an "Object Display Mode" with None, All Objects, Large Objects, and Large Objects with Orbits (Chris, 2026-12-30). Today the map shows no loose things at all.
+  (Proposed) Only what our sensors know, a number for many rocks on one spot, a click opens the details of B-237, and the AI gets the same list. It starts with the rocks of r3.2 and does not wait for B-174: [issue 209](https://github.com/mrchriswanderson/pioneer/issues/209), [design](2026-12-29-sensor-parts.md) sec. 5.6
+- [ ] **B-279** **A ship filter for the system map, for hostile ships** (Chris, 2026-12-30). (Proposed) All, hostile only, friends only. Hostile ships stand out by color and shape, and only what the player can know counts. After B-168: [issue 210](https://github.com/mrchriswanderson/pioneer/issues/210), [design](2026-12-29-sensor-parts.md) sec. 5.9
 - [ ] **B-240** **The true size of a planet on the system map:** when you zoom in and the planet is larger than its icon, the icon goes away, and the whole planet can be clicked. Cut down by Chris on 2026-12-30: no larger icons when zoomed out, because
   they would hide ships and names. r4 is a proposal: [issue 148](https://github.com/mrchriswanderson/pioneer/issues/148), [design](2026-12-29-sensor-parts.md) sec. 5.7
 - [ ] **B-241** **Your own ship on the system overview,** the view that lines up the planets (Chris, 2026-12-30: "it would be nice to see your ship"). (Proposed) A small icon beside the body where the ship is, and on a line to the target while it
@@ -372,7 +378,7 @@ can think and react in real time, and can take the controls at any moment. What 
   that closes the game. In the original game too. The fix is for r3.2 (Chris, 2026-12-30), and was seen to work in hidden games: [issue 154](https://github.com/mrchriswanderson/pioneer/issues/154), [cs54](change-sets/cs54-gone-cloud.md)
 - [ ] **B-246** **The AI copilot takes a picture of the game and looks at it, and shows you things on the screen,** through its MCP tools (Chris, 2026-12-30: "it would be good to help out by being able to take screenshots and/or control
   what's on the screen"). It also helps the back stories and our tests (Chris). **Decided (Chris, 2026-12-30):** pictures come in r4, always allowed, and only of the game window. The system map only with its ships switched off, until it follows the
-  sensors. After r4: showing things on the screen, and pictures in the Log Book. (Proposed) Named actions such as "open the system map", never free clicks, and a switch for each. It takes over the screenshots of B-052: [issue 162](https://github.com/mrchriswanderson/pioneer/issues/162), [design](2026-12-30-ai-pictures-and-screen.md)
+  sensors. After r4: showing things on the screen, and pictures in the Log Book. (Proposed) Named actions such as "open the system map", never free clicks, a switch for pictures, and a lock for the screen with three steps: Locked, Ask first, Free. It starts on Ask first (both decided by Chris, 2026-12-30). It takes over the screenshots of B-052: [issue 162](https://github.com/mrchriswanderson/pioneer/issues/162), [design](2026-12-30-ai-pictures-and-screen.md)
 - [ ] **B-249** **How fast time runs, at a glance:** the speed as text beside the date, and a button of the current speed that is much lighter and pulses softly when time is not at 1x (Chris, 2026-12-30: "Right now I can not tell how fast we are
   going"). When time runs slower than what was asked for, both show. A color for who set the speed (the player, the AI copilot, the autopilot, the game, and in r4 the ship computer), and a line that says why (Chris). Chris likes the colors and the messages (2026-12-30). The autopilot's reason shows when cs53 is merged too. r3.2 is a proposal: [issue 168](https://github.com/mrchriswanderson/pioneer/issues/168), [cs56](change-sets/cs56-time-speed.md)
 - [ ] **B-177** **Bug:** traders never drop cargo when they are attacked, although the game means them to. `data/modules/TradeShips/Events.lua:261` does not tell `Ship:Jettison` how much to drop and how long it lasts, so
@@ -405,10 +411,6 @@ A small release right after r4 (Chris, 2026-12-29). It needs the tracks and the 
   radio, at the speed of light. A program reads the reports with their age and error. It gives an early warning, but no aim. Others can find and shoot a drone (Chris). It is the first piece of B-158, with
   drones that have no program of their own yet (B-157). The ship can link into an array, and sees whether it works ([design](2026-12-29-ship-computer-and-sensors.md) sec. 11, a proposal).
   Decided too (Chris): your own array with drones and satellites, a station's for a fee, and a friendly band's by a deal
-- [ ] **B-202** **A database in the ship computer:** whom you met, where, what they flew and what happened (Chris, 2026-12-29: "I like the database in the computer"). A program looks things up in real
-  time, such as "this ship attacked us before", which a language model cannot do. The AI reads and tidies the same records between fights. Storage is limited, and a part to buy. It is not the first officer's
-  memory (B-080). It is lost with the ship unless there is a backup, and an escape pod with a backup port keeps the data (Chris, 2026-12-29). r4.1 and the other details are Claude's proposal: [design](2026-12-29-ship-computer-and-sensors.md) sec. 5.6.
-  **Wider since 2026-12-30:** it holds every object that was scanned, not only ships, because Chris asked for "databases and link to objects we scanned". What a record holds is a proposal: [catalog](2026-12-29-sensor-parts.md) sec. 12.7
 - [ ] **B-205** **Backups, as on real computers:** the escape pod keeps the data of a lost ship, if it has a backup port (Chris, 2026-12-29). It covers the database (B-202) and the programs in the
   ship computer. The AI and its memory need none, because they are in the captain (B-204). A station keeps a free copy from each docking too (Chris). Proposals from Claude: a copy has an age, and the AI says what the computer lost. A page with the AI's memory comes with it.
   **In r4.1, with the database** (Chris, 2026-12-29): [design](2026-12-29-ai-box-and-backups.md) sec. 5
@@ -636,6 +638,10 @@ Wanted, or only an idea. The label at the end says whose.
 - [ ] **B-034** The game can wait while the AI thinks
 - [ ] **B-039** The renderer in the long term: [open-points.md](open-points.md) sec. 1
 - [ ] **B-044** **Machine learning modules**, trained on simulated fights and installed like a program (Chris)
+- [ ] **B-247** **A second screen in a web browser,** for another monitor (Chris, 2026-12-30: "how do we get more than one window?", and yes to this way). (Proposed) It shows the ship, the radar list, missions and the chat with the AI, and later a map. It only
+  shows, is fed by the AI bridge, follows the sensor rule, and works on this computer only. **No release (Chris):** [issue 164](https://github.com/mrchriswanderson/pioneer/issues/164), [draft](2026-12-30-more-than-one-window.md)
+- [ ] **B-248** **Pull-out panels:** pull a panel, such as the AI copilot or the radar, out of the window onto another monitor (Chris, 2026-12-30: "would be great"). The window library can do it, our drawing code cannot yet. (Proposed) After B-247, and the
+  AI copilot panel first. **No release (Chris):** [issue 167](https://github.com/mrchriswanderson/pioneer/issues/167), [draft](2026-12-30-more-than-one-window.md) sec. 6
 - [ ] **B-052** More facts about planets and star systems for the AI (Claude). The screenshots moved to B-246
 - [ ] **B-054** **A name and a look of our own for the project** (Claude's idea; Chris asked for a recommendation on 2026-12-29). A draft plan:
   [2026-12-29-own-identity.md](2026-12-29-own-identity.md). The name, the pictures and the time are Chris's choice
@@ -807,6 +813,10 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | B-202, the database, moves to r4, with the modules (B-286) and the whole mining trip. A program may sell what it mined and buy fuel up to an agreed sum (Chris). |
+| 2026-12-30 | New, with no release yet: B-247, a second screen in a web browser, and B-248, pull-out panels (Chris). B-246 gets a lock for the screen with three steps (Chris). |
+| 2026-12-30 | New: B-286, programs with modules and a Computer panel (Chris). r4 is a proposal. |
+| 2026-12-30 | B-239 gets a button of its own, and no longer waits for B-174. New: B-279, a filter for hostile ships on the system map (Chris). r4 is a proposal. |
 | 2026-12-30 | New: B-285, "Show in System Map" in the system overview (Chris). The release waits for Chris. |
 | 2026-12-30 | New, from a flight that kept only precious metals: B-280, mining in turns, B-281 and B-282, fewer names on the flight screen. The release waits for Chris. |
 | 2026-12-30 | From the first mining flight with a real AI: B-250 and B-251, two bugs, and B-252 and B-253, two wishes. New in r3.2: B-254, shoot rubbish to clean it up, with a small chance of a find (Chris). |

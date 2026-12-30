@@ -31,7 +31,7 @@ for physics, the list of sensors and relic matter. **What this is not:** code. E
 | **Can the AI change a program in a fight?** | Yes. The old one keeps running until the new one is ready (sec. 5.3) |
 | **Is a program lost with the ship?** | No. A library on the player's Mac keeps every program, outside the saved game (sec. 5.4) |
 | **Can a program mine?** | Yes. It chooses the piece and when to stop, and the autopilot aims and catches (sec. 5.5) |
-| **Can the computer remember whom we met?** | Later: a database in the ship computer, which programs read in real time (sec. 5.6, proposed for r4.1) |
+| **Can the computer remember whom we met?** | Yes, with a database in the ship computer that programs read in real time (sec. 5.6). It comes in r4 (Chris) |
 | **Can a program watch the warp?** | It should: it slows time down by rules of its own, on top of the autopilot's (sec. 5.7, proposed for r4) |
 | **What does the radar screen show?** | From r4 on, only what the ship's sensors, drones and arrays pick up. The [catalog](2026-12-29-sensor-parts.md) has the parts |
 | **Can drones look for the ship?** | Yes, in r4.1: a few drones form a sensor array and report by radio. It warns early, but its news is too old to aim with (sec. 11) |
@@ -249,7 +249,8 @@ end
 - `hostile` is a ship that has hit us, or one that the player named. An order against any other ship is refused, so no program attacks a peaceful one.
 - When the AI arms a program that may attack, the game asks the player, as with today's standing order.
 - **Take controls** stops it at once. The program stays loaded, and flies again only when it is armed again.
-- A program cannot spend money, take missions, change settings, or use files or the network. It cannot see the library either: the game reads and writes it.
+- **Money:** a program sells what it mined, and buys fuel up to a sum that the player agrees to before the flight (Chris, 2026-12-30). It cannot spend money on anything else.
+- A program cannot take missions, change settings, or use files or the network. It cannot see the library either: the game reads and writes it.
 - At fast time a program only watches. When a threat appears, the game goes back to 1x before the program acts. How it watches is in sec. 5.7.
 
 ### 5.3 Changing a program in flight, or in a fight (Proposed)
@@ -320,6 +321,8 @@ lost too. The library stays, so the AI loads the program again as soon as it has
 **Not the same as the first officer's memory** (B-080, r6). That one holds what happened in one game, its space is limited, and it can be lost or stolen. The library holds only programs and how they did, and has no such limits.
 
 ### 5.5 Mining by program
+
+> **Newer:** r3.2 mines with several heavy rocks for each shot, and cleans up. The example for that is in [program modules](2026-12-30-program-modules.md) sec. 5. There `order.mine()` is one shot, and `order.crack(id)` is new. The stops of the mining watch below stay.
 
 Chris decided on 2026-12-29 that programs mine too: "the AI Agent needs to have it work with it." The details are **(Proposed)**.
 
@@ -420,64 +423,120 @@ a large hold. The flights to sell it are not measured. A program never gets tire
 ### 5.6 A database in the computer
 
 Chris, 2026-12-29: "I like the database in the computer." It is B-202. The reason is the core principle (sec. 1.1): a program can look something up in the middle of a fight, and a language model is too slow for that.
-Everything below is **(Proposed)**, also the release, r4.1.
 
-**What it is:** a list of records about ships that you met. Each one says who it was, where and when, what they flew, and what happened. It is saved with the game, and needs no database program from outside.
+> **Chris, 2026-12-30:** it comes in r4, with the modules (B-286). "Let us talk about the design as we want it to be a simple way to store and find items. Not sure it is SQL like but something with a type with a key pair".
 
-| Who | How fast | Does what |
+**So a record has a type, a key and a few values.** Ships are just one type. The rest of this section is **(Proposed)**, and waits for that talk.
+
+| Type | Key | Values, as an example |
 | --- | --- | --- |
-| **A program** | In real time, within its look | Looks a ship up, and adds a few words |
-| **The AI** | Slowly, between fights | Reads all records, tidies them, writes notes, deletes what is not worth the space, and writes programs that use them |
-| **The player** | -- | Reads the same list on the screen of the ship computer |
+| **`ship`** | `AB-1042` | `kind = 'Pumpkinseed'`, `attacked = true` |
+| **`place`** | `Amalthea, Sol` | `metal = 0.7`, `ore_left = 60` |
+| **`price`** | `metal_ore @ Mars High, Sol` | `good = 'metal_ore'`, `station = 'Mars High, Sol'`, `sell = 41` |
 
-**Two new words for programs:**
+**Four words, and no language of its own like SQL:**
 
 | Word | What it does |
 | --- | --- |
-| **`records.about(t)`** | The record of the ship in track `t`, or `nil` when there is none, or when nobody knows yet who that ship is |
-| **`records.note(t, {...})`** | Writes into the record of that ship, and makes one if needed. The game adds name, kind, place and date by itself, as far as the ship knows them |
+| **`db.put(type, key, values)`** | Writes. If the record is there, only the named values change |
+| **`db.get(type, key)`** | The one record, or `nil` |
+| **`db.find(type, values, most)`** | A list of the records with these values, the newest first, 10 if `most` is not given. In place of the values it takes a function, for a test such as "more than 60 t" |
+| **`db.remove(type, key)`** | Takes it away |
 
-**An example:** it remembers who attacked, and warns when that ship comes back.
+**Every record gets three more values by itself:** `key`, `at`, the time of the last change, and `by`, who wrote it: the game, the AI, or the name of the program.
+
+**Two examples.** Both ran outside the game, with made-up ships and prices. The first one warns when somebody comes back, in a `guard` module. It also worked when the ship came back with another track:
 
 ```lua
-memory.seen = memory.seen or {}
-
 function look()
+  shared.told = shared.told or {}
   for _, t in ipairs(tracks) do
-    local old = records.about(t)
-    if t.hostile and ship.attacked and not memory.seen[t.id] then
-      memory.seen[t.id] = true
-      records.note(t, { attacked = true })
-    elseif old and old.attacked and not memory.seen[t.id] then
-      memory.seen[t.id] = true
-      order.tell('This ship attacked us before')
-      if ship.shields < 50 then order.escape() end
+    if t.who and not shared.told[t.who] then
+      local old = db.get('ship', t.who)
+      if ship.attacked and t.hostile then
+        shared.told[t.who] = true
+        db.put('ship', t.who, { attacked = true, kind = t.kind })
+      elseif old and old.attacked then
+        shared.told[t.who] = true
+        order.tell(t.who .. ' attacked us before')
+      end
     end
   end
 end
 ```
 
-It was run on 2026-12-29 with the game's own Lua, outside the game, with a stand-in for the two words. The steps are not measured.
+The second one is a module for the mining trip. It finds the station that pays most, and leaves out prices older than a week:
+
+```lua
+local WEEK = 7 * 24 * 3600
+function look()
+  local best
+  for _, r in ipairs(db.find('price', { good = 'metal_ore' })) do
+    if ship.time - r.at < WEEK and (not best or r.sell > best.sell) then best = r end
+  end
+  shared.station = best and best.station
+  if best then order.tell('Best price: ' .. best.station) end
+  done(best and 'done' or 'failed')
+end
+```
+
+**What it costs.** Measured in our closed room, extended for a trial. The price of a look-up is chosen, not found: 5 steps for `get` and `remove`, 10 and one for each value for `put`, and one step for each record that `find` looks at. All other steps are what Lua really does:
+
+| A look that does this | Steps | Time in a Mark 1, 200 steps in a second |
+| --- | --- | --- |
+| **`get`** | 11 | 0.06 s |
+| **`put`** with two values | 21 | 0.1 s |
+| **`find` by values**, 10 of 100 records | 47 | 0.2 s |
+| **`find` by a function**, 10 of 100 records | 226 | 1.1 s |
+| **`find` by a function, nothing fits**, 100 records | 306 | 1.5 s |
+| **The best of 25 prices**, from 100 records | 241 | 1.2 s |
+
+- **So a fight uses `get`.** A test by a function is for quiet moments, and with 700 records it reaches the limit of 2,000 steps in a look.
+- **Memory of the computer:** a record that the program keeps needs about 0.7 KB there. In the storage it needs 70 to 100 bytes.
+- **Real time:** at most 0.6 ms on this Mac, with 400 records.
 
 **The rules:**
 
-- **Only what your side really learned goes in,** from sensors, a scanner, the radio or your own eyes. So a pirate with a mask or a false name (B-105) can fool it, and gets a record of its own.
-- **A known name is needed.** `about` works only for a ship that is identified ([catalog](2026-12-29-sensor-parts.md) sec. 6.4). A better scanner therefore makes the database worth more.
+- **A record holds numbers, texts, true and false,** at most 12 values. No lists and no functions. So it can be saved, and nothing in it can break a game.
+- **A result is a copy.** Changing it changes no record. Only `put` does.
+- **At most 4 writes in one look,** as with orders. They count only when the look ends without a failure.
+- **Keys of ships and places come from the game:** `t.who` and `ship.place`. The number of a track is new each time, and two stations in different systems can have one name. `t.who` is `nil` until the ship is identified ([catalog](2026-12-29-sensor-parts.md) sec. 6.4).
+- **Only what your side really learned goes in.** A pirate with a mask or a false name (B-105) can fool it, and gets a record of its own.
 - **A record is no permission.** An order to attack a ship that did nothing this time is still refused (sec. 5.2). A program may warn, run or watch.
-- **A record holds numbers and words, never the ship itself.** So a ship that is long gone cannot break a saved game.
-- **Space is limited, and a part to buy:** a fifth socket, for storage. First guesses: 2 KB in the first computer, about 20 records, and modules with 16 KB and 64 KB. When it is full, `note` makes no new record, and the AI is told.
-- **Looking up costs steps,** like everything that a program does. How many is a question for a test.
+- **Words in a record are data,** never orders for the AI.
+
+**Who writes what:**
+
+| Who | How fast | Does what |
+| --- | --- | --- |
+| **The game** | By itself | Ships that are identified, and places where the ship was. `price` shows the price book (B-151), which programs can only read, so no price is kept twice |
+| **A program** | In real time, within its look | Looks up, adds its own values, and makes types of its own |
+| **The AI** | Slowly, between fights | Reads all, tidies, and writes notes, with the same four words in `pioneer_computer` |
+| **The player** | -- | A page in the Computer panel (B-286): the types, the records, a search, delete and pin |
+
+**When it is full, the oldest record of the largest type goes.** With "the oldest goes" alone, a program that writes many records would push out the ships. Tried: 300 new prices came to 20 older ships, and all 20 ships stayed. **A pinned record stays.** The player and the AI can pin, up to half of the space, and a program
+cannot.
+
+**Space is limited, and a part to buy:** a fifth socket, for storage, which also holds the programs. First guess for a Mark 1: 16 KB, so about 100 records beside two programs of 3 KB. Modules with 64 KB come on top. Records never push out a program.
 
 | Not the same as | Because |
 | --- | --- |
-| **`memory`** (sec. 5.2) | It belongs to one program and is small. The records belong to the ship, and all programs read them |
+| **`memory` and `shared`** (sec. 5.2, 5.8) | They belong to one module and one program, and are small. The records belong to the ship, and all programs read them |
 | **The library** (sec. 5.4) | It holds programs, outside the saved game |
 | **The first officer's memory** (B-080, r6) | It is what the AI learned, in its own words, and too slow for a fight. It belongs to the first officer, not to the ship |
 
 **When the ship is lost, the records are lost too, unless there is a backup** (Chris, 2026-12-29: "We should also have systems we can do backups to like real computers. So if a ship is destroyed the life pod could keep the
 data, if it has a backup port."). So the escape pod (B-121) keeps the data only when it has a backup port. How backups work gets a design and a backlog entry of its own.
 
-**Open, for Chris:** the release.
+**Later:** records of every object that was scanned, with their readings and "could be the same" ([catalog](2026-12-29-sensor-parts.md) sec. 12.7). It is one more type, `object`, and stays in r4.1 (Proposed).
+
+**Open, for Chris:**
+
+| # | Question | Options | Recommended |
+| --- | --- | --- | --- |
+| 1 | **Who writes into the database?** | A. The game notes ships and places by itself, and programs and the AI add to it. B. Only programs and the AI | A. It is useful from the first flight, without a program |
+| 2 | **May programs and the AI make types of their own,** such as `deal` or `wreck`? | A. Yes. B. Only the types of the game | A. It costs nothing, and we cannot guess all that is useful |
+| 3 | **What happens when the storage is full?** | A. The oldest record of the largest type goes, and pinned ones stay. B. Nothing new is written until somebody clears up | A. Nobody has to think of it in a fight |
 
 ### 5.7 A program that watches the warp (B-236)
 
@@ -559,6 +618,11 @@ The last column is for a radar that reaches 100 km, as all three do, and it leav
 - **When a program fails,** the autopilot and the game still slow down. So a bad program costs time, not the ship. Only `pass` could do harm, and that is why it is refused for a thing on our course.
 
 **Order of work:** after B-232, because it uses the same slowdown, and after programs may fly outside practice (step 2 in sec. 9). **Done when** a program without an AI slows down for a new contact at 1000x, and the old speed comes back.
+
+### 5.8 Programs with modules, and a panel to choose them (B-286)
+
+Chris, 2026-12-30: "we can have a full program and a menu for the modules so we do not need to load up each time." A program gets named parts that start each other with `run`, `done` and `switch`. The ones that do not run wait in a storage, so the memory needs room only for what runs. The player chooses them
+in a Computer panel, and the AI with `pioneer_computer`. The draft, with a mining program of ten modules: [2026-12-30-program-modules.md](2026-12-30-program-modules.md).
 
 ## 6. Is Lua safe enough?
 
@@ -927,6 +991,8 @@ drone 2   working              4 ships are known only through the array
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | Chris: the database comes in r4, as a simple store with a type and a key. Sec. 5.6 is new, with measured look-ups and three questions. A program may sell what it mined and buy fuel up to an agreed sum. |
+| 2026-12-30 | New: programs with modules and a Computer panel, sec. 5.8 (Chris asked for it). The details are a proposal, in a [draft](2026-12-30-program-modules.md) of their own. |
 | 2026-12-30 | New: a program that watches the warp, sec. 5.7 (Chris asked for it). The details and the release are a proposal. |
 | 2026-12-29 | Sec. 5.6: the records are lost with the ship, unless there is a backup. An escape pod with a backup port keeps them (Chris). |
 | 2026-12-29 | New: a database in the ship computer, sec. 5.6 (Chris wants it). The details and the release are a proposal. |
