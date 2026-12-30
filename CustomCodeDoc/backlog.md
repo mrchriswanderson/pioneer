@@ -36,7 +36,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-214**.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-215**.
   B-181 is taken by work that is not merged yet. B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -404,9 +404,17 @@ copilot (Chris, 2026-12-26). How it works is not designed yet. The first step wa
     | --- | --- |
     | **r5** | Creatures and plants, samples, and traces such as signals and ruins |
     | **r6** | Talking, trading and fighting, together with the AI captains. At first in ships that look like ours |
-    | **r8 or later** | Faces, ships and stations of their own, one species at a time, because each needs new art |
+    | **r8 or later** | Faces and stations of their own, one species at a time, because each needs new art. **Their ships come sooner (Chris):** one wreck in r5, flying ones in r7 (B-209, B-214) |
 
     It starts with the slow one based on silicon (decided). Nobody walks on foot, because the game cannot do that
+
+**Ships for each species** (Chris, 2026-12-29: "We will want a ship design or random ships or something for the different" species). **Decided (Chris):** the slow stone's people come first, with one empty wreck to find in r5.
+They fly in r7 (B-211, B-214), and you choose parts in r8 (B-213). The details are Claude's proposal: [draft](2026-12-29-species-ships.md).
+
+- [ ] **B-209** **Ships of their own for each species.** The body in the species file (B-159) decides the look: size, air, heat, gravity, pace. First three ships of one slow, silicon people (sec. 3 and 7 there) (Chris's wish).
+  **In r5:** outlines and models first, then one old, empty ship as a find, more than 50 light years out
+- [ ] **B-210** **A generator that makes ships from parts,** before a release and not in the running game: model, nozzles, points for guns and cameras, collision shape, and mass, thrust and cargo that follow from the parts. A test
+  checks that each ship fits its docking bay, turns and is fair. By what was read, no C++ (sec. 2 and 6) (Claude)
 
 **Industry in r5** (Chris, 2026-12-29: "a way to refine and create parts in space or on a planet. With fuel and everything needed", and refineries on planets, "that can be built and purchased").
 Decided (Chris, 2026-12-29): the refinery in the ship comes first, your own plants come in r5, and a plant earns only from goods that somebody brought. That B-184 to B-186 and B-189 are in r5 too, and all details,
@@ -433,7 +441,7 @@ are Claude's proposal: [draft](2026-12-29-industry.md).
   are Claude's proposal, sec. 7 there)
 - [ ] **B-208** **Boxes of strangers, and pirates who want your data:** a box in a wreck with a story in it, because another AI may still live in a box. For the real AI, a stranger's box is data, never instructions (Claude, sec. 9
   there). The first one could come in r5, with the explorers (B-193)
-  - **Open:** Chris said yes to pirates who copy, steal or change your AI box, later, with a sign beforehand and a switch. Now there is no box of yours. Claude proposes that they go for the ship computer's data and never for the AI
+  - **Decided (Chris, 2026-12-29):** in a later release, pirates may copy, steal or change the ship computer's programs and database, with a sign beforehand and a switch to turn it off. They never touch the AI
 - [ ] **B-046** **The context window as part of the game:** a gauge shows how full it is. The game can only estimate it, from what it sends and receives (Chris)
 - [ ] **B-105** **False names:** a ship that you know comes back under another name, and a first officer with a memory can notice it (Claude)
 - [ ] **B-183** **A shipyard where you pay to store a ship** (Chris, 2026-12-29). It means that you can own more than one ship. Today you own exactly one: when you buy a ship, the
@@ -498,6 +506,12 @@ Chris chose r7 for now for all of it. Today no faction knows a friend or an enem
 - [ ] **B-200** **Ships know the borders:** traders avoid enemy space, and the police check strangers
 - [ ] **B-201** **Species in factions:** a faction has one or several, and alien powers have reasons of their own to fight, trade or hide. It needs species first (B-159)
 
+**Ships for each species, in r7** (Chris, 2026-12-29). Design: [draft](2026-12-29-species-ships.md).
+
+- [ ] **B-211** **The parts of two species do not mix without a shared history.** **Decided (Chris, 2026-12-29):** only if a back story says that they lived together long enough to share technology. So a mixed ship is a clue
+  to something that happened, for research (B-137) and the factions (B-201). Traders, shops and missions first need a filter by species, or a new ship appears everywhere (sec. 1.4 and 4)
+- [ ] **B-214** **The ships of the slow stone's people fly** (Chris, 2026-12-29: in r7). Split from B-209. Claude proposes 12 of them, after the filter by species of B-211
+
 ### 4.6 Release r8: a connected universe
 
 - [ ] **B-056** **A fast drive between planets in place of time warp:** ships cross distance quickly, so that nobody has to speed up the clock that all players share (Chris)
@@ -510,6 +524,7 @@ Chris chose r7 for now for all of it. Today no faction knows a friend or an enem
   Old technology gets easier to build, but not the military kind. Why it moves now: AI captains carry knowledge across closed borders. Discoveries and labs set the speed, with a
   shortest time for each step (B-137). A draft of the tree: [2026-12-29-technology-tree.md](2026-12-29-technology-tree.md)
 - [ ] **B-134** **A way to reverse age**, which can be bought. It costs a lot of money, more each time, and nothing else for now (Chris, 2026-12-29)
+- [ ] **B-213** **Choose the parts of your own ship** at a shipyard of that species, among finished combinations. An idea from Claude, **decided for r8 (Chris, 2026-12-29)**: [draft](2026-12-29-species-ships.md) sec. 9
 
 ### 4.7 Release r9: sharing the universe
 
@@ -587,19 +602,13 @@ above: what you build could count for its track (B-140). A station of your own (
 - [ ] **B-173** **A power limit for the whole ship:** each part needs power, and not everything can run at once. Not in r4 (Chris, 2026-12-29: "let us put in back log"). It would change every part and ship of the
   game. Today the shop shows a power draw of 0 for all ([catalog](2026-12-29-sensor-parts.md) sec. 1)
 
-**Places between the stars** (Chris, 2026-12-29). **No release yet.**
+**Hybrid parts** (Chris, 2026-12-29). The other work on ships for each species is in r5, r7 and r8. Design: [draft](2026-12-29-species-ships.md).
 
-**Ships for each species** (Chris, 2026-12-29: "We will want a ship design or random ships or something for the different" species). **Chris has not chosen a release.** Claude proposes three ships to look at after r4,
-one empty ship as a find in r5, flying ones in r7 and choosing parts in r8. All details are Claude's proposal: [draft](2026-12-29-species-ships.md).
-
-- [ ] **B-209** **Ships of their own for each species.** The body in the species file (B-159) decides the look: size, air, heat, gravity, pace. First three ships of one slow, silicon people (sec. 3 and 7 there) (Chris's wish)
-- [ ] **B-210** **A generator that makes ships from parts,** before a release and not in the running game: model, nozzles, points for guns and cameras, collision shape, and mass, thrust and cargo that follow from the parts. A test
-  checks that each ship fits its docking bay, turns and is fair. By what was read, no C++ (sec. 2 and 6) (Claude)
-- [ ] **B-211** **The parts of two species do not mix without a shared history.** **Decided (Chris, 2026-12-29):** only if a back story says that they lived together long enough to share technology. So a mixed ship is a clue
-  to something that happened, for research (B-137) and the factions (B-201). Traders, shops and missions first need a filter by species, or a new ship appears everywhere (sec. 1.4 and 4)
 - [ ] **B-212** **Hybrid parts:** made by two species together, with something of each (Chris, 2026-12-29). They come from a shared history, or maybe from research into the technologies of both (Chris). That research uses the
   steps of B-137 and the trust of B-139. Claude proposes that each has one strength and one price that neither parent has, and is sold only where both live (sec. 5)
-- [ ] **B-213** **Choose the parts of your own ship** at a shipyard of that species, among finished combinations. An idea from Claude; Chris was asked (sec. 9)
+
+**Places between the stars** (Chris, 2026-12-29). **No release yet.**
+
 - [ ] **B-175** **Places between the stars,** such as a drifting colony ship (Claude's idea, Chris said yes on 2026-12-29 to an entry without a release). It needs work in the engine: a ship can only
   jump to a star. It fits the lost colony ships in the [relic stories](2026-12-29-relic-stories.md) (sec. 3.1)
 - [ ] **B-191** **Through a black hole into a new galaxy,** one galaxy at a time (Claude's idea, Chris said yes on 2026-12-29). It is part of the back story of the relics
@@ -660,6 +669,8 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | Ships for each species: the slow stone's people first, one empty wreck in r5 (B-209, B-210), flying ships in r7 (B-211, and B-214 is new), choosing parts in r8 (B-213) (Chris). B-212 has no release yet. |
+| 2026-12-29 | B-208: pirates may go after the ship computer's programs and database, in a later release, and never the AI (Chris). |
 | 2026-12-29 | New, with no release yet: ships for each species, B-209 to B-213. Parts of two species do not mix without a shared history, and hybrid parts can come from history or research (Chris). It has a [draft](2026-12-29-species-ships.md). |
 | 2026-12-29 | B-204: the AI is only an implant in the captain, and is never lost (Chris). So B-205 backs up the ship computer, and what pirates can do in B-208 is open again. |
 | 2026-12-29 | New in r3.1: B-203, a bug: ships that are gone stayed on lists and were saved. |
