@@ -43,7 +43,7 @@ A shot at a rock of more than 1 t breaks it into 2 to 4 smaller ones, which fly 
 
 - **The one number is `CATCH_SPEED` in `src/CargoBody.h`: 20 m/s.** What touches the ship more slowly goes into the hold, and the ship takes over its momentum. This is for all loose cargo.
 - **Faster, it is a crash.** The rock hits the hull, bounces off and cannot be caught for 2 seconds. A line in the ship's log says how fast it was.
-- **The damage** follows from the real mass. The game's own number for that, `KINETIC_ENERGY_MULT`, fits as it is. In a test a rock of 6 t at 80 m/s took 6% off the hull of the starter ship. A rock of 1 t at 20 m/s does almost nothing.
+- **The damage** follows from the real mass. The game's own number for that, `KINETIC_ENERGY_MULT`, fits as it is. In a test a rock of 7 t at 80 m/s took 2.5% off the hull of the starter ship. A rock of 1 t at 20 m/s does almost nothing.
 - **A rock with more tons than the room in the hold** bounces off. It has to be broken first.
 
 **Boxes that ships drop** have the weight of their content now too: that was the same simple change. **Old saved games load,** and each loose piece in them keeps its 1 t. A rock of an old save is therefore small now.
@@ -94,7 +94,8 @@ In hidden games, 2026-12-30:
 | --- | --- |
 | A starter ship fills 16 t at Adrastea with 5 MW: the test `real-rocks` | 3 shots, 16 t, one rock broken, none missed, hull 100% |
 | A Venturestar with 17 MW | 50 t in 163 seconds. Earlier runs hung at the third shot: the autopilot waited for a turn that never ended (B-232). Fixed |
-| A rock of 6 t hits the ship at 80 m/s | 5.8% of the hull is gone. The rock was then caught in the same second. Fixed: it must bounce off first. **The fix was built, but this crash was not flown again** |
+| A rock of 7 t hits the ship at 80 m/s | 2.5% of the hull is gone, and the rock bounces off. Before a fix, a rock of 6 t hit again and again, took 5.8%, and was then caught |
+| The packed app "r3.2 test 2" starts, and loads a copy of a saved game with 44 loose pieces | No warning on the start screen, and all pieces are there |
 | A shot at a big rock | It breaks, and the parts have its tons together |
 | The AI lists the rocks, breaks one and catches one: the test `ai-rocks` | Passes |
 | The radar and the labels, seen in pictures | The colors, sizes and tons are there |

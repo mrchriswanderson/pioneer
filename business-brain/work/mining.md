@@ -51,7 +51,7 @@ A rock of 1 to 12 t (up to 28 t with the big cannon) that is as wide as it is he
 5. Fly to a station that buys it. **The ore belongs to the player,** so the game asks before you sell it, except in full autonomy.
 
 **One rock at a time.** `pioneer_radar` with kind `cargo` lists what floats around: handle, kind, tons, size, speed and distance. `pioneer_fly` with `catch` flies gently into the one you choose, and `break` shoots a big one
-into 2 to 4 smaller ones. The scoop takes only what touches the ship below 20 m/s. **Faster, it is a crash,** and a rock of 6 t at 80 m/s costs a small ship 6% of its hull. So never steer into rocks by other ways.
+into 2 to 4 smaller ones. The scoop takes only what touches the ship below 20 m/s. **Faster, it is a crash,** and a rock of 7 t at 80 m/s costs a small ship 2.5% of its hull. So never steer into rocks by other ways.
 
 **A small hold is soon full.** With 16 t it is worth more to be choosy: leave carbon ore, and first catch gold and alloys.
 
