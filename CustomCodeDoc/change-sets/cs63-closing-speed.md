@@ -31,7 +31,7 @@ metadata:
 
 ## 3. Tests
 
-`destination` measures how the distance really changes in each case and compares it with the line. Two new cases fly towards the target and away from it. **Not run yet** with this change (2026-12-30).
+`destination` measures how the distance really changes in each case and compares it with the line. Two new cases fly towards the target and away from it. **Passed** on 2026-12-30, in a hidden game on a local build that also had cs62: the speed fitted in every case with a line, on the flight screen and both maps. Not tried: a docked or landed ship, and the last meters before a station.
 
 ## History
 
