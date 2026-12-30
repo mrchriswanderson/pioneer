@@ -2,7 +2,7 @@
 name: 2026-12-30-trading-network
 description: A draft design for a trading network inside a star system (B-311) and a trading computer (B-313) -- what the player and the AI see today, goods, parts, ships and missions at other stations with light delay, what works from afar, old copies by mail ship, networks that differ by faction and technology, trust and lies, and the first step. Read it before any work on remote prices, remote boards, the trade computer or the communication network.
 metadata:
-  status: draft -- nothing is decided, nothing is built, three questions wait for Chris
+  status: draft, partly decided -- Chris chose r4 for the first step, reading at connected stations, a trading computer with a range, and accounts in place of adapters (2026-12-30); the rest is Claude's proposal, and nothing is built
   owner: Chris
   written: 2026-12-30
 ---
@@ -13,15 +13,22 @@ metadata:
 **What this is not:** code, or a promise. Everything is **(Proposed)** unless it names Chris. Every number is a first guess, except where a calculation is named.
 
 > **Chris, 2026-12-30:** "we should talk about trading computers and ability to find missions on the trading network, as we can find parts at other stations on the "internet" or something we call that in this system, but might be something else in anohter system with different technlogy."
+>
+> **Decided (Chris, 2026-12-30, form Mac-1230-a81c):**
+> - **To look, you must be docked at a station that is connected.** Not every station is: "it has to do with tech level, maybe a level 2".
+> - **A trading computer that you buy connects from afar,** "based on distance".
+> - **The first step, look only, comes in r4.**
+> - **Among humans it takes an account, a fee or trust.** Only other species need an adapter.
+> - **Later, in r7: the ship computer can trade,** "if we purchase the module and port for this" (B-318).
 
 | Question | Answer (Proposed) |
 | --- | --- |
-| **What is it?** | Each station sends out a list once an hour. Your radio picks it up. A program compares the lists |
+| **What is it?** | Connected stations send each other their lists once an hour. You read them when you are docked at one, or from space with a trading computer |
 | **How old is the news?** | As old as light needs: seconds to a moon, 35 to 52 minutes from the Earth to Jupiter |
 | **What can I do from far away?** | First only look. Later reserve a part or a mission, and place an order. Goods, parts and people still change hands at the station |
 | **And other stars?** | Mail ships bring old copies, with the date on them |
 | **Is it the same everywhere?** | No. Name, rules, price and trust change with who rules there. Some places have none |
-| **Do I need an AI for it?** | No. It is one page with a list and a button "Best trades" |
+| **Do I need an AI for it?** | No. It is one page with a list, and with a trading computer a button "Best trades" |
 
 ## 1. What you and the AI can see today
 
@@ -73,14 +80,35 @@ Read in the code at `14c1fae28`. Nothing was run.
 
 **Every row shows** the station, the distance, the age, and for missions whether you can still be there in time: "42 min old", "3 days left, you need 2".
 
-### 2.3 What you need
+### 2.3 Who is connected, and what you need
 
-| Step | Needs |
+**A station is connected from a technology level on** (Chris). Which level is open, and the choice matters. This is the share of stations by the game's dice alone; many inhabitants raise a level, so in rich systems it is more:
+
+| Connected from level | 2 | 3 | 4 | 5 | 6 | 7 |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Share of stations** | 98% | 93% | 86% | 76% | 64% | 50% |
+
+**Level 5 (Proposed).** Level 2, Chris's first thought, would leave out only 1 station in 42, so nobody would notice the rule. With level 5, one in four is not connected. It is one number and easy to change. The levels of the 27 stations around Sol were not checked.
+
+**A station that is not connected** is on nobody's list, and shows none. That makes it interesting: its jobs and goods are known only to those who go there. The system map says "not connected".
+
+| What you want | Needs |
 | --- | --- |
-| **Read the public list** | Only the radio, which every ship has. No part, no fee |
-| **Compare and plan** | The trading program (sec. 5) |
-| **Reserve or order** | An account, and trust that is not below "Unwelcome" (-10, the standing of [cs15](change-sets/cs15-standing.md)) |
-| **Read while hiding** | Nothing. Listening gives nobody away. **Asking does:** it is a radio call that others can hear |
+| **Read the lists** | To be docked at a connected station. No part, no fee (Chris) |
+| **Read them again in flight** | Nothing. The ship keeps the copy, and its age grows |
+| **Read new lists in flight** | A trading computer, and a connected station in range (Chris) |
+| **Compare and plan** | The trading computer (sec. 5) |
+| **Reserve or order** (sec. 2.4) | An account, and trust that is not below "Unwelcome" (-10, the standing of [cs15](change-sets/cs15-standing.md)) |
+
+**The range counts to the nearest connected station,** not to each one (Proposed). Whoever reaches one reaches the whole network of the system, as with a phone and its next mast. The lists then travel from station to station and to you, at the speed of light.
+
+| Trading computer (first guesses) | Range | What it means |
+| --- | --- | --- |
+| **Basic,** today's part, $400 | 2 AU | Around the planets where people live. Between the Earth and Mars (0.4 to 2.7 AU apart) one of the two is always within reach, if both have a connected station |
+| **Long range,** about $2,000 | 10 AU | From Jupiter to the inner planets |
+| **Deep space,** about $8,000 | 50 AU | All of the Solar System |
+
+**Listening gives nobody away. Asking does:** a reservation is a radio call that others can hear.
 
 ### 2.4 From afar, or only there (B-314)
 
@@ -155,12 +183,24 @@ In the menu it is always called "Network", with the local name beside it. So a n
 
 ## 5. The trading computer (B-313)
 
-**It becomes a program of the ship computer (B-043),** with modules as in the [program draft](2026-12-30-program-modules.md). Then it needs no computer slot, and the 11 ships with one slot can fly by autopilot and trade.
+**A part that you buy, and that connects from afar** (Chris). It has a range (sec. 2.3) and a page of its own. No AI and no program is needed.
 
-- **The part that exists today** stays in the shop at $400, as a card with this program. It goes into the ship computer and not into a slot. Whoever has one keeps it.
-- **Without the program** you still see the list. With it you get the answers.
+- **It should not take a computer slot (Proposed).** The part of today does, and 11 of 27 ships have only one, for the autopilot. As a card in the ship computer (B-043) it fits every ship. Whoever has one keeps it.
+- **It should be easier to find (Proposed):** technology level 5 in place of 9. Today only a quarter of the stations can sell it.
+- **Without it** you see the lists at connected stations. With it you see them in flight, and get the answers below.
 
-| Module | What it does |
+### 5.1 Later: the ship computer trades by itself (B-318, r7)
+
+Chris: "We should look at the ship computer have feature to trade at some point if we purchase the module and port for this. Add later in r7". As Claude reads it: **two more things to buy, a trading module and a network port. Then programs read the network, and buy, sell and reserve by themselves.** The details are **(Proposed)**:
+
+- **The port decides how much** a program can read in a second, like the ports for the sensors.
+- **The player sets a sum and the kinds of goods,** as Chris decided for the mining trip in r4 (B-286), where a program may sell what it mined and buy fuel. The game keeps the limit.
+- **What is new against r4:** any goods, orders from afar, and several stops without a question at each one.
+- **It needs reservations and orders (B-314) first.**
+
+### 5.2 What it does
+
+| Function | What it does |
 | --- | --- |
 | **`watch`** | Reads each new list, and says when something fits: "A radar, size 1, at Mars High, $900" |
 | **`compare`** | One good at all stations: price, distance, age. For a part: who has it, and who is nearest |
@@ -197,22 +237,23 @@ In the menu it is always called "Network", with the local name beside it. So a n
 
 ## 7. The steps
 
-**The smallest first step, for r4: look only.** Around Sol and everywhere else, one network with one set of rules.
+**The smallest first step, in r4 (Chris): look only, while docked at a connected station.** Around Sol and everywhere else, one network with one set of rules.
 
-1. A page "Network", in the system map and in the station: goods, parts, ships and missions in one list, sorted and searched as B-267 plans it.
+1. A page "Network" in connected stations, and its last copy on the system map: goods, parts, ships and missions in one list, sorted and searched as B-267 plans it.
 2. Real light delay and the age of each row.
 3. The AI reads the same list, and the price book keeps the prices.
 4. A click on a row selects the station as the target.
 
 | Step | What | Release (Proposed) | Needs |
 | --- | --- | --- | --- |
-| **1** | B-311, look only | r4, after the price book | B-151 |
-| **2** | B-313, the trading program, and the part in the ship computer | r4 if there is time, or r5 | B-043, B-286, B-202 |
+| **1** | B-311, look only, at connected stations | **r4** (Chris), after the price book | B-151 |
+| **2** | B-313, the trading computer with its range | r4 if there is time, or r5 | B-043, step 1 |
 | **3** | B-314, hold, reserve and order | r5 | B-152, step 1 |
 | **4** | B-316, old copies from other stars | r5 | The first part of B-158 |
 | **5** | B-315, the first two networks: the Public Register and Commonband. The others follow with the factions | r5, then r7 | B-195 |
 | **6** | B-317, lies, and the Bilge | r5 or later, with smugglers (B-102) | Step 5 |
-| **7** | Networks of other species | After B-159 and B-201 | Step 5 |
+| **7** | B-318, the ship computer trades by itself, with a module and a port | **r7** (Chris) | B-286, B-202, steps 2 and 3 |
+| **8** | Networks of other species | After B-159 and B-201 | Step 5 |
 
 **What step 1 needs in the game:**
 
@@ -222,28 +263,32 @@ In the menu it is always called "Network", with the local name beside it. So a n
 
 **Simple without an AI:**
 
-- One page and one button, "Best trades", which shows three trips in plain words.
+- One page, and with the trading computer one button, "Best trades", which shows three trips in plain words.
 - The symbols of the Economy view stay free, as today. Nobody loses anything.
 - Nobody must use it: every station has its own board, market and shop as before.
 
-## 8. Questions for Chris
+## 8. What Chris decided
 
-Form Mac-1230-a81c:
+On 2026-12-30, form Mac-1230-a81c:
 
-| # | Question | Options | Recommended |
-| --- | --- | --- | --- |
-| 1 | **What does it take to look at the network?** | A. Only the radio that every ship has. Comparing and planning needs the trading program. B. A part that you buy first | A. It works from the first flight, and no slot is lost |
-| 2 | **When does the first step come, look only?** | A. r4, after the price book. B. r5, together with reserving and ordering | A. The program of r4 then has something to read |
-| 3 | **What does it take to use another faction's network?** | A. An account, a fee or trust. Only other species need an adapter. B. A program or part for each faction | A. An adapter stays something special |
+| # | Question | Decision |
+| --- | --- | --- |
+| 1 | **What does it take to look at the network?** | Only the radio, but **docked at a connected station.** Connected depends on the technology level, "maybe a level 2". A trading computer that you buy connects from afar, by distance |
+| 2 | **When does the first step come?** | **r4,** after the price book |
+| 3 | **What does it take to use another faction's network?** | **An account, a fee or trust.** Only other species need an adapter |
+| -- | **New:** the ship computer trades | **r7,** with a module and a port that you buy |
+
+**Still open:** the level from which a station is connected (Claude proposes 5), and the ranges and prices of the trading computer.
 
 ## 9. How sure is this?
 
 - **Read in the code:** sec. 1, which missions load something at once (cargo runs and taxi trips), and the two that use the docked station. The other kinds of missions were not checked.
-- **Calculated:** the light delays, and how far prices move. The second is a copy of the formulas for typical cases, not a test in the game.
+- **Calculated:** the share of connected stations, from the dice in `SpaceStation.GetTechLevel`, the light delays, and how far prices move. The second is a copy of the formulas for typical cases, not a test in the game.
 - **Not checked:** how long it takes to make all boards at once, how many missions the list would have, and how much a player then earns. If the best mission of 27 boards is always the choice, pay may have to change.
 
 ## History
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | Chris's answers: r4, connected stations, a trading computer with a range, no adapters among humans. New: sec. 5.1, the ship computer trades by itself, B-318 (r7). |
 | 2026-12-30 | First version. |

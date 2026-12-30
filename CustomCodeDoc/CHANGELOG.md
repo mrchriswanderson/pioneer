@@ -35,7 +35,7 @@ metadata:
 **Status:** `COMMITTED`, documents only
 
 - [2026-12-30-trading-network.md](2026-12-30-trading-network.md): what the player and the AI see today, goods, parts, ships and missions at other stations with light delay, networks that differ by faction, old copies by mail ship, trust and lies, and a small first step. Nothing is built.
-- Three questions wait for Chris (form Mac-1230-a81c).
+- Chris's answers (form Mac-1230-a81c): the first step in r4, reading at connected stations, a trading computer with a range, no adapters among humans. New: B-318, the ship computer trades by itself, r7.
 
 ## 2026-12-30 -- The rules of a game, a draft
 
