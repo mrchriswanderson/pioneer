@@ -178,7 +178,7 @@ knowledge, habits and a character
 **First: how ships turn.** Chris wants this at the top of r3 (2026-12-28), because it changes a lot of setup and testing: every fight, docking and
 program after it depends on how fast a ship turns.
 
-- [x] **B-093** **Ships turn like real ships** (Chris, 2026-12-28): the turning follows from each ship's real length and weight, and stays within what a
+- [x] **B-093** **Ships turn like real ships** ([issue 297](https://github.com/mrchriswanderson/pioneer/issues/297); Chris, 2026-12-28): the turning follows from each ship's real length and weight, and stays within what a
   crew can survive. A small ship then turns around in roughly 6 to 8 seconds, and a big freighter much more slowly. The numbers are a first version
   for Chris to judge. ([cs16](change-sets/cs16-ship-turning.md))
   - **Fights are a main goal of it** (Chris, 2026-12-28: "the physics need to be part of the fighter and fighting design"). The fight autopilot turns
@@ -226,7 +226,7 @@ program after it depends on how fast a ship turns.
   script did that on 2026-12-28; no way was found for a player to reach it ([cs21](change-sets/cs21-game-log.md))
 - [x] **B-110** **Bug, from the original Pioneer, so r2 probably has it too:** closing the game during a jump to another star ends in a script error. Found by the thread that
   builds the Log Book ([cs21](change-sets/cs21-game-log.md))
-- [ ] **B-111** **Turning from the real thrusters, with fuel** (Chris, 2026-12-28). Built: [cs23](change-sets/cs23-thruster-placement.md). **Left: some ships may need
+- [ ] **B-111** **Turning from the real thrusters, with fuel** ([issue 297](https://github.com/mrchriswanderson/pioneer/issues/297); Chris, 2026-12-28). Built: [cs23](change-sets/cs23-thruster-placement.md). **Left: some ships may need
   a redesign.** Most need it: `ac33`, `venturestar`, `dsminer`, `bluenose`. The list with reasons is in sec. 5 there. Chris accepted the times for now (2026-12-28); a new version or design may come later
 - [x] **B-113** **Bug, also in r2.1 and upstream:** a game that was saved after a ship had burned up could not be loaded. Fixed in the loader ([cs19](change-sets/cs19-log-book.md))
 - [x] **B-116** **Bug, also in r2.1 and upstream:** when a pirate burned up or was crushed in an atmosphere, the game stopped within a minute if that pirate was lying in wait.
