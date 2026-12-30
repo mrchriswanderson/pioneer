@@ -32,7 +32,7 @@ A right click on a star, planet, moon or station in the system overview shows a 
 
 ## 3. Tests
 
-`CustomCodeBuildScripts/tests/show-in-system-map.sh` opens the menu for a moon, a planet, a station and the star. **Not passed yet** (2026-12-30): in its first run Europa was right, and the test stopped at Earth. In its second run it stopped at Europa. The cause was in the test: it measured the icon at one end of the body's orbit, which has the same name. In the picture of the first run, Europa stands exactly in the middle. Earth, the station and the star are not tried yet.
+`CustomCodeBuildScripts/tests/show-in-system-map.sh` opens the menu for a moon, a planet, a station and the star. **Passed** on 2026-12-30 in a hidden game: Europa, Earth, Gates Spaceport and the Sun each stood in the middle. It measures the icon of the body itself: the ends of its orbit have icons with the same name. Not tried: a real click of the mouse (the test acts as one), and a star system where the ship is not.
 
 ## History
 
