@@ -26,6 +26,7 @@ cat > "$MODULES/ShowInMapTest.lua" <<'LUA'
 local Event, Game, Lang, Space = require 'Event', require 'Game', require 'Lang', require 'Space'
 local ui = require 'pigui'
 local Vector2 = _G.Vector2
+local THING = require 'Engine'.GetEnumValue('ProjectableTypes', 'OBJECT')
 local ENTRY = Lang.GetResource('ui-core').SHOW_IN_SYSTEM_MAP
 
 local function say(...) print('MAPTEST ' .. string.format(...)) end
@@ -38,14 +39,16 @@ ui.isWindowHovered = function(...) return mouse and true or real_hovered(...) en
 ui.isMouseReleased = function(button, ...) if mouse then return button == 1 end return real_released(button, ...) end
 ui.selectable = function(text, ...)
 	local clicked = real_selectable(text, ...)
-	if click and text == ENTRY then click = false return true end
+	if click and text == ENTRY then click = false ui.closeCurrentPopup() return true end
 	return clicked
 end
 
 local target
 local function group_of(name)
 	for _, group in ipairs(Game.systemView:GetProjectedGrouped(Vector2(18, 18), 1e64)) do
-		if group.mainObject.ref and group.mainObject.ref.name == name then return group end
+		-- the ends of a body's orbit have icons with the same 'ref': they are not the body
+		local object = group.mainObject
+		if object.type == THING and object.ref and object.ref.name == name then return group end
 	end
 end
 local function place(group) return Vector2(group.screenCoordinates.x, group.screenCoordinates.y) end
