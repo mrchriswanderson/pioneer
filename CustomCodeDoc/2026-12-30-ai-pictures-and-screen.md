@@ -2,7 +2,7 @@
 name: 2026-12-30-ai-pictures-and-screen
 description: Draft design for an AI copilot that can take a picture of the game and look at it, and that can open a map or select a thing on the screen (B-246). What the picture holds, how it reaches the AI, what it costs, fairness, the Log Book, tests, privacy and the switches. Read it before you add a tool that sees or changes the player's screen.
 metadata:
-  status: draft -- decided by Chris (2026-12-30) are the wish, the three answers in sec. 11 and the three steps of the lock (sec. 8.1); the rest is a proposal; nothing is built or tested
+  status: draft -- decided by Chris (2026-12-30) are the wish, the three answers in sec. 11 and the three steps of the lock with its start on Ask first (sec. 8.1); the rest is a proposal; nothing is built or tested
   owner: Chris
   written: 2026-12-30
 ---
@@ -174,7 +174,7 @@ Both are settings of the player in the window of the copilot, in `config.ini` an
 | Switch | Choices | At the start |
 | --- | --- | --- |
 | **AI sees the screen** | On, Off | **On. Decided (Chris, 2026-12-30):** "Always" |
-| **AI changes the screen** | Locked, Ask first, Free (sec. 8.1) | **Ask first** |
+| **AI changes the screen** | Locked, Ask first, Free (sec. 8.1) | **Ask first. Decided (Chris, 2026-12-30)** |
 
 - **Full autonomy does not change them.** It is about the ship and the money, and this is about your screen.
 - **Because seeing is on from the start,** the chat line "The AI took a picture" and the words about privacy (sec. 7) belong to the first version.
@@ -185,12 +185,12 @@ Both are settings of the player in the window of the copilot, in `config.ini` an
 
 Chris, 2026-12-30: "Can we add a mcp option to have the AI Copilot change the monitors / screen automatically? I think we might want a lock out option for control the screen."
 
-**Decided (Chris, 2026-12-30, "Love the design"): the three steps.** Which one holds at the start, the place of the button and the rules below the table are **(Proposed)**.
+**Decided (Chris, 2026-12-30, "Love the design"): the three steps, and the start on Ask first** (form cloud-1230-7c41). The place of the button and the rules below the table are **(Proposed)**.
 
 | Step | What the AI may do |
 | --- | --- |
 | **Locked** | It cannot touch your screen. It tells you in the chat where to look |
-| **Ask first** (at the start: Proposed) | It says "Shall I show you Thebe on the map?", and you press Yes. The question also has No, and Free from now on (Proposed) |
+| **Ask first** (at the start) | It says "Shall I show you Thebe on the map?", and you press Yes. The question also has No, and Free from now on (Proposed) |
 | **Free** | It switches by itself |
 
 - **A button with a lock beside the brain button** (B-245, not merged yet) shows the step on every screen. One click locks at once, also in the middle of something. The next click goes back to the step that you had. The window of the copilot has all three to choose from.
@@ -241,6 +241,6 @@ On 2026-12-30, form Mac-1230-fa69. The recommendation for question 1 was A.
 
 | When | What |
 | --- | --- |
-| 2026-12-30 | New: a lock for the screen with three steps, sec. 8.1, after Chris asked for one. Chris decided the steps, the rest is a proposal. |
+| 2026-12-30 | New: a lock for the screen with three steps, sec. 8.1, after Chris asked for one. Chris decided the steps and the start on Ask first, the rest is a proposal. |
 | 2026-12-30 | Chris decided the three questions of sec. 11. |
 | 2026-12-30 | Written (Chris: "let's write this up"). |
