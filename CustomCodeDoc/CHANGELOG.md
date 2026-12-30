@@ -20,6 +20,13 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-29 -- Find my ship, while flying
+
+**Work item:** B-171
+**Status:** `LIVE-VERIFIED` in hidden games, for r3.1. Chris has not judged the look yet
+
+- [cs42](change-sets/cs42-find-my-ship-in-flight.md): the bar at the top of the screen has the button too. One click opens the system map with the ship in the middle.
+
 ## 2026-12-29 -- Star colors of our own
 
 **Work item:** B-179

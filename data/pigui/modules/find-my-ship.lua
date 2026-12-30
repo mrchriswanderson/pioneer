@@ -4,6 +4,8 @@
 -- FORK: cs38 -- CustomCodeDoc/change-sets/cs38-find-my-ship.md
 -- The button and the key that center both maps on the player's ship, and the rings that show it on the system map for a
 -- moment. system-view-ui.lua and map-sector-view.lua draw them.
+-- FORK: cs42 -- CustomCodeDoc/change-sets/cs42-find-my-ship-in-flight.md
+-- The button on the bar at the top of the screen, which opens the system map first. fx-window.lua draws it.
 
 local Engine = require 'Engine'
 local Event = require 'Event'
@@ -50,7 +52,8 @@ action:OnPressed(FindMyShip.find)
 -- The key works on the maps only
 local maps = { SystemView = true, SectorView = true }
 Event.Register('onViewChanged', function(newView, previousView)
-	marked_at = nil
+	-- The button on the bar finds the ship before this event comes, so its rings must stay
+	if newView ~= 'SystemView' then marked_at = nil end
 	if maps[newView] then
 		input_frame:AddToStack()
 	elseif maps[previousView] then
@@ -62,6 +65,25 @@ function FindMyShip.button()
 	local tooltip = bindManager.registerAction('BindMapFindMyShip').tooltip
 	local variant = Game.CurrentView() == 'SystemView' and Game.InHyperspace() and ui.theme.buttonColors.disabled or nil
 	if ui.mainMenuButton(icons.navtarget, tooltip, variant) then FindMyShip.find() end
+end
+
+-- Open the system map, not the flat atlas, with the ship in the middle
+function FindMyShip.openMap()
+	Game.systemView:SetDisplayMode('Orrery')
+	if Game.CurrentView() ~= 'SystemView' then Game.SetView('SystemView') end
+	FindMyShip.find()
+end
+
+-- The button for the bar at the top of the screen. Returns true when it opened the map.
+function FindMyShip.barButton()
+	-- Without the key in the text, because the key works on the maps only
+	local tooltip = bindManager.localizeBindingId('BindMapFindMyShip') .. '##flight_bar'
+	local jumping = Game.InHyperspace()
+	if ui.mainMenuButton(icons.navtarget, tooltip, jumping and ui.theme.buttonColors.disabled or nil) and not jumping then
+		FindMyShip.openMap()
+		return true
+	end
+	return false
 end
 
 -- Is this the body that stands for the ship in the atlas? A port on the ground is drawn on its planet.
