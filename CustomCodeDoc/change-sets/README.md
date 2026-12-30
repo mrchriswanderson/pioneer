@@ -12,7 +12,7 @@ metadata:
 **What this is.** Every change we carry in one of upstream's files. Check each upstream merge against it, because a merge
 can undo a change without any error.
 
-**The next number is cs61.** cs13 was not used here. cs28, cs31, cs43, cs44, cs46, cs48 to cs50, cs53, cs55 and cs57 are on branches of their own. Numbers are never used twice.
+**The next number is cs62.** cs13 was not used here. cs28, cs31, cs43, cs44, cs46, cs48 to cs50, cs53, cs55, cs57 and cs60 are on branches of their own. Numbers are never used twice.
 
 | # | Change set | Status | Document | Work item |
 | --- | --- | --- | --- | --- |
@@ -24,7 +24,7 @@ can undo a change without any error.
 | cs06 | The version on the screen | `COMMITTED` | [cs06-version-on-screen.md](cs06-version-on-screen.md) | B-074 |
 | cs07 | Missions with a story, and the agent that writes them | `LIVE-VERIFIED` | [cs07-story-missions.md](cs07-story-missions.md) | B-069 |
 | cs08 | Scanning ships, pilots with different skill, the chance of winning | `COMMITTED` | [cs08-scan-and-pilots.md](cs08-scan-and-pilots.md) | B-072, B-075, B-076 |
-| cs60 | Ore that you leave waits at the asteroid, and mining takes turns | `COMMITTED` | [cs60-loose-ore.md](cs60-loose-ore.md) | B-280 |
+| cs61 | Ore that you leave waits at the asteroid, and mining takes turns | `COMMITTED` | [cs61-loose-ore.md](cs61-loose-ore.md) | B-280 |
 | cs59 | Only the rocks that matter show their names on the flight screen | `COMMITTED` | [cs59-rock-names.md](cs59-rock-names.md) | B-281 |
 | cs59 | Only the rocks that matter show their names on the flight screen | `LIVE-VERIFIED` | [cs59-rock-names.md](cs59-rock-names.md) | B-281 |
 | cs52 | Rocks with real weight | `LIVE-VERIFIED` | [cs52-real-rocks.md](cs52-real-rocks.md) | B-217 |
@@ -117,7 +117,7 @@ What an upstream merge could break, per change set.
 - **cs38:** upstream may change how `SystemView::Update` sets the system, or split the atlas from `SystemMapViewport` (a FIXME there says so). It may also take the key H on the map, or add such a
   button itself: then drop ours. Then run the test `find-my-ship`.
 - **cs51:** upstream may change `MiningLaserSpawnTastyStuff` in `src/Projectile.cpp` and `src/Beam.cpp`, or merge the two. The piece must still come from `MinedPiece`. Then run the test `mined-rocks`.
-- **cs60:** upstream may add a function of its own to `LuaSpace.cpp` that makes or removes cargo. Then use it. Then run the test `loose-ore`.
+- **cs61:** upstream may add a function of its own to `LuaSpace.cpp` that makes or removes cargo. Then use it. Then run the test `loose-ore`.
 - **cs59:** upstream may change how `displayOnScreenObjects` in `game.lua` draws the names. The choice must still come from `Rocks.names`. Then run the test `rock-names`.
 - **cs52:** upstream may change the catch in `Ship::OnCollision`, the mass in `CargoBody`, or how a `ModelBody` moves its shape. Then run the tests `real-rocks` and `ai-rocks`.
 - **cs51:** upstream may change `MiningLaserSpawnTastyStuff` in `src/Projectile.cpp` and `src/Beam.cpp`, or merge the two. The piece must still come from `MinedPiece::Make`. Then run the test `mined-rocks`.

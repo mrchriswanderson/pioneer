@@ -10,7 +10,7 @@
 local Commodities = require 'Commodities'
 local Game = require 'Game'
 local Rocks = require 'Rocks' -- cs52
-local Sites = require 'modules.AIBridge.Sites' -- cs60
+local Sites = require 'modules.AIBridge.Sites' -- cs61
 local Space = require 'Space'
 
 local Mining = {}
@@ -65,19 +65,19 @@ end
 function Mining.start(p)
 	p.mined = p.mined or { tons = 0, goods = {}, shots = 0, missed = 0, broken = 0, rubbish_left = 0, cleaned_t = 0 }
 	p.left, p.dry, p.piece = {}, 0, nil
-	p.turn = p.floating == false and 'best' or Sites.turn(p.target, p.keep) -- cs60
+	p.turn = p.floating == false and 'best' or Sites.turn(p.target, p.keep) -- cs61
 	Sites.start(p.target, p.turn)
 	Mining.site(p)
 	Game.player:AIShootGround(p.target)
 end
 
--- cs60: the tons that the ship left at this asteroid, or nil
+-- cs61: the tons that the ship left at this asteroid, or nil
 function Mining.floating(body)
 	local tons = Sites.floating(body)
 	return tons > 0 and tons or nil
 end
 
--- cs60: for the AI: whose turn it is, and what still floats there
+-- cs61: for the AI: whose turn it is, and what still floats there
 function Mining.site(p)
 	local tons, worth, goods = Sites.floating(p.target)
 	p.mined.turn = p.keep and (p.turn == 'ore' and 'the ore that floats here' or 'only what you keep') or nil
@@ -102,7 +102,7 @@ end
 local function wanted(p, piece)
 	local kind = Rocks.kindOf(piece)
 	if not kind then return true end
-	if p.keep and p.turn ~= 'ore' then return p.keep[kind.name] == true end -- cs60: turns
+	if p.keep and p.turn ~= 'ore' then return p.keep[kind.name] == true end -- cs61: turns
 	return kind ~= Commodities.rubbish
 end
 
@@ -150,7 +150,7 @@ local function take(p, piece, rubbish)
 end
 
 -- cs52: all good pieces of a shot come first, then its rubbish, and then the next shot. When the hold is full, only the rubbish
--- cs60: before a new shot come the rocks that the ship left here on another visit, a few at a time
+-- cs61: before a new shot come the rocks that the ship left here on another visit, a few at a time
 local function goOn(p)
 	local piece, rubbish = choose(p)
 	if (not piece or rubbish) and not p.ended and p.floating ~= false then
@@ -181,7 +181,7 @@ function Mining.scooped(p, success, goods, tons)
 	local name, m = goods:GetName(), p.mined
 	m.tons, m.goods[name] = m.tons + tons, (m.goods[name] or 0) + tons
 	p.caught = true
-	if p.turn then Sites.caught(p.target) end -- cs60: not for a single catch
+	if p.turn then Sites.caught(p.target) end -- cs61: not for a single catch
 end
 
 -- cs52: what was in the rubbish did not turn into dust
@@ -286,7 +286,7 @@ function Mining.update(p)
 	local station = working and stationNear(P)
 	if station then return 'stopped', station .. ' is near, where weapons are a crime' end
 
-	-- cs60: collect first. The ship has come down to the place, and has not fired yet
+	-- cs61: collect first. The ship has come down to the place, and has not fired yet
 	if working and not p.arrived and P:GetAltitudeRelTo(p.target) < 1500 and P:GetVelocityRelTo(p.target):length() < 20 then
 		p.arrived = true
 		if p.floating ~= false and p.mined.floating then goOn(p); return end

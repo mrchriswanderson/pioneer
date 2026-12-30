@@ -1,7 +1,7 @@
 -- Copyright © 2008-2026 Pioneer Developers. See AUTHORS.txt for details
 -- Licensed under the terms of the GPL v3. See licenses/GPL-3.txt
 
--- FORK: cs60 -- CustomCodeDoc/change-sets/cs60-loose-ore.md
+-- FORK: cs61 -- CustomCodeDoc/change-sets/cs61-loose-ore.md
 --
 -- The ore that a miner leaves floating at an asteroid. Loose rocks drift apart, many kilometers in an hour, so nobody could collect them
 -- after a flight to a station. When the ship leaves, the game takes them away and remembers their tons for each asteroid. When the mining

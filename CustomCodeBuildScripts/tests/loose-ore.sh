@@ -7,7 +7,7 @@
 # Changed: 2026-12-30 01:00:00 PM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
-#   FORK: cs60 -- CustomCodeDoc/change-sets/cs60-loose-ore.md
+#   FORK: cs61 -- CustomCodeDoc/change-sets/cs61-loose-ore.md
 #   Mines at Adrastea in a hidden window, keeps only precious metals, and leaves. It fails when the ore that
 #   floats there is not remembered with its tons, also in a saved game, when the next visit does not fill the
 #   hold with that ore, without a shot, or when the visit after that catches anything but precious metals.
@@ -178,5 +178,5 @@ echo "The ore waits at the moon, also in a saved game, and the visits take turns
 #=====================================================================================\
 # Change Log (oldest first; add new entries at the end)
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
-# 2026-12-30 - 1.0.0: First version, for cs60 (B-280).
+# 2026-12-30 - 1.0.0: First version, for cs61 (B-280).
 #-------------------------------------------------------------------------------------/

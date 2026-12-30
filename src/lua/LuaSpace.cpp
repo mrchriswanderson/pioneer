@@ -4,7 +4,7 @@
 #include "LuaSpace.h"
 #include "Body.h"
 #include "CargoBody.h"
-#include "MinedPiece.h" // FORK: cs60
+#include "MinedPiece.h" // FORK: cs61
 #include "EnumStrings.h"
 #include "Frame.h"
 #include "Game.h"
@@ -795,7 +795,7 @@ static int l_space_spawn_cargo_near(lua_State *l)
 }
 
 /*
- * FORK: cs60 -- CustomCodeDoc/change-sets/cs60-loose-ore.md
+ * FORK: cs61 -- CustomCodeDoc/change-sets/cs61-loose-ore.md
  *
  * Function: SpawnRock
  *
@@ -833,7 +833,7 @@ static int l_space_spawn_rock(lua_State *l)
 }
 
 /*
- * FORK: cs60
+ * FORK: cs61
  *
  * Function: TakeRock
  *
@@ -1137,8 +1137,8 @@ void LuaSpace::Register()
 		{ "SpawnShipLanded", l_space_spawn_ship_landed },
 		{ "SpawnShipLandedNear", l_space_spawn_ship_landed_near },
 		{ "SpawnCargoNear", l_space_spawn_cargo_near },
-		{ "SpawnRock", l_space_spawn_rock }, // FORK: cs60
-		{ "TakeRock", l_space_take_rock },	 // FORK: cs60
+		{ "SpawnRock", l_space_spawn_rock }, // FORK: cs61
+		{ "TakeRock", l_space_take_rock },	 // FORK: cs61
 		{ "SpawnShipOrbit", l_space_spawn_ship_orbit },
 		{ "PutShipOnRoute", l_space_put_ship_on_route },
 		{ "PutShipIntoOrbit", l_put_ship_into_orbit },

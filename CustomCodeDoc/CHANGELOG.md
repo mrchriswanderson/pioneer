@@ -25,7 +25,7 @@ metadata:
 **Work item:** B-280
 **Status:** `COMMITTED`, for r3.2, not run in a game yet
 
-- [cs60](change-sets/cs60-loose-ore.md): ore that a miner leaves waits at the asteroid. On the next visit the mining program collects it first. When you keep only the best goods, the visits take turns: a hold of ore, then a hold of the best goods.
+- [cs61](change-sets/cs61-loose-ore.md): ore that a miner leaves waits at the asteroid. On the next visit the mining program collects it first. When you keep only the best goods, the visits take turns: a hold of ore, then a hold of the best goods.
 
 ## 2026-12-30 -- Names only for the rocks that matter
 

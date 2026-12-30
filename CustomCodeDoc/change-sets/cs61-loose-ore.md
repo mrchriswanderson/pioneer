@@ -1,17 +1,17 @@
 ---
-name: cs60-loose-ore
-description: Change set cs60 -- ore that a miner leaves floating waits at the asteroid while the ship is away, and the mining program collects it first, in turns with the best goods. Read it before you change the mining program or loose rocks.
+name: cs61-loose-ore
+description: Change set cs61 -- ore that a miner leaves floating waits at the asteroid while the ship is away, and the mining program collects it first, in turns with the best goods. Read it before you change the mining program or loose rocks.
 metadata:
   status: draft -- for Chris to review
   owner: Chris
   written: 2026-12-30
 ---
 
-# cs60: the ore that you leave waits for you
+# cs61: the ore that you leave waits for you
 
 | | |
 | --- | --- |
-| **Change set** | cs60 |
+| **Change set** | cs61 |
 | **Work item** | B-280, [issue 212](https://github.com/mrchriswanderson/pioneer/issues/212) |
 | **Status** | `COMMITTED`, compiled, not run in a game yet. For r3.2, in the test copy after test 3 (Chris) |
 | **Touches, upstream's** | `src/lua/LuaSpace.cpp` |
