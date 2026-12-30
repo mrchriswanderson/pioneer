@@ -156,7 +156,7 @@ spare like the others here.
 
 **A link to B-292:** a hyperdrive that breaks far from a station leaves the ship stranded. A spare drive helps there only with the emergency rule of sec. 3.
 
-**Later, in r8 (Chris, 2026-12-30):** we look again at what can be replaced where and how. "Maybe we need to land to do some repairs." Until then the table of sec. 3 holds. This is B-330 in the [backlog](backlog.md).
+**Later, in r8 (Chris, 2026-12-30):** we look again at what can be replaced where and how. "Maybe we need to land to do some repairs." It depends on levels, with luck: a try can break the spare. Until then the table of sec. 3 holds. This is B-332 in the [backlog](backlog.md).
 
 ## 8. Questions for Chris
 
@@ -172,5 +172,5 @@ spare like the others here.
 
 | When | What |
 | --- | --- |
-| 2026-12-30 | Decided (Chris): a good engineer may fit a class 1 or 2 hyperdrive in space. What can be replaced where is looked at again in r8 (B-330). |
+| 2026-12-30 | Decided (Chris): a good engineer may fit a class 1 or 2 hyperdrive in space. What can be replaced where is looked at again in r8 (B-332). |
 | 2026-12-30 | First version (Chris: parts in the hold, and a tech level for install and repair). |

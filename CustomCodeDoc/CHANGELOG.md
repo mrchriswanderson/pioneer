@@ -20,6 +20,14 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-30 -- Unique ids, and programs outside the game, two drafts
+
+**Work item:** B-330, [issue 293](https://github.com/mrchriswanderson/pioneer/issues/293), and B-331, [issue 292](https://github.com/mrchriswanderson/pioneer/issues/292)
+**Status:** `COMMITTED`, documents only
+
+- [2026-12-30-ids-for-everything.md](2026-12-30-ids-for-everything.md): a UUID for every object, `UNKNOWN` for what we do not know, and mapped rocks (Chris). How they are made and kept is a proposal.
+- [2026-12-30-outside-programs.md](2026-12-30-outside-programs.md): reading the ship's data from other programs on the same computer. Nothing is built.
+
 ## 2026-12-30 -- The crew: hiring, jobs, and reasons, a draft
 
 **Work item:** B-059, [issue 269](https://github.com/mrchriswanderson/pioneer/issues/269), and B-320 to B-322, [issue 270](https://github.com/mrchriswanderson/pioneer/issues/270), [issue 271](https://github.com/mrchriswanderson/pioneer/issues/271) and [issue 272](https://github.com/mrchriswanderson/pioneer/issues/272)
