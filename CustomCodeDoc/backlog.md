@@ -279,7 +279,7 @@ A small release right after r3 (Chris, 2026-12-29). The parts go into master one
 - [ ] **B-167** **The AI sees everything that the player's radar screen shows** (Chris, 2026-12-29), up to 1,000,000 km instead of 100 km. Built, and its test in a hidden game passes
   ([cs37](change-sets/cs37-ai-sees-radar.md)). Open: Chris tries it with an AI
 
-**After the pod works:** ship insurance (B-122, Chris, 2026-12-29). It has no release yet, see sec. 5.
+**After the pod works:** ship insurance (B-122) comes in r5 (Chris, 2026-12-29).
 
 ### 4.2 Release r4: the ship computer
 
@@ -307,23 +307,16 @@ can think and react in real time, and can take the controls at any moment. What 
 - [ ] **B-168** **Sensor parts and upgrade modules, and a radar screen that shows only what they pick up** (Chris, 2026-12-29: "We need to create the parts for sensors and the upgrade modules"). The same limits
   hold for the player and the AI. A proposal with five radars, two silent sensors and five modules: [2026-12-29-sensor-parts.md](2026-12-29-sensor-parts.md). Decided too (Chris,
   2026-12-29): traders and police say by radio where they are, pirates stay silent, and a sensor needs no power in r4
-- [ ] **B-169** **A ping scanner:** one loud pulse when you want it. It follows nothing, but says that something could be out there. Every mark is real (Chris, 2026-12-29). Others hear it from far away (Claude).
-  Proposal: [catalog](2026-12-29-sensor-parts.md) sec. 2.3. r4 is Claude's proposal too
-- [ ] **B-174** **Things that float in space:** debris of fights and lost cargo first, with the ping scanner (Chris, 2026-12-29). How often you meet one depends on the distance you travel, and there are more where more ships are. They damage
+- [ ] **B-174** **Things that float in space:** debris of fights and lost cargo first (Chris, 2026-12-29). You find them with your normal radar, and from r5 also with a ping (B-169). How often you meet one depends on the distance you travel, and there are more where more ships are. They damage
   the ship if you fly into them, and the AI warns first. Then wrecks, then comets, with no release yet. The rule for the distance is a proposal from Claude: [catalog](2026-12-29-sensor-parts.md) sec. 9
-- [ ] **B-176** **Fines for ships that dump things** or do not clean up after themselves, near a station. Four rules (Chris, 2026-12-29): every ship can be fined, not only the player; there are ten minutes to pick it up before the fine;
-  good cargo counts too, with a small fine; and stations pay a little for cleaning up. The AI can do that job too. Amounts and details are a proposal: [catalog](2026-12-29-sensor-parts.md) sec. 10
 - [ ] **B-177** **Bug:** traders never drop cargo when they are attacked, although the game means them to. `data/modules/TradeShips/Events.lua:261` does not tell `Ship:Jettison` how much to drop and how long it lasts, so
   nothing happens. Read in the code, not run. It is needed for the lost cargo of B-174
-- [ ] **B-170** **Cloaking in levels** (Chris, 2026-12-29), and others who see us with their own sensors and arrays (B-042). Claude proposes four: quiet running (r4), a coating (r4.1), an active cloak (r5, decided by Chris), and
-  a relic cloak found by research (no release yet). None hides you from everything, and an array is the answer to a cloak. Proposal: [catalog](2026-12-29-sensor-parts.md) sec. 6
 - [ ] **B-112** **Different types of engines** (Chris asked on 2026-12-28: "Do we want to have different engine type? Let us talk about it and maybe that
   is a later release?"). **A proposal by Claude, still to be discussed.** Today all ships have one kind, in grades that only push harder. Three examples:
   - *Standard hydrogen drive*, today's: a bit of everything
   - *Fusion torch*: very strong, but thirsty, hot, and easy to see from far away (B-041)
   - *Ion drive*: uses very little fuel and is hard to see, but too weak to lift off from a planet, and slow in a fight
   - **Open, for Chris:** can a station swap the type (Claude's suggestion), or does it belong to the ship?
-- [ ] **B-099** **Ghost ships:** a scan shows a ship that is not there. It needs the tracks of real sensors (B-041), and better sensors see through it (Claude)
 - [ ] **B-146** **Exact orbits:** the player or the AI asks for a height and an angle, such as 400 km over the poles. Today scripts can choose only low, medium or high.
   The autopilot's own code takes any height, but no angle. In the backlog by Chris's yes (2026-12-29); r4 is Claude's proposal. Satellites (B-147) need it
 - [ ] **B-138** **One strange star**, the first research scene: discoveries feed the tree. You study a star that does not fit, your AI offers explanations, you test one, and
@@ -360,6 +353,14 @@ copilot (Chris, 2026-12-26). How it works is not designed yet. The first step wa
 - [ ] **B-102** **Smugglers:** a sealed box for a friendly captain, a police scan, and a choice that changes who trusts you (Claude)
 - [ ] **B-103** **Lurers:** pirates with a fake call for help (Claude)
 - [ ] **B-104** **Stories with bands:** a chapter can wait for a standing, and a choice can change two of them (Claude)
+- [ ] **B-122** **Insurance for the ship,** now that the escape pod works (Chris, 2026-12-29)
+- [ ] **B-176** **Fines for ships that dump things** or do not clean up after themselves, near a station. Four rules (Chris, 2026-12-29): every ship can be fined, not only the player; there are ten minutes to pick it up before the fine;
+  good cargo counts too, with a small fine; and stations pay a little for cleaning up. The AI can do that job too. Amounts and details are a proposal: [catalog](2026-12-29-sensor-parts.md) sec. 10
+- [ ] **B-169** **A ping scanner:** one loud pulse when you want it. It follows nothing, but says that something could be out there. Every mark is real (Chris, 2026-12-29). Others hear it from far away (Claude).
+  Proposal: [catalog](2026-12-29-sensor-parts.md) sec. 2.3
+- [ ] **B-170** **Cloaking in levels** (Chris, 2026-12-29), and others who see us with their own sensors and arrays (B-042). Claude proposes four: quiet running, a coating and an active cloak, all in r5,
+  and a relic cloak found by research (no release yet). None hides you from everything, and an array is the answer to a cloak. Proposal: [catalog](2026-12-29-sensor-parts.md) sec. 6
+- [ ] **B-099** **Ghost ships:** a scan shows a ship that is not there. It needs the tracks of real sensors (B-041), and better sensors see through it (Claude)
 - [ ] **B-130** **People have an age**, the crew and the player too, and stories around it (Chris, 2026-12-29). Each person has two clocks: **calendar time**, which
   always runs, and **awake time**, which is how much that person has aged. They differ only after hibernation (B-131). Tracking age comes first, in r3.1 (sec. 4.1.1).
   Old age (B-133) is still being discussed
@@ -421,6 +422,7 @@ copilot (Chris, 2026-12-26). How it works is not designed yet. The first step wa
     Steamworks SDK. The plan is to ship without the toolkit and without Steam's copy protection. Steam says that the toolkit is [only required for the upload](https://partner.steamgames.com/doc/sdk).
     **To check first:** is that enough for the GPL and for Steam's agreement?
   - **Cost and time:** [$100 for each game](https://partner.steamgames.com/doc/gettingstarted/appfee). The paperwork takes [15 to 30 days](https://partner.steamgames.com/steamdirect),
+    the release must be [at least 21 days](https://partner.steamgames.com/steamdirect) after the payment, Steam's review takes 1 to 5 days,
     and the store page must say "coming soon" for [at least 2 weeks](https://partner.steamgames.com/doc/store/releasing) before the release
   - **Mac:** the app must be [notarized by Apple](https://partner.steamgames.com/doc/store/application/platforms) (B-053)
   - **AI:** Steam asks [what was made with AI](https://partner.steamgames.com/doc/gettingstarted/contentsurvey). For what an AI makes while somebody plays, it also asks which guardrails
@@ -478,7 +480,6 @@ Wanted, or only an idea. The label at the end says whose.
   [the steps](../business-brain/guides/set-up-your-captain.md) and [the page](../business-brain/guides/where-we-are-heading.md); nobody has followed the steps from
   start to end yet
 - [ ] **B-068** **Videos on how to play**, on YouTube. **Planned:** [six videos, three with a script](../business-brain/guides/videos/README.md); none is recorded
-- [ ] **B-122** **Insurance for the ship,** once the escape pod works (Chris, 2026-12-29)
 - [ ] **B-123** A pirate or a friend picks up the escape pod, for the story releases (Claude)
 - [ ] **B-073** **A star atlas** that records who found each place first (Claude)
 - [ ] **B-115** **Bug, from the original Pioneer:** six more questions and orders of the game's scripts lack the check for an open flight that B-109 added, such as
@@ -570,6 +571,7 @@ Claude's proposal: the first after r4, the other two with the tracks and station
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | Moved to r5 (Chris): ship insurance (B-122), fines for dumping (B-176), the ping scanner (B-169), ghost ships (B-099) and cloaking (B-170). Debris and lost cargo (B-174) stay in r4. B-178: Steam's waiting times. |
 | 2026-12-29 | B-171 also gets a button on the bar that one sees while flying (Chris). |
 | 2026-12-29 | B-176, fines for dumping, goes to r4 with four rules (Chris). |
 | 2026-12-29 | New in r3.1: the first part of B-179, star colors of our own (Chris). |

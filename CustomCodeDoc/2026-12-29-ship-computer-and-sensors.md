@@ -525,7 +525,7 @@ The concept stays valid for the track (sec. 3 there), the sensors (sec. 4) and r
 
 **Step 1 is small on purpose:** no shop, no AI, no saving. It answers the most important question first: does a reaction of 1.8 s feel right?
 
-**Being seen and hiding:** others see your ship by the same rules, a scanner can send one ping, and cloaks come in four levels (Chris, 2026-12-29). See the [catalog](2026-12-29-sensor-parts.md), sec. 2.3 and 6.
+**Being seen and hiding:** others see your ship by the same rules, a scanner can send one ping, and cloaks come in four levels (Chris, 2026-12-29). The ping and the cloaks come in r5 (Chris). See the [catalog](2026-12-29-sensor-parts.md), sec. 2.3 and 6.
 
 **After r4:** steering, thrusters and guns by program. That needs new C++, because no script can turn a ship or fire its guns today. Then learning modules (B-044) and the relic devices.
 The sensor array (sec. 11) comes right after r4, in r4.1.

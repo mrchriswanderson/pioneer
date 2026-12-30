@@ -1,6 +1,6 @@
 ---
 name: 2026-12-29-sensor-parts
-description: The catalog for r4 -- the sensors that a ship can buy, the upgrade modules that go into them, a ping scanner, four levels of cloaking, their ranges, errors, prices and tech levels, what a new ship starts with, and how each of them shows on the radar screen. Read it before any work on B-041, B-042, B-168, B-169, B-170, B-173, B-174 or B-176, or on what the radar screen shows.
+description: The catalog for r4 and r5 -- the sensors that a ship can buy, the upgrade modules that go into them, a ping scanner, four levels of cloaking, their ranges, errors, prices and tech levels, what a new ship starts with, and how each of them shows on the radar screen. Read it before any work on B-041, B-042, B-168, B-169, B-170, B-173, B-174 or B-176, or on what the radar screen shows.
 metadata:
   status: draft -- the main choices are made (Chris, 2026-12-29); the parts and numbers are a proposal, nothing is built
   owner: Chris
@@ -9,17 +9,17 @@ metadata:
 
 # Sensor parts, cloaks, and what the radar screen shows
 
-**What this is.** The parts list for the sensors of r4 (B-168), with the ping scanner (B-169) and cloaking (B-170), all in the [backlog](backlog.md). It belongs to the [ship computer design](2026-12-29-ship-computer-and-sensors.md), "the design" here. The physics is in the
+**What this is.** The parts list for the sensors of r4 (B-168), with the ping scanner (B-169) and cloaking (B-170) of r5, all in the [backlog](backlog.md). It belongs to the [ship computer design](2026-12-29-ship-computer-and-sensors.md), "the design" here. The physics is in the
 [sensor concept](2026-12-26-sensors-and-ship-computer.md), "the concept". **What this is not:** code. Everything marked **(Proposed)** is Claude's, and every number is a first guess for the test flights.
 
 > **Chris, 2026-12-29:** from r4 on, the radar screen shows only what the ship's sensors and drones pick up, with the same limits for the player and the AI. "We need to create the parts for sensors and the upgrade modules."
 
 | Question | Answer |
 | --- | --- |
-| **What can I buy?** | Five radars, two silent sensors, two ping scanners, and five modules that upgrade a sensor (sec. 2 and 3) |
+| **What can I buy?** | Five radars, two silent sensors, and five modules that upgrade a sensor. Two ping scanners come in r5 (sec. 2 and 3) |
 | **What does a ping do?** | One loud shout. The answer is blurred marks: something is there, and you find out what. It follows nothing (sec. 2.3) |
 | **Can others see me?** | Yes, by the same rules, and better sensors see you earlier (sec. 6.1) |
-| **Can I hide?** | Yes, in four levels, from "quiet" to a rare relic cloak. None hides you from everything (sec. 6.2) |
+| **Can I hide?** | Yes, from r5, in four levels, from "quiet" to a rare relic cloak. None hides you from everything (sec. 6.2) |
 | **What does a new ship have?** | Today's radar. It sees ships up to 100 km away (sec. 4) |
 | **Is the screen empty then?** | No. Planets and stations stay, and honest ships say by radio who and where they are (sec. 4.2) |
 | **What is the price of a strong radar, besides money?** | Others hear it from ten times as far as it sees (sec. 1) |
@@ -69,6 +69,8 @@ They send nothing, so nobody hears them. **They give a direction, and no distanc
 - **The target scanners stay as they are.** They need a fresh track of your own sensors: today they work at any distance.
 
 ### 2.3 The ping scanner, for a utility slot
+
+**It comes in r5** (Chris, 2026-12-29).
 
 A radar follows ships. A ping scanner does not. You press a button, it shouts once, very loud, and listens for the weakest answers.
 
@@ -168,7 +170,7 @@ the sensors are worth nothing, because everybody looks there.
 | **A transponder** | A solid square, smaller | `MV Dorothea, 80,000 km, says so itself` |
 | **Your radar, some seconds ago** | The square fades, and a circle around it grows: the ship is somewhere in it. Gone after 10 s, or 20 s with a track filter | `42 km +/- 1 km, 6 s ago` |
 | **Infrared or the warning receiver alone** | A line from the middle to the rim, without an end: the direction is known, the distance is not | `burning engine, distance unknown` |
-| **A ping** | A soft patch without a border, which fades. It cannot be chosen as a target | `something, about 300 km, 20 s ago` |
+| **A ping** (r5) | A soft patch without a border, which fades. It cannot be chosen as a target | `something, about 300 km, 20 s ago` |
 | **An array alone** (r4.1) | A hollow square in another color, in a circle as large as the error. The age stands beside it | `ship, 61,000 km +/- 60 km, 12 s old` |
 
 - **Color never says it alone.** Solid, hollow, faded, patch and line can be told apart without color.
@@ -210,6 +212,8 @@ Seen from:  radar 100 km  |  infrared 300,000 km, engines burn  |  transponder O
 ```
 
 ### 6.2 Four levels of cloaking
+
+**Levels 1 to 3 come in r5** (Chris, 2026-12-29).
 
 | Level | What it is | Part | What it costs in use | Label |
 | --- | --- | --- | --- | --- |
@@ -253,7 +257,7 @@ They answer two different questions, so a ship may own both:
 
 ### 6.4 Three levels of knowledge
 
-What the screen, the AI and the programs know about a ship grows in steps:
+What the screen, the AI and the programs know about a ship grows in steps (the ping from r5):
 
 | Level | You know | Comes from |
 | --- | --- | --- |
@@ -265,6 +269,8 @@ A mask makes level 3 false. A cloak keeps you from level 1.
 
 ### 6.5 For programs and the AI
 
+All but `ship.seen_from` come in r5, with the parts that they need.
+
 | New word | What it means |
 | --- | --- |
 | **`order.ping()`** | One ping. Refused while the scanner charges |
@@ -275,14 +281,13 @@ A mask makes level 3 false. A cloak keeps you from level 1.
 
 ### 6.6 When
 
-Chris decided on 2026-12-29 that the active cloak, level 3, comes in r5. The rest is **(Proposed)**.
+Chris decided on 2026-12-29 that the ping scanner and cloaking come in r5. As Claude reads it, that means levels 1 to 3 together. The rest is **(Proposed)**.
 
 | Release | Part | Why there |
 | --- | --- | --- |
 | **r4**, step 4 | Others see you by the same rules, and meetings follow from it | It is the same list of tracks |
-| **r4**, step 5 | Ping scanner, level 1 | They need "radar on, off and one pulse" anyway |
-| **r4.1** | Level 2, arrays of stations and bands that see you | Arrays and the coating answer each other |
-| **r5** | Level 3 | It fits smugglers (B-102) and bounty hunters (B-100), and needs arrays as its answer first |
+| **r4.1** | Arrays of stations and bands that see you | They are the answer to a cloak, so they come first |
+| **r5** | Ping scanner, levels 1 to 3 | They fit smugglers (B-102) and bounty hunters (B-100). They use "radar on, off and one pulse" from step 5 of r4 |
 | **After research** (B-137), no release yet | Level 4 | It needs relic matter |
 
 ## 7. The order of work
@@ -293,7 +298,7 @@ The steps are those of the design, sec. 9:
 | --- | --- |
 | **3. Parts to buy** | Fast and combat radar, sockets, amplifier and track filter. The ranges count for programs |
 | **4. Equal limits** | One list of tracks for all ships, the radar screen and the other three places, transponders, long and survey radar. Others see you by the same rules (sec. 6.1) |
-| **5. A second kind of sensor** | Infrared tracker, warning receiver, radar on, off and one pulse, the other three modules, the ping scanner, and quiet running |
+| **5. A second kind of sensor** | Infrared tracker, warning receiver, radar on, off and one pulse, and the other three modules |
 
 **Done when:** a pirate with its transponder off is not on the screen at 150 km, but it is with an amplifier at 130 km, and a ship with infrared sees a line toward it from much farther away when its engine burns.
 
@@ -301,7 +306,7 @@ The steps are those of the design, sec. 9:
 
 ## 8. What Chris decided
 
-All four on 2026-12-29:
+All four on 2026-12-29. Later that day Chris moved the ping scanner and all of cloaking to r5, so the releases of levels 1 and 2 in question 3 no longer hold:
 
 | # | Question | Options | Recommended | Decision |
 | --- | --- | --- | --- | --- |
@@ -359,7 +364,7 @@ Read in the code at `cd745de37`, not run.
 
 ### 9.5 How a ping tells them from ships
 
-**It does not, and that is the point.** Every mark is real (Chris), but it only says "something is there". Finding out what is the player's job:
+**It does not, and that is the point.** The ping comes in r5; until then a radar finds these things. Every mark is real (Chris), but it only says "something is there". Finding out what is the player's job:
 
 | Look with | A ship that hides | A thing that floats |
 | --- | --- | --- |
@@ -379,7 +384,7 @@ All on 2026-12-29:
 
 | # | Question | Decision |
 | --- | --- | --- |
-| 1 | **Which kinds first?** | Debris of fights and lost cargo, in r4 with the ping scanner. Then wrecks, then comets |
+| 1 | **Which kinds first?** | Debris of fights and lost cargo, in r4. The ping scanner, first planned with them, moved to r5. Then wrecks, then comets |
 | 2 | **How often?** | "It should be by distance traveled as time is not the idea here but yes more where we see more ships" (sec. 9.7) |
 | 3 | **Can they damage the ship?** | Yes, if you fly into them, and your AI warns you first |
 
@@ -407,7 +412,7 @@ One number per kilometer does not work: a flight between two planets is hundreds
 
 ## 10. Fines for dumping
 
-Chris, 2026-12-29: "we should talk about fines in trading spaces in case ships dump or do not clean up after themselves." It is B-176, for r4. What Chris
+Chris, 2026-12-29: "we should talk about fines in trading spaces in case ships dump or do not clean up after themselves." It is B-176, for r5. What Chris
 decided is in sec. 10.3. The rest is **(Proposed)**.
 
 ### 10.1 What the game has today
@@ -434,7 +439,7 @@ Read in the code at `cd745de37`, not run.
 
 ### 10.3 What Chris decided
 
-On 2026-12-29 Chris said yes to all four rules, for r4:
+On 2026-12-29 Chris said yes to all four rules, and later moved them from r4 to r5:
 
 | # | Rule |
 | --- | --- |
@@ -449,6 +454,7 @@ On 2026-12-29 Chris said yes to all four rules, for r4:
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | Chris moved the ping scanner, cloaking and the fines for dumping to r5. Debris and lost cargo stay in r4. |
 | 2026-12-29 | Chris decided the rules for dumping, for r4: every ship can be fined, ten minutes to clean up, good cargo counts too, and stations pay for cleaning (sec. 10.3). |
 | 2026-12-29 | Chris decided about things that float in space: debris and lost cargo first, in r4, how often depends on the distance, and they can damage the ship, with a warning. New: a rule for the distance, sec. 9.7, and an idea for fines, sec. 10. |
 | 2026-12-29 | Chris decided the four questions of sec. 8: honest ships say where they are, no power limit in r4, the active cloak in r5, and every mark of a ping is real. New: an idea for things that float in space, sec. 9. |
