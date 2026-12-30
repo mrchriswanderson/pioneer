@@ -27,7 +27,7 @@ copilot that talks with the player and flies the ship.
 | **r4.1** | A small release: drones and connected sensor arrays (Chris, 2026-12-29) | Planned, sec. 4.2.1 |
 | **r5** | Living stories: people, bounty hunters, smugglers | Planned, may change. Sec. 4.3 |
 | **r6** | AI captains with ships and a memory of their own | Planned, may change. Sec. 4.4 |
-| **r7** | Any AI on any computer | Planned, may change. Sec. 4.5 |
+| **r7** | Any AI on any computer. Also factions with friends and enemies, wars, and people who belong somewhere | Planned, may change. Sec. 4.5 |
 | **r8** | A connected universe | Planned, may change. Sec. 4.6 |
 | **r9** | Sharing the universe | Planned, may change. Sec. 4.7 |
 | **r10** | Multiplayer, if we do it (Chris, 2026-12-26) | Planned, may change. Sec. 4.8 |
@@ -36,7 +36,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-195**.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-202**.
   B-181 is taken by work that is not merged yet. B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -443,6 +443,17 @@ copilot (Chris, 2026-12-26). How it works is not designed yet. The first step wa
     keep illegal content out
   - **Before that:** our own name and pictures, and a finished copyright check
 
+**Factions, wars, and people who belong somewhere** (Chris, 2026-12-29: "I expect that there might be warring and battling factions, and maybe that would also tie into us having different species in the factions").
+Chris chose r7 for now for all of it. Today no faction knows a friend or an enemy, and a border changes nothing. The details are Claude's proposal, and a design follows.
+
+- [ ] **B-195** **Relations between factions:** allies, rivals and enemies, for the powers near Sol first
+- [ ] **B-196** **Tension that you can see:** patrols, smugglers (with B-102), blocked trade, and jobs from both sides
+- [ ] **B-197** **Wars at the borders:** star systems change hands, stations get damaged, and what the player does can tip it. A border that moves probably needs a change in C++
+- [ ] **B-198** **Peace pays too:** talks, relief and trade can end a war, so the game is not only about fighting
+- [ ] **B-199** **Every NPC belongs somewhere:** a faction, a home and later a species, and remembers friends and enemies. It joins the captains (B-143) and the living map (B-192)
+- [ ] **B-200** **Ships know the borders:** traders avoid enemy space, and the police check strangers
+- [ ] **B-201** **Species in factions:** a faction has one or several, and alien powers have reasons of their own to fight, trade or hide. It needs species first (B-159)
+
 ### 4.6 Release r8: a connected universe
 
 - [ ] **B-056** **A fast drive between planets in place of time warp:** ships cross distance quickly, so that nobody has to speed up the clock that all players share (Chris)
@@ -606,6 +617,7 @@ station of your own (B-148, B-155). The details are Claude's proposal: [draft](2
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | New in r7: factions, wars, and people who belong somewhere, B-195 to B-201 (Chris). |
 | 2026-12-29 | New in r3.1: B-182, the AI buys and sells ships (Chris). |
 | 2026-12-29 | Hibernation is split (Chris): a simple chamber comes in r6 with the AI captains (B-131), and very long sleeps stay in r8 (new: B-194). |
 | 2026-12-29 | B-131, hibernation (r8): a chamber for when we warp, which you can get in and out of, and the AI can wake you (Chris). |
