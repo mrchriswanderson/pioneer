@@ -22,6 +22,7 @@ local PlayerState = require 'PlayerState'
 local ShipDef = require 'ShipDef'
 local ui = require 'pigui'
 local TimeInfo = require 'pigui.modules.time-info' -- cs56
+local Destination = require 'pigui.modules.destination' -- cs57
 local Practice = require 'modules.AIBridge.Practice'
 local Scan = require 'modules.AIBridge.Scan'
 local Memory = require 'modules.AIBridge.Memory' -- cs19
@@ -82,6 +83,8 @@ end
 local S
 local client, lastCall   -- the AI that is connected, and the real time of its last call
 local waits = {}         -- the calls of 'wait' that are still open
+
+Destination.aiProgram = function() return S and S.program end -- cs57
 
 local function newState()
 	return {
@@ -1848,6 +1851,7 @@ local commands = {
 		mayFly()
 		local b = findBody(a.target)
 		Game.player:SetNavTarget(b)
+		Destination.setByAI(b) -- cs57
 		return { nav_target = brief(b), distance_km = km(Game.player:DistanceTo(b)) }
 	end },
 
@@ -1888,6 +1892,7 @@ local commands = {
 		local label = ({ fly_to = 'Flight to ', dock = 'Docking at ', orbit = 'Orbit around ', mine = 'Mining on ' })[a.action] .. info.name
 		local p = { action = a.action, orbit = orbit, target = b, targetInfo = info, label = label, state = 'leaving', tons = a.tons, keep = a.keep, max_tons = a.max_tons, clean = a.clean ~= false, floating = a.floating ~= false } -- cs52: keep, max_tons, clean. cs61: floating
 		P:SetNavTarget(b)
+		Destination.setByAI(b) -- cs57
 		-- The autopilot comes before the undocking. Without a running program the game takes the pilot for a human,
 		-- and leaves the ship inside the station for them to fly out.
 		startAutopilot(p)
@@ -2308,6 +2313,7 @@ end)
 
 Event.Register('onGameStart', function()
 	S = newState()
+	Destination.setByAI(nil) -- cs57
 	waits = {}
 	local kept = Practice.carried()
 	if kept then S.allowed, S.orders = kept.allowed, kept.orders end

@@ -24,6 +24,7 @@ local center = nil
 local player = nil
 
 local gameView = require 'pigui.views.game'
+local Destination = require 'pigui.modules.destination' -- FORK: cs57 -- CustomCodeDoc/change-sets/cs57-destination.md
 
 local reticuleCircleRadius
 
@@ -178,7 +179,7 @@ local function displayNavTargetIndicator(navTarget)
 
 
 	local targetIcon = isTargetObscured(navTarget) and icons.square_dashed or icons.square
-	displayIndicator(onscreen, position, direction, targetIcon, colors.navTargetDark, true)
+	displayIndicator(onscreen, position, direction, targetIcon, Destination.targetColor(navTarget), true) -- FORK: cs57
 
 	local navVelocity = -navTarget:GetVelocityRelTo(player)
 	if navVelocity:length() > 1 then
@@ -220,7 +221,7 @@ local function displayNavTunnels(navTarget)
 		if scrHeight > 10.0 then
 			-- as the frame gets further away from the target, bring it closer to the center of the screen
 			local rectCenter = position - screenDiff * (dist / targetDist)
-			ui.addRect(rectCenter - size * scrHeight, rectCenter + size * scrHeight, colors.navTargetDark, 0, ui.RoundCornersNone, 1.0)
+			ui.addRect(rectCenter - size * scrHeight, rectCenter + size * scrHeight, Destination.targetColor(navTarget), 0, ui.RoundCornersNone, 1.0) -- FORK: cs57
 		end
 	end
 end
@@ -253,6 +254,12 @@ gameView.registerModule("indicators", {
 			if Engine.GetDisplayNavTunnels() then
 				displayNavTunnels(navTarget)
 			end
+		end
+		-- FORK: cs57 -- the ship can fly to something else than the navigation target
+		local destination, who = Destination.flight()
+		if destination and destination ~= navTarget then
+			local onscreen, position, direction = Engine.GetTargetIndicatorScreenPosition(destination)
+			displayIndicator(onscreen, position, direction, isTargetObscured(destination) and icons.square_dashed or icons.square, who.color, true)
 		end
 		if combatTarget then
 			displayCombatTargetIndicator(combatTarget)

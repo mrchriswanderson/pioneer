@@ -47,6 +47,7 @@ name it: `CustomCodeBuildScripts/test-mac.sh --no-build renderer`.
 | `gone-cloud` | A hyperspace cloud that is selected on the system map becomes empty, or goes away: the game goes on, and nothing stays selected. The cloud of a ship that left shows its details for two days | 120 s |
 | `time-speed` | The speed stands beside the date, its button is light and pulses, both speeds show when time runs slower than asked, and the color and a line say who set it: docked, paused, on the system map and in flight | 90 s |
 | `beam-saves` | A game that is saved while a beam laser fires, with a shot, a missile, an explosion, a loose piece and hyperspace clouds, loads with all of them. One without the values that cs58 added loads too | 180 s |
+| `destination` | The flight screen, the system map and the atlas show where the ship goes and who flies: the autopilot to a moon, a port, a station and an orbit, the AI copilot, another target picked in flight, and no target | 120 s |
 | `lua-names` | Our game scripts use no name that nothing defines. The game would close at that line | 60 s |
 
 - **A test that hangs is stopped at its limit and fails.** So is everything it started.
@@ -86,6 +87,7 @@ Tried on 2026-12-25 with stand-ins:
 | 2026-12-30 | `mined-rocks`, `real-rocks`, `ai-rocks`, `rubbish`. |
 | 2026-12-30 | `mined-rocks`. |
 | 2026-12-30 | `beam-saves`. |
+| 2026-12-30 | `destination`. |
 | 2026-12-30 | `time-speed`. |
 | 2026-12-30 | `gone-cloud`. |
 | 2026-12-29 | `gone-ships`. |
