@@ -78,6 +78,7 @@ LUA
 cd "$ROOT"
 "${RECORDER_GAME:-$ROOT/build/pioneer}" -sa=0,0,0,0,18 HiddenWindow=1 DisableSound=1 HeadtrackingPort=0 EnableJoystick=0 VSync=0 > "$LOG" 2>&1 &
 game=$!
+trap 'kill -KILL "$game" 2>/dev/null || true' EXIT # it must not run on, however this test ends
 
 # Function fail - Show the end of the game's log and the reason, and stop the game
 fail() {
@@ -143,7 +144,7 @@ check "$W" "the warning says what is wrong" 'any("has turned" in e["text"] for e
 until_log damaged; sleep 2
 rows=$(grep -c '^\[ShipData\] [0-9]' "$LOG" || true)
 [ "$rows" -ge 60 ] || fail "only $rows lines of the flight recorder in the log"
-grep -m 1 '^\[ShipData\] Flight recorder' "$LOG"
+grep -m 1 '\[ShipData\] Flight recorder' "$LOG" || fail "the log does not say why it was kept"
 echo "PASS  the last minute is in the game's log, $rows lines"
 
 kill -TERM "$game"

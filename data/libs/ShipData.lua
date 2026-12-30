@@ -153,7 +153,7 @@ end
 -- The samples of the last seconds of real time, oldest first
 local function since(seconds)
 	local out, now = {}, last and last.real or 0
-	for _, s in ipairs(samples) do if now - s.real <= seconds + 0.1 then out[#out + 1] = s end end
+	for _, s in ipairs(samples) do if now - s.real < seconds then out[#out + 1] = s end end
 	return out
 end
 

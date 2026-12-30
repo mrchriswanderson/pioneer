@@ -13,7 +13,7 @@ metadata:
 | --- | --- |
 | **Change set** | cs74 |
 | **Work item** | B-329, [issue 289](https://github.com/mrchriswanderson/pioneer/issues/289). For r3.2 |
-| **Status** | `AWAITING REVIEW`. Not seen in the game yet |
+| **Status** | `AWAITING REVIEW`. Seen to work in a hidden game (2026-12-30) |
 | **Touches** | `src/lua/LuaShip.cpp`, `data/meta/CoreObject/Ship.meta.lua` |
 | **Our own files** | New: `data/libs/ShipData.lua`, `CustomCodeBuildScripts/tests/flight-recorder.sh`. Changed: `AIBridge.lua`, `Sensors.lua`, `copilot/src/server.ts` |
 
@@ -61,7 +61,8 @@ The line for the ship of sec. 1, from made-up numbers: "last 10 s, speed unchang
 | --- | --- |
 | `ShipData.lua` outside the game, with made-up flights | The ship of sec. 1 gives the warning after 11 seconds. A turn and braking as usual gives none. Coasting too fast, and burning fuel for nothing, give theirs |
 | `flight-recorder`, a hidden game, first run on 2026-12-30 | The numbers were right: docked, on a trip, and while the ship turned at 40 degrees a second. A second call was answered while one waited. **The warning did not come:** it compared the speed with a minute ago, when the ship still sped up. Corrected: it looks at the last full turn only |
-| `flight-recorder` with the correction | **Not run yet** |
+| `flight-recorder` with the correction | **Passed** on 2026-12-30, in a hidden game: the warning woke the waiting call, and the last minute was in the log |
+| A real AI app, a spin that nobody made on purpose, and the other two warnings in the game | Not tried |
 
 ## History
 
