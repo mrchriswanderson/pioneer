@@ -360,11 +360,11 @@ radar does. **But it gives little yet:** the only loose things are the rocks tha
 
 **Done when:** each option shows the right things, a line meets the place where the rock really is a minute later, a rock out of reach is not on the map, and 200 rocks do not make the map jerk.
 
-### 5.7 Large bodies look large on the system map (B-240)
+### 5.7 The true size of a body on the system map (B-240)
 
 Chris, 2026-12-30: "In star map view, does it make any sense to have the circle of the object be at least bigger for very large object like the planets, so wehn you zoom in it show this?" As Claude reads it, this is the system map with the orbits.
 
-**What the map does today** (read in the code, not looked at in a game):
+**What the map does today** (read in the code; the icon on top of the true disk was also seen in r3.2 test 1):
 
 - **Each icon has the same size,** 18 x 18 pixels: a star, a gas giant and a station (`bodyIconSize` in `data/pigui/modules/system-view-ui.lua`).
 - **The true size is drawn already,** as a flat disk in one color for all bodies (`RenderBody` in `src/SystemView.cpp`). It is hidden behind the icon until you are very near. The icon never goes away: it stays in the middle of the disk.
@@ -380,26 +380,18 @@ Chris, 2026-12-30: "In star map view, does it make any sense to have the circle 
 | **Earth** | 760,000 km, about the whole orbit of the Moon |
 | **The Moon** | 210,000 km |
 
-So in most views you see only icons, and Chris is right: nothing tells a giant from a small moon but the picture on the icon.
+**Decided (Chris, 2026-12-30), after a review with a picture of the map:** the idea is cut down, "as the clcik in looks great".
 
-**The change (Proposed):**
-
-| Body | Icon |
+| | |
 | --- | --- |
-| **Star** | 30 pixels |
-| **Gas giant** | 26 |
-| **Planet** | 22 |
-| **Moon, station** | 18, as today |
-| **Asteroid** | 14 |
+| **Dropped** | Larger icons for large bodies when zoomed out. The map is crowded already, and larger circles would hide ships and names |
+| **Kept** | Once the true disk is larger than the icon, the icon goes away, and the whole disk can be clicked |
 
-- **The steps are gentle on purpose.** True proportions cannot work: the Sun is 109 times as wide as Earth.
-- **When you zoom in, the true size takes over.** As soon as the disk is larger than the icon, the icon fades out and the disk stays, in a color for the kind of body.
-- **The whole disk can be clicked,** and never less than today, also for small icons.
-- **Small things win.** A moon or a station in front of a large icon or disk is drawn on top, and a click takes the smaller one. Otherwise the bigger icons would hide the moons.
+- **(Proposed)** Moons, stations and ports in front of the disk stay on top, and a click there takes them. The clickable area is never smaller than today.
 - **What it needs:** a few lines in C++, because the map does not yet tell the scripts how large a disk is on the screen (`AddProjected` gets no size in this view), and the drawing in `system-view-ui.lua`.
-- **It needs no sensors,** because planets are on the chart. So it can come before the rest of this section. r4 is the proposal.
+- **It needs no sensors,** because planets are on the chart. r4 is the proposal, and it could wait until after r4. Chris has not decided that. The request is [issue 148](https://github.com/mrchriswanderson/pioneer/issues/148).
 
-**Done when:** the Sun, Jupiter, Earth and the Moon can be told apart by size in the view of the whole system, the change from icon to disk does not jump, and each moon of Jupiter can still be clicked.
+**Done when:** zoomed in on Mars, only the disk is left and no white dot, a click near its rim chooses Mars, and a click on Phobos in front of it chooses Phobos.
 
 ### 5.8 Your own ship on the system overview (B-241)
 
@@ -1154,6 +1146,7 @@ Chris, 2026-12-30: "Have a bunch of different elements and other things and add 
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | Sec. 5.7 is cut down (Chris): no larger icons, but the icon goes away when the true size is larger. |
 | 2026-12-30 | New, sec. 5.8: your own ship on the system overview (Chris asked for it). How it looks is a proposal. |
 | 2026-12-30 | Sec. 5.5: guns, shield generators and missiles belong to the ship info, and the layout is decided (Chris). |
 | 2026-12-30 | New, sec. 5.7: large bodies look large on the system map (Chris's idea). The sizes are a proposal. |

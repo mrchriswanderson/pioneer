@@ -336,8 +336,8 @@ can think and react in real time, and can take the controls at any moment. What 
   scan, then a rough distance, then which ship it is, if we have met it (r4.1, with B-202). Raiders, veterans and police carry them too, and react when we scan them. r4 waits for Chris: [design](2026-12-29-sensor-parts.md) sec. 6.5
 - [ ] **B-239** **Rocks and other things on the system map:** an "Object Display Mode" with None, All Objects, Large Objects, and Large Objects with Orbits (Chris, 2026-12-30). Today the map shows no loose things at all. (Proposed) Only what our sensors
   know, a click opens the details of B-237, and the AI gets the same list. r4 waits for Chris. It is worth most with the things of B-174 (r5): [design](2026-12-29-sensor-parts.md) sec. 5.6
-- [ ] **B-240** **Large bodies look large on the system map** (Chris, 2026-12-30: "bigger for very large object like the planets"). Today every icon has 18 pixels, and the true size hides behind it until you are very near. (Proposed) Icons in
-  gentle steps from star to asteroid, and when you zoom in, the true size takes over. It needs no sensor work. r4 is a proposal: [issue 148](https://github.com/mrchriswanderson/pioneer/issues/148), [design](2026-12-29-sensor-parts.md) sec. 5.7
+- [ ] **B-240** **The true size of a planet on the system map:** when you zoom in and the planet is larger than its icon, the icon goes away, and the whole planet can be clicked. Cut down by Chris on 2026-12-30: no larger icons when zoomed out, because
+  they would hide ships and names. r4 is a proposal: [issue 148](https://github.com/mrchriswanderson/pioneer/issues/148), [design](2026-12-29-sensor-parts.md) sec. 5.7
 - [ ] **B-241** **Your own ship on the system overview,** the view that lines up the planets (Chris, 2026-12-30: "it would be nice to see your ship"). (Proposed) A small icon beside the body where the ship is, and on a line to the target while it
   travels. r4 is a proposal: [issue 150](https://github.com/mrchriswanderson/pioneer/issues/150), [design](2026-12-29-sensor-parts.md) sec. 5.8
 - [ ] **B-177** **Bug:** traders never drop cargo when they are attacked, although the game means them to. `data/modules/TradeShips/Events.lua:261` does not tell `Ship:Jettison` how much to drop and how long it lasts, so
@@ -718,6 +718,7 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | B-240 is cut down: the icon of a planet goes away when its true size is larger, and icons stay small when zoomed out (Chris). |
 | 2026-12-30 | New: B-241, your own ship on the system overview (Chris). r4 is a proposal. |
 | 2026-12-30 | New: B-236, a program that watches the warp, B-237, details of a ship on the system map, B-238, scan detectors, B-239, rocks and other things on that map, and B-240, large bodies that look large there (Chris). r4 is a proposal for all five. |
 | 2026-12-30 | r3.1 is published (Chris). r3.2 is next. |
