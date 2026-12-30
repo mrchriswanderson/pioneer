@@ -101,7 +101,6 @@ steps marked **(operator)** in [upstream-merge-and-review.md](upstream-merge-and
 
 | When | What |
 | --- | --- |
-| 2026-12-29 | The player's AI is called the first officer (Chris). |
 | 2026-12-29 | The draft for factions and wars joins the index. |
 | 2026-12-29 | The draft for industry joins the index. |
 | 2026-12-29 | The draft plan for our own identity joins the index. |
