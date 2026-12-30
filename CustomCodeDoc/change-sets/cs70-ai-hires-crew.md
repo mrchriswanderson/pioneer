@@ -48,9 +48,14 @@ The crew page also reads its list anew when somebody joins or leaves while it is
 
 The limits for the AI (one test, one try) are kept until the ship leaves, and are not saved.
 
+**Two bugs of the original, fixed in the same functions:**
+
+- **B-324:** the advert was closed when nobody but a former crew member was for hire. Now it is open for them too.
+- **B-325:** somebody hired again within a week got one wage too many, because the old pay day still counted. Now each pay day belongs to its contract.
+
 ## 4. Tests
 
-`CustomCodeBuildScripts/tests/crew.sh` runs the real scripts of the copilot, the adverts, the people and the ship's crew with the game's own Lua: 84 checks. The dice, the money, the station and the window are stand-ins. Of twelve mistakes put in on purpose it found ten.
+`CustomCodeBuildScripts/tests/crew.sh` runs the real scripts of the copilot, the adverts, the people and the ship's crew with the game's own Lua: 91 checks, 7 of them for the two bugs. Four of those fail with the old code. The dice, the money, the station and the window are stand-ins. Of twelve mistakes put in on purpose it found ten.
 The other two each took away one of two checks that guard the same thing: a place that is taken between the question and the Yes, and a ship that has left.
 
 **Not tested:** anything in a running game, saving and loading, the look of the screen, and a real AI.
@@ -59,4 +64,5 @@ The other two each took away one of two checks that guard the same thing: a plac
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | B-324 and B-325 are fixed. |
 | 2026-12-30 | First version (Chris: B-059 in r4). |

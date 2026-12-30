@@ -20,6 +20,14 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-30 -- Two hiring bugs of the original (B-324, B-325)
+
+**Status:** `AWAITING REVIEW`, for r4
+
+- A dismissed crew member can be hired again when nobody else is for hire at the station ([issue 273](https://github.com/mrchriswanderson/pioneer/issues/273)).
+- Somebody hired again within a week no longer gets one wage too many ([issue 274](https://github.com/mrchriswanderson/pioneer/issues/274)).
+- Tested without the game only: [cs70](change-sets/cs70-ai-hires-crew.md).
+
 ## 2026-12-30 -- The AI hires crew (cs70)
 
 **Work item:** B-059, [issue 269](https://github.com/mrchriswanderson/pioneer/issues/269)

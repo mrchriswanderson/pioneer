@@ -358,5 +358,32 @@ check('by hand it works as before', aboard(ana) and ana.contract.wage == 85 and 
 click(0); click(1); click(1)
 has('no room for the next one', shown, 'space for me')
 
+-- ---------------------------------------------------------------------------------------------------------------------
+-- Two bugs of the original (B-324, B-325)
+
+begin 'xylophis'
+local mine = adverts[#adverts]
+for _, c in ipairs { table.unpack(Hiring.peopleAt(station)) } do
+	if c ~= ana then Hiring.signOn(station, c, 1000); pump(); Hiring.dismiss(c); pump(); c.available, c.lastSavedSystemPath = false, nil end
+end
+Hiring.signOn(station, ana, 100); pump()
+check('nobody is for hire, so the advert is closed', #Hiring.peopleAt(station) == 0 and not mine.isEnabled(#adverts), #Hiring.peopleAt(station))
+local first = timers[#timers]
+stub.Game.time = stub.Game.time + 3 * 86400
+Hiring.dismiss(ana); pump()
+ana.available, ana.lastSavedSystemPath, ana.lastSavedTime = true, station.path, stub.Game.time
+check('Ana waits here, so it is open', #Hiring.peopleAt(station) == 1 and mine.isEnabled(#adverts), #Hiring.peopleAt(station))
+Hiring.signOn(station, ana, 200); pump()
+local second = timers[#timers]
+check('she has a new pay day', second ~= first and second.at > first.at)
+local had = cash
+stub.Game.time = first.at; first.run()
+check('the old pay day pays nothing', cash == had and ana.contract.wage == 200, cash - had)
+stub.Game.time = second.at; second.run()
+check('the new one does', cash == had - 200, cash - had)
+local third = timers[#timers]
+stub.Game.time = third.at; third.run()
+check('and so does the week after', cash == had - 400, cash - had)
+
 print(string.format('%s  %d of %d checks', failed == 0 and 'PASS' or 'FAIL', tests - failed, tests))
 os.exit(failed == 0 and 0 or 1)
