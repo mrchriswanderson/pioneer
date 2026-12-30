@@ -3,7 +3,7 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/tests/crew.sh
-# Version: 1.1.0
+# Version: 1.2.0
 # Changed: 2026-12-30 02:55:00 PM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
@@ -28,4 +28,5 @@ cc -w -DLUA_USE_POSIX -I"$LUA" -o "$HOME/lua" $(find "$LUA" -name 'l*.c' ! -name
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # 2026-12-30 - 1.0.0: First version, for cs70.
 # 2026-12-30 - 1.1.0: Crew in passenger cabins, for cs71.
+# 2026-12-30 - 1.2.0: The AI's orders for the hull repair, and the crew page, for cs72.
 #-------------------------------------------------------------------------------------/

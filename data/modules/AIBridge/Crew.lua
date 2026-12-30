@@ -4,12 +4,14 @@
 -- FORK: cs70 -- CustomCodeDoc/change-sets/cs70-ai-hires-crew.md
 --
 -- The crew: who is on board, who can be hired at the station, and the orders that test, haggle, hire and dismiss. The rules are those of
--- the player's own buttons, in CrewContracts.lua. The AI knows what the player sees, and no more: a candidate's skills only from a test.
+-- the player's own buttons, in CrewContracts.lua and, for work that takes time (cs72), CrewWork.lua. The AI knows what the player sees, and no more: a candidate's skills only from a test.
 
+local CrewWork = require 'modules.CrewWork.CrewWork' -- cs72
 local Event = require 'Event'
 local Format = require 'Format'
 local Game = require 'Game'
 local Hiring = require 'modules.CrewContracts.CrewContracts'
+local HullRepair = require 'modules.CrewWork.HullRepair' -- cs72
 local PlayerState = require 'PlayerState'
 local ShipDef = require 'ShipDef'
 
@@ -77,20 +79,31 @@ end
 -- ---------------------------------------------------------------------------------------------------------------------
 -- What the AI can read
 
+-- The work that runs (cs72)
+local function work(tools)
+	local out = tools.array()
+	for i, job in ipairs(CrewWork.jobs()) do
+		local left = CrewWork.hoursLeft(job)
+		out[i] = { job = CrewWork.label(job), people = CrewWork.names(job.people), done_percent = math.floor(job.done * 100), hours_left = left and round(left * 10) / 10 or nil, waits_because = CrewWork.waits(job) }
+	end
+	return out
+end
+
 local function list(_, tools)
 	local people, def = tools.array(), ShipDef[Game.player.shipId]
 	for c in Game.player:EachCrewMember() do
 		local skills, contract = {}, c.contract
 		for _, s in ipairs(SKILLS) do skills[s] = c[s] end
 		people[#people + 1] = {
-			person = not c.player and handleOf(c) or nil, is_the_player = c.player or nil, name = c.name, title = c.title, age = c:GetAge(), skills = skills,
+			person = handleOf(c), is_the_player = c.player or nil, name = c.name, title = c.title, age = c:GetAge(), skills = skills,
+			engineering_level = CrewWork.level(c), works_on = CrewWork.jobOf(c) and CrewWork.label(CrewWork.jobOf(c)) or nil,
 			wage_per_week = contract and round(contract.wage) or nil, we_owe = contract and contract.outstanding > 0 and round(contract.outstanding) or nil,
 			next_pay_in_days = contract and round((contract.payday - Game.time) / 8640) / 10 or nil,
 		}
 	end
 	local week, owed = wages()
 	local places, seats = freePlaces()
-	return { crew = people, free_places = places, free_seats = seats, crew_in_passenger_cabins = Game.player:GetCrewInCabins(), needed_to_launch = def.minCrew, wages_per_week = round(week), we_owe = owed > 0 and round(owed) or nil, money = round(PlayerState.GetMoney()),
+	return { crew = people, work = work(tools), free_places = places, free_seats = seats, crew_in_passenger_cabins = Game.player:GetCrewInCabins(), needed_to_launch = def.minCrew, wages_per_week = round(week), we_owe = owed > 0 and round(owed) or nil, money = round(PlayerState.GetMoney()),
 		note = 'a skill of 34 is average, 45 is very good. The player has 15 at the start' }
 end
 
@@ -180,12 +193,47 @@ local function dismiss(a, tools)
 	end)
 end
 
-local actions = { list = list, candidates = candidates, test = test, haggle = haggle, hire = hire, dismiss = dismiss }
+-- The AI has no hands: it asks people. The captain is always asked, also in full autonomy. The crew then say yes by themselves
+local function repair(a, tools)
+	local who
+	if a.person then
+		for c in Game.player:EachCrewMember() do if handles[c] == a.person then who = { c } end end
+		if not who then no("there is nobody '" .. a.person .. "' on board. 'list' shows the crew") end
+	elseif tools.fullAutonomy() and HullRepair.plan('crew') then who = 'crew' end
+	local plan, why = HullRepair.plan(who)
+	if not plan then no(why) end
+	local captain = false
+	for _, c in ipairs(plan.people) do captain = captain or c.player end
+	local text = string.format('Repair the hull from %d%% to %d%% with %d t of our metal alloys: %s, about %.1f hours. Work waits while the engines burn', plan.from, plan.to, plan.data.tons, CrewWork.names(plan.people), plan.hours)
+	return tools.ask(text, function()
+		local now, reason = HullRepair.plan(plan.people)
+		if not now then error(reason, 0) end
+		if now.data.tons > plan.data.tons then now.data.tons = plan.data.tons end
+		local job, problem = CrewWork.start(now)
+		if not job then error(problem, 0) end
+		return 'The work has started.'
+	end, false, captain)
+end
+
+local function stopWork(a)
+	local all, job = CrewWork.jobs(), nil
+	if #all == 0 then no 'nobody works on anything' end
+	if a.person then
+		for c in Game.player:EachCrewMember() do if handles[c] == a.person then job = CrewWork.jobOf(c) end end
+		if not job then no "this person does not work on anything. 'list' shows the work" end
+	elseif #all == 1 then job = all[1]
+	else no "there is more than one job: name a 'person' who works on it" end
+	local label = CrewWork.label(job)
+	CrewWork.stop(job)
+	return { stopped = label, note = 'what is finished stays' }
+end
+
+local actions = { repair_hull = repair, stop_work = stopWork, list = list, candidates = candidates, test = test, haggle = haggle, hire = hire, dismiss = dismiss }
 
 -- 'tools' are the functions of AIBridge.lua that this file needs: array, station, ask, mayFly, fullAutonomy
 function Crew.run(a, tools)
 	local action = actions[a.action]
-	if not action then no "'action' must be list, candidates, test, haggle, hire or dismiss" end
+	if not action then no "'action' must be list, candidates, test, haggle, hire, dismiss, repair_hull or stop_work" end
 	if tools.practice() and action ~= list then no 'not in a practice game' end
 	return action(a, tools)
 end

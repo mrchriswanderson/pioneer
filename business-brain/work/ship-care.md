@@ -52,8 +52,9 @@ One bad landing can cost everything you have. That is the reason to fly carefull
 - Large ships need a crew. The station refuses the launch with too few or too many people.
 - People for hire are at the station: `pioneer_crew` with `candidates`. You can test each one once and ask once for a lower wage. **The player says yes to each person.** Beginners cost from about $10 a week.
 - **Wages are due every week of game time.** At 10000x, a week passes in one minute.
-- What they really do: a pilot can dock and fight, an engineer can save the hyperdrive, and can repair the hull in flight with **metal alloys** from the hold.
-  A failed repair damages the hull a little.
+- What they really do: a pilot can dock and fight, an engineer can save the hyperdrive.
+- **The hull can be repaired without a yard,** with **metal alloys** from the hold: `pioneer_crew` with `repair_hull`. One ton mends one ton of hull. Everybody can do it, the player too. It takes hours, and an engineer or a second person makes it faster.
+  The work waits while the engines burn, so do it on the ground, at a station or in orbit, not on the way with the autopilot.
 
 Hire when the ship has room and the job pays for it, not before.
 
