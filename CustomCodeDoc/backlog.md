@@ -36,7 +36,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-203**.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-204**.
   B-181 is taken by work that is not merged yet. B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -343,6 +343,9 @@ A small release right after r4 (Chris, 2026-12-29). It needs the tracks and the 
   radio, at the speed of light. A program reads the reports with their age and error. It gives an early warning, but no aim. Others can find and shoot a drone (Chris). It is the first piece of B-158, with
   drones that have no program of their own yet (B-157). The ship can link into an array, and sees whether it works ([design](2026-12-29-ship-computer-and-sensors.md) sec. 11, a proposal).
   Decided too (Chris): your own array with drones and satellites, a station's for a fee, and a friendly band's by a deal
+- [ ] **B-202** **A database in the ship computer:** whom you met, where, what they flew and what happened (Chris, 2026-12-29: "I like the database in the computer"). A program looks things up in real
+  time, such as "this ship attacked us before", which a language model cannot do. The AI reads and tidies the same records between fights. Storage is limited, and a part to buy. It is not the captain's
+  memory (B-080). It is lost with the ship unless there is a backup, and an escape pod with a backup port keeps the data (Chris, 2026-12-29). r4.1 and the other details are Claude's proposal: [design](2026-12-29-ship-computer-and-sensors.md) sec. 5.6
 
 ### 4.3 Release r5: living stories
 
@@ -622,6 +625,8 @@ station of your own (B-148, B-155). The details are Claude's proposal: [draft](2
 | When | What |
 | --- | --- |
 | 2026-12-29 | New in r3.1: B-203, a bug: ships that are gone stayed on lists and were saved. |
+| 2026-12-29 | B-202: the database is lost with the ship unless there is a backup. An escape pod with a backup port keeps it (Chris). |
+| 2026-12-29 | New: B-202, a database in the ship computer (Chris). r4.1 is Claude's proposal. |
 | 2026-12-29 | B-195 to B-201 have a design, as a draft. |
 | 2026-12-29 | New in r7: factions, wars, and people who belong somewhere, B-195 to B-201 (Chris). |
 | 2026-12-29 | New in r3.1: B-182, the AI buys and sells ships (Chris). |
