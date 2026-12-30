@@ -20,7 +20,7 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
-## 2026-12-30 -- The hull repair takes time (cs72)
+## 2026-12-30 -- The hull repair takes time (cs73)
 
 **Work item:** B-059, [issue 269](https://github.com/mrchriswanderson/pioneer/issues/269)
 **Status:** `AWAITING REVIEW`, for r4
@@ -28,7 +28,7 @@ metadata:
 - Everybody on board can mend the hull with metal alloys. It takes hours of game time, with a bar on the crew page. Two are twice as fast.
 - It waits during a fight, a jump, and while the engines burn.
 - The AI can ask for it. `CrewWork.lua` is the common script for more jobs, such as fitting parts.
-- Tested without the game only: [cs72](change-sets/cs72-hull-repair-takes-time.md).
+- Tested without the game only: [cs73](change-sets/cs73-hull-repair-takes-time.md).
 
 ## 2026-12-30 -- Crew in passenger cabins (cs71)
 

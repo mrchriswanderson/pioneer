@@ -12,7 +12,7 @@ metadata:
 **What this is.** Every change we carry in one of upstream's files. Check each upstream merge against it, because a merge
 can undo a change without any error.
 
-**The next number is cs73.** cs59 to cs67 are on branches of their own. cs13 was not used here. cs28, cs31, cs43, cs44, cs46, cs48 to cs50, cs53, cs55 and cs57 are on branches of their own. Numbers are never used twice.
+**The next number is cs74.** cs59 to cs67 and cs72 are on branches of their own. cs13 was not used here. cs28, cs31, cs43, cs44, cs46, cs48 to cs50, cs53, cs55 and cs57 are on branches of their own. Numbers are never used twice.
 
 | # | Change set | Status | Document | Work item |
 | --- | --- | --- | --- | --- |
@@ -24,7 +24,7 @@ can undo a change without any error.
 | cs06 | The version on the screen | `COMMITTED` | [cs06-version-on-screen.md](cs06-version-on-screen.md) | B-074 |
 | cs07 | Missions with a story, and the agent that writes them | `LIVE-VERIFIED` | [cs07-story-missions.md](cs07-story-missions.md) | B-069 |
 | cs08 | Scanning ships, pilots with different skill, the chance of winning | `COMMITTED` | [cs08-scan-and-pilots.md](cs08-scan-and-pilots.md) | B-072, B-075, B-076 |
-| cs72 | The hull repair takes time, and a common script for the crew's work | `AWAITING REVIEW` | [cs72-hull-repair-takes-time.md](cs72-hull-repair-takes-time.md) | B-059 |
+| cs73 | The hull repair takes time, and a common script for the crew's work | `AWAITING REVIEW` | [cs73-hull-repair-takes-time.md](cs73-hull-repair-takes-time.md) | B-059 |
 | cs71 | Crew live in passenger cabins when the seats are full | `AWAITING REVIEW` | [cs71-crew-in-cabins.md](cs71-crew-in-cabins.md) | B-322 |
 | cs70 | The AI hires, tests and dismisses crew | `AWAITING REVIEW` | [cs70-ai-hires-crew.md](cs70-ai-hires-crew.md) | B-059 |
 | cs52 | Rocks with real weight | `LIVE-VERIFIED` | [cs52-real-rocks.md](cs52-real-rocks.md) | B-217 |
@@ -121,7 +121,7 @@ What an upstream merge could break, per change set.
 - **cs51:** upstream may change `MiningLaserSpawnTastyStuff` in `src/Projectile.cpp` and `src/Beam.cpp`, or merge the two. The piece must still come from `MinedPiece::Make`. Then run the test `mined-rocks`.
 - **cs54:** upstream may fix the same in `SystemView::Update` or in `getObjectData` of `system-view-ui.lua`. Then drop ours. Then run the test `gone-cloud`.
 - **cs47:** upstream may change how `data/modules/PolicePatrol/PolicePatrol.lua` keeps its `target`. If it drops one that is gone itself, drop ours. Then run the test `gone-ships`.
-- **cs72:** upstream may change `ATTEMPT_TO_REPAIR_HULL` in `05-crew.lua`. We have removed it. Take a new rule into `HullRepair.lua`, then run the tests `crew-work` and `crew`.
+- **cs73:** upstream may change `ATTEMPT_TO_REPAIR_HULL` in `05-crew.lua`. We have removed it. Take a new rule into `HullRepair.lua`, then run the tests `crew-work` and `crew`.
 - **cs71:** upstream may give crew cabins of their own (pioneerspacesim/pioneer#6017), or change `Enroll`, `Dismiss` or `HasCorrectCrew` in `data/libs/Ship.lua`. If it has crew in cabins, drop ours. Then run the test `crew`.
 - **cs70:** upstream may change the window of the crew advert in `CrewContracts.lua`, or `dismissButton` in `05-crew.lua`. Take the new rule into the functions of `Hiring`, because the AI uses them too. Then run the test `crew`.
 - **cs45:** nothing of upstream is touched, but `Ships.lua` repeats the rules of the ship market. Compare it with `buyShip` and `tradeInValue` in `04-shipMarket.lua` after a merge.

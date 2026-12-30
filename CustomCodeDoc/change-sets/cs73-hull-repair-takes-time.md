@@ -1,17 +1,17 @@
 ---
-name: cs72-hull-repair-takes-time
-description: Change set cs72 -- the hull repair takes hours that you can see, everybody on board can do it, two are twice as fast, and the AI can ask for it. With CrewWork.lua, the common script for all work of the crew that takes time. Read it before you change the hull repair, or add a job for the crew such as fitting a part.
+name: cs73-hull-repair-takes-time
+description: Change set cs73 -- the hull repair takes hours that you can see, everybody on board can do it, two are twice as fast, and the AI can ask for it. With CrewWork.lua, the common script for all work of the crew that takes time. Read it before you change the hull repair, or add a job for the crew such as fitting a part.
 metadata:
   status: draft -- for Chris to review
   owner: Chris
   written: 2026-12-30
 ---
 
-# cs72: the hull repair takes time
+# cs73: the hull repair takes time
 
 | | |
 | --- | --- |
-| **Change set** | cs72, on top of [cs71](cs71-crew-in-cabins.md) |
+| **Change set** | cs73, on top of [cs71](cs71-crew-in-cabins.md) |
 | **Work item** | B-059, [issue 269](https://github.com/mrchriswanderson/pioneer/issues/269), for r4 |
 | **Status** | `AWAITING REVIEW`. Tested without the game. **Nothing has run in the game yet** |
 | **Touches** | Upstream: `data/pigui/modules/info-view/05-crew.lua`. Ours: `data/modules/CrewWork/CrewWork.lua`, `data/modules/CrewWork/HullRepair.lua` and `data/lang/module-crewwork/en.json` (new), `data/modules/AIBridge/Crew.lua`, `data/modules/AIBridge/AIBridge.lua`, `copilot/src/server.ts`, `business-brain/work/ship-care.md`, the tests `crew-work` (new) and `crew` |

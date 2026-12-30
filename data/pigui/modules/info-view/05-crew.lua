@@ -6,15 +6,15 @@ local Lang		= require 'Lang'
 local InfoView	= require 'pigui.views.info-view'
 local PiGuiFace = require 'pigui.libs.face'
 local Hiring = require 'modules.CrewContracts.CrewContracts' -- FORK: cs70
-local CrewWork = require 'modules.CrewWork.CrewWork' -- FORK: cs72 -- CustomCodeDoc/change-sets/cs72-hull-repair-takes-time.md
-local HullRepair = require 'modules.CrewWork.HullRepair' -- FORK: cs72
+local CrewWork = require 'modules.CrewWork.CrewWork' -- FORK: cs73 -- CustomCodeDoc/change-sets/cs73-hull-repair-takes-time.md
+local HullRepair = require 'modules.CrewWork.HullRepair' -- FORK: cs73
 
 local ui = require 'pigui'
 local textTable = require 'pigui.libs.text-table'
 
 local l = Lang.GetResource("ui-core")
 local lcrew = Lang.GetResource("module-crewcontracts")
-local lwork = Lang.GetResource("module-crewwork") -- FORK: cs72
+local lwork = Lang.GetResource("module-crewwork") -- FORK: cs73
 local lage = Lang.GetResource("module-age") -- FORK: cs30 -- CustomCodeDoc/change-sets/cs30-age.md
 local pionillium = ui.fonts.pionillium
 local orbiteer = ui.fonts.orbiteer
@@ -55,7 +55,7 @@ end
 -- A table of task functions, keyed by their description, which will set feedback.
 -- They take no arguments, and are connected to buttons.
 local crewTasks = {
-	-- FORK: cs72 -- the hull repair takes time now, and has its own lines on this page: drawWork
+	-- FORK: cs73 -- the hull repair takes time now, and has its own lines on this page: drawWork
 	DESTROY_ENEMY_SHIP = function ()
 		local crewMember = checkPilotLockout() and testCrewMember('piloting')
 		if not crewMember then
@@ -158,7 +158,7 @@ local function makeCrewList()
 	return t
 end
 
--- FORK: cs72 -- the work that takes time, with its time lines, and the button for the hull repair
+-- FORK: cs73 -- the work that takes time, with its time lines, and the button for the hull repair
 local function drawWork()
 	ui.withFont(orbiteer.heading, function() ui.text(lwork.WORK .. ":") end)
 	local ended
@@ -192,7 +192,7 @@ local function drawCrewList(crewList)
 	ui.newLine()
 	ui.text(lastTaskResult)
 	ui.newLine()
-	drawWork() -- FORK: cs72
+	drawWork() -- FORK: cs73
 end
 
 local crewFace = nil

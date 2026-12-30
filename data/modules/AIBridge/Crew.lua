@@ -4,14 +4,14 @@
 -- FORK: cs70 -- CustomCodeDoc/change-sets/cs70-ai-hires-crew.md
 --
 -- The crew: who is on board, who can be hired at the station, and the orders that test, haggle, hire and dismiss. The rules are those of
--- the player's own buttons, in CrewContracts.lua and, for work that takes time (cs72), CrewWork.lua. The AI knows what the player sees, and no more: a candidate's skills only from a test.
+-- the player's own buttons, in CrewContracts.lua and, for work that takes time (cs73), CrewWork.lua. The AI knows what the player sees, and no more: a candidate's skills only from a test.
 
-local CrewWork = require 'modules.CrewWork.CrewWork' -- cs72
+local CrewWork = require 'modules.CrewWork.CrewWork' -- cs73
 local Event = require 'Event'
 local Format = require 'Format'
 local Game = require 'Game'
 local Hiring = require 'modules.CrewContracts.CrewContracts'
-local HullRepair = require 'modules.CrewWork.HullRepair' -- cs72
+local HullRepair = require 'modules.CrewWork.HullRepair' -- cs73
 local PlayerState = require 'PlayerState'
 local ShipDef = require 'ShipDef'
 
@@ -79,7 +79,7 @@ end
 -- ---------------------------------------------------------------------------------------------------------------------
 -- What the AI can read
 
--- The work that runs (cs72)
+-- The work that runs (cs73)
 local function work(tools)
 	local out = tools.array()
 	for i, job in ipairs(CrewWork.jobs()) do
