@@ -20,6 +20,13 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-29 -- Test games open no message boxes
+
+**Work item:** none
+**Status:** `COMMITTED`
+
+- [cs05](change-sets/cs05-test-suite.md): a game with a hidden window writes its error boxes to the log, whichever script started it.
+
 ## 2026-12-29 -- A draft for ships of each species
 
 **Work item:** B-209 to B-213

@@ -3,8 +3,8 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/verify-fork.sh
-# Version: 1.26.0
-# Changed: 2026-12-29 08:32:23 PM PST
+# Version: 1.27.0
+# Changed: 2026-12-29 08:33:07 PM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   Is this fork still in order? Run it before every hand-off and during every upstream merge.
@@ -141,6 +141,8 @@ check_guards() {
   g "cs04 markers in TaskGraph.cpp" 3 'FORK: cs04' src/core/TaskGraph.cpp
   g "cs04 markers in TaskGraph.h" 2 'FORK: cs04' src/core/TaskGraph.h
   g "cs04 a finished set is read with acquire" 1 'm_dependants.load(std::memory_order_acquire) == 0' src/core/TaskGraph.h
+  g "cs05 a hidden game opens no box" 1 '"HiddenWindow=1") Log::HideBoxes();' src/main.cpp
+  g "cs05 no other place opens a box" 1 'SDL_ShowSimpleMessageBox(' src/core/Log.cpp
   g "cs05 the hidden window" 1 'config->Int("HiddenWindow", 0) != 0' src/Pi.cpp
   g "cs03 markers in Pi.cpp" 3 'FORK: cs03' src/Pi.cpp
   g "cs03 the bridge starts and stops with the game" 2 'AiBridge::St[ao][rp]t*(' src/Pi.cpp
@@ -292,4 +294,5 @@ echo "Total: $FAILS FAIL, $WARNS WARN"
 # 2026-12-29 - 1.24.0: Guard for cs41.
 # 2026-12-29 - 1.25.0: Guards for cs42.
 # 2026-12-29 - 1.26.0: Guard for cs47.
+# 2026-12-29 - 1.27.0: Guards for the message boxes of cs05.
 #-------------------------------------------------------------------------------------/
