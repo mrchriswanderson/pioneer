@@ -13,7 +13,7 @@ metadata:
 | --- | --- |
 | **Change set** | cs33 |
 | **Work item** | B-160 |
-| **Status** | `COMMITTED` on its branch, for r3.1. **Not yet seen in a running game.** Waits for r3 |
+| **Status** | `LIVE-VERIFIED` in hidden games, for r3.1. Not yet tried with a real AI |
 | **Touches** | Nothing of upstream's |
 | **Files of ours** | `data/modules/DistressCall/DistressCall.lua`, `data/lang/module-distresscall/en.json`, `CustomCodeBuildScripts/tests/distress-call.sh`, and small additions to `data/modules/AIBridge/AIBridge.lua`, `copilot/src/server.ts` and `business-brain/work/ship-care.md` |
 | **Related** | [The escape pod](cs29-escape-pod.md), [standing](cs15-standing.md), [alliances](cs18-alliances.md), [the toll taker](cs11-danger-on-the-way.md) |
@@ -82,11 +82,27 @@ It is a toll taker (cs11): it wants a part of the cargo and leaves with it, or a
   money, hydrogen in the hold, calling off, save and load, and a saved game from before this script. All went as designed.
 - `lua-names`, `verify-fork.sh` and the copilot's own tests pass.
 
-**Written, but not run yet:** `CustomCodeBuildScripts/tests/distress-call.sh`, which plays seven parts in a hidden game. **So nobody has seen the window, a real helper that flies up to the ship,
-or the copilot's tool in a game.**
+**2026-12-29, in hidden games,** with `CustomCodeBuildScripts/tests/distress-call.sh`. It plays eight parts, and all go as designed:
+
+| Part | Seen |
+| --- | --- |
+| A station answers | Its ship appears 4 to 5 km away and comes alongside. The tank goes from 2% to 50%, for $179 |
+| A saved game | Help that was on its way still comes after loading |
+| Too little money | A player with $10 pays $10 |
+| A system without a station | A trader comes, and fills the main tank and the hyperdrive |
+| A pirate hears the call | It comes and asks for cargo |
+| The ship is lost while help is on its way | The call ends, and the pod cannot call. The rescue works as always |
+| Hydrogen in the hold, and combat practice | No call |
+
+The test moves the answers and the arrival forward, because the game limits fast time near a planet. The real waiting times are only calculated.
+
+**Also in a hidden game:** the four states of the window, in pictures at 1280 x 720, and the copilot's commands `look`, `call` and `accept` over the web API, with the player's "Yes, do it".
+
+**Not checked:** a real AI that uses the tool, a friendly band and an enemy in a running game, and the window at other screen sizes.
 
 ## History
 
 | When | What |
 | --- | --- |
 | 2026-12-29 | First version. |
+| 2026-12-29 | Tested in hidden games. |

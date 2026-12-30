@@ -267,7 +267,8 @@ A small release right after r3 (Chris, 2026-12-29). The parts go into master one
   the cargo, but not the money (Chris, 2026-12-29). Built, and its tests in hidden games pass: [cs29](change-sets/cs29-escape-pod.md)
 - [x] **The first part of B-130, tracking age:** everyone has an age, and the game shows it. It changes nothing else yet (Chris, 2026-12-29).
   [cs30](change-sets/cs30-age.md)
-- [ ] **B-160** **A distress call for a ship without fuel** (Chris, 2026-12-29). Today a ship that runs dry can call nobody. Change set cs33, being built. How it works is Claude's design,
+- [x] **B-160** **A distress call for a ship without fuel** (Chris, 2026-12-29). Before this, a ship that ran dry could call nobody. Built, and its tests in hidden games pass:
+  [cs33](change-sets/cs33-distress-call.md). How it works is Claude's design,
   for Chris to judge: a station, a passing trader or a friendly band of pirates answers, and brings hydrogen for a price
 - [ ] **B-171** **Find my ship:** a button on the map views that centers on the ship (Chris, 2026-12-29: "Can we get a button to center on our ship, as I've lost my ship?"), and the key **H**
   ([cs38](change-sets/cs38-find-my-ship.md)). Built, and its test in a hidden game passes. Open: Chris looks at it
@@ -583,6 +584,7 @@ Claude's proposal: the first after r4, the other two with the tracks and station
 | 2026-12-29 | B-172, the map that you discover, goes to r5. Decided too: what is hidden at the start, and who names things (Chris). |
 | 2026-12-29 | New, with no release yet: B-172, a map that you discover, and finds that help you travel (Chris). A first [design](2026-12-29-map-discovery.md) is a draft. |
 | 2026-12-29 | New release r4.1: drones and connected sensor arrays, B-162. New in r4: B-168, sensor parts, upgrade modules, and a radar screen that shows only what they pick up (Chris). Also new: B-169, a ping scanner, and B-170, cloaking in levels (Chris). |
+| 2026-12-29 | Ticked: B-160, the distress call. Seen by Claude in hidden games, not yet flown with a real AI. |
 | 2026-12-29 | r3 is published (Chris). r3.1 is next. |
 | 2026-12-29 | New in r3: B-180, the AI changes the parts of the ship (Chris). |
 | 2026-12-29 | New in r3: B-165, what the AI asks about, in five steps (Chris), and the bug B-166. Ticked: seen by Claude in a test copy, not yet flown with a real AI. |

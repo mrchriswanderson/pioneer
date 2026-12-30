@@ -25,7 +25,7 @@ can undo a change without any error.
 | cs07 | Missions with a story, and the agent that writes them | `LIVE-VERIFIED` | [cs07-story-missions.md](cs07-story-missions.md) | B-069 |
 | cs08 | Scanning ships, pilots with different skill, the chance of winning | `COMMITTED` | [cs08-scan-and-pilots.md](cs08-scan-and-pilots.md) | B-072, B-075, B-076 |
 | cs29 | The escape pod: losing the ship no longer ends the game | `LIVE-VERIFIED` | [cs29-escape-pod.md](cs29-escape-pod.md) | B-121 |
-| cs33 | A distress call for a ship without fuel | `COMMITTED` | [cs33-distress-call.md](cs33-distress-call.md) | B-160 |
+| cs33 | A distress call for a ship without fuel | `LIVE-VERIFIED` | [cs33-distress-call.md](cs33-distress-call.md) | B-160 |
 | cs30 | Everybody has an age | `LIVE-VERIFIED` | [cs30-age.md](cs30-age.md) | B-130 |
 | cs40 | The AI sells, buys and swaps the parts of the ship | `LIVE-VERIFIED` | [cs40-ship-parts.md](cs40-ship-parts.md) | B-180 |
 | cs39 | A README and a bug page of our own | `COMMITTED` | [cs39-our-readme.md](cs39-our-readme.md) | B-054 |

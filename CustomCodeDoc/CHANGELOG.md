@@ -23,7 +23,7 @@ metadata:
 ## 2026-12-29 -- A distress call for a ship without fuel
 
 **Work item:** B-160
-**Status:** `COMMITTED` on its branch, for r3.1. Not yet seen in a running game
+**Status:** `LIVE-VERIFIED` in hidden games, for r3.1. Not yet tried with a real AI
 
 - [cs33](change-sets/cs33-distress-call.md): a ship that runs dry can call for help. A station, a passing trader or a friendly band of pirates brings hydrogen for a price. Pirates may hear the
   call too. The copilot has the tool `pioneer_distress`, and the player decides about the call and the price.

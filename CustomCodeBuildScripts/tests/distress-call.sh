@@ -17,13 +17,30 @@
 #     empty     a system without a station: a trader comes and fills the hyperdrive too
 #     lost      the ship is shot down while help is on its way: the call ends, and the pod cannot call
 #     practice  combat practice has no distress call
+#   Near a planet the game limits fast time, so the test moves the answers and the arrival forward.
+#   Its games run without the web API for the copilot: that has only 10 ports for all open games, and other tests need them.
+#   Without a part, it plays four chains of parts at the same time, each in a home folder of its own.
 #   "distress-call.sh station" plays only that part ("load" needs the save of "station").
 #   Started by CustomCodeBuildScripts/test-mac.sh.
 #
-#   Limit: 400 seconds
+#   Limit: 300 seconds
 #-------------------------------------------------------------------------------------/
 
 set -euo pipefail
+
+if [ $# -eq 0 ]; then
+  pids=()
+  chains=("station load" "poor lost" "pirate empty" "pump practice")
+  for i in "${!chains[@]}"; do
+    mkdir -p "$HOME/chain$i/Library/Application Support"
+    # shellcheck disable=SC2086
+    HOME="$HOME/chain$i" "${BASH_SOURCE[0]}" ${chains[$i]} > "$HOME/chain$i.txt" 2>&1 &
+    pids+=($!)
+  done
+  failed=0
+  for i in "${!pids[@]}"; do wait "${pids[$i]}" || failed=1; cat "$HOME/chain$i.txt"; done
+  exit "$failed"
+fi
 
 USER_FOLDER="$HOME/Library/Application Support/Pioneer"
 MODULES="$USER_FOLDER/data/modules"
@@ -72,8 +89,16 @@ local function state()
 	error('the script has no S')
 end
 
+-- Answers and the arrival come after some seconds, not after hours
+local function hurry()
+	local s = state()
+	if not s then return end
+	for _, o in ipairs(s.offers) do o.at = math.min(o.at, Game.time + 3) end
+	if s.due then s.due = math.min(s.due, Game.time + 8) end
+end
+
 local ended, accepted, saved, seen, before, asked
-local rate = '1000x'
+local rate = '1x'
 
 local function report()
 	if ended then return end
@@ -85,11 +110,14 @@ local function report()
 	say('done')
 end
 
-local news = DistressCall.news
-DistressCall.news = function(text, wake)
-	news(text, wake)
-	say('news: %s', text)
-	if text:find('The main tank is at', 1, true) then rate = '1x'; Timer:CallAt(Game.time + 2, report) end
+-- The copilot's script sets its own listener when it loads, so this one comes at the start of a game
+local function listen()
+	local news = DistressCall.news
+	DistressCall.news = function(text, wake)
+		news(text, wake)
+		say('news: %s', text)
+		if text:find('The main tank is at', 1, true) then rate = '1x'; Timer:CallAt(Game.time + 2, report) end
+	end
 end
 
 local function watch()
@@ -100,6 +128,7 @@ local function watch()
 		before = PlayerState.GetMoney()
 		say('can call: %s, danger %s', d.because, d.danger_that_pirates_hear_it)
 		DistressCall.call()
+		hurry()
 		if WHAT == 'pirate' then state().pirateAt = Game.time + 5 else state().pirateAt = nil end
 	elseif WHAT == 'pirate' and TollTakers.demand() then
 		local t = TollTakers.demand()
@@ -109,7 +138,10 @@ local function watch()
 		accepted = true
 		say('answer from a %s', d.answers[1].kind)
 		say('question: %s', DistressCall.describe(1))
+		local offer = DistressCall.offer(1)
 		DistressCall.accept(1)
+		say('the time is as promised: %s', tostring(math.abs(state().due - Game.time - offer.seconds) < 1))
+		hurry()
 		say('money after yes: %.0f', PlayerState.GetMoney())
 	elseif accepted and not saved and WHAT == 'lost' then
 		saved = true
@@ -126,12 +158,13 @@ local function watch()
 	end
 	local ship = DistressCall.helper()
 	if ship and ship:exists() and not seen then seen = true; say('the helper is %.0f m away', P:DistanceTo(ship)) end
-	rate = (ship or WHAT == 'pirate') and '1x' or rate
+	if ship then rate = '10x' end
 end
 
 Event.Register('onGameStart', function()
 	local P = Game.player
 	before = PlayerState.GetMoney()
+	listen()
 	Timer:CallEvery(1, watch)
 	if WHAT == 'load' then return say('start load, %s', state() and state().chosen and 'help is on its way' or 'no call') end
 	Timer:CallAt(Game.time + 2, function()
@@ -143,6 +176,9 @@ Event.Register('onGameStart', function()
 		PlayerState.SetMoney(WHAT == 'poor' and 10 or 5000)
 		if WHAT == 'empty' then
 			local star = Game.system:GetNearbySystems(20, function(s) return #s:GetStationPaths() == 0 end)[1]
+			P:SetShipType('coronatrix') -- the ship at the start has no hyperdrive
+			Practice.install(P, Practice.PLAYER)
+			P:GetInstalledHyperdrive():SetFuel(P, 0)
 			say('jump to %s: %s', star.name, P:InitiateHyperjumpTo(star.path, 1, 1000, {}))
 			return
 		end
@@ -162,7 +198,6 @@ end)
 Event.Register('onEnterSystem', function(P)
 	if not P:IsPlayer() or WHAT ~= 'empty' then return end
 	say('in %s with %d stations', Game.system.name, #Game.system:GetStationPaths())
-	P:GetInstalledHyperdrive():SetFuel(P, 0)
 end)
 Event.Register('onPlayerShipLost', function(P)
 	Timer:CallAt(Game.time + 3, function()
@@ -179,7 +214,7 @@ Event.Register('onPlayerDocked', function(P)
 end)
 Event.Register('onShipDestroyed', function(ship) if ship:IsPlayer() then say('the player is dead'); say('done') end end)
 
--- A loaded game waits for the player, paused. The time that the script asks for goes back to 1x when help is near
+-- A loaded game waits for the player, paused. The last kilometers of the helper go at 10x
 ui.registerModule('game', { id = 'call-test-go', draw = function()
 	if Game.player and not ended and not Game.InHyperspace() and Game.GetTimeAcceleration() ~= rate then Game.SetTimeAcceleration(rate, true) end
 end })
@@ -211,12 +246,12 @@ play() {
   local seconds=0
   echo "return '$part'" > "$MODULES/DistressCallTestWhat.lua"
   LOG="$HOME/$part.txt"
-  DYLD_INSERT_LIBRARIES="$HOME/boxes.dylib" "$GAME" "$@" HiddenWindow=1 DisableSound=1 HeadtrackingPort=0 EnableJoystick=0 VSync=0 > "$LOG" 2>&1 &
+  DYLD_INSERT_LIBRARIES="$HOME/boxes.dylib" "$GAME" "$@" EnableAIBridge=0 HiddenWindow=1 DisableSound=1 HeadtrackingPort=0 EnableJoystick=0 VSync=0 > "$LOG" 2>&1 &
   game=$!
   until grep -q 'CALLTEST done' "$LOG"; do
     kill -0 "$game" 2>/dev/null || fail "$part: the game stopped by itself"
     seconds=$((seconds + 1))
-    [ "$seconds" -lt 450 ] || fail "$part: nothing came of it in 90 seconds"
+    [ "$seconds" -lt 350 ] || fail "$part: nothing came of it in 70 seconds"
     sleep 0.2
   done
   kill -TERM "$game"
@@ -233,15 +268,14 @@ expect() { grep -Eq "CALLTEST $1" "$LOG" || fail "missing: $1"; }
 # Function helped - What is true after every help
 helped() {
   expect "$1: fuel 50, paid $2, .*call open false"
+  expect 'the time is as promised: true'
   expect 'the helper is [0-9]+ m away'
   expect "money after yes: $3\$"
   expect 'log book: .* brought [0-9.]+ t of fuel'
 }
 
 cd "$ROOT"
-PARTS=("$@")
-[ ${#PARTS[@]} -gt 0 ] || PARTS=(station load poor pump pirate empty lost practice)
-for part in "${PARTS[@]}"; do
+for part in "$@"; do
   echo "$part"
   case "$part" in
     station)
