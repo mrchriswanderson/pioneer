@@ -76,8 +76,8 @@ end
 -- Why this ship cannot be bought, or nil. The market does not look at passengers: they would be gone, and their missions with them
 local function stuck(def)
 	local P = Game.player
-	if P:CrewNumber() > def.maxCrew then return string.format('it has room for a crew of %d, and there are %d on board', def.maxCrew, P:CrewNumber()) end
-	if P.usedCargo > def.cargo then return string.format('it holds %d t, and there are %d t of cargo on board', def.cargo, P.usedCargo) end
+	if P:CrewNumber() > def.maxCrew then return string.format('it has room for a crew of %d, and we are %d', def.maxCrew, P:CrewNumber()) end
+	if P.usedCargo > def.cargo then return string.format('it holds %d t, and we carry %d t of cargo', def.cargo, P.usedCargo) end
 	if Passengers.CountOccupiedBerths(P) > 0 then return 'there are passengers in the cabins, and they cannot move to the new ship' end
 end
 
@@ -105,7 +105,7 @@ local function losses(station, def, fitted)
 	local set = P:GetComponent('EquipSet')
 
 	if P:CrewNumber() < def.minCrew then
-		lose(string.format('it needs a crew of %d and there are %d on board: it cannot launch before the player hires %d', def.minCrew, P:CrewNumber(), def.minCrew - P:CrewNumber()))
+		lose(string.format('it needs a crew of %d and we are %d: it cannot launch before the player hires %d', def.minCrew, P:CrewNumber(), def.minCrew - P:CrewNumber()))
 	end
 	if ability(fitted, 'autopilot') < 1 then
 		local stock = station:GetEquipmentStock(Equipment.Get 'misc.autopilot') or 0
