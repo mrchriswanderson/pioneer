@@ -13,6 +13,7 @@ local EquipSet = require 'EquipSet'
 local Equipment = require 'Equipment'
 local Event = require 'Event'
 local Game = require 'Game'
+local GoneShips = require 'GoneShips' -- cs47
 local HullConfig = require 'HullConfig'
 local Lang = require 'Lang'
 local Mission = require 'Mission'
@@ -336,6 +337,9 @@ end)
 Event.Register('onPlayerUndocked', function() if S and S.stage == 'safe' then S = nil end end)
 Event.Register('onGameEnd', function() S = nil end)
 
-Serializer:Register('EscapePod', function() return S or {} end, function(data) loaded = next(data) and data or nil end)
+Serializer:Register('EscapePod', function()
+	if S and not GoneShips.there(S.rescuer) then S.rescuer = nil end
+	return S or {}
+end, function(data) loaded = next(data) and data or nil end)
 
 return M

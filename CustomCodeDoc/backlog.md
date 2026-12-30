@@ -37,7 +37,7 @@ copilot that talks with the player and flies the ship.
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
 - **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-209**.
-  B-181 and B-203 are taken by work that is not merged yet. B-120 to B-129 are kept for work that is under way.
+  B-181 is taken by work that is not merged yet. B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
 - **A bug gets a number here too**, and its text starts with **Bug:**. How bugs are handled, and who decides what: [README.md](README.md) sec. 3.
@@ -281,6 +281,9 @@ A small release right after r3 (Chris, 2026-12-29). The parts go into master one
 
 - [x] **B-182** **The AI buys and sells ships** (Chris, 2026-12-29: "We need to allow the AI Agent to buy ships", "And sell ships"). The player has one ship at a time, so to sell it is to trade it in
   for another one. Tried in hidden games ([cs45](change-sets/cs45-trade-ships.md)). Open: Chris tries it with an AI
+
+- [x] **B-203** **Bug: a ship that is gone stayed on the lists of our scripts,** so saving could show "tried to serialize an invalid object" (Chris, 2026-12-29). Also in r3. Such a saved game loads,
+  except in rare cases. Fixed in seven scripts, with a test ([cs47](change-sets/cs47-gone-ships.md))
 
 **After the pod works:** ship insurance (B-122) comes in r5 (Chris, 2026-12-29).
 
@@ -645,6 +648,7 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | New in r3.1: B-203, a bug: ships that are gone stayed on lists and were saved. |
 | 2026-12-29 | B-205: a station keeps a free backup from each docking. B-208: pirates may copy, steal or change the AI box, in a later release (Chris). |
 | 2026-12-29 | B-159: the file for the body of a creature comes first, in r5 (Chris). It has a [draft](2026-12-29-species-file.md). |
 | 2026-12-29 | B-205, backups, is decided for r4.1. B-204: the AI box moves with you and takes no slot, and perhaps there is an implant too (Chris). |

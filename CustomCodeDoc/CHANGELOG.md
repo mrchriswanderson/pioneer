@@ -20,6 +20,13 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-29 -- Ships that are gone are not saved
+
+**Work item:** B-203
+**Status:** `LIVE-VERIFIED` in hidden games, for r3.1
+
+- [cs47](change-sets/cs47-gone-ships.md): seven scripts take ships that no longer exist off their lists, so saving shows no warning about an invalid object. Damaged saved games load.
+
 ## 2026-12-29 -- A draft for the species file: the body first
 
 **Work item:** B-159
