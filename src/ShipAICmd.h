@@ -12,6 +12,7 @@
 #include "ship/Propulsion.h"
 
 class GunManager;
+class Planet; // FORK: cs32
 class Ship;
 class Space;
 class SpaceStation;
@@ -27,7 +28,8 @@ public:
 		CMD_KILL,
 		CMD_KAMIKAZE,
 		CMD_HOLDPOSITION,
-		CMD_FORMATION
+		CMD_FORMATION,
+		CMD_SHOOTGROUND // FORK: cs32
 	};
 
 	AICommand(DynamicBody *dBody, CmdName name) :
@@ -258,6 +260,30 @@ public:
 private:
 	DynamicBody *m_target; // target frame for waypoint
 	vector3d m_posoff;	   // offset in target frame
+
+	int m_targetIndex; // used during deserialisation
+};
+
+// FORK: cs32 -- CustomCodeDoc/change-sets/cs32-ai-mining.md, in src/ShipAICmdMine.cpp
+class AICmdShootGround : public AICommand {
+public:
+	virtual bool TimeStepUpdate();
+	AICmdShootGround(DynamicBody *dBody, Planet *target);
+	AICmdShootGround(const Json &jsonObj);
+	~AICmdShootGround();
+
+	virtual void SaveToJson(Json &jsonObj);
+	virtual void PostLoadFixup(Space *space);
+	virtual void OnDeleted(const Body *body);
+
+private:
+	void HoldFire();
+
+	Planet *m_target = nullptr;
+	double m_hitTime = 0.0; // when the shot reaches the ground, 0 before the shot
+	bool m_firing = false;	// not saved: after loading, the ship aims again
+	uint32_t m_group = 0;
+	const Body *m_oldAim = nullptr;
 
 	int m_targetIndex; // used during deserialisation
 };

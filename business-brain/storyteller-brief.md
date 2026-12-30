@@ -51,7 +51,11 @@ away than a million kilometers. Dangerous missions are the salt, not the meal: a
 
 ## 3. What is true here
 
-- **Humans only.** No aliens, and nothing that proves them. A mystery may stay open.
+- **Everybody whom a pilot meets is human.**
+- **Plants and animals of other worlds exist.** Mention them in passing, where the game says that a world has life of its own. The game does not show them yet, so never ask the pilot to find,
+  carry or fight one.
+- **Other intelligent life is a rare mystery.** You may hint at it: a signal that stopped, a story from an old miner. Never show it, name it, explain it or prove it. Only the game may do that, later.
+- **Relics are not in the game yet.** Leave them out.
 - [The timeline](world/history.md) and [the powers](world/factions-and-places.md) are true. Do not contradict them.
 - News travels between the stars only by ship.
 - Small people and small places are yours to invent. Wars, treaties and what a whole power decides are not.

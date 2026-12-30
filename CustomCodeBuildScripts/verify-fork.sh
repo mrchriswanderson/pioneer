@@ -3,8 +3,8 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/verify-fork.sh
-# Version: 1.18.0
-# Changed: 2026-12-29 07:33:09 AM PST
+# Version: 1.26.0
+# Changed: 2026-12-29 06:40:00 PM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   Is this fork still in order? Run it before every hand-off and during every upstream merge.
@@ -174,6 +174,28 @@ check_guards() {
   g "cs17 no head tracking without a setting" 1 'if (port > 0) m_headtrackingManager->Connect' src/ship/ShipViewController.cpp
   g "cs17 off by default, and in the config file" 1 'map\["HeadtrackingPort"\] = "0"' src/GameConfig.cpp
   g "cs17 marker in ShipViewController.cpp" 1 'FORK: cs17' src/ship/ShipViewController.cpp
+  g "cs29 the pod comes before the player's death, twice" 2 'if (SavedByEscapePod(' src/Ship.cpp
+  g "cs29 scripts can launch the pod" 1 '"LaunchEscapePod", l_player_launch_escape_pod' src/lua/LuaPlayer.cpp
+  g "cs29 the pod has a name" 1 '"ESCAPE_POD": {' data/lang/ships/en.json
+  g "cs29 no pods for sale or parked at stations" 1 "def.id ~= 'escape_pod'" data/modules/BulkShips.lua
+  for mission in CargoRun Taxi FindPerson Scoop SearchRescue; do
+    g "cs29 $mission ends when the ship is lost" 1 'Event.Register("onPlayerShipLost"' "data/modules/$mission/$mission.lua"
+  done
+  g "cs30 markers in Character.lua" 7 'FORK: cs30' data/libs/Character.lua
+  g "cs30 everybody gets an age, also from a saved game" 3 'CharacterAge.begin(' data/libs/Character.lua
+  g "cs30 the start of a game gives the missing ages" 1 'CharacterAge.startGame(' data/libs/Character.lua
+  g "cs30 the advert shows the age" 1 'candidate:GetAge()' data/modules/CrewContracts/CrewContracts.lua
+  g "cs30 the player's screen shows the age" 1 'player:GetAge()' data/pigui/modules/info-view/02-personal-info.lua
+  g "cs30 the crew list and one member show the age" 2 ':GetAge())' data/pigui/modules/info-view/05-crew.lua
+  g "cs37 the radar reaches as far as Sensors.lua says" 1 'MAX_RADAR_SIZE = 1000000000$' data/pigui/modules/radar.lua
+  g "cs37 the labels in space reach as far as Sensors.lua says" 1 'IN_SPACE_INDICATOR_SHIP_MAX_DISTANCE = 1000000 ' data/pigui/views/game.lua
+  g "cs36 adverts for lost cargo tell their price and what is illegal" 3 'FORK: cs36' data/modules/Scoop/Scoop.lua
+  g "cs32 a saved game knows the shot into the ground" 1 'case CMD_SHOOTGROUND: return new AICmdShootGround' src/ShipAICmd.cpp
+  g "cs32 the command has its name" 1 '"CMD_SHOOTGROUND"' src/enum_table.cpp
+  g "cs32 the ship takes the order" 1 'void Ship::AIShootGround' src/Ship-AI.cpp
+  g "cs32 the order is declared" 1 'void AIShootGround' src/Ship.h
+  g "cs32 the command is declared" 1 'class AICmdShootGround' src/ShipAICmd.h
+  g "cs32 scripts can shoot at the ground and catch a piece" 2 '"AIShootGround", l_ship_ai_shoot\|"AICatch", l_ship_ai_catch' src/lua/LuaShip.cpp
   g "cs27 autosave is on by default" 1 'map\["EnableAutosave"\] = "1"; // FORK: cs27' src/GameConfig.cpp
   g "cs27 Continue also finds a save on the way" 1 "Game.CanLoadGame('_timed1')" data/pigui/views/mainmenu.lua
   g "cs21 the previous log is kept" 1 'Log::KeepPreviousLog("output.txt", "output-previous.txt")' src/Pi.cpp
@@ -199,6 +221,17 @@ check_guards() {
   g "cs28 the game's scripts can reach the ship computer" 1 'LuaShipComputer::Register(); // FORK: cs28' src/Pi.cpp
   g "cs28 a program sees only our list of words" 1 'lua_rawseti(l, LUA_REGISTRYINDEX, LUA_RIDX_GLOBALS);' src/shipcomputer/ProgramRoom.cpp
   g "cs28 the computer works only in combat practice" 1 "if not Practice.active then return 'it works only in combat practice yet' end" data/modules/AIBridge/AIBridge.lua
+  g "cs38 scripts can ask for the ship" 1 '"FindPlayerShip", l_systemview_find_player_ship' src/lua/LuaSystemView.cpp
+  g "cs38 the ship is shown after a change of system" 1 'm_findPlayerShip = false;$' src/SystemView.cpp
+  g "cs38 markers in SystemView.cpp" 7 'FORK: cs38' src/SystemView.cpp
+  g "cs38 markers in SystemView.h" 4 'FORK: cs38' src/SystemView.h
+  g "cs38 the system map has the button and the rings" 4 'FORK: cs38' data/pigui/modules/system-view-ui.lua
+  g "cs38 the galaxy map has the button" 1 "^			FindMyShip.button()" data/pigui/views/map-sector-view.lua
+  g "cs42 the bar at the top has the button" 1 "if FindMyShip.barButton()" data/pigui/modules/fx-window.lua
+  g "cs42 the bar has room for it" 1 "IsDocked() and 7 or 6" data/pigui/modules/fx-window.lua
+  g "cs38 the key has a name" 1 '"BIND_MAP_FIND_MY_SHIP"' data/lang/input-core/en.json
+  g "cs39 the front page says that this is a changed version" 1 'This is an independent, changed version of' README.md
+  g "cs41 star colors are our own" 1 'm_starColor = StarColor::FromTemperature(m_averageTemp);' src/galaxy/SystemBody.cpp
   g "cs03 its folder is compiled" 1 '^	src/aibridge$' CMakeLists.txt
 }
 
@@ -253,5 +286,13 @@ echo "Total: $FAILS FAIL, $WARNS WARN"
 # 2026-12-28 - 1.15.0: Guard for cs22.
 # 2026-12-28 - 1.16.0: Guards for cs25.
 # 2026-12-29 - 1.17.0: Guards for cs27.
-# 2026-12-29 - 1.18.0: Guards for cs28.
+# 2026-12-29 - 1.18.0: Guards for cs32.
+# 2026-12-29 - 1.19.0: Guard for cs36.
+# 2026-12-29 - 1.20.0: Guard for cs39.
+# 2026-12-29 - 1.21.0: Guards for cs38.
+# 2026-12-29 - 1.22.0: Guards for cs37.
+# 2026-12-29 - 1.23.0: Guards for cs29 and cs30.
+# 2026-12-29 - 1.24.0: Guard for cs41.
+# 2026-12-29 - 1.25.0: Guards for cs42.
+# 2026-12-29 - 1.26.0: Guards for cs28.
 #-------------------------------------------------------------------------------------/

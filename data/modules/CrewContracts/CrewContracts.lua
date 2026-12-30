@@ -17,6 +17,7 @@ local PlayerState = require 'PlayerState'
 
 local l = Lang.GetResource("module-crewcontracts")
 local lui = Lang.GetResource("ui-core")
+local lage = Lang.GetResource("module-age") -- FORK: cs30 -- CustomCodeDoc/change-sets/cs30-age.md
 
 local wage_period = 604800 -- a week of seconds
 
@@ -244,7 +245,7 @@ local onChat = function (form,ref,option)
 		print("Aspiration: ",candidate.estimatedWage)
 		if response == "" then response = "\r" end
 		form:SetMessage(l.CREWDETAILSHEETBB:interp({
-			name = candidate.name,
+			name = candidate.name .. '\n' .. lage.AGE .. ': ' .. candidate:GetAge(), -- FORK: cs30
 			experience = experience,
 			wage = Format.Money(offer),
 			response = response,

@@ -1,0 +1,86 @@
+{
+  "TITLE": {
+    "description": "Heading of the window after the player has lost the ship",
+    "message": "ESCAPE POD"
+  },
+  "LOST": {
+    "description": "The ship is destroyed. {ship} is its type and name",
+    "message": "Your ship is lost: {ship}. The escape pod got everybody out."
+  },
+  "CALLING": {
+    "description": "The pod drifts and nobody has answered yet",
+    "message": "The pod is calling for help on all channels..."
+  },
+  "COMING": {
+    "description": "A ship has answered. {ship} is its name",
+    "message": "{ship} has heard you and is on its way. Stay calm. In a pod there is not much else to do."
+  },
+  "GROUND": {
+    "description": "Rescue near the ground or in an atmosphere, where no ship can be seen",
+    "message": "A rescue crew has your position and is on its way."
+  },
+  "FAR": {
+    "description": "No station in this system. {system} is the name of another one",
+    "message": "Nobody has a station here. The ship that picks you up takes you to {system}."
+  },
+  "NO_ROOM": {
+    "description": "All stations are full",
+    "message": "You are safe on board. The stations have no free landing pad now. Waiting for one..."
+  },
+  "SKIP": {
+    "description": "Button that shortens the wait",
+    "message": "Go to the station now"
+  },
+  "SKIP_TIP": {
+    "description": "Tooltip of the button",
+    "message": "Skips the wait. It changes nothing else"
+  },
+  "ANSWER": {
+    "description": "What the pilot of the rescue ship says over the radio",
+    "message": "I see your pod. Hold on, I will take you to the nearest station."
+  },
+  "SAFE": {
+    "description": "Heading of the window at the station",
+    "message": "YOU ARE SAFE"
+  },
+  "ARRIVED": {
+    "description": "{station} is a station, {ship} a type of ship",
+    "message": "You are at {station}. A simple ship waits for you there: {ship}."
+  },
+  "KEPT": {
+    "description": "What the player still has",
+    "message": "Kept: your money, your Log Book, your reputation, and your AI copilot with its memory."
+  },
+  "GONE": {
+    "description": "What the player has lost",
+    "message": "Lost: the ship, its equipment and its cargo."
+  },
+  "MISSIONS": {
+    "description": "{n} is a number, {names} a list of missions",
+    "message": "Missions that went down with the ship ({n}): {names}. Nobody blames you."
+  },
+  "CREW": {
+    "description": "{n} is a number of crew members",
+    "message": "The new ship is too small for everybody. Crew members who left: {n}."
+  },
+  "OK": {
+    "description": "Button that closes the window",
+    "message": "Go on"
+  },
+  "LOG_LOST": {
+    "description": "Log Book. {ship} is the type and name of the ship, {by} who or what destroyed it",
+    "message": "Lost the ship: {ship}, by {by}. The escape pod saved everybody"
+  },
+  "LOG_LOST_ALONE": {
+    "description": "Log Book, when nothing can be named as the cause",
+    "message": "Lost the ship: {ship}. The escape pod saved everybody"
+  },
+  "LOG_RESCUED": {
+    "description": "Log Book. {rescuer} is a ship, {station} a station, {ship} a type of ship",
+    "message": "Picked up by {rescuer} and brought to {station}. The new ship: {ship}"
+  },
+  "LOG_CREW": {
+    "description": "Who picked up the pod, when no ship was seen",
+    "message": "a rescue crew"
+  }
+}

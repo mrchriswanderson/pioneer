@@ -12,7 +12,7 @@ metadata:
 **What this is.** Every change we carry in one of upstream's files. Check each upstream merge against it, because a merge
 can undo a change without any error.
 
-**The next number is cs29.** cs13 was not used here. Numbers are never used twice.
+**The next number is cs43.** cs13 was not used here. cs31 is on a branch of its own. Numbers are never used twice.
 
 | # | Change set | Status | Document | Work item |
 | --- | --- | --- | --- | --- |
@@ -25,6 +25,19 @@ can undo a change without any error.
 | cs07 | Missions with a story, and the agent that writes them | `LIVE-VERIFIED` | [cs07-story-missions.md](cs07-story-missions.md) | B-069 |
 | cs08 | Scanning ships, pilots with different skill, the chance of winning | `COMMITTED` | [cs08-scan-and-pilots.md](cs08-scan-and-pilots.md) | B-072, B-075, B-076 |
 | cs28 | The ship computer, first piece: a program flies a practice fight | `COMMITTED` | [cs28-ship-computer.md](cs28-ship-computer.md) | B-120 |
+| cs42 | A button on the bar at the top that opens the map with the ship in the middle | `LIVE-VERIFIED` | [cs42-find-my-ship-in-flight.md](cs42-find-my-ship-in-flight.md) | B-171 |
+| cs41 | Star colors of our own | `LIVE-VERIFIED` | [cs41-star-colors.md](cs41-star-colors.md) | B-179 |
+| cs29 | The escape pod: losing the ship no longer ends the game | `LIVE-VERIFIED` | [cs29-escape-pod.md](cs29-escape-pod.md) | B-121 |
+| cs33 | A distress call for a ship without fuel | `LIVE-VERIFIED` | [cs33-distress-call.md](cs33-distress-call.md) | B-160 |
+| cs30 | Everybody has an age | `LIVE-VERIFIED` | [cs30-age.md](cs30-age.md) | B-130 |
+| cs40 | The AI sells, buys and swaps the parts of the ship | `LIVE-VERIFIED` | [cs40-ship-parts.md](cs40-ship-parts.md) | B-180 |
+| cs39 | A README and a bug page of our own | `COMMITTED` | [cs39-our-readme.md](cs39-our-readme.md) | B-054 |
+| cs38 | A button and a key that find the ship on the system map | `COMMITTED` | [cs38-find-my-ship.md](cs38-find-my-ship.md) | B-171 |
+| cs37 | The AI sees what the radar screen shows | `LIVE-VERIFIED` | [cs37-ai-sees-radar.md](cs37-ai-sees-radar.md) | B-167 |
+| cs36 | What the AI asks about, in five steps, up to full autonomy | `LIVE-VERIFIED` | [cs36-full-autonomy.md](cs36-full-autonomy.md) | B-165 |
+| cs35 | The text size of the AI copilot window | `LIVE-VERIFIED` | [cs35-copilot-text-size.md](cs35-copilot-text-size.md) | B-164 |
+| cs34 | The AI may take any mission, when the player allows it | `LIVE-VERIFIED` | [cs34-ai-takes-jobs.md](cs34-ai-takes-jobs.md) | B-163 |
+| cs32 | The AI copilot mines asteroids | `LIVE-VERIFIED` | [cs32-ai-mining.md](cs32-ai-mining.md) | B-156 |
 | cs27 | Autosave is on from the start, and saves every 5 minutes in flight | `LIVE-VERIFIED` | [cs27-autosave.md](cs27-autosave.md) | B-118, B-119 |
 | cs26 | Pirates and allies, tuned for pilots who dodge | `COMMITTED` | [cs26-fight-tuning-2.md](cs26-fight-tuning-2.md) | B-114 |
 | cs25 | Pilots that really dodge | `COMMITTED` | [cs25-fight-dodging.md](cs25-fight-dodging.md) | B-117 |
@@ -69,6 +82,8 @@ What an upstream merge could break, per change set.
 - **cs05:** upstream may change how `src/Pi.cpp` starts the renderer. `HiddenWindow` must keep working, or a test shows a window.
 - **cs16:** upstream may change how `src/ship/Propulsion.cpp` turns a ship, the fight in `AICmdKill`, or `angular_thrust` in the ship files. Then measure the times again.
 - **cs23:** upstream may change `src/Missile.cpp`, `AICmdKamikaze`, the fuel in `Propulsion`, the missile files, or the thrusters of a ship model. Then measure the times again, and fire missiles.
+- **cs41:** upstream may change `GenerateStarColor` in `src/galaxy/SystemBody.cpp`. Keep ours: the old function has no clear license.
+- **cs39:** upstream's `README.md` conflicts with ours. Keep ours, and look for a new license or rule in theirs. Leave upstream's `bug_report.md` out.
 - **cs07:** upstream may change `Mission`, `MissionUtils`, `Character` or the calls of a station's board. Then accept and finish one errand after a merge.
 
 - **cs08:** upstream may give pilots a skill of its own ("should come from AI stats" in `src/ShipAICmd.cpp`). Then set theirs in place of ours. It may also
@@ -81,7 +96,21 @@ What an upstream merge could break, per change set.
   `ShipBuilder.lua`: then no pirate has a band, and all are strangers, without an error.
 - **cs28:** upstream may take a newer Lua, or change `CMakeLists.txt` and the start in `src/Pi.cpp`. The tests in `src/test/TestProgramRoom.cpp` must pass: they also list every
   word that a program can reach.
+- **cs29:** upstream may change how a ship dies: `Ship::OnDamage`, `Ship::DoDamage` and `SetShipType`. Our call must stand before `onShipDestroyed` at both places. A new mission script from
+  upstream needs a listener for `onPlayerShipLost` when it puts something on board.
+- **cs30:** upstream may change `New`, `Clone`, `Unserialize` or the start of a game in `data/libs/Character.lua`. Then somebody could have no age, and the crew list shows "nil". Upstream may also
+  give characters an age itself. Then drop ours, and take over the birth dates in saved games.
 - **cs27:** upstream may give `EnableAutosave` a default, or save on time itself. Then drop ours. It may also rename the `_autosave` files: see `newest` in `data/modules/LogBook/Saves.lua`.
+- **cs32:** upstream may add an autopilot command of its own at the end of `CmdName` in `src/ShipAICmd.h`. The number is in saved games, so ours must then move behind it. It may also change
+  `Projectile::StaticUpdate`, `AICmdKamikaze`, which catches the pieces, or the groups of `GunManager`. Then run the test `mining`.
+- **cs37:** upstream may change how far the radar or the labels in space reach. `verify-fork.sh` then fails: take the new numbers into `Sensors.lua`.
+- **cs42:** upstream may add a button to the bar in `fx-window.lua`. Then the count in `numButtons` must be right again, or the last button is cut off. Then run the test `find-my-ship`.
+- **cs38:** upstream may change how `SystemView::Update` sets the system, or split the atlas from `SystemMapViewport` (a FIXME there says so). It may also take the key H on the map, or add such a
+  button itself: then drop ours. Then run the test `find-my-ship`.
+- **cs40:** nothing of upstream is touched, but `Parts.lua` repeats the rules of the shop. Compare it with `equipment-outfitter.lua` and `ship-equipment.lua` after a merge.
+- **cs36:** upstream may change `placeAdvert` in `data/modules/Scoop/Scoop.lua`. Then the AI pays for a tip without a question again, without an error.
+- **cs35:** it changes none of upstream's files. It needs `ui.withFont` with any size, and `Engine.SettingsGetInt`, `SettingsSetInt` and `SaveSettings`.
+- **cs34:** nothing. It touches no file of upstream.
 - **cs26:** nothing. It touches no file of upstream.
 - **cs25:** upstream may repair `AICmdKill` itself, or change `BeginAISequentialThrusters`. Then compare both with the same fights, and keep the better one.
 - **cs22:** upstream may let scripts set a ship's shields. Then use that and drop `SetPercentShields`. After any change of fights, run `measure-fights.sh`.
@@ -101,6 +130,16 @@ What an upstream merge could break, per change set.
 | When | What |
 | --- | --- |
 | 2026-12-29 | cs28. |
+| 2026-12-29 | cs42. |
+| 2026-12-29 | cs29. |
+| 2026-12-29 | cs30. |
+| 2026-12-29 | cs37. |
+| 2026-12-29 | cs38. |
+| 2026-12-29 | cs40. |
+| 2026-12-29 | cs36. |
+| 2026-12-29 | cs35. |
+| 2026-12-29 | cs34. |
+| 2026-12-29 | cs32. |
 | 2026-12-29 | cs27. |
 | 2026-12-28 | cs26. |
 | 2026-12-28 | cs25. |

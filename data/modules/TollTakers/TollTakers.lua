@@ -169,6 +169,12 @@ Event.Register('onPlayerDocked', function()
 	for ship in pairs(S.hunting) do if ship:exists() then M.leave(ship) end end
 	S.hunting = {}
 end)
+-- cs29: there is nothing left to take
+Event.Register('onPlayerShipLost', function()
+	if S.toll then gone() end
+	for ship in pairs(S.hunting) do if ship:exists() then M.leave(ship) end end
+	S.hunting = {}
+end)
 Event.Register('onShipDestroyed', function(ship)
 	S.paid[ship], S.hunting[ship] = nil, nil
 	if S.toll and S.toll.ship == ship then S.toll = nil end

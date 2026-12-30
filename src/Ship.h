@@ -205,6 +205,7 @@ public:
 
 	void AIKamikaze(Body *target); // Note: defined in Ship-AI.cpp
 	void AIKill(Ship *target);	   // Note: defined in Ship-AI.cpp
+	void AIShootGround(Planet *target); // FORK: cs32 -- CustomCodeDoc/change-sets/cs32-ai-mining.md
 	//void AIJourney(SystemBodyPath &dest);
 	void AIDock(SpaceStation *target);		// Note: defined in Ship-AI.cpp
 	void AIFlyTo(Body *target);				// Note: defined in Ship-AI.cpp
@@ -302,6 +303,7 @@ protected:
 private:
 	friend struct ReentryGlowSetupVisitor;
 	float GetECMRechargeTime();
+	bool SavedByEscapePod(Body *attacker); // FORK: cs29
 	void DoThrusterSounds() const;
 	void Init();
 	void TestLanded();

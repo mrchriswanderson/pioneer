@@ -24,7 +24,7 @@ local spawnShips = function ()
 		return
 	end
 
-	local shipdefs = utils.build_array(utils.filter(function (k,def) return def.tag == 'STATIC_SHIP' end, pairs(ShipDef)))
+	local shipdefs = utils.build_array(utils.filter(function (k,def) return def.tag == 'STATIC_SHIP' and def.id ~= 'escape_pod' end, pairs(ShipDef)))
 	if #shipdefs == 0 then return end
 
 	-- one ship per three billion, min 1, max 2*num of stations

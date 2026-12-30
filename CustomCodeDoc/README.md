@@ -34,14 +34,21 @@ the `CustomCode*` folders, `wiki/` and `business-brain/`. **What this is not:** 
 | Know what an AI needs access to in the game, area by area | [ai-agent-options.md](ai-agent-options.md) |
 | Compare our copilot with KSP AI Bridge, its model | [ksp-ai-bridge-features.md](ksp-ai-bridge-features.md) |
 | Read the design for r4: the ship computer, its sensors and programs in Lua. A draft, partly decided | [2026-12-29-ship-computer-and-sensors.md](2026-12-29-ship-computer-and-sensors.md) |
+| Read the catalog of sensors and upgrade modules for r4, the ping scanner, cloaking, and what the radar screen shows. A draft, partly decided | [2026-12-29-sensor-parts.md](2026-12-29-sensor-parts.md) |
 | Read the physics of sensors, the list of sensors and relic matter. A draft, not decided | [2026-12-26-sensors-and-ship-computer.md](2026-12-26-sensors-and-ship-computer.md) |
 | Read the older design of the ship computer. Replaced | [2026-12-26-ship-computer-design.md](2026-12-26-ship-computer-design.md) |
 | Read the design for pirates, alliances and faking a scan. The releases are decided, the details are a draft | [2026-12-26-pirates-alliances-and-deception.md](2026-12-26-pirates-alliances-and-deception.md) |
+| Read the draft of the technology tree: what exists, what can come, how it spreads, ten mixed ideas, and a proposal for research. Partly decided | [2026-12-29-technology-tree.md](2026-12-29-technology-tree.md) |
+| Read the draft for four tracks (science, military, trade, faith) that build up the universe, and for NPC captains with careers. Not decided | [2026-12-29-tracks-and-captains.md](2026-12-29-tracks-and-captains.md) |
+| Read the draft of the relics' back story: two stories, how they play and end, and four ways to send a message between stars. Partly decided | [2026-12-29-relic-stories.md](2026-12-29-relic-stories.md) |
+| Read the draft of a map that you discover: what is hidden, how planets are found, maps to trade, who names things, finds that help you travel. Partly decided | [2026-12-29-map-discovery.md](2026-12-29-map-discovery.md) |
 | Switch on head tracking, or read what a later release could add | [head-tracking.md](head-tracking.md) |
 | Know how the game makes missions and stories today | [how-missions-work.md](how-missions-work.md) |
 | Read the plan for an AI that makes missions and stories | [2026-12-26-mission-and-story-agent.md](2026-12-26-mission-and-story-agent.md) |
 | Compile the game on a Mac | [mac-build.md](mac-build.md) |
 | Run the tests, or add one | [testing.md](testing.md) |
+| Know what Pioneer's other repositories are, whether we use them, and their licenses | [other-repositories.md](other-repositories.md) |
+| Read the draft plan for a name and a look of our own. Not decided | [2026-12-29-own-identity.md](2026-12-29-own-identity.md) |
 | Take a new upstream version, or see what upstream did | [upstream-merge-and-review.md](upstream-merge-and-review.md) |
 | Change one of upstream's files, or see what we changed | [change-sets/README.md](change-sets/README.md) |
 | See our history | [CHANGELOG.md](CHANGELOG.md) |
@@ -92,6 +99,13 @@ steps marked **(operator)** in [upstream-merge-and-review.md](upstream-merge-and
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | The draft plan for our own identity joins the index. |
+| 2026-12-29 | The page about Pioneer's other repositories joins the index. |
+| 2026-12-29 | The draft of the map that you discover joins the index. |
+| 2026-12-29 | The catalog of sensor parts joins the index. |
+| 2026-12-29 | The draft of the relic stories joins the index. |
+| 2026-12-29 | The draft for four tracks and NPC captains joins the index. |
+| 2026-12-29 | The draft of the technology tree joins the index. |
 | 2026-12-26 | Four documents join the index: the copilot plan, what an AI needs, KSP AI Bridge's features, and the sensor concept. |
 | 2026-12-26 | How we work: sec. 3. RULE 0 lets agents merge here (Chris). |
 | 2026-12-26 | The folder `business-brain/` for AI captains and their players (Chris). |

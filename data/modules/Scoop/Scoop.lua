@@ -480,6 +480,8 @@ local placeAdvert = function (station, ad)
 				title       = l["ADTITLE_" .. ad.id],
 				description = ad.desc,
 				icon        = "haul",
+				price       = -ad.reward, -- FORK: cs36 -- CustomCodeDoc/change-sets/cs36-full-autonomy.md
+				illegal     = ad.id == "ILLEGAL_GOODS" and "goods" or nil, -- FORK: cs36
 				onChat      = onChat,
 				onDelete    = onDelete,
 				isEnabled   = isEnabled
@@ -495,6 +497,7 @@ local placeAdvert = function (station, ad)
 				dist        = (p and p.path == ad.planet) and p:GetPhysicalRadius() * 3 or nil,
 				reward      = ad.reward,
 				location    = ad.location,
+				illegal     = ad.id == "ARMS_DEALER" and "arms" or nil, -- FORK: cs36
 				onChat      = onChat,
 				onDelete    = onDelete,
 				isEnabled   = isEnabled
@@ -870,6 +873,19 @@ end
 Event.Register("onCreateBB", onCreateBB)
 Event.Register("onUpdateBB", onUpdateBB)
 Event.Register("onPlayerDocked", onPlayerDocked)
+-- FORK: cs29 -- CustomCodeDoc/change-sets/cs29-escape-pod.md. The ship is lost and the player is in the escape pod: missions with cargo that was already scooped end
+Event.Register("onPlayerShipLost", function ()
+	for ref, mission in pairs(missions) do
+		for _, e in pairs(mission.debris) do
+			if e.body == nil then
+				mission.client_ship = nil
+				mission:Remove()
+				missions[ref] = nil
+				break
+			end
+		end
+	end
+end)
 Event.Register("onPlayerUndocked", onPlayerUndocked)
 Event.Register("onShipHit", onShipHit)
 Event.Register("onShipDestroyed", onShipDestroyed)

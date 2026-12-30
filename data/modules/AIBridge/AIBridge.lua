@@ -12,7 +12,6 @@ local Character = require 'Character'
 local Commodities = require 'Commodities'
 local Economy = require 'Economy'
 local Engine = require 'Engine'
-local Equipment = require 'Equipment'
 local Event = require 'Event'
 local Format = require 'Format'
 local Game = require 'Game'
@@ -25,6 +24,9 @@ local ui = require 'pigui'
 local Practice = require 'modules.AIBridge.Practice'
 local Scan = require 'modules.AIBridge.Scan'
 local Memory = require 'modules.AIBridge.Memory' -- cs19
+local Mining = require 'modules.AIBridge.Mining' -- cs32
+local Parts = require 'modules.AIBridge.Parts' -- cs40
+local Sensors = require 'modules.AIBridge.Sensors' -- cs37
 local LogBook = require 'modules.LogBook.LogBook' -- cs19
 local Stars = require 'modules.AIBridge.Stars' -- cs10
 local Serializer = require 'Serializer'
@@ -36,6 +38,8 @@ local Alliances = require 'modules.Alliances.Alliances' -- cs18
 local Masks = require 'modules.Masks.Masks' -- cs14
 local PirateTypes = require 'modules.PirateTypes.PirateTypes' -- cs12
 local ShipComputer = require 'modules.ShipComputer.ShipComputer' -- cs28
+local EscapePod = require 'modules.EscapePod.EscapePod' -- cs29
+local DistressCall = require 'modules.DistressCall.DistressCall' -- cs33
 
 local QUIET_S = 20       -- after this long without a call the AI counts as idle
 local CLIENT_S = 120    -- after this long without a call another AI may take over
@@ -160,7 +164,7 @@ end
 
 local function programInfo(p)
 	if not p then return nil end
-	return { action = p.action, orbit = p.orbit, target = p.targetInfo, state = p.state, reason = p.reason,
+	return { action = p.action, orbit = p.orbit, target = p.targetInfo, state = p.state, reason = p.reason, mined = p.mined, now = p.step, -- cs32
 		measured = p.measured or p.target and p.target:exists() and { distance_km = km(Game.player:DistanceTo(p.target)), relative_speed_m_s = round(Game.player:GetVelocityRelTo(p.target):length()) } or nil }
 end
 
@@ -187,10 +191,11 @@ end
 
 -- ---------------------------------------------------------------------------------------------------------------------
 -- What the ship's sensors know. Combat uses only this, not all that the game knows: other sensors can then change it.
+-- cs37: these two are how far a scan, a fight and the warnings reach. What the AI sees on the radar is in Sensors.lua, and reaches much farther
 
 local RADAR_RANGE, EYE_RANGE = 1e5, 1e4  -- metres. Without a radar only what can be seen
 
-local function hasRadar() return (Game.player["radar_cap"] or 0) > 0 end
+local hasRadar = Sensors.hasRadar
 
 local function shipHandle(s)
 	if not S.handles[s] then S.shipCount = S.shipCount + 1; S.handles[s] = 'ship:' .. S.shipCount end
@@ -205,30 +210,43 @@ local function look(s)
 end
 Scan.look = function(s) return S and look(s) or nil end -- cs14: the target scanner on the screen reads the same report
 
+-- One ship, d metres away. Only a near one is looked at: a far one is a name, a type and a place, until it is scanned
+local function contact(s, d)
+	local P = Game.player
+	local away, near = P:GetPositionRelTo(s), d < (hasRadar() and RADAR_RANGE or EYE_RANGE)
+	local c = { handle = shipHandle(s), name = s.label, type = near and look(s).type.value or s.shipId, flight_state = s:GetFlightState(), distance_km = km(d),
+		closing_speed_m_s = round(-away:dot(P:GetVelocityRelTo(s)) / math.max(away:length(), 1)), has_hit_us = S.attackers[s] and true or nil }
+	if near and scannerLevel() > 0 then c.hull_percent, c.shields_percent = round(S.known[s].hull_percent.value), round(S.known[s].shields_percent.value) end
+	return c
+end
+
+-- The ships in reach of a scan, for a fight and for the warnings
 local function contacts()
 	local P, found = Game.player, {}
-	local range, scanner = hasRadar() and RADAR_RANGE or EYE_RANGE, scannerLevel() > 0
+	local range = hasRadar() and RADAR_RANGE or EYE_RANGE
 	for _, s in ipairs(Space.GetBodies('Ship')) do
 		local d = s ~= P and P:DistanceTo(s)
-		if d and d < range then
-			local away = P:GetPositionRelTo(s)
-			local c = { handle = shipHandle(s), name = s.label, type = look(s).type.value, flight_state = s:GetFlightState(), distance_km = km(d),
-				closing_speed_m_s = round(-away:dot(P:GetVelocityRelTo(s)) / math.max(away:length(), 1)), has_hit_us = S.attackers[s] and true or nil }
-			if scanner then c.hull_percent, c.shields_percent = round(S.known[s].hull_percent.value), round(S.known[s].shields_percent.value) end
-			c.d = d; found[#found + 1] = c
-		end
+		if d and d < range then found[#found + 1] = { s = s, d = d } end
 	end
 	table.sort(found, function(x, y) return x.d < y.d end)
 	local out = array()
-	for i = 1, math.min(#found, 10) do found[i].d = nil; out[i] = found[i] end
+	for i = 1, math.min(#found, 10) do out[i] = contact(found[i].s, found[i].d) end
 	return out
+end
+
+-- cs37: what the player's screen shows, for the AI
+local function onRadar(a)
+	return Sensors.list(a, array, function(t)
+		if t.kind == 'ship' then return contact(t.body, t.d) end
+		return { kind = t.kind, name = t.name, distance_km = km(t.d) }
+	end)
 end
 
 local function findShip(handle)
 	for s, h in pairs(S.handles) do
 		if h == handle and s:exists() then return s end
 	end
-	error("there is no ship '" .. tostring(handle) .. "' any more. Look at ships_near in pioneer_status with all: true. Nothing was done.", 0)
+	error("there is no ship '" .. tostring(handle) .. "' any more. Look with pioneer_radar. Nothing was done.", 0)
 end
 
 -- Weapons and ECM are a crime where a station enforces the law
@@ -252,7 +270,7 @@ local function nearby(a)
 		local kind = kindOf(b)
 		if (not want or b.label:lower():find(want, 1, true)) and (not a.kind or kind == a.kind) then
 			local parent = b:GetSystemBody() and b:GetSystemBody().parent
-			found[#found + 1] = { handle = handleOf(b), name = b.label, kind = kind, d = P:DistanceTo(b), at = parent and parent.name or nil }
+			found[#found + 1] = { handle = handleOf(b), name = b.label, kind = kind, asteroid = Mining.isAsteroid(b) or nil, d = P:DistanceTo(b), at = parent and parent.name or nil }
 		end
 	end
 	table.sort(found, function(x, y) return x.d < y.d end)
@@ -271,10 +289,28 @@ local SPEND_STEPS = { 0, 250, 1000, 5000, 20000 }
 local purse = { limit = 0, spent = 0, total = 0, bought = {} }
 local STOPS_IN_ALL = 10  -- the limit in all is that of ten stops
 local OPEN_MISSIONS = 5  -- with so many open missions, the player is asked about the next one (B-086)
+-- cs34, cs36: what the AI asks about. Only the player sets it, with the box in the window, never the AI. Each step asks less than the one before.
+-- Money, attacks and all else are asked in every step but the last. Money that a client wants first counts against the spending limit.
+local JOBS = {
+	{ id = 'all', label = 'All: all jobs', alone = 'none: the player decides about every mission' },
+	{ id = 'risky', label = 'Risky and illegal jobs', alone = 'safe and lawful ones, up to ' .. OPEN_MISSIONS .. ' open at a time' }, -- at the start
+	{ id = 'illegal', label = 'Only illegal jobs', alone = 'lawful ones, also risky ones, and any number' },
+	{ id = 'none', label = 'No jobs, but money and attacks', alone = 'any mission, also dangerous or illegal ones, and any number' },
+	{ id = 'full', label = 'Nothing: full autonomy', alone = 'any mission, also dangerous or illegal ones, and any number' },
+}
+local jobs = { asks = 'risky' }
+
+local function jobStep()
+	for i, step in ipairs(JOBS) do if step.id == jobs.asks then return i, step end end
+end
+
+-- Every question of the AI goes through 'concern' or 'ask', and both look here first. Without the permission to fly nothing changes
+local function fullAutonomy() return S.allowed and jobs.asks == 'full' end
 
 local function resetPurse(limit) purse.limit, purse.spent, purse.total = limit, 0, 0 end
 
 local function spending()
+	if jobs.asks == 'full' then return { no_limit = 'full autonomy: the player does not want to be asked. It is still their money' } end -- cs36
 	local all = purse.limit * STOPS_IN_ALL
 	return { limit_for_one_stop = purse.limit, left = round(math.max(0, math.min(purse.limit - purse.spent, all - purse.total))),
 		spent_since_the_player_set_the_limit = round(purse.total), limit_in_all = all }
@@ -290,6 +326,22 @@ local function demand()
 	if not d then return nil end
 	return { ship = shipHandle(d.ship), name = d.ship.label, wants_t = d.tons, goods = d.id, seconds_left = d.seconds_left, distance_km = km(Game.player:DistanceTo(d.ship)),
 		choices = "pioneer_fight 'drop_cargo' pays it, and the ship then leaves for good. 'escape', 'jump_away' or 'attack' mean no" }
+end
+
+-- cs33: a call for help, when the ship has no fuel. The player says yes to the call, because pirates may hear it, and to the price
+local function distress()
+	local d = DistressCall.status()
+	if d and d.answers then d.answers = array(d.answers) end
+	return d
+end
+
+-- cs30: who is on board. 'age' is that of the body, in years, without time in hibernation
+local function people()
+	local out = array()
+	for c in Game.player:EachCrewMember() do
+		out[#out + 1] = { name = c.name, title = c.title, is_the_player = c.player or nil, age = c:GetAge(), born = c:GetBirthday() }
+	end
+	return out
 end
 
 local function status(a)
@@ -320,13 +372,19 @@ local function status(a)
 		program = programInfo(S.program),
 		standing_order = S.orders,
 		pirate_demands = demand(),
+		distress = distress(),
 		standing_here = not Practice.active and Standing.here() or nil,
 		may_spend_alone = spending(),
+		full_autonomy = jobs.asks == 'full' and 'on: the game asks the player about nothing, so decide by yourself' or nil, -- cs36
+		may_take_missions_alone = select(2, jobStep()).alone, -- cs34
 		practice = Practice.status(),
 		waiting_for_players_yes = S.offer and S.offer.text or nil,
 		last_program = programInfo(S.last),
 	}
-	if a.all then out.places, out.ships_near, out.cargo = nearby({ limit = 10 }).places, contacts(), cargo()
+	if a.all then out.places, out.cargo = nearby({ limit = 10 }).places, cargo()
+		local seen = onRadar({ kind = 'ship' }) -- cs37
+		out.ships_near, out.on_the_screen = seen.seen, seen.on_the_screen
+		out.on_board = people() -- cs30
 		out.standing = array(Standing.all())
 	elseif P:GetAlertState() or S.program and S.program.action == 'attack' then out.ships_near = contacts() end
 	return out
@@ -464,7 +522,7 @@ end
 local function adInfo(station, ref, ad)
 	local open = type(ad.isEnabled) ~= 'function' or ad.isEnabled(ref)
 	return {
-		ad = 'ad:' .. ref, title = clean(ad.title), text = clean(ad.description), reward = ad.reward and round(ad.reward) or nil,
+		ad = 'ad:' .. ref, title = clean(ad.title), text = clean(ad.description), reward = ad.reward and round(ad.reward) or nil, client_wants_first = ad.price and round(ad.price) or nil,
 		due = dueInfo(ad.due), place = placeInfo(ad.location), open_to_player = open and true or false, danger = ad.danger,
 	}
 end
@@ -623,25 +681,6 @@ local function driveService(station)
 	error('no mechanic at this station offers a service now. Nothing was done.', 0)
 end
 
--- What the shop has, made to fit this ship as the game's own shop does it (equipment-outfitter.lua, ship-equipment.lua)
-local function shopItem(station, proto)
-	if not proto.purchasable or not station:GetEquipmentStock(proto) then return nil end
-	local set = Game.player:GetComponent('EquipSet')
-	local equip = proto
-	if proto.SpecializeForShip then equip = proto:Instance(); equip:SpecializeForShip(set.config) end
-	local slot = equip.slot and set:GetFreeSlotForEquip(equip) or nil
-	if slot and slot.count then
-		if equip:isProto() then equip = equip:Instance() end
-		equip:SetCount(slot.count)
-		if not set:CanInstallInSlot(slot, equip) then slot = nil end
-	end
-	local why
-	if equip.slot then
-		if not slot then why = set:HasCompatibleSlotForEquipment(equip) and 'its places are taken, or there is no room' or 'this ship has no place for it' end
-	elseif not set:CanInstallLoose(equip) then why = 'no room' end
-	return { equip = equip, slot = slot, price = rawget(equip, 'price') or station:GetEquipmentPrice(proto), stock = station:GetEquipmentStock(proto), why = why }
-end
-
 -- Each returns what it costs (less than 0: the player gets money), a text for the player, and the deed itself. It is asked
 -- again after the Yes, so an old offer can never use an old price.
 local deals = {
@@ -686,31 +725,6 @@ local deals = {
 		return { cost = service.price, text = 'Service the hyperdrive', run = service.run }
 	end,
 
-	buy_equipment = function(station, a)
-		local want, found, exact = a.name:lower(), {}, nil
-		for _, proto in pairs(Equipment.new) do
-			local label = proto:GetName():lower()
-			local item = label:find(want, 1, true) and shopItem(station, proto)
-			if item then
-				found[#found + 1] = item
-				if label == want and (not exact or exact.why) then exact = item end
-			end
-		end
-		local item = exact or #found == 1 and found[1]
-		if not item then
-			error((#found == 0 and "this shop has no equipment named '" or "more than one has the name '") .. a.name .. "'. Use a full name from pioneer_station. Nothing was done.", 0)
-		end
-		if item.why then error(item.equip:GetName() .. ' cannot be installed: ' .. item.why .. '. Nothing was done.', 0) end
-		if item.stock < 1 then error('it is sold out here. Nothing was done.', 0) end
-		return { cost = item.price, text = 'Buy and install: ' .. item.equip:GetName(), run = function()
-			local equip = item.equip
-			if equip:isProto() then equip = equip:Instance() end
-			if not Game.player:GetComponent('EquipSet'):Install(equip, item.slot) then error('it could not be installed', 0) end
-			PlayerState.AddMoney(-item.price)
-			station:AddEquipmentStock(equip:GetPrototype(), -1)
-		end }
-	end,
-
 	buy = function(station, a)
 		local item, hold = findGoods(a.name), Game.player:GetComponent('CargoManager')
 		local price = station:GetCommodityPrice(item)
@@ -750,7 +764,7 @@ local deals = {
 		local where = placeInfo(ad.location)
 		where = where and (' - ' .. (where.name and where.name .. ', ' or '') .. (where.system or '')) or ''
 		-- a client who wants money first has a reward below 0
-		local first = math.max(0, -(ad.reward or 0))
+		local first = ad.price or math.max(0, -(ad.reward or 0))
 		return { cost = first, text = string.format("Accept the mission '%s'%s, reward %s%s", clean(ad.title), where, money(math.max(0, ad.reward or 0)),
 			(ad.due and ', due ' .. Format.Date(ad.due) or '') .. (ad.danger and '. DANGER: ' .. ad.danger .. ', a pirate may wait on the way' or '')), run = function()
 			if Game.paused then error('the game is paused, and clients do not answer then', 0) end
@@ -762,6 +776,8 @@ local deals = {
 		end }
 	end,
 }
+
+for name, deal in pairs(Parts.deals) do deals[name] = deal end -- cs40
 
 -- One question for everything the ship needs. What is left out for want of money is said in the question.
 local CARE = { 'refuel', 'pay_fine', 'repair', 'refuel_hyperdrive', 'service_hyperdrive' }
@@ -793,23 +809,6 @@ deals.take_care = function(station)
 		end
 		return #failed > 0 and 'NOT done: ' .. table.concat(failed, '; ') or nil
 	end }
-end
-
-local function shop(a)
-	local station, out, want = dockedStation(), array(), a.name and a.name:lower()
-	for _, proto in pairs(Equipment.new) do
-		local item = (not want or proto:GetName():lower():find(want, 1, true)) and shopItem(station, proto)
-		if item and (item.why == nil or want) then
-			out[#out + 1] = {
-				name = item.equip:GetName(), price = round(item.price), stock = item.stock, mass_t = item.equip.mass,
-				cannot_be_installed = item.why, about = want and clean(item.equip:GetDescription()) or nil,
-			}
-		end
-	end
-	table.sort(out, function(x, y) return x.price < y.price end)
-	return { station = station.label, equipment = out, money = round(PlayerState.GetMoney()), no_radar = not hasRadar() or nil,
-		note = (want and '' or 'only what fits in this ship now. Search with a name for the rest, and for what a thing does. ')
-			.. (hasRadar() and '' or 'The ship has no radar, so it gives no warning of ships that come near: suggest one. ') .. 'pioneer_deal buys it, or the game asks the player first' }
 end
 
 -- How long the autopilot needs, about: full thrust to the middle, then braking. It keeps a part of the fuel back, so a ship
@@ -896,28 +895,42 @@ local function check(a)
 end
 
 -- What the AI does by itself, and what it asks the player
-local HARM = { assassination = 'it is about killing somebody', combat = 'it is about fighting' }
+local ILLEGAL = { goods = 'it is about illegal goods', arms = 'it is about weapons for a dealer' }
+
+-- Why a mission is illegal, or nil
+local function illegalJob(ad)
+	if ad.icon == 'assassination' then return 'it is about killing somebody' end
+	if ad.band then return 'it is for pirates' end
+	return ILLEGAL[ad.illegal]
+end
+
+-- Why a mission is risky, or nil
+local function riskyJob(ad)
+	if ad.icon == 'combat' then return 'it is about fighting' end
+	if ad.danger then return 'a pirate may wait on the way, danger ' .. ad.danger end
+	if ad.location and ad.location.IsSameSystem and not ad.location:IsSameSystem(Game.system.path) then
+		local ok, route = pcall(Stars.route, ad.location:SystemOnly())
+		if not ok or not route then return 'it is in another star system, and the ship has no safe route there' end
+	end
+	local open = 0
+	for _ in pairs(Character.persistent.player.missions) do open = open + 1 end
+	if open >= OPEN_MISSIONS then return 'there are ' .. open .. ' open missions already' end
+end
 
 -- Why the player has to be asked, or nil
 local function concern(station, a, deal)
 	if not S.allowed then return 'the player has the controls' end
+	if fullAutonomy() then return nil end -- cs36
 	if a.action == 'accept_mission' then
 		local _, ad = openAdvert(station, a.ad)
-		if HARM[ad.icon] then return HARM[ad.icon] end
-		if ad.danger then return 'a pirate may wait on the way, danger ' .. ad.danger end
-		if ad.band then return 'it is for pirates' end
-		if ad.location and ad.location.IsSameSystem and not ad.location:IsSameSystem(Game.system.path) then
-			local ok, route = pcall(Stars.route, ad.location:SystemOnly())
-			if not ok or not route then return 'it is in another star system, and the ship has no safe route there' end
-		end
-		local open = 0
-		for _ in pairs(Character.persistent.player.missions) do open = open + 1 end
-		if open >= OPEN_MISSIONS then return 'there are ' .. open .. ' open missions already' end
+		local why = jobs.asks ~= 'none' and (illegalJob(ad) or jobs.asks ~= 'illegal' and riskyJob(ad)) or jobs.asks == 'all' and 'the player decides about every mission'
+		if why then return why end
 	elseif a.action == 'buy' or a.action == 'sell' then
 		if not Game.system:IsCommodityLegal(findGoods(a.name).name) then return 'these goods are illegal here' end
 		if purse.limit == 0 then return 'the player decides about trade' end
 		if a.action == 'sell' and (purse.bought[findGoods(a.name).name] or 0) < a.amount then return "it is the player's cargo" end
 	end
+	if a.action == 'sell_equipment' or a.action == 'swap_equipment' then return "it is a part of the player's ship" end -- cs40
 	if deal.cost > 0.005 and purse.spent + deal.cost > purse.limit then
 		return purse.limit == 0 and 'the player decides about money' or 'it is more than the ' .. money(purse.limit) .. ' for one stop'
 	end
@@ -925,6 +938,8 @@ local function concern(station, a, deal)
 		return 'you have spent ' .. money(purse.total) .. ' since the player set the limit. They can start a new count in the window'
 	end
 end
+
+local BIG_DEAL = 1000  -- from this price on, the Log Book keeps what the AI did in full autonomy (cs36)
 
 local function propose(a)
 	local station = dockedStation()
@@ -939,7 +954,8 @@ local function propose(a)
 	if a.action == 'buy' or a.action == 'sell' then
 		if not a.name or not a.amount or a.amount < 1 or a.amount ~= math.floor(a.amount) then error("'name' and a whole 'amount' of tons are needed. Nothing was done.", 0) end
 	end
-	if a.action == 'buy_equipment' and not a.name then error("'name' is needed. Nothing was done.", 0) end
+	if (a.action == 'buy_equipment' or a.action == 'swap_equipment') and not a.name then error("'name' is needed. Nothing was done.", 0) end
+	if (a.action == 'sell_equipment' or a.action == 'swap_equipment') and not a.part then error("'part' is needed: a handle from pioneer_station 'installed'. Nothing was done.", 0) end -- cs40
 	if a.action == 'accept_mission' and not a.ad then error("'ad' is needed. Nothing was done.", 0) end
 	local deal = make(station, a)
 	if deal.cost > PlayerState.GetMoney() then
@@ -948,6 +964,8 @@ local function propose(a)
 	local text = deal.text
 	if deal.cost > 0 then text = text .. '. Costs ' .. money(deal.cost) elseif deal.cost < 0 then text = text .. '. You get ' .. money(-deal.cost) end
 	local why = concern(station, a, deal)
+	-- cs40: nobody is asked, so the AI has to hear it before the deed
+	if not why and deal.loses and not a.sure then error(deal.loses .. '. If you still want it, repeat the order with sure: true, and tell the player why. Nothing was done.', 0) end
 	if why then
 		S.offer = { args = a, station = station, cost = deal.cost, text = text, shown = Engine.nowTime }
 		chatLine('note', 'The AI asks: ' .. text)
@@ -956,16 +974,17 @@ local function propose(a)
 	local before = PlayerState.GetMoney()
 	local ok, said = pcall(deal.run)
 	local paid = before - PlayerState.GetMoney()
-	purse.spent, purse.total = purse.spent + math.max(0, paid), purse.total + math.max(0, paid)
+	if not fullAutonomy() then purse.spent, purse.total = purse.spent + math.max(0, paid), purse.total + math.max(0, paid) end
 	if ok and (a.action == 'buy' or a.action == 'sell') then
 		local id = findGoods(a.name).name
-		purse.bought[id] = (purse.bought[id] or 0) + (a.action == 'buy' and a.amount or -a.amount)
+		purse.bought[id] = math.max(0, (purse.bought[id] or 0) + (a.action == 'buy' and a.amount or -a.amount))
 	end
 	if not ok then
 		chatLine('note', 'It could not be done: ' .. text)
 		error('it could not be done: ' .. tostring(said), 0)
 	end
 	chatLine('note', 'The AI did: ' .. text)
+	if fullAutonomy() and math.abs(paid) >= BIG_DEAL then LogBook.event('The AI decided: ' .. text) end -- cs36
 	Memory.touch() -- cs19
 	return { done = text, paid = round(paid, 2), answer = a.action ~= 'accept_mission' and said or nil, client_says = a.action == 'accept_mission' and said or nil, spending = spending(), next = 'it is done, without a question. Tell the player in one sentence' }
 end
@@ -1022,6 +1041,7 @@ local function startAutopilot(p)
 	-- The control state comes first: setting it clears a running program.
 	P:SetFlightControlState('CONTROL_AUTOPILOT')
 	if p.action == 'dock' then P:AIDockWith(p.target)
+	elseif p.action == 'mine' then Mining.start(p) -- cs32
 	elseif p.action == 'orbit' then P[orbitCall[p.orbit]](P, p.target)
 	else P:AIFlyTo(p.target) end
 end
@@ -1157,7 +1177,7 @@ local function watch()
 
 	local new, distance
 	for _, s in ipairs(Space.GetBodiesNear(P, RADAR_RANGE, 'Ship')) do
-		if s ~= P and not S.met[s] and not S.attackers[s] and s:GetFlightState() == 'FLYING' then
+		if s ~= P and s ~= DistressCall.helper() and not S.met[s] and not S.attackers[s] and s:GetFlightState() == 'FLYING' then
 			local d = P:DistanceTo(s)
 			if d < RADAR_RANGE and (not distance or d < distance) then new, distance = s, d end
 		end
@@ -1203,18 +1223,27 @@ local function updateProgram()
 		if p.accel then Game.SetTimeAcceleration(p.accel) end
 		return
 	end
+	if p.action == 'mine' then -- cs32
+		local state, reason = Mining.update(p)
+		if state then
+			finish(state, reason)
+			return Mining.hover()
+		end
+	end
 	p.frames = p.frames + 1
 	if p.action == 'dock' and P:GetDockedWith() == p.target then return finish('reached', 'docked') end
 	if flight == 'DOCKING' then return end
 	if p.done and p.done ~= 'NONE' then return finish('failed', errors[p.done] or p.done) end
-	if p.done then
+	if p.done and p.action ~= 'mine' then
 		-- a docking bay takes the ship a moment after the autopilot lets go
 		p.doneAt = p.doneAt or Game.time
 		if p.action == 'dock' and Game.time - p.doneAt < 10 then return end
 		local ok, yes, no = checkGoal(p)
 		return finish(ok and 'reached' or 'ended', ok and yes or no)
 	end
-	if p.frames > 5 and not P:GetCurrentAICommand() and not Game.paused then
+	-- a command of the mining may have ended in this very frame, and its event comes in the next one
+	p.idle = not P:GetCurrentAICommand() and not Game.paused and (p.idle or 0) + 1 or 0
+	if p.frames > 5 and p.idle > (p.action == 'mine' and 10 or 0) then
 		finish('stopped', SWITCHED_OFF)
 	end
 end
@@ -1222,8 +1251,10 @@ end
 local function stopProgram(reason)
 	if not S.program then return false end
 	if S.program.state == 'charging' then Game.player:AbortHyperjump() end
+	local mining = S.program.action == 'mine'
 	finish('stopped', reason)
 	local flight = Game.player:GetFlightState()
+	if mining and flight == 'FLYING' then return Mining.hover() end -- cs32
 	if flight == 'FLYING' or flight == 'UNDOCKING' then
 		-- "set speed" holds the ship's speed, so near a planet it does not simply fall
 		Game.player:SetFlightControlState('CONTROL_FIXSPEED')
@@ -1384,8 +1415,14 @@ local function riskier(order)
 end
 
 local function ask(text, run, byPlayer)
+	if fullAutonomy() and not byPlayer then -- cs36
+		run()
+		chatLine('note', 'The AI decided: ' .. text)
+		LogBook.event('The AI decided: ' .. text)
+		return { done = text, program = programInfo(S.program), next = 'it is done, without a question. Tell the player in one sentence' }
+	end
 	if S.offer then error("the player has not answered yet: '" .. S.offer.text .. "'. Nothing was done.", 0) end
-	S.offer = { text = text, shown = Engine.nowTime, run = run }
+	S.offer = { text = text, shown = Engine.nowTime, run = run, byPlayer = byPlayer }
 	if not byPlayer then chatLine('note', 'The AI asks: ' .. text) end
 	return { asked_the_player = text, next = 'nothing is done yet. Use pioneer_wait for the answer' }
 end
@@ -1458,7 +1495,7 @@ local function fight(a)
 		end
 		local order = { if_attacked = a.if_attacked, run_below_hull = math.max(0, math.min(a.run_below_hull or 40, 95)) }
 		local words = 'If we are attacked: ' .. ({ attack = 'fight, and run below ' .. order.run_below_hull .. '% hull', escape = 'run', jump = 'jump to another star', report = 'do nothing, only tell the AI' })[a.if_attacked]
-		if riskier(order) then
+		if riskier(order) and not fullAutonomy() then -- in full autonomy it holds only as long as that does (cs36)
 			local out = ask(words, function() mayFly(); S.orders, S.agreed = order, order end)
 			out.standing_order_until_then = S.orders
 			return out
@@ -1475,6 +1512,10 @@ local function fight(a)
 	local limit = a.run_below_hull or 40
 	if limit < 0 or limit > 95 then error("'run_below_hull' is from 0 to 95. Nothing was done.", 0) end
 	local target = findShip(a.target)
+	-- cs37: a handle can now come from far away. As before, a fight is only with a ship that is, or once was, near enough to look at
+	if not S.known[target] and not S.attackers[target] and P:DistanceTo(target) >= (hasRadar() and RADAR_RANGE or EYE_RANGE) then
+		error('that ship is too far away for a fight. Nothing was done.', 0)
+	end
 	if #P:GetComponent('EquipSet'):GetInstalledOfType('weapon') == 0 then error('this ship has no laser. Escape, or dock. Nothing was done.', 0) end
 	if P:GetFlightState() ~= 'FLYING' then error('the ship is not in open space. Nothing was done.', 0) end
 	if P:GetHullPercent() < limit then error('the hull is already below that limit. Nothing was done.', 0) end
@@ -1510,6 +1551,26 @@ local function alliance(a)
 	return proposeDeal(band, a.deal)
 end
 
+-- cs33
+local function distressCall(a)
+	if a.action == 'look' then return distress() or { note = 'the ship has fuel, so no call is needed' } end
+	if a.action == 'call_off' then DistressCall.callOff(); return { called_off = true } end
+	if a.action == 'call' then
+		local d = distress()
+		if not d or not d.can_call then
+			error((not d and 'the ship has fuel' or d.hydrogen_in_the_hold_t and 'there is hydrogen in the hold: the player can pump it into the tank, on the cargo page of the ship information'
+				or 'the call is out already') .. '. Nothing was done.', 0)
+		end
+		return ask('Send a distress call. It is free, but pirates may hear it, danger ' .. DistressCall.risk(), DistressCall.call)
+	end
+	if a.action ~= 'accept' or not a.offer then error("'action' is look, call, accept with the number of an 'offer', or call_off. Nothing was done.", 0) end
+	local n, chosen = a.offer, DistressCall.offer(a.offer)
+	return ask(DistressCall.describe(n), function()
+		if DistressCall.offer(n) ~= chosen then error('that answer is from an older call', 0) end
+		DistressCall.accept(n)
+	end)
+end
+
 -- ---------------------------------------------------------------------------------------------------------------------
 -- Knowing the enemy: a scan, a guess of the pilot, the chance of winning, and a log of the fights in the saved game
 
@@ -1526,6 +1587,18 @@ local function notePilot(ship)
 	seen.entry.pilot, seen.entry.sure_percent = level, percent(sure)
 	local truth = S.known[ship] and Scan.truth(S.known[ship]) -- cs14
 	if truth then event(truth); chatLine('note', truth) end
+end
+
+local function endFight(lost) -- cs29: 'lost' when the player's ship was destroyed
+	local f, P = S.fight, Game.player
+	if not f then return end
+	S.fight = nil
+	for s in pairs(S.attackers) do notePilot(s) end
+	local entry = { date = Format.Date(f.at), seconds = round(Game.time - f.started), hull_lost_percent = math.max(0, round(f.hull - P:GetHullPercent())),
+		enemies = f.enemies, result = lost or f.destroyed == #f.enemies and 'won' or f.destroyed > 0 and 'got away, some destroyed' or 'got away' }
+	table.insert(fightLog, entry)
+	while #fightLog > LOG_KEPT do table.remove(fightLog, 1) end
+	LogBook.fight(f.enemies, f.destroyed, entry.hull_lost_percent, lost) -- cs19
 end
 
 -- Every second: how well does each attacker hit?
@@ -1545,16 +1618,7 @@ local function watchFight()
 			seen.now = nil
 		end
 	end
-	local f = S.fight
-	if f and (not near or P:GetDockedWith()) then
-		S.fight = nil
-		for s in pairs(S.attackers) do notePilot(s) end
-		local entry = { date = Format.Date(f.at), seconds = round(Game.time - f.started), hull_lost_percent = math.max(0, round(f.hull - P:GetHullPercent())),
-			enemies = f.enemies, result = f.destroyed == #f.enemies and 'won' or f.destroyed > 0 and 'got away, some destroyed' or 'got away' }
-		table.insert(fightLog, entry)
-		while #fightLog > LOG_KEPT do table.remove(fightLog, 1) end
-		LogBook.fight(f.enemies, f.destroyed, entry.hull_lost_percent) -- cs19
-	end
+	if S.fight and (not near or P:GetDockedWith()) then endFight() end
 end
 
 local function noteAttacker(by)
@@ -1590,12 +1654,12 @@ local function scan(a)
 			for _, c in ipairs(near) do targets[#targets + 1] = c.flight_state == 'FLYING' and findShip(c.handle) or nil end
 		end
 	end
-	if #targets == 0 then return { ships = array(), note = 'no ship is in reach of the sensors' } end
+	if #targets == 0 then return { ships = array(), note = 'no ship is near enough to scan. pioneer_radar shows those farther away' } end
 	local ships, reports, seen, range = array(), {}, {}, hasRadar() and RADAR_RANGE or EYE_RANGE
 	for i, s in ipairs(targets) do
 		-- out of reach, only what was found before counts
 		local known = P:DistanceTo(s) < range and look(s) or S.known[s]
-		if not known then error('that ship is out of reach of the sensors. Nothing was done.', 0) end
+		if not known then error(string.format('that ship is too far away to scan: %g km, and a scan reaches %g km. Nothing was done.', km(P:DistanceTo(s)), km(range)), 0) end
 		reports[i], seen[i] = known, S.shown[s] or {}
 		S.met[s] = true
 		local all, level, sure = Scan.pilot(seen[i])
@@ -1610,9 +1674,12 @@ local function scan(a)
 	return out
 end
 
-Serializer:Register('AIBridgeFightLog', function() return { fights = fightLog, spend_limit = purse.limit, spent = purse.spent, spent_total = purse.total, bought = purse.bought } end, function(data)
+Serializer:Register('AIBridgeFightLog', function() return { fights = fightLog, spend_limit = purse.limit, spent = purse.spent, spent_total = purse.total, bought = purse.bought, any_job = jobs.asks == 'none' or jobs.asks == 'full', asks_about = jobs.asks } end, function(data)
 	fightLog = data.fights or {}
 	purse.limit, purse.spent, purse.total, purse.bought = data.spend_limit or 0, data.spent or 0, data.spent_total or 0, data.bought or {}
+	-- cs34, cs36: a saved game from before has neither, and one from the first test app has only any_job
+	jobs.asks = data.asks_about or data.any_job and 'none' or 'risky'
+	if not jobStep() then jobs.asks = 'risky' end
 end)
 
 -- What is the same before every flight. Returns the ship's state, and the program that it ends
@@ -1747,15 +1814,23 @@ local commands = {
 
 	nearby = { args = { name = 'string', kind = 'string', limit = 'number' }, run = nearby },
 
-	station = { args = { show = 'string', ad = 'string', name = 'string' }, run = function(a)
+	radar = { args = { target = 'string', name = 'string', kind = 'string', flying = 'boolean', distance_km = 'number', limit = 'number', skip = 'number' }, run = function(a) -- cs37
+		local one = a.target and findShip(a.target)
+		local out = onRadar({ body = one, name = a.name, kind = a.kind, flying = a.flying, distance_km = a.distance_km, limit = a.limit, skip = a.skip })
+		if one and out.found == 0 then error(one.label .. ' is out of sight now. Nothing was done.', 0) end
+		return out
+	end },
+
+	station = { args = { show = 'string', ad = 'string', name = 'string', part = 'string' }, run = function(a)
 		if a.show == 'board' then return board(a) end
 		if a.show == 'prices' then return prices(a) end
 		if a.show == 'missions' then return missions() end
-		if a.show == 'equipment' then return shop(a) end
-		error("'show' must be board, prices, missions or equipment. Nothing was done.", 0)
+		if a.show == 'equipment' then return Parts.shop(dockedStation(), a, array, hasRadar()) end
+		if a.show == 'installed' then return Parts.installed(array) end -- cs40
+		error("'show' must be board, prices, missions, equipment or installed. Nothing was done.", 0)
 	end },
 
-	deal = { args = { action = 'string', ad = 'string', name = 'string', amount = 'number' }, run = propose },
+	deal = { args = { action = 'string', ad = 'string', name = 'string', amount = 'number', part = 'string', sure = 'boolean' }, run = propose },
 
 	check = { args = { target = 'string' }, run = check },
 
@@ -1776,11 +1851,13 @@ local commands = {
 
 	alliance = { args = { action = 'string', group = 'string', deal = 'string' }, run = alliance },
 
+	distress = { args = { action = 'string', offer = 'number' }, run = distressCall }, -- cs33
+
 	practice = { args = { scenario = 'string' }, run = function(a) return Practice.start(a.scenario) end },
 
 	fight = { args = { action = 'string', target = 'string', run_below_hull = 'number', if_attacked = 'string', mask = 'string' }, run = fight },
 
-	fly = { args = { action = 'string', target = 'string', orbit = 'string' }, run = function(a)
+	fly = { args = { action = 'string', target = 'string', orbit = 'string', tons = 'number' }, run = function(a)
 		local P = Game.player
 		if a.action == 'stop' then
 			if Game.InHyperspace() then error('the ship is in hyperspace. It cannot stop there. Nothing was done.', 0) end
@@ -1788,7 +1865,7 @@ local commands = {
 			return { stopped = stopped, note = stopped and 'the ship holds its speed' or 'no program of yours was running' }
 		end
 		mayFly()
-		if a.action ~= 'fly_to' and a.action ~= 'orbit' and a.action ~= 'dock' then error('unknown action. Nothing was done.', 0) end
+		if a.action ~= 'fly_to' and a.action ~= 'orbit' and a.action ~= 'dock' and a.action ~= 'mine' then error('unknown action. Nothing was done.', 0) end
 		if not a.target then error('a target is needed. Nothing was done.', 0) end
 		local b = findBody(a.target)
 		local info = brief(b)
@@ -1796,10 +1873,15 @@ local commands = {
 		if a.action == 'dock' and not station then error(info.name .. ' is not a station. Nothing was done.', 0) end
 		if a.action == 'orbit' and station then error(info.name .. ' is a station: dock there, or orbit its planet. Nothing was done.', 0) end
 		if a.action == 'dock' and P:GetDockedWith() == b then error('the ship is already docked there. Nothing was done.', 0) end
+		if a.action == 'mine' then -- cs32
+			if Practice.active then error('not in a practice game. Nothing was done.', 0) end
+			local why = Mining.why(b)
+			if why then error(why .. '. Nothing was done.', 0) end
+		end
 		local state, replaced = readyToGo()
 		local orbit = a.action == 'orbit' and (a.orbit or 'low') or nil
-		local label = ({ fly_to = 'Flight to ', dock = 'Docking at ', orbit = 'Orbit around ' })[a.action] .. info.name
-		local p = { action = a.action, orbit = orbit, target = b, targetInfo = info, label = label, state = 'leaving' }
+		local label = ({ fly_to = 'Flight to ', dock = 'Docking at ', orbit = 'Orbit around ', mine = 'Mining on ' })[a.action] .. info.name
+		local p = { action = a.action, orbit = orbit, target = b, targetInfo = info, label = label, state = 'leaving', tons = a.tons }
 		P:SetNavTarget(b)
 		-- The autopilot comes before the undocking. Without a running program the game takes the pilot for a human,
 		-- and leaves the ship inside the station for them to fly out.
@@ -1959,14 +2041,75 @@ local function takeControls()
 	chatLine('note', 'You have the controls')
 end
 
+-- cs35: the size of the text in this window, in percent. It is a setting of the player, in config.ini, and not part of a saved game
+local TEXT_STEPS = { 80, 90, 100, 115, 130, 150, 175, 200 }
+local TEXT_SETTING = 'AICopilotTextSize'
+local textStep           -- the place in TEXT_STEPS
+local resized            -- the window's new place and size, after a step
+
+local function findTextStep()
+	local kept = Engine.SettingsGetInt(TEXT_SETTING) -- 0 when the player never changed it
+	textStep = 3
+	for i, percent in ipairs(TEXT_STEPS) do if percent == kept then textStep = i end end
+end
+
+-- The whole window grows and shrinks with its text, so that nothing is cut off. It stays on the screen. The edges of the buttons do not
+-- shrink, so it does not get lower than at the start, or the line to write in would be cut off
+local function changeText(by)
+	local to = textStep + by
+	if not TEXT_STEPS[to] then return end
+	local factor = TEXT_STEPS[to] / TEXT_STEPS[textStep]
+	local pos, size = ui.getWindowPos(), ui.getWindowSize()
+	local w, h = math.min(size.x * factor, ui.screenWidth - 24), math.min(math.max(size.y * factor, math.min(size.y, ui.screenHeight * 0.36)), ui.screenHeight - 24)
+	resized = { size = Vector2(w, h), pos = Vector2(math.max(12, math.min(pos.x + size.x - w, ui.screenWidth - w - 12)), math.max(12, math.min(pos.y, ui.screenHeight - h - 12))) }
+	textStep = to
+	Engine.SettingsSetInt(TEXT_SETTING, TEXT_STEPS[to])
+	Engine.SaveSettings()
+end
+
+-- cs34, cs36: the player's choice in the box 'AI asks about'
+local function setJobs(asks)
+	local before = jobs.asks
+	jobs.asks = asks
+	local _, step = jobStep()
+	event("the player changed what you ask about to '" .. step.label .. "'. " .. (asks == 'full' and 'The game asks them about nothing any more: decide by yourself'
+		or 'You may accept without a question: ' .. step.alone .. '. Money, attacks and other matters are still asked'), asks == 'full' and 'the player gave you full autonomy')
+	if asks == 'full' and S.offer and not S.offer.byPlayer then
+		event("the open question is gone, and nothing was done: '" .. S.offer.text .. "'. Decide by yourself")
+		S.offer = nil
+	end
+	-- the player never said yes to a riskier order from that time
+	if before == 'full' and riskier(S.orders) then
+		S.orders = S.agreed
+		event('the standing order is again the one that the player knows: ' .. S.orders.if_attacked)
+		chatLine('note', 'The order for an attack is again the one you know: ' .. S.orders.if_attacked)
+	end
+end
+
 local function draw()
-	local size = Vector2(ui.screenWidth * 0.24, ui.screenHeight * 0.36)
-	ui.setNextWindowSize(size, 'FirstUseEver')
-	ui.setNextWindowPos(Vector2(ui.screenWidth - size.x - 12, ui.screenHeight * 0.30), 'FirstUseEver')
+	if not textStep then findTextStep() end
+	local percent = TEXT_STEPS[textStep] / 100
+	local size = Vector2(math.min(ui.screenWidth * 0.24 * percent, ui.screenWidth - 24), math.min(ui.screenHeight * 0.36 * math.max(percent, 1), ui.screenHeight - 24))
+	ui.setNextWindowSize(resized and resized.size or size, resized and 'Always' or 'FirstUseEver')
+	ui.setNextWindowPos(resized and resized.pos or Vector2(ui.screenWidth - size.x - 12, math.min(ui.screenHeight * 0.30, ui.screenHeight - size.y - 12)), resized and 'Always' or 'FirstUseEver')
+	resized = nil
+	local font = ui.fonts.pionillium.details
 	ui.window('AI copilot', { 'NoFocusOnAppearing', 'NoScrollbar' }, function()
-		ui.withFont(ui.fonts.pionillium.details, function()
+		ui.withFont(font.name, math.floor(font.size * percent + 0.5), function()
+			-- cs35: '-' and '+' in the top right corner, and the state of the AI beside them. A long one goes on in the next line
+			local left = ui.getCursorPos()
+			local gap = ui.getItemSpacing().x
+			local corner = left.x + ui.getContentRegion().x - ui.calcButtonSize('-').x - gap - ui.calcButtonSize('+').x
+			ui.setCursorPos(Vector2(corner, left.y))
+			local now = 'Text size ' .. TEXT_STEPS[textStep] .. '%'
+			local smaller = ui.button('-##aicopilot-text', Vector2(0, 0), nil, 'Smaller text. ' .. now); ui.sameLine()
+			local bigger = ui.button('+##aicopilot-text', Vector2(0, 0), nil, 'Bigger text. ' .. now)
+			if smaller then changeText(-1) elseif bigger then changeText(1) end
+			ui.sameLine(left.x)
+			ui.pushTextWrapPos(corner - gap)
 			local color, text = light()
 			ui.textColored(color, text)
+			ui.popTextWrapPos()
 			if S.allowed then
 				if ui.button('Take controls', Vector2(0, 0)) then takeControls() end
 				ui.sameLine(); ui.text('The AI may fly')
@@ -1989,15 +2132,29 @@ local function draw()
 					labels[i] = n == 0 and 'Ask me about all money' or 'Up to ' .. money(n) .. ' for each stop'
 					if n == purse.limit then at = i end
 				end
-				ui.text('AI spends'); ui.sameLine()
-				local changed, now = ui.combo('##aicopilot-spends', at - 1, labels)
-				if changed and SPEND_STEPS[now + 1] ~= purse.limit then
-					resetPurse(SPEND_STEPS[now + 1])
-					event('the player changed what you may spend without a question: ' .. (purse.limit == 0 and 'nothing' or money(purse.limit) .. ' for each stop at a station'))
+				if jobs.asks == 'full' then ui.textColored(colors.fontDim, 'AI spends: no limit, full autonomy') else -- cs36
+					ui.text('AI spends'); ui.sameLine()
+					ui.nextItemWidth(-1) -- cs35: up to the edge, or a long choice is cut off
+					local changed, now = ui.combo('##aicopilot-spends', at - 1, labels)
+					if changed and SPEND_STEPS[now + 1] ~= purse.limit then
+						resetPurse(SPEND_STEPS[now + 1])
+						event('the player changed what you may spend without a question: ' .. (purse.limit == 0 and 'nothing' or money(purse.limit) .. ' for each stop at a station'))
+					end
+					if purse.total > 0 then
+						ui.text('Spent by itself: ' .. money(purse.total) .. ' of ' .. money(purse.limit * STOPS_IN_ALL)); ui.sameLine()
+						if ui.button('Count anew', Vector2(0, 0)) then resetPurse(purse.limit); event('the player set your spending back to zero') end
+					end
 				end
-				if purse.total > 0 then
-					ui.text('Spent by itself: ' .. money(purse.total) .. ' of ' .. money(purse.limit * STOPS_IN_ALL)); ui.sameLine()
-					if ui.button('Count anew', Vector2(0, 0)) then resetPurse(purse.limit); event('the player set your spending back to zero') end
+				ui.text('AI asks about'); ui.sameLine() -- cs34, cs36
+				ui.nextItemWidth(-1) -- cs35: up to the edge, or a long choice is cut off
+				local steps, step = {}, jobStep()
+				for i, e in ipairs(JOBS) do steps[i] = e.label end
+				local jobsChanged, jobsNow = ui.combo('##aicopilot-jobs', step - 1, steps)
+				if jobsChanged and jobsNow ~= step - 1 then setJobs(JOBS[jobsNow + 1].id) end
+				if jobs.asks == 'full' then
+					ui.pushTextWrapPos(0.0)
+					ui.textColored(colors.alertYellow, 'The AI asks about nothing: money, trade, attacks and all else')
+					ui.popTextWrapPos()
 				end
 			end
 			local toll = TollTakers.demand()
@@ -2016,6 +2173,7 @@ local function draw()
 				local modes = { 'off', 'lion', 'lamb' }
 				local at = mode == 'lion' and 1 or mode == 'lamb' and 2 or 0
 				ui.text('Mask'); ui.sameLine()
+				ui.nextItemWidth(-1) -- cs35: up to the edge, or a long choice is cut off
 				local changed, now = ui.combo('##aicopilot-mask', at, { 'Off', 'Lion: look stronger', 'Lamb: look weaker' })
 				if changed and now ~= at then
 					Masks.set(Game.player, modes[now + 1])
@@ -2104,7 +2262,7 @@ Event.Register('onShipDestroyed', function(ship)
 end)
 -- One script can listen to an event only once, so everything about a hit is here
 Event.Register('onShipHit', function(ship, by)
-	if not S or not ship:IsPlayer() then return end
+	if not S or not ship:IsPlayer() or EscapePod.active() then return end -- cs29: shots at the pod do no harm
 	local hull, first = ship:GetHullPercent(), false
 	if by and by:exists() and by:isa('Ship') and by ~= ship and not S.attackers[by] and not Alliances.helps(by) then
 		shipHandle(by)
@@ -2120,7 +2278,11 @@ Event.Register('onShipHit', function(ship, by)
 	S.hullTold = hull
 	event('the ship was hit' .. (by and by.label and (' by ' .. by.label) or '') .. string.format(', hull %d%%', round(hull)), true)
 end)
-playerEvent('onShipCollided', function(o) return 'the ship bumped into ' .. (o and o.label or 'something') end, true)
+Event.Register('onShipCollided', function(ship, o)
+	if not S or not ship:IsPlayer() then return end
+	if S.program and S.program.action == 'mine' and o and o:isa('CargoBody') then return end -- cs32: that is how a piece is caught
+	event('the ship bumped into ' .. (o and o.label or 'something'), true)
+end)
 playerEvent('onEnterSystem', function() Stars.forget(); return 'arrived in ' .. Game.system.name end)
 playerEvent('onLeaveSystem', function()
 	if S.offer then S.offer = nil; chatLine('note', 'The question is gone, because the ship has left the system') end
@@ -2149,9 +2311,15 @@ Event.Register('onGameEnd', function()
 	fightLog, purse.bought = {}, {}
 	Memory.stop() -- cs19
 	resetPurse(0)
+	jobs.asks = 'risky' -- cs34
 	S = nil
 	for _, w in ipairs(waits) do refuse(w.id, 'The flight has ended: the player left the game, or loads another one.') end
 	waits = {}
+end)
+
+-- cs32
+Event.Register('onShipScoopCargo', function(ship, success, goods)
+	if S and S.program and S.program.action == 'mine' and ship:IsPlayer() then Mining.scooped(S.program, success, goods) end
 end)
 
 -- FORK: cs07
@@ -2163,6 +2331,19 @@ Standing.news = function(text, wake, keep) if S then event(text, wake); chatLine
 
 -- cs14
 Masks.news = function(text) if S then event(text); chatLine('note', text) end end
+
+-- cs29: the ship is lost, and everybody is in the escape pod. The AI keeps its permission, its orders and its memory
+EscapePod.news = function(text, wake) if S then event(text, wake); chatLine('note', text) end end
+Event.Register('onPlayerShipLost', function()
+	if not S then return end
+	finish('failed', 'the ship is lost')
+	S.react, S.offer = nil, nil
+	endFight('lost the ship')
+	S.attackers, S.shown = {}, {}
+end)
+
+-- cs33
+DistressCall.news = function(text, wake) if S then event(text, wake); chatLine('note', text) end end
 
 -- cs11
 TollTakers.news = function(text, wake) if S then event(text, wake); chatLine('note', text) end end

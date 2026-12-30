@@ -510,6 +510,14 @@ Event.Register("onEnterSystem", onEnterSystem)
 Event.Register("onLeaveSystem", onLeaveSystem)
 Event.Register("onPlayerUndocked", onPlayerUndocked)
 Event.Register("onPlayerDocked", onPlayerDocked)
+-- FORK: cs29 -- CustomCodeDoc/change-sets/cs29-escape-pod.md. The ship is lost and the player is in the escape pod: the passengers do not fly on
+Event.Register("onPlayerShipLost", function ()
+	for ref, mission in pairs(missions) do
+		remove_passengers(mission.group)
+		mission:Remove()
+		missions[ref] = nil
+	end
+end)
 Event.Register("onGameStart", onGameStart)
 Event.Register("onGameEnd", onGameEnd)
 Event.Register("onReputationChanged", onReputationChanged)

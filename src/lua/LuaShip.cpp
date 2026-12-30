@@ -12,6 +12,7 @@
 #include "LuaVector.h"
 #include "Missile.h"
 #include "Pi.h"
+#include "Planet.h" // FORK: cs32
 #include "Ship.h"
 #include "ShipAICmd.h"
 #include "ShipType.h"
@@ -1302,6 +1303,42 @@ static int l_ship_ai_kamikaze(lua_State *l)
 	return 1;
 }
 
+// FORK: cs32 -- CustomCodeDoc/change-sets/cs32-ai-mining.md
+/*
+ * Method: AIShootGround
+ *
+ * Fly to an asteroid, fire the mining cannon once at the ground below, and end when the shot has hit
+ *
+ * > ship:AIShootGround(asteroid)
+ */
+static int l_ship_ai_shoot_ground(lua_State *l)
+{
+	Ship *s = LuaObject<Ship>::CheckFromLua(1);
+	if (s->GetFlightState() == Ship::HYPERSPACE)
+		return luaL_error(l, "Ship:AIShootGround() cannot be called on a ship in hyperspace");
+	Body *target = LuaObject<Body>::CheckFromLua(2);
+	if (!target->IsType(ObjectType::PLANET))
+		return luaL_argerror(l, 2, "expected a Planet");
+	s->AIShootGround(static_cast<Planet *>(target));
+	return 0;
+}
+
+/*
+ * Method: AICatch
+ *
+ * Fly into a cargo body, so that the cargo scoop takes it. Ends when it is gone.
+ *
+ * > ship:AICatch(cargobody)
+ */
+static int l_ship_ai_catch(lua_State *l)
+{
+	Ship *s = LuaObject<Ship>::CheckFromLua(1);
+	if (s->GetFlightState() == Ship::HYPERSPACE)
+		return luaL_error(l, "Ship:AICatch() cannot be called on a ship in hyperspace");
+	s->AIKamikaze(LuaObject<CargoBody>::CheckFromLua(2));
+	return 0;
+}
+
 /*
  * Method: AIFlyTo
  *
@@ -1506,6 +1543,8 @@ void LuaObject<Ship>::RegisterClass()
 
 		{ "AIKill", l_ship_ai_kill },
 		{ "AIKamikaze", l_ship_ai_kamikaze },
+		{ "AIShootGround", l_ship_ai_shoot_ground }, // FORK: cs32
+		{ "AICatch", l_ship_ai_catch }, // FORK: cs32
 		{ "AIFlyTo", l_ship_ai_fly_to },
 		{ "AIDockWith", l_ship_ai_dock_with },
 		{ "AIEnterLowOrbit", l_ship_ai_enter_low_orbit },

@@ -337,6 +337,7 @@ Event.Register('onShipDestroyed', function(ship)
 	end
 end)
 Event.Register('onPlayerDocked', function() if S.party then stop('docked', 'the pirates gave up, because the ship is docked') end end)
+Event.Register('onPlayerShipLost', function() if S.party then stop('won') end end) -- cs29: there is nothing left to take
 local function forget() S = { over = {}, met = {} } end
 Event.Register('onLeaveSystem', function(ship) if ship:IsPlayer() then forget() end end)
 Event.Register('onGameStart', function()

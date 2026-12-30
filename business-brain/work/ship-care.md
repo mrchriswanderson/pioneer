@@ -1,6 +1,6 @@
 ---
 name: ship-care
-description: How to keep a ship in Pioneer flying -- fuel, repairs, hyperdrive service, crew, equipment, and what takes the place of insurance. Read it at a station.
+description: How to keep a ship in Pioneer flying -- fuel, repairs, hyperdrive service, crew, equipment, and what happens when the ship is lost. Read it at a station.
 metadata:
   status: draft -- read in the code, not tried one by one in the running game
   owner: Chris
@@ -14,7 +14,7 @@ here, tell the player where it is on the station's screen.
 
 | Need | How often | If you forget it |
 | --- | --- | --- |
-| **Main tank** | Every docking | You cannot brake, and drift |
+| **Main tank** | Every docking | You cannot brake, and drift. Then only a distress call helps (sec. 1) |
 | **Hyperdrive tank** | Every docking | You are stuck in this star system |
 | **Hull** | When damaged | The next hit or hard landing ends the game |
 | **Hyperdrive service** | Before its period ends, one year for a new drive | The drive can be destroyed during a jump |
@@ -29,6 +29,9 @@ here, tell the player where it is on the station's screen.
 - **"Out of range" may only mean "refuel".** The range is worked out from the fuel in the drive now.
 - Fuel is heavy. A lighter ship flies and jumps farther. That is for experts: fill up until you know the route.
 - **Never jump to an empty system without the fuel to come back.** No station there means no fuel.
+- **Out of fuel in space: `pioneer_distress`.** Below 5% in the main tank, or stranded without a star in reach, the ship can call for help. A station, a trader or a friendly band brings
+  fuel to fill the main tank to half. It costs much more than at a station, takes hours or days, and pirates may hear the call. The player decides about the call and about the offer,
+  unless you have full autonomy.
 
 ## 2. Repairs
 
@@ -67,10 +70,27 @@ Hire when the ship has room and the job pays for it, not before.
 
 Prices are the basic ones. The station's shop shows the real one.
 
-## 6. There is no insurance
+**To change a part** at a station:
 
-Older games of this kind sold insurance and escape capsules. The wiki has [a page of ideas](../../wiki/escape-capsules.md) about them, but nobody has built
-them. When the ship is destroyed, the game is over, and the player goes back to a saved game. So this is the insurance:
+1. `pioneer_station` with `installed`: the parts, what each one brings, what the ship loses without it, and the empty places.
+2. `equipment` with that part: what can take its place, and the cost after the old one is sold.
+3. `pioneer_deal` with `swap_equipment`. If the new part does not go in, the old one stays. `buy_equipment` is for an empty place, `sell_equipment` for a part
+   that nobody needs any more.
+
+- **A station pays 80% of the price.** Selling a part and buying it back costs a fifth of it, so do not try things out.
+- **A larger part needs room,** and it is heavier: the ship flies and jumps less far.
+- **A new hyperdrive has an empty tank.** Fill it before you leave.
+- **Never sell what the ship needs to fly home:** the autopilot, the only hyperdrive, or the hull shielding on a planet with thick air. Look at the accepted
+  missions too. The game names what is lost, but the choice is yours or the player's.
+- A mining cannon takes the place of a laser. Swap back before a dangerous trip.
+
+## 6. When the ship is lost, and what protects it
+
+Losing the ship does not end the game. An escape pod saves everybody on board, and a rescue ship brings the player to a station with a simple ship. The money, the
+reputation, the Log Book and your memory stay. The ship, its equipment and its cargo are gone, and so are the missions whose cargo or people were on board. Hired crew leave, because
+the simple ship holds one person. In combat practice there is no pod.
+
+There is no insurance for the ship yet, so this is what protects it:
 
 1. **A saved game.** The game keeps the last nine automatic ones, from each docking, landing and launch from a station. Before something risky,
    ask the player to save too.
