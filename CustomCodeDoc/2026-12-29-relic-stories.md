@@ -22,6 +22,7 @@ story. Maybe even two different back stores."
 | **Who is right?** | Both, by half. The player finds out slowly (sec. 3) |
 | **How does the galaxy talk?** | In four steps, found one after another: mail ships, whisper jump, relic link, gate (sec. 5) |
 | **Who was there before us?** | First the lost colony ships, then someone far older (sec. 3.1) |
+| **Where does it lead?** | Through a black hole into a new galaxy (sec. 5.2) |
 | **What is open?** | The name of story two (sec. 6) |
 
 ## 1. Story one: the First Ash (Proposed)
@@ -152,6 +153,31 @@ Mail ships and data pods stay the normal way (B-158). Each carrier below beats t
 
 **We take thoughts, never content.** No names, texts, art or rules from any of them.
 
+### 5.2 The gate that leads out: a new galaxy
+
+**From Chris** (2026-12-29), who said yes to Claude's idea ("Yes please do put that as a back story"): you fly through a black hole and come out in a galaxy that nobody has ever seen. One galaxy at a time. The details are **(Proposed)**:
+
+- **One gate has no partner on any map.** All others join two black holes of our galaxy. For this one people search, and find nothing, because its other end is not here.
+- **It is where the older ones went.** They used up the threads here (sec. 3), and moved on to a place that still had some. So "they went quiet" gets a last meaning: they left.
+- **It explains why nobody answers.** The other half of some grains lies in another galaxy. A message still arrives there, and perhaps somebody reads it.
+- **What waits behind it:** new stars, no maps, no stations and no names. Everything there is yours to find first ([map design](2026-12-29-map-discovery.md)).
+- **It keeps the question alive.** Will you do there what they did here?
+
+**How it could play:** the end of the relic stories is the start of the next galaxy. You prepare for it, because fuel, food and spare parts must come along. **The way back stays open**, so nobody loses a home by accident.
+
+**What the code says** (read at `1fa31ac8e`, not run):
+
+| Today | Where | What it means |
+| --- | --- | --- |
+| **All stars come from one fixed number.** Everybody has the same galaxy | `UNIVERSE_SEED` in `src/gameconsts.h:14`, used in many places | Another number gives other stars. It must become a value that the galaxy carries |
+| **There is one kind of galaxy,** with one picture of where stars are dense | `src/galaxy/GalaxyGenerator.cpp` | A new galaxy can get a picture of its own, so it can have another shape |
+| **Sol, other places made by hand, and the powers** are loaded into it | The same file, folders `systems` and `factions` | They must stay out of a new galaxy, or Sol would be there again |
+| **A saved game already keeps the name and version of its galaxy** | `ToJson` in the same file | The number has to be added there |
+| **An address of a star does not say which galaxy** | `SystemPath` | Jobs, the Log Book and your map must not mix up two galaxies. This is probably the largest part |
+
+So it is a big change in C++, much larger than the gate between two black holes. It is B-191 in the [backlog](backlog.md), without a release. In the [technology tree](2026-12-29-technology-tree.md) it is the "Gate to the next galaxy", after r10.
+**Label:** FICTION.
+
 ## 6. Still open
 
 | Question | Options | What Claude thinks |
@@ -166,6 +192,7 @@ Mail ships and data pods stay the normal way (B-158). Each carrier below beats t
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | New: sec. 5.2, the gate that leads into a new galaxy (Chris said yes to it as back story). |
 | 2026-12-29 | Decided (Chris): two layers, first the lost colony ships, then someone far older (sec. 3.1). |
 | 2026-12-29 | Decided (Chris): both stories are half true, and the galaxy gets four ways to talk. New: sec. 3.1, who "somebody" was, as a proposal. |
 | 2026-12-29 | First draft (Chris: "Yes we need a relic back story. Maybe even two different back stores"). |

@@ -27,6 +27,13 @@ metadata:
 
 - [cs45](change-sets/cs45-trade-ships.md): at a station, the AI copilot sees the ships on sale and trades ours for one of them, also for a cheaper one with money back. The player is asked first.
 
+## 2026-12-29 -- A draft for industry
+
+**Work item:** B-184 to B-190, and B-153, B-155
+**Status:** `COMMITTED`, documents only
+
+- [2026-12-29-industry.md](2026-12-29-industry.md): refining, fuel from ice, parts, and plants that you build or buy, up to a station of your own. Nothing is decided, and nothing was run in the game.
+
 ## 2026-12-29 -- Find my ship, while flying
 
 **Work item:** B-171

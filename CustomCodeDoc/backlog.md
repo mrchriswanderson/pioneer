@@ -36,8 +36,8 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-181**.
-  B-120 to B-129 are kept for work that is under way.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-192**.
+  B-181 and B-182 are taken by work that is not merged yet. B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
 - **A bug gets a number here too**, and its text starts with **Bug:**. How bugs are handled, and who decides what: [README.md](README.md) sec. 3.
@@ -375,6 +375,7 @@ copilot (Chris, 2026-12-26). How it works is not designed yet. The first step wa
   - **The game starts with a map from the player's grandfather** (Chris, 2026-12-29). He is asleep in hibernation somewhere, nobody knows, and the player has a part of a map that leads
     toward the place (Chris). The details are Claude's proposal (sec. 5.1 there)
   - **Decided too (Chris, 2026-12-29):** the public maps reach about 50 light years, with some rumors beyond. The old map and the hidden fuel are the first finds
+  - **The first pilot to find something has their name beside it on the map** (Chris, 2026-12-29). Proposals from Claude: the date stands there too, and other captains can be first (sec. 4.2 there)
 - [ ] **B-159** **Creatures made from a pattern:** life based on carbon, silicon or another chemistry, with DNA or something like it (Chris)
   - **Proposals from Claude:** one data file for each creature, its *life code*: what it is built from, where it lives, what it eats, how fast it is, and its traits. Creatures of
     one world share a family code
@@ -401,6 +402,9 @@ copilot (Chris, 2026-12-26). How it works is not designed yet. The first step wa
 - [ ] **B-080** **A captain's memory** that can be saved and moved to another ship or another AI, and perhaps lost, traded or stolen. Described below (Chris)
 - [ ] **B-046** **The context window as part of the game:** a gauge shows how full it is. The game can only estimate it, from what it sends and receives (Chris)
 - [ ] **B-105** **False names:** a ship that you know comes back under another name, and a captain with a memory can notice it (Claude)
+- [ ] **B-183** **A shipyard where you pay to store a ship** (Chris, 2026-12-29). It means that you can own more than one ship. Today you own exactly one: when you buy a ship, the
+  station takes the old one as part of the price, and puts it up for sale (`data/pigui/modules/station-view/04-shipMarket.lua:163`). So the game first needs a list of your stored
+  ships, with their place, equipment, cargo and state, that is kept in the saved game (Claude, read in the code, not run). It fits with the AI buying and selling ships (B-058)
 
 **A captain's memory as part of the game (B-080).** Chris likes the idea of storing an agent's memory and making it part of the play
 (2026-12-26). The details are Claude's suggestions:
@@ -527,6 +531,8 @@ above: what you build could count for its track (B-140). **Chris has not chosen 
 
 - [ ] **B-175** **Places between the stars,** such as a drifting colony ship (Claude's idea, Chris said yes on 2026-12-29 to an entry without a release). It needs work in the engine: a ship can only
   jump to a star. It fits the lost colony ships in the [relic stories](2026-12-29-relic-stories.md) (sec. 3.1)
+- [ ] **B-191** **Through a black hole into a new galaxy,** one galaxy at a time (Claude's idea, Chris said yes on 2026-12-29). It is part of the back story of the relics
+  ([draft](2026-12-29-relic-stories.md) sec. 5.2). A big change in C++: the game has only one galaxy built in, and an address of a star does not say which galaxy it is in
 
 **Drones** (Chris, 2026-12-29: "I want to add drones at some point with programming computers"). **No release yet.**
 
@@ -563,18 +569,33 @@ above: what you build could count for its track (B-140). **Chris has not chosen 
     and pirates can steal it
 
 **What to do with the ore** (2026-12-29). Ideas from Claude, and Chris likes them. The price book (B-151) and orders for ore (B-152) are in r4. **Chris has not chosen a release for these three.**
-Claude's proposal: the first after r4, the other two with the tracks and stations that they need.
+Claude's proposal: the first in r5, as the first piece of industry (below), the other two with the tracks and stations that they need.
 
 - [ ] **B-153** **Refining on board:** a small refinery in the ship turns ore into metal alloys. Smelting takes fuel (Chris). **To balance:** a tonne of metal ore has a base price
   of 43, and a tonne of metal alloys 75. So the fuel and the ore that is lost must cost less than the difference, or nobody would refine
 - [ ] **B-154** **Regular customers:** deliver on time a few times, and get a contract with a better price. It belongs to the trade track (B-140)
 - [ ] **B-155** **Keep the metal, and build your own station with it** (B-148)
 
+**Industry** (Chris, 2026-12-29: "a way to refine and create parts in space or on a planet. With fuel and everything needed", and refineries on planets, "that can be built and purchased"). It feeds the
+station of your own (B-148, B-155). The details are Claude's proposal: [draft](2026-12-29-industry.md). **Chris has not chosen a release.** Claude's proposal: B-153 first, then B-184 to B-187, all in r5, and B-188 in r6.
+
+- [ ] **B-184** **Stations show what they make, and refine for a fee.** Every station already has industries, such as a metal refinery or an ice mine, but only a debug window shows them (sec. 1.2 there) (Claude)
+- [ ] **B-185** **Fuel from ice:** icy asteroids give ice, and a refinery makes hydrogen from it (sec. 3.1 there) (Chris: planets should have fuel. The way is Claude's)
+- [ ] **B-186** **A workshop that makes parts,** in the ship or in a plant. First hull repair in space and two simple ship parts (sec. 3.2 there) (Chris)
+- [ ] **B-187** **Your own plant at a station that exists:** refinery, fuel plant or workshop, built from goods or bought ready. By scripts only (sec. 4.1 there) (Chris)
+- [ ] **B-188** **An outpost on open ground,** on a planet or a moon. Probably without C++, not tried (sec. 4.2 there) (Chris)
+- [ ] **B-189** **The AI runs refineries, workshops and plants,** and asks before it spends money or uses the player's goods, as set in "AI asks about" (sec. 8 there) (Claude)
+- [ ] **B-190** **Bug, from the original Pioneer:** the refinery for precious metals never appears at any station. It needs the condition `airless`, and the game knows only `atmos_airless`
+  (`data/economy/industries/high_tech.json:37`). A correction changes the industries of stations, also in saved games. Read in the code, not run (Claude)
+
 ## History
 
 | When | What |
 | --- | --- |
 | 2026-12-29 | New in r3.1: B-182, the AI buys and sells ships (Chris). |
+| 2026-12-29 | New, with no release yet: B-191, through a black hole into a new galaxy. B-172: the first finder's name stands beside a discovery (Chris). |
+| 2026-12-29 | New, with no release yet: industry, B-184 to B-189 (Chris's idea, with a [draft](2026-12-29-industry.md)), and the bug B-190. |
+| 2026-12-29 | New in r6: B-183, a shipyard where you pay to store a ship (Chris). |
 | 2026-12-29 | B-174, debris and lost cargo, moves to r5 too, together with the ping scanner (Chris). The bug B-177 stays in r4. |
 | 2026-12-29 | Moved to r5 (Chris): ship insurance (B-122), fines for dumping (B-176), the ping scanner (B-169), ghost ships (B-099) and cloaking (B-170). Debris and lost cargo (B-174) stay in r4. B-178: Steam's waiting times. |
 | 2026-12-29 | B-171 also gets a button on the bar that one sees while flying (Chris). |
