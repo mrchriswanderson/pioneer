@@ -46,7 +46,7 @@ Chris, 2026-12-30: "can you change the color of the AI Copilot targeted object t
 
 ## 5. Tests
 
-- `destination` also checks the name of the target on the flight screen: its color, and that no other name is drawn above it. At the end it checks the lines of the comms log. When the target is out of sight, the test puts its icon at a fixed place. **Not run yet** with this change (2026-12-30).
+- `destination` also checks the name of the target on the flight screen: its color, and that no other name is drawn above it. At the end it checks the lines of the comms log. When the target is out of sight, the test puts its icon at a fixed place. **Passed** on 2026-12-30 in a hidden game, on the joined branch for r3.2 test 4. Not tried: many rocks around the target, a bright planet behind it, and a series of loose pieces in the game.
 - The rules for the lines ran outside the game, with 12 rocks and with a target clicked away.
 
 ## History
