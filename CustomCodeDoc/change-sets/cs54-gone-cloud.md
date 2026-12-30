@@ -13,7 +13,7 @@ metadata:
 | --- | --- |
 | **Change set** | cs54 |
 | **Work item** | B-243, [issue 154](https://github.com/mrchriswanderson/pioneer/issues/154) |
-| **Status** | `AWAITING REVIEW`, for r3.2. It compiles. **Not yet run in a game** |
+| **Status** | `AWAITING REVIEW`, for r3.2. The main case was seen to work in a hidden game (2026-12-30). The menu and a deleted cloud are **not tested yet** |
 | **Touches** | `src/SystemView.cpp`, `src/SystemView.h`, `data/pigui/modules/system-view-ui.lua` |
 | **Related** | [cs38](cs38-find-my-ship.md), which changes the same files |
 
@@ -40,7 +40,14 @@ The map keeps only a pointer to the object, and that can be invalid. So `IsBodyG
 
 `CustomCodeBuildScripts/tests/gone-cloud.sh` selects the cloud of a ship that arrives, until the ship comes out, and the cloud of a ship that left, for its two days. At the end the menu is open too.
 
-**Not run yet**, neither with the fix nor without it.
+| Step, in a hidden game with the fix (2026-12-30) | Result |
+| --- | --- |
+| The ship comes out of the selected cloud | The selection ends, and the game goes on |
+| The cloud of a ship that left, 1.2 days later | Still selected, with its details |
+| The menu of a cloud, open until the cloud is gone | **Not tested.** The test did not find the cloud, because a new player's map hides clouds. Version 1.0.1 of the test shows them. It has not run |
+| A selected cloud that is deleted after two days | **Not tested**, for the same reason |
+
+**Not run:** the same test without the fix. So the error itself was never seen.
 
 ## History
 

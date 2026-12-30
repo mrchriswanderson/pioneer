@@ -3,8 +3,8 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/tests/gone-cloud.sh
-# Version: 1.0.0
-# Changed: 2026-12-30 09:50:00 AM PST
+# Version: 1.0.1
+# Changed: 2026-12-30 10:05:00 AM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   FORK: cs54 -- CustomCodeDoc/change-sets/cs54-gone-cloud.md
@@ -90,6 +90,7 @@ local steps = {
 		Game.player:setprop('hypercloud_analyzer_cap', 1)
 		Game.SetView('SystemView')
 		Game.systemView:SetDisplayMode('Orrery')
+		Game.systemView:SetVisibility('CLOUDS_ON') -- a new player's map hides them
 		ship = Space.SpawnShip('sinonatrix', 1, 2, { other_star(), Game.system.path, Game.time + 60 })
 	end },
 	{ name = 'a cloud is there, its ship will arrive', ready = find_cloud, go = select_cloud },
@@ -101,7 +102,7 @@ local steps = {
 		if selected() then say('FAIL the empty cloud is still selected') end
 		if recent(panel_at) then say('FAIL the panel still shows a ship') end
 		Game.SetTimeAcceleration('1x')
-		ship = Space.SpawnShip('sinonatrix', 1, 2)
+		ship = Space.SpawnShip('sinonatrix', 14, 15) -- far out, so that the Sun does not cover the cloud on the map
 	end },
 	{ name = 'another ship leaves', go = function()
 		local status = ship:InitiateHyperjumpTo(other_star(), 1, 5 * DAY, {})
@@ -171,4 +172,5 @@ echo "The map goes on when a selected cloud is empty or gone, and shows a ship t
 # Change Log (oldest first; add new entries at the end)
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # 2026-12-30 - 1.0.0: First version, for cs54.
+# 2026-12-30 - 1.0.1: The map shows the clouds, and the second one is far from the Sun.
 #-------------------------------------------------------------------------------------/

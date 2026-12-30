@@ -35,7 +35,7 @@ metadata:
 ## 2026-12-30 -- The system map no longer closes the game over an empty cloud
 
 **Work item:** B-243
-**Status:** `AWAITING REVIEW`, for r3.2, not yet run in a game
+**Status:** `AWAITING REVIEW`, for r3.2. The main case was seen to work in a hidden game, the rest is not tested yet
 
 - [cs54](change-sets/cs54-gone-cloud.md): a hyperspace cloud does not stay selected on the system map when its ship has come out or the cloud is gone. An open menu of a ship or cloud that is gone closes.
 
