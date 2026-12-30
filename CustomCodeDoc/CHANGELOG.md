@@ -51,6 +51,16 @@ metadata:
 - [Design](2026-12-29-ship-computer-and-sensors.md) sec. 5.6: the database is a simple store with a type and a key, for r4. Look-ups were measured outside the game. Nothing is built.
 - The same design, sec. 5.9 and 9.1: a program sees what is on board and how the autopilot flies, and we test by playing with programs that the AI writes. Nothing is built.
 
+## 2026-12-30 -- The autopilot no longer crashes into a moon
+
+**Work item:** B-232
+**Status:** `LIVE-VERIFIED` in hidden games, for r3.2
+
+- **The bug:** on the way outward from Jupiter to a moon, the autopilot counted on Jupiter's gravity for braking, and arrived several km/s too fast. Chris's ship was lost that way. r3.1 has the same code.
+- **Time slows down by itself** while the autopilot flies, before the ship reaches something, and the chosen speed comes back afterwards (Chris). The AI and the player hear why, and the AI may
+  overrule it for one body. See [cs53](change-sets/cs53-autopilot-arrival.md).
+- **Each bug now gets an issue on GitHub** (Chris): [README](README.md) sec. 3.
+
 ## 2026-12-30 -- Rocks with real weight, and a gentle catch
 
 **Work item:** B-217

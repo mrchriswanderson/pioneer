@@ -259,8 +259,11 @@ function build(): McpServer {
   }, (args) => safely(async () => answer(await game.call("practice", args))));
 
   server.registerTool("pioneer_time", {
-    description: "Speed up time, or pause the game. The game goes slower than asked near ships, stations and planets.",
-    inputSchema: z.strictObject({ acceleration: z.enum(["paused", "1x", "10x", "100x", "1000x", "10000x"]) }), annotations: act,
+    description: "Speed up time, or pause the game. The game goes slower than asked near ships, stations and planets. The autopilot slows time down before it arrives, tells you why, and goes back to the speed you asked for.",
+    inputSchema: z.strictObject({
+      acceleration: z.enum(["paused", "1x", "10x", "100x", "1000x", "10000x"]),
+      ignore_slowdown: z.string().min(1).max(200).optional().describe("Only while the autopilot slows time down: your short reason to overrule it. Counts for that one body, until the ship has passed it, but not for the goal in the last 5 minutes. The ship can crash"),
+    }), annotations: act,
   }, (args) => safely(async () => answer(await game.call("time", args))));
 
   server.registerTool("pioneer_say", {

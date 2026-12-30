@@ -3,6 +3,8 @@
 
 #include "ShipAICmd.h"
 
+#include "AutopilotArrival.h" // FORK: cs53
+
 #include "Frame.h"
 #include "Game.h"
 #include "JsonUtils.h"
@@ -794,6 +796,30 @@ static vector3d GetVelInFrame(FrameId frameId, FrameId targetId, const vector3d 
 	return target->GetOrientRelTo(frameId) * vel + target->GetVelocityRelTo(frameId);
 }
 
+// FORK: cs53
+const Body *AICmdDock::GetGoal() const { return m_target; }
+
+// FORK: cs53 -- CustomCodeDoc/change-sets/cs53-autopilot-arrival.md
+// A moon or an orbital station falls around the same body as the ship does. This is its acceleration, in the ship's frame.
+// Zero for a target that stands still there, such as a place on the ground.
+static vector3d GetTargetFall(FrameId shipFrameId, FrameId targframeId, const vector3d &targpos)
+{
+	Frame *shipFrame = Frame::GetFrame(shipFrameId);
+	const FrameId around = shipFrame->GetNonRotFrame();
+	Body *body = shipFrame->GetBody();
+	if (!body || body->IsType(ObjectType::SPACESTATION)) return vector3d(0.0);
+
+	FrameId id = Frame::GetFrame(targframeId)->GetNonRotFrame();
+	if (id == around) return vector3d(0.0);
+	while (id.valid()) {
+		const FrameId parent = Frame::GetFrame(id)->GetParent();
+		if (!parent.valid()) break;
+		id = Frame::GetFrame(parent)->GetNonRotFrame();
+		if (id == around) return -targpos.NormalizedSafe() * G * body->GetMass() / targpos.LengthSqr();
+	}
+	return vector3d(0.0); // the target is not in this frame
+}
+
 // generates from (0,0,0) to spos, in plane of target
 // formula uses similar triangles
 // shiptarg in ship's frame
@@ -1217,8 +1243,10 @@ bool AICmdFlyTo::TimeStepUpdate()
 	if (m_state < 0) m_state = targdist > 10000000.0 ? 1 : 0;  // still lame
 
 	double maxdecel = m_state ? m_prop->GetAccelFwd() : m_prop->GetAccelRev();
-	double gravdir = -reldir.Dot(m_dBody->GetPosition().Normalized());
-	maxdecel -= gravdir * GetGravityAtPos(m_dBody->GetFrame(), m_dBody->GetPosition());
+	// FORK: cs53 -- the gravity here helps or hurts only as far as the target does not fall with the ship
+	const vector3d shipfall = -m_dBody->GetPosition().Normalized() * GetGravityAtPos(m_dBody->GetFrame(), m_dBody->GetPosition());
+	const vector3d targfall = reldir * GetTargetFall(m_dBody->GetFrame(), targframeId, targpos).Dot(reldir); // only along the way: sideways it would lead nearer to the planet
+	maxdecel = AutopilotArrival::BrakingAccel(m_brakeShare * maxdecel, reldir, shipfall, targfall);
 	bool bZeroDecel = false;
 	if (maxdecel < 0) {
 		maxdecel = 0.0;
@@ -1247,7 +1275,7 @@ bool AICmdFlyTo::TimeStepUpdate()
 	double sidefactor = perpspeed / (tt * 0.5);
 	if (curspeed - m_endvel  > (tt + timestep) * maxdecel || maxdecel < sidefactor) {
 		m_prop->AIFaceDirection(relvel);
-		m_prop->AIMatchVel(targvel);
+		m_prop->AIMatchVel(targvel + targfall * timestep); // FORK: cs53
 		m_state = -5;
 		return false;
 	} else
@@ -1279,7 +1307,8 @@ bool AICmdFlyTo::TimeStepUpdate()
 		std::min(sdiff, m_prop->GetAccelFwd() * timestep);
 
 	// linear thrust application, decel check
-	vector3d vdiff = linaccel * reldir + perpspeed * perpdir;
+	// FORK: cs53 -- the thrusters hold the ship against its whole fall, so give back what the target falls
+	vector3d vdiff = linaccel * reldir + perpspeed * perpdir + targfall * timestep;
 	bool decel = sdiff <= 0;
 
 	// work out which way to head

@@ -27,6 +27,7 @@ can undo a change without any error.
 | cs61 | Ore that you leave waits at the asteroid, and mining takes turns | `COMMITTED` | [cs61-loose-ore.md](cs61-loose-ore.md) | B-280 |
 | cs59 | Only the rocks that matter show their names on the flight screen | `COMMITTED` | [cs59-rock-names.md](cs59-rock-names.md) | B-281 |
 | cs59 | Only the rocks that matter show their names on the flight screen | `LIVE-VERIFIED` | [cs59-rock-names.md](cs59-rock-names.md) | B-281 |
+| cs53 | The autopilot brakes in time for a moon, and slows time down by itself | `LIVE-VERIFIED` | [cs53-autopilot-arrival.md](cs53-autopilot-arrival.md) | B-232 |
 | cs52 | Rocks with real weight | `LIVE-VERIFIED` | [cs52-real-rocks.md](cs52-real-rocks.md) | B-217 |
 | cs51 | Mined pieces look like rocks | `LIVE-VERIFIED` | [cs51-mined-rocks.md](cs51-mined-rocks.md) | B-216 |
 | cs58 | A game that is saved while a beam laser fires can be opened again | `AWAITING REVIEW` | [cs58-beam-saves.md](cs58-beam-saves.md) | B-262 |
@@ -116,6 +117,7 @@ What an upstream merge could break, per change set.
 - **cs42:** upstream may add a button to the bar in `fx-window.lua`. Then the count in `numButtons` must be right again, or the last button is cut off. Then run the test `find-my-ship`.
 - **cs38:** upstream may change how `SystemView::Update` sets the system, or split the atlas from `SystemMapViewport` (a FIXME there says so). It may also take the key H on the map, or add such a
   button itself: then drop ours. Then run the test `find-my-ship`.
+- **cs53:** upstream may correct `maxdecel` in `AICmdFlyTo::TimeStepUpdate` itself, or change `Game::UpdateTimeAccel`. Then drop ours, or the fall of a moon counts twice. Then run the test `autopilot-arrival`.
 - **cs51:** upstream may change `MiningLaserSpawnTastyStuff` in `src/Projectile.cpp` and `src/Beam.cpp`, or merge the two. The piece must still come from `MinedPiece`. Then run the test `mined-rocks`.
 - **cs61:** upstream may add a function of its own to `LuaSpace.cpp` that makes or removes cargo. Then use it. Then run the test `loose-ore`.
 - **cs59:** upstream may change how `displayOnScreenObjects` in `game.lua` draws the names. The choice must still come from `Rocks.names`. Then run the test `rock-names`.
@@ -146,6 +148,7 @@ What an upstream merge could break, per change set.
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | cs53. |
 | 2026-12-30 | cs51, cs52. |
 | 2026-12-30 | cs51. |
 | 2026-12-30 | cs58. |

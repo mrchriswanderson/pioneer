@@ -3,8 +3,8 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/verify-fork.sh
-# Version: 1.36.0
-# Changed: 2026-12-30 11:23:13 AM PST
+# Version: 1.37.0
+# Changed: 2026-12-30 12:18:40 PM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   Is this fork still in order? Run it before every hand-off and during every upstream merge.
@@ -226,6 +226,10 @@ check_guards() {
   g "cs38 markers in SystemView.h" 4 'FORK: cs38' src/SystemView.h
   g "cs38 the system map has the button and the rings" 4 'FORK: cs38' data/pigui/modules/system-view-ui.lua
   g "cs38 the galaxy map has the button" 1 "^			FindMyShip.button()" data/pigui/views/map-sector-view.lua
+  g "cs53 the autopilot knows that a moon falls too" 1 'BrakingAccel(m_brakeShare \* maxdecel, reldir, shipfall, targfall)' src/ShipAICmd.cpp
+  g "cs53 markers in ShipAICmd.cpp" 6 'FORK: cs53' src/ShipAICmd.cpp
+  g "cs53 the autopilot slows time down" 1 'SlowDownForAutopilot(newTimeAccel);' src/Game.cpp
+  g "cs53 scripts can ask why, and overrule it" 2 '}, // FORK: cs53' src/lua/LuaGame.cpp
   g "cs47 the police forget a target that is gone" 2 "dropGoneTarget() -- FORK: cs47" data/modules/PolicePatrol/PolicePatrol.lua
   g "cs54 the map forgets a cloud that is gone" 1 'if (IsBodyGone(\*m_map->GetSelectedObject(), true))' src/SystemView.cpp
   g "cs54 the panel and the menu look first" 2 'FORK: cs54' data/pigui/modules/system-view-ui.lua
@@ -324,4 +328,5 @@ echo "Total: $FAILS FAIL, $WARNS WARN"
 # 2026-12-30 - 1.32.0: Guards for cs54.
 # 2026-12-30 - 1.34.0: Guards for cs56.
 # 2026-12-30 - 1.36.0: Guards for cs58.
+# 2026-12-30 - 1.37.0: Guards for cs53.
 #-------------------------------------------------------------------------------------/

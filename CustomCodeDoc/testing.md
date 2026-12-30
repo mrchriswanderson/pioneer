@@ -43,6 +43,7 @@ name it: `CustomCodeBuildScripts/test-mac.sh --no-build renderer`.
 | `ship-parts` | The AI copilot's orders to sell, buy and swap parts of the ship: the prices, the questions, what is refused, and that the old part comes back when the new one does not go in. The same for a trade of the whole ship. It starts no game: the station and the money are stand-ins | 60 s |
 | `ai-radar` | The AI finds ships 50, 5,000 and 900,000 km away, as many as the radar draws, and only near ones without a radar. A far ship cannot be scanned | 120 s |
 | `gone-ships` | Ships that disappear are taken off the lists of our scripts: no warning at saving, and the game loads. A saved game that was damaged before cs47 loads too | 180 s |
+| `autopilot-arrival` | The autopilot flies from Amalthea to Thebe at 100x and brakes in time. Time slows down and comes back, and the AI hears it and overrules it | 420 s |
 | `gone-cloud` | A hyperspace cloud that is selected on the system map becomes empty, or goes away: the game goes on, and nothing stays selected. The cloud of a ship that left shows its details for two days | 120 s |
 | `time-speed` | The speed stands beside the date, its button is light and pulses, both speeds show when time runs slower than asked, and the color and a line say who set it: docked, paused, on the system map and in flight | 90 s |
 | `beam-saves` | A game that is saved while a beam laser fires, with a shot, a missile, an explosion, a loose piece and hyperspace clouds, loads with all of them. One without the values that cs58 added loads too | 180 s |
@@ -81,6 +82,7 @@ Tried on 2026-12-25 with stand-ins:
 | When | What |
 | --- | --- |
 | 2026-12-30 | `rock-names`, `loose-ore`. |
+| 2026-12-30 | `autopilot-arrival`. |
 | 2026-12-30 | `mined-rocks`, `real-rocks`, `ai-rocks`, `rubbish`. |
 | 2026-12-30 | `mined-rocks`. |
 | 2026-12-30 | `beam-saves`. |

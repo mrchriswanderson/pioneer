@@ -99,6 +99,23 @@ steps marked **(operator)** in [upstream-merge-and-review.md](upstream-merge-and
 
 **Bugs, features and ideas** are logged in the backlog when they come up, also when nobody works on them yet.
 
+**Each real bug also gets an [issue on GitHub](https://github.com/mrchriswanderson/pioneer/issues)** as soon as it is found (Chris, 2026-12-30). It holds:
+
+- what happens, what should happen, and how to repeat it
+- **the version where it was found** (Chris): the release or test build, and the version text of the load screen with its commit
+- which other releases have it, and how we know. Write "not checked" where that is so
+- the version of the copilot and whether it was connected, the Mac and the macOS version
+- the cause, when it is known, and how to avoid the bug until the fix is out
+
+**The fields of an issue** (Chris, 2026-12-30):
+
+- **Labels:** `bug`, one for the area (`autopilot`, `map`, `sensors`, or a new one), and `in a published release` where that is confirmed
+- **Type:** `Bug`, for reports later. Only if GitHub offers types for this repository
+- **Milestone:** the release that should fix it
+- **Assignee, fields and projects** stay empty (Proposed)
+
+The backlog entry links to the issue, and the pull request with the fix closes it (`Fixes #<number>`). Issues are public: no names, no paths of a computer, and no saved games.
+
 | Bug | What happens |
 | --- | --- |
 | **It stops the game or makes it unplayable** | Fixed as quickly as possible, in the current release |
@@ -110,6 +127,7 @@ steps marked **(operator)** in [upstream-merge-and-review.md](upstream-merge-and
 | When | What |
 | --- | --- |
 | 2026-12-30 | The draft for more than one window joins the index. |
+| 2026-12-30 | Each bug gets an issue on GitHub: sec. 3 (Chris). |
 | 2026-12-30 | The draft for stray clouds and living far from home joins the index. |
 | 2026-12-30 | The list of Pioneer's 293 open issues joins the index. |
 | 2026-12-30 | The draft for pictures and screen control by the AI joins the index. |

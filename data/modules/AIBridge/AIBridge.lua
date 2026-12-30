@@ -1218,6 +1218,32 @@ local function watch()
 	event(text, 'an unknown ship is near')
 end
 
+-- cs53: the autopilot slows time down before it reaches something, and the speed that was asked for comes back afterwards. The AI and the player hear why.
+-- The first step down, the step to 1x and the way back end the AI's wait. The steps between only ride along with the next answer.
+local function tellWarp()
+	local P = Game.player
+	if Game.paused then return end
+	local now, asked = Game.GetTimeAcceleration(), Game.GetRequestedTimeAcceleration()
+	local was, name, distance, seconds = S.warp, Game.GetSlowedFor()
+	local function tell(text, wake)
+		event(text, wake)
+		if S.allowed then chatLine('note', text) else require 'Comms'.Message(text) end
+	end
+	if name then
+		if was and was.now == now and was.asked == asked and was.name == name then return end
+		S.warp = { now = now, asked = asked, name = name }
+		if was and was.now == now then return end -- another body, the same speed
+		tell(string.format('The autopilot slowed time from %s to %s: %s is %g km away, about %d s. Time goes back to %s by itself when the way is clear',
+			was and was.now or asked, now, name, km(distance), round(seconds), asked), (now == '1x' and 'the autopilot slowed time to 1x' or not was and 'the autopilot slowed time down'))
+	elseif was then
+		S.warp = nil
+		-- not when the flight is over, or when somebody has chosen another speed
+		if now == was.asked and asked == was.asked and P:GetFlightState() == 'FLYING' then
+			tell(string.format('%s is no longer in the way. Time goes at %s again', was.name, now), 'time goes fast again')
+		end
+	end
+end
+
 local function updateProgram()
 	if S.react then local by = S.react; S.react = nil; react(by) end
 	if S.allowed then defend() end
@@ -1871,13 +1897,26 @@ local commands = {
 		return { started = programInfo(p), replaced = replaced, next = 'use pioneer_wait; pioneer_time makes a long trip shorter' }
 	end },
 
-	time = { args = { acceleration = 'string' }, run = function(a)
+	time = { args = { acceleration = 'string', ignore_slowdown = 'string' }, run = function(a)
 		mayFly()
 		if not accels[a.acceleration] then error('unknown time acceleration. Nothing was done.', 0) end
+		if a.ignore_slowdown then -- cs53: the AI may overrule the autopilot, for this one body only (Chris)
+			local name, distance, seconds, hits, refused = Game.IgnoreSlowdown()
+			if not name then error('the autopilot is not slowing time down now. Nothing was done.', 0) end
+			if refused then error(name .. ' is where the autopilot takes the ship, and it is less than 5 minutes away. Time stays slow until the ship is there, or it could crash into it. Nothing was done.', 0) end
+			S.warp = nil
+			Game.SetTimeAcceleration(a.acceleration)
+			local reason = a.ignore_slowdown:sub(1, 200)
+			chatLine('note', string.format('The AI does not slow down for %s: %s', name, reason))
+			print(string.format('[AIBridge] slowdown for %s ignored at %g km, %s asked: %s', name, km(distance), a.acceleration, reason))
+			return { asked = a.acceleration, ignored = name, distance_km = km(distance),
+				warning = hits and string.format('the ship is on course to hit %s. Without braking or turning that is in about %d s of game time', name, round(seconds / 2)) or nil,
+				note = 'this counts only for ' .. name .. ', until the ship has passed it. The next thing on the way slows time down again' }
+		end
 		-- the game drops back to 10x while a ship leaves a station, so ask again when it is out
 		if S.program and S.program.state == 'leaving' then S.program.accel = a.acceleration end
 		Game.SetTimeAcceleration(a.acceleration)
-		return { asked = a.acceleration, note = 'near ships, stations and planets the game uses less by itself. It goes back to 1x when your program ends.' }
+		return { asked = a.acceleration, note = 'near ships, stations and planets the game uses less by itself, tells you why, and goes back to this speed when the way is clear. It goes back to 1x when your program ends.' }
 	end },
 
 	say = { args = { text = 'string' }, run = function(a)
@@ -2340,6 +2379,7 @@ Practice.orders = function() return S.allowed and S.orders.if_attacked .. ' ' ..
 ui.registerModule('game', { id = 'ai-bridge', showInHyperspace = true, draw = function()
 	if not S or not Game.player or not AIBridge.Port() then return end
 	updateProgram()
+	tellWarp()
 	watchFight()
 	watch()
 	Practice.update()
