@@ -13,14 +13,14 @@ metadata:
 | --- | --- |
 | **Change set** | cs58 |
 | **Work item** | B-262, [issue 181](https://github.com/mrchriswanderson/pioneer/issues/181) |
-| **Status** | `AWAITING REVIEW`, for r3.2 |
+| **Status** | `AWAITING REVIEW`, for r3.2. Seen to work in hidden games (2026-12-30) |
 | **Touches** | `src/Beam.cpp`, `src/Body.cpp` |
 | **Related** | [cs09](cs09-beam-crash.md), which changes `src/Beam.cpp` too |
 
 ## 1. Why
 
 A beam is saved with the type of an ordinary shot. When the game was loaded, `Body::FromJson` built an ordinary shot from it, missed values such as `life_span`, and stopped with "corrupt". The whole saved game was lost.
-**This is upstream's bug**, at `5aa96504b`. r2.1, r3 and r3.1 have the same code.
+It was repeated in a hidden game (sec. 4). **This is upstream's bug**, at `5aa96504b`. r2.1, r3 and r3.1 have the same code.
 
 ## 2. The design
 
@@ -44,8 +44,17 @@ Read in the code on 2026-12-30: does each one save what its loader needs?
 
 ## 4. Tests
 
-`CustomCodeBuildScripts/tests/beam-saves.sh` saves while a beam is in space, together with a shot, a missile, an explosion, a loose piece and two clouds. Then it loads that game, and once more without the values that cs58 added, as an older
-release saved it. **Not run yet** (2026-12-30).
+`CustomCodeBuildScripts/tests/beam-saves.sh` saves while a beam is in space, together with a shot, a missile, an explosion, a loose piece and hyperspace clouds. Then it loads that game, and once more without the values that cs58 added, as an
+older release saved it. It takes about 40 seconds.
+
+| In hidden games (2026-12-30) | Result |
+| --- | --- |
+| Without the repair, a game saved with a beam in it | Does not load: "This saved game cannot be loaded because it contains errors." |
+| With the repair, that same file | Loads with the same number of each object and the same target. The beam goes out |
+| With the repair, a new saved game | The same |
+| With the repair, a new one without the values of cs58 | The same |
+
+The program without the repair was `master` at `e0e5a8abf` in `src/Beam.cpp` and `src/Body.cpp`. A saved game made by the published r3.1 app was not tried.
 
 ## History
 

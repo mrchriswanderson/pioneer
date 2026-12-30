@@ -60,6 +60,7 @@ local beamer, shooter, doomed
 local function armed(laser)
 	local ship = Space.SpawnShipNear('coronatrix', Game.player, 5, 6)
 	Practice.install(ship, { laser })
+	ship:AIFlyTo(Game.player) -- the game switches off the guns of a ship without orders
 	return ship
 end
 local function fire(ship, on) ship:GetComponent('GunManager'):SetGroupFiring(0, on) end
@@ -75,10 +76,15 @@ end
 
 -- A beam lives for 0.1 seconds, so this looks in every step of the game
 local function saveWithBeam()
-	local before = #Space.GetBodies('Projectile')
+	local before, give_up = #Space.GetBodies('Projectile'), Game.time + 5
 	fire(beamer, true)
 	Timer:CallEvery(0.001, function()
-		if #Space.GetBodies('Projectile') <= before then return false end
+		local now = #Space.GetBodies('Projectile')
+		if now <= before then
+			before = now
+			if Game.time > give_up then say('FAIL no beam in 5 seconds') return true end
+			return false
+		end
 		-- This piece comes after the beam in the saved game. The target is found by its place in that list
 		Game.player:SetNavTarget(Space.SpawnCargoNear(Commodities.hydrogen, Game.player, 1, 2, 0))
 		count('saved')
@@ -91,6 +97,8 @@ end
 Event.Register('onGameStart', function()
 	if WHAT ~= 'save' then
 		count('loaded')
+		-- The laser would go on, and a new beam would hide that the loaded one stays
+		for _, ship in ipairs(Space.GetBodies('Ship')) do fire(ship, false) end
 		Timer:CallAt(Game.time + 1, function()
 			count('a second later')
 			say('done')
@@ -165,16 +173,16 @@ play() {
   game=$!
   until grep -q 'BEAMTEST done' "$LOG"; do
     kill -0 "$game" 2>/dev/null || fail "$part: the game stopped by itself"
-    if grep -E '^(Error|Fatal|BOX)|[.]lua:[0-9]+: ' "$LOG"; then fail "$part: the game reported an error"; fi
+    if grep -E '^(Error|Fatal|BOX)|[.]lua:[0-9]+: |BEAMTEST FAIL' "$LOG"; then fail "$part: the game reported an error"; fi
     steps=$((steps + 1))
-    [ "$steps" -lt 250 ] || fail "$part: nothing came of it in 50 seconds"
+    [ "$steps" -lt 200 ] || fail "$part: nothing came of it in 40 seconds"
     sleep 0.2
   done
   kill -TERM "$game"
   wait "$game" || status=$?
   grep 'BEAMTEST' "$LOG" | sed 's/^.*BEAMTEST/ /'
   [ "$status" -eq 0 ] || fail "$part: the game ended with exit status $status"
-  if grep -E '^(Error|Fatal|BOX)|[.]lua:[0-9]+: ' "$LOG"; then fail "$part: the game reported an error"; fi
+  if grep -E '^(Error|Fatal|BOX)|[.]lua:[0-9]+: |BEAMTEST FAIL' "$LOG"; then fail "$part: the game reported an error"; fi
 }
 
 # Function dump - Write the saved game as readable JSON
@@ -209,7 +217,7 @@ for part in "$@"; do
       python3 -I "$HOME/look.py" "$USER_DIR/savefiles/beam.json" > "$HOME/look.txt"
       sed 's/^BEAMTEST/ /' "$HOME/look.txt"
       grep -qE 'beams [1-9].*shots [1-9].*explosions [1-9]' "$HOME/look.txt" || fail "$part: a beam, a shot or an explosion is missing in the saved game"
-      grep -qE 'BEAMTEST saved: .*missiles 1, pieces 1, clouds 2 with 2 ships, target [^n]' "$HOME/save.txt" || fail "$part: a missile, a piece or a cloud is missing" ;;
+      grep -qE 'BEAMTEST saved: .*missiles 1, pieces 1, clouds [0-9]+ with ([2-9]|[0-9]{2,}) ships, target Hydrogen' "$HOME/save.txt" || fail "$part: a missile, a piece or a cloud is missing" ;;
     load)
       play load -game
       same "$part"

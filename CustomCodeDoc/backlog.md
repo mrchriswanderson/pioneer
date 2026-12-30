@@ -37,7 +37,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-263**. B-260 and B-270 to B-272 are used, so after B-269 comes B-273. B-245, B-247, B-248, B-250 to B-255 and B-232 to B-235 are taken by work that is not merged yet.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-277**. B-245, B-247, B-248, B-250 to B-255 and B-232 to B-235 are taken by work that is not merged yet.
   B-181, B-215 and B-221 to B-224 are taken by work that is not merged yet, and B-216 to B-219 are kept for the work on mined rocks. B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -296,6 +296,9 @@ Chris wants a ship computer after the example of [kOS](https://github.com/KSP-KO
 The thought behind it (Chris, 2026-12-29): the AI is not fast enough to think and fly. So it writes the code, or provides a program almost in real time, and the program reacts. The human
 can think and react in real time, and can take the controls at any moment. What a program knows depends on the ship's sensors.
 
+- [ ] **B-275** **The first work of r4: five small repairs from Pioneer** (Chris, 2026-12-30). The autopilot rolls without end, it hangs above the landing pad, an invisible wall when leaving a station, the guns fire while you only turn (B-271),
+  and the tank does not fill to 100% by scooping. Each one is tested in our game first. The list with pull requests, authors and licenses: [issue 201](https://github.com/mrchriswanderson/pioneer/issues/201)
+- [ ] **B-274** **Bug:** Saturn's moon Rhea is about 100 times too light. Correct our one number (Chris, 2026-12-30: r4): [issue 200](https://github.com/mrchriswanderson/pioneer/issues/200)
 - [ ] **B-043** **A computer in the ship**, with a CPU, a memory and ports. How fast the ship reacts depends on a chain: sensor, port, CPU, port. Better parts can
   be bought. A program that is too large does not load. Every new game starts with a slow one, with one short program (Chris, 2026-12-29)
 - [ ] **B-040** **Combat programs to load:** the AI or the player writes them in Lua, shut in a room of their own. In r4 they decide, such as attack, run, jam
@@ -395,6 +398,11 @@ The copilot flies a ship. The storybook agent fills the universe. It has an MCP 
 copilot (Chris, 2026-12-26). How it works is not designed yet. The first step was the mission agent in r2 (B-069).
 **The game controls what is real**, such as ships, scans, money and the law. The agent picks from that and writes the people and the plot.
 
+- [ ] **B-266** **Points on the flight line** where the autopilot turns around, brakes and arrives, with countdowns (Chris, 2026-12-30: "Let us put them into r5", for this one and the next four). It is his idea from Kerbal Space Program, and builds on B-256: [issue 195](https://github.com/mrchriswanderson/pioneer/issues/195)
+- [ ] **B-267** **Sort and filter** the Bulletin Board, the goods and your missions (Chris, 2026-12-30): [issue 196](https://github.com/mrchriswanderson/pioneer/issues/196)
+- [ ] **B-268** **The time of each message, and how many are unread** (Chris, 2026-12-30): [issue 197](https://github.com/mrchriswanderson/pioneer/issues/197)
+- [ ] **B-269** **How fast you climb or sink near a planet,** in the panel about it (Chris, 2026-12-30): [issue 198](https://github.com/mrchriswanderson/pioneer/issues/198)
+- [ ] **B-273** **Give up a mission, at a cost** (Chris, 2026-12-30). The cost is open: [issue 199](https://github.com/mrchriswanderson/pioneer/issues/199)
 - [ ] **B-070** **A storybook agent:** it makes stories, backstories, characters and other beings for the open star systems. The player can pick
   a genre. The agent checks what it makes against a knowledge base of its own before it goes into the game
 - [ ] **B-100** **Bounty hunters:** a band whose ships you destroyed hires one, with a name and a past. You fight, hide, pay, or find out who sent the hunter (Claude)
@@ -402,6 +410,10 @@ copilot (Chris, 2026-12-26). How it works is not designed yet. The first step wa
 - [ ] **B-102** **Smugglers:** a sealed box for a friendly captain, a police scan, and a choice that changes who trusts you (Claude)
 - [ ] **B-103** **Lurers:** pirates with a fake call for help (Claude)
 - [ ] **B-104** **Stories with bands:** a chapter can wait for a standing, and a choice can change two of them (Claude)
+- [ ] **B-276** **The escape pod flies back the way the ship came,** through the same hyperspace cloud, until a ship or a station saves the pilot (Chris, 2026-12-30, and yes to r5).
+  On its way the pod may also find another cloud that is not its own (Chris). Random clouds in every system get a design of their own.
+  By the code, the cloud stays for 2 days and the pod is slow, so the hole must be kept open for it. Today's rescue stays as the last way out, so nobody gets stuck. A pirate or a friend
+  who picks up the pod (B-123) fits in later: [issue 203](https://github.com/mrchriswanderson/pioneer/issues/203)
 - [ ] **B-122** **Insurance for the ship,** now that the escape pod works (Chris, 2026-12-29)
 - [ ] **B-176** **Fines for ships that dump things** or do not clean up after themselves, near a station. Four rules (Chris, 2026-12-29): every ship can be fined, not only the player; there are ten minutes to pick it up before the fine;
   good cargo counts too, with a small fine; and stations pay a little for cleaning up. The AI can do that job too. Amounts and details are a proposal: [catalog](2026-12-29-sensor-parts.md) sec. 10
@@ -622,12 +634,14 @@ Wanted, or only an idea. The label at the end says whose.
 **From Pioneer's own lists** (Chris, 2026-12-30: "we can review these items as part of our backlog also"). Chris chooses what we take. A chosen item gets a number of its own, or joins one that fits.
 
 - [ ] **B-257** **Pioneer's wishes for the screens,** pioneerspacesim/pioneer#5319: 37 items, of which 9 are done, 3 planned by us, 14 new and worth it, and 11 not for us: [issue 183](https://github.com/mrchriswanderson/pioneer/issues/183).
-  Among the new ones are the nodes of Kerbal Space Program, which Chris asked about on 2026-12-30. (Proposed) Two steps: in r4, points on the line where the autopilot turns around, brakes and arrives, with countdowns, together with B-256.
-  Later, burns of your own that you place and pull on the line, and that the autopilot or the copilot flies, with the real burn time counted (with B-030)
-- [ ] **B-261** **Pioneer's 12 planned and started issues:** one is repaired here (B-081) and one in part. For ten our code is the same, read and not tried. Each has an open pull request there. (Proposed) Take the repairs for six of them soon:
+  Five of the new ones are in r5: B-266 to B-269 and B-273 (Chris, 2026-12-30). (Proposed, later) Burns of your own that you place and pull on the line, and that the autopilot or the copilot flies, with the real burn time counted (with B-030). The others wait
+- [ ] **B-261** **Pioneer's 12 planned and started issues:** one is repaired here (B-081) and one in part. For ten our code is the same, read and not tried. Each has an open pull request there. Five repairs (B-275) and Rhea (B-274) are in r4 (Chris, 2026-12-30). The others wait:
   [issue 182](https://github.com/mrchriswanderson/pioneer/issues/182)
-- [ ] **B-262** **Bug, from the original Pioneer, also in r2.1, r3 and r3.1:** a game that is saved while a beam laser fires cannot be opened again. The repair is for r3.2, because the player loses
+- [x] **B-262** **Bug, from the original Pioneer, also in r2.1, r3 and r3.1:** a game that is saved while a beam laser fires could not be opened again. Seen in a hidden game. The repair is for r3.2, because the player loses
   the game, and it opens games that are already broken too: [issue 181](https://github.com/mrchriswanderson/pioneer/issues/181), [cs58](change-sets/cs58-beam-saves.md)
+- [ ] **B-263** **Bug, from the original Pioneer, also in r2.1, r3 and r3.1:** the game stops when you jump to another star soon after a search and rescue mission. Read in the code, not seen by us. Two players of the original game saw it: [issue 191](https://github.com/mrchriswanderson/pioneer/issues/191)
+- [ ] **B-264** **Bug, from the original Pioneer, also in r2.1, r3 and r3.1:** a save that fails, such as on a full disk, destroys the older save with the same name. Read in the code, not seen by us: [issue 192](https://github.com/mrchriswanderson/pioneer/issues/192)
+- [ ] **B-265** **Bug, from the original Pioneer, also in r2.1, r3 and r3.1:** in the list of missions, setting the way back from a finished mission can crash the game. Read in the code, not seen by us, and probably rare: [issue 193](https://github.com/mrchriswanderson/pioneer/issues/193)
 
 **Age, time and technology** (Chris, 2026-12-29). They belong to B-130 and B-137 in r5, to B-131 in r6, and to B-132, B-134 and B-194 in r8, and are **still being discussed**.
 
@@ -752,6 +766,10 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | B-276, the pod's way home, is confirmed for r5. The pod may also find another hyperspace cloud (Chris). |
+| 2026-12-30 | New: B-276, the escape pod flies back the way the ship came, through the same hyperspace cloud (Chris). r5 is a proposal. |
+| 2026-12-30 | Chris chose from Pioneer's two short lists: B-274 and B-275 for r4, and B-266 to B-269 and B-273 for r5. |
+| 2026-12-30 | New, with no release yet: the bugs B-263 to B-265, found while we read [Pioneer's 293 open issues](2026-12-30-pioneer-open-issues.md) (Chris). |
 | 2026-12-30 | New, with no release yet: the bugs B-260, fuel of the side thrusters, B-270, the autopilot and stations at 10,000x, B-271, lasers that fire on a turn, and B-272, endless money. The original Pioneer has all four. |
 | 2026-12-30 | New, with no release yet: B-257 and B-261, two lists of Pioneer that we go through (Chris), and the bug B-262, a saved game that cannot be opened again. |
 | 2026-12-30 | New, with no release yet: the bugs B-258, colors of the ship from the cockpit, and B-259, decimals in the system editor. The original Pioneer has both. |
