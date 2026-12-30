@@ -335,7 +335,7 @@ $file
       *) fails=$((fails + 1)); report FAIL "$file has no change log at its end: CustomCodeDoc/README.md sec. 2" ;;
     esac
   done < <(without_log "${files[@]}")
-  if [ "$fails" -eq 0 ]; then report PASS "our files and the ones we changed have a change log at the end (${#files[@]} files, without the $later below)"; fi
+  if [ "$fails" -eq 0 ]; then report PASS "our files and the ones we changed have a change log at the end ($((${#files[@]} - later)) files)"; fi
   if [ "$later" -gt 0 ]; then report WARN "$later files get their change log after the open pull requests that change them: LOG_LATER in this script"; fi
 }
 
