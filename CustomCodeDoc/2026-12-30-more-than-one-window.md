@@ -1,15 +1,15 @@
 ---
 name: 2026-12-30-more-than-one-window
-description: Draft design for more than one window (B-247) -- a second screen in a web browser, a split screen, and panels on another monitor. What the code allows today, what each way costs, which data the browser gets, and how it stays safe and fair. Read it before you add a window, a web page or a new reader to the AI bridge.
+description: Draft design for more than one window (B-247, B-248) -- a second screen in a web browser, a split screen, and panels on another monitor. What the code allows today, what each way costs, which data the browser gets, and how it stays safe and fair. Read it before you add a window, a web page or a new reader to the AI bridge.
 metadata:
-  status: draft -- the question is Chris's (2026-12-30), everything marked (Proposed) waits for Chris; nothing is built or tested
+  status: draft -- decided by Chris (2026-12-30) are the browser screen and the pull-out panels, both in the backlog without a release; everything marked (Proposed) waits for Chris; nothing is built or tested
   owner: Chris
   written: 2026-12-30
 ---
 
 # More than one window
 
-**What this is.** A proposal for B-247 in the [backlog](backlog.md), [issue 164](https://github.com/mrchriswanderson/pioneer/issues/164). **What this is not:** code, or a promise. Nothing was run. The code was read at `41bda0963`.
+**What this is.** The draft for two items in the [backlog](backlog.md): B-247, a second screen in a browser ([issue 164](https://github.com/mrchriswanderson/pioneer/issues/164)), and B-248, panels that you pull out ([issue 167](https://github.com/mrchriswanderson/pioneer/issues/167)). **What this is not:** code, or a promise. Nothing was run. The code was read at `41bda0963`.
 
 **What Chris asked** (2026-12-30): "Also how do we get more than one window?" It came with the wish that the AI can change the screens, which is B-246: [draft](2026-12-30-ai-pictures-and-screen.md).
 
@@ -17,10 +17,10 @@ metadata:
 | --- | --- |
 | **Can the game do it today?** | No. It has one window, and shows one screen at a time (sec. 1) |
 | **What are the ways?** | A second screen in a web browser, a split screen in the window, or panels that you pull out (sec. 2) |
-| **Which one first?** | The browser. It leaves the drawing of the game alone (sec. 3) |
+| **Which ones do we want?** | The browser screen and the pull-out panels (decided). The browser first, because it leaves the drawing of the game alone. The split screen is only an idea |
 | **Does it know more than the ship?** | No. It reads what the AI reads, by the same sensor rule (sec. 3.3) |
 | **Can others see it?** | Only this computer, unless you allow more (sec. 3.4) |
-| **When?** | After r4. No release is chosen |
+| **When?** | In the backlog, no release chosen (decided) |
 
 ## 1. What the code has today
 
@@ -41,7 +41,7 @@ metadata:
 | **2. Split screen in the window** | The flight and a map side by side, with the real graphics | The game must draw two screens in each frame, and send the mouse and keys to the right one | Slower, and small on one monitor. Not on two, unless the window spans both |
 | **3. Panels pulled out** | The radar, the AI copilot and other panels as windows of their own | Our drawing code has to learn more windows, with a graphics context for each. The game passes none to the library today | Panels only: the flight and the maps are not panels. Full screen on a Mac may be a problem, not checked |
 
-**Recommended: 1, then 2 if you miss the real map, and 3 last.** Way 1 cannot make the game draw wrongly, and if the page has a fault, the flight goes on.
+**Decided (Chris, 2026-12-30):** "Like the "Second screen in a browser" idea and so write up, and the "Pull-out panels" would be great." Both go into the backlog. Way 2 stays an idea without an entry. The order, 1 before 3, is **(Proposed)**: way 1 cannot make the game draw wrongly, and if the page has a fault, the flight goes on.
 
 ## 3. The browser screen (Proposed)
 
@@ -92,7 +92,8 @@ metadata:
 | **1** | The button, the door that only reads, and a page with ship, radar list, places and chat |
 | **2** | The drawn system map, and "show me" by the AI on the page |
 | **3** | A tablet or another computer, with its own design for safety |
-| **4** | Split screen, if the page does not do enough |
+
+These steps are for the browser screen. The panels can be planned alone (sec. 6).
 
 **Step 1 is done when:**
 
@@ -102,15 +103,40 @@ metadata:
 - every order through the page's door is refused;
 - the frame rate with and without the page was measured.
 
-## 6. For Chris to decide
+## 6. Pull-out panels, B-248 (Proposed)
 
-| | Question | Choices | Recommended |
+**What you do:** take a panel by its title and drag it out of the game's window, to another monitor. Drag it back, or close it, and it is in the game again. The game remembers the place.
+
+| Panel | Can it go out? |
+| --- | --- |
+| **AI copilot** | First. It has a title and can be moved already |
+| **Radar, target scanner, ship data** | Later. They are fixed to the screen, so each must become movable first |
+| **Flight, system map, galaxy map** | No. They are not panels, but the picture itself |
+| **Questions with Yes and No** | They stay with the AI copilot panel, wherever it is |
+
+**What it takes:**
+
+1. Switch the feature on in the window library, and give it the game's graphics context, which it does not get today.
+2. Teach `PiGuiRenderer.cpp` to draw into more than one window.
+3. Send the mouse and the keys to the right window. Keys that fly the ship must work when a panel has the focus, or the game must say that they do not.
+4. Try it with the AI copilot panel alone, before any other.
+
+**To check first:** the full screen mode on a Mac, screens with different pixel sizes, and the frame rate.
+
+**What it means for others:** the AI's pictures hold the game's main window (B-246). Whether a panel that was pulled out is in them has to be decided. The sensor rule changes nothing, because a panel shows the same as before. The lock of B-246 counts for it too.
+
+**Done when:** the AI copilot panel works on a second monitor, with chat, Yes and No, and flying goes on; it is back at its place after a restart, also when that monitor is gone; and the frame rate was measured.
+
+## 7. Decided by Chris, 2026-12-30
+
+| | Question | Choices | Decided |
 | --- | --- | --- | --- |
-| **1** | Which way comes first? | A. The browser. B. Split screen. C. Panels pulled out | **A** |
-| **2** | Which release? | Open. After r4 | Not chosen |
+| **1** | Which ways do we want? | The browser, a split screen, panels pulled out | **The browser and the panels** |
+| **2** | Which release? | | **In the backlog,** none chosen |
 
 ## History
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | Chris wants the browser screen and the pull-out panels, both in the backlog. New: sec. 6, the panels (B-248). |
 | 2026-12-30 | Written, after Chris asked for more than one window. |

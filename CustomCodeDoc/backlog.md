@@ -37,7 +37,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-248**. B-245 and B-232 to B-235 are taken by work that is not merged yet.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-249**. B-245 and B-232 to B-235 are taken by work that is not merged yet.
   B-181, B-215 and B-221 to B-224 are taken by work that is not merged yet, and B-216 to B-219 are kept for the work on mined rocks. B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -596,8 +596,10 @@ Wanted, or only an idea. The label at the end says whose.
 - [ ] **B-034** The game can wait while the AI thinks
 - [ ] **B-039** The renderer in the long term: [open-points.md](open-points.md) sec. 1
 - [ ] **B-044** **Machine learning modules**, trained on simulated fights and installed like a program (Chris)
-- [ ] **B-247** **More than one window,** such as the flight on one monitor and a map or the ship's data on another (Chris, 2026-12-30: "how do we get more than one window?"). (Proposed) First a second screen in a web browser that only shows,
-  fed by the AI bridge, on this computer only and by the sensor rule. Then a split screen, and panels that can be pulled out last. After r4. **Chris has not chosen a release:** [issue 164](https://github.com/mrchriswanderson/pioneer/issues/164), [draft](2026-12-30-more-than-one-window.md)
+- [ ] **B-247** **A second screen in a web browser,** for another monitor (Chris, 2026-12-30: "how do we get more than one window?", and yes to this way). (Proposed) It shows the ship, the radar list, missions and the chat with the AI, and later a map. It only
+  shows, is fed by the AI bridge, follows the sensor rule, and works on this computer only. **No release (Chris):** [issue 164](https://github.com/mrchriswanderson/pioneer/issues/164), [draft](2026-12-30-more-than-one-window.md)
+- [ ] **B-248** **Pull-out panels:** pull a panel, such as the AI copilot or the radar, out of the window onto another monitor (Chris, 2026-12-30: "would be great"). The window library can do it, our drawing code cannot yet. (Proposed) After B-247, and the
+  AI copilot panel first. **No release (Chris):** [issue 167](https://github.com/mrchriswanderson/pioneer/issues/167), [draft](2026-12-30-more-than-one-window.md) sec. 6
 - [ ] **B-052** More facts about planets and star systems for the AI (Claude). The screenshots moved to B-246
 - [ ] **B-054** **A name and a look of our own for the project** (Claude's idea; Chris asked for a recommendation on 2026-12-29). A draft plan:
   [2026-12-29-own-identity.md](2026-12-29-own-identity.md). The name, the pictures and the time are Chris's choice
@@ -729,7 +731,7 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 
 | When | What |
 | --- | --- |
-| 2026-12-30 | New, with no release yet: B-247, more than one window (Chris). B-246 gets a lock for the screen with three steps (Chris). |
+| 2026-12-30 | New, with no release yet: B-247, a second screen in a web browser, and B-248, pull-out panels (Chris). B-246 gets a lock for the screen with three steps (Chris). |
 | 2026-12-30 | New: B-246, the AI copilot takes a picture of the game and shows things on the screen (Chris). It takes the screenshots over from B-052. Pictures come in r4 (Chris). |
 | 2026-12-30 | New: B-243, the game can close when the ship of a selected hyperspace cloud arrives. Found by reading the code. r4 is a proposal. |
 | 2026-12-30 | New, with no release yet: B-244, the Hypercloud Analyzer as part of the story and of mapping (Chris). r5 is a proposal. |
