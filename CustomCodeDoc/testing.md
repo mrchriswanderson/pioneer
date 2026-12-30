@@ -41,7 +41,7 @@ name it: `CustomCodeBuildScripts/test-mac.sh --no-build renderer`.
 - **A test that hangs is stopped at its limit and fails.** So is everything it started.
 - **Your own game is safe.** Each test has an empty home folder, so it never sees your settings or saved games. It does not close a
   game that is open.
-- **No window opens**, except when the game cannot start at all: then its own error message can appear until the limit.
+- **No window and no message box opens.** What a box would say is a line in the log that starts with `BOX`.
 
 ## 2. Add a test
 
