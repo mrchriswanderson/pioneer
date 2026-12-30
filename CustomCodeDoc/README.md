@@ -29,7 +29,7 @@ the `CustomCode*` folders, `wiki/` and `business-brain/`. **What this is not:** 
 | To... | Open |
 | --- | --- |
 | See the backlog and the checklist of each release | [backlog.md](backlog.md) |
-| Know what an AI captain is told, pick a personality, or read where the project is heading | [business-brain/README.md](../business-brain/README.md) |
+| Know what your AI, the first officer, is told, pick a personality, or read where the project is heading | [business-brain/README.md](../business-brain/README.md) |
 | Read the plan for the AI copilot and AI-flown ships | [2026-12-25-ai-ships-and-copilot.md](2026-12-25-ai-ships-and-copilot.md) |
 | Know what an AI needs access to in the game, area by area | [ai-agent-options.md](ai-agent-options.md) |
 | Compare our copilot with KSP AI Bridge, its model | [ksp-ai-bridge-features.md](ksp-ai-bridge-features.md) |
@@ -101,6 +101,7 @@ steps marked **(operator)** in [upstream-merge-and-review.md](upstream-merge-and
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | The player's AI is called the first officer (Chris). |
 | 2026-12-29 | The draft for factions and wars joins the index. |
 | 2026-12-29 | The draft for industry joins the index. |
 | 2026-12-29 | The draft plan for our own identity joins the index. |

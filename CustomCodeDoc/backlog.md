@@ -341,7 +341,7 @@ A small release right after r4 (Chris, 2026-12-29). It needs the tracks and the 
   drones that have no program of their own yet (B-157). The ship can link into an array, and sees whether it works ([design](2026-12-29-ship-computer-and-sensors.md) sec. 11, a proposal).
   Decided too (Chris): your own array with drones and satellites, a station's for a fee, and a friendly band's by a deal
 - [ ] **B-202** **A database in the ship computer:** whom you met, where, what they flew and what happened (Chris, 2026-12-29: "I like the database in the computer"). A program looks things up in real
-  time, such as "this ship attacked us before", which a language model cannot do. The AI reads and tidies the same records between fights. Storage is limited, and a part to buy. It is not the captain's
+  time, such as "this ship attacked us before", which a language model cannot do. The AI reads and tidies the same records between fights. Storage is limited, and a part to buy. It is not the first officer's
   memory (B-080). It is lost with the ship unless there is a backup, and an escape pod with a backup port keeps the data (Chris, 2026-12-29). r4.1 and the other details are Claude's proposal: [design](2026-12-29-ship-computer-and-sensors.md) sec. 5.6
 
 ### 4.3 Release r5: living stories
@@ -402,9 +402,9 @@ copilot (Chris, 2026-12-26). How it works is not designed yet. The first step wa
 - [ ] **B-036** **AI captains** with ships of their own, first one and then three
 - [ ] **B-037** **An AI explorer** that travels from system to system by itself and keeps a logbook
 - [ ] **B-045** **Memory:** a ship's log, saved with the game, that a new session or another model can read. Its space is limited, so the AI has to choose what to keep (Chris)
-- [ ] **B-080** **A captain's memory** that can be saved and moved to another ship or another AI, and perhaps lost, traded or stolen. Described below (Chris)
+- [ ] **B-080** **The first officer's memory** that can be saved and moved to another ship or another AI, and perhaps lost, traded or stolen. Described below (Chris)
 - [ ] **B-046** **The context window as part of the game:** a gauge shows how full it is. The game can only estimate it, from what it sends and receives (Chris)
-- [ ] **B-105** **False names:** a ship that you know comes back under another name, and a captain with a memory can notice it (Claude)
+- [ ] **B-105** **False names:** a ship that you know comes back under another name, and a first officer with a memory can notice it (Claude)
 - [ ] **B-183** **A shipyard where you pay to store a ship** (Chris, 2026-12-29). It means that you can own more than one ship. Today you own exactly one: when you buy a ship, the
   station takes the old one as part of the price, and puts it up for sale (`data/pigui/modules/station-view/04-shipMarket.lua:163`). So the game first needs a list of your stored
   ships, with their place, equipment, cargo and state, that is kept in the saved game (Claude, read in the code, not run). It fits with the AI buying and selling ships (B-058)
@@ -416,13 +416,13 @@ copilot (Chris, 2026-12-26). How it works is not designed yet. The first step wa
   - The game already counts the time that somebody sleeps, but nothing adds to it yet ([cs30](change-sets/cs30-age.md)). The need for a watch is also in the
     [technology tree](2026-12-29-technology-tree.md)
 
-**A captain's memory as part of the game (B-080).** Chris likes the idea of storing an agent's memory and making it part of the play
+**The first officer's memory as part of the game (B-080).** Chris likes the idea of storing an agent's memory and making it part of the play
 (2026-12-26). The details are Claude's suggestions:
 
-- **What it is.** The log (B-045) says what happened to a ship. The memory is what the captain learned from it: which stations pay well,
-  who keeps their word, how a certain pirate fights. It belongs to the captain, not to the ship.
-- **What you can do with it.** Save it, move it to another ship, or give it to another AI model, which then carries on as the same captain.
-- **Why it matters in play.** Its space is limited, as in B-045 and B-046, so the captain has to choose what to keep. It could also be lost
+- **What it is.** The log (B-045) says what happened to a ship. The memory is what the first officer learned from it: which stations pay well,
+  who keeps their word, how a certain pirate fights. It belongs to the first officer, not to the ship.
+- **What you can do with it.** Save it, move it to another ship, or give it to another AI model, which then carries on as the same first officer.
+- **Why it matters in play.** Its space is limited, as in B-045 and B-046, so the first officer has to choose what to keep. It could also be lost
   with the ship unless there is a copy, traded, or stolen by someone who then knows what you know.
 - **What stays outside.** Only what happened in the game goes into it, never private things from the player's computer or AI account. A
   memory that comes from someone else is information for the AI, not orders to it.
@@ -623,6 +623,7 @@ station of your own (B-148, B-155). The details are Claude's proposal: [draft](2
 | --- | --- |
 | 2026-12-29 | B-202: the database is lost with the ship unless there is a backup. An escape pod with a backup port keeps it (Chris). |
 | 2026-12-29 | New: B-202, a database in the ship computer (Chris). r4.1 is Claude's proposal. |
+| 2026-12-29 | **From today, the player's AI is called the first officer** (Chris). The player is the captain, and the ship computer runs the programs. Older entries, change sets and dated decisions keep "AI captain". An AI with a ship of its own is still a captain (B-036, B-143). |
 | 2026-12-29 | B-195 to B-201 have a design, as a draft. |
 | 2026-12-29 | New in r7: factions, wars, and people who belong somewhere, B-195 to B-201 (Chris). |
 | 2026-12-29 | New in r3.1: B-182, the AI buys and sells ships (Chris). |
