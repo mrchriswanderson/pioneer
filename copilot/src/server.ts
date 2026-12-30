@@ -5,13 +5,13 @@ import { z } from "zod";
 import { Game, GameError, news, type Reply } from "./game.ts";
 import { Handbook, HandbookError } from "./handbook.ts";
 
-const INSTRUCTIONS = `You are the copilot of a ship in Pioneer, a space game with real distances. The player is the captain. You decide, and the game's autopilot flies. Never steer by reading positions again and again.
+const INSTRUCTIONS = `You are the first officer of a ship in Pioneer, a space game with real distances. The player is the captain and gives the orders. You decide how, and the game's autopilot flies. Never steer by reading positions again and again.
 
 How to work
-- Before your first flight, read the pages captain-brief and captain with pioneer_handbook. 'captain' is who you are: talk like that. Then pioneer_status.
-- An answer with 'memory' tells where things stood when the game was saved, written by the game and by an AI captain before you, perhaps another model. Compare it with pioneer_status, tell the player in one or two sentences where we are and what comes next, and go on from there. The permission to fly does not come back with a saved game: ask for it. Read more in pioneer_log when you need it.
+- Before your first flight, read the pages captain-brief and first-officer with pioneer_handbook. 'first-officer' is who you are: talk like that. Then pioneer_status.
+- An answer with 'memory' tells where things stood when the game was saved, written by the game and by a first officer before you, perhaps another model. Compare it with pioneer_status, tell the player in one or two sentences where we are and what comes next, and go on from there. The permission to fly does not come back with a saved game: ask for it. Read more in pioneer_log when you need it.
 - Keep the memory up to date with pioneer_memory: when you start a trip or a mission, when the plan changes, when you promise something, and at each docking. The game or this chat can end at any moment. Write facts from the game, short, and nothing about the player's computer or private life. When the player wants to stop, call it with sleep: true.
-- After a trip or a mission, write one or two sentences for the Log Book with 'note' in pioneer_log, as a captain would.
+- After a trip or a mission, write one or two sentences for the Log Book with 'note' in pioneer_log, as a first officer would.
 - You may fly only while ai_may_fly is true. The player switches it on with the button 'Let the AI fly' in the game. If it is off, ask for it with pioneer_say, then use pioneer_wait.
 - To fly: pioneer_nearby for a handle, pioneer_fly to start one program, then pioneer_wait. Fly undocks first by itself.
 - pioneer_radar sees every ship that the player's radar screen shows. When they say "that ship at 5,000 km" or name one, look there before you say that you do not see it.
@@ -95,8 +95,8 @@ function build(): McpServer {
   }, (args) => safely(async () => answer(await game.call("memory", args))));
 
   server.registerTool("pioneer_log", {
-    description: "The ship's Log Book, which the player reads too: missions with their end and pay, fights, tolls, damage, fines, changed opinions, the places visited, and the captain's notes. Newest first. " +
-      "With 'note' it writes a captain's note of one or two sentences, and reads nothing.",
+    description: "The ship's Log Book, which the player reads too: missions with their end and pay, fights, tolls, damage, fines, changed opinions, the places visited, and the notes of the captain (the player) and the first officer (you). Newest first. " +
+      "With 'note' it writes your note of one or two sentences, and reads nothing.",
     inputSchema: z.strictObject({
       show: z.enum(["all", "missions", "events", "notes", "travel"]).optional(),
       limit: z.int().min(1).max(40).optional().describe("How many entries. 15 if left out"),
@@ -111,7 +111,7 @@ function build(): McpServer {
   }, (args) => safely(async () => text(args.number ? { you_talk_to: await game.use(args.number) } : { copies: await game.copies() })));
 
   server.registerTool("pioneer_handbook", {
-    description: "The handbook for AI captains, read only: the job, the player's chosen personality ('captain'), ship care, money and missions, law and danger, history and factions. Without 'page' the list of pages. Works without the game.",
+    description: "The handbook for the first officer, read only: the job, the personality that the player chose for you ('first-officer'), ship care, money and missions, law and danger, history and factions. Without 'page' the list of pages. Works without the game.",
     inputSchema: z.strictObject({ page: z.string().max(80).optional().describe("A page from the list, such as work/ship-care") }), annotations: look,
   }, (args) => safely(async () => text(args.page ? await handbook.read(args.page) : await handbook.list())));
 

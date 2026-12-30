@@ -5,7 +5,7 @@
   },
   "NOTES": {
     "description": "Kind of log entry: notes that the player or the AI has written. Also a checkbox that shows or hides them",
-    "message": "Captain's notes"
+    "message": "Notes"
   },
   "MISSIONS": {
     "description": "Kind of log entry: missions that were accepted or have ended. Also a checkbox that shows or hides them",
@@ -21,7 +21,7 @@
   },
   "AI_COPILOT": {
     "description": "The writer of a note, when the AI wrote it",
-    "message": "The AI copilot"
+    "message": "Your first officer"
   },
   "WHAT": {
     "description": "Label before the description of what happened",

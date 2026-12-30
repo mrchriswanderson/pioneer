@@ -1,5 +1,5 @@
 // FORK: cs19 -- CustomCodeDoc/change-sets/cs19-log-book.md
-// The memory of an earlier captain has to reach the AI with any answer, also with a refusal.
+// The memory of an earlier first officer has to reach the AI with any answer, also with a refusal.
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { news, type Reply } from "../src/game.ts";

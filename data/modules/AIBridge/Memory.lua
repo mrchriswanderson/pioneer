@@ -3,7 +3,7 @@
 
 -- FORK: cs19 -- CustomCodeDoc/change-sets/cs19-log-book.md
 --
--- The memory of the AI captain, saved with the game: what it was doing, its plan, and what it owes the player. The next AI gets it first,
+-- The memory of the first officer, the player's AI, saved with the game: what it was doing, its plan, and what it owes the player. The next AI gets it first,
 -- also when it is another model. Two parts:
 --   facts  what the game itself knows. They go into every saved game, also when nobody said goodbye
 --   notes  the AI's own words. Only the AI writes them

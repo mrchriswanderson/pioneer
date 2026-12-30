@@ -49,7 +49,7 @@
   },
   "KEPT": {
     "description": "What the player still has",
-    "message": "Kept: your money, your Log Book, your reputation, and your AI copilot with its memory."
+    "message": "Kept: your money, your Log Book, your reputation, and your first officer with its memory."
   },
   "GONE": {
     "description": "What the player has lost",

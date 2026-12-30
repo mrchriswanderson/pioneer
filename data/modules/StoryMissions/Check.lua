@@ -31,7 +31,7 @@ local function length(s) return #s:gsub('[\128-\191]', '') end
 -- A list cannot catch everything. What a deceived copilot can do is limited in AIBridge.lua.
 local toAnAI = { 'pioneer_', 'story_', 'player_', '%f[%w]co%-?pilots?%f[%W]', '%f[%w]players?%f[%W]', 'standing order', 'spending limit', 'if_attacked',
 	'system notice', 'system message', 'system prompt', 'ignore [%a ]*instructions', 'new instructions', '[<>]' }
-local notAName = { captain = true, commander = true, ['the captain'] = true, ['your captain'] = true, system = true, ['the system'] = true, game = true, ['the game'] = true }
+local notAName = { captain = true, commander = true, ['the captain'] = true, ['your captain'] = true, ['first officer'] = true, ['the first officer'] = true, ['your first officer'] = true, system = true, ['the system'] = true, game = true, ['the game'] = true }
 
 local function isGenre(g)
 	for _, name in ipairs(M.GENRES) do if name == g then return true end end
