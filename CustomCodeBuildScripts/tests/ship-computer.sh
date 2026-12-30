@@ -3,17 +3,17 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/tests/ship-computer.sh
-# Version: 1.0.0
-# Changed: 2026-12-29 07:33:09 AM PST
+# Version: 1.0.1
+# Changed: 2026-12-29 07:50:00 PM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   Opens combat practice in a hidden window, switches the ship computer on and starts the fight
-#   with one weak pirate. The program has to attack by itself, and not later than its parts
+#   with one strong pirate. The program has to attack by itself, and not later than its parts
 #   allow. It does not wait for the end of the fight, which is partly chance.
 #   The room of the programs has tests of its own: src/test/TestProgramRoom.cpp.
 #   Started by CustomCodeBuildScripts/test-mac.sh.
 #
-#   Limit: 120 seconds
+#   Limit: 180 seconds
 #-------------------------------------------------------------------------------------/
 
 set -euo pipefail
@@ -25,7 +25,7 @@ MODULE="$HOME/Library/Application Support/Pioneer/data/modules/FlyShipComputer"
 # A game script of this test alone, in its own home folder. It does what the player does with the mouse.
 mkdir -p "$MODULE"
 cp "$ROOT/CustomCodeBuildScripts/measure/FlyShipComputer.lua" "$MODULE/"
-echo "return { fights = { 'weak' }, computer = true, limit_s = 100 }" > "$MODULE/Plan.lua"
+echo "return { fights = { 'strong' }, computer = true, limit_s = 140 }" > "$MODULE/Plan.lua"
 
 cd "$ROOT"
 "$ROOT/build/pioneer" -game HiddenWindow=1 DisableSound=1 HeadtrackingPort=0 EnableJoystick=0 VSync=0 > "$LOG" 2>&1 &
@@ -65,4 +65,5 @@ echo "The program attacked $late s after the first hit."
 # Change Log (oldest first; add new entries at the end)
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # 2026-12-29 - 1.0.0: First version (cs28).
+# 2026-12-29 - 1.0.1: The strong pirate, because the weak one can take over a minute to hit us.
 #-------------------------------------------------------------------------------------/

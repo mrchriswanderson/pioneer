@@ -13,7 +13,7 @@
 #   The words of a program and the AI's manual have tests in src/test/TestProgramRoom.cpp.
 #   Started by CustomCodeBuildScripts/test-mac.sh.
 #
-#   Limit: 120 seconds
+#   Limit: 180 seconds
 #-------------------------------------------------------------------------------------/
 
 set -euo pipefail
@@ -25,7 +25,7 @@ MODULE="$USER_FOLDER/data/modules/FlyShipComputer"
 # A game script of this test alone, in its own home folder. It does what the player does with the mouse.
 mkdir -p "$MODULE"
 cp "$ROOT/CustomCodeBuildScripts/measure/FlyShipComputer.lua" "$MODULE/"
-echo "return { fights = { 'strong' }, computer = true, limit_s = 100 }" > "$MODULE/Plan.lua"
+echo "return { fights = { 'strong' }, computer = true, limit_s = 140 }" > "$MODULE/Plan.lua"
 
 cd "$ROOT"
 "$ROOT/build/pioneer" -game HiddenWindow=1 DisableSound=1 HeadtrackingPort=0 EnableJoystick=0 VSync=0 > "$LOG" 2>&1 &

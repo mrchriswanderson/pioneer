@@ -76,7 +76,7 @@ stub.AIBridge = setmetatable({ Port = function() return 1 end, IsWaiting = funct
 	Next = function() local q = table.remove(queue, 1); if q then return q.id, q.req, false end end, Reply = function(id, text) answers[id] = text end }, { __index = anything })
 stub.Serializer = setmetatable({ Register = function(_, name, _, load) if name == 'AIBridgeFightLog' then saved = load end end }, { __index = function() return function() end end })
 -- Our other scripts have nothing to say here
-stub['modules.AIBridge.Practice'] = { active = false, carried = function() end, status = function() end, update = function() end, draw = function() end }
+stub['modules.AIBridge.Practice'] = { active = false, fighting = function() return false end, carried = function() end, status = function() end, update = function() end, draw = function() end }
 stub['modules.AIBridge.Memory'] = { start = function() end, update = function() end, touch = function() end, read = function() end, stop = function() end }
 stub['modules.StoryMissions.Bridge'] = { update = function() end, draw = function() end }
 for _, name in ipairs { 'TollTakers.TollTakers', 'PirateTypes.PirateTypes' } do stub['modules.' .. name] = { demand = function() end } end
