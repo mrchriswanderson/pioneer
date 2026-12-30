@@ -19,7 +19,7 @@ metadata:
 
 ## 1. Why (Chris, 2026-12-29)
 
-"Right now let us track age, do we do that today?" The game did not. The stories around age come in r5, and hibernation in r8.
+"Right now let us track age, do we do that today?" The game did not. The stories around age come in r5, and hibernation in r6 (B-131), with very long sleeps in r8 (B-194).
 **Age changes nothing else yet:** no skills, wages, retirement or death.
 
 ## 2. Two clocks

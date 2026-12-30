@@ -2,7 +2,7 @@
 name: map-discovery
 description: Draft design for a map that you discover (B-172) -- what is hidden and what is public, how planets are found, maps that people own, sell and fake, finds that help you travel, and what it costs in the engine and may break. Read it before you change what the galaxy map, the system map or the copilot shows about a star system.
 metadata:
-  status: draft -- decided by Chris (2026-12-29) are the seven answers in sec. 8 and the finder's name on the map (sec. 4.2); the rest is a proposal, and nothing is built or tested
+  status: draft -- decided by Chris (2026-12-29) are the seven answers in sec. 8, the finder's name on the map (sec. 4.2) and the wish for a living map with explorers and their logs (sec. 4.3 and 4.4); the rest is a proposal, and nothing is built or tested
   owner: Chris
   written: 2026-12-29
 ---
@@ -22,6 +22,7 @@ see everything compared to maybe a discovery of each of the planets throughout t
 | **Who names things?** | Whoever lives there. You name only what is on nobody's map (decided, sec. 4.1) |
 | **Who gets the credit?** | The first pilot to find something. Their name stands beside it on the map (decided, sec. 4.2) |
 | **How do you find things?** | Large planets by looking from far away, small ones by going near, hidden things with better sensors, and some with a map from somebody else |
+| **Does the map change?** | Yes. People give you maps of their home, and travelers make the known part grow (wanted by Chris, sec. 4.3). The logs of lost explorers fill gaps (sec. 4.4) |
 | **What is a map worth?** | You sell it, trade it, publish it, or keep it. It can be old, or a lie |
 | **What does it cost to build?** | The first part is mostly scripts, with a small change in C++ (sec. 6) |
 | **The biggest trap** | The game's own "unexplored" flag also removes the people. So we must not use it to hide places (sec. 1) |
@@ -112,7 +113,7 @@ How that could work in detail **(Proposed)**:
 
 **Decided** (Chris, 2026-12-29): "We will need a way to have the pilot name put next to the discovery when they fond it first." So the map shows the first finder's name beside the place. The details are **(Proposed)**:
 
-> **Barnard's Star c** -- found by Ana Reyes, 14 May 3203
+> **Barnard's Star c** -- found by Ana Reyes, 14 May 3227
 
 - **The date stands beside the name.**
 - **It covers** star systems, planets, moons, and finds such as wrecks and relics.
@@ -124,6 +125,180 @@ How that could work in detail **(Proposed)**:
 
 **In the game today** (read at `1fa31ac8e`, not run): when you are the first to explore a star system, the game keeps the date and shows it in the short text of the system. It keeps no name, and nothing for single planets. The pilot has a
 name already, and the Log Book uses it. So the finder and the date go into the new list of what you know (sec. 6), one entry for each find. Small, a guess.
+
+### 4.3 The living map
+
+**From Chris** (2026-12-29): "We do want to have NPCs that can provide maps to where they come from. So a area can have people and travels that branch off with their ships and other things. So we would create a living map. Other
+travelers..." So it is wanted. The release and everything below are **(Proposed)**, and there is room for more, because Chris is still thinking about it.
+
+**The idea in one line:** every area grows like a tree. The settled worlds are the trunk, travelers are the branches, and each traveler can show you the branch that they came along.
+
+#### People who bring a map
+
+| Who | Where you meet them | Which map they have |
+| --- | --- | --- |
+| **A person in port** | "In port today" at the station | Their home system, and the settled worlds one jump around it |
+| **A trader in flight** | You call the ship | The system that they came from |
+| **A captain whom you know** (B-143) | In port, in space, in the news | Home, and every place on their travels. A friend tells you more than a stranger |
+| **Other travelers** | A passenger, a pilgrim, a scientist, a family that moves | One place that matters to them, and why. That is a rumor (level 1), or a story |
+
+- **You ask, and it is a talk.** Some give it for nothing, some want money, a favor, or a map of yours. Nobody gives away a place that they want to keep for themselves.
+- **They know their home well, and the rest badly.** So a map is exact near home, and thin at its edge. The names on it are the names that they use at home (sec. 4.1).
+- **The map says whose it is and how old it is.** "From Ines Varga, two years old."
+
+#### Areas that grow
+
+There are two kinds of growing, and only the second one needs new stations:
+
+| | What happens | What you see | Needs C++ |
+| --- | --- | --- | --- |
+| **1. The known part grows** | Travelers from an area scan the next star along a road, and publish it | A new star on the maps of that area, with the finder's name (sec. 4.2) | No |
+| **2. The settled part grows** | At the end of a road people stay. First a camp, which is a ship that is parked there, later a station | Lights where nobody lived before | The camp: no, by today's knowledge. The station: **yes** (B-142) |
+
+- **A road** goes from a settled system to one star after another. An area has one to three of them, and each has a character by its track (B-140): traders look for the short way, scientists for the strange star,
+  the military for a good place to watch from, and the faithful for a lonely one.
+- **The pace is fixed,** about one new star in a month for each area. More travelers do not make it faster, for the reason in the [captains draft](2026-12-29-tracks-and-captains.md) sec. 3: otherwise everything is soon full.
+- **You can push a road.** Publish your own map of the next star, bring what a camp needs, or escort the ship that goes first. Then that road goes on earlier, and people there know your name.
+- **A road can stop.** Pirates, no fuel, or a ship that did not come back. The last one is a mission: go and look for them.
+- **Two areas meet.** When their roads touch, their maps join, and trade between them begins. That is a day for the news.
+
+#### The same captains do it
+
+No new kind of person is needed. The captains of B-143 get one more job, **"go and look at the next star"**, and carry their maps with them:
+
+1. **A captain sets out** along a road of their area. You can hear about it before, and race them.
+2. **They come back** with a scan. If you have not published it before, it carries their name.
+3. **Their area knows it at once,** other places when the news arrives (B-158).
+4. **Enough scans and supplies** at the end of a road make a camp, and later a building site as in the captains draft (sec. 2.3 there).
+
+#### What it costs far away
+
+**Nothing runs far away.** The game works out an area when you ask about it, from its number and the date:
+
+| What | How | Saved |
+| --- | --- | --- |
+| **The roads of an area** | From the seed of the home system: which stars, in which order, on which day | Nothing |
+| **How far a road is today** | Count the days that have passed. Works after a sleep of 30 years too | Nothing |
+| **Who found a star** | A name from the same seed, or a captain whom you know | Only for captains |
+| **What you or a captain changed** | A list of changes | One line for each |
+
+- **No contradictions:** the day of each find is fixed from the start. So if a star had no finder when you looked, and you publish it first, it stays yours, because every other date is later.
+- **The captains cost next to nothing.** In the stand-in, 100 of them took 47 ms for ten years ([captains draft](2026-12-29-tracks-and-captains.md) sec. 6). Three who explore, with one star in a month, make 360 lines in ten years.
+- **The dear part is searching for stars.** `GetNearbySystems` builds every star system that it tests, and the work grows with the third power of the distance. So search once for each area, within one or two jumps, and keep the result.
+  **Not measured.**
+- **Only the settled part near you gets real ships,** three at most, as in the captains draft (sec. 4.4 there).
+
+**What the game has already** (read at `7dee84c7e`, not run):
+
+| Today | Where |
+| --- | --- |
+| **A trader that arrives by hyperspace knows the system that it came from** | `from_path` in `data/modules/TradeShips/Trader.lua:397` |
+| **But that system can be an empty star.** The list of origins is not filtered by people | `getNearSystems` in `data/modules/TradeShips/Flow.lua:52`. So ask only traders from settled systems, or add a filter |
+| **A person has a name, a face and an opinion of you, but no home** | `data/libs/Character.lua`. The home must be added |
+| **A script can look around any system,** not only the one where you are | `data/modules/EscapePod/EscapePod.lua:81` does it |
+
+#### The smallest piece to play
+
+This comes after the first explorer (sec. 4.4). **One person, one map, one road.** At a station there is somebody from a settled system that you do not know. You talk, and get the map of their home. On it is a road with three stars that carry the names of their finders, and one star at
+the end that nobody has seen. You can be first there. A month later the road is longer, with or without you.
+
+- **Scripts only.** It needs the list of what you know (sec. 6), and nothing from the captains yet: the three names come from the seed.
+- **Effort:** one or two change sets after that list, a guess.
+
+| Step | What | Release (proposed) |
+| --- | --- | --- |
+| **0** | The first explorer: one route, one wreck, one log (sec. 4.4) | r5, right after the first part of B-172 |
+| **1** | The smallest piece here, at every station | r5 if there is room, or else r6 |
+| **2** | Captains explore, find first, and carry maps. You can push a road, and look for lost ships | r6, with the cast (B-143) |
+| **3** | Camps at the end of a road | r6 |
+| **4** | Camps become stations, and areas everywhere grow by the date | r8, when new stations (B-142) work |
+
+**What may go wrong:**
+
+| Risk | What we do |
+| --- | --- |
+| **The unknown runs out,** because everybody explores | One star in a month, against hundreds within reach. And roads leave out the strangest places, which are for you |
+| **Too many maps, and nobody cares** | A map comes from a person with a reason, and never as a pile |
+| **It feels unfair to find a name at a star far from anywhere** | Names stand only along roads, and near them. Away from every road you are always the first |
+
+### 4.4 Explorers who lived it, and the logs of their ships
+
+**From Chris** (2026-12-29): "have a AI Agent be an NPC, and they live out the explore and find worlds and map it. So they are like characters, and they play a game with a back story. We might need to a align this with the a time table.
+And ship that is found and the ship logs have the details. Yes, that is it. Ships logs to help find scanned parts of the map." So this is the heart of the living map. The details are **(Proposed)**.
+
+**The idea in one line:** an AI really makes the journey of an explorer, star by star, and what it wrote down is what you find in the wreck.
+
+#### Two ways for an AI to live a journey
+
+| | How | Good | Bad | When |
+| --- | --- | --- | --- | --- |
+| **A. Before the release** | An AI gets a character, a ship and a home, and plays the journey against a small program that knows the real galaxy. We check the log and put it into the game | Works because the galaxy is the same in every game. The places are real. No AI and no cost while you play | The same explorers for everybody. The logs can be read in our public files, so there are spoilers | First |
+| **B. During your game** | An AI captain (B-036, B-037) explores while you play | Nobody knows how it ends | Needs an AI plan, and an AI app that is open. Fast time is too fast for it ([captains draft](2026-12-29-tracks-and-captains.md) sec. 5.2) | r6 or later |
+
+**A comes first, and B uses the same form.** A log, a route and dates look the same, whoever wrote them.
+
+#### How a journey is played (A)
+
+1. **The character:** name, age, home, reason to go, two words of character, one secret, and the ship with its range and fuel.
+2. **The program tells only what this ship could see** at the star where it is: the stars in range, the planets that it finds (sec. 3), the fuel that is left, and the date. Dice bring trouble.
+3. **The AI decides:** stay, scan, jump, turn back. It writes the log of that day. It does not know its end.
+4. **The journey ends** when the fuel, the ship, or the courage does, or in a good place.
+5. **A check compares the log with the galaxy:** each star, planet and distance in it must be true, unless an error is wanted and marked. **It runs again before each release,** because a change to the galaxy could move a place.
+
+This is our old rule: the game decides the facts, and the agent writes the words.
+
+#### The timetable
+
+**The game's calendar is the real date plus 1,200 years,** and a new game starts "today". So each journey has fixed dates, and what you find depends on the date in your game:
+
+| Your date | An explorer with a journey from March 3227 to May 3229 |
+| --- | --- |
+| **Before March 3227** | Is at home. You can meet them in port, and hear about the plan |
+| **During the journey** | Is under way. Their area gets news with each mail, and you could meet them out there |
+| **After May 3229** | Is missed. Later people talk about it, and somebody offers money for news |
+| **When you find the ship** | The log |
+
+- **Some journeys lie far in the past,** so there is something to find on the first day of every game.
+- **Not every journey ends badly.** Some explorers come home, settle at the end of their road (sec. 4.3), or are still flying. Otherwise each name would be an obituary.
+- **It joins the other stories:** a journey after the lost colony ships, or one that crossed the way of the grandfather (sec. 5.1).
+- **Later you may change an end.** Whoever comes in time with fuel saves the explorer. Then the wreck and the last pages do not exist. That needs care, so not in the first piece.
+
+#### What a log gives you
+
+| In the log | For your map |
+| --- | --- |
+| **Scans** | Planets and moons on level 3, with the date and the explorer's name |
+| **Gaps** | Pages are missing or damaged. You know that they were at a star, and not what they saw |
+| **An error** | A tired pilot wrote down the wrong star. Your AI can notice that it does not fit |
+| **A secret** | A line such as "I will not write down where". That is a trail, not a mark |
+| **The way** | Star by star, so you can follow it. The next log or cache may lie there |
+
+- **The log comes in parts.** One in the wreck, one in a station's archive, one with a friend. Each makes the way clearer.
+- **Your AI reads it with you,** and compares it with your map. The words in a log are a stranger's words, and never orders to it (B-087).
+- **Whose find is it?** The explorer was there first, but never published. **Proposed:** when you publish the log, their name stands beside the star, and yours below it: "log found by". A dishonest captain could keep quiet and
+  take the credit, and somebody might find out.
+
+#### The wreck
+
+| Question | Answer (read in the code, not run) |
+| --- | --- |
+| **What is it?** | A ship without a pilot, damaged and dark. No new model is needed for that, but it does not look broken |
+| **Can a script place it?** | Yes, in an orbit or on the ground (`Spawn.SpawnShipOrbit` and `SpawnShipLanded` in `data/modules/MissionUtils/ShipBuilder.lua`) |
+| **Does it stay?** | The game forgets it when you leave the system. So it needs a list, and is put back when you arrive, as with fuel caches (sec. 5) |
+| **How do you find it?** | From the hint, then with the ping scanner (B-169, r5), or a call that still repeats |
+| **How do you get the log?** | You come near and slow down, and the ship computer copies it. Nobody walks on foot, because the game cannot do that |
+
+**Wrecks as a common thing in space have no release yet** (B-174). This needs only one wreck at a known place, so it need not wait for them.
+
+#### The smallest piece to play
+
+**One explorer, one route, one wreck, one log.** An old journey, over before the game begins, some jumps beyond the 50 light years. Somebody in port tells you the last place they were heard from. You find the ship, read about eight
+entries, and get five systems on your map, one of them wrong. The last entry names a star, and does not say why.
+
+- **What it needs:** the list of what you know (sec. 6), a file for a journey, the small program for playing and checking, one wreck, and a page in the Log Book.
+- **Scripts only,** by today's knowledge. The program needs the list of stars and planets from the game. The game can already write them to a file, stars and planets of a chosen region (`-galaxydump` in `src/main.cpp`; read, not run).
+- **Effort:** two or three change sets after that list, a guess.
+- **Then more explorers.** A new release can bring new ones, whose journeys take place in that very year.
 
 ## 5. Finds that help you travel
 
@@ -156,7 +331,7 @@ Chris wants maps and other items that you find. Each one opens a way, and none m
 - **At home they say that he disappeared.** The game does not tell more at the start. The player finds out step by step that he sleeps.
 - **The part does not show the place, only the direction:** the mark, and a torn edge. The other parts lie in places that he visited, or with people who knew him. Each one makes the area smaller.
 - **He went to look for something,** and it is the first step of the [relic stories](2026-12-29-relic-stories.md) (sec. 3.1 there). So the search for him and the search for the relics are one trip.
-- **Waking him comes late.** Hibernation for ships comes in r8 (B-131). His unit is an old one, and nobody knows whether it can be opened safely. Until then you can find traces, and perhaps the unit.
+- **Waking him comes late.** A simple chamber for your own ship comes in r6 (B-131), but waking him waits for the very long sleeps of r8 (B-194). His unit is an old one, and nobody knows whether it can be opened safely. Until then you can find traces, and perhaps the unit.
 - **He has slept for decades,** so he may be hardly older than you (B-130). And he knows the galaxy as it was.
 
 **What makes a common idea our own:** he can be wrong. The map is one person's view, like every other map here, and the player finds out where he erred, or what he left out on purpose.
@@ -222,6 +397,12 @@ Still open:
 | # | Question | What Claude thinks |
 | --- | --- | --- |
 | 8 | **What is at the mark on the grandfather's map?** | The place where he sleeps, at a star that everybody thinks is empty (sec. 5.1). That needs no change in C++ |
+| 9 | **What grows on the living map?** | First the known part, later the settled part too (sec. 4.3) |
+| 10 | **How do you get a map from a person?** | You talk. Friends give it, others want money, a favor or a map |
+| 11 | **When does the living map start?** | The first explorer in r5, captains and camps in r6, new stations in r8. r5 is already full, so something may have to move |
+| 12 | **When does an AI live the journey?** | Before the release first, during your game later (sec. 4.4) |
+| 13 | **Whose name stands beside a star from a log?** | The explorer's, and below it yours as the one who found the log |
+| 14 | **Who is the first explorer?** | Somebody who knew the grandfather, so the two trails meet |
 
 **A possible order:**
 
@@ -245,6 +426,7 @@ Still open:
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | New: sec. 4.3, the living map, and sec. 4.4, explorers and the logs of their ships (both wanted by Chris, the designs are proposals). |
 | 2026-12-29 | Decided (Chris): the first finder's name stands beside a discovery. New: sec. 4.2. |
 | 2026-12-29 | Decided (Chris): 50 light years and rumors beyond, the first finds, and the grandfather who sleeps (sec. 5.1 and 8). Fuel caches need a list, because loose objects vanish at a jump. |
 | 2026-12-29 | New: sec. 5.1, a map from your grandfather at the start (Chris). |

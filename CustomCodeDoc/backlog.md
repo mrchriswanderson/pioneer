@@ -36,7 +36,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-192**.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-195**.
   B-181 is taken by work that is not merged yet. B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -405,6 +405,13 @@ copilot (Chris, 2026-12-26). How it works is not designed yet. The first step wa
 - [ ] **B-183** **A shipyard where you pay to store a ship** (Chris, 2026-12-29). It means that you can own more than one ship. Today you own exactly one: when you buy a ship, the
   station takes the old one as part of the price, and puts it up for sale (`data/pigui/modules/station-view/04-shipMarket.lua:163`). So the game first needs a list of your stored
   ships, with their place, equipment, cargo and state, that is kept in the saved game (Claude, read in the code, not run). It fits with the AI buying and selling ships (B-058)
+- [ ] **B-131** **A hibernation chamber:** you sleep, your AI watches over the ship and wakes you, and tells you what you missed (Chris, 2026-12-29). This is the simple version, and it comes together
+  with the AI captains. Very long sleeps come in r8 (B-194)
+  - **A chamber for when we warp** (Chris, 2026-12-29). You can get in and out of it, and the AI agent can wake you (Chris). As Claude reads it, "warp" is the time acceleration of the game
+  - **Proposals from Claude:** the AI keeps watch while you sleep. It wakes you for reasons that you agreed on before, such as an unknown ship, damage, low fuel or the arrival. Then it
+    tells you what happened, from the Log Book. Waking takes a moment, so a late call is a danger
+  - The game already counts the time that somebody sleeps, but nothing adds to it yet ([cs30](change-sets/cs30-age.md)). The need for a watch is also in the
+    [technology tree](2026-12-29-technology-tree.md)
 
 **A captain's memory as part of the game (B-080).** Chris likes the idea of storing an agent's memory and making it part of the play
 (2026-12-26). The details are Claude's suggestions:
@@ -441,8 +448,8 @@ copilot (Chris, 2026-12-26). How it works is not designed yet. The first step wa
 - [ ] **B-056** **A fast drive between planets in place of time warp:** ships cross distance quickly, so that nobody has to speed up the clock that all players share (Chris)
 - [ ] **B-071** The engine agent can run in the cloud, where the player has no access to it
   **Before this one, Chris has to decide** on its cost, the accounts and what content is allowed
-- [ ] **B-131** **A hibernation unit for long-distance travel** (Chris, 2026-12-29). Someone who slept through a long trip is younger than their date of birth
-  says. The AI captains from r6 can watch over the ship meanwhile
+- [ ] **B-194** **Very long sleeps** in the hibernation chamber (B-131), so that you wake up in a world with new technology (B-132). Split from B-131 (Claude's idea, Chris said yes on 2026-12-29).
+  Someone who slept through a long trip is younger than their date of birth says (Chris). Waking the player's grandfather belongs here too ([map design](2026-12-29-map-discovery.md) sec. 5.1)
 - [ ] **B-132** **New technology appears in the shops as the years pass**, with a technology map that changes. It makes a long sleep exciting, and gives old ships a reason to be
   upgraded. It spreads from a few leading worlds along the trade routes, and war or disaster can make a world lose it, so old parts become treasure (Chris, 2026-12-29).
   Old technology gets easier to build, but not the military kind. Why it moves now: AI captains carry knowledge across closed borders. Discoveries and labs set the speed, with a
@@ -492,7 +499,7 @@ Wanted, or only an idea. The label at the end says whose.
 - [ ] **B-115** **Bug, from the original Pioneer:** six more questions and orders of the game's scripts lack the check for an open flight that B-109 added, such as
   `Game.GetDateTime()`. Found by reading the code, not by a crash ([cs21](change-sets/cs21-game-log.md) sec. 3) (Claude)
 
-**Age, time and technology** (Chris, 2026-12-29). They belong to B-130 and B-137 in r5, and to B-131, B-132 and B-134 in r8, and are **still being discussed**.
+**Age, time and technology** (Chris, 2026-12-29). They belong to B-130 and B-137 in r5, to B-131 in r6, and to B-132, B-134 and B-194 in r8, and are **still being discussed**.
 
 - [ ] **B-133** **Old age:** crew and friends can die of it. The player can retire and go on with a successor, so the game does not end. Decided by Chris.
   Open: the story around it
@@ -533,6 +540,13 @@ above: what you build could count for its track (B-140). **Chris has not chosen 
   jump to a star. It fits the lost colony ships in the [relic stories](2026-12-29-relic-stories.md) (sec. 3.1)
 - [ ] **B-191** **Through a black hole into a new galaxy,** one galaxy at a time (Claude's idea, Chris said yes on 2026-12-29). It is part of the back story of the relics
   ([draft](2026-12-29-relic-stories.md) sec. 5.2). A big change in C++: the game has only one galaxy built in, and an address of a star does not say which galaxy it is in
+- [ ] **B-192** **The living map:** people give you maps of where they come from, and areas grow, because travelers branch off from them with their ships (Chris, 2026-12-29: "We do want to have NPCs that
+  can provide maps to where they come from"). It joins the map (B-172) and the captains (B-143). Claude proposes the smallest piece for r5, captains and camps for r6, and new stations for r8
+  ([draft](2026-12-29-map-discovery.md) sec. 4.3). **Chris has not chosen a release**
+- [ ] **B-193** **Explorers who lived it, and the logs of their ships:** an AI plays an explorer with a back story, who finds worlds and maps them. Later you find the ship, and its log puts scanned places
+  on your map. The dates follow a timetable (Chris, 2026-12-29: "Yes, that is it. Ships logs to help find scanned parts of the map"). Claude proposes that the AI plays the journeys before a release, and that
+  living explorers during a game come later with B-036 and B-037. The first piece is one explorer, one route, one wreck and one log, proposed for r5. It needs one wreck, not all of B-174
+  ([draft](2026-12-29-map-discovery.md) sec. 4.4). **Chris has not chosen a release**
 
 **Drones** (Chris, 2026-12-29: "I want to add drones at some point with programming computers"). **No release yet.**
 
@@ -593,6 +607,9 @@ station of your own (B-148, B-155). The details are Claude's proposal: [draft](2
 | When | What |
 | --- | --- |
 | 2026-12-29 | New in r3.1: B-182, the AI buys and sells ships (Chris). |
+| 2026-12-29 | Hibernation is split (Chris): a simple chamber comes in r6 with the AI captains (B-131), and very long sleeps stay in r8 (new: B-194). |
+| 2026-12-29 | B-131, hibernation (r8): a chamber for when we warp, which you can get in and out of, and the AI can wake you (Chris). |
+| 2026-12-29 | New: B-192, the living map, and B-193, explorers and the logs of their ships (Chris). The designs are in the map draft, and the release is open. |
 | 2026-12-29 | New, with no release yet: B-191, through a black hole into a new galaxy. B-172: the first finder's name stands beside a discovery (Chris). |
 | 2026-12-29 | New, with no release yet: industry, B-184 to B-189 (Chris's idea, with a [draft](2026-12-29-industry.md)), and the bug B-190. |
 | 2026-12-29 | New in r6: B-183, a shipyard where you pay to store a ship (Chris). |
