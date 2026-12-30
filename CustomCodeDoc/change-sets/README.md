@@ -24,7 +24,7 @@ can undo a change without any error.
 | cs06 | The version on the screen | `COMMITTED` | [cs06-version-on-screen.md](cs06-version-on-screen.md) | B-074 |
 | cs07 | Missions with a story, and the agent that writes them | `LIVE-VERIFIED` | [cs07-story-missions.md](cs07-story-missions.md) | B-069 |
 | cs08 | Scanning ships, pilots with different skill, the chance of winning | `COMMITTED` | [cs08-scan-and-pilots.md](cs08-scan-and-pilots.md) | B-072, B-075, B-076 |
-| cs41 | Star colors of our own | `AWAITING REVIEW`, r3.1 | [cs41-star-colors.md](cs41-star-colors.md) | B-179 |
+| cs41 | Star colors of our own | `LIVE-VERIFIED` | [cs41-star-colors.md](cs41-star-colors.md) | B-179 |
 | cs29 | The escape pod: losing the ship no longer ends the game | `LIVE-VERIFIED` | [cs29-escape-pod.md](cs29-escape-pod.md) | B-121 |
 | cs33 | A distress call for a ship without fuel | `LIVE-VERIFIED` | [cs33-distress-call.md](cs33-distress-call.md) | B-160 |
 | cs30 | Everybody has an age | `LIVE-VERIFIED` | [cs30-age.md](cs30-age.md) | B-130 |

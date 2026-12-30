@@ -270,7 +270,8 @@ A small release right after r3 (Chris, 2026-12-29). The parts go into master one
 - [x] **B-160** **A distress call for a ship without fuel** (Chris, 2026-12-29). Before this, a ship that ran dry could call nobody. Built, and its tests in hidden games pass:
   [cs33](change-sets/cs33-distress-call.md). How it works is Claude's design,
   for Chris to judge: a station, a passing trader or a friendly band of pirates answers, and brings hydrogen for a price
-- [ ] **The first part of B-179, star colors of our own** (Chris, 2026-12-29), in place of code with no clear license. Change set cs41, built, waits for a look in a test game
+- [x] **The first part of B-179, star colors of our own** (Chris, 2026-12-29), in place of code with no clear license. Built, and seen in hidden games:
+  [cs41](change-sets/cs41-star-colors.md). Open: Chris judges the look
 - [ ] **B-171** **Find my ship:** a button on the map views that centers on the ship (Chris, 2026-12-29: "Can we get a button to center on our ship, as I've lost my ship?"), and the key **H**
   ([cs38](change-sets/cs38-find-my-ship.md)). Built, and its test in a hidden game passes. Open: Chris looks at it
 

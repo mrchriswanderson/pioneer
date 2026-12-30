@@ -13,8 +13,8 @@ metadata:
 | --- | --- |
 | **Change set** | cs41 |
 | **Work item** | B-179 |
-| **Release** | r3.1 (Chris, 2026-12-29). r3 is published, so it can go into `master` after a look in a test game |
-| **Status** | `AWAITING REVIEW`: the unit tests pass, nobody has seen it in the game yet |
+| **Release** | r3.1 (Chris, 2026-12-29) |
+| **Status** | `LIVE-VERIFIED`: seen by Claude in hidden games, old next to new. Chris has not judged the look yet |
 | **Touches** | `src/galaxy/StarColor.h`, `src/galaxy/StarColor.cpp`, `src/galaxy/SystemBody.cpp`, `src/test/TestStarColor.cpp` |
 
 ## 1. Why
@@ -59,11 +59,22 @@ Upstream may change `GenerateStarColor` in `src/galaxy/SystemBody.cpp`. Keep our
 ## 5. Tests
 
 `src/test/TestStarColor.cpp`: the chromaticity at 2856 K (CIE illuminant A), 6500 K and 10000 K against published values; red, white and blue stars; no jump between 1000 K and 200000 K; planets and
-empty data. **Not tested:** the look in the game. It needs a test game, once Chris's flight is over.
+empty data.
+
+**In the game** (2026-12-29, hidden windows): one saved game at each of three stars, opened with a build without cs41 and with one with it, and a picture from the same place.
+
+| Star | Old | New |
+| --- | --- | --- |
+| Barnard's Star, red, 3134 K | A strong orange disk and glow | A pale orange disk and glow |
+| The Sun | A white disk, a pink-beige glow | A white disk, an almost white glow |
+| Achernar, blue, 17429 K | A white disk, a deep blue glow | A white disk, a pale blue glow |
+
+The light on the ship changes in the same way. The saved games were made with the new build. **Not tested:** landscapes and skies of planets under the new light.
 
 ## History
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | Seen in hidden games, old next to new. |
 | 2026-12-29 | cs41 in place of cs40, which the ship parts already use. The branch is still called `cs/40-star-colors`. |
 | 2026-12-29 | First version (Chris: our own star colors come in r3.1). |
