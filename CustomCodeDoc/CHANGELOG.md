@@ -27,6 +27,7 @@ metadata:
 
 - [2026-12-30-crew.md](2026-12-30-crew.md): hiring today and by the AI, a job for each skill, repair times, tuned sensors, five variables with reasons, cabins for crew, and the crew after the escape pod. Nothing is built.
 - [2026-12-30-damage-and-towing.md](2026-12-30-damage-and-towing.md) sec. 4: everyone can repair, along a time line (Chris). The fixed 2 hours are gone.
+- Chris's answers (form Mac-1230-3fd2): hiring by the AI and crew in cabins in r4, tired people work worse in r7 (B-326, [issue 278](https://github.com/mrchriswanderson/pioneer/issues/278)).
 - Two bugs of the original Pioneer, found by reading: B-324, [issue 273](https://github.com/mrchriswanderson/pioneer/issues/273), and B-325, [issue 274](https://github.com/mrchriswanderson/pioneer/issues/274).
 
 ## 2026-12-30 -- A trading network and a trading computer, a draft
