@@ -51,6 +51,9 @@ TEST_CASE("Autopilot arrival: time")
 		CHECK(FastestLevel(SecondsToGoal(station, vector3d(0.0), 0.0, 12.0), 4) == 1);
 		CHECK(SecondsToGoal(goalFar, vector3d(-3000, 0, 0), 0.0, 12.0) > SecondsToGoal(goalFar, vector3d(0.0), 0.0, 12.0));
 		CHECK(SecondsToGoal(thebe, vector3d(6000, 0, 0), 0.0, 12.0) == doctest::Approx(333.3).epsilon(0.001)); // it can only brake
+		// a slow ship close to the station goes on at 10x, a fast one at 1x
+		CHECK(FastestLevel(SecondsToGoal(vector3d(2e3, 0, 0), vector3d(20, 0, 0), 0.0, 12.0), 0) == 1);
+		CHECK(FastestLevel(SecondsToGoal(vector3d(2e3, 0, 0), vector3d(200, 0, 0), 0.0, 12.0), 1) == 0);
 		// another station between the ship and its goal, and one behind the goal
 		CHECK(SecondsToReach(station, vector3d(0.0), 2e3, 12.0, goalFar) == doctest::Approx(139.0).epsilon(0.001));
 		CHECK(std::isinf(SecondsToReach(goalFar, vector3d(0.0), 2e3, 12.0, station)));

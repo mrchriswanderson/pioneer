@@ -40,7 +40,10 @@ namespace AutopilotArrival {
 	{
 		if (closing > 0.0 && 2.0 * accel * distance <= closing * closing) return 2.0 * distance / closing;
 		if (accel <= 0.0) return closing > 0.0 ? 2.0 * distance / closing : INFINITY;
-		return (2.0 * sqrt(accel * distance + 0.5 * closing * closing) - closing) / accel;
+		const double soonest = (2.0 * sqrt(accel * distance + 0.5 * closing * closing) - closing) / accel;
+		// At 10x a step adds only some 2 m/s, so a slow ship beside a station does not need 1x, and the docking does not take so long
+		const double atThisSpeed = closing > 0.0 ? 2.0 * distance / closing : INFINITY;
+		return std::max(soonest, std::min(atThisSpeed, SECONDS_FOR[0] * MARGIN_UP));
 	}
 
 	// Is the body on the way in this direction? The way is wide, because the ship can still turn

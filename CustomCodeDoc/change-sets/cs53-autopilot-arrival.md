@@ -51,7 +51,7 @@ The time left is counted in seconds of game time, for a ship that brakes evenly:
 
 - **The goal of the autopilot always counts,** also when the ship flies a little sideways or around a moon. Other bodies count when they are near the ship's path.
 - **A ship that hardly moves counts too.** At 10,000x it gains about 2 km/s in one step of the physics, so beside a station it would be there at once. The time left is therefore the fewest seconds in
-  which the ship can speed up and stop again. A body also counts when it is between the ship and its goal, even before the ship flies that way. This is one way to get the crash into station rings
+  which the ship can speed up and stop again. Below 30 seconds only the present speed counts, so a slow ship goes on docking at 10x. A body also counts when it is between the ship and its goal, even before the ship flies that way. This is one way to get the crash into station rings
   at 10,000x that the original project has as issue 6169. That crash was not repeated here.
 - **What it does not do:** the autopilot does not steer around a station that is not its goal. Slow time gives the AI and the player the chance to act, no more. And with Ctrl, or when the AI overrules it
   for that body, nothing slows time for it.
