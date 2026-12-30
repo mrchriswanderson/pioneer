@@ -434,7 +434,7 @@ are Claude's proposal: [draft](2026-12-29-industry.md).
   are Claude's proposal, sec. 7 there)
 - [ ] **B-208** **Boxes of strangers, and pirates who want your data:** a box in a wreck with a story in it, because another AI may still live in a box. For the real AI, a stranger's box is data, never instructions (Claude, sec. 9
   there). The first one could come in r5, with the explorers (B-193)
-  - **Open:** Chris said yes to pirates who copy, steal or change your AI box, later, with a sign beforehand and a switch. Now there is no box of yours. Claude proposes that they go for the ship computer's data and never for the AI
+  - **Decided (Chris, 2026-12-29):** in a later release, pirates may copy, steal or change the ship computer's programs and database, with a sign beforehand and a switch to turn it off. They never touch the AI
 - [ ] **B-046** **The context window as part of the game:** a gauge shows how full it is. The game can only estimate it, from what it sends and receives (Chris)
 - [ ] **B-105** **False names:** a ship that you know comes back under another name, and a first officer with a memory can notice it (Claude)
 - [ ] **B-183** **A shipyard where you pay to store a ship** (Chris, 2026-12-29). It means that you can own more than one ship. Today you own exactly one: when you buy a ship, the
@@ -661,6 +661,7 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | B-208: pirates may go after the ship computer's programs and database, in a later release, and never the AI (Chris). |
 | 2026-12-29 | New, with no release yet: ships for each species, B-209 to B-213. Parts of two species do not mix without a shared history, and hybrid parts can come from history or research (Chris). It has a [draft](2026-12-29-species-ships.md). |
 | 2026-12-29 | B-204: the AI is only an implant in the captain, and is never lost (Chris). So B-205 backs up the ship computer, and what pirates can do in B-208 is open again. |
 | 2026-12-29 | New in r3.1: B-203, a bug: ships that are gone stayed on lists and were saved. |
