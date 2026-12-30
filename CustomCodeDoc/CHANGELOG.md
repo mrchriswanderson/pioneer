@@ -20,6 +20,13 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-30 -- Saved games with a beam in them open again
+
+**Work item:** B-262, [issue 181](https://github.com/mrchriswanderson/pioneer/issues/181)
+**Status:** `AWAITING REVIEW`, for r3.2
+
+- [cs58](change-sets/cs58-beam-saves.md): a game that is saved while a beam laser fires can be opened again, also one saved by an older release. A new test, `beam-saves`.
+
 ## 2026-12-30 -- How fast time runs, at a glance
 
 **Work item:** B-249, [issue 168](https://github.com/mrchriswanderson/pioneer/issues/168)

@@ -626,8 +626,8 @@ Wanted, or only an idea. The label at the end says whose.
   Later, burns of your own that you place and pull on the line, and that the autopilot or the copilot flies, with the real burn time counted (with B-030)
 - [ ] **B-261** **Pioneer's 12 planned and started issues:** one is repaired here (B-081) and one in part. For ten our code is the same, read and not tried. Each has an open pull request there. (Proposed) Take the repairs for six of them soon:
   [issue 182](https://github.com/mrchriswanderson/pioneer/issues/182)
-- [ ] **B-262** **Bug, from the original Pioneer, also in r2.1, r3 and r3.1:** a game that is saved while a beam laser fires cannot be opened again. Read in the code, not seen by us. A repair exists in pioneerspacesim/pioneer#6496. The release waits
-  for Chris: [issue 181](https://github.com/mrchriswanderson/pioneer/issues/181)
+- [ ] **B-262** **Bug, from the original Pioneer, also in r2.1, r3 and r3.1:** a game that is saved while a beam laser fires cannot be opened again. The repair is for r3.2, because the player loses
+  the game, and it opens games that are already broken too: [issue 181](https://github.com/mrchriswanderson/pioneer/issues/181), [cs58](change-sets/cs58-beam-saves.md)
 
 **Age, time and technology** (Chris, 2026-12-29). They belong to B-130 and B-137 in r5, to B-131 in r6, and to B-132, B-134 and B-194 in r8, and are **still being discussed**.
 
