@@ -36,7 +36,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-231**.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-232**.
   B-181, B-215 and B-221 to B-224 are taken by work that is not merged yet, and B-216 to B-219 are kept for the work on mined rocks. B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -465,6 +465,11 @@ are Claude's proposal: [draft](2026-12-29-industry.md).
   - **Decided (Chris, 2026-12-29):** in a later release, pirates may copy, steal or change the ship computer's programs and database, with a sign beforehand and a switch to turn it off. They never touch the AI
 - [ ] **B-046** **The context window as part of the game:** a gauge shows how full it is. The game can only estimate it, from what it sends and receives (Chris)
 - [ ] **B-105** **False names:** a ship that you know comes back under another name, and a first officer with a memory can notice it (Claude)
+- [ ] **B-231** **Hail other ships:** choose a ship on the radar and call it (Chris asked on 2026-12-30: "Are we able to hale other ships?", and put it into r6). Today there are only the demands of pirates, deals with bands
+  ([cs18](change-sets/cs18-alliances.md)) and the distress call ([cs33](change-sets/cs33-distress-call.md)). **The details are Claude's proposal:**
+  - *Traders* give prices, news or a map, or sell on the spot. *Police* take a report or escort you. *Pirates* can be talked to, bluffed or asked to give up. *Strangers* answer, lie or stay silent, and silence tells something too
+  - You talk, or the AI does it as your first officer
+  - First a few fixed choices for each kind of ship. Later the storybook agent (B-070) speaks for the captains
 - [ ] **B-183** **A shipyard where you pay to store a ship** (Chris, 2026-12-29). It means that you can own more than one ship. Today you own exactly one: when you buy a ship, the
   station takes the old one as part of the price, and puts it up for sale (`data/pigui/modules/station-view/04-shipMarket.lua:163`). So the game first needs a list of your stored
   ships, with their place, equipment, cargo and state, that is kept in the saved game (Claude, read in the code, not run). It fits with the AI buying and selling ships (B-058)
@@ -700,6 +705,7 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | New in r6: B-231, hailing other ships (Chris). |
 | 2026-12-30 | New: B-227, sensors that give readings, a guess what a thing is, a radar that links to an object, radar programs, and a library that grows. Also B-228 and B-229, what there is to scan, and B-230, elements (Chris). The details and releases wait for Chris. |
 | 2026-12-30 | New in r4: B-226, the size of a thing on the radar (Chris). |
 | 2026-12-30 | New in r4: B-225, a mineral scanner (Chris agreed). |
