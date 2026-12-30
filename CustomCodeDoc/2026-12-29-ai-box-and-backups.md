@@ -20,7 +20,7 @@ Chris.** Every number is a first guess.
 
 "So we have Ship Computer, AI Agent, and me", "Me being the captain" (Chris).
 
-| | **You, the captain** | **The AI agent, in its box** | **The ship computer** |
+| | **You, the captain** | **The AI agent, your first officer, in its box** | **The ship computer** |
 | --- | --- | --- | --- |
 | **How fast** | At once, with your own eyes and hands | Seconds to minutes for a thought | 1.8 s with the first computer, 0.3 s with the best ([design](2026-12-29-ship-computer-and-sensors.md) sec. 3.2). The autopilot below it works 60 times a second |
 | **Its job** | Decides, and flies whenever you like | Plans, talks, remembers, and writes the programs | Runs one program and reacts by its rules |
@@ -368,19 +368,19 @@ Searched on 2026-12-29. A mind in a movable box is an old idea of science fictio
 - **"AI box" and "Portable Memory Unit" are plain words.** The search found no game with an item of either name. Game consoles had memory units of their own, such as the "Visual Memory Unit" (VMU) of the Dreamcast. "Mindbox" is a registered name of several companies, so we do not use it.
 - **It is a search, not a legal check.** Before Steam (B-178), the words go through the check of [our identity](2026-12-29-own-identity.md) with the rest.
 
-## 13. Words to change later
+## 13. The words
 
-The player is the captain (Chris). Our older texts call the player's own AI "AI captain" or "captain". **Nothing is changed yet,** because the new word is not chosen. AI captains of *other* ships (B-036) keep the name.
+**You are the captain, your AI is the first officer,** and the ship computer runs the programs (Chris, 2026-12-29). Our older texts say "AI captain". The handbook and the documents are being changed in a pull request of their own.
+Still to change, for r4:
 
 | Where | What says it |
 | --- | --- |
-| **What the AI is told** | `copilot/src/server.ts`, `copilot/src/handbook.ts` and its test, and the setting `PIONEER_CAPTAIN` |
-| **What players see** | `data/modules/LogBook/LogBook.lua` ("an AI captain" as the author of a note), `copilot/README.md` |
-| **The handbook** | `business-brain/`: the file name `captain-brief.md`, `README.md`, `AGENTS.md`, `storyteller-brief.md`, the setup guide, the guide for developers, the video plan, all personalities, two pages in `world/` |
-| **Our documents** | `backlog.md` (B-065, B-066, B-080 "a captain's memory", and others), `README.md` here, about ten designs and ten change sets |
+| **What the AI is told** | `copilot/src/server.ts`, `copilot/src/handbook.ts` |
+| **What the AI reads in the Log Book** | `data/modules/LogBook/LogBook.lua` ("an AI captain" as the author of a note) |
+| **The copilot's own page** | `copilot/README.md` |
 | **Only in comments** | `data/modules/AIBridge/Memory.lua`, `data/modules/StoryMissions/Check.lua` |
 
-`PIONEER_CAPTAIN` is in the setup of everybody who has installed the copilot, so the old name has to go on working.
+The setting `PIONEER_CAPTAIN` is in the setup of everybody who has installed the copilot, so the old name has to go on working.
 
 ## History
 
