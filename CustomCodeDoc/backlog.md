@@ -37,7 +37,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-279**. B-245, B-247, B-248, B-250 to B-255 and B-232 to B-235 are taken by work that is not merged yet.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-283**. B-245, B-247, B-248, B-255, B-232, B-234, B-235 and B-279 are taken by work that is not merged yet.
   B-181, B-215 and B-222 to B-224 are taken by work that is not merged yet. B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -294,12 +294,17 @@ A small release between r3.1 and r4 (Chris, 2026-12-30: "Can we make a release r
 
 - [ ] **B-216** **Mined pieces look like rocks,** with a stone for each kind, and rubbish has a dim dot on the radar (Chris). Built, and seen in hidden games ([cs51](change-sets/cs51-mined-rocks.md)). Open: Chris
   looks at it in the test app
-- [ ] **B-217** **Real weights and physics for mined rocks** (Chris: "Let us adjust the weight for the rock to match the true size, and also we need to match the physics of the rock and the Velocity and inertia"):
+- [ ] **B-217** **Real weights and physics for mined rocks.** Built, and flown in hidden games ([cs52](change-sets/cs52-real-rocks.md)). Open: Chris flies it in the second test app (Chris: "Let us adjust the weight for the rock to match the true size, and also we need to match the physics of the rock and the Velocity and inertia"):
   - The weight follows the size and the kind. Big rocks leave the ground slowly and small ones fast, and heavy ones tumble slowly
   - Several rocks for each shot, and more from the 17 MW cannon (Chris)
   - **A gentle catch:** the scoop takes a rock that comes slowly, and a fast one hits the hull
   - A rock that is too big for the hold is shot again, and breaks
   - The AI lists the rocks, catches a chosen one, breaks a big one, and is told what to keep
+- [ ] **B-250** **Bug** ([issue 169](https://github.com/mrchriswanderson/pioneer/issues/169)): after mining, the game tells the AI that a stopped ship keeps its speed, and the status shows no speed. The fix is in [cs52](change-sets/cs52-real-rocks.md), and works in a hidden game
+- [ ] **B-254** **Shoot rubbish to clean it up** ([issue 173](https://github.com/mrchriswanderson/pioneer/issues/173); Chris, 2026-12-30). Rubbish up to 5 t turns into dust, and bigger rubbish breaks first. The mining program always cleans up, and the AI can skip it. Rarely something of value is inside: 1 in 100 small ones, 1 in 10 big ones. In [cs52](change-sets/cs52-real-rocks.md) sec. 5.1
+- [ ] **B-280** **Mining in turns: one hold of the ore that floats there, then one hold of the best goods** (Chris, 2026-12-30). The game keeps the ore at the moon while you are away. For r3.2, on a branch of its own: [issue 212](https://github.com/mrchriswanderson/pioneer/issues/212)
+- [ ] **B-281** **Names only for the rocks that matter,** and dots for the others (from Chris's picture of 2026-12-30). r3.2 is a proposal: [issue 213](https://github.com/mrchriswanderson/pioneer/issues/213)
+- [ ] **B-282** **No name on top of another or on the instruments.** After B-281. r3.2 is a proposal: [issue 214](https://github.com/mrchriswanderson/pioneer/issues/214)
 
 ### 4.2 Release r4: the ship computer
 
@@ -344,6 +349,8 @@ can think and react in real time, and can take the controls at any moment. What 
   - The draft: [2026-12-29-sensor-parts.md](2026-12-29-sensor-parts.md) sec. 12
 - [ ] **B-228** **Six kinds of loose rock, each with readings of its own** (Chris, 2026-12-30: "different types of rocks and other items that are floating in space"). (Proposed) Plain stone, carbon, metal ore, metal, precious metal, and new:
   ice from icy asteroids, sold as water. Some look alike to the radar on purpose. r4 is a proposal and waits for Chris: [list](2026-12-29-sensor-parts.md) sec. 12.10
+- [ ] **B-233** **Bug, suspected** ([issue 147](https://github.com/mrchriswanderson/pioneer/issues/147)): at normal time the autopilot turns one axis after the other, and the engines wait. When the goal is behind the ship and exactly to its side, the first axis has nothing to do, and the
+  turn never ends. The mining autopilot hung that way, and now turns all axes at once ([cs52](change-sets/cs52-real-rocks.md)). Other flights use the same turn in `Propulsion::AIFaceDirection`, as in the original game. Not seen there
 - [ ] **B-236** **A program of the ship computer watches the warp** (Chris, 2026-12-30: "do we also want the program to have an autopilot watch for warping?"). The autopilot keeps its own slowdown (B-232), and a program adds rules on top,
   such as slower for an unknown contact or for low fuel. It works without an AI too. r4 and the details are Claude's proposal. A radar that reaches 100 km warns too late at high warp: [design](2026-12-29-ship-computer-and-sensors.md) sec. 5.7
 - [ ] **B-237** **Details of a ship on the system map**, which should become "a go to place to do things" (Chris): a click on the info panel shows more, "like distance speed, mass" (Chris, 2026-12-30). Today it shows the type, and with a target scanner hyperdrive, mass and cargo. (Proposed) Also closing
@@ -700,6 +707,9 @@ above: what you build could count for its track (B-140). A station of your own (
 
 - [ ] **B-218** **Dust and rubbish around a mined place** (Proposed). A shot throws up a cloud of dust, which hangs above the ground for a while on a small asteroid. Rubbish that nobody takes gathers there: a danger
   for a fast ship, and in the way of a scanner. Small moons with so little gravity lose the fast pieces to space. Also: a spot that is mined for long gets poorer. Today a piece disappears after 24 hours, and a spot never runs out
+- [ ] **B-251** **Bug** ([issue 170](https://github.com/mrchriswanderson/pioneer/issues/170)): the autopilot used 1.5% of the fuel in 28 seconds while it went into an orbit. Seen once. The guess: it turns the ship back and forth
+- [ ] **B-252** **The AI can save the game without pausing it** ([issue 171](https://github.com/mrchriswanderson/pioneer/issues/171); missed by the AI copilot in a flight, 2026-12-30)
+- [ ] **B-253** **The AI can order the ship to stop and stay in one place** ([issue 172](https://github.com/mrchriswanderson/pioneer/issues/172); missed by the AI copilot in a flight, 2026-12-30)
 - [ ] **B-219** **Collector drones** (Chris: "we could have drones that can collect, but what size would a drone need to be to collect a ton of rocks?"). (Proposed) For a rock of 1 t: a drone of about 0.5 t, 1.5 to 2 m long, with
   folding arms. A rock that leaves at 150 m/s costs it over 100 kg of fuel, so it waits for slow ones or starts at once. The drone takes cargo room. It builds on the drones of r4.1 (B-162) and on drones that you program (B-157)
 - [ ] **B-221** **Better parts for the mining cannon** (Chris: "upgrades on the cannon to have more rocks"). (Proposed) A lens that breaks bigger rocks, a pulse control that breaks more small ones, and a scanner for the
@@ -796,6 +806,9 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | New, from a flight that kept only precious metals: B-280, mining in turns, B-281 and B-282, fewer names on the flight screen. The release waits for Chris. |
+| 2026-12-30 | From the first mining flight with a real AI: B-250 and B-251, two bugs, and B-252 and B-253, two wishes. New in r3.2: B-254, shoot rubbish to clean it up, with a small chance of a find (Chris). |
+| 2026-12-30 | B-217 is built. New: B-233, a turn of the autopilot that may never end. |
 | 2026-12-30 | New release r3.2, realistic mining: B-216 and B-217 (Chris). New, with no release yet: B-218, dust and rubbish, B-219, collector drones, and B-221, parts for the mining cannon (Chris's ideas; the details are proposals). |
 | 2026-12-30 | B-277: stray clouds stay open for a random 2 to 20 days, and lead anywhere with a mix of near and far (Chris). |
 | 2026-12-30 | New: B-277, stray clouds that lead to a random place, and B-278, fuel and parts that may not fit far away (Chris). r5 and r7 are proposals. |

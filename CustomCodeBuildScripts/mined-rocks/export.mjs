@@ -21,6 +21,13 @@ function obj(m) {
 		+'\n'+m.normal.map(n => 'vn '+f(n, 3)).join('\n')+'\n'+m.tris.map(t => 'f '+t.map(i => `${i+1}/${i+1}/${i+1}`).join(' ')).join('\n')+'\n';
 }
 
+/** How much a shape must be scaled to have a volume of one cubic meter. The game makes it as large as its weight needs. */
+function toOneCubicMeter(point) {
+	const m = mesh(point, 48); let six = 0;
+	for (const t of m.tris) { const [a, b, c] = t.map(i => m.at[i]); six += a[0]*(b[1]*c[2]-b[2]*c[1])+a[1]*(b[2]*c[0]-b[0]*c[2])+a[2]*(b[0]*c[1]-b[1]*c[0]); }
+	return Math.cbrt(6/Math.abs(six));
+}
+
 /** Half the size: four pixels become one. */
 function half({ w, h, rgb }) {
 	const W = Math.max(1, w>>1), H = Math.max(1, h>>1), out = Buffer.alloc(W*H*3);
@@ -72,7 +79,7 @@ fs.mkdirSync(folder, { recursive: true });
 const write = (name, data) => fs.writeFileSync(path.join(folder, name), data);
 const only = process.argv[2];                                   // this program starts itself once for each kind, all at the same time
 if (!only) for (const k of KINDS) spawn(process.execPath, [fileURLToPath(import.meta.url), k.key], { stdio: 'inherit' }).on('exit', code => { if (code) process.exitCode = 1; });
-if (!only) SHAPES.forEach((s, i) => { const point = shape(s); for (const [name, n] of DETAIL) write(`rock_${i+1}_${name}.obj`, obj(mesh(point, n))); });
+if (!only) SHAPES.forEach((s, i) => { const as = shape(s), k = toOneCubicMeter(as), point = d => as(d).map(v => v*k); for (const [name, n] of DETAIL) write(`rock_${i+1}_${name}.obj`, obj(mesh(point, n))); });
 for (const k of KINDS.filter(q => q.key === only)) {
 	const s = surface(k), picture = rgb => ({ w: s.w, h: s.h, rgb });
 	write(k.key+'_diff.dds', dds(picture(s.color)));

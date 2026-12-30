@@ -3,7 +3,7 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/tests/mined-rocks.sh
-# Version: 1.0.0
+# Version: 1.1.0
 # Changed: 2026-12-30 05:50:00 AM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
@@ -32,6 +32,7 @@ local WHAT = require 'modules.RocksTestWhat'
 local function say(...) print('ROCKTEST ' .. string.format(...)) end
 local function place(name) for _, b in ipairs(Space.GetBodies()) do if b.path and b.label == name then return b end end end
 local function pieces() return #Space.GetBodies('CargoBody') end
+local function tons() local t = 0; for _, c in ipairs(Space.GetBodies('CargoBody')) do t = t + c:GetTons() end; return t end
 
 local function install(set, id, slot)
 	local e = Equipment.Get(id):Instance()
@@ -41,7 +42,7 @@ local function install(set, id, slot)
 	if not set:Install(e, handle) then say('FAIL %s does not fit', id) end
 end
 
--- One of each kind, and then one that has no rocks
+-- One of each kind, and then one that has no rocks. A shot has several, so rubbish can follow
 local KINDS = { 'metal_ore', 'carbon_ore', 'precious_metals', 'metal_alloys', 'rubbish', 'hydrogen' }
 local shots, shooting = 0, false
 if WHAT == 'shoot' then -- after data/modules/Mining.lua, which is loaded before this file because of its name
@@ -56,6 +57,7 @@ Event.Register('onGameStart', function()
 	local P = Game.player
 	if WHAT ~= 'shoot' then
 		say('loaded with %d pieces', pieces())
+		say('tons: %d', tons())
 		Timer:CallAt(Game.time + 3, function()
 			say('three seconds later: %d pieces', pieces())
 			Game.SaveGame('again')
@@ -85,7 +87,8 @@ Event.Register('onAICompleted', function(ship, err)
 	ship:GetComponent('CargoManager'):AddCommodity(Commodities.metal_ore, 1)
 	ship:Jettison(Commodities.metal_ore, 1, 3600) -- ore from the hold of a ship comes in a box
 	Timer:CallAt(Game.time + 1, function()
-		say('%d shots, %d pieces', shots, pieces())
+		say('%d rocks, %d pieces', shots, pieces())
+		say('tons: %d', tons())
 		Game.SaveGame('rocks')
 		say('done')
 	end)
@@ -153,10 +156,12 @@ if [ -n "${MINED_SAVE:-}" ]; then
 fi
 
 play shoot
-want="cargo cargo mined_carbon_ore mined_metal_alloys mined_metal_ore mined_precious_metals mined_rubbish"
-[ "$(models rocks)" = "$want" ] || { echo "[mined-rocks] Error: saved are $(models rocks)" >&2; exit 1; }
+kinds="cargo mined_carbon_ore mined_metal_alloys mined_metal_ore mined_precious_metals mined_rubbish"
+want=$(models rocks)
+[ "$(tr ' ' '\n' <<< "$want" | uniq | xargs)" = "$kinds" ] && [ "$(grep -o cargo <<< "$want" | wc -l)" -eq 2 ] || { echo "[mined-rocks] Error: saved are $(models rocks)" >&2; exit 1; }
 play rocks
-grep -q 'three seconds later: 7 pieces' "$HOME/rocks.txt" || { echo "[mined-rocks] Error: pieces are gone after loading" >&2; exit 1; }
+grep -q "three seconds later: $(wc -w <<< "$want" | xargs) pieces" "$HOME/rocks.txt" || { echo "[mined-rocks] Error: pieces are gone after loading" >&2; exit 1; }
+[ "$(grep -h 'ROCKTEST tons' "$HOME/shoot.txt" "$HOME/rocks.txt" | uniq | wc -l)" -eq 1 ] || { echo "[mined-rocks] Error: the weight changed" >&2; exit 1; }
 [ "$(models again)" = "$want" ] || { echo "[mined-rocks] Error: after loading they are $(models again)" >&2; exit 1; }
 echo "Mined pieces are rocks, everything else is a box, and both are the same after loading."
 
@@ -164,4 +169,5 @@ echo "Mined pieces are rocks, everything else is a box, and both are the same af
 # Change Log (oldest first; add new entries at the end)
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # 2026-12-30 - 1.0.0: First version, for cs51.
+# 2026-12-30 - 1.1.0: Several rocks for each shot, and their weight after loading (cs52).
 #-------------------------------------------------------------------------------------/

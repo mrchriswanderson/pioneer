@@ -46,6 +46,9 @@ public:
 	Geom *GetGeom() const { return m_geom; }
 
 	void SetModel(const char *modelName);
+	// FORK: cs52 -- CustomCodeDoc/change-sets/cs52-real-rocks.md. Draws the model larger or smaller, with a simple block of that size for
+	// the collisions. Not saved: who sets it, sets it again after loading. Not for models with moving parts
+	void SetScale(double scale);
 
 	void RenderModel(Graphics::Renderer *r, const Camera *camera, const vector3d &viewCoords, const matrix4x4d &viewTransform);
 
@@ -67,6 +70,7 @@ private:
 	Geom *m_geom; //static geom
 	std::string m_modelName;
 	SceneGraph::Model *m_model;
+	double m_scale = 1.0; // FORK: cs52
 	std::vector<Geom *> m_dynGeoms;
 	SceneGraph::Animation *m_idleAnimation;
 };

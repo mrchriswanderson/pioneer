@@ -306,6 +306,10 @@ theme.colors = {
 	radarLandingGuide		= styleColors.accent_300:opacity(0.6),
 	radarUnknown			= styleColors.gray_500,
 	radarRubbish			= styleColors.gray_600, -- FORK: cs51
+	radarMetalOre			= Color "C0603C", -- FORK: cs52: as the stones, but none like a ship, a missile, a station or a target
+	radarCarbonOre			= Color "9A6FD0", -- black would not show
+	radarMetalAlloys		= Color "F0F3F7",
+	radarPreciousMetals		= Color "FFD800",
 
 	systemMapGrid			= styleColors.panel_900,
 	systemMapGridLeg		= styleColors.gray_600,
