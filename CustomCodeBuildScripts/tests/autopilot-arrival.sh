@@ -101,7 +101,7 @@ Event.Register('onGameStart', function()
 		end
 		if back == true and now == '10x' then back = 'done'; say('slow again') end
 		if back == 'done' and d < 4e5 and now ~= '10x' and now ~= '1x' then ended = true; say('FAIL %s at %.0f km, %.0f m/s', now, d / 1000, v:length()) end
-		if d < 2e5 and away ~= 'near' then away = 'near'; say('arrives at %.0f m/s', v:length()) end
+		if d < 2e5 and away ~= 'near' and away ~= 'port' then away = 'near'; say('arrives at %.0f m/s', v:length()) end
 		if away == 'near' and now == '1x' then away = 'port'; say('slow at the end, %.0f km', d / 1000); Game.SetTimeAcceleration('1000x') end
 		-- the port is on the ground. A ship that does not brake while it turns flies past it, or into the ground
 		if away == 'port' then

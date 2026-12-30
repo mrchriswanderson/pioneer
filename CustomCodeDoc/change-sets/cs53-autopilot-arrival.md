@@ -12,9 +12,9 @@ metadata:
 | | |
 | --- | --- |
 | **Change set** | cs53 |
-| **Work item** | B-232, [issue 146](https://github.com/mrchriswanderson/pioneer/issues/146) |
+| **Work item** | B-232, [issue 146](https://github.com/mrchriswanderson/pioneer/issues/146). Also B-298, [issue 241](https://github.com/mrchriswanderson/pioneer/issues/241), and B-296, [issue 242](https://github.com/mrchriswanderson/pioneer/issues/242) |
 | **Status** | `LIVE-VERIFIED` in hidden games: sec. 5 |
-| **Touches** | `src/ShipAICmd.cpp`, `src/ShipAICmd.h`, `src/Game.cpp`, `src/Game.h`, `src/lua/LuaGame.cpp`, `data/meta/CoreObject/Game.meta.lua` |
+| **Touches** | `src/ShipAICmd.cpp`, `src/ShipAICmd.h`, `src/ShipAICmdMine.cpp`, `src/Game.cpp`, `src/Game.h`, `src/lua/LuaGame.cpp`, `data/meta/CoreObject/Game.meta.lua` |
 | **Files of ours** | `src/AutopilotArrival.h`, `src/test/TestAutopilotArrival.cpp`, `CustomCodeBuildScripts/tests/autopilot-arrival.sh`, and small additions to `data/modules/AIBridge/AIBridge.lua` and `copilot/src/server.ts` |
 | **Related** | [Ships turn like real ships](cs16-ship-turning.md), [the escape pod](cs29-escape-pod.md) |
 
@@ -35,6 +35,16 @@ The result does not depend on how fast time runs. It is worst straight outward a
 **Only the part along the way to the target counts,** in the braking and in the steering. A first version also corrected the sideways steering. That led the ship 7,000 km nearer to Jupiter, where the check
 against falling into the planet turned it again and again: a trip from Io took 63% of the fuel in place of 16%. So keep `targfall` along `reldir`.
 
+**How much is in reserve:** the autopilot plans with 81% of its braking (upstream aims at 0.9 of the possible speed), so docking keeps about 20% back. The way down to a mining site ('mine')
+keeps another 20% back, so about 35%, and its fast part ends 3 km above the ground (`RESERVE` and `FAST_HEIGHT` in `src/ShipAICmdMine.cpp`), because hills came close before.
+
+### Turning at 1x (B-298)
+
+At 1x the autopilot turned the ship around one axis after the other, with the engines off until it was done. That comes from upstream and looks good with quick ships. Our heavy ships turn slowly (cs16), so a ship coasted
+when it had to brake: at 455 m/s past its station. **Now** the autopilot's flights turn and thrust at once, as they always did at 10x and more. Fights and missiles keep the old way (`WaitForTurns`).
+
+**The crash of 2026-12-30 beside the port of Thebe is not repeated.** A copilot switched from 10x to 1x on the way down, and the ship hit the ground. This coasting fits, but it is not proven to be the cause.
+
 ## 3. Time slows down by itself (Chris, 2026-12-30)
 
 "We should have it slow down but it will restart the warp to the level it was."
@@ -49,7 +59,7 @@ The time left is counted in seconds of game time, for a ship that brakes evenly:
 | 100x | 5 minutes |
 | 10x | 2 minutes |
 
-- **The goal of the autopilot always counts,** also when the ship flies a little sideways or around a moon. Other bodies count when they are near the ship's path.
+- **The goal of the autopilot always counts,** also when the ship flies a little sideways or around a moon, and also on the way into an orbit (B-296: there time went back to 1,000x too early). Other bodies count when they are near the ship's path.
 - **A ship that hardly moves counts too.** At 10,000x it gains about 2 km/s in one step of the physics, so beside a station it would be there at once. The time left is therefore the fewest seconds in
   which the ship can speed up and stop again. Below 2 minutes only the present speed counts, so a slow ship goes on docking at 10x. A body also counts when it is between the ship and its goal, even before the ship flies that way. This is one way to get the crash into station rings
   at 10,000x that the original project has as issue 6169. That crash was not repeated here.
@@ -69,7 +79,7 @@ The time left is counted in seconds of game time, for a ship that brakes evenly:
 
 ## 4. The AI knows, and may overrule it
 
-- The AI and the player are told what is in the way, how far it is, the old and the new speed, and which speed comes back. The first step down and the way back end the AI's wait.
+- The AI and the player are told what is in the way, how far it is, the old and the new speed, and which speed comes back. The first step down, the step to 1x and the way back end the AI's wait.
 - The AI may overrule a slowdown (Chris: "I am also good to have the AI Overwrite the warp change for that event/object"): `pioneer_time` with `ignore_slowdown` and a short reason. It counts for
   that one body, until the ship has passed it. **The goal itself cannot be overruled in the last 5 minutes,** and the AI is told so (Proposed): at 10,000x the ship would fly through the station.
   The reason is in the chat window and the game's log. The AI is warned when the ship is on course to hit the body, but it is not stopped.
@@ -104,10 +114,21 @@ The time left is counted in seconds of game time, for a ship that brakes evenly:
   | Mars, Cydonia, from a low orbit, tank kept full | Not flown | Docked, 4.0 real minutes |
   | Earth, London, from a low orbit, tank kept full | Not flown | Docked, 2.6 real minutes |
 
+- **Turning at 1x and orbits** (2026-12-30), all with the hull at 100%:
+
+  | Flight | Old turning | New turning |
+  | --- | --- | --- |
+  | From rest 462 km from an orbital station, 71 t | Coasted past it at 455 m/s, away from it at up to 397 m/s, not docked after 8 minutes of game time | Docked |
+  | To the port of Thebe, 81 t, 1,000x asked | Docked, 125 s for the last 20 km | Docked, 115 s |
+  | The same, held at 10x on the way down, then 1x | At 11, 7 and 4 km: docked each time | At 7 km: docked |
+  | Hover over Amalthea, then dock at Thebe, 81 t | Docked | Docked |
+  | High orbit, Thebe to Amalthea, 1,000x asked | Not flown | In orbit, 199 km up. Time stayed at 100x and 10x |
+
   10,000x past a planet near the path has not been flown. The second and third flight and those to Amalthea and from Mercury were flown before a ship that hardly moves counted, and before the faster docking.
 
 - **The test `autopilot-arrival`** flies a similar trip with a ship of 81 t. With the old braking it fails: 6.0 km/s at 200 km from Thebe, now 1.2. It also checks that the old speed comes back, that the AI hears both, and that the AI can overrule the slowdown for one body.
 
 ## 6. Later
 
+- **B-297:** dock without the stop 15 km from the station ([issue 248](https://github.com/mrchriswanderson/pioneer/issues/248)).
 - **B-234:** the autopilot also speeds time up by itself. **B-235:** a window with options for all this.
