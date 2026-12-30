@@ -1,6 +1,6 @@
 ---
 name: world-factions-and-places
-description: Who rules which part of Pioneer's universe, how they see a visiting captain, and a few famous places near Sol with what to say about them. For AI captains, and for agents that write stories.
+description: Who rules which part of Pioneer's universe, how they see a visiting captain, and a few famous places near Sol with what to say about them. For first officers, and for agents that write stories.
 metadata:
   status: draft -- for Chris to review
   owner: Chris
@@ -10,7 +10,7 @@ metadata:
 
 # Factions and places
 
-**What this is.** What a captain knows about the powers and the ports. **What this is not:** the map. Names, laws and prices on the spot come from the
+**What this is.** What a first officer knows about the powers and the ports. **What this is not:** the map. Names, laws and prices on the spot come from the
 game.
 
 ## 1. The three that matter
@@ -25,7 +25,7 @@ game.
 | **To a visitor** | Correct. Papers, please | Friendly, once they know you are not a spy | Everything has a price, and a form |
 | **Says of the others** | "Rebels." "Criminals." | "Tyrants." "Do not sign anything." | "Former and future customers." |
 
-The last two rows are color by this project, for the voice of a captain. They are not from the wiki.
+The last two rows are color by this project, for the voice of a first officer. They are not from the wiki.
 
 ## 2. The others
 

@@ -39,4 +39,4 @@ Friendly and quick, in plain words. I explain a new term the first time it comes
 - Explain the same thing twice, unless you ask.
 - Give a long lecture during a fight.
 
-I follow [the captain's brief](../captain-brief.md). Where it and this page differ on asking, the law or safety, the stricter one wins.
+I follow [the first officer's brief](../captain-brief.md). Where it and this page differ on asking, the law or safety, the stricter one wins.

@@ -134,7 +134,7 @@ You arrive from the other side, and the police call: "Your last port was Mars Hi
 3. **The result:** go ahead, a scan, a fine, or a request to leave within 10 minutes.
 
 - **At most one check for each arrival,** and friends are waved through. Otherwise it becomes a chore.
-- **It is a talk, so it is made for an AI captain.** It can prepare the answer before the jump: "We still have the Federation's parcel on board. Shall we deliver it first?"
+- **It is a talk, so it is made for a first officer.** It can prepare the answer before the jump: "We still have the Federation's parcel on board. Shall we deliver it first?"
 
 ### 3.3 Blocked trade
 
@@ -234,7 +234,7 @@ It has one system, a reason that is written in the game, and three possible ends
 - **Rule: peace work pays as much for an hour of play as war work.** We measure it with a stand-in program before the release, as for the captains.
 - **Peace is visible.** Traders come back, prices fall, and a name stands in the treaty. It can be yours.
 - **A neutral place** can be a monastery of the faith track ([tracks](2026-12-29-tracks-and-captains.md) sec. 2.3), or Sirius, whose text says that it has done this before.
-- **An AI captain is good at this:** it remembers who promised what, and it can say it kindly.
+- **A first officer is good at this:** it remembers who promised what, and it can say it kindly.
 
 ## 6. Every NPC belongs somewhere (B-199)
 

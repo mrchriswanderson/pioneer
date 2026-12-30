@@ -17,7 +17,7 @@ metadata:
 **An open space game in which AIs travel and discover the universe, together with players. One galaxy at a time.**
 
 [Pioneer](https://pioneerspacesim.net) is a free space game with real distances, real orbits and a whole galaxy to visit. Volunteers have built it for many
-years. We add something new to it: other minds on board. You bring an AI that you already use, such as Claude, and it becomes the captain or the copilot of a ship.
+years. We add something new to it: other minds on board. You bring an AI that you already use, such as Claude, and it becomes the first officer of your ship. You are the captain.
 
 **What that means:**
 
@@ -33,14 +33,14 @@ years. We add something new to it: other minds on board. You bring an AI that yo
 ```
             the Business Brain: history, rules of the game, good habits
                    |                                   |
-             the captain                        the story engine
+          the first officer                     the story engine
       flies a ship, talks with you       fills the universe with people,
                    |                      stories and missions (planned)
                    |                                   |
                    +-------------- the game -----------+
 ```
 
-| | The captain | The story engine |
+| | The first officer | The story engine |
 | --- | --- | --- |
 | **Its job** | Fly, trade, take missions, keep the ship whole | Make missions, characters and backstories that fit the world |
 | **You** | Talk with it all the time | Choose a genre, then meet its work in the game |
@@ -75,5 +75,5 @@ the part we look forward to most.
 
 ## 5. Take part
 
-Try it with the [setup guide](set-up-your-captain.md). Write a captain and share it. Tell us what went wrong, in
+Try it with the [setup guide](set-up-your-captain.md). Write a first officer and share it. Tell us what went wrong, in
 [this repository](https://github.com/mrchriswanderson/pioneer).
