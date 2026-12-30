@@ -23,7 +23,7 @@ metadata:
 ## 2026-12-29 -- Stations order ore
 
 **Work item:** B-152
-**Status:** `COMMITTED` on a branch for r4, not tried in the game
+**Status:** `COMMITTED` on a branch for r4, tested in a hidden game
 
 - [cs50](change-sets/cs50-ore-orders.md): a station asks for metal ore or carbon ore on the Bulletin Board, by a date and at a fixed price above the market. It may come in parts, and each part is paid at once.
 

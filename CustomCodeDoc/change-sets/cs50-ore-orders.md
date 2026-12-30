@@ -14,7 +14,7 @@ metadata:
 | **Change set** | cs50 |
 | **Work item** | B-152 |
 | **Release** | r4 |
-| **Status** | `COMMITTED` on its branch. Checked without the game; the test in the game is written and not run yet |
+| **Status** | `COMMITTED` on its branch. The tests pass, also in a hidden game. Nobody has played with it yet |
 | **Touches** | New: `data/modules/OreOrders/OreOrders.lua`, `data/lang/module-oreorders/en.json`. Ours: one line in `data/modules/AIBridge/AIBridge.lua`. Nothing of upstream |
 | **Related** | [cs32](cs32-ai-mining.md), which digs the ore, [cs49](cs49-price-book.md), which knows what others pay, and [how missions work](../how-missions-work.md) |
 
@@ -48,7 +48,7 @@ All numbers are at the top of the script. They are Claude's first guess, and nob
 | Test | Checks | Result |
 | --- | --- | --- |
 | `ore-orders` | The script with stand-ins and its real texts: the offer, the answers, parts, the date, saving and loading, no open gap in a text | 46 of 46 |
-| `ore-orders-game` | A hidden game: an order at a real station is read by the first officer, accepted, saved, loaded and completed | **Not run yet** |
+| `ore-orders-game` | A hidden game: an order at a real station is read by the first officer, accepted, saved, loaded and completed | Passed: 20 t at $92, 3 t at once and 17 t in four landings after loading. The station's docking fee of $6 comes off each landing |
 
 **Not tried:** a whole order in play, from the board to the asteroid and back. The mission screen was not looked at.
 
