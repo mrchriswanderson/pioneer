@@ -305,6 +305,7 @@ theme.colors = {
 	radarStation			= styleColors.accent_300,
 	radarLandingGuide		= styleColors.accent_300:opacity(0.6),
 	radarUnknown			= styleColors.gray_500,
+	radarRubbish			= styleColors.gray_600, -- FORK: cs51
 
 	systemMapGrid			= styleColors.panel_900,
 	systemMapGridLeg		= styleColors.gray_600,

@@ -9,6 +9,7 @@ local Lang = require 'Lang'
 local lui = Lang.GetResource("ui-core");
 
 local ui = require 'pigui'
+local rubbish = require 'Commodities'.rubbish:GetProperName() -- FORK: cs51 -- CustomCodeDoc/change-sets/cs51-mined-rocks.md
 
 local player = nil
 local pionillium = ui.fonts.pionillium
@@ -64,6 +65,7 @@ local function getColorFor(item)
 	elseif body:IsStation() then
 		return colors.radarStation
 	elseif body:IsCargoContainer() then
+		if body.label == rubbish then return colors.radarRubbish end -- FORK: cs51: the good pieces stand out
 		return colors.radarCargo
 	end
 	return colors.radarUnknown
