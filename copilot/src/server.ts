@@ -189,9 +189,10 @@ function build(): McpServer {
   server.registerTool("pioneer_fly", {
     description: "Start or stop the game's autopilot. 'orbit' (a planet, moon or star), 'dock' (a station), 'fly_to' (near a place, then coast), 'stop'. " +
       "'mine' (a place with asteroid: true) flies there, shoots pieces out of the ground with the mining cannon and catches them with the cargo scoop. " +
+      "'collect' (no target) picks up the loose cargo within 50 km with the cargo scoop, nearest first, and leaves rubbish and illegal goods. " +
       "It undocks or takes off first if needed, and replaces a running program. It returns at once: use pioneer_wait for the end.",
     inputSchema: z.strictObject({
-      action: z.enum(["fly_to", "orbit", "dock", "mine", "stop"]),
+      action: z.enum(["fly_to", "orbit", "dock", "mine", "collect", "stop"]),
       target: target.optional(),
       orbit: z.enum(["low", "medium", "high"]).optional().describe("Only for 'orbit'. Low if left out"),
       tons: z.int().min(1).max(100000).optional().describe("Only for 'mine': stop after so many tons. Until the hold is full if left out"),

@@ -313,8 +313,8 @@ can think and react in real time, and can take the controls at any moment. What 
 - [ ] **B-168** **Sensor parts and upgrade modules, and a radar screen that shows only what they pick up** (Chris, 2026-12-29: "We need to create the parts for sensors and the upgrade modules"). The same limits
   hold for the player and the AI. A proposal with five radars, two silent sensors and five modules: [2026-12-29-sensor-parts.md](2026-12-29-sensor-parts.md). Decided too (Chris,
   2026-12-29): traders and police say by radio where they are, pirates stay silent, and a sensor needs no power in r4
-- [ ] **B-177** **Bug:** traders never drop cargo when they are attacked, although the game means them to. `data/modules/TradeShips/Events.lua:261` does not tell `Ship:Jettison` how much to drop and how long it lasts, so
-  nothing happens. Read in the code, not run. It is a small fix of its own, and the lost cargo of B-174 (r5) needs it
+- [x] **B-177** **Bug:** traders never dropped cargo when they were attacked, although the game means them to. Now they throw out 1 to 5 t, and the AI can pick loose cargo up ([cs48](change-sets/cs48-traders-drop-cargo.md)).
+  The lost cargo of B-174 (r5) builds on it
 - [ ] **B-112** **Different types of engines** (Chris asked on 2026-12-28: "Do we want to have different engine type? Let us talk about it and maybe that
   is a later release?"). **A proposal by Claude, still to be discussed.** Today all ships have one kind, in grades that only push harder. Three examples:
   - *Standard hydrogen drive*, today's: a bit of everything
