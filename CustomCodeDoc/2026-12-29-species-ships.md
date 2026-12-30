@@ -225,11 +225,27 @@ For comparison, measured from the collision shapes: `coronatrix` 11.3 m, `sinona
 
 | Step | What | Done when | Who judges |
 | --- | --- | --- | --- |
-| **1** | Three outlines in black, from three sides, beside `coronatrix` for the size | Chris picks a direction | **Chris's eye** |
+| **1** | Three outlines in black, from three sides, beside `coronatrix` for the size. **Drawn, see 7.1** | Chris picks a direction | **Chris's eye** |
 | **2** | The generator makes the three models, with nozzles, points and collision shape | They load in the model viewer, and the test of sec. 6 is green | Machine |
 | **3** | Pictures from all sides, near and far | It looks like a people, not like a rock with an engine | **Chris's eye,** probably two or three rounds |
 | **4** | One of them flies in a test game: dock, land, turn, fight | Docked with 100% hull. The turning time is as calculated | Machine, then a short flight by Chris |
 | **5** | All 12, on one page | Chris strikes out the ugly ones | **Chris's eye** |
+
+### 7.1 Step 1: four directions to choose from
+
+**Pictures, not models.** Drawn by [outlines.py](../CustomCodeBuildScripts/ship-outlines/outlines.py) from simple stones, with a fixed seed. Nothing in the game reads them. All designs are Claude's proposal; **Chris has not chosen yet.**
+
+![All four directions](species-ships/0-all-directions.png)
+
+| | Direction | For | Against |
+| --- | --- | --- | --- |
+| **A** | [Split boulder](species-ships/a-split-boulder.png) | Closest to the creature. Compact | From far away it could be a rock |
+| **B** | [Standing stones](species-ships/b-standing-stones.png) | Clearly built by somebody, and a new outline | Tall, with the engines far below the middle. The turning and the push have to be worked out |
+| **C** | [Broken ring](species-ships/c-broken-ring.png) | The strongest outline from the side | Thin from the front and from above. Little room inside |
+| **D** | [Stone columns](species-ships/d-stone-columns.png) | Looks grown. Easy to build from equal parts, compact | From the side it is a plain block |
+
+- **Sizes** are scaled to a radius of 17, 30 and 47 m, inside the limits of sec. 6. Only that was calculated: not the turning, the mass or the landing.
+- **What holds the stones together?** The gaps are empty in the pictures. In a model, a dark core or thin arms could fill them. Not decided.
 
 **How much must Chris judge?** A guess: a third of the work is a matter of taste, and no test can do it. For Chris that is about four looks of 10 to 15 minutes, and one flight. The other two thirds, that a ship fits, turns, docks and is fair, the machine can check.
 
@@ -278,3 +294,4 @@ For comparison, measured from the collision shapes: `coronatrix` 11.3 m, `sinona
 | --- | --- |
 | 2026-12-29 | First version (Chris: ships for the different species, no mixing without a shared history, hybrid parts, and research that opens them). |
 | 2026-12-29 | The first three choices are made (Chris, sec. 9). The flying ships have a number of their own, B-214. |
+| 2026-12-29 | Step 1 is drawn: four directions with three ships each (sec. 7.1). |
