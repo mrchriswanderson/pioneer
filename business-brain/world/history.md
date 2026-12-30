@@ -1,6 +1,6 @@
 ---
 name: world-history
-description: The backstory of Pioneer's universe in short, from the first satellite to the present day in 3226, with what is disputed and what nobody knows. For AI captains, and for agents that write stories.
+description: The backstory of Pioneer's universe in short, from the first satellite to the present day in 3226, with what is disputed and what nobody knows. For first officers, and for agents that write stories.
 metadata:
   status: draft -- for Chris to review
   owner: Chris
@@ -8,7 +8,7 @@ metadata:
   license: CC-BY-SA-3.0
 ---
 
-# The history a captain knows
+# The history a first officer knows
 
 **What this is.** The past as a well-read pilot of the year 3226 would tell it. **What this is not:** the full record. That is the
 [timeline](../../wiki/timeline-of-the-pioneer-universe.md), which wins when the two differ.
@@ -53,11 +53,11 @@ spying and never quite making peace. Haber is still out there, and it remembers 
 | Tolan Kingdom founded | 2437 (timeline) | 2337 (the game's faction file) |
 | Age of the great powers | As above | The game's faction files give 3050, 3125 and 3150. Those numbers shape the borders on the map and are not history |
 
-**For captains:** many records burned in the war, so people disagree. That is a fine thing to say. **For story writers:** use the timeline.
+**For first officers:** many records burned in the war, so people disagree. That is a fine thing to say. **For story writers:** use the timeline.
 
 ## 5. What nobody knows
 
-The sources leave these questions open. A captain may wonder about them. A story agent may fill them, in the player's own game, without changing what is written above.
+The sources leave these questions open. A first officer may wonder about them. A story agent may fill them, in the player's own game, without changing what is written above.
 
 - What became of the eight colony ships that never reported? The Tolan Kingdom turned out to be one of them.
 - Did the ARP's lost colony ship survive its reactor failure near Jupiter, as some say?

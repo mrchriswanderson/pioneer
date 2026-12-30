@@ -9,7 +9,7 @@ metadata:
 
 # Video 1: I gave my spaceship to an AI
 
-**Goal:** in three minutes, a stranger understands the idea and wants to see more. **Length:** 2 to 3 minutes. **Record with:** r1, start on Mars, captain Pip.
+**Goal:** in three minutes, a stranger understands the idea and wants to see more. **Length:** 2 to 3 minutes. **Record with:** r1, start on Mars, first officer Pip.
 
 | Time | Picture | You say |
 | --- | --- | --- |

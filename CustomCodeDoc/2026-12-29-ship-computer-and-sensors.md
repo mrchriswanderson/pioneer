@@ -316,7 +316,7 @@ lost too. The library stays, so the AI loads the program again as soon as it has
 - **Every file is checked at each loading**, also our own, because anybody could have changed it in the folder. A file over 64 KB, the largest memory, is refused before it is read.
 - **Programs from others wait for the Lua fixes** (sec. 6.2). Until those are in, the game does not read `from-others/`.
 
-**Not the same as a captain's memory** (B-080, r6). That one holds what happened in one game, its space is limited, and it can be lost or stolen. The library holds only programs and how they did, and has no such limits.
+**Not the same as the first officer's memory** (B-080, r6). That one holds what happened in one game, its space is limited, and it can be lost or stolen. The library holds only programs and how they did, and has no such limits.
 
 ### 5.5 Mining by program
 
@@ -471,7 +471,7 @@ It was run on 2026-12-29 with the game's own Lua, outside the game, with a stand
 | --- | --- |
 | **`memory`** (sec. 5.2) | It belongs to one program and is small. The records belong to the ship, and all programs read them |
 | **The library** (sec. 5.4) | It holds programs, outside the saved game |
-| **A captain's memory** (B-080, r6) | It is what the AI learned, in its own words, and too slow for a fight. It belongs to the captain, not to the ship |
+| **The first officer's memory** (B-080, r6) | It is what the AI learned, in its own words, and too slow for a fight. It belongs to the first officer, not to the ship |
 
 **When the ship is lost, the records are lost too, unless there is a backup** (Chris, 2026-12-29: "We should also have systems we can do backups to like real computers. So if a ship is destroyed the life pod could keep the
 data, if it has a backup port."). So the escape pod (B-121) keeps the data only when it has a backup port. How backups work gets a design and a backlog entry of its own.

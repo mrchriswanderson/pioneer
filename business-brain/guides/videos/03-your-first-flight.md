@@ -9,7 +9,7 @@ metadata:
 
 # Video 3: Your first flight
 
-**Goal:** a new player understands orbit, time and docking, and how to talk with the captain. **Length:** 5 to 6 minutes. **Record with:** r1, start on Mars, captain Pip.
+**Goal:** a new player understands orbit, time and docking, and how to talk with the first officer. **Length:** 5 to 6 minutes. **Record with:** r1, start on Mars, first officer Pip.
 
 | Time | Picture | You say |
 | --- | --- | --- |

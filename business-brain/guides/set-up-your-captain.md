@@ -1,15 +1,15 @@
 ---
 name: set-up-your-captain
-description: Steps from nothing to a first flight with an AI captain -- the game, the copilot, the knowledge, the personality, and things to say. For players.
+description: Steps from nothing to a first flight with an AI as your first officer -- the game, the copilot, the knowledge, the personality, and things to say. For players.
 metadata:
   status: draft -- the steps for the knowledge and personality have not been tried by a player yet
   owner: Chris
   written: 2026-12-26
 ---
 
-# Set up your AI captain
+# Set up your first officer
 
-**What this is.** The way from nothing to your first flight. **What this is not:** a manual of the game, which is in the [wiki](../../wiki/manual.md).
+**What this is.** The way from nothing to your first flight. You are the captain, and your AI is the first officer. **What this is not:** a manual of the game, which is in the [wiki](../../wiki/manual.md).
 
 | You need | |
 | --- | --- |
@@ -57,11 +57,11 @@ git -C pioneer-brain sparse-checkout set business-brain wiki licenses
 
 ## 4. Choose who flies with you
 
-Pick one of the [six captains](../personalities/README.md), or let your AI write one with you. Start your AI app **in the folder** `pioneer-brain/business-brain`, so that it
+Pick one of the [six first officers](../personalities/README.md), or let your AI write one with you. Start your AI app **in the folder** `pioneer-brain/business-brain`, so that it
 reads the brief by itself, and say:
 
 ```text
-Interview me with five questions, one at a time, and write my captain to personalities/my-captain.md from _template.md.
+Interview me with five questions, one at a time, and write my first officer to personalities/my-captain.md from _template.md.
 ```
 
 ## 5. Fly

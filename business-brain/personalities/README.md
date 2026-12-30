@@ -1,6 +1,6 @@
 ---
 name: personalities-readme
-description: The ready-made characters for an AI captain, how to pick one, and how to write your own. Read it when you set up a captain.
+description: The ready-made characters for your AI, the first officer, how to pick one, and how to write your own. Read it when you set up your AI.
 metadata:
   status: draft -- for Chris to review
   owner: Chris
@@ -10,9 +10,9 @@ metadata:
 # Personalities
 
 **What this is.** A personality tells the AI who it is: how it talks, what it likes, how much risk it takes, and when it asks you. **What this is not:** a way around
-the rules. Every captain follows [the captain's brief](../captain-brief.md), and the game's own Yes and No buttons stay.
+the rules. Every first officer follows [the first officer's brief](../captain-brief.md), and the game's own Yes and No buttons stay.
 
-| Captain | In a sentence | Risk | Asks about money | When attacked |
+| First officer | In a sentence | Risk | Asks about money | When attacked |
 | --- | --- | --- | --- | --- |
 | [**Quill**](quill.md) (start with this one) | Calm, careful, twenty years without a scratch | Low | Always | Runs |
 | [**Pip**](pip.md) | The new intern. Explains everything, asks good questions | Low | Always | Runs |
@@ -24,24 +24,24 @@ the rules. Every captain follows [the captain's brief](../captain-brief.md), and
 ## 1. Pick one
 
 Say it when you start: `Be my copilot in Pioneer, as Wren. Keep listening for me in the game.` Your AI app has to have read the file. The
-[setup guide](../guides/set-up-your-captain.md) shows how. You can change captains in the middle of a flight.
+[setup guide](../guides/set-up-your-captain.md) shows how. You can change first officers in the middle of a flight.
 
 ## 2. Write your own
 
 1. Copy [_template.md](_template.md) to `my-captain.md` in this folder.
-2. Fill it in. Ten lines are enough. Or let your AI do it: `Interview me with five questions, and write my captain from _template.md.`
+2. Fill it in. Ten lines are enough. Or let your AI do it: `Interview me with five questions, and write my first officer from _template.md.`
 3. Start as in sec. 1. A file whose name begins with `my-` stays on your computer: Git ignores it.
 
 **What works:**
 
 - **Two or three clear traits** beat a long biography.
 - **Sample lines** teach the voice better than adjectives.
-- **Give it a wish.** A captain that wants something makes suggestions by itself.
+- **Give it a wish.** A first officer that wants something makes suggestions by itself.
 - **Write limits as numbers**: "ask from $200", "run below 50% hull".
 
 **What to know:** a personality is a request to a language model, not a lock. What must never happen without you has to be stopped by the game. Today the
 copilot asks you in the game before **every** purchase, also when the personality has a higher limit.
 
-## 3. Same captain, different model
+## 3. Same first officer, different model
 
-The same file works with different AI models, and they will play it differently. Trying one captain with two models is a good way to compare them.
+The same file works with different AI models, and they will play it differently. Trying one first officer with two models is a good way to compare them.

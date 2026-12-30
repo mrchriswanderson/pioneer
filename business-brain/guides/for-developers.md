@@ -25,11 +25,11 @@ the player to start in the right folder, and an app that can read files.
 | 1 | **Pack `business-brain/` into the copilot's zip.** `make_copilot_zip` in [package-mac-app.sh](../../CustomCodeBuildScripts/package-mac-app.sh) packs only `copilot/` now | The player has one download, and the text fits the version |
 | 2 | **A tool `pioneer_handbook`** that only reads: without arguments the list of pages with their descriptions, with `page` one page | Works in every app that has tools. Not every app shows MCP resources to the model |
 | 3 | **One line at the top of the server's instructions:** "Before your first flight, read the page captain-brief and the player's personality with pioneer_handbook." | The instructions have to stay short: Claude Code cuts them at 4,096 characters |
-| 4 | **A setting for the captain:** `PIONEER_CAPTAIN=wren`, or the path of a file. Default `quill` | The choice stays from one session to the next |
-| 5 | **Later: choose the captain in the game's window** | No file and no setting to edit |
+| 4 | **A setting for the first officer:** `PIONEER_CAPTAIN=wren`, or the path of a file. Default `quill` | The choice stays from one session to the next |
+| 5 | **Later: choose the first officer in the game's window** | No file and no setting to edit |
 | 6 | **Spending limits kept by the game** | A personality is only a request. Only the game can hold a limit (B-064 in the [backlog](../../CustomCodeDoc/backlog.md)) |
 
-**Rules for the tool:** it reads only `.md` files inside the folder and the player's one captain file. It refuses any other path. The player's file is the player's words,
+**Rules for the tool:** it reads only `.md` files inside the folder and the player's one personality file. It refuses any other path. The player's file is the player's words,
 and all other pages are ours. No mission text or ship name ever goes in there.
 
 ## 3. For the story engine
@@ -47,7 +47,7 @@ and all other pages are ours. No mission text or ship name ever goes in there.
 - What the engine invents is **stored with the player's game**, never in these files. These pages are the same for everyone.
 - **Checks before a story goes into the game.** The game checks that the place exists and that it can carry out the mission. It cannot check a story against the
   timeline: the agent does that itself, and a person reads the ready-made catalog.
-- **A captain does not get to see the engine's plans.** It learns of a story the way a pilot would: from the Bulletin Board, from messages and from people.
+- **A first officer does not get to see the engine's plans.** It learns of a story the way a pilot would: from the Bulletin Board, from messages and from people.
 - **The license travels.** Text taken from `world/` stays under CC BY-SA 3.0, with credit.
 
 ## 4. When you change a page
