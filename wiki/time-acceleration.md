@@ -109,6 +109,8 @@ With the AI copilot switched on, the autopilot's slowdown is also told in a long
 
 ## When the autopilot slows time down
 
+*Why it does this, and how it brakes: [How the autopilot flies and brakes](how-the-autopilot-flies.md).*
+
 While the autopilot flies, the game looks at how long the ship needs to the next planet, moon or station on its way:
 
 | Time left, in the game | Fastest |

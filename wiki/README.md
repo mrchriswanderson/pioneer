@@ -64,6 +64,7 @@ reviews code and design. **What this is not:** our own documents. Those are in `
 | [System map](system-map.md) | 2026 | our own page | Every button of the system map, its two clocks, finding your ship, L4 and L5, and the hyperspace clouds. |
 | [Autopilot and warp](autopilot-and-warp.md) | 2026 | our own page | How to give orders to the autopilot, where it is not safe, and when to slow down. |
 | [Time acceleration](time-acceleration.md) | 2026 | our own page | From r3.2: the time buttons, the colors, the gray box, and what each message means. |
+| [How the autopilot flies and brakes](how-the-autopilot-flies.md) | 2026 | our own page | From r3.2: when it starts to brake, why a heavy ship needs more room, and what to do when an approach is too fast. |
 | [Orbit planner](orbit-planner.md) | 2026 | our own page | What the Orbit planner on the system map is for, what each of its rows does, and one example. |
 | [Playing with your AI](playing-with-your-ai.md) | 2026 | our own page | What to say to the AI copilot, what it can and cannot do, and what it asks first. |
 | [Fighting and staying alive](fighting-and-staying-alive.md) | 2026 | our own page | Run or fight, shields, guns, missiles, the law, and what happens when the ship is lost. |

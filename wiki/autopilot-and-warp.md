@@ -37,6 +37,7 @@ Every ship needs an autopilot on board. The ship of the Mars start has one. **A 
 - It turns, speeds up, turns around in the middle and brakes.
 - With **Dock with**, it asks for a place within reach of the station, puts the gear out and lands.
 - It keeps some fuel back for braking.
+- **How it does this**, with an example and what to do when it comes in too fast: [How the autopilot flies and brakes](how-the-autopilot-flies.md) (from r3.2).
 
 It does **not** look for pirates, pay fines, buy fuel, or check that your mission is in time.
 
