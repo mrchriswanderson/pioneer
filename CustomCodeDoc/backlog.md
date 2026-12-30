@@ -263,7 +263,7 @@ the one in `src/Ship.cpp`.
 
 A small release right after r3 (Chris, 2026-12-29). The parts go into master one by one.
 
-- [ ] **B-121** **An escape pod:** losing the ship is no longer the end of the game. Every ship has a pod. The player loses the ship, its equipment and
+- [x] **B-121** **An escape pod:** losing the ship is no longer the end of the game. Every ship has a pod. The player loses the ship, its equipment and
   the cargo, but not the money (Chris, 2026-12-29). Built, and its tests in hidden games pass: [cs29](change-sets/cs29-escape-pod.md)
 - [x] **The first part of B-130, tracking age:** everyone has an age, and the game shows it. It changes nothing else yet (Chris, 2026-12-29).
   [cs30](change-sets/cs30-age.md)
@@ -570,6 +570,7 @@ Claude's proposal: the first after r4, the other two with the tracks and station
 | When | What |
 | --- | --- |
 | 2026-12-29 | B-121 has a design. Numbers for ship insurance (B-122) and for a pirate or a friend who picks up the pod (B-123). |
+| 2026-12-29 | Ticked: B-121, the escape pod (cs29). Seen by Claude in test copies, not yet flown with a real AI. |
 | 2026-12-29 | New in r3.1: B-167, the AI sees what the radar screen shows (Chris). |
 | 2026-12-29 | New in r3.1: B-171, a button that finds the ship on the system map (Chris). |
 | 2026-12-29 | New, with no release yet: B-179, a clear source for every file. B-054, a name of our own, has a draft plan. |

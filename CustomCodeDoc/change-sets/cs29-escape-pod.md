@@ -79,7 +79,7 @@ earn money by losing ships.
 station, a fall on Mars, and combat practice. Each time it checks the ship, the station, the money, the missions and the Log Book. All six pass, and a real saved game from the r3 test version gets its pod too. The windows were checked in pictures.
 
 **Not tested:** a full station, a very heavy or airless world as the only choice, a loss in the moment of a jump, and a loss with a real AI. A scripted
-stand-in for the AI stayed connected through a rescue, and flew the new ship out of the station.
+stand-in for the AI lost the ship while its autopilot program ran, stayed connected through the rescue, and flew the new ship out of the station.
 
 ## 6. Later
 
