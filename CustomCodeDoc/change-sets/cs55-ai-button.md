@@ -13,7 +13,7 @@ metadata:
 | --- | --- |
 | **Change set** | cs55 |
 | **Work item** | B-245, [issue 160](https://github.com/mrchriswanderson/pioneer/issues/160) |
-| **Status** | `LIVE-VERIFIED` in hidden games (2026-12-30), for r4, not confirmed. Chris has not judged the look yet |
+| **Status** | `LIVE-VERIFIED` in hidden games (2026-12-30), for r4. Chris likes the look and the dots: "Yes looks great" (2026-12-30) |
 | **Touches** | `data/pigui/modules/autopilot-window.lua`, `data/pigui/modules/system-view-ui.lua`, `data/pigui/views/map-sector-view.lua`. Ours: `data/pigui/modules/ai-button.lua`, `data/icons/ai-brain.svg`, `data/modules/AIBridge/AIBridge.lua` |
 | **Related** | [cs03](cs03-ai-bridge.md), the window itself, and [cs35](cs35-copilot-text-size.md), its text size |
 
@@ -28,7 +28,7 @@ Chris asked for it on 2026-12-30: a brain as a simple icon, with a tooltip, righ
 - **The choice is kept** in `config.ini`, as `AICopilotPanelHidden`. So it holds on all screens, in every saved game, and after a restart.
 - **There is no button** when the game has no copilot window, for instance with `EnableAIBridge=0`.
 
-**The mark (Proposed).** Questions of the AI can be answered only in the window. When it is hidden or folded, the button has a dot, and the tooltip says why:
+**The mark.** Claude suggested it, and Chris said yes on 2026-12-30. Questions of the AI can be answered only in the window. When it is hidden or folded, the button has a dot, and the tooltip says why:
 
 | Dot | Why |
 | --- | --- |

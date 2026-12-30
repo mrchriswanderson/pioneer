@@ -344,7 +344,7 @@ can think and react in real time, and can take the controls at any moment. What 
 - [ ] **B-243** **Bug:** the game can close with an error on the system map, when a hyperspace cloud is selected and its ship comes out. `getObjectData` in `system-view-ui.lua` reads the ship before it checks that there is one. Found by reading
   the code on 2026-12-30, not seen in use. In the original game too. r4 is a proposal: [issue 154](https://github.com/mrchriswanderson/pioneer/issues/154)
 - [ ] **B-245** **A button that opens and closes the window of the AI copilot,** with a brain and a tooltip, beside the buttons right of the radar, and in that area on the other screens (Chris, 2026-12-30: "Just would be nice to have. No rush"). The window
-  comes back as it was, folded or not. (Proposed) A mark on the button when the AI asks something while the window cannot be seen. r4 is a proposal: [issue 160](https://github.com/mrchriswanderson/pioneer/issues/160), [cs55](change-sets/cs55-ai-button.md)
+  comes back as it was, folded or not. A dot on the button when the AI asks or writes something, or a pirate wants cargo, while the window cannot be seen. **Decided (Chris, 2026-12-30: "Yes looks great"):** the look, the dots, and r4. Merged after r3.2 is published: [issue 160](https://github.com/mrchriswanderson/pioneer/issues/160), [cs55](change-sets/cs55-ai-button.md)
 - [ ] **B-246** **The AI copilot takes a picture of the game and looks at it, and shows you things on the screen,** through its MCP tools (Chris, 2026-12-30: "it would be good to help out by being able to take screenshots and/or control
   what's on the screen"). It also helps the back stories and our tests (Chris). **Decided (Chris, 2026-12-30):** pictures come in r4, always allowed, and only of the game window. The system map only with its ships switched off, until it follows the
   sensors. After r4: showing things on the screen, and pictures in the Log Book. (Proposed) Named actions such as "open the system map", never free clicks, and a switch for each. It takes over the screenshots of B-052: [issue 162](https://github.com/mrchriswanderson/pioneer/issues/162), [design](2026-12-30-ai-pictures-and-screen.md)
@@ -729,7 +729,7 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 
 | When | What |
 | --- | --- |
-| 2026-12-30 | New: B-245, a button that opens and closes the window of the AI copilot (Chris). r4 is a proposal. |
+| 2026-12-30 | New: B-245, a button that opens and closes the window of the AI copilot, for r4 (Chris). |
 | 2026-12-30 | New: B-246, the AI copilot takes a picture of the game and shows things on the screen (Chris). It takes the screenshots over from B-052. Pictures come in r4 (Chris). |
 | 2026-12-30 | New: B-243, the game can close when the ship of a selected hyperspace cloud arrives. Found by reading the code. r4 is a proposal. |
 | 2026-12-30 | New, with no release yet: B-244, the Hypercloud Analyzer as part of the story and of mapping (Chris). r5 is a proposal. |
