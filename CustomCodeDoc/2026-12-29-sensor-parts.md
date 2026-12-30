@@ -292,10 +292,36 @@ Chris, 2026-12-30: "Can we have the ability to click on the info panel and get m
 
 - **Two buttons:** set it as target, and fly there with the autopilot.
 - **A missing line says what it needs.** So you see what a better sensor would give you.
-- **With the advanced target scanner** the view also shows guns, shield generators and missiles, as the AI reads them today.
+- **With the advanced target scanner** the view also shows guns, shield generators and missiles, as the AI reads them today. How they look is below.
 - **The map can show another time.** Its buttons move the planets and ships forward. The view then says "now" for all its values, because sensors see no future.
 - **The AI reads the same lines,** and no more, by the same way as the radar (`pioneer_radar`).
 - **Without the sensor work** a small version is possible earlier: distance, speed and closing speed of any ship on the map, exact as everything there is today.
+
+**Weapons and defense.** Chris wants guns, shield generators and missiles in the info that opens when you click on a ship (2026-12-30), and asked how it will look. **(Proposed),** the same block in two places:
+
+| Place | Where the block stands |
+| --- | --- |
+| **The flight screen** | In the panel of the target scanner, under type, hyperdrive, mass and cargo |
+| **The system map** | In the details view, after the same lines |
+
+```text
+PIRATE 1                        Pumpkinseed
+Hyperdrive                      Class 1
+Mass                            14 t
+Cargo                           2 t
+WEAPONS AND DEFENSE             As reported
+Guns                            1MW pulse cannon
+Shield generators               1
+Missiles                        2
+Shields  [########  ]           80%
+Hull     [##########]           100%
+```
+
+- **Without the advanced scanner** the block has one line: "Needs an advanced target scanner".
+- **A value that the scanner could not read says "unknown",** never 0. "None" means that it looked and found none.
+- **A mask can make these values false.** So the block has the note of today's panel: "As reported", "Does not add up" or "Wears a mask" ([cs14](change-sets/cs14-mask.md) sec. 5).
+- **Screen and AI read the same report,** `Scan.report`. So they cannot differ, and issue 149 is solved by this.
+- **The report counts shields in tons of hull,** and the block turns that into a number of generators.
 
 **Done when:** a click opens the view for a ship with its beacon on, for a silent one and for one that is out of reach, each with the right lines, and the AI reads the same three.
 
@@ -1107,6 +1133,7 @@ Chris, 2026-12-30: "Have a bunch of different elements and other things and add 
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | Sec. 5.5: guns, shield generators and missiles belong to the ship info (Chris). How they look is a proposal. |
 | 2026-12-30 | New, sec. 5.7: large bodies look large on the system map (Chris's idea). The sizes are a proposal. |
 | 2026-12-30 | New, sec. 5.6: rocks and other things on the system map, with the four options that Chris named. For Chris, the map could be "a go to place to do things". The rest is a proposal. |
 | 2026-12-30 | New, sec. 6.5: scan detectors in three levels, and others have them too (Chris's idea). The levels, prices and reactions are a proposal. |
