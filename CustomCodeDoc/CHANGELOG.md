@@ -30,11 +30,12 @@ metadata:
 
 ## 2026-12-30 -- Programs with modules, and a Computer panel, a draft
 
-**Work item:** B-286 and B-202, [issue 226](https://github.com/mrchriswanderson/pioneer/issues/226)
+**Work item:** B-286 and B-202, [issue 226](https://github.com/mrchriswanderson/pioneer/issues/226), and B-288, [issue 237](https://github.com/mrchriswanderson/pioneer/issues/237)
 **Status:** `COMMITTED`, documents only
 
 - [2026-12-30-program-modules.md](2026-12-30-program-modules.md): a program of the ship computer gets parts that start each other and are chosen in a panel. A mining program with ten modules ran outside the game. Nothing is built.
 - [Design](2026-12-29-ship-computer-and-sensors.md) sec. 5.6: the database is a simple store with a type and a key, for r4. Look-ups were measured outside the game. Nothing is built.
+- The same design, sec. 5.9 and 9.1: a program sees what is on board and how the autopilot flies, and we test by playing with programs that the AI writes. Nothing is built.
 
 ## 2026-12-30 -- Rocks with real weight, and a gentle catch
 

@@ -135,7 +135,7 @@ It grows out of the small window of cs28, and opens on the flight screen and in 
 ```
 
 - **Start** on a module ends what runs now and starts that one. **Stop** ends the program, and the ship keeps still. **Take controls** works as today.
-- **What cannot start says why,** in words: "needs a mining cannon", or "needs 8 KB of memory".
+- **What cannot start says why,** in words: "needs a mining cannon", or "needs 8 KB of memory". The game finds that out from the words of the module and of those that it can start ([design](2026-12-29-ship-computer-and-sensors.md) sec. 5.9).
 - **A setting** counts from the next look on. The game keeps it inside the limits that its line gives.
 - **The agreed limits** of the design (sec. 5.3 there) hold for all modules. A module that wants more than the player agreed to does not start.
 - **The AI has the same,** no more and no less: `pioneer_computer` gets `modules`, `run`, `stop` and `set`. What it does there is seen in the panel.
@@ -376,6 +376,7 @@ Questions 1 to 3 on 2026-12-30. Question 4 is open:
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | Sec. 4: how the panel knows which parts a module needs. |
 | 2026-12-30 | New: a scout, sec. 5.1, and question 4 about rich and poor ground. |
 | 2026-12-30 | Corrected: the memory numbers in sec. 3. The first ones counted tables of the room itself. |
 | 2026-12-30 | Chris answered the three questions: money A, the database in r4, and the whole trip in r4. |

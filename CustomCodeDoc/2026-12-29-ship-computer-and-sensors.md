@@ -33,6 +33,8 @@ for physics, the list of sensors and relic matter. **What this is not:** code. E
 | **Can a program mine?** | Yes. It chooses the piece and when to stop, and the autopilot aims and catches (sec. 5.5) |
 | **Can the computer remember whom we met?** | Yes, with a database in the ship computer that programs read in real time (sec. 5.6). It comes in r4 (Chris) |
 | **Can a program watch the warp?** | It should: it slows time down by rules of its own, on top of the autopilot's (sec. 5.7, proposed for r4) |
+| **Does a program know what is on board?** | Yes: `devices` lists each part, its reach and what it measures, and `autopilot` says how the flight goes (sec. 5.9, proposed) |
+| **How do we test it?** | By playing: the AI writes programs, and the game keeps a record of each version (sec. 9.1, Chris) |
 | **What does the radar screen show?** | From r4 on, only what the ship's sensors, drones and arrays pick up. The [catalog](2026-12-29-sensor-parts.md) has the parts |
 | **Can drones look for the ship?** | Yes, in r4.1: a few drones form a sensor array and report by radio. It warns early, but its news is too old to aim with (sec. 11) |
 | **What is still open?** | Two of the relic devices, and they can wait (sec. 10) |
@@ -101,7 +103,7 @@ sensor looks  ->  port reads  ->  CPU thinks  ->  port sends  ->  autopilot, ECM
 | Step | Delay | What makes it longer |
 | --- | --- | --- |
 | **1. Sensor** | Up to one scan. Something that happens just after a look waits for the next one | A slow sensor |
-| **2. Port in** | Words to read, divided by words in a second. The own ship is 8 words, and each track 8 more | Following many ships |
+| **2. Port in** | Words to read, divided by words in a second. The own ship is 8 words (11 with sec. 5.9), and each track 8 more | Following many ships |
 | **3. CPU** | Steps used, divided by steps in a second | A long program, and many ships to compare |
 | **4. Port out** | 4 words for each order | Many orders. This becomes important when programs steer |
 
@@ -236,7 +238,8 @@ end
 
 | A program can use | First list |
 | --- | --- |
-| **`ship`** | `hull`, `shields`, `fuel`, `gun_heat`, `attacked`, `missile_near`, `time`, `hold_free` |
+| **`ship`** | `hull`, `shields`, `fuel`, `gun_heat`, `attacked`, `missile_near`, `time`, `hold_free`, `near`, `docked`, and the flight (sec. 5.9) |
+| **`devices`, `autopilot`** | What is on board and what it can do, and how the flight goes (sec. 5.9) |
 | **`tracks`**, a list | `id`, `hostile`, `kind`, `bearing`, `distance`, `closing`, `hull`, `shields`, `error`, `age` |
 | **`pieces`**, a list, for mining (sec. 5.5) | `id`, `good`, `distance`, `closing` |
 | **`order`** | `attack(id)`, `escape()`, `hold()`, `ecm()`, `dock()`, `jump_away()`, `tell(text)`, `mine()`, `collect(id)` |
@@ -622,7 +625,7 @@ Chris, 2026-12-30: "If we have a computer program running, do we also want the p
 | --- | --- |
 | **`warp()`** | A second function next to `look()`. The game calls it at fast time, `look()` at 1x |
 | **`ship.warp`, `ship.warp_most`** | The speed now, and the fastest one at which the sensors still warn in time |
-| **`ship.goal_distance`, `ship.goal_s`** | How far the goal of the autopilot is, and the seconds until then |
+| **`autopilot.distance`, `autopilot.time_left`** | How far the goal of the autopilot is, and the seconds until then (sec. 5.9) |
 | **`order.warp(most, why)`** | Not faster than this, for as long as the program repeats it. Then the old speed comes back |
 | **`order.wake(why)`** | 1x, and the AI and the player are told. The old speed comes back when they choose it, or after 90 s without an answer, as with the watch of today |
 | **`order.pass(id, why)`** | Stay fast past this one thing |
@@ -682,6 +685,127 @@ The last column is for a radar that reaches 100 km, as all three do, and it leav
 
 Chris, 2026-12-30: "we can have a full program and a menu for the modules so we do not need to load up each time." A program gets named parts that start each other with `run`, `done` and `switch`. The ones that do not run wait in a storage, so the memory needs room only for what runs. The player chooses them
 in a Computer panel, and the AI with `pioneer_computer`. The draft, with a mining program of ten modules: [2026-12-30-program-modules.md](2026-12-30-program-modules.md).
+
+### 5.9 What the ship has on board, and the autopilot (B-288)
+
+Chris, 2026-12-30: "the Autopilot as a module would provide a way for it to connect, and also we want the computer to get metadata about the sensor and the capabilities." **The details are Claude's proposal,** and nothing is built.
+
+**In short:** `devices` says what is on board and what it can do. `autopilot` says how the flight goes. Orders to both stay in `order`.
+
+```lua
+devices.radar.range               -- 100000, in meters. devices.radar is nil without a radar
+devices.radar.gives.distance      -- 20: it gives the distance, and is at most 20 m wrong
+devices.mining_cannon.takes.mine  -- true: order.mine() works with it
+autopilot.time_left               -- about 1200 seconds
+```
+
+**A device has a data sheet:**
+
+| Word | What |
+| --- | --- |
+| **`name`** | As in the shop |
+| **`range`, `every`** | Meters, and seconds between two looks or two uses |
+| **`max_tracks`** | For a radar: how many ships a look can read |
+| **`gives`** | What it measures, each with its largest error. A value that is missing here is `nil` in `tracks` too |
+| **`takes`** | The orders that need it |
+| **`working`, `ready`** | Is it on, and can it be used now. An ECM is not ready while it charges |
+
+**The first devices:** `computer`, `autopilot`, `radar`, `target_scanner`, `cannon`, `mining_cannon`, `scoop`, `ecm`. Each new sensor of the [catalog](2026-12-29-sensor-parts.md) brings its own sheet, with the numbers that stand there. With two of a kind, the better one is shown.
+
+**The autopilot, as a program reads it:**
+
+| Word | What | The game has it today |
+| --- | --- | --- |
+| **`doing`, `to`** | `go`, `dock`, `orbit`, `mine` and so on, and the key of its goal. `nil` when it is off | The kind of flight, yes. The goal comes with cs53, but scripts cannot read it yet |
+| **`phase`** | `speeding`, `coasting`, `braking`, `docking` | No, small work in C++ |
+| **`distance`, `closing`** | Meters to the goal, and meters in a second towards it | Yes |
+| **`time_left`** | Seconds, about | An estimate exists for the AI (`tripTo`). While braking it is 2 x distance / speed |
+| **`braking`** | The braking that is needed to stop in time, in m/s2 | Easy to calculate from speed and distance |
+| **`brake_reserve`** | How much of the possible braking is left over, in percent. **Below 0 the ship cannot stop in time** | The same |
+| **`slowed_for`** | What time was slowed down for | With cs53, [PR 145](https://github.com/mrchriswanderson/pioneer/pull/145) |
+
+- **A normal arrival has a reserve of about 19%,** and flying down to mine about 35%. This is calculated from the formulas of cs53: the autopilot flies 0.9 times as fast as it could, and for mining it keeps back another fifth. So a warning belongs at 0, not at 20.
+- **The flying stays in C++.** A program says where to, looks at how it goes, and gives another order when it does not like it.
+
+| Order | The game has it |
+| --- | --- |
+| **`order.go(place)`, `order.dock(station)`, `order.orbit(body)`** | Yes |
+| **`order.hold()`** | Yes: the autopilot stops. The ship only coasts then, also towards the ground |
+| **`order.go(body, position)`** | C++ can, scripts cannot yet |
+| **Land on open ground** | **No.** The autopilot can only dock, also at a station on the ground. Later |
+| **Fire a gun or turn the ship directly** | No script can (sec. 9). A program gives `order.attack` or `order.mine`, and the autopilot aims |
+
+**Our own flight,** as the player reads it on the flight screen:
+
+| Word | What |
+| --- | --- |
+| **`ship.speed`, `ship.climb`** | Meters in a second, seen from the body that we are at (`ship.near`). `climb` is below 0 when we sink |
+| **`ship.altitude`** | Meters above its ground |
+| **`ship.heading`, `ship.pitch`** | Degrees. North is 0, and the horizon is 0 |
+
+**What costs time on the port:**
+
+| Reading | Words | Mark 1 |
+| --- | --- | --- |
+| **`devices`** | 0. The sheets come once, when a part is built in. Whether it works comes with our own ship | Nothing |
+| **Our own ship,** now with `near`, `docked` and the state of the parts | 11 | 0.11 s |
+| **Our own flight,** with `position` and `ground` | 11 | 0.11 s |
+| **`autopilot`** | 9 | 0.09 s |
+
+**The computer reads only what the program uses.** It sees that in the text: a program without `ship.altitude` and the like does not pay for the flight. So a fighter stays as fast as before, and nobody has to switch anything on.
+
+**The sheets do not count as memory of the program.** Seven of them need about 8 KB in the room, more than the whole first computer has. They belong to the game, like the lists of Lua. They cannot be changed.
+
+**When a part is missing:**
+
+1. **The check reads the orders and readings** in each module, and in the modules that it can start, and compares them with the ship: "`fill` needs a mining cannon and a scoop". It is a warning, so a program can be written before the part is bought.
+2. **In the panel** that module cannot be started, and says why.
+3. **A program that asks first is not warned about.** With `if devices.ecm then order.ecm() end` the check says "can also use an ECM".
+4. **In flight** the order is refused, as today. The check runs each program with the parts on board and once with only an autopilot, so a line like `devices.radar.range` without a radar is found before the flight.
+
+**An example.** It ran outside the game, with the closed room, and once more without radar and ECM:
+
+```lua
+--@ program ferry: Flies to a station and watches how it goes
+--@ first trip
+--@ always eye
+--@ module eye: Warns when the braking gets tight, and looks out as far as the radar sees
+local FAR = devices.radar and devices.radar.range / 2 or 0
+
+function look()
+  if autopilot.brake_reserve and autopilot.brake_reserve < 0 and not shared.told then
+    shared.told = true
+    order.tell('We cannot stop before ' .. autopilot.to)
+  end
+  for _, t in ipairs(tracks) do
+    if t.hostile and t.distance and t.distance < FAR and ship.missile_near and devices.ecm and devices.ecm.ready then order.ecm() end
+  end
+end
+
+--@ module trip: Fly to the station and dock
+--@ set station = "Ganymede High, Sol": where to
+function look()
+  if ship.docked == set.station then return done() end
+  if job == 'refused' then return done('failed') end
+  if not job then return order.dock(set.station) end
+  if autopilot.phase == 'braking' and not memory.told then
+    memory.told = true
+    order.tell('Braking, about ' .. math.ceil(autopilot.time_left / 60) .. ' minutes left')
+  end
+end
+```
+
+**Measured:** at most 53 steps and 4.2 KB. It told when the braking began, and when the reserve fell below 0. For a ship with only autopilot and radar the check named the right parts for all ten modules of the mining program. Six bad programs, such as one that gives its radar a longer
+range, were stopped. The readings were made up, and nothing of this ran in the game.
+
+**What is really new in the game:** a radar has no numbers of its own today, only "there is one". Its 100 km stand in a script of ours (`AIBridge.lua`). So the numbers of the catalog move into the equipment first, and radar screen, AI and programs then read the same ones.
+
+| When | What |
+| --- | --- |
+| **r4, step 2** | `devices` for the eight parts above, the check, the panel, our own flight, and `autopilot` with all but `phase`. After cs53 |
+| **r4, then** | `phase`, and flying to a position, with the mining trip |
+| **r4, steps 3 to 5** | Sheets for the radars, their modules and the silent sensors |
+| **Later** | Landing on open ground, following a ship, and steering by program |
 
 ## 6. Is Lua safe enough?
 
@@ -804,6 +928,48 @@ The sensor array (sec. 11) comes right after r4, in r4.1.
 - Whether an autopilot in an old saved game gets its sockets when it is loaded.
 - How much better the best parts win. If nobody notices, the numbers are wrong.
 - What it costs to keep tracks for many ships. Today only the player's ship has a list.
+
+### 9.1 How we test it: by playing (Chris)
+
+Chris, 2026-12-30: "The best way to test is to write programs for the game and test how they work as we play. As the AI Copilot can do this and save the files, I think we have a easy way to create the best testing." The details are **(Proposed)**:
+
+1. **The player says what a program should do,** or the AI sees something that could go better.
+2. **The AI writes it,** the check runs, and the library keeps it as a new version (sec. 5.4).
+3. **It flies while we play.** The game writes a record of each run.
+4. **The AI reads the record,** writes one note about what it learned, and changes one thing. That is the next version.
+5. **Good ones move on:** into the examples of the manual, and into our automatic tests.
+
+**The record of one run.** The game writes it, not the AI, so it cannot be flattered:
+
+| What | For |
+| --- | --- |
+| **Program, version, module** and its settings | All |
+| **Ship, parts of the computer, sensors, release of the game** | All: only like can be compared with like |
+| **Time,** in the game and at 1x | All |
+| **Why it stopped:** finished, stopped by the player, by the mining watch, by a failure with its line, or the ship was lost | All |
+| **Hull lost, fuel used, orders refused, looks that failed, most steps, most memory** | All |
+| **Tons, money, shots** | Mining and trade |
+| **Won, escaped or lost, and against whom** | Fights, as in sec. 5.4 |
+
+**Side by side,** in the library and for the AI (made-up numbers):
+
+```text
+miner         runs   tons an hour   money an hour   hull lost   stopped by
+version 3        6             61           2,900          0%   finished 5, a station near 1
+version 4        2             88           4,100          3%   finished 2         too few runs
+```
+
+- **Fewer than five runs say "too few runs".** Luck with the rocks can be larger than the effect of a change.
+- **Only runs with the same ship and parts are in one row.** Else a better cannon looks like a better program.
+
+**From a good program to a test.** For each run the game keeps the last 200 readings and the orders to them, as a small file. A new version, or a new game, gets the same readings again, in a second and without a flight:
+
+- **The same program must give the same orders.** If not, we changed the computer without wanting it.
+- **A changed program shows where it decides differently.** It does not show whether that is better, because the world does not answer. For that it has to fly.
+
+**Into our repository** goes a program only by a pull request, with its record, and after a look for private things in its texts. Three to five are enough: mining, a fight, a flight, and one that uses the database.
+
+**What playing does not find:** programs that try to break out of the room, and rare failures. For them the automatic tests stay (sec. 6.2).
 
 ## 10. To decide
 
@@ -1050,6 +1216,7 @@ drone 2   working              4 ships are known only through the array
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | New: sec. 5.9, devices and the autopilot, and sec. 9.1, testing by playing. Chris asked for both. The details are a proposal. |
 | 2026-12-30 | Sec. 5.6: three ways to save a spot (Chris named them). The order and the keys are a proposal. |
 | 2026-12-30 | Sec. 5.6: a place can have a size (Chris). New as a proposal: `ship.position`, `ship.ground`, and meters for places, as for every other distance of a program. |
 | 2026-12-30 | Sec. 5.6: records can hold short lists, such as a position (Chris). `db.near` and the rule that a position turns with its body are a proposal. |
