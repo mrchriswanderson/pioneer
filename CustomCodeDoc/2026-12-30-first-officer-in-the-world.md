@@ -50,7 +50,7 @@ A system command changes the game and not the world: nobody on board can save or
 
 ### 2.2 The setting (Proposed)
 
-**AI and system commands,** in the window of the AI copilot. It is kept in `config.ini`, not in the saved game, and only the player can change it. Full autonomy does not change it either: that is about ship and money.
+**AI and system commands,** in the window of the AI copilot, and also on the rules page of a new game (B-310, [draft](2026-12-30-game-rules.md)). It is kept in `config.ini`, not in the saved game, and only the player can change it. Full autonomy does not change it either: that is about ship and money.
 
 | Step | What happens |
 | --- | --- |
