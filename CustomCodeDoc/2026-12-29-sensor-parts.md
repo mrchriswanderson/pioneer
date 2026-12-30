@@ -867,7 +867,7 @@ Today it does. All of these read the true kind of a piece, and from r4 they must
 
 ### 11.7 Rich spots on an asteroid (an idea)
 
-**(Proposed)** by Claude, not decided: the scanner could show good spots on the ground before you shoot. **The ground has no such spots today:** one number, the metallicity, counts for the whole asteroid. So the ground has to change first.
+**(Proposed)** by Claude, not decided: the scanner could show good spots on the ground before you shoot. **The ground has no such spots today:** one number, the metallicity, counts for the whole asteroid. So the ground has to change first. A program that scouts for spots needs that too: [program modules](2026-12-30-program-modules.md) sec. 5.1, where the question for Chris stands.
 
 ### 11.8 When, and how to test it
 

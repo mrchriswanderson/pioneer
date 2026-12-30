@@ -21,7 +21,7 @@ metadata:
 | **What is new for a program?** | Three words: `run`, `done` and `switch` (sec. 2) |
 | **Does it fit into the first computer?** | One module at a time does. Filling the hold by itself needs 6 KB, the whole trip 8 to 9 KB, and the first computer has 4 (sec. 3) |
 | **What does the player see?** | A panel with the modules, what runs now, and why (sec. 4) |
-| **What waits for Chris?** | Nothing here: the three questions are answered (sec. 7). The database has three of its own ([design](2026-12-29-ship-computer-and-sensors.md) sec. 5.6) |
+| **What waits for Chris?** | Whether the ground gets rich and poor spots (sec. 7, question 4). The database has three of its own ([design](2026-12-29-ship-computer-and-sensors.md) sec. 5.6) |
 
 ## 1. How it is today
 
@@ -125,6 +125,8 @@ It grows out of the small window of cs28, and opens on the flight screen and in 
 | [Start]  One shot at the ground                            |
 | [Start]  Fly to the station        [Ganymede High]         |
 | [Start]  Sell what was mined       not in a station        |
+|                                                            |
+| [Save this place]                  3 places saved          |
 |                                                            |
 | Always on: Watches for an attack                           |
 | Other programs: Careful fighter  [Choose]                  |
@@ -277,12 +279,82 @@ end
 
 **Flights between a moon and a station can take days,** so the player speeds time up. The computer waits at fast time, and goes on when the autopilot has arrived and time runs at 1x. Rules for the warp are sec. 5.7 of the design (B-236).
 
+### 5.1 A scout that finds good spots
+
+**(Proposed).** Chris asked for "a program to find options and insert them" into the database. One more module of the mining program: it shoots at several spots of a moon, counts the rocks with metal, and saves the good spots ([design](2026-12-29-ship-computer-and-sensors.md) sec. 5.6). It uses the module `shoot` for that.
+
+```lua
+--@ module scout: Try some spots on this moon, and save the good ones
+--@ set spots = 4 (2 to 12): how many
+--@ set shots = 5 (1 to 5): test shots at each spot
+--@ set apart = 20 (5 to 90): degrees from one spot to the next
+--@ set good = 50 (0 to 100): save a spot from so many percent of rocks with metal
+local METAL = { precious_metals = true, metal_alloys = true, metal_ore = true }
+port.pieces = 15
+
+local function next_spot(p, degrees)
+  local a = degrees * math.pi / 180
+  local c, s = math.cos(a), math.sin(a)
+  return { p[1] * c - p[2] * s, p[1] * s + p[2] * c, p[3] }
+end
+
+local function key_here()
+  local here = db.near('place', 2000)[1]
+  if here then return here.key end
+  local n = 1
+  while db.get('place', ship.near .. ' ' .. n) do n = n + 1 end
+  return ship.near .. ' ' .. n
+end
+
+function look()
+  if job == 'going' then return end
+  if job == 'refused' or result == 'failed' or not ship.ground then return done('failed') end
+  memory.spot, memory.shot = memory.spot or 1, memory.shot or 0
+  if memory.shot < set.shots then
+    memory.shot = memory.shot + 1
+    return run('shoot')
+  end
+  local metal = 0
+  for _, p in ipairs(pieces) do
+    if METAL[p.good] then metal = metal + 1 end
+  end
+  local percent = math.floor(100 * metal / math.max(1, #pieces))
+  if percent >= set.good then
+    db.put('place', key_here(), { near = ship.near, position = ship.ground, size = 2000, metal = percent, rocks = #pieces })
+  end
+  if memory.spot >= set.spots then return done() end
+  memory.spot, memory.shot = memory.spot + 1, 0
+  order.go(ship.near, next_spot(ship.ground, set.apart))
+end
+```
+
+**It ran outside the game,** two times over the same four spots, with made-up ground that has rich and poor parts. It saved the two good ones as `Amalthea, Sol 1` and `Amalthea, Sol 2`, and the second time it changed those two and made no new ones. It needs 7.7 KB with `guard` and `shoot`, so a Mark 2, and at most 273 steps.
+
+**But today it would find only luck.** What a scout can really sense:
+
+| What | Can it? |
+| --- | --- |
+| **Loose rocks after a test shot** | **Yes.** In r3.2 the radar shows the kind of each rock. From r4 on that needs a mineral scanner (B-225) or a look from 200 m. Without a scanner, metal ore and alloys are still a bit brighter, so counting metal works, only gold is missed |
+| **The ground before a shot** | **No,** in no release so far. The scanner reads loose rocks, not the ground |
+| **Which moon is better** | **Yes.** Each moon has one number for its metal, and no screen shows it. Test shots do |
+| **Which spot on one moon is better** | **No, because all are the same.** That one number counts for the whole moon (`data/modules/Mining.lua`) |
+
+On such even ground, the same program saved four "good" spots with 50 to 70% metal, although all had 50%. That was only chance.
+
+**So a scout on one moon needs ground with rich and poor spots.** It is the idea in the [catalog](2026-12-29-sensor-parts.md) sec. 11.7, and small: the game knows where a shot hits, so the metal can depend on the place, with the same average for the moon as today. Then saved spots, the scout and
+later a scanner for the ground are all worth something. **This waits for Chris** (sec. 7, question 4).
+
+**How sure is a scout then?** Calculated for four spots with 20 to 80% metal: with 3 shots each it picks the best one in 55 of 100 cases, with 5 shots in 61, and with 10 in 69. The spot it picks has 62 to 65% metal, and a spot taken at random 50%.
+
+**New for it in the game:** `order.go(moon, position)`, a flight to a spot above the ground. The autopilot in C++ can fly to a point beside a body already, but no script can ask for that.
+
 ## 6. What comes when
 
 | Release | What |
 | --- | --- |
 | **r4, first** | Modules with `run`, `done` and `switch`, the storage, the panel, `pioneer_computer` for modules, and mining with `fill` and its parts |
-| **r4, then** | The database (B-202), and `approach`, `leave`, `sell` and `trip`, so the whole mining trip (Chris) |
+| **r4, then** | The database (B-202), and `approach`, `leave`, `sell` and `trip`, so the whole mining trip (Chris). "Save this place" in the panel and for the AI, then the mining program that notes its ground |
+| **r4, last** | The scout, when the ground has rich and poor spots (question 4) |
 | **Later** | One module used by several programs, and modules that the player buys, finds or trades |
 
 **How big it is:** the modules in the closed room are small, because the trial already works. The panel is medium. Orders outside combat practice, with everything they have to be checked for, are the largest part, and the design needs them anyway (step 2 in its sec. 9).
@@ -291,18 +363,20 @@ end
 
 ## 7. What Chris decided
 
-All on 2026-12-30:
+Questions 1 to 3 on 2026-12-30. Question 4 is open:
 
 | # | Question | Options | Recommended | Decision |
 | --- | --- | --- | --- | --- |
 | 1 | **What may a program do with money?** Today: nothing | A. Sell what it mined, and buy fuel up to a sum that the player agrees to before the flight. B. Only sell. C. Nothing: it docks, and the player or the AI sells | A. With B and C a trip of several rounds ends when the fuel is low | **A** |
 | 2 | **When does the database come?** | A. In r4.1, as planned. In r4 a program keeps its notes in `shared`. B. In r4 | A. Mining and fighting work without it, and r4 is large | **B**, as a simple store: "something with a type with a key pair" |
 | 3 | **Is the whole mining trip in r4?** | A. Yes, after the part that fills the hold. B. Only filling the hold, and the trip in r4.1 | A. It is what makes the modules worth it | **A** |
+| 4 | **Does the ground of a moon get rich and poor spots?** Today it is the same everywhere | A. Yes, in r4, with the same average as today. B. Later, with a scanner for the ground. C. No | A. Without it, saving or scouting spots on one moon has no use | |
 
 ## History
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | New: a scout, sec. 5.1, and question 4 about rich and poor ground. |
 | 2026-12-30 | Corrected: the memory numbers in sec. 3. The first ones counted tables of the room itself. |
 | 2026-12-30 | Chris answered the three questions: money A, the database in r4, and the whole trip in r4. |
 | 2026-12-30 | First version, after Chris asked for modules, a database and a Computer panel. |
