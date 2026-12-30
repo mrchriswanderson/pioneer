@@ -248,6 +248,8 @@ Zooming out far switches to an overview that only shows color-coded dots for sys
 
 ### Orbital map (F6)
 
+> **By our fork:** the panel at the top right of this map is the [Orbit planner](orbit-planner.md), which this manual does not describe.
+
 ![Manual map orbit 01](https://wiki.pioneerspacesim.net/images/e/ea/Manual_map_orbit_01.png)
 
 You can switch to the Orbital map using F6. It shows the to-scale orbital map of the star system selected on the Sector map. It is useful for in-system navigation. It shows your current position and your course of movement, and the orbit of every body (star, planet, moon, space-station) in the system.
