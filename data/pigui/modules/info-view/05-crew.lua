@@ -1,14 +1,13 @@
 -- Copyright © 2008-2026 Pioneer Developers. See AUTHORS.txt for details
 -- Licensed under the terms of the GPL v3. See licenses/GPL-3.txt
 
-local Comms		= require 'Comms'
 local Game		= require 'Game'
 local Lang		= require 'Lang'
 local ShipDef	= require 'ShipDef'
 local InfoView	= require 'pigui.views.info-view'
 local PiGuiFace = require 'pigui.libs.face'
 local Commodities = require 'Commodities'
-local PlayerState = require 'PlayerState'
+local Hiring = require 'modules.CrewContracts.CrewContracts' -- FORK: cs70
 
 local ui = require 'pigui'
 local textTable = require 'pigui.libs.text-table'
@@ -141,28 +140,7 @@ local crewTasks = {
 }
 
 local dismissButton = function(crewMember)
-	if Game.player:Dismiss(crewMember) then
-		crewMember:Save() -- Save to persistent characters list
-
-		if crewMember.contract then
-			if crewMember.contract.outstanding > 0 then
-				Comms.Message(l.IM_TIRED_OF_WORKING_FOR_NOTHING_DONT_YOU_KNOW_WHAT_A_CONTRACT_IS,crewMember.name)
-				crewMember.playerRelationship = crewMember.playerRelationship - 5 -- Hate!
-				if crewMember.contract.outstanding > 5e2 then
-					-- there are consequences for defaulting on a big enough payment!
-					PlayerState.AddCrime("CONTRACT_FRAUD", crewMember.contract.outstanding * 1.1)
-				end
-			elseif crewMember:TestRoll('playerRelationship') then
-				Comms.Message(l.ITS_BEEN_GREAT_WORKING_FOR_YOU_IF_YOU_NEED_ME_AGAIN_ILL_BE_HERE_A_WHILE,crewMember.name)
-			elseif not crewMember:TestRoll('lawfulness') then
-				Comms.Message(l.YOURE_GOING_TO_REGRET_SACKING_ME,crewMember.name)
-				crewMember.playerRelationship = crewMember.playerRelationship - 1
-			else
-				Comms.Message(l.GOOD_RIDDANCE_TO_YOU_TOO,crewMember.name)
-				crewMember.playerRelationship = crewMember.playerRelationship - 1
-			end
-		end
-
+	if Hiring.dismiss(crewMember) then -- FORK: cs70 -- CustomCodeDoc/change-sets/cs70-ai-hires-crew.md
 		cachedCrewList = nil
 		inspectingCrewMember = nil
 	end
@@ -287,6 +265,13 @@ require 'Event'.Register('onGameEnd', function()
 	cachedCrewList = nil
 	inspectingCrewMember = nil
 	lastTaskResult = ""
+end)
+
+-- FORK: cs70. The AI can hire and dismiss while this page is open
+require 'Event'.Register('onJoinCrew', function() cachedCrewList = nil end)
+require 'Event'.Register('onLeaveCrew', function(_, crewMember)
+	cachedCrewList = nil
+	if inspectingCrewMember == crewMember then inspectingCrewMember = nil end
 end)
 
 InfoView:registerView({
