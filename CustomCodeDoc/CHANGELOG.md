@@ -39,6 +39,20 @@ metadata:
 - [cs51](change-sets/cs51-mined-rocks.md): five shapes, and a stone of its own for each of the five kinds. Rubbish has a dim gray dot on the radar.
 - The [backlog](backlog.md) has the new release r3.2, realistic mining (Chris), and ideas for dust, collector drones and parts for the cannon.
 
+## 2026-12-30 -- Saved games with a beam in them open again
+
+**Work item:** B-262, [issue 181](https://github.com/mrchriswanderson/pioneer/issues/181)
+**Status:** `AWAITING REVIEW`, for r3.2
+
+- [cs58](change-sets/cs58-beam-saves.md): a game that is saved while a beam laser fires can be opened again, also one saved by an older release. A new test, `beam-saves`.
+
+## 2026-12-30 -- How fast time runs, at a glance
+
+**Work item:** B-249, [issue 168](https://github.com/mrchriswanderson/pioneer/issues/168)
+**Status:** `LIVE-VERIFIED` in hidden games. r3.2 is a proposal
+
+- [cs56](change-sets/cs56-time-speed.md): the speed stands beside the date. The button of the current speed is much lighter, and pulses softly when time is not at 1x. A game option switches the pulse off. When time runs slower than what was asked for, both show. The color of the button and a line above say who set the speed, and why.
+
 ## 2026-12-30 -- The AI sees the screen, a draft
 
 **Work item:** B-246, [issue 162](https://github.com/mrchriswanderson/pioneer/issues/162)
