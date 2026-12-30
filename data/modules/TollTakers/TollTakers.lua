@@ -12,6 +12,7 @@ local CommodityType = require 'CommodityType'
 local Engine = require 'Engine'
 local Event = require 'Event'
 local Game = require 'Game'
+local GoneShips = require 'GoneShips' -- cs47
 local Lang = require 'Lang'
 local Serializer = require 'Serializer'
 local Space = require 'Space'
@@ -108,10 +109,15 @@ local function call(t)
 		Standing.of(t.ship) and ' of ' .. Standing.name(Standing.of(t.ship)) or '', t.tons, goods:GetName():lower(), WAIT_S), 'a pirate demands cargo')
 end
 
+local function clean()
+	GoneShips.drop(S.paid, S.hunting)
+	if S.toll and not GoneShips.there(S.toll.ship) then S.toll = nil end
+end
+
 local function update()
+	clean()
 	local t, P = S.toll, Game.player
 	if not t or not P or not Game.system then return end
-	if not t.ship:exists() then S.toll = nil; return end
 	if P:GetDockedWith() then return gone(t.state == 'waiting' and 'the pirate gave up, because the ship is docked' or nil) end
 	local d = P:DistanceTo(t.ship)
 	if t.state == 'coming' then
@@ -193,10 +199,11 @@ Event.Register('onLeaveSystem', function(ship) if ship:IsPlayer() then forget() 
 Event.Register('onGameStart', function()
 	if loaded then S = loaded end
 	loaded = nil
+	clean()
 	Timer:CallEvery(1, function() update() end)
 end)
 Event.Register('onGameEnd', forget)
 
-Serializer:Register('TollTakers', function() return S end, function(data) loaded = next(data) and data or nil end) -- a save from before this script gives an empty table
+Serializer:Register('TollTakers', function() clean() return S end, function(data) loaded = next(data) and data or nil end) -- a save from before this script gives an empty table
 
 return M

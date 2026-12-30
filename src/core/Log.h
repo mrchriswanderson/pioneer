@@ -60,6 +60,12 @@ namespace Log {
 		std::string m_logName;
 	};
 
+	// FORK: cs05 -- CustomCodeDoc/change-sets/cs05-test-suite.md
+	// From here on, message boxes only go to the log. For games without a window
+	void HideBoxes();
+	// Returns false when the box went to the log
+	bool ShowBox(uint32_t flags, const char *title, const char *message);
+
 	void SetLog(Logger &log);
 	Logger *GetLog();
 

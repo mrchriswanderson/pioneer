@@ -15,6 +15,7 @@ local Engine = require 'Engine'
 local Event = require 'Event'
 local Format = require 'Format'
 local Game = require 'Game'
+local GoneShips = require 'GoneShips' -- cs47
 local Lang = require 'Lang'
 local MissionUtils = require 'modules.MissionUtils'
 local PirateTypes = require 'modules.PirateTypes.PirateTypes'
@@ -224,7 +225,7 @@ local function guideHelpers()
 			S.helpers[ship] = nil
 			if not foe and not said then said = true; say(ship, 'HELP_DONE', h.band) end
 			TollTakers.leave(ship)
-		elseif h.target ~= foe and not (h.target:exists() and S.foes[h.target]) then
+		elseif h.target ~= foe and not (GoneShips.there(h.target) and S.foes[h.target]) then
 			h.target = foe
 			ship:AIKill(foe)
 		end
@@ -258,11 +259,11 @@ end
 local function endCall(thanks)
 	local c = S.call
 	S.call = nil
-	if c.friend:exists() then
+	if GoneShips.there(c.friend) then
 		if thanks then say(c.friend, 'THANKS', c.band) end
 		TollTakers.leave(c.friend)
 	end
-	if c.foe:exists() and not S.foes[c.foe] then TollTakers.leave(c.foe) end
+	if GoneShips.there(c.foe) and not S.foes[c.foe] then TollTakers.leave(c.foe) end
 end
 
 local function updateCall()
@@ -279,7 +280,7 @@ local function updateCall()
 		S.callAt = Engine.rand:Number(1) < CALL and Game.time + Engine.rand:Number(CALL_AFTER[1], CALL_AFTER[2]) or math.huge
 		return
 	end
-	if not c.friend:exists() or not c.foe:exists() then
+	if not GoneShips.there(c.friend) or not GoneShips.there(c.foe) then
 		if c.came then Standing.change(c.band, 'helped') end
 		return endCall(c.came)
 	end
@@ -303,8 +304,19 @@ end
 
 -- ---------------------------------------------------------------------------------------------------------------------
 
+-- The ships of a call and the targets of the helpers may be missing after this. guideHelpers and updateCall know that
+local function clean()
+	GoneShips.drop(S.foes, S.helpers)
+	for _, h in pairs(S.helpers) do if not GoneShips.there(h.target) then h.target = nil end end
+	local c = S.call
+	if not c then return end
+	if not GoneShips.there(c.friend) then c.friend = nil end
+	if not GoneShips.there(c.foe) then c.foe = nil end
+end
+
 local function update()
 	if not Game.player or not Game.system then return end
+	clean()
 	for band, deals in pairs(S.deals) do
 		for kind, due in pairs(deals) do
 			if Game.time >= due then
@@ -334,6 +346,6 @@ Event.Register('onGameStart', function()
 end)
 Event.Register('onGameEnd', function() S = fresh() end)
 
-Serializer:Register('Alliances', function() return S end, function(data) loaded = next(data) and data or nil end) -- a save from before this script gives an empty table
+Serializer:Register('Alliances', function() clean() return S end, function(data) loaded = next(data) and data or nil end) -- a save from before this script gives an empty table
 
 return M

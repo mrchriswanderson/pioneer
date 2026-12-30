@@ -3,8 +3,8 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/measure-fights.sh
-# Version: 1.2.0
-# Changed: 2026-12-29 08:14:43 PM PST
+# Version: 1.4.0
+# Changed: 2026-12-29 09:03:05 PM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   Flies test fights in a hidden copy of the game and prints the results as tables: how often
@@ -77,12 +77,16 @@ if ! grep -q '\[MEASURE\] END' "$LOG"; then
   echo "[measure-fights] Error: the measurement stopped before its end" >&2
   exit 1
 fi
+# The game goes on after an error, and its box is only a line in the log
+if grep -q '^BOX' "$LOG"; then echo "[measure-fights] The game reported errors, which may have changed the results:" >&2; grep '^BOX' "$LOG" | sort | uniq -c | head -n 5 >&2; fi
 grep '\[MEASURE\] ' "$LOG" | grep -v "\] \($HIDE\)" | sed 's/.*\[MEASURE\] //'
 
 #=====================================================================================\
 # Change Log (oldest first; add new entries at the end)
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # 2026-12-28 - 1.0.0: First version (cs22).
-# 2026-12-29 - 1.1.0: --programs (cs28).
-# 2026-12-29 - 1.2.0: --radar (cs46).
+# 2026-12-29 - 1.1.0: Reports the errors of the game, which opens no box any more.
+# 2026-12-29 - 1.2.0: --programs (cs28).
+# 2026-12-29 - 1.3.0: --programs (cs28).
+# 2026-12-29 - 1.4.0: --radar (cs46).
 #-------------------------------------------------------------------------------------/

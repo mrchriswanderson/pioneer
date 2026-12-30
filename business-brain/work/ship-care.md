@@ -84,6 +84,18 @@ Prices are the basic ones. The station's shop shows the real one.
   missions too. The game names what is lost, but the choice is yours or the player's.
 - A mining cannon takes the place of a laser. Swap back before a dangerous trip.
 
+**To change the whole ship** at a station:
+
+1. `pioneer_station` with `ships`: what is on sale, what it carries, and the cost after ours is given in payment.
+2. `ships` with one of them: its engines, places and parts, and `before_you_buy`, which names what is missing.
+3. `pioneer_deal` with `trade_ship`.
+
+- **You own one ship at a time.** Nobody can sell a ship without buying one. A cheaper ship brings money.
+- **A station pays 65% of the price of the ship,** less for a damaged hull, and 80% for the parts in it. So each trade loses much: do it for a good reason.
+- **All parts go with the old ship.** Cargo and crew move over. With passengers on board, wait until they have left.
+- **A new ship has no autopilot and no radar,** and its hyperdrive is empty. Keep money for these. Without an autopilot you cannot fly.
+- **A large ship needs a crew** before it can launch, and wages every week. Only the player can hire.
+
 ## 6. When the ship is lost, and what protects it
 
 Losing the ship does not end the game. An escape pod saves everybody on board, and a rescue ship brings the player to a station with a simple ship. The money, the

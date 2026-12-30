@@ -16,7 +16,7 @@ test("the list has the brief and the chosen captain, and nothing for the makers"
 
 test("a page comes without its front matter", async () => {
   const page = await new Handbook().read("captain-brief");
-  assert.match(page.text, /^# The captain's brief/);
+  assert.match(page.text, /^# The first officer's brief/);
 });
 
 test("the captain is a name, or the player's own file", async () => {

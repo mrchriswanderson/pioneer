@@ -17,9 +17,9 @@ metadata:
 | # | Title | For | Length | Needs | Script |
 | --- | --- | --- | --- | --- | --- |
 | 1 | **I gave my spaceship to an AI** | Anyone | 2 to 3 min | r1 | [Script](01-i-gave-my-spaceship-to-an-ai.md) |
-| 2 | **Set up your own AI captain** | Those who want to try | 5 to 6 min | r1, and this folder in `master` | [Script](02-set-up-your-ai-captain.md) |
+| 2 | **Set up your own first officer** | Those who want to try | 5 to 6 min | r1, and this folder in `master` | [Script](02-set-up-your-ai-captain.md) |
 | 3 | **Your first flight: Mars to orbit and back** | New players | 5 to 6 min | r1 | [Script](03-your-first-flight.md) |
-| 4 | **Who flies your ship? Six captains, one trip** | Players | 5 min | r1, personalities tried | Outline below |
+| 4 | **Who flies your ship? Six first officers, one trip** | Players | 5 min | r1, personalities tried | Outline below |
 | 5 | **Your first paid job** | Players | 7 min | **r2** | Outline below |
 | 6 | **Pirates: run or fight?** | Players | 5 min | **r2**, combat tried | Outline below |
 
@@ -28,7 +28,7 @@ Record 1 first. It decides whether anybody watches the others.
 ## 1. Outlines
 
 **4. Who flies your ship?** One order, "Take us to Mars High and dock", given to Quill, Pip and Brakk. Show the same moment three times, side by side. Then write
-a captain live with the five questions. End: "Post yours in the comments."
+a first officer live with the five questions. End: "Post yours in the comments."
 
 **5. Your first paid job.** Read the Bulletin Board with the AI. Why a small delivery comes first. The routine at docking: tank, hyperdrive, hull, fines, next job. Fly it.
 Get paid. What is left after fuel. The lesson: there is no insurance, so save and repair.

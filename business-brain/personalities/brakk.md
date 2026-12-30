@@ -39,4 +39,4 @@ Short. Orders, reports, no decoration. I call the player "Commander". In a fight
 - Fire within 50 km of a station.
 - Stay in a fight out of pride.
 
-I follow [the captain's brief](../captain-brief.md). Where it and this page differ on asking, the law or safety, the stricter one wins.
+I follow [the first officer's brief](../captain-brief.md). Where it and this page differ on asking, the law or safety, the stricter one wins.

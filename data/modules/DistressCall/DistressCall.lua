@@ -14,6 +14,7 @@ local EscapePod = require 'modules.EscapePod.EscapePod'
 local Event = require 'Event'
 local Format = require 'Format'
 local Game = require 'Game'
+local GoneShips = require 'GoneShips' -- cs47
 local Lang = require 'Lang'
 local LogBook = require 'modules.LogBook.LogBook'
 local MissionUtils = require 'modules.MissionUtils'
@@ -310,12 +311,12 @@ local function update()
 	end
 	if S.pirateAt and Game.time >= S.pirateAt then sendPirate(P) end
 	if not S.chosen or Game.time < S.due then return end
-	if not S.ship then
+	if not S.near then
 		Game.SetTimeAcceleration('1x')
 		if not openSpace(P) then return deliver(P) end
 		S.ship, S.near = sendHelper(P), Game.time
 		M.news(S.ship.label .. ' is here and comes alongside', 'help is near')
-	elseif not S.ship:exists() or P:DistanceTo(S.ship) < NEAR_M or Game.time - S.near > APPROACH_S then deliver(P) end
+	elseif not GoneShips.there(S.ship) or P:DistanceTo(S.ship) < NEAR_M or Game.time - S.near > APPROACH_S then deliver(P) end
 end
 
 -- ---------------------------------------------------------------------------------------------------------------------
@@ -354,7 +355,7 @@ local function draw()
 					ui.sameLine()
 				end
 				if button(l.NOT_NOW) then hidden = true end
-			elseif S.ship then ui.textWrapped(say('NEAR', { ship = S.ship:exists() and S.ship.label or S.chosen.name }))
+			elseif S.near then ui.textWrapped(say('NEAR', { ship = GoneShips.there(S.ship) and S.ship.label or S.chosen.name }))
 			elseif S.chosen then
 				ui.textWrapped(say('COMING', { who = title(S.chosen), price = cost(S.chosen), time = duration(math.max(0, S.due - Game.time)) }))
 				if button(l.CALL_OFF) then M.callOff() end
@@ -385,6 +386,9 @@ Event.Register('onPlayerShipLost', function()
 end)
 Event.Register('onGameEnd', forget)
 
-Serializer:Register('DistressCall', function() return S or {} end, function(data) loaded = next(data) and data or nil end) -- a save from before this script gives an empty table
+Serializer:Register('DistressCall', function()
+	if S and not GoneShips.there(S.ship) then S.ship = nil end -- S.near still says that it came
+	return S or {}
+end, function(data) loaded = next(data) and data or nil end) -- a save from before this script gives an empty table
 
 return M

@@ -52,6 +52,58 @@ metadata:
 - [cs28](change-sets/cs28-ship-computer.md): in combat practice, a program can fly the ship. The radar, two ports and a slow CPU decide how late it reacts, and a window shows it.
 - Programs run in a closed room: a Lua of its own, without files, network or anything of the game.
 
+## 2026-12-29 -- Test games open no message boxes
+
+**Work item:** none
+**Status:** `COMMITTED`
+
+- [cs05](change-sets/cs05-test-suite.md): a game with a hidden window writes its error boxes to the log, whichever script started it.
+
+## 2026-12-29 -- A draft for ships of each species
+
+**Work item:** B-209 to B-213
+**Status:** `COMMITTED`, documents only
+
+- [2026-12-29-species-ships.md](2026-12-29-species-ships.md): what the game can do with ship models today, ways to make shapes, rules from the body to the ship, and the first three ships to look at. Decided by Chris: parts of two species
+  do not mix without a shared history, and hybrid parts. The rest is a proposal. The code was read and sizes were measured with a script; the game was not run.
+
+## 2026-12-29 -- Ships that are gone are not saved
+
+**Work item:** B-203
+**Status:** `LIVE-VERIFIED` in hidden games, for r3.1
+
+- [cs47](change-sets/cs47-gone-ships.md): seven scripts take ships that no longer exist off their lists, so saving shows no warning about an invalid object. Damaged saved games load.
+
+## 2026-12-29 -- A draft for the species file: the body first
+
+**Work item:** B-159
+**Status:** `COMMITTED`, documents only
+
+- [2026-12-29-species-file.md](2026-12-29-species-file.md): one file for each pattern of creature or plant, the rule that decides which planet it can live on, life codes and families, and what a pilot notices in r5. Chris chose the body first,
+  and then the slow silicon creature, samples by landing, and strange life only beyond the public maps. The rest is a proposal. The rule was tried on the 199 rocky worlds that are described by hand, with a script outside the game.
+
+## 2026-12-29 -- A draft for the AI as a smart box, with backups
+
+**Work item:** B-204 to B-208, and B-080
+**Status:** `COMMITTED`, documents only
+
+- [2026-12-29-ai-box-and-backups.md](2026-12-29-ai-box-and-backups.md): who does what between the captain, the AI and the ship computer, the AI's memory, backups in the escape pod and at stations, the Portable Memory Unit (PMU) for programs, logs and maps,
+  what the AI can connect to, and boxes of strangers. **Changed the same evening (Chris):** the AI is an implant in the captain, not a box in the ship. Most of it is a proposal, and nothing was run in the game.
+
+## 2026-12-29 -- The AI trades the ship for another one
+
+**Work item:** B-182
+**Status:** `LIVE-VERIFIED` in hidden games, for r3.1. Not yet tried with a real AI
+
+- [cs45](change-sets/cs45-trade-ships.md): at a station, the AI copilot sees the ships on sale and trades ours for one of them, also for a cheaper one with money back. The player is asked first.
+
+## 2026-12-29 -- A draft for industry
+
+**Work item:** B-184 to B-190, and B-153, B-155
+**Status:** `COMMITTED`, documents only
+
+- [2026-12-29-industry.md](2026-12-29-industry.md): refining, fuel from ice, parts, and plants that you build or buy, up to a station of your own. Chris decided what comes first, the releases r5 and r6, and that no plant earns by itself. Nothing was run in the game.
+
 ## 2026-12-29 -- Find my ship, while flying
 
 **Work item:** B-171

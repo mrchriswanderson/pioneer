@@ -12,7 +12,7 @@ metadata:
 **What this is.** Every change we carry in one of upstream's files. Check each upstream merge against it, because a merge
 can undo a change without any error.
 
-**The next number is cs47.** cs45 is on a branch of its own. cs13 was not used here. cs31 is on a branch of its own. Numbers are never used twice.
+**The next number is cs48.** cs13 was not used here. cs31 is on a branch of its own. Numbers are never used twice.
 
 | # | Change set | Status | Document | Work item |
 | --- | --- | --- | --- | --- |
@@ -28,6 +28,8 @@ can undo a change without any error.
 | cs44 | The first sensor parts, and pirates out of radar range are hidden | `LIVE-VERIFIED` | [cs44-sensor-parts.md](cs44-sensor-parts.md) | B-168 |
 | cs43 | The AI writes programs for the ship computer | `LIVE-VERIFIED` | [cs43-ai-programs.md](cs43-ai-programs.md) | B-181 |
 | cs28 | The ship computer, first piece: a program flies a practice fight | `COMMITTED` | [cs28-ship-computer.md](cs28-ship-computer.md) | B-120 |
+| cs47 | Ships that are gone are taken off the lists of the scripts, and are not saved | `LIVE-VERIFIED` | [cs47-gone-ships.md](cs47-gone-ships.md) | B-203 |
+| cs45 | The AI trades the ship for another one | `LIVE-VERIFIED` | [cs45-trade-ships.md](cs45-trade-ships.md) | B-182 |
 | cs42 | A button on the bar at the top that opens the map with the ship in the middle | `LIVE-VERIFIED` | [cs42-find-my-ship-in-flight.md](cs42-find-my-ship-in-flight.md) | B-171 |
 | cs41 | Star colors of our own | `LIVE-VERIFIED` | [cs41-star-colors.md](cs41-star-colors.md) | B-179 |
 | cs29 | The escape pod: losing the ship no longer ends the game | `LIVE-VERIFIED` | [cs29-escape-pod.md](cs29-escape-pod.md) | B-121 |
@@ -110,6 +112,8 @@ What an upstream merge could break, per change set.
 - **cs42:** upstream may add a button to the bar in `fx-window.lua`. Then the count in `numButtons` must be right again, or the last button is cut off. Then run the test `find-my-ship`.
 - **cs38:** upstream may change how `SystemView::Update` sets the system, or split the atlas from `SystemMapViewport` (a FIXME there says so). It may also take the key H on the map, or add such a
   button itself: then drop ours. Then run the test `find-my-ship`.
+- **cs47:** upstream may change how `data/modules/PolicePatrol/PolicePatrol.lua` keeps its `target`. If it drops one that is gone itself, drop ours. Then run the test `gone-ships`.
+- **cs45:** nothing of upstream is touched, but `Ships.lua` repeats the rules of the ship market. Compare it with `buyShip` and `tradeInValue` in `04-shipMarket.lua` after a merge.
 - **cs40:** nothing of upstream is touched, but `Parts.lua` repeats the rules of the shop. Compare it with `equipment-outfitter.lua` and `ship-equipment.lua` after a merge.
 - **cs36:** upstream may change `placeAdvert` in `data/modules/Scoop/Scoop.lua`. Then the AI pays for a tip without a question again, without an error.
 - **cs35:** it changes none of upstream's files. It needs `ui.withFont` with any size, and `Engine.SettingsGetInt`, `SettingsSetInt` and `SaveSettings`.
@@ -136,6 +140,8 @@ What an upstream merge could break, per change set.
 | 2026-12-29 | cs44. |
 | 2026-12-29 | cs43. |
 | 2026-12-29 | cs28. |
+| 2026-12-29 | cs47. |
+| 2026-12-29 | cs45. |
 | 2026-12-29 | cs42. |
 | 2026-12-29 | cs29. |
 | 2026-12-29 | cs30. |
