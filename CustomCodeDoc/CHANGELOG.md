@@ -61,6 +61,13 @@ metadata:
   overrule it for one body. See [cs53](change-sets/cs53-autopilot-arrival.md).
 - **Each bug now gets an issue on GitHub** (Chris): [README](README.md) sec. 3.
 
+## 2026-12-30 -- From the system overview to the system map
+
+**Work item:** B-285, [issue 220](https://github.com/mrchriswanderson/pioneer/issues/220)
+**Status:** `AWAITING REVIEW`, for r3.2
+
+- [cs62](change-sets/cs62-show-in-system-map.md): the right-click menu of the system overview has "Show in System Map". It opens that map with the body selected, in the middle, and near enough to see it.
+
 ## 2026-12-30 -- Rocks with real weight, and a gentle catch
 
 **Work item:** B-217

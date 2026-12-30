@@ -33,6 +33,7 @@ can undo a change without any error.
 | cs58 | A game that is saved while a beam laser fires can be opened again | `AWAITING REVIEW` | [cs58-beam-saves.md](cs58-beam-saves.md) | B-262 |
 | cs57 | Where the ship is going, and who flies it | `AWAITING REVIEW` | [cs57-destination.md](cs57-destination.md) | B-256 |
 | cs56 | How fast time runs, who set the speed, and why | `LIVE-VERIFIED` | [cs56-time-speed.md](cs56-time-speed.md) | B-249 |
+| cs62 | From the system overview to the system map, with the body in the middle | `AWAITING REVIEW` | [cs62-show-in-system-map.md](cs62-show-in-system-map.md) | B-285 |
 | cs54 | A hyperspace cloud that is empty or gone does not stay selected on the system map | `AWAITING REVIEW` | [cs54-gone-cloud.md](cs54-gone-cloud.md) | B-243 |
 | cs47 | Ships that are gone are taken off the lists of the scripts, and are not saved | `LIVE-VERIFIED` | [cs47-gone-ships.md](cs47-gone-ships.md) | B-203 |
 | cs45 | The AI trades the ship for another one | `LIVE-VERIFIED` | [cs45-trade-ships.md](cs45-trade-ships.md) | B-182 |
@@ -125,6 +126,7 @@ What an upstream merge could break, per change set.
 - **cs59:** upstream may change how `displayOnScreenObjects` in `game.lua` draws the names. The choice must still come from `Rocks.names`. Then run the test `rock-names`.
 - **cs52:** upstream may change the catch in `Ship::OnCollision`, the mass in `CargoBody`, or how a `ModelBody` moves its shape. Then run the tests `real-rocks` and `ai-rocks`.
 - **cs51:** upstream may change `MiningLaserSpawnTastyStuff` in `src/Projectile.cpp` and `src/Beam.cpp`, or merge the two. The piece must still come from `MinedPiece::Make`. Then run the test `mined-rocks`.
+- **cs62:** upstream may add such an entry to `makePopup` in `system-view-ui.lua` itself. Then drop ours. Then run the test `show-in-system-map`.
 - **cs54:** upstream may fix the same in `SystemView::Update` or in `getObjectData` of `system-view-ui.lua`. Then drop ours. Then run the test `gone-cloud`.
 - **cs47:** upstream may change how `data/modules/PolicePatrol/PolicePatrol.lua` keeps its `target`. If it drops one that is gone itself, drop ours. Then run the test `gone-ships`.
 - **cs45:** nothing of upstream is touched, but `Ships.lua` repeats the rules of the ship market. Compare it with `buyShip` and `tradeInValue` in `04-shipMarket.lua` after a merge.
@@ -151,6 +153,7 @@ What an upstream merge could break, per change set.
 | When | What |
 | --- | --- |
 | 2026-12-30 | cs53. |
+| 2026-12-30 | cs62. |
 | 2026-12-30 | cs51, cs52. |
 | 2026-12-30 | cs51. |
 | 2026-12-30 | cs58. |

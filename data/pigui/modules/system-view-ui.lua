@@ -986,6 +986,21 @@ local function displaySurfPorts(center, radius, ports, mouseover)
 	end
 end
 
+-- FORK: cs62 -- CustomCodeDoc/change-sets/cs62-show-in-system-map.md
+-- From the atlas to the system map, with this body in the middle, and near enough that it is not hidden in the icon of its planet
+local function showInSystemMap(body)
+	systemView:SetDisplayMode('Orrery')
+	selectedObject = body
+	systemView:SetSelectedObject(Projectable.OBJECT, Projectable.SYSTEMBODY, body)
+	local parent = body.parent
+	if parent then
+		systemView:ZoomToDistance(math.max(body.apoapsis, parent.radius * 2)) -- what it orbits stays in view
+	else
+		systemView:ResetViewpoint() -- the star: the whole system
+	end
+	systemView:ViewSelectedObject()
+end
+
 local popup_object
 function makePopup()
 	ui.popup("system-view-ui-popup", function()
@@ -1008,6 +1023,7 @@ function makePopup()
 			systemView:SetSelectedObject(popup_object.type, popup_object.base, popup_object.ref)
 			systemView:ViewSelectedObject()
 		end
+		if not isOrrery and isSystemBody and ui.selectable(luc.SHOW_IN_SYSTEM_MAP, false, {}) then showInSystemMap(popup_object.ref) end -- FORK: cs62
 		if (isShip or isCloud or isSystemBody and popup_object.ref.physicsBody) and ui.selectable(lc.SET_AS_TARGET, false, {}) then
 			if isSystemBody then
 				player:SetNavTarget(popup_object.ref.physicsBody)
