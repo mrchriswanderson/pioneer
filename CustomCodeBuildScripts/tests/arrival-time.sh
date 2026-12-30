@@ -40,7 +40,15 @@ local flights = {
 	{ name = 'to a port', call = 'AIFlyTo', target = function() return first(function(s) return s:IsGroundStation() and s.path:GetSystemBody().parent.name == 'Mars' end) end },
 }
 
-local flight, phase, body, began, samples, since = 1, 'start', nil, 0, {}, nil
+-- FLIGHTS=2,3 flies only these
+local only = '@FLIGHTS@'
+if only ~= '' then
+	local some = {}
+	for n in only:gmatch('%d') do table.insert(some, flights[tonumber(n)]) end
+	flights = some
+end
+
+local flight, phase, body, began, samples, since, told = 1, 'start', nil, 0, {}, nil, 0
 
 local function finish(f)
 	local arrived, worst, wrong = Game.time, 0, 0
@@ -63,7 +71,7 @@ local function finish(f)
 end
 
 Event.Register('onGameStart', function() P = Game.player end)
-Event.Register('onPlayerShipLost', function() say('FAIL the ship is lost') end)
+Event.Register('onPlayerShipLost', function() say('FAIL the ship is lost') say('ready') end)
 ui.registerModule('game', { id = 'arrival-time-test', draw = function()
 	local f = flights[flight]
 	if not P or not f then return end
@@ -77,10 +85,14 @@ ui.registerModule('game', { id = 'arrival-time-test', draw = function()
 		body, samples, began = f.target(), {}, Game.time
 		P:SetFlightControlState('CONTROL_AUTOPILOT')
 		P[f.call](P, body)
-		Game.SetTimeAcceleration('10000x')
+		Game.SetTimeAcceleration('10000x') -- cs53 slows it down in good time
 		phase = 'fly'
 	elseif phase == 'fly' then
 		local seconds = P:GetSecondsToArrival()
+		if ui.getTime() - told > 5 then
+			told = ui.getTime()
+			say('%s: %.0f s flown, %s, %.0f km, shows %s', f.name, Game.time - began, Game.GetTimeAcceleration(), P:DistanceTo(body) / 1000, tostring(seconds))
+		end
 		if seconds then
 			if not Destination.describe(body):find('there in ') then say('FAIL %s: the line has no time', f.name) end
 			local last = samples[#samples]
@@ -99,6 +111,7 @@ ui.registerModule('game', { id = 'arrival-time-test', draw = function()
 	end
 end })
 LUA
+sed -i '' "s/@FLIGHTS@/${FLIGHTS:-}/" "$USER_FOLDER/data/modules/ArrivalTimeTest.lua"
 
 cd "$ROOT"
 "$ROOT/build/pioneer" -sa=0,0,0,0,18 HiddenWindow=1 DisableSound=1 HeadtrackingPort=0 EnableJoystick=0 VSync=0 > "$LOG" 2>&1 &
