@@ -28,6 +28,13 @@ metadata:
 - [2026-12-30-more-than-one-window.md](2026-12-30-more-than-one-window.md): a second screen in a web browser, and pull-out panels. Nothing is built.
 - [2026-12-30-ai-pictures-and-screen.md](2026-12-30-ai-pictures-and-screen.md) sec. 8.1: a lock with three steps for an AI that changes the screen. Nothing is built.
 
+## 2026-12-30 -- The AI as a real first officer, a draft
+
+**Work item:** B-289, [issue 240](https://github.com/mrchriswanderson/pioneer/issues/240)
+**Status:** `COMMITTED`, documents only
+
+- [2026-12-30-first-officer-in-the-world.md](2026-12-30-first-officer-in-the-world.md): the rule for tools and texts, a setting for saving and loading, and the texts that break the role today. Nothing is built.
+
 ## 2026-12-30 -- Programs with modules, and a Computer panel, a draft
 
 **Work item:** B-286 and B-202, [issue 226](https://github.com/mrchriswanderson/pioneer/issues/226), and B-288, [issue 237](https://github.com/mrchriswanderson/pioneer/issues/237)
