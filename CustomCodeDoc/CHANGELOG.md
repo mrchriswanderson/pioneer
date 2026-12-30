@@ -33,7 +33,7 @@ metadata:
 **Status:** `COMMITTED`, documents only
 
 - [2026-12-29-species-file.md](2026-12-29-species-file.md): one file for each pattern of creature or plant, the rule that decides which planet it can live on, life codes and families, and what a pilot notices in r5. Chris chose the body first,
-  and the rest is a proposal. The rule was tried on the 199 rocky worlds that are described by hand, with a script outside the game.
+  and then the slow silicon creature, samples by landing, and strange life only beyond the public maps. The rest is a proposal. The rule was tried on the 199 rocky worlds that are described by hand, with a script outside the game.
 
 ## 2026-12-29 -- A draft for the AI as a smart box, with backups
 
