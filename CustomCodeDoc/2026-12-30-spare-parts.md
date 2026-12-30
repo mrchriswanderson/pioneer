@@ -1,6 +1,6 @@
 ---
 name: 2026-12-30-spare-parts
-description: A draft design for ship parts that you carry in the hold as spares and fit later, at a yard or by the crew (B-310) -- how much hold real parts take, the tech levels for fitting and repairing, what the crew can do, what the code allows, and the steps. Read it before any work on spares, on who can fit or repair a part, or on parts as cargo.
+description: A draft design for ship parts that you carry in the hold as spares and fit later, at a yard or by the crew (B-312) -- how much hold real parts take, the tech levels for fitting and repairing, what the crew can do, what the code allows, and the steps. Read it before any work on spares, on who can fit or repair a part, or on parts as cargo.
 metadata:
   status: draft, partly decided -- Chris wants parts in the hold, fitting by skill or at a yard, space by the size of the part, and a tech level for install and repair (2026-12-30); the rest is Claude's proposal, and nothing is built
   owner: Chris
@@ -9,7 +9,7 @@ metadata:
 
 # Spare parts in the hold
 
-**What this is.** A design for B-310, [issue 266](https://github.com/mrchriswanderson/pioneer/issues/266). It continues [cs64](change-sets/cs64-keep-parts.md), where parts move to a new ship.
+**What this is.** A design for B-312, [issue 266](https://github.com/mrchriswanderson/pioneer/issues/266). It continues [cs64](change-sets/cs64-keep-parts.md), where parts move to a new ship.
 **What this is not:** code, or a promise. Everything is **(Proposed)** unless it names Chris. Every number that is not from the game's files is a first guess.
 
 > **What Chris said (2026-12-30):**

@@ -22,12 +22,20 @@ metadata:
 
 ## 2026-12-30 -- Keep your parts when you trade in your ship, a design
 
-**Work item:** B-309 and B-310, [issue 260](https://github.com/mrchriswanderson/pioneer/issues/260)
+**Work item:** B-309 and B-312, [issue 260](https://github.com/mrchriswanderson/pioneer/issues/260)
 **Status:** `COMMITTED`, documents only
 
 - [cs64](change-sets/cs64-keep-parts.md): the yard moves the parts that you choose, for a fee. Checked against the code: the mining cannon does not fit a Mola Mola, and a part cannot be stored in the hold. Nothing is built.
-- [2026-12-30-spare-parts.md](2026-12-30-spare-parts.md): parts as spares in the hold, fitted at a yard or by the crew, B-310, [issue 266](https://github.com/mrchriswanderson/pioneer/issues/266). Nothing is built.
+- [2026-12-30-spare-parts.md](2026-12-30-spare-parts.md): parts as spares in the hold, fitted at a yard or by the crew, B-312, [issue 266](https://github.com/mrchriswanderson/pioneer/issues/266). Nothing is built.
 - Four findings of the first AI in the shipyard are in the backlog: B-305 to B-308.
+
+## 2026-12-30 -- The rules of a game, a draft
+
+**Work item:** B-310, [issue 264](https://github.com/mrchriswanderson/pioneer/issues/264)
+**Status:** `COMMITTED`, documents only
+
+- [2026-12-30-game-rules.md](2026-12-30-game-rules.md): a page in the New Game window for life support, failing parts and the AI's system commands. Nothing is built.
+- Chris's answers about life support (B-303) are in its design: r5, the pod at 0 days, *Full* at the start.
 
 ## 2026-12-30 -- Life support for the people on board, a draft
 

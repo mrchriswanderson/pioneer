@@ -2,7 +2,7 @@
 name: 2026-12-30-life-support
 description: A first draft design for life support on board (B-303) -- what the game has today, what a person needs per day by NASA's numbers, one number for the player ("days of life support left"), what can fail, the ways out up to the escape pod, and what the AI first officer does. Read it before any work on air, water, food, crews, passengers or hibernation.
 metadata:
-  status: draft, for discussion -- only the rule about the escape pod is Chris's (2026-12-30); the rest is Claude's proposal, and nothing is built
+  status: draft, partly decided -- Chris chose r5 for the number, the escape pod at 0 days, and Full at the start (2026-12-30); the rest is Claude's proposal, and nothing is built
   owner: Chris
   written: 2026-12-30
 ---
@@ -13,6 +13,7 @@ metadata:
 **What this is not:** code, or a promise. Everything is **(Proposed)** unless it names Chris.
 
 > **What Chris said (2026-12-30):** "We always have an escape pod option. We have not talked about life support systems for the game yet."
+> **Decided (form Mac-1230-be8a):** the number comes in r5, and parts that break in r7. At 0 days the pod leaves by itself with everybody. A game starts with *Full*, "but maybe we make this a config option in the game setup?" That page is B-310, [draft](2026-12-30-game-rules.md).
 
 | Question | Answer (Proposed) |
 | --- | --- |
@@ -21,7 +22,7 @@ metadata:
 | **Does it matter on a normal trip?** | No, and it should not. A full ship has 60 days, and most trips take 1 to 20. It matters far from home, when stranded, and when something breaks |
 | **What can break?** | The recycler and the hull. Power later (sec. 4) |
 | **Can somebody die of it?** | No. The escape pod is always there (Chris), and at the end it leaves by itself (sec. 5) |
-| **Can I switch it off?** | Yes: off, simple or full (sec. 8) |
+| **Can I switch it off?** | Yes: off, simple or full, chosen when a game starts (sec. 8) |
 
 **The marks,** as in the [technology tree](2026-12-29-technology-tree.md): **REAL** has a source. **PLAUSIBLE** is allowed by known physics. **INVENTED** is made up for the game. In addition, **CALCULATED** is worked out here from real numbers and a stated assumption.
 
@@ -180,8 +181,8 @@ The first three are CALCULATED with full thrust all the way.
 
 1. **It has a store of its own,** which nothing on board can use up or break. The people in it sleep, so it has no number and no time limit, as today.
 2. **It takes everybody:** crew and passengers.
-3. **At 0 days it leaves by itself,** after warnings at 20, 10, 5, 3 and 1 days. The ship and its cargo are lost, the people are not. During a jump it waits until the ship arrives. Then everything goes on as in cs29: a rescue, a station, a simple ship.
-4. **It must be possible to choose it before life support can reach 0.** So *Full* waits for B-304.
+3. **At 0 days it leaves by itself (Chris),** after warnings at 20, 10, 5, 3 and 1 days. The ship and its cargo are lost, the people are not. During a jump it waits until the ship arrives. Then everything goes on as in cs29: a rescue, a station, a simple ship.
+4. **It must be possible to choose it before life support can reach 0.** So B-304 has to be there in r5 at the latest.
 
 **So life support can cost you the ship, but never a person and never the game.**
 
@@ -229,13 +230,13 @@ The [species file](2026-12-29-species-file.md) already has `needs`, `liquid_insi
 | Setting | What it does |
 | --- | --- |
 | **Off** | No number, no costs, as today |
-| **Simple** (proposed for the start) | The number and the warnings. It fills up free at each docking. Nothing breaks |
-| **Full** | Costs, rations, leaks, a recycler that can break |
+| **Simple** | The number and the warnings. It fills up free at each docking. Nothing breaks |
+| **Full** (at the start, Chris) | Filling up costs money, from r5. Rations from r6. Leaks and a recycler that can break from r7, unless "Parts that fail" is off |
 
 1. **No sudden end.** Even the worst failure leaves days, and each step has a warning.
 2. **No bookkeeping.** One number, filled by itself. If a player has to look at a table, it failed.
-3. **The setting can change at any time.** *Off* and *Simple* repair everything at once.
-4. **Old saved games** load with full stores and a recycler that works. A game saved in the middle of nowhere gets its 60 days too.
+3. **The setting is chosen in the New Game window** and can change at any time ([game rules](2026-12-30-game-rules.md)). *Off* and *Simple* repair everything at once.
+4. **Old saved games** load with life support *off* and a message. Who switches it on starts with full stores and a recycler that works, also in the middle of nowhere.
 5. **Only the player's ship.** Other ships need no life support, so traders and pirates stay as they are. A stranded ship that you rescue can have a number in its story.
 6. **Combat practice** ignores it.
 7. **It gives stories:** the long way home on half rations, a captain who lets everybody sleep and trusts the AI, a passenger ship with a broken recycler and nine days to go.
@@ -244,24 +245,26 @@ The [species file](2026-12-29-species-file.md) already has `needs`, `liquid_insi
 
 | Step | What | Release (Proposed) | Size |
 | --- | --- | --- | --- |
-| **1** | The number, the stores, warnings that slow time down, filling up at stations, the setting with *Off* and *Simple*, and the AI's words | **r5,** with the stray clouds, the first trips where it matters | Small to medium, scripts only (not tried) |
+| **1** | The number, the stores, warnings that slow time down, filling up at stations for money, the setting (B-310), and the AI's words | **r5 (Chris),** with the stray clouds, the first trips where it matters | Small to medium, scripts only (not tried) |
 | **2** | Food and water from the hold, then ice | r5, ice with B-185 | Small |
 | **3** | Rations, and people who sleep | r6, with hibernation (B-131) | Small |
-| **4** | *Full:* the recycler, leaks, repairs, costs | r7, with the engines (B-290), and after B-304 | Medium |
+| **4** | The recycler, leaks and repairs, in *Full* | r7 (Chris), with the engines (B-290) | Medium |
 | **5** | Better recyclers and the garden | r7 or r8, with the technology that changes (B-132) | Small |
 | **6** | Other species | After B-201 | Medium |
 
-**Step 1 is done when** a hidden game with three people on board shows 60 days, 50 after ten days of flight and after a jump, and 60 again after docking, and when an old saved game loads with full stores.
+**Step 1 is done when** a hidden game with three people on board shows 60 days, 50 after ten days of flight and after a jump, and 60 again after docking, and when an old saved game loads with life support off.
 
 **What needs care in step 1:** a jump takes days in one step, and at 10,000x a check every 5 seconds of game time would run far too often. So the script stores when it last counted, and works out the rest from the time that passed.
 
-## 10. Questions for Chris
+## 10. What Chris decided
 
-| # | Question | Claude recommends |
+On 2026-12-30, form Mac-1230-be8a:
+
+| # | Question | Decision |
 | --- | --- | --- |
-| 1 | **When does the number come?** | r5, with the stray clouds. What breaks comes in r7 |
-| 2 | **What happens at 0 days?** | The pod leaves by itself with everybody. Nobody dies |
-| 3 | **Which setting at the start?** | *Simple* |
+| 1 | **When does the number come?** | **r5,** with the stray clouds. What breaks comes in r7 |
+| 2 | **What happens at 0 days?** | **The pod leaves by itself** with everybody. The ship is lost, and nobody dies |
+| 3 | **Which setting at the start?** | ***Full,*** and an option in the game setup (B-310). Claude had recommended *Simple* |
 
 **Not checked:** nothing ran in the game. The sizes of the stores, the prices and the fifth for sleepers are first guesses. The cabin of 50 m3 is an assumption. The water that food brings along is left out, which makes the numbers a little too strict.
 
@@ -280,4 +283,5 @@ Sources 2 to 6 were read as search results, not from start to end.
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | Chris's answers: r5, the pod at 0 days, and *Full* at the start with an option in the game setup. Old saved games now load with life support off. |
 | 2026-12-30 | First version, for discussion. |

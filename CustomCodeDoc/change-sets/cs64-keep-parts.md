@@ -16,7 +16,7 @@ metadata:
 | **Release** | r4 is a proposal. The code waits until r3.2 is published |
 | **Status** | Design only. Nothing is built, and nothing ran in the game |
 | **Will touch** | Upstream's `data/pigui/modules/station-view/04-shipMarket.lua`. Ours: `data/modules/AIBridge/Ships.lua`, `copilot/src/server.ts`, and a new file for the rules |
-| **Related** | [Spare parts in the hold](../2026-12-30-spare-parts.md), B-310; [cs45](cs45-trade-ships.md), the AI trades the ship; [cs40](cs40-ship-parts.md), the parts of the ship |
+| **Related** | [Spare parts in the hold](../2026-12-30-spare-parts.md), B-312; [cs45](cs45-trade-ships.md), the AI trades the ship; [cs40](cs40-ship-parts.md), the parts of the ship |
 
 ## 1. Why
 
@@ -72,7 +72,7 @@ Example, the 5 MW mining cannon for $3,700, to a ship that can carry it: moving 
 
 - **A part cannot be stored in the hold.** The hold takes only trade goods (`CargoManager:AddCommodity`), and a part is something else. Storing one needs a new kind of cargo with a weight, a place in the
   saved game, and rules for jettison, pirates and scans. Chris wants it (2026-12-30), so it is
-  a design of its own: [spare parts](../2026-12-30-spare-parts.md), B-310. (Proposed) It comes right after this one.
+  a design of its own: [spare parts](../2026-12-30-spare-parts.md), B-312. (Proposed) It comes right after this one.
 - **The parts are removed when the ship's type changes** (`EquipSet:OnShipTypeChanged`), but each one is an object that can be installed again. (Proposed) Take the chosen ones out first, the missiles before their
   bay, and install them after the factory parts.
 - **Not everything may be moved:** thrusters belong to the hull, because their size and number differ. A part that is fixed in the ship stays. A trade with passengers on board is refused for the AI already.
@@ -109,5 +109,5 @@ Example, the 5 MW mining cannon for $3,700, to a ship that can carry it: moving 
 
 | When | What |
 | --- | --- |
-| 2026-12-30 | Parts in the hold are a design of their own, B-310 (Chris). |
+| 2026-12-30 | Parts in the hold are a design of their own, B-312 (Chris). |
 | 2026-12-30 | First version, a design. The fee is Chris's decision, its size is open. |

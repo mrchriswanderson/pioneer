@@ -37,7 +37,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-311**. B-293, B-294 and B-300 to B-303 are left out, because work that is not merged yet may use them. B-287 is taken by work that is not merged yet, and so are B-245, B-255, B-232, B-234, B-235, B-283, B-284 and B-295 to B-298.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-313**. B-311 is left out for the trading network. B-293, B-294 and B-300 to B-303 are left out, because work that is not merged yet may use them. B-287 is taken by work that is not merged yet, and so are B-245, B-255, B-232, B-234, B-235, B-283, B-284 and B-295 to B-298.
   B-181, B-215 and B-222 to B-224 are taken by work that is not merged yet. B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -360,7 +360,7 @@ can think and react in real time, and can take the controls at any moment. What 
   The example ran outside the game. The flying stays in C++. After r3.2 and cs53: [issue 237](https://github.com/mrchriswanderson/pioneer/issues/237), [design](2026-12-29-ship-computer-and-sensors.md) sec. 5.9. The test plan for r4, playing with programs that the AI writes (Chris), is sec. 9.1 there.
 - [ ] **B-309** **Keep your parts when you trade in your ship** (Chris, 2026-12-30: "we should be able to pull parts off at sale time, and ask for them to be transfered"). You choose which parts the yard moves to the new ship. **Decided (Chris):** the work costs
   a fee. (Proposed) 10% of the part's price, in the ship market and for the AI, and r4: [issue 260](https://github.com/mrchriswanderson/pioneer/issues/260), [design](change-sets/cs64-keep-parts.md). The mining cannon does not fit a Mola Mola
-- [ ] **B-310** **Spare parts in the hold,** fitted later at a yard or by the crew (Chris, 2026-12-30: "carry around extras"). **Decided (Chris):** the size of the part decides the space, and there is a tech level for install and repair. (Proposed) Repair one level below
+- [ ] **B-312** **Spare parts in the hold,** fitted later at a yard or by the crew (Chris, 2026-12-30: "carry around extras"). **Decided (Chris):** the size of the part decides the space, and there is a tech level for install and repair. (Proposed) Repair one level below
   the level for selling, fitting three below. Carrying and yards in r4 after B-309, the crew in r5, damaged parts in r7 with B-290: [issue 266](https://github.com/mrchriswanderson/pioneer/issues/266), [design](2026-12-30-spare-parts.md)
 - [ ] **B-305** **Bug:** the AI's list of parts that fit now also has parts that are sold out. Seen in r3.2 test 3 on 2026-12-30, as B-306 to B-308. r4 is a proposal for all four: [issue 256](https://github.com/mrchriswanderson/pioneer/issues/256)
 - [ ] **B-306** **Bug:** the AI buys a part by name only, and cannot say which size, such as Default Thrusters in five sizes: [issue 257](https://github.com/mrchriswanderson/pioneer/issues/257)
@@ -752,10 +752,12 @@ real. These figures and those of the drone are Claude's estimates from usual den
 - [ ] **B-278** **Fuel, parts and technology that may not fit far away,** while scoops and your own processing keep you flying (Chris, 2026-12-30: "engines and fuel that might not be compatible"). (Proposed) Hydrogen always fits. Parts belong to a family, and
   the shop says before you buy whether they fit. First the AI's supply list before a far jump, in r5, then the families in r7, with the ships of other species (B-214). It builds on B-185, B-186 and B-212, and scooping by the AI is B-060: [issue 207](https://github.com/mrchriswanderson/pioneer/issues/207)
 
-**Life support** (Chris, 2026-12-30). **Chris has not chosen a release.** Design: [draft](2026-12-30-life-support.md).
+**Life support** (Chris, 2026-12-30). The number in r5, parts that break in r7 (Chris). Design: [draft](2026-12-30-life-support.md), and for the rules page: [draft](2026-12-30-game-rules.md).
 
-- [ ] **B-303** **People on board need air, water and food** (Chris, 2026-12-30: "We have not talked about life support systems for the game yet"). **Decided (Chris):** the escape pod is always an option (B-304). (Proposed) One number, days of life support left,
-  which matters only far from home, when stranded, when something breaks or with many passengers. Nobody dies of it. The number in r5, rations with hibernation (B-131) in r6, a recycler that can break in r7 with the engines (B-290): [issue 261](https://github.com/mrchriswanderson/pioneer/issues/261)
+- [ ] **B-303** **People on board need air, water and food** (Chris, 2026-12-30). **Decided (Chris):** one number, days of life support left, in r5, and a recycler that can break in r7 with the engines (B-290). At 0 days the escape pod leaves by itself with everybody.
+  A game starts with *Full*, an option in the game setup (B-310). Needs B-304 by r5. (Proposed) Rations with hibernation (B-131) in r6: [issue 261](https://github.com/mrchriswanderson/pioneer/issues/261)
+- [ ] **B-310** **A page "Rules" in the New Game window** for how hard the game is (Chris, 2026-12-30: "maybe we make this a config option in the game setup?"). **Decided (Chris):** life support starts with *Full*. (Proposed) Also parts that fail (B-290) and system commands
+  for the AI (B-289); it can be changed later in Options; old saved games get everything off. r5 is a proposal: [issue 264](https://github.com/mrchriswanderson/pioneer/issues/264)
 
 **Tractor beams** (Chris, 2026-12-30). **No release yet.** To talk about first, and there is no design.
 
@@ -842,8 +844,9 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 
 | When | What |
 | --- | --- |
-| 2026-12-30 | New: B-310, spare parts in the hold, with a tech level for install and repair (Chris). r4, r5 and r7 are proposals. |
+| 2026-12-30 | New: B-312, spare parts in the hold, with a tech level for install and repair (Chris). r4, r5 and r7 are proposals. |
 | 2026-12-30 | New: B-309, keep your parts when you trade in your ship, for a fee (Chris). New from the first AI in the shipyard: the bugs B-305 to B-307, and B-308. r4 is a proposal for all. |
+| 2026-12-30 | B-303, life support: the number in r5, what breaks in r7, the pod leaves at 0 days, and *Full* at the start (Chris). New: B-310, a page with the rules in the New Game window (Chris). r5 is a proposal. |
 | 2026-12-30 | New: B-304, abandon ship by choice. The escape pod is always an option (Chris). r4 is a proposal. |
 | 2026-12-30 | New: B-303, life support for the people on board, and the escape pod is always an option (Chris). r5 to r7 are proposals. |
 | 2026-12-30 | B-291, the tow, moves to r7: to a station first, then the player as the tow truck, then a club (Chris). New: B-292, a bug: no distress call with a broken hyperdrive. r3.2 or r4 is a proposal. |
