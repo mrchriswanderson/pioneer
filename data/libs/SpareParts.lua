@@ -47,4 +47,65 @@ function SpareParts.sell(ship, station, part, price)
 	return true
 end
 
+-- ---------------------------------------------------------------------------------------------------------------------
+-- FORK: cs66 -- CustomCodeDoc/change-sets/cs66-fit-from-the-hold.md. A yard fits a part from the hold
+
+SpareParts.FEE = 0.1       -- of the part's price, for the work of the yard
+SpareParts.FIT_BELOW = 3   -- to fit a part takes less than to make it: so many tech levels
+
+local function level(x) return x == 'MILITARY' and 11 or x end
+
+function SpareParts.fitLevel(part) return math.max(1, level(part.tech_level or 1) - SpareParts.FIT_BELOW) end
+
+-- What it costs, and the part as it will be in the ship. A cargo scoop is made for its ship, so it is made anew from the basic part. If it is
+-- worth more then, the player pays the difference. 'price' is what the station asks for a part
+local function made(ship, part, price)
+	if not part.SpecializeForShip then return part, price(part) * SpareParts.FEE end
+	local new = part:GetPrototype():Instance()
+	new:SpecializeForShip(ship:GetComponent('EquipSet').config)
+	return new, price(new) * SpareParts.FEE + math.max(0, price(new) - price(part))
+end
+
+-- Plans to fit a part from the hold into 'slot', or without one into the free room of the ship. 'old' is the part in that place: it goes into the
+-- hold. Changes nothing. Returns a plan with its cost, or with 'why': a key of data/lang/module-spareparts, and 'about' for its text
+function SpareParts.plan(ship, station, part, slot, old, price)
+	local set, hold = ship:GetComponent('EquipSet'), ship:GetComponent('CargoManager')
+	local plan = { part = part, slot = slot, old = old, station = station }
+	plan.new, plan.cost = made(ship, part, price)
+	local yard = level(station.techLevel)
+	local volume = set:GetFreeVolume() + (old and old.volume or 0)
+	local function no(why) plan.why = why; return plan end
+	if not EquipSet.CompatibleWithSlot(plan.new, slot) then return no 'NO_PLACE' end
+	if slot and (slot.count or 1) ~= (part.count or 1) then return no 'OTHER_COUNT' end
+	if slot and set:GetItemInSlot(slot) ~= old then return no 'NO_PLACE' end
+	if yard < SpareParts.fitLevel(part) then plan.about = { yard = yard, level = SpareParts.fitLevel(part) }; return no 'LEVEL' end
+	if volume < plan.new.volume then return no 'NO_SPACE_FOR_PARTS' end
+	if old then
+		if SpareParts.never(old) or not old:CanBeSold(ship) then return no 'OLD_STAYS' end
+		if not hold:HasRoomForPart(old, part) then return no 'OLD_NO_ROOM' end
+	end
+	if PlayerState.GetMoney() < plan.cost then return no 'NO_MONEY' end
+	return plan
+end
+
+-- Does what the plan says. If the part does not go in, everything is as before, and nothing is paid
+function SpareParts.fit(ship, plan)
+	local set, hold = ship:GetComponent('EquipSet'), ship:GetComponent('CargoManager')
+	if plan.why or PlayerState.GetMoney() < plan.cost or not hold:RemovePart(plan.part) then return false end
+	if plan.old and not set:Remove(plan.old) then
+		assert(hold:AddPart(plan.part))
+		return false
+	end
+	local ok, installed = pcall(set.Install, set, plan.new, plan.slot)
+	if not ok or not installed then
+		pcall(set.Remove, set, plan.new) -- an error can come when it is half in
+		if plan.old then assert(set:Install(plan.old, plan.slot), 'the new part did not fit, and the old one did not go back in') end
+		assert(hold:AddPart(plan.part))
+		return false
+	end
+	if plan.old then assert(hold:AddPart(plan.old), 'the old part has left its place, and is not in the hold') end
+	PlayerState.AddMoney(-plan.cost)
+	return true
+end
+
 return SpareParts

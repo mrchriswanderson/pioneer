@@ -1,15 +1,27 @@
 {
   "BUY_INTO_HOLD": {
     "description": "Button. {name} is a ship part",
-    "message": "Buy {name} into the hold"
+    "message": "Buy {name} for the hold"
   },
   "BUY_SPARE": {
     "description": "Card that opens the list of parts to buy into the cargo hold",
     "message": "Buy a spare part"
   },
+  "FIT": {
+    "description": "Button. {name} is a ship part that lies in the cargo hold",
+    "message": "Fit {name} from the hold"
+  },
+  "FIT_SWAP": {
+    "description": "Tooltip of the button FIT. {old} is the part that is installed now",
+    "message": "{old} goes into the hold"
+  },
   "IN_HOLD": {
     "description": "Stands before the name of the selected spare part",
     "message": "In the hold"
+  },
+  "LEVEL": {
+    "description": "Why a yard cannot fit a part. {level} and {yard} are tech levels",
+    "message": "this yard has tech level {yard}, and fitting it needs {level}"
   },
   "NOT_ROOMS": {
     "description": "Why a part cannot go into the hold",
@@ -23,13 +35,37 @@
     "description": "Why an installed part cannot be taken out",
     "message": "the ship cannot be without it, or something is in it"
   },
+  "NO_MONEY": {
+    "description": "Why a part cannot be fitted",
+    "message": "there is not enough money for the yard"
+  },
+  "NO_PLACE": {
+    "description": "Why a part does not fit",
+    "message": "this ship has no free place for it"
+  },
   "NO_ROOM": {
     "description": "Why a part cannot go into the hold",
     "message": "the hold has no room for it"
   },
+  "NO_SPACE_FOR_PARTS": {
+    "description": "Why a part does not fit",
+    "message": "the ship has no room for it"
+  },
+  "OLD_NO_ROOM": {
+    "description": "Why a part cannot be swapped",
+    "message": "the hold has no room for the part in its place"
+  },
+  "OLD_STAYS": {
+    "description": "Why a part cannot be swapped",
+    "message": "the part in its place cannot be taken out"
+  },
   "ONE_SPARE": {
     "description": "Heading when a spare part in the cargo hold is selected",
     "message": "Spare part in the hold"
+  },
+  "OTHER_COUNT": {
+    "description": "Why a part does not fit: some places take a set of several",
+    "message": "it is a set for another place"
   },
   "SHOP": {
     "description": "Heading of the list of parts to buy into the cargo hold",
@@ -45,6 +81,6 @@
   },
   "TAKE_OUT": {
     "description": "Button. {name} is a ship part that is installed now",
-    "message": "Take {name} out into the hold"
+    "message": "Move {name} to the hold"
   }
 }

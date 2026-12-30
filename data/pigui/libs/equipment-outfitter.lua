@@ -138,7 +138,9 @@ function EquipCardUnavailable:tooltipContents(data, isSelected)
 	ui.withStyleColors({ Text = self.textColor }, function()
 		ui.withFont(pionillium.details, function()
 
-			if not data.isCompatible then
+			if data.plan then -- FORK: cs66
+				ui.textWrapped(lsp[data.plan.why]:interp(data.plan.about or {}))
+			elseif not data.isCompatible then
 				ui.textWrapped(l.NOT_SUPPORTED_ON_THIS_SHIP % { equipment = data.name } .. ".")
 			elseif not data.canInstall then
 				ui.textWrapped(l.NOT_ENOUGH_SPACE_FOR_EQUIPMENT)
@@ -319,6 +321,14 @@ function Outfitter:buildEquipmentList()
 		self:modifyEquipmentStats(self.currentEquip)
 	end
 
+	-- FORK: cs66 -- CustomCodeDoc/change-sets/cs66-fit-from-the-hold.md. The parts in the hold that belong in this place
+	local fromHold = {}
+	if not self.holdMode then
+		for _, part in ipairs(self.ship:GetComponent('CargoManager'):GetParts()) do
+			if EquipSet.CompatibleWithSlot(part, self.filterSlot) then fromHold[part] = true; table.insert(equipList, part) end
+		end
+	end
+
 	self.equipmentList = utils.map_array(equipList, function(equip)
 		local data = EquipCard.getDataForEquip(equip, self.replaceEquip)
 		---@cast data UI.EquipmentOutfitter.EquipData
@@ -348,11 +358,20 @@ function Outfitter:buildEquipmentList()
 		data.available = data.canInstall and data.canReplace and not data.outOfStock
 		    and money >= self:getInstallPrice(equip)
 
+		-- FORK: cs66
+		if fromHold[equip] then
+			data.plan = SpareParts.plan(self.ship, self.station, equip, self.filterSlot, self.replaceEquip, function(e) return self:getBuyPrice(e) end)
+			if self.replaceEquip and not self.canReplaceEquip and not data.plan.why then data.plan.why = 'OLD_STAYS' end
+			data.price, data.count, data.outOfStock = data.plan.cost, equip.count, false
+			data.available = not data.plan.why
+			data.type = lsp.IN_HOLD
+		end
+
 		-- Replace condition widget with price instead
 		-- trim leading '$' character since we're drawing it with an icon instead
 		data[#data] = { icons.money, ui.Format.Money(data.price):sub(2, -1) }
 
-		if equip:GetPrototype() == currentProto then
+		if equip:GetPrototype() == currentProto and not data.plan then -- FORK: cs66
 			data.type = l.INSTALLED
 			data.installed = true
 		end
@@ -367,6 +386,7 @@ function Outfitter:sortEquipmentList()
 	local sortFunc = self.sortId and Outfitter.SortFuncs[self.sortId] or Outfitter.SortFuncs.default
 
 	table.sort(self.equipmentList, function(a, b)
+		if not a.plan ~= not b.plan then return a.plan ~= nil end -- FORK: cs66. What lies in the hold comes first
 		return not sortFunc(a, b) ~= (not self.sortState or self.sortState > 0)
 	end)
 end
@@ -433,6 +453,10 @@ end
 
 -- FORK: cs65
 function Outfitter:onBuyIntoHold(item)
+	self.selectedEquip = nil
+end
+
+function Outfitter:onFitSpare(data) -- FORK: cs66
 	self.selectedEquip = nil
 end
 
@@ -503,7 +527,8 @@ end
 
 -- FORK: cs65. The hold: buy a part into it, and take the installed one out into it. 'why' says why not
 local function holdButton(label, icon, info, why)
-	local clicked = customButton(label, icon, why and lsp[why] or info, why and ui.theme.buttonColors.disabled or ui.theme.buttonColors.dark)
+	local clicked = customButton(label, icon, info, why and ui.theme.buttonColors.disabled or ui.theme.buttonColors.dark)
+	if why then ui.setItemTooltip(lsp[why]) end -- the button has no room for a sentence
 	return clicked and not why
 end
 
@@ -516,6 +541,16 @@ function Outfitter:drawBuyIntoHoldButton(data)
 	elseif holdButton(label, icons.cargo_crate, info, data.noHold) then
 		self:message("onBuyIntoHold", data.equip)
 	end
+end
+
+-- FORK: cs66
+---@param data UI.EquipmentOutfitter.EquipData
+function Outfitter:drawFitButton(data)
+	local plan = data.plan
+	local tip = plan.why and lsp[plan.why]:interp(plan.about or {}) or plan.old and lsp.FIT_SWAP:interp({ old = plan.old:GetName() })
+	local clicked = customButton(lsp.FIT:interp({ name = data.name }), icons.autopilot_dock, ui.Format.Money(plan.cost), plan.why and ui.theme.buttonColors.disabled or ui.theme.buttonColors.dark)
+	if tip then ui.setItemTooltip(tip) end
+	if clicked and not plan.why then self:message("onFitSpare", data) end
 end
 
 ---@param data UI.EquipCard.Data
@@ -701,7 +736,7 @@ function Outfitter:render()
 		local buttons = self.holdMode and 1 or 2
 
 		if self.selectedEquip then
-			buttonLineHeight = buttonLineHeight + (getCustomButtonHeight() + spacing.y) * buttons
+			buttonLineHeight = buttonLineHeight + (getCustomButtonHeight() + spacing.y) * (self.selectedEquip.plan and 1 or buttons)
 		end
 
 		if self.currentEquip then
@@ -723,7 +758,11 @@ function Outfitter:render()
 				local doubleClicked = clicked and ui.isMouseDoubleClicked(0)
 
 				if doubleClicked and data.available then
-					self:message(self.holdMode and "onBuyIntoHold" or "onBuyItem", data.equip) -- FORK: cs65
+					if data.plan then -- FORK: cs66
+						self:message("onFitSpare", data)
+					else
+						self:message(self.holdMode and "onBuyIntoHold" or "onBuyItem", data.equip) -- FORK: cs65
+					end
 				end
 			end
 		end)
@@ -734,8 +773,12 @@ function Outfitter:render()
 		end
 
 		if self.selectedEquip then
-			if not self.holdMode then self:drawBuyButton(self.selectedEquip) end -- FORK: cs65
-			self:drawBuyIntoHoldButton(self.selectedEquip)
+			if self.selectedEquip.plan then -- FORK: cs66
+				self:drawFitButton(self.selectedEquip)
+			else
+				if not self.holdMode then self:drawBuyButton(self.selectedEquip) end -- FORK: cs65
+				self:drawBuyIntoHoldButton(self.selectedEquip)
+			end
 		end
 
 		if self.currentEquip then

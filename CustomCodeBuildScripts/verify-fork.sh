@@ -3,7 +3,7 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/verify-fork.sh
-# Version: 1.37.0
+# Version: 1.38.0
 # Changed: 2026-12-30 02:43:42 PM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
@@ -231,6 +231,8 @@ check_guards() {
   g "cs54 the panel and the menu look first" 2 'FORK: cs54' data/pigui/modules/system-view-ui.lua
   g "cs58 a beam in a saved game is loaded as a beam" 1 '!jsonObj\["projectile"\].count("life_span")' src/Body.cpp
   g "cs58 a beam saves how it moves" 2 '"base_vel"' src/Beam.cpp
+  g "cs66 the shop offers what lies in the hold" 1 'data.plan = SpareParts.plan(' data/pigui/libs/equipment-outfitter.lua
+  g "cs66 the page fits it" 1 'SpareParts.fit(self.ship, plan)' data/pigui/libs/ship-equipment.lua
   g "cs65 the hold counts the spare parts" 1 'function CargoManager:HasRoomForPart' data/libs/CargoManager.lua
   g "cs65 the shop has the hold" 1 'function Outfitter:drawTakeOutButton' data/pigui/libs/equipment-outfitter.lua
   g "cs65 the ship's page lists the spares" 1 'self:drawSpares() -- FORK: cs65' data/pigui/libs/ship-equipment.lua
@@ -328,4 +330,5 @@ echo "Total: $FAILS FAIL, $WARNS WARN"
 # 2026-12-30 - 1.34.0: Guards for cs56.
 # 2026-12-30 - 1.36.0: Guards for cs58.
 # 2026-12-30 - 1.37.0: Guards for cs65.
+# 2026-12-30 - 1.38.0: Guards for cs66.
 #-------------------------------------------------------------------------------------/

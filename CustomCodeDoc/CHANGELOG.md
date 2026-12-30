@@ -20,6 +20,13 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-30 -- Fit a part from the hold (cs66)
+
+**Work item:** B-312, step 2, [issue 266](https://github.com/mrchriswanderson/pioneer/issues/266)
+**Status:** `COMMITTED`, not tried in the game yet
+
+- A yard with the tech level for it fits a part from the hold, for 10% of its price. The part in that place can go into the hold. The first officer can order it too.
+
 ## 2026-12-30 -- Spare parts in the hold (cs65)
 
 **Work item:** B-312, step 1, [issue 266](https://github.com/mrchriswanderson/pioneer/issues/266)
