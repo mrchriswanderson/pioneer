@@ -342,7 +342,7 @@ can think and react in real time, and can take the controls at any moment. What 
   travels. r4 is a proposal: [issue 150](https://github.com/mrchriswanderson/pioneer/issues/150), [design](2026-12-29-sensor-parts.md) sec. 5.8
 - [x] **B-242** **Wiki pages for players** (Chris, 2026-12-30: "Great. Please write up"). In this order: Orbit planner, Your first hour, System map, Autopilot and warp, Playing with your AI, Fighting and staying alive, Making money, Buying ships and parts. They describe r3.1. Autopilot and mining change again with r3.2
 - [ ] **B-243** **Bug:** the game can close with an error on the system map, when a hyperspace cloud is selected and its ship comes out. `getObjectData` in `system-view-ui.lua` reads the ship before it checks that there is one. Found by reading
-  the code on 2026-12-30, not seen in use. In the original game too. r4 is a proposal: [issue 154](https://github.com/mrchriswanderson/pioneer/issues/154)
+  the code on 2026-12-30, not seen in use. In the original game too. The fix is for r3.2 (Chris, 2026-12-30), and not yet run in a game: [issue 154](https://github.com/mrchriswanderson/pioneer/issues/154), [cs54](change-sets/cs54-gone-cloud.md)
 - [ ] **B-177** **Bug:** traders never drop cargo when they are attacked, although the game means them to. `data/modules/TradeShips/Events.lua:261` does not tell `Ship:Jettison` how much to drop and how long it lasts, so
   nothing happens. Read in the code, not run. It is a small fix of its own, and the lost cargo of B-174 (r5) needs it
 - [ ] **B-112** **Different types of engines** (Chris asked on 2026-12-28: "Do we want to have different engine type? Let us talk about it and maybe that
@@ -724,6 +724,7 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | B-243 is for r3.2 (Chris). |
 | 2026-12-30 | New: B-243, the game can close when the ship of a selected hyperspace cloud arrives. Found by reading the code. r4 is a proposal. |
 | 2026-12-30 | New, with no release yet: B-244, the Hypercloud Analyzer as part of the story and of mapping (Chris). r5 is a proposal. |
 | 2026-12-30 | B-240 is cut down: the icon of a planet goes away when its true size is larger, and icons stay small when zoomed out (Chris). |

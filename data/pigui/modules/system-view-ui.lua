@@ -465,7 +465,7 @@ local function getObjectData(obj)
 			---@cast body HyperspaceCloud
 			local hypercloud_level = (player["hypercloud_analyzer_cap"] or 0)
 			local ship = body:GetShip()
-			local shipdef = ShipDef[ship.shipId]
+			local shipdef = ship and ShipDef[ship.shipId] -- FORK: cs54 -- an empty cloud has no ship
 			-- TODO: different levels of hypercloud analyser should provide
 			-- increasingly detailed amounts of information.
 			if hypercloud_level > 0 and ship then
@@ -982,6 +982,11 @@ end
 local popup_object
 function makePopup()
 	ui.popup("system-view-ui-popup", function()
+		-- FORK: cs54 -- a ship or a cloud can go away while its menu is open
+		if not popup_object.ref:exists() then
+			ui.closeCurrentPopup()
+			return
+		end
 		local isOrrery = systemView:GetDisplayMode() == "Orrery"
 		local combatTarget = player:GetCombatTarget()
 		local navTarget = Game.player:GetNavTarget()
