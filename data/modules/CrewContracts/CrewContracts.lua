@@ -74,11 +74,11 @@ local scheduleWages = function (crewMember)
 	-- Must have a contract to be treated like crew
 	if not crewMember.contract then return end
 
+	local contract = crewMember.contract
 	local payWages
 	payWages = function ()
-		local contract = crewMember.contract
-		-- Check if crew member has been dismissed
-		if not contract then return end
+		-- Check if crew member has been dismissed. FORK: cs70, B-325: or hired again since, with a pay day of its own
+		if crewMember.contract ~= contract then return end
 
 		if PlayerState.GetMoney() > contract.wage then
 			PlayerState.AddMoney(0 - contract.wage)
@@ -404,11 +404,8 @@ end
 
 local isEnabled = function (ref)
 	local station = stationsWithAdverts[ref]
-	local numCrewmenAvailable = 0
-	for k,v in pairs(nonPersistentCharactersForCrew[station]) do
-		numCrewmenAvailable = numCrewmenAvailable + 1
-	end
-	return numCrewmenAvailable > 0
+	-- FORK: cs70, B-324: somebody who was dismissed here counts too, not only strangers
+	return #Hiring.peopleAt(station) > 0
 end
 
 local function N_equilibrium(station) -- This function is included unchanged from the Ship Market
