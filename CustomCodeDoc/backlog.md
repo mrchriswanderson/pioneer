@@ -36,7 +36,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-226**.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-232**.
   B-181, B-215 and B-221 to B-224 are taken by work that is not merged yet, and B-216 to B-219 are kept for the work on mined rocks. B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -316,6 +316,17 @@ can think and react in real time, and can take the controls at any moment. What 
 - [ ] **B-225** **A mineral scanner:** a part that you buy, and that tells what a loose rock is made of (Claude's idea, Chris agreed on 2026-12-30). In r3.2 everybody sees a color for each kind on the radar. From r4 on, the colors
   need the scanner: without it all rocks are the same dot, with metal a bit brighter. It works for rocks close by, and better ones reach farther. The AI and the mining autopilot know no more than the screen, so without a
   scanner the autopilot flies to a rock and looks. After r3.2. Three parts with prices, and the details (Proposed): [2026-12-29-sensor-parts.md](2026-12-29-sensor-parts.md) sec. 11
+- [ ] **B-226** **The radar shows how large a thing is,** ships too, and the AI reads the same (Chris, 2026-12-30: "For real radar, we should provide a size of an object"). Today it shows no size. (Proposed) It is an estimate from the
+  echo: metal looks larger, a ship with a coating smaller, and a better radar guesses more exactly. r3.2 has a size for mined rocks only (B-217). After r3.2: [2026-12-29-sensor-parts.md](2026-12-29-sensor-parts.md) sec. 5.4.
+  **Decided (Chris, 2026-12-30):** the type of a ship is free only when its beacon sends it. Otherwise a scanner or radar that you pay for has to find it out, for the AI too (sec. 6.4 there)
+- [ ] **B-227** **Sensors give readings, and the ship guesses what a thing is** (Chris, 2026-12-30: "take the data feed and understand what the object might be"). **The details and the releases are Claude's proposal and wait for Chris:**
+  - *r4:* size, echo, spin, temperature, shape and material, each with its error. The ship computer compares them with a library and names a guess with a percentage. The AI reads the readings and what does not fit
+  - *r4:* a better track filter links the radar to one object (Chris), and the AI writes programs for the radar as it does for flying (Chris)
+  - **Common things in known space, such as rocks, are in the library from the start. New ones come from the logs and the technology of other ships** (Chris). Learning new ones: r5
+  - *r4.1:* the database (B-202) holds every object that was scanned. *r5:* mass and density
+  - The draft: [2026-12-29-sensor-parts.md](2026-12-29-sensor-parts.md) sec. 12
+- [ ] **B-228** **Six kinds of loose rock, each with readings of its own** (Chris, 2026-12-30: "different types of rocks and other items that are floating in space"). (Proposed) Plain stone, carbon, metal ore, metal, precious metal, and new:
+  ice from icy asteroids, sold as water. Some look alike to the radar on purpose. r4 is a proposal and waits for Chris: [list](2026-12-29-sensor-parts.md) sec. 12.10
 - [ ] **B-177** **Bug:** traders never drop cargo when they are attacked, although the game means them to. `data/modules/TradeShips/Events.lua:261` does not tell `Ship:Jettison` how much to drop and how long it lasts, so
   nothing happens. Read in the code, not run. It is a small fix of its own, and the lost cargo of B-174 (r5) needs it
 - [ ] **B-112** **Different types of engines** (Chris asked on 2026-12-28: "Do we want to have different engine type? Let us talk about it and maybe that
@@ -348,7 +359,8 @@ A small release right after r4 (Chris, 2026-12-29). It needs the tracks and the 
   Decided too (Chris): your own array with drones and satellites, a station's for a fee, and a friendly band's by a deal
 - [ ] **B-202** **A database in the ship computer:** whom you met, where, what they flew and what happened (Chris, 2026-12-29: "I like the database in the computer"). A program looks things up in real
   time, such as "this ship attacked us before", which a language model cannot do. The AI reads and tidies the same records between fights. Storage is limited, and a part to buy. It is not the first officer's
-  memory (B-080). It is lost with the ship unless there is a backup, and an escape pod with a backup port keeps the data (Chris, 2026-12-29). r4.1 and the other details are Claude's proposal: [design](2026-12-29-ship-computer-and-sensors.md) sec. 5.6
+  memory (B-080). It is lost with the ship unless there is a backup, and an escape pod with a backup port keeps the data (Chris, 2026-12-29). r4.1 and the other details are Claude's proposal: [design](2026-12-29-ship-computer-and-sensors.md) sec. 5.6.
+  **Wider since 2026-12-30:** it holds every object that was scanned, not only ships, because Chris asked for "databases and link to objects we scanned". What a record holds is a proposal: [catalog](2026-12-29-sensor-parts.md) sec. 12.7
 - [ ] **B-205** **Backups, as on real computers:** the escape pod keeps the data of a lost ship, if it has a backup port (Chris, 2026-12-29). It covers the database (B-202) and the programs in the
   ship computer. The AI and its memory need none, because they are in the captain (B-204). A station keeps a free copy from each docking too (Chris). Proposals from Claude: a copy has an age, and the AI says what the computer lost. A page with the AI's memory comes with it.
   **In r4.1, with the database** (Chris, 2026-12-29): [design](2026-12-29-ai-box-and-backups.md) sec. 5
@@ -392,6 +404,11 @@ copilot (Chris, 2026-12-26). How it works is not designed yet. The first step wa
   explorers (B-193). You find it at a wreck, your AI reads it with you, and the map grows (B-172, B-192)
   - **Programs** go onto it too, to move them to new computers (Chris). The release is open. It does not replace the program library (B-145), and a stranger's program is checked like any other (Claude)
   - **Proposals from Claude:** it also holds backups (B-205) and records of the database (B-202), and it can be bought, given or traded. The words on it are data, never instructions: [design](2026-12-29-ai-box-and-backups.md) sec. 6
+- [ ] **B-229** **Other things to scan:** wrecks, debris and lost boxes (B-174), relics that give "no match", the first creature (B-159), and hollow asteroids (Chris, 2026-12-30; the list and r5 are proposals). Dust clouds (with B-218) and
+  comets have no release yet. Each kind has readings of its own: [list](2026-12-29-sensor-parts.md) sec. 12.10
+- [ ] **B-230** **Elements, each with a use** (Chris, 2026-12-30: "Have a bunch of different elements"). (Proposed) Most are already inside a good of the game: iron, nickel and copper in metal ore, gold and platinum in precious metals, carbon, and water ice.
+  In r4 the laser only shows what a rock holds. New goods in r5, with the workshop (B-186): rare earths, titanium, and uranium with thorium. Later, when something needs them: helium-3 (B-112), silicon (the silicon people),
+  lithium (B-173), and an invented one from relics (B-137). A new good can change every market, so it needs a test first: [list](2026-12-29-sensor-parts.md) sec. 12.11
 - [ ] **B-159** **Creatures made from a pattern:** life based on carbon, silicon or another chemistry, with DNA or something like it (Chris)
   - **Proposals from Claude:** one data file for each creature, its *life code*: what it is built from, where it lives, what it eats, how fast it is, and its traits. Creatures of
     one world share a family code
@@ -448,6 +465,11 @@ are Claude's proposal: [draft](2026-12-29-industry.md).
   - **Decided (Chris, 2026-12-29):** in a later release, pirates may copy, steal or change the ship computer's programs and database, with a sign beforehand and a switch to turn it off. They never touch the AI
 - [ ] **B-046** **The context window as part of the game:** a gauge shows how full it is. The game can only estimate it, from what it sends and receives (Chris)
 - [ ] **B-105** **False names:** a ship that you know comes back under another name, and a first officer with a memory can notice it (Claude)
+- [ ] **B-231** **Hail other ships:** choose a ship on the radar and call it (Chris asked on 2026-12-30: "Are we able to hale other ships?", and put it into r6). Today there are only the demands of pirates, deals with bands
+  ([cs18](change-sets/cs18-alliances.md)) and the distress call ([cs33](change-sets/cs33-distress-call.md)). **The details are Claude's proposal:**
+  - *Traders* give prices, news or a map, or sell on the spot. *Police* take a report or escort you. *Pirates* can be talked to, bluffed or asked to give up. *Strangers* answer, lie or stay silent, and silence tells something too
+  - You talk, or the AI does it as your first officer
+  - First a few fixed choices for each kind of ship. Later the storybook agent (B-070) speaks for the captains
 - [ ] **B-183** **A shipyard where you pay to store a ship** (Chris, 2026-12-29). It means that you can own more than one ship. Today you own exactly one: when you buy a ship, the
   station takes the old one as part of the price, and puts it up for sale (`data/pigui/modules/station-view/04-shipMarket.lua:163`). So the game first needs a list of your stored
   ships, with their place, equipment, cargo and state, that is kept in the saved game (Claude, read in the code, not run). It fits with the AI buying and selling ships (B-058)
@@ -683,6 +705,9 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | New in r6: B-231, hailing other ships (Chris). |
+| 2026-12-30 | New: B-227, sensors that give readings, a guess what a thing is, a radar that links to an object, radar programs, and a library that grows. Also B-228 and B-229, what there is to scan, and B-230, elements (Chris). The details and releases wait for Chris. |
+| 2026-12-30 | New in r4: B-226, the size of a thing on the radar (Chris). |
 | 2026-12-30 | New in r4: B-225, a mineral scanner (Chris agreed). |
 | 2026-12-30 | New, with no release yet: B-220, realistic tractor beams, to talk about first (Chris). |
 | 2026-12-29 | Ships for each species: the slow stone's people first, one empty wreck in r5 (B-209, B-210), flying ships in r7 (B-211, and B-214 is new), choosing parts in r8 (B-213) (Chris). B-212 has no release yet. |
