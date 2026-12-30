@@ -310,6 +310,8 @@ can think and react in real time, and can take the controls at any moment. What 
   Proposal: [catalog](2026-12-29-sensor-parts.md) sec. 2.3. r4 is Claude's proposal too
 - [ ] **B-174** **Things that float in space:** debris of fights and lost cargo first, with the ping scanner (Chris, 2026-12-29). How often you meet one depends on the distance you travel, and there are more where more ships are. They damage
   the ship if you fly into them, and the AI warns first. Then wrecks, then comets, with no release yet. The rule for the distance is a proposal from Claude: [catalog](2026-12-29-sensor-parts.md) sec. 9
+- [ ] **B-176** **Fines for ships that dump things** or do not clean up after themselves, near a station. Four rules (Chris, 2026-12-29): every ship can be fined, not only the player; there are ten minutes to pick it up before the fine;
+  good cargo counts too, with a small fine; and stations pay a little for cleaning up. The AI can do that job too. Amounts and details are a proposal: [catalog](2026-12-29-sensor-parts.md) sec. 10
 - [ ] **B-177** **Bug:** traders never drop cargo when they are attacked, although the game means them to. `data/modules/TradeShips/Events.lua:261` does not tell `Ship:Jettison` how much to drop and how long it lasts, so
   nothing happens. Read in the code, not run. It is needed for the lost cargo of B-174
 - [ ] **B-170** **Cloaking in levels** (Chris, 2026-12-29), and others who see us with their own sensors and arrays (B-042). Claude proposes four: quiet running (r4), a coating (r4.1), an active cloak (r5, decided by Chris), and
@@ -516,11 +518,6 @@ above: what you build could count for its track (B-140). **Chris has not chosen 
 - [ ] **B-173** **A power limit for the whole ship:** each part needs power, and not everything can run at once. Not in r4 (Chris, 2026-12-29: "let us put in back log"). It would change every part and ship of the
   game. Today the shop shows a power draw of 0 for all ([catalog](2026-12-29-sensor-parts.md) sec. 1)
 
-**Fines for dumping** (Chris, 2026-12-29). **No release yet.** The things that float in space are B-174, in r4.
-
-- [ ] **B-176** **Fines for ships that dump things** or do not clean up after themselves, in trading spaces (Chris). An idea to talk about. Today only the player pays, and only for waste and illegal goods near a station. Claude's
-  proposal, with time to clean up before you pay: [catalog](2026-12-29-sensor-parts.md) sec. 10
-
 **Places between the stars** (Chris, 2026-12-29). **No release yet.**
 
 - [ ] **B-175** **Places between the stars,** such as a drifting colony ship (Claude's idea, Chris said yes on 2026-12-29 to an entry without a release). It needs work in the engine: a ship can only
@@ -572,6 +569,7 @@ Claude's proposal: the first after r4, the other two with the tracks and station
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | B-176, fines for dumping, goes to r4 with four rules (Chris). |
 | 2026-12-29 | New in r3.1: the first part of B-179, star colors of our own (Chris). |
 | 2026-12-29 | B-121 has a design. Numbers for ship insurance (B-122) and for a pirate or a friend who picks up the pod (B-123). |
 | 2026-12-29 | Ticked: B-121, the escape pod (cs29). Seen by Claude in test copies, not yet flown with a real AI. |

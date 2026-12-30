@@ -2,7 +2,7 @@
 name: 2026-12-29-sensor-parts
 description: The catalog for r4 -- the sensors that a ship can buy, the upgrade modules that go into them, a ping scanner, four levels of cloaking, their ranges, errors, prices and tech levels, what a new ship starts with, and how each of them shows on the radar screen. Read it before any work on B-041, B-042, B-168, B-169, B-170, B-173, B-174 or B-176, or on what the radar screen shows.
 metadata:
-  status: draft -- the main choices are made (Chris, 2026-12-29); the parts and numbers are a proposal, fines for dumping (sec. 10) are still to be discussed, nothing is built
+  status: draft -- the main choices are made (Chris, 2026-12-29); the parts and numbers are a proposal, nothing is built
   owner: Chris
   written: 2026-12-29
 ---
@@ -24,7 +24,7 @@ metadata:
 | **Is the screen empty then?** | No. Planets and stations stay, and honest ships say by radio who and where they are (sec. 4.2) |
 | **What is the price of a strong radar, besides money?** | Others hear it from ten times as far as it sees (sec. 1) |
 | **How does the screen show what is uncertain?** | A solid mark, a fading one, a line without an end, or a hollow mark in a circle (sec. 5) |
-| **What is still open?** | Fines for ships that dump things (sec. 10). The questions of sec. 8 and 9 are decided |
+| **What is still open?** | No question for Chris. The numbers wait for the test flights. What is decided: sec. 8, 9.6 and 10.3 |
 
 ## 1. Three rules behind the numbers
 
@@ -405,9 +405,10 @@ One number per kilometer does not work: a flight between two planets is hundreds
 - **A fight is extra.** What a destroyed ship leaves behind is there because of the fight, and is not counted.
 - **One thing to repair first (B-177):** traders are meant to drop cargo when they are attacked. In the code, `data/modules/TradeShips/Events.lua:261` does not say how much, and `Ship:Jettison` then does nothing. Read, not run.
 
-## 10. An idea to talk about: fines for dumping
+## 10. Fines for dumping
 
-Chris, 2026-12-29: "we should talk about fines in trading spaces in case ships dump or do not clean up after themselves." It is B-176. **Nothing here is decided.**
+Chris, 2026-12-29: "we should talk about fines in trading spaces in case ships dump or do not clean up after themselves." It is B-176, for r4. What Chris
+decided is in sec. 10.3. The rest is **(Proposed)**.
 
 ### 10.1 What the game has today
 
@@ -419,7 +420,7 @@ Read in the code at `cd745de37`, not run.
 - **It is hard.** Above 5,500 credits of fines the police may come after you, so in a lawful system one box of waste can be enough.
 - **Nobody can clean up.** Picking the box up again does not take the fine back.
 
-### 10.2 How it could work (Proposed)
+### 10.2 How it works (Proposed, except the four rules in sec. 10.3)
 
 1. **A clean zone** around each station, 50 km as today. The station says so by radio when you arrive.
 2. **Everything you drop there counts,** also good cargo, and the debris of a fight that you started. Not what you drop because a pirate forces you, and not an escape pod.
@@ -431,19 +432,24 @@ Read in the code at `cd745de37`, not run.
 
 **What it costs:** scripts only, a guess. The fine, the radio message and the scoop exist. New are the ten minutes, a list of who dropped what, and the job.
 
-### 10.3 To talk about
+### 10.3 What Chris decided
 
-| # | Question | Claude's suggestion |
-| --- | --- | --- |
-| 1 | **Is there time to clean up before you pay?** | Yes, ten minutes. A mistake is then not a crime |
-| 2 | **Does good cargo count too?** | Yes, but it is cheap. A box is a danger for others, whatever is in it |
-| 3 | **Do stations pay you for cleaning up?** | Yes, a little |
-| 4 | **Which release?** | With the floating things in r4, if it stays this small. Otherwise after it |
+On 2026-12-29 Chris said yes to all four rules, for r4:
+
+| # | Rule |
+| --- | --- |
+| 1 | **Every ship can be fined,** not only the player |
+| 2 | **Ten minutes** to pick it up before you pay |
+| 3 | **Good cargo counts too,** with a small fine |
+| 4 | **Stations pay a little** for cleaning up |
+
+**Your AI can clean up as well (Proposed):** it finds the things with the ship's sensors, flies there and scoops them up, like any other job that you give it.
 
 ## History
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | Chris decided the rules for dumping, for r4: every ship can be fined, ten minutes to clean up, good cargo counts too, and stations pay for cleaning (sec. 10.3). |
 | 2026-12-29 | Chris decided about things that float in space: debris and lost cargo first, in r4, how often depends on the distance, and they can damage the ship, with a warning. New: a rule for the distance, sec. 9.7, and an idea for fines, sec. 10. |
 | 2026-12-29 | Chris decided the four questions of sec. 8: honest ships say where they are, no power limit in r4, the active cloak in r5, and every mark of a ping is real. New: an idea for things that float in space, sec. 9. |
 | 2026-12-29 | New: the ping scanner, being seen by others, and four levels of cloaking (Chris). The levels, numbers and releases are a proposal. |
