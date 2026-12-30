@@ -444,11 +444,12 @@ copilot (Chris, 2026-12-26). How it works is not designed yet. The first step wa
   - **Before that:** our own name and pictures, and a finished copyright check
 
 **Factions, wars, and people who belong somewhere** (Chris, 2026-12-29: "I expect that there might be warring and battling factions, and maybe that would also tie into us having different species in the factions").
-Chris chose r7 for now for all of it. Today no faction knows a friend or an enemy, and a border changes nothing. The details are Claude's proposal, and a design follows.
+Chris chose r7 for now for all of it. Today no faction knows a friend or an enemy, and a border changes nothing. The details are Claude's proposal: [draft](2026-12-29-factions-and-wars.md).
+**Claude proposes** to give people a home and a faction already in r5, because the living map (B-192) and the captains (B-143) need both. Chris has not decided that.
 
 - [ ] **B-195** **Relations between factions:** allies, rivals and enemies, for the powers near Sol first
 - [ ] **B-196** **Tension that you can see:** patrols, smugglers (with B-102), blocked trade, and jobs from both sides
-- [ ] **B-197** **Wars at the borders:** star systems change hands, stations get damaged, and what the player does can tip it. A border that moves probably needs a change in C++
+- [ ] **B-197** **Wars at the borders:** star systems change hands, stations get damaged, and what the player does can tip it. Scripts can play a war up to "occupied", and a border that moves needs a change in C++ (sec. 9 there)
 - [ ] **B-198** **Peace pays too:** talks, relief and trade can end a war, so the game is not only about fighting
 - [ ] **B-199** **Every NPC belongs somewhere:** a faction, a home and later a species, and remembers friends and enemies. It joins the captains (B-143) and the living map (B-192)
 - [ ] **B-200** **Ships know the borders:** traders avoid enemy space, and the police check strangers
@@ -617,6 +618,7 @@ station of your own (B-148, B-155). The details are Claude's proposal: [draft](2
 
 | When | What |
 | --- | --- |
+| 2026-12-29 | B-195 to B-201 have a design, as a draft. |
 | 2026-12-29 | New in r7: factions, wars, and people who belong somewhere, B-195 to B-201 (Chris). |
 | 2026-12-29 | New in r3.1: B-182, the AI buys and sells ships (Chris). |
 | 2026-12-29 | Hibernation is split (Chris): a simple chamber comes in r6 with the AI captains (B-131), and very long sleeps stay in r8 (new: B-194). |
