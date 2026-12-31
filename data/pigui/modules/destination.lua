@@ -45,13 +45,28 @@ function Destination.distance(body)
 	return ui.Format.Distance(math.max(Game.player:GetAltitudeRelTo(body), 0))
 end
 
+-- FORK: cs63 -- CustomCodeDoc/change-sets/cs63-closing-speed.md
+-- How fast the distance to a body shrinks, in m/s, seen from the body. Below zero when it grows
+function Destination.closingSpeed(body)
+	local player = Game.player
+	return -player:GetPositionRelTo(body):normalized():dot(player:GetVelocityRelTo(body))
+end
+
+-- The distance, and in flight how fast it shrinks: "410 m, 2 m/s". A word says when it grows
+local function distanceAndSpeed(body)
+	local text = Destination.distance(body)
+	if Game.player.flightState ~= 'FLYING' then return text end
+	local closing = Destination.closingSpeed(body)
+	return string.format('%s, %s%s', text, closing <= -1 and 'moving away at ' or '', ui.Format.Speed(math.abs(closing)))
+end
+
 -- What stands at a body: one line, its color. Nil when the ship does not go there and it is no target
 function Destination.describe(body)
 	local to, who = Destination.flight()
-	if body == to then return string.format('%s to %s, %s', who.name, body.label, Destination.distance(body)), who.color end
+	if body == to then return string.format('%s to %s, %s', who.name, body.label, distanceAndSpeed(body)), who.color end
 	if body ~= Game.player:GetNavTarget() then return end
 	local whose = ai_target == body and "AI copilot's target" or 'Your target'
-	return string.format('%s: %s, %s', whose, body.label, Destination.distance(body)), Destination.targetColor(body)
+	return string.format('%s: %s, %s', whose, body.label, distanceAndSpeed(body)), Destination.targetColor(body)
 end
 
 local function drawText(pos, text, color)

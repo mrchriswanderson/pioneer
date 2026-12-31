@@ -24,6 +24,7 @@ can undo a change without any error.
 | cs06 | The version on the screen | `COMMITTED` | [cs06-version-on-screen.md](cs06-version-on-screen.md) | B-074 |
 | cs07 | Missions with a story, and the agent that writes them | `LIVE-VERIFIED` | [cs07-story-missions.md](cs07-story-missions.md) | B-069 |
 | cs08 | Scanning ships, pilots with different skill, the chance of winning | `COMMITTED` | [cs08-scan-and-pilots.md](cs08-scan-and-pilots.md) | B-072, B-075, B-076 |
+| cs63 | How fast the ship gets closer to its destination | `AWAITING REVIEW` | [cs63-closing-speed.md](cs63-closing-speed.md) | B-295 |
 | cs57 | Where the ship is going, and who flies it | `AWAITING REVIEW` | [cs57-destination.md](cs57-destination.md) | B-256 |
 | cs53 | The autopilot brakes in time for a moon, and slows time down by itself | `LIVE-VERIFIED` | [cs53-autopilot-arrival.md](cs53-autopilot-arrival.md) | B-232 |
 | cs61 | Ore that you leave waits at the asteroid, and mining takes turns | `LIVE-VERIFIED` | [cs61-loose-ore.md](cs61-loose-ore.md) | B-280 |
@@ -152,6 +153,7 @@ What an upstream merge could break, per change set.
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | cs63. |
 | 2026-12-30 | cs62. |
 | 2026-12-30 | cs57. |
 | 2026-12-30 | cs53. |
