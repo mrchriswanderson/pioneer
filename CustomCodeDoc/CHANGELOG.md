@@ -56,6 +56,7 @@ metadata:
 - **Turning at 1x burns far less fuel** (B-251), also beside a turning orbital station.
 - **The messages about time** name the right body, do not repeat all the time (B-340, B-341), and say that time stays slow when the body is the goal.
 - **At 1x the autopilot no longer coasts while it turns** (B-298), so a heavy ship brakes in time beside its station. The crash of 2026-12-30 beside the port of Thebe is not repeated, so its cause is not proven.
+- **Out of a station:** a ship flies straight on until it is out (B-349). In the test copies of r3.2 it turned around inside a large station and flew into the wall. r3.1 does not have this fault.
 - **On the way into an orbit** time no longer goes back to 1,000x too early (B-296). The way down to a mining site keeps more braking in reserve.
 
 ## 2026-12-30 -- The ore that you leave waits for you, and mining takes turns
