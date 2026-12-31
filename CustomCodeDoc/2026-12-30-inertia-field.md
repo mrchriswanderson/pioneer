@@ -1,0 +1,231 @@
+---
+name: 2026-12-30-inertia-field
+description: The design of the inertia field, a device with relic matter that lets a ship turn as if its weight sat near its middle, and of power generators, their fuels and heat -- how a shield generator runs the field, what it does to shields and cargo weight, its limits, the acceleration couch beside it, and how the player could get it on the grandfather's trail. Read it before any work on turning technology, shield generators or that trail.
+metadata:
+  status: draft -- Chris wants both parts in the technology tree (2026-12-30). How the field works is a proposal, and nothing is built
+  owner: Chris
+  written: 2026-12-30
+---
+
+# The inertia field, and the power behind it
+
+**What this is.** A design for B-339 ([issue 317](https://github.com/mrchriswanderson/pioneer/issues/317)): a device that lets ships turn faster than their thrusters allow. **What this is not:** code. Everything is **(Proposed)** unless it names Chris. All times are calculated, not flown.
+
+> **Chris, 2026-12-30:** "What we need to invent is some technology that make space easier to turn in."
+> On the field (form Mac-1230-cb2d): "How do we power the deploy the 'inertia field' for a ship, it would be like the force fields, and maybe we can talk about how work together or maybe only some shield generator can do one at a time on cannot do 'inertia fields'. Also we would just calculate the ship as less weight, even with cargo?"
+> On power, the same day: "What we can talk about is different energy sources, as that make sense to find and find special elements. So power generator and heat created is key to talk about."
+> On finding it on the grandfather's trail: "Maybe. Let us talk about this as it is a major part of the game play."
+
+## 1. In short
+
+| Question | Answer |
+| --- | --- |
+| **What does it do?** | The ship turns as if all its weight sat closer to its middle, like a skater who pulls in the arms |
+| **Does the ship weigh less?** | For turning, yes, with its cargo and fuel. For everything else no (sec. 4) |
+| **What powers it?** | The charge of a shield generator (sec. 2). A power generator fills that charge, and its fuel is something to find (sec. 3) |
+| **What limits it?** | Heat. Too much of it, and the field and the shields stop (sec. 3.2) |
+| **Shield and field at once?** | One generator does one or the other. A ship with two generators can do both, each at half |
+| **Can every generator do it?** | No. It needs a relic core, and an ordinary generator has no place for one |
+| **What does it cost?** | Shields while it runs, heat that others see, and a little relic matter each time |
+| **Who gains?** | Heavy ships. Small ones are limited by their crew, and need the acceleration couch (sec. 6) |
+
+## 2. Power: the shield generator
+
+**Shields have a store today:** a charge that hits use up, and that fills again in 250 seconds (`Ship::StaticUpdate` in `src/Ship.cpp`). The field uses that charge. Where the power to fill it comes from is not in the game yet: every part shows "Power draw", but the value is always 0 (B-173). That is sec. 3.
+
+| | Ordinary generator | **Field generator** |
+| --- | --- | --- |
+| **Slot** | Shield, size 1 to 4 | The same slot, so it takes the place of a shield generator |
+| **Shield** | Yes | Yes, as strong as an ordinary one of its size |
+| **Inertia field** | Never | Yes, after a switch. One at a time |
+| **Needs** | -- | A **relic core**: a grain of relic matter, split in two. One half sits at the bow, one at the stern |
+
+**How it runs:**
+
+1. **You switch a generator to field.** It takes 3 seconds. Its part of the shield is gone during that time and afterwards. The other generators go on as shields.
+2. **The field works only while the ship turns,** and only then uses charge. A full charge lasts for 20 seconds of turning: one or two half turns of a heavy ship.
+3. **An empty generator is no field and no shield.** It fills again in 250 seconds, like today, or faster with a better power generator. The part that fills shields faster helps here too.
+4. **You switch back.** The shield starts with the charge that is left.
+
+**So the choice in a fight is real:** turn your guns to the enemy now, or keep the shield that you need if you miss.
+
+**Three of our 27 ships have no shield slot** (`kanara_civ`, `varada`, `xylophis`), so they cannot carry it. All three are small and turn in 6 seconds already.
+
+## 3. Power and heat
+
+### 3.1 The power generator and its fuel
+
+**Every ship gets one power generator.** With the one that it has at the start, nothing changes from today. Another one is a part that you buy, and its fuel is an element that you find.
+
+| Generator | Fuel, and where it is found | Fills a shield or a field in | Heat | Its price in play | Label |
+| --- | --- | --- | --- | --- | --- |
+| **Hydrogen fusion**, the standard | Hydrogen from the tank | 250 s, as today | Middle | None | PLAUSIBLE |
+| **Uranium or thorium**, old and cheap | Heavy metals in rocks. The mineral scanner shows them (B-225) | 400 s | Much | Runs for years on one load, also with an empty tank. Police and stations notice it when they scan you | REAL |
+| **Helium-3 fusion** | The dust of old moons without air | 125 s | Little | The fuel is far from the busy worlds, or expensive | PLAUSIBLE |
+| **Antimatter cell** | Not found: made in a few places, a little at a time | 50 s | Very much, all at once | A hit on it is the end of the ship. Not allowed on many worlds | PLAUSIBLE |
+
+- **Relic matter is not a fuel.** The power generator makes the field run, and the relic core makes it possible at all. So there are two things to look for: a common one that you use up all the time, and a rare one.
+- **Lithium** makes a battery: one more charge, kept for the right moment. It fills slowly and needs a utility slot.
+- **Uranium with thorium, helium-3 and lithium** are goods of their own in the [list of minerals](2026-12-29-sensor-parts.md) (sec. 12.11 there). They waited for a use, and this is one. Uranium with thorium is planned for r5, the others for when something needs them.
+- **An empty generator does not strand you.** The engines burn hydrogen as they do today. Without power the shield and the field just do not fill.
+
+### 3.2 Heat
+
+**Why heat is the right limit (REAL):** in space nothing carries heat away, so it has to be radiated, and that takes time and a large area. A NASA design for a reactor on the Moon
+makes 240 kW of heat [for 40 kW of electricity](https://ntrs.nasa.gov/api/citations/20220012395/downloads/TM-20220012395.pdf). Most of the rest has to go out through radiators.
+
+**One gauge for the ship,** from 0 to 100%:
+
+| What | Heat |
+| --- | --- |
+| One half turn of a heavy ship with the field | + 25% |
+| Filling a shield or a field from empty | + 10% with helium-3, + 20% with hydrogen, + 35% with uranium, + 60% with antimatter |
+| Radiators | - 100% in 3 minutes. Slower close to a star |
+| Blowing off hot water or hydrogen from the hold | - 40% at once for 1 t. So ice is worth something in a fight |
+
+| Above | Then |
+| --- | --- |
+| **50%** | Infrared sensors see you from twice as far |
+| **80%** | A warning, and the AI copilot says it |
+| **100%** | The field goes off and shields stop filling, until you are below 60%. Going on by force damages parts |
+
+- **It joins what is planned:** the heat store for sneaking (engines off, two minutes), infrared sensors, and the fusion torch (B-112), which is hot too.
+- **Guns** keep their own heat for now. Whether they share this gauge is decided when the fights are measured.
+
+### 3.3 Small first, or the whole ship
+
+A limit for every part would change every part and every ship, which is why Chris put it off (B-173). **Proposal: begin with shields and the field only.** Later the sensors, guns and the ship computer can draw power from the same generator, one after another, without a new design.
+
+## 4. Weight: only for turning
+
+**The true weight stays, and the field changes how hard it is to turn.** That counts everything on board: hull, parts, fuel and cargo. A skater with the arms pulled in turns faster and weighs the same.
+
+**Why not simply make the whole ship lighter?** It would break other things:
+
+| With a lighter ship | What happens |
+| --- | --- |
+| **Speed** | Speed up with the field on, switch it off, and you have the speed of a light ship for half the fuel. Every trip gets cheaper |
+| **Take-off** | A ship that is too full to leave a planet leaves it anyway |
+| **Mining and trade** | Cargo would weigh nothing when it matters, so real weights (B-217) lose their sense |
+| **Crashes** | A lighter ship hits less hard, or the numbers jump when the field goes off in the middle of it |
+
+**How strong it is** depends on the generator and on what the ship weighs right now:
+
+`turning weight = real weight / (1 + strength / real weight)`, but never less than a quarter.
+
+| Generator | Strength | |
+| --- | --- | --- |
+| Size 1 | 60 t | A ship of 60 t turns as if it had 30 t |
+| Size 2 | 350 t | |
+| Size 3 | 900 t | |
+| Size 4 | 1,500 t | |
+
+**So cargo counts by itself.** A full hold makes the field weaker, and two generators in field together make it stronger.
+
+## 5. What it gives
+
+Seconds for a turn by 180 degrees, the slower way, with the larger side nozzles of r4 (cs78):
+
+| Ship | Generators | Full, without | One in field | All in field | Empty hold, without | Empty hold, one in field |
+| --- | --- | --- | --- | --- | --- | --- |
+| `coronatrix` | 2 of size 1 | 5.9 | 5.8 | 5.8 | 5.8 | 5.8 |
+| `bowfin` | 2 of size 1 | 7.0 | 5.8 | 5.6 | 6.8 | 5.7 |
+| `wave` | 2 of size 2 | 8.3 | 5.8 | 5.8 | 8.0 | 5.8 |
+| `natrix` | 1 of size 3 | 8.6 | 6.5 | 6.5 | 7.6 | 6.5 |
+| `ac33` | 2 of size 4 | 13.0 | 9.1 | 7.7 | 11.2 | 7.6 |
+| `venturestar` | 2 of size 4 | 14.9 | 11.1 | 9.3 | 10.7 | 7.3 |
+| `bluenose` | 2 of size 2 | 15.0 | 12.1 | 10.5 | 11.3 | 8.3 |
+| `vatakara` | 4 of size 3 | 18.1 | 16.6 | 13.7 | 13.7 | 11.8 |
+| `dsminer` | 3 of size 3 | 30.0 | 27.7 | 24.4 | 19.0 | 16.0 |
+
+- **It is strong, not magic.** The heavy ships before r3 turned in 3 to 5 seconds. Nothing here comes near that.
+- **It saves fuel too.** To turn half the weight as fast takes half the push.
+- **Small ships gain little,** because their crew is the limit. That is what the couch is for.
+
+## 6. The acceleration couch
+
+| | |
+| --- | --- |
+| **What it does** | The crew stands 3 g for a short time, in place of 1 g. The field moves the ship and does nothing for the people in it |
+| **Where** | In the seat, so it takes no slot. It has to be bought for each seat of the crew |
+| **Who sells it** | Worlds with high technology. No relic matter |
+| **Its price in play** | After a minute at 3 g the crew needs five minutes of rest. Passengers do not have one: with passengers on board the limit stays at 1 g |
+| **What it gives** | `coronatrix` 5.9 to 4.4 s, `bowfin` 7.0 to 6.3 s. With one generator in field: 3.4 s and 4.2 s |
+
+The numbers count on up to 12 turns a minute and three times the turning acceleration of today. They need a check against what NASA says about short loads.
+
+## 7. The laws
+
+It follows the laws of relic matter ([concept](2026-12-26-sensors-and-ship-computer.md) sec. 5.3):
+
+| Law | Here |
+| --- | --- |
+| **It connects, it does not look** | The two halves tie the bow to the stern, so that both ends answer as one. The field connects the ship with itself |
+| **Two halves only** | One core for one ship. Taken apart, it is two dead grains, unless both go into the next ship |
+| **Every use spends it** | A core lasts for 30 full charges, 10 minutes of turning. Then you need another grain, and those are found, not made |
+| **Use makes heat** | The hull glows faintly while it runs, and heats the ship (sec. 3.2) |
+
+**It fits both [relic stories](2026-12-29-relic-stories.md):** ash that still remembers being one thing, or a thread that once tied worlds together, now wound up in a ship.
+
+**More limits:** no field in thick air, and none beside a station, because the bays do not allow it. It cannot be switched on when the ship already spins faster than its crew allows.
+
+## 8. How the player gets it: open
+
+Chris wants to talk about this first. Three ways:
+
+| | How it goes | Good | Bad |
+| --- | --- | --- | --- |
+| **A. His broken machine** (recommended) | Your grandfather left you an odd shield generator. It works as a shield, and has a part that nobody can explain. On his trail you find what is missing, piece by piece, and it wakes up | The device is with you from the first day, and grows with the story. It ties the ship, the relics and him together | Who never follows the trail never has it, and wonders about the part |
+| **B. One find on the trail** | One system of the trail has a working one | Simple, a clear reward | It is just a part that lies there |
+| **C. A trail of knowledge** | The trail gives only his notes. You bring them to a world that can build it | The player changes the galaxy | Long, and it needs research (B-137) first |
+
+**How A could go,** along the five systems of the [map design](2026-12-29-map-discovery.md) (sec. 5.2). Each step does something at once:
+
+| When | What happens | The field |
+| --- | --- | --- |
+| **Start of the game** | An old generator in your hold or in your ship, with a note in his hand: "Do not sell this one." | None. It is an ordinary shield |
+| **System 1,** grains in old ice | The part hums when a grain is near. Your AI notices it, the game says nothing | One turn, once, by surprise. Then the grain is spent |
+| **System 2,** the half with the straight edge | It fits. Somebody cut it for exactly this | Works at half strength |
+| **System 3,** the log of the lost colony ship | They used it to turn a ship of a kilometer. The log says how to switch it | You can switch between shield and field |
+| **System 4,** the jump point | The other half | Full strength |
+| **System 5,** the grandfather | He tells why he left it at home, and not in his own ship | You decide: keep it, sell it, or publish how it is made (B-137) |
+
+**What happens afterwards is the large part.** If you publish it, leading worlds build it after some time, and then pirates have it too. If you keep it, you stay the only one, and people start to ask. The core still needs relic matter, so it stays rare in any case.
+
+**For a player who does not follow the trail:** the couch, larger nozzles and lighter loads. Nobody needs the field to play well.
+
+## 9. The autopilot and the AI copilot
+
+- **The autopilot** reads the turning time from the card of abilities ([issue 310](https://github.com/mrchriswanderson/pioneer/issues/310)). It counts on the field only for as long as the charge lasts, and never switches a shield off by itself.
+- **The AI copilot** may suggest it: "Bluenose behind us, field on for the turn?" Whether it may switch without asking is the captain's choice.
+- **The enemy** sees the glow. A good pilot attacks in that moment, because a part of your shield is off.
+- **Drones have no crew,** so only the hull limits them. They would gain most from a field, and should not get one before the fights have been measured.
+
+## 10. What it takes to build
+
+| Part | Where | Size (a guess) |
+| --- | --- | --- |
+| The turning weight | One factor in `DynamicBody::GetAngularInertiaAxes`, which the turning, the autopilot's turning time and the limits all use | Small |
+| The switch, the charge, and the shield's part that is gone | `Ship::StaticUpdate`, and the shield value that the parts add up to | Medium. Today all generators share one store, so each one's part has to be kept apart |
+| Field generators and cores as parts | `data/modules/Equipment/Internal.lua` | Small |
+| The couch | The two limits in `src/ship/ShipTurning.cpp`, and rest for the crew | Small, the rest is medium |
+| A button, the glow, and the display of the charge | Screens and shaders | Medium |
+| Power generators, their fuels, and the heat gauge | Parts, goods, `Ship::StaticUpdate`, one display | Large. Shields and the field only, see sec. 3.3 |
+| The steps on the trail | Missions, after the trail itself | Large |
+
+**Order:** the couch first, because it stands alone. Then the field as a part that only tests can get, with fights measured before and after (`measure-fights.sh`). Then the story.
+
+**Release (Proposed):** the couch in r4. Power generators, heat, the field and the trail in r5, where the new goods and the relic stories are.
+
+## 11. Open, for Chris
+
+1. Should the field change only the turning, or the whole weight of the ship (sec. 4)?
+2. Shield or field from the same generator, one at a time (sec. 2)?
+3. Power and heat: only for shields and the field at first (sec. 3.3)?
+4. How does the player get it (sec. 8)?
+
+## History
+
+| When | What |
+| --- | --- |
+| 2026-12-30 | First version, with power generators, fuels and heat (Chris). |

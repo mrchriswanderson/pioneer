@@ -20,6 +20,13 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-30 -- The inertia field, power generators and heat, a draft
+
+**Work item:** B-339
+**Status:** `COMMITTED`, a document only
+
+- [The inertia field](2026-12-30-inertia-field.md): heavy ships turn faster, powered by the charge of a shield generator and limited by heat. The fuels are elements to find. All of it is a proposal, except that Chris wants the field and the couch.
+
 ## 2026-12-30 -- A flight recorder for the AI copilot
 
 **Work item:** B-329, [issue 289](https://github.com/mrchriswanderson/pioneer/issues/289)

@@ -150,7 +150,7 @@ flowchart LR
 | **Cold jets** | Ion drive | Steering without a trace of heat, for sneaking | New | PLAUSIBLE |
 | **Inertia field** | Open | A ship turns as if it were lighter, in short bursts | New (Chris). A place only, the design is **open** | FICTION |
 
-**The inertia field** has a place here and no design yet (form Mac-1230-cb2d, 2026-12-30). Chris wants to design it first: its power, how it works together with shield generators, and how cargo counts.
+**The inertia field** has a [draft design](2026-12-30-inertia-field.md) since 2026-12-30, not decided. Chris wants to talk about it before anything is built (form Mac-1230-cb2d): its power, how it works together with shield generators, and how cargo counts.
 Whether it can also be found on the [grandfather's trail](2026-12-29-map-discovery.md) (sec. 5.2 there) is open too.
 
 ### 4.2 Sensors

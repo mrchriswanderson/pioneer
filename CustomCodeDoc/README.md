@@ -60,6 +60,7 @@ the `CustomCode*` folders, `wiki/` and `business-brain/`. **What this is not:** 
 | Read the draft for life support: air, water and food for the people on board, one number, what can fail, the ways out. Partly decided | [2026-12-30-life-support.md](2026-12-30-life-support.md) |
 | Read the draft for the rules page of a new game: how hard life support and failing parts are, where the choices are kept, old saved games. Partly decided | [2026-12-30-game-rules.md](2026-12-30-game-rules.md) |
 | Read the draft for spare parts in the hold: the space they take, tech levels for fitting and repairing, and what the crew can do. Partly decided | [2026-12-30-spare-parts.md](2026-12-30-spare-parts.md) |
+| Read the draft of the inertia field that lets ships turn faster, the power generators and fuels behind it, and heat. Partly decided | [2026-12-30-inertia-field.md](2026-12-30-inertia-field.md) |
 | See what the 293 open issues of the original Pioneer mean for our game: problems we share, wishes worth taking, and the ten best. Nothing decided | [2026-12-30-pioneer-open-issues.md](2026-12-30-pioneer-open-issues.md) |
 | Switch on head tracking, or read what a later release could add | [head-tracking.md](head-tracking.md) |
 | Know how the game makes missions and stories today | [how-missions-work.md](how-missions-work.md) |
@@ -136,6 +137,7 @@ The backlog entry links to the issue, and the pull request with the fix closes i
 | When | What |
 | --- | --- |
 | 2026-12-30 | Each bug gets an issue on GitHub: sec. 3 (Chris). |
+| 2026-12-30 | The draft of the inertia field joins the index. |
 | 2026-12-30 | The draft for the crew joins the index. |
 | 2026-12-30 | The draft for a trading network and a trading computer joins the index. |
 | 2026-12-30 | The draft for the rules of a game joins the index. |

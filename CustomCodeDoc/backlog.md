@@ -37,7 +37,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-334**. B-327 to B-329 are left out, because work that is not merged yet may use them. B-293, B-294 and B-300 to B-303 are left out, because work that is not merged yet may use them. B-287 is taken by work that is not merged yet, and so are B-245, B-255, B-232, B-234, B-235, B-283, B-284 and B-295 to B-298.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-340**. B-334 to B-338 are taken by work that is not merged yet. B-327 to B-329 are left out, because work that is not merged yet may use them. B-293, B-294 and B-300 to B-303 are left out, because work that is not merged yet may use them. B-287 is taken by work that is not merged yet, and so are B-245, B-255, B-232, B-234, B-235, B-283, B-284 and B-295 to B-298.
   B-181, B-215 and B-222 to B-224 are taken by work that is not merged yet. B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -753,6 +753,7 @@ above: what you build could count for its track (B-140). A station of your own (
 
 **Power** (Chris, 2026-12-29). **No release yet.**
 
+- [ ] **B-339** **An inertia field and an acceleration couch,** so that ships turn faster (Chris, 2026-12-30: both). The field takes the charge of a shield generator, and needs relic matter. With it come power generators, fuels to find, and heat (Chris). How it works is a proposal: the couch in r4, the rest in r5: [issue 317](https://github.com/mrchriswanderson/pioneer/issues/317), [design](2026-12-30-inertia-field.md)
 - [ ] **B-173** **A power limit for the whole ship:** each part needs power, and not everything can run at once. Not in r4 (Chris, 2026-12-29: "let us put in back log"). It would change every part and ship of the
   game. Today the shop shows a power draw of 0 for all ([catalog](2026-12-29-sensor-parts.md) sec. 1)
 
@@ -895,6 +896,7 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | New: B-339, an inertia field and an acceleration couch, with power generators and heat (Chris). |
 | 2026-12-30 | B-172: technology and a "race" at a jump point on the grandfather's trail (Chris). B-209: the empty ship could stand there (a proposal). No release is changed. |
 | 2026-12-30 | B-172: the grandfather's story is a trail of clouds with his signature, through systems with something to find, and at the end he sits in a broken escape pod (Chris). No release is changed. |
 | 2026-12-30 | New, from the first flight of a real AI with the cleaning: B-283 and B-284, two bugs, for r3.2. |
