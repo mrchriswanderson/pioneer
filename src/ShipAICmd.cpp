@@ -922,14 +922,22 @@ bool FlyOutOfStation(Ship *ship)
 	if (ship->GetFlightState() != Ship::FLYING || !ship->JustLeftBay()) return false;
 	Body *body = Frame::GetFrame(ship->GetFrame())->GetBody();
 	if (!body || !body->IsType(ObjectType::SPACESTATION) || !static_cast<SpaceStation *>(body)->GetStationType()->IsOrbitalStation()) return false;
-	if (ship->GetPosition().Length() >= MaxFeatureRad(body)) return false;
+	// Some bays have a second way out behind them. A ship that a slow move or its pilot took out there must not fly straight on: that is back
+	// through the station (B-376). So this ends for good when the ship is out, behind its bay, or on its way back
+	const matrix3x3d toStation = body->GetOrient().Transpose();
+	const vector3d &way = ship->GetWayOut();
+	const double along = (toStation * (ship->GetPosition() - body->GetPosition()) - ship->GetWayOutFrom()).Dot(way);
+	const double speed = (toStation * ship->GetVelocity()).Dot(way);
+	if (!AutopilotArrival::OnTheWayOut(along, speed) || ship->GetPosition().Length() >= MaxFeatureRad(body)) {
+		ship->EndWayOut();
+		return false;
+	}
 
 	Propulsion *prop = ship->GetComponent<Propulsion>();
 	prop->EndAISequentialThrusters();
 	ship->SetWheelState(false);
 	// the way that the bay points, which turns with the station. Not where the ship drifts: a bay far from the middle moves sideways at 5 m/s and more
-	const vector3d &way = ship->GetWayOut();
-	const vector3d ahead = way.LengthSqr() > 0.5 ? body->GetOrient() * way : -ship->GetOrient().VectorZ();
+	const vector3d ahead = body->GetOrient() * way;
 	// only the main engine: the side nozzles would push the ship off its way
 	const double ang = prop->AIFaceDirection(ahead, 0.0, AutopilotArrival::AIM_SECONDS);
 	prop->SetLinThrusterState(vector3d(0.0, 0.0, ang < 0.05 ? -1.0 : 0.0));
