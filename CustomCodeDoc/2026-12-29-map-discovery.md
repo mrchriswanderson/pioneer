@@ -2,7 +2,7 @@
 name: map-discovery
 description: Draft design for a map that you discover (B-172) -- what is hidden and what is public, how planets are found, maps that people own, sell and fake, finds that help you travel, and what it costs in the engine and may break. Read it before you change what the galaxy map, the system map or the copilot shows about a star system.
 metadata:
-  status: draft -- decided by Chris (2026-12-29) are the seven answers in sec. 8, the finder's name on the map (sec. 4.2) and the wish for a living map with explorers and their logs (sec. 4.3 and 4.4), and (2026-12-30) the wish that the Hypercloud Analyzer is part of the story and of mapping (sec. 4.5); the rest is a proposal, and nothing is built or tested
+  status: draft -- decided by Chris (2026-12-29) are the seven answers in sec. 8, the finder's name on the map (sec. 4.2) and the wish for a living map with explorers and their logs (sec. 4.3 and 4.4), and (2026-12-30) the wish that the Hypercloud Analyzer is part of the story and of mapping (sec. 4.5), and that a stray cloud carries the name of the grandfather's ship (sec. 5.2); the rest is a proposal, and nothing is built or tested
   owner: Chris
   written: 2026-12-29
 ---
@@ -330,11 +330,11 @@ way to find places and to follow a story (B-244). The details are **(Proposed)**
 
 #### Which stories fit
 
-**Two days are short.** So a cloud tells of a ship that flies now, and never of one that passed years ago:
+**Two days are short.** So a ship's cloud tells of a ship that flies now, and never of one that passed years ago:
 
 | Story | The trail |
 | --- | --- |
-| **The grandfather** (sec. 5.1), asleep for decades | Not his own clouds. But somebody else is looking for him, or carries a part of his map, and you follow that ship |
+| **The grandfather** (sec. 5.1), asleep for decades | Not in ship's clouds. **But a stray cloud carries the name of his ship,** which cannot be (Chris, sec. 5.2). Somebody else may be looking for him too, and you follow that ship |
 | **A lost explorer** (sec. 4.4) | Clouds only when the journey is under way at your date. An old journey has its log |
 | **A living explorer or captain** (B-143, B-193) | You follow them to the end of the known part, or race them |
 | **A pirate who fled, a smuggler** | To the base that is on nobody's map (sec. 2) |
@@ -397,6 +397,52 @@ Chris wants maps and other items that you find. Each one opens a way, and none m
 
 **What it needs:** the list of what you know (sec. 6) with a second kind of entry, "somebody says so", and a text for each note. Small, a guess. **The mark:** a ship can only jump to a star that the
 game has. So there must be a real, dim star at that place, which the galaxy map leaves out until you find it. That is a change in C++. Or the mark sits at a star that everybody thinks is empty, which needs none.
+
+### 5.2 His ship's name in a stray cloud
+
+**From Chris** (2026-12-30): "some of the random [stray clouds] come for a story line. So we could use this for the grandfather's storyline. And when we look it has data about the name of your grandfather's ship, which should not be...."
+So it is wanted. The details are **(Proposed)**. [Stray clouds](2026-12-30-stray-clouds.md) (B-277) open at random and belong to nobody.
+
+**The moment:** you read a cloud like any other, and one line is wrong.
+
+> Stray cloud, open for another 11 days. Leads 140 light years away, to a red star.
+> **Passed through: 1 ship, 9 days ago.** *(the name of his ship)*
+
+**Why it cannot be:** he disappeared about 50 years ago, and this cloud opened only days ago.
+
+**How it is prepared,** so that the line hits:
+
+1. **You know the name from the first day.** It stands on the map that he left you (sec. 5.1), in his own hand, and nobody makes anything of it.
+2. **Every stray cloud has that line.** Nearly always it says "Passed through: nobody". So you have seen it before, and stop reading it.
+3. **The game says nothing.** No music, no mission, no mark. Your AI notices it, if you do not: "That name is on your grandfather's map." It gives the reading, and no explanation.
+
+**How it goes on:**
+
+- **Behind the cloud lies a trace,** and not he himself: a second part of the map, or a page of his log. It makes the area smaller, as in sec. 5.1.
+- **Then the trail is quiet for a while.** Some systems later the name stands in another cloud. Three clouds are enough for the first part of the story.
+- **You are always some days late.** Until he can be woken (r8, B-194), the trail ends with a trace of the ship, or with the ship itself, closed and silent.
+
+**How can it be?** This is the heart of the story, and **Chris has not chosen**:
+
+| | Explanation | Good | Bad |
+| --- | --- | --- | --- |
+| **A** | **He sleeps on board, and the ship flies on alone,** from one stray cloud to the next. The automatic pilot still follows his last order | Going through a cloud needs no fuel, so an old ship could do it for decades. It explains why nobody ever found him: he is never in one place. Whoever finds the ship finds him | The mark on his map is then not where he sleeps, but where he went in first |
+| **B** | **Somebody else flies his ship** | A person to chase, and to talk to | He sleeps somewhere else, so there are two searches |
+| **C** | **The clouds remember.** What went through one 50 years ago shows up in another | Strange, and it fits the [relics](2026-12-29-relic-stories.md) | A trail of echoes leads nowhere by itself, and the reading was no real ship |
+
+**Claude suggests A.** B can be what you believe at first: somebody stole his ship. C is what the scientists tell you.
+
+**What it needs:**
+
+| Part | |
+| --- | --- |
+| **A story cloud** | The place in the script that opens clouds for stories ([stray clouds](2026-12-30-stray-clouds.md) sec. 3.1). The story takes the place of an ordinary cloud, so it still looks like chance |
+| **The analyzer reads stray clouds** | Planned there, sec. 7 part 6. "Passed through" is one more line. The game's clouds hold no name for this, so our script keeps it. The scanner shows no ship's name today, for any cloud |
+| **You cannot miss it** | The first such cloud waits until an analyzer is on board, and stays open for at least 10 days. If you fly by, the name comes back in a later one. Somebody in port may tell you why an analyzer is worth its price |
+| **Not too early** | Only after some systems, when you have read a few ordinary clouds |
+| **You can always come back** | The ways out of the stray clouds (sec. 4.4 there) hold here too |
+
+**Release:** with the stray clouds and the map, so r5 as a proposal. Scripts only, beside what the clouds need anyway. Effort: one change set, a guess.
 
 ## 6. What it costs in the engine
 
@@ -463,6 +509,7 @@ Still open:
 | 13 | **Whose name stands beside a star from a log?** | The explorer's, and below it yours as the one who found the log |
 | 14 | **Who is the first explorer?** | Somebody who knew the grandfather, so the two trails meet |
 | 15 | **When does the Hypercloud Analyzer fill the map?** | r5, with one short trail (sec. 4.5). Better analyzers and false trails later |
+| 16 | **How can the name of his ship stand in a new cloud?** | He sleeps on board, and the ship flies on alone from cloud to cloud (sec. 5.2) |
 
 **A possible order:**
 
@@ -486,6 +533,7 @@ Still open:
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | New: sec. 5.2, the name of the grandfather's ship in a stray cloud (Chris's idea). How it can be is open. |
 | 2026-12-30 | New: sec. 4.5, the Hypercloud Analyzer as a part of the story and of mapping (wanted by Chris, the design is a proposal). |
 | 2026-12-29 | Sec. 4.4: logs and maps are on a PMU, in r5 (Chris). |
 | 2026-12-29 | New: sec. 4.3, the living map, and sec. 4.4, explorers and the logs of their ships (both wanted by Chris, the designs are proposals). |

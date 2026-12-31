@@ -3,6 +3,7 @@
 
 #include "Body.h"
 
+#include "Beam.h" // FORK: cs58
 #include "BodyComponent.h"
 #include "CargoBody.h"
 #include "Frame.h"
@@ -173,7 +174,12 @@ Body *Body::FromJson(const Json &jsonObj, Space *space)
 		body = new Missile(jsonObj, space);
 		break;
 	case ObjectType::PROJECTILE:
-		body = new Projectile(jsonObj, space);
+		// FORK: cs58 -- CustomCodeDoc/change-sets/cs58-beam-saves.md
+		// A beam is saved with the type of a shot. Only a shot has a life span
+		if (jsonObj["projectile"].is_object() && !jsonObj["projectile"].count("life_span"))
+			body = new Beam(jsonObj, space);
+		else
+			body = new Projectile(jsonObj, space);
 		break;
 	case ObjectType::CARGOBODY:
 		body = new CargoBody(jsonObj, space);

@@ -78,7 +78,7 @@ stub.pigui = setmetatable({ registerModule = function(_, m) ui.modules[m.id] = m
 	fonts = { pionillium = { details = { name = 'x', size = 14 } } }, theme = { colors = {} }, window = function(_, _, draw) draw() end, withFont = function(_, _, draw) draw() end,
 	button = function(label) return label == ui.pressed end, combo = function(_, at) return false, at end, inputText = function(_, text) return text, false end, collapsingHeader = function() return false end,
 }, { __index = anything })
-stub.Game = setmetatable({ player = P, time = 1000, paused = false, system = { name = 'Sol', path = {} } }, { __index = anything })
+stub.Game = setmetatable({ player = P, time = 1000, paused = false, system = { name = 'Sol', path = {} }, GetSlowedFor = function() end }, { __index = anything })
 stub.Space = { GetBodies = function() return {} end, GetBodiesNear = function() return {} end }
 
 -- The orders of an AI, as the MCP server sends them, and the answers

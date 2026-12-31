@@ -130,6 +130,7 @@ public:
 
 	static void Add(const Body *, SFX_TYPE);
 	static void AddExplosion(Body *);
+	static void AddDust(const Body *b, double radius); // FORK: cs52. A rock falls to dust: gray puffs that go on with it and spread
 	static void AddThrustSmoke(const Body *b, float speed, const vector3d &adjustpos);
 	static void AddExhaust(const Body *b, Uint16 exhaustJetIndex, bool exhaustSuppressStreakElongation, const vector3d &startPos, const vector3d &backboneVel, const vector3f &plumeOffset, const vector3f &plumeOffsetVel, float intensity, float dragScale, float opacityScale, const vector3f &windVel, double groundRadius, const Color &dustTint, float baseLifetime = SfxParams::EXHAUST_LIFETIME, float maxSpread = SfxParams::EXHAUST_MAX_SPREAD, float noiseStrength = 0.f);
 	static void TimeStepAll(const float timeStep, FrameId f);

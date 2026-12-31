@@ -388,6 +388,19 @@ void SfxManager::AddExplosion(Body *b)
 	sfxman->AddInstance(sfx);
 }
 
+// FORK: cs52 -- CustomCodeDoc/change-sets/cs52-real-rocks.md
+void SfxManager::AddDust(const Body *b, double radius)
+{
+	SfxManager *sfxman = AllocSfxInFrame(b->GetFrame());
+	if (!sfxman) return;
+	for (int i = 0; i < 8; i++) {
+		const vector3d away = MathUtil::RandomPointOnSphere(1.0);
+		// the speed of smoke is how many meters a puff grows in a second
+		Sfx puff(b->GetPosition() + radius * away, b->GetVelocity() + Pi::rng.Double(0.5, 3.0) * away, 2.0 + radius, TYPE_SMOKE);
+		sfxman->AddInstance(puff);
+	}
+}
+
 void SfxManager::AddThrustSmoke(const Body *b, const float speed, const vector3d &adjustpos)
 {
 	SfxManager *sfxman = AllocSfxInFrame(b->GetFrame());
