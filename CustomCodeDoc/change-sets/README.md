@@ -12,7 +12,7 @@ metadata:
 **What this is.** Every change we carry in one of upstream's files. Check each upstream merge against it, because a merge
 can undo a change without any error.
 
-**The next number is cs75.** cs13 was not used here. cs28, cs31, cs43, cs44, cs46, cs48 to cs50, cs53, cs55, cs57, cs59 to cs63 and cs65 to cs74 are on branches of their own. cs64 is a design only. Numbers are never used twice.
+**The next number is cs78.** cs13 was not used here. cs28, cs31, cs43, cs44, cs46, cs48 to cs50, cs55, cs60, cs65 to cs71, cs73 and cs75 to cs77 are on branches of their own or kept for one. cs64 is a design only. Numbers are never used twice.
 
 | # | Change set | Status | Document | Work item |
 | --- | --- | --- | --- | --- |
@@ -24,20 +24,20 @@ can undo a change without any error.
 | cs06 | The version on the screen | `COMMITTED` | [cs06-version-on-screen.md](cs06-version-on-screen.md) | B-074 |
 | cs07 | Missions with a story, and the agent that writes them | `LIVE-VERIFIED` | [cs07-story-missions.md](cs07-story-missions.md) | B-069 |
 | cs08 | Scanning ships, pilots with different skill, the chance of winning | `COMMITTED` | [cs08-scan-and-pilots.md](cs08-scan-and-pilots.md) | B-072, B-075, B-076 |
-| cs74 | A flight recorder for the AI copilot | `AWAITING REVIEW` | [cs74-flight-recorder.md](cs74-flight-recorder.md) | B-329 |
-| cs72 | A clear color for the target on the flight screen, and a line that says what was targeted | `AWAITING REVIEW` | [cs72-clear-target.md](cs72-clear-target.md) | B-319 |
-| cs63 | How fast the ship gets closer to its destination | `AWAITING REVIEW` | [cs63-closing-speed.md](cs63-closing-speed.md) | B-295 |
-| cs57 | Where the ship is going, and who flies it | `AWAITING REVIEW` | [cs57-destination.md](cs57-destination.md) | B-256 |
+| cs74 | A flight recorder for the AI copilot | `LIVE-VERIFIED` | [cs74-flight-recorder.md](cs74-flight-recorder.md) | B-329 |
+| cs72 | A clear color for the target on the flight screen, and a line that says what was targeted | `LIVE-VERIFIED` | [cs72-clear-target.md](cs72-clear-target.md) | B-319 |
+| cs63 | How fast the ship gets closer to its destination | `LIVE-VERIFIED` | [cs63-closing-speed.md](cs63-closing-speed.md) | B-295 |
+| cs57 | Where the ship is going, and who flies it | `LIVE-VERIFIED` | [cs57-destination.md](cs57-destination.md) | B-256 |
 | cs53 | The autopilot brakes in time for a moon, and slows time down by itself | `LIVE-VERIFIED` | [cs53-autopilot-arrival.md](cs53-autopilot-arrival.md) | B-232 |
 | cs61 | Ore that you leave waits at the asteroid, and mining takes turns | `LIVE-VERIFIED` | [cs61-loose-ore.md](cs61-loose-ore.md) | B-280 |
 | cs59 | Only the rocks that matter show their names on the flight screen | `LIVE-VERIFIED` | [cs59-rock-names.md](cs59-rock-names.md) | B-281 |
 | cs64 | Keep your parts when you trade in your ship | Design, nothing is built | [cs64-keep-parts.md](cs64-keep-parts.md) | B-309 |
 | cs52 | Rocks with real weight | `LIVE-VERIFIED` | [cs52-real-rocks.md](cs52-real-rocks.md) | B-217 |
 | cs51 | Mined pieces look like rocks | `LIVE-VERIFIED` | [cs51-mined-rocks.md](cs51-mined-rocks.md) | B-216 |
-| cs58 | A game that is saved while a beam laser fires can be opened again | `AWAITING REVIEW` | [cs58-beam-saves.md](cs58-beam-saves.md) | B-262 |
+| cs58 | A game that is saved while a beam laser fires can be opened again | `LIVE-VERIFIED` | [cs58-beam-saves.md](cs58-beam-saves.md) | B-262 |
 | cs56 | How fast time runs, who set the speed, and why | `LIVE-VERIFIED` | [cs56-time-speed.md](cs56-time-speed.md) | B-249 |
-| cs62 | From the system overview to the system map, with the body in the middle | `AWAITING REVIEW` | [cs62-show-in-system-map.md](cs62-show-in-system-map.md) | B-285 |
-| cs54 | A hyperspace cloud that is empty or gone does not stay selected on the system map | `AWAITING REVIEW` | [cs54-gone-cloud.md](cs54-gone-cloud.md) | B-243 |
+| cs62 | From the system overview to the system map, with the body in the middle | `LIVE-VERIFIED` | [cs62-show-in-system-map.md](cs62-show-in-system-map.md) | B-285 |
+| cs54 | A hyperspace cloud that is empty or gone does not stay selected on the system map | `LIVE-VERIFIED` | [cs54-gone-cloud.md](cs54-gone-cloud.md) | B-243 |
 | cs47 | Ships that are gone are taken off the lists of the scripts, and are not saved | `LIVE-VERIFIED` | [cs47-gone-ships.md](cs47-gone-ships.md) | B-203 |
 | cs45 | The AI trades the ship for another one | `LIVE-VERIFIED` | [cs45-trade-ships.md](cs45-trade-ships.md) | B-182 |
 | cs42 | A button on the bar at the top that opens the map with the ship in the middle | `LIVE-VERIFIED` | [cs42-find-my-ship-in-flight.md](cs42-find-my-ship-in-flight.md) | B-171 |

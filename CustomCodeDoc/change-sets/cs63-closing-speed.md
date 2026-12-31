@@ -13,7 +13,7 @@ metadata:
 | --- | --- |
 | **Change set** | cs63 |
 | **Work item** | B-295, [issue 246](https://github.com/mrchriswanderson/pioneer/issues/246). For r3.2 |
-| **Status** | `AWAITING REVIEW` |
+| **Status** | `LIVE-VERIFIED` in hidden games (2026-12-30). For r3.2 |
 | **Needs** | [cs57](cs57-destination.md) |
 | **Touches** | Only files of cs57: `data/pigui/modules/destination.lua` and `CustomCodeBuildScripts/tests/destination.sh` |
 

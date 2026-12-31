@@ -13,7 +13,7 @@ metadata:
 | --- | --- |
 | **Change set** | cs72 |
 | **Work item** | B-319, [issue 285](https://github.com/mrchriswanderson/pioneer/issues/285). For r3.2 |
-| **Status** | `AWAITING REVIEW` |
+| **Status** | `LIVE-VERIFIED` in hidden games (2026-12-30). For r3.2 |
 | **Needs** | [cs57](cs57-destination.md) and [cs63](cs63-closing-speed.md). The colors are those of cs56 |
 | **Touches** | Pioneer's own: `data/pigui/views/game.lua`, `data/pigui/themes/default.lua`, `data/pigui/modules/comms.lua` and `data/pigui/modules/flight-ui/indicators.lua` |
 

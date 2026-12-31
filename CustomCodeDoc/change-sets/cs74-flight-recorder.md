@@ -13,7 +13,7 @@ metadata:
 | --- | --- |
 | **Change set** | cs74 |
 | **Work item** | B-329, [issue 289](https://github.com/mrchriswanderson/pioneer/issues/289). For r3.2 |
-| **Status** | `AWAITING REVIEW`. Seen to work in a hidden game (2026-12-30) |
+| **Status** | `LIVE-VERIFIED` in hidden games (2026-12-30). For r3.2 |
 | **Touches** | `src/lua/LuaShip.cpp`, `data/meta/CoreObject/Ship.meta.lua` |
 | **Our own files** | New: `data/libs/ShipData.lua`, `CustomCodeBuildScripts/tests/flight-recorder.sh`. Changed: `AIBridge.lua`, `Sensors.lua`, `copilot/src/server.ts` |
 

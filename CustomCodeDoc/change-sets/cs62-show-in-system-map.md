@@ -13,7 +13,7 @@ metadata:
 | --- | --- |
 | **Change set** | cs62 |
 | **Work item** | B-285, [issue 220](https://github.com/mrchriswanderson/pioneer/issues/220). For r3.2 |
-| **Status** | `AWAITING REVIEW` |
+| **Status** | `LIVE-VERIFIED` in hidden games (2026-12-30). For r3.2 |
 | **Touches** | `data/pigui/modules/system-view-ui.lua`, `src/lua/LuaSystemView.cpp`, `data/lang/ui-core/en.json` |
 | **Files of ours** | `CustomCodeBuildScripts/tests/show-in-system-map.sh` |
 
