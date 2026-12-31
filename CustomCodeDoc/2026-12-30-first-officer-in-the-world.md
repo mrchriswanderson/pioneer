@@ -1,8 +1,8 @@
 ---
 name: 2026-12-30-first-officer-in-the-world
-description: The design rule that the AI copilot is a real first officer in a real world, the two settings for saving, loading and pausing, and the texts that break the role today. Read it before you add a tool for the AI, or write a text that the AI reads or says.
+description: The design rule that the AI copilot is a real first officer in a real world, the three settings for saving and loading, pausing and sleep, and the texts that break the role today. Read it before you add a tool for the AI, or write a text that the AI reads or says.
 metadata:
-  status: draft -- the rule, the two check boxes in r4, the pause box on at the start, that a box that is off really blocks, and that Sleep is the captain's are Chris's; the other details are a proposal, and nothing is built
+  status: draft -- the rule, the three check boxes in r4 and their section in the settings, how each box starts, that a box that is off really blocks, and that Sleep is the captain's are Chris's; the other details are a proposal, and nothing is built
   owner: Chris
   written: 2026-12-30
 ---
@@ -31,7 +31,7 @@ It goes with rules that we have: the AI knows no more than the screen, and nothi
 - **Real trouble is told plainly:** a lost connection, an error, or a question about the computer or the AI app.
 - **It knows that this is a game.** One sentence in its instructions says so and stays. An AI that takes a fight for real could refuse it, or worry about it.
 
-## 2. System commands, behind two settings
+## 2. System commands, behind three settings
 
 A system command changes the game and not the world: nobody on board can save or load.
 
@@ -48,26 +48,29 @@ A system command changes the game and not the world: nobody on board can save or
 
 **The game itself** saves about every five minutes while an AI is on board, and once before the AI's first flight.
 
-### 2.2 The settings: two check boxes
+### 2.2 The settings: three check boxes
 
 > **Chris, 2026-12-31:** "Do we have a check box for game setting to allow the AI to run commands like save and load game files, and for that matter, pause a game? Can we put the pause game an another check box in the settings."
+>
+> **And later that day:** "Make the sleep another check box for game option under the AI Copilot control section in the settings."
 
 **Today there is no such check box.** The AI pauses with `pioneer_time`, as soon as **Let the AI fly** is on.
 
-**Decided (Chris, 2026-12-31, form cloud-1231-fb3f).** Everything else in sec. 2 is **(Proposed)**.
+**Decided (Chris, 2026-12-31, form cloud-1231-fb3f and messages).** Everything else in sec. 2 is **(Proposed)**.
 
-- Pausing gets a check box of its own, beside the one for saving and loading. **Both come in r4.**
-- **Pausing starts on,** for now.
+- Three check boxes: saving and loading, pausing, and sleep. **They come in r4,** in a section **AI Copilot control** of the settings.
+- **Pausing starts on,** for now. **Saving and loading, and sleep, start off** ("This looks good").
 - **A box that is off really blocks:** "we want to make sure it can't do that if we check or turn off the checkboxes" (sec. 2.4).
 - **Later, pausing is only for testing** and similar work, with no release yet: "We want to have the AI feel like it cannot control pause for thinking and other things as part of the game style."
 
 | Check box | On | Off | At the start |
 | --- | --- | --- | --- |
-| **The AI may save and load** | It saves at once and goes on. Before it loads, the game asks you each time | Asked to save, it tells the captain where the button is | Off (Proposed) |
+| **The AI may save and load** | It saves at once and goes on. Before it loads, the game asks you each time | Asked to save, it tells the captain where the button is | **Off (Chris)** |
 | **The AI may pause the game** | It pauses at once | `paused` is refused. The AI can still go down to 1x | **On (Chris)** |
+| **The AI may go to sleep by itself** | Its `sleep: true` saves and pauses, also when the other two boxes are off | It works only after you have pressed **Sleep** (sec. 2.4) | **Off (Chris)** |
 
-- **Each box works alone.** Saving does not pause, and pausing does not save.
-- **Where:** Options, Game options, under "AI and the game", and the same two boxes on the rules page of a new game (B-310, [draft](2026-12-30-game-rules.md)).
+- **Each box works alone.** Saving does not pause, and pausing does not save. Sleep does both, so its help text says so: "Includes saving and pausing the game. Your own Sleep button always works."
+- **Where:** Options, Game options, section "AI Copilot control", and the same three boxes on the rules page of a new game (B-310, [draft](2026-12-30-game-rules.md)).
 - **Kept in** `config.ini`, not in the saved game. Only the player can change them. Full autonomy does not change them: that is about ship and money.
 - **Before pausing becomes a thing for tests,** the ship needs another way to be safe while the AI thinks, or while it waits for the captain. An order to stop and stay in one place is one (B-253).
 
@@ -85,11 +88,12 @@ A system command changes the game and not the world: nobody on board can save or
 | --- | --- | --- |
 | **Save** and go on (B-252) | Save and load | A name of its own, such as `_ai_1` to `_ai_3`. It never writes over a save of the player |
 | **Load** | Save and load | Asks each time. Saves the present game first. Lists names and dates only |
+| **Sleep** without your button | Sleep | Saves and pauses, as one step. Not in hyperspace or in a practice game, as today |
 | **Pause** | Pause | Still needs **Let the AI fly**, as today |
 | **End a pause** | Pause | Only a pause that the AI made. Today it can also end one that the captain made |
-| **New game, back to the menu, quit, change a setting** | None | Not planned now. Neither box names them, so neither allows them |
+| **New game, back to the menu, quit, change a setting** | None | Not planned now. No box names them, so none allows them |
 
-**Never, with any box:** delete a saved game, or change the AI's own limits. These are **Let the AI fly**, the spending limit, **AI asks about**, the lock for the screen and these two boxes.
+**Never, with any box:** delete a saved game, or change the AI's own limits. These are **Let the AI fly**, the spending limit, **AI asks about**, the lock for the screen and these three boxes.
 
 ### 2.4 A box that is off really blocks (Proposed)
 
@@ -104,17 +108,17 @@ A system command changes the game and not the world: nobody on board can save or
 | `paused` asked while the ship leaves a station | Is remembered, and set again later | The box is asked again at that moment |
 | `pioneer_memory` with `sleep: true` | **Saves and pauses, even without Let the AI fly** | See below |
 
-**Going to rest: Sleep belongs to the captain (Chris, 2026-12-31):** "Sleep is a Captain action so that is OK. We are talking about /mcp actions." So the boxes are about what the AI does through its tools, and the button **Sleep** always works.
+**Going to rest: Sleep belongs to the captain (Chris, 2026-12-31):** "Sleep is a Captain action so that is OK. We are talking about /mcp actions." So the boxes are about what the AI does through its tools, and the button **Sleep** always works. The AI's own call, `sleep: true`, gets the third box.
 
-The first officer writes its notes and goes off duty. What is left to close is the AI's own call, `sleep: true` (Proposed):
+The first officer writes its notes and goes off duty. The details (Proposed):
 
 | Who starts it | What happens |
 | --- | --- |
 | **You press Sleep** | As today, whatever the boxes say. The AI writes its notes and answers with `sleep: true`, and the game saves and pauses. Without an answer the game does it by itself after a minute |
-| **The AI alone, with both boxes on** | As today |
-| **The AI alone, with one box or both off** | Its notes are written, but nothing is saved or paused. The answer tells it to ask you to press **Sleep** |
+| **The AI alone, with the sleep box on** | As today. The other two boxes do not matter |
+| **The AI alone, with the sleep box off** | Its notes are written, but nothing is saved or paused. The answer tells it to ask you to press **Sleep** |
 
-The notes are not lost in the last case: they go into the next save. **For the wiki in r4:** the page "Playing with your AI" says that you can also just say that you want to stop. Then you have to press Sleep too, unless both boxes are on.
+The notes are not lost in the last case: they go into the next save. **For the wiki in r4:** the page "Playing with your AI" says that you can also just say that you want to stop. Then you have to press Sleep too, unless the sleep box is on.
 
 **What the boxes do not reach:**
 
@@ -123,7 +127,7 @@ The notes are not lost in the last case: they go into the next save. **For the w
 
 **Tested in r4,** in a hidden game: each command and each way in the table, with each box on and off, by calling the game directly and not through the copilot.
 
-### 2.5 What stays when both boxes are off
+### 2.5 What stays when all boxes are off
 
 - **Fast time.** Without it no trip works. In the role it is "the hours pass", and later the hibernation chamber gives it a place in the world (B-131).
 - **Choosing a copy of the game,** before the role begins. It is only needed when several are open.
@@ -174,17 +178,18 @@ Counted at `322ad7bcd`, by searching for the words:
 | Step | What | Size |
 | --- | --- | --- |
 | **1** | The texts of sec. 3, and the check | Small, but many places. The AI has to be tried afterwards, because its instructions change |
-| **2** | The two check boxes, with save (B-252), pause, and no way around them (sec. 2.4) | Small to medium |
+| **2** | The three check boxes, with save (B-252), pause, sleep, and no way around them (sec. 2.4) | Small to medium |
 | **3** | Load, with its question | Medium. The connection has to survive a change of game. Not looked at yet |
 
-**Done when** an AI flies a trip and goes to rest without a word that nobody on board would say, and when each box allows exactly what its line says, alone and together with the other.
+**Done when** an AI flies a trip and goes to rest without a word that nobody on board would say, and when each box allows exactly what its line says, alone and together with the others.
 
-**Release:** r4 for the two check boxes (Chris), steps 2 and 3. Step 1 in r4 too (Proposed). No code before r3.2 is published.
+**Release:** r4 for the three check boxes (Chris), steps 2 and 3. Step 1 in r4 too (Proposed). No code before r3.2 is published.
 
 ## History
 
 | When | What |
 | --- | --- |
+| 2026-12-31 | A third check box, for sleep, and the section "AI Copilot control" in the settings. Saving and loading, and sleep, start off (Chris). It replaces the rule that the AI alone needs both boxes for sleep. |
 | 2026-12-31 | Sleep is the captain's action, and the boxes are about what the AI does through its tools (Chris). `sleep: true` from the AI alone needs both boxes (Proposed). It replaces a question with Yes and No. |
 | 2026-12-31 | Chris: both boxes in r4, pausing starts on, and later it is only for tests. A box that is off really blocks: new sec. 2.4 with the ways around it, and going to rest (Proposed). |
 | 2026-12-31 | Pausing gets a check box of its own (Chris). (Proposed) Two boxes replace the setting with three steps, "Ask first" stays only for loading, and new game, menu and quit are not planned. |
