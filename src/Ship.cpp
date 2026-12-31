@@ -258,6 +258,7 @@ Ship::Ship(const Json &jsonObj, Space *space) :
 		m_forceWheelUpdate = true;
 		m_launchLockTimeout = shipObj["launch_lock_timeout"];
 		m_leftBayAt = shipObj.value("left_bay_at", -1e30); // FORK: cs53, older saves don't have it
+		if (shipObj.count("way_out")) m_wayOut = shipObj["way_out"]; // FORK: cs53
 		m_testLanded = shipObj["test_landed"];
 		m_flightState = shipObj["flight_state"];
 
@@ -404,6 +405,7 @@ void Ship::SaveToJson(Json &jsonObj, Space *space)
 	shipObj["wheel_state"] = m_wheelState;
 	shipObj["launch_lock_timeout"] = m_launchLockTimeout;
 	if (JustLeftBay()) shipObj["left_bay_at"] = m_leftBayAt; // FORK: cs53
+	if (JustLeftBay()) shipObj["way_out"] = m_wayOut; // FORK: cs53
 	shipObj["test_landed"] = m_testLanded;
 	shipObj["flight_state"] = int(m_flightState);
 	shipObj["alert_state"] = int(m_alertState);
@@ -972,7 +974,10 @@ void Ship::SetFlightState(Ship::FlightState newState)
 		AbortHyperjump();
 
 	if (newState == FLYING) {
-		if (m_flightState == UNDOCKING) m_leftBayAt = Pi::game->GetTime(); // FORK: cs53
+		if (m_flightState == UNDOCKING) { // FORK: cs53 -- a player who launches by hand is never UNDOCKING, and is still on the pad (B-370)
+			m_leftBayAt = Pi::game->GetTime(); // FORK: cs53
+			if (m_dockedWith) m_wayOut = -(m_dockedWith->GetOrient().Transpose() * GetOrient().VectorZ());
+		}
 		m_testLanded = false;
 		if (m_flightState == DOCKING || m_flightState == DOCKED)
 			onUndock.emit();
