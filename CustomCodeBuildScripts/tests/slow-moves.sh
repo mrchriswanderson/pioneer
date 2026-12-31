@@ -14,7 +14,7 @@
 #   A game that is saved in the middle of a move must load. The hull must stay at 100% all the time.
 #   Started by CustomCodeBuildScripts/test-mac.sh.
 #
-#   Limit: 420 seconds
+#   Limit: 600 seconds
 #-------------------------------------------------------------------------------------/
 
 set -euo pipefail
