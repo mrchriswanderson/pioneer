@@ -13,7 +13,7 @@ metadata:
 | --- | --- |
 | **Change set** | cs80 |
 | **Work item** | B-356, [issue 348](https://github.com/mrchriswanderson/pioneer/issues/348), and the bug B-358, [issue 352](https://github.com/mrchriswanderson/pioneer/issues/352). For r3.2 |
-| **Status** | `COMMITTED`. The test in a running game is still to come |
+| **Status** | `LIVE-VERIFIED` in a hidden game (2026-12-31) |
 | **Touches** | `src/Input.h`, `src/ship/ShipViewController.cpp`, `src/ship/ShipViewController.h`, `src/SectorMap.cpp`, `src/SectorMap.h`, `src/SystemView.cpp`, `src/SystemView.h`, `data/lang/input-core/en.json` |
 | **Files of ours** | `CustomCodeBuildScripts/tests/arrow-keys.sh` |
 
@@ -40,7 +40,7 @@ Other languages show the English names.
 
 ## 3. Tests
 
-`CustomCodeBuildScripts/tests/arrow-keys.sh` presses the keys in a hidden game and measures the picture: each arrow key against the number pad, the flat overview, the zoom with left Shift, right Shift and left Ctrl, and `+` and `-` of the number pad on the system map. Nothing may turn in the cockpit and while typing. The keys go in through SDL, so it does not show what macOS keeps for itself. That the directions are those of the mouse was read in the code.
+**Passed** on 2026-12-31. `CustomCodeBuildScripts/tests/arrow-keys.sh` presses the keys in a hidden game and measures the picture: each arrow key against the number pad, the flat overview, the zoom with left Shift, right Shift and left Ctrl, and `+` and `-` of the number pad on the system map. Nothing may turn in the cockpit and while typing. The keys go in through SDL, so it does not show what macOS keeps for itself. That the directions are those of the mouse was read in the code.
 
 ## History
 
