@@ -2,7 +2,7 @@
 name: 2026-12-30-first-officer-in-the-world
 description: The design rule that the AI copilot is a real first officer in a real world, the two settings for saving, loading and pausing, and the texts that break the role today. Read it before you add a tool for the AI, or write a text that the AI reads or says.
 metadata:
-  status: draft -- the rule, the two check boxes in r4, the pause box on at the start, and that a box that is off really blocks are Chris's; the other details are a proposal, and nothing is built
+  status: draft -- the rule, the two check boxes in r4, the pause box on at the start, that a box that is off really blocks, and that Sleep is the captain's are Chris's; the other details are a proposal, and nothing is built
   owner: Chris
   written: 2026-12-30
 ---
@@ -104,15 +104,17 @@ A system command changes the game and not the world: nobody on board can save or
 | `paused` asked while the ship leaves a station | Is remembered, and set again later | The box is asked again at that moment |
 | `pioneer_memory` with `sleep: true` | **Saves and pauses, even without Let the AI fly** | See below |
 
-**Going to rest** is part of the role: the first officer writes its notes and goes off duty. But it saves and pauses, so it must not be a back door:
+**Going to rest: Sleep belongs to the captain (Chris, 2026-12-31):** "Sleep is a Captain action so that is OK. We are talking about /mcp actions." So the boxes are about what the AI does through its tools, and the button **Sleep** always works.
 
-| Who wants it | What happens |
+The first officer writes its notes and goes off duty. What is left to close is the AI's own call, `sleep: true` (Proposed):
+
+| Who starts it | What happens |
 | --- | --- |
-| **You press Sleep** | As today, whatever the boxes say. It is your command, not the AI's |
-| **The AI, with both boxes on** | As today |
-| **The AI, with one box or both off** | It writes its notes. Then the game asks you: "Your first officer wants to go to rest. Save and pause?" Only your Yes does it |
+| **You press Sleep** | As today, whatever the boxes say. The AI writes its notes and answers with `sleep: true`, and the game saves and pauses. Without an answer the game does it by itself after a minute |
+| **The AI alone, with both boxes on** | As today |
+| **The AI alone, with one box or both off** | Its notes are written, but nothing is saved or paused. The answer tells it to ask you to press **Sleep** |
 
-With the boxes as they start, the AI's wish to rest therefore always needs one Yes. Without it the notes are not lost: they go into the next save.
+The notes are not lost in the last case: they go into the next save. **For the wiki in r4:** the page "Playing with your AI" says that you can also just say that you want to stop. Then you have to press Sleep too, unless both boxes are on.
 
 **What the boxes do not reach:**
 
@@ -183,6 +185,7 @@ Counted at `322ad7bcd`, by searching for the words:
 
 | When | What |
 | --- | --- |
+| 2026-12-31 | Sleep is the captain's action, and the boxes are about what the AI does through its tools (Chris). `sleep: true` from the AI alone needs both boxes (Proposed). It replaces a question with Yes and No. |
 | 2026-12-31 | Chris: both boxes in r4, pausing starts on, and later it is only for tests. A box that is off really blocks: new sec. 2.4 with the ways around it, and going to rest (Proposed). |
 | 2026-12-31 | Pausing gets a check box of its own (Chris). (Proposed) Two boxes replace the setting with three steps, "Ask first" stays only for loading, and new game, menu and quit are not planned. |
 | 2026-12-30 | First version, after Chris asked for an AI in a real world, and for a setting for system commands. |
