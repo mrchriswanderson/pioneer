@@ -27,6 +27,13 @@ metadata:
 
 - [cs76](change-sets/cs76-ship-view.md): a view of every ship with its engines, landing gear, paint, numbers and the parts that fit each slot. Sec. 5 there has the plan for parts that are visible on the hull.
 
+## 2026-12-30 -- Drones as small ships without a crew, a draft
+
+**Work item:** B-157, B-219
+**Status:** `COMMITTED`, documents only
+
+- [The ship computer design](2026-12-29-ship-computer-and-sensors.md) sec. 12: what a drone shares with missiles and with ships, what is missing, the bay, and three kinds. All of it is a proposal.
+
 ## 2026-12-30 -- Unique ids, and programs outside the game, two drafts
 
 **Work item:** B-330, [issue 293](https://github.com/mrchriswanderson/pioneer/issues/293), and B-331, [issue 292](https://github.com/mrchriswanderson/pioneer/issues/292)
