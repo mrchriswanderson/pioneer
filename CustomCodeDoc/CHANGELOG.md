@@ -20,6 +20,20 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-31 -- A proximity sensor for r4 (documents only)
+
+**Work item:** B-350, [issue 331](https://github.com/mrchriswanderson/pioneer/issues/331)
+**Status:** `COMMITTED`, a design. The part is decided for r4 (Chris), its numbers are a proposal. Nothing is built
+
+- The [catalog of sensor parts](2026-12-29-sensor-parts.md) sec. 2.6 has a sensor for the distance between the hull and a wall. The ship computer design sec. 5.10 says how programs read it, and how they fly to points.
+
+## 2026-12-31 -- Ship programs get slow moves in r4 (documents only)
+
+**Work item:** B-347, [issue 327](https://github.com/mrchriswanderson/pioneer/issues/327)
+**Status:** `COMMITTED`, a design. Nothing is built
+
+- Programs of the ship computer may push, turn and hold the ship still, slowly (Chris). The [design](2026-12-29-ship-computer-and-sensors.md) sec. 5.10 has the orders, the rules and an example.
+
 ## 2026-12-30 -- A flight recorder for the AI copilot
 
 **Work item:** B-329, [issue 289](https://github.com/mrchriswanderson/pioneer/issues/289)
