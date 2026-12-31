@@ -178,6 +178,67 @@ TEST_CASE("Selectable text")
 	}
 }
 
+TEST_CASE("Selecting in a list that scrolls does not move it, also when a message arrives")
+{
+	Screen s;
+	for (int i = 0; i < 40; i++) s.parts.push_back({ "AI: message " + std::to_string(i), WHITE });
+	float scroll = -1, setScroll = -1;
+	bool selecting = false;
+	auto frame = [&]() {
+		ImGui::NewFrame();
+		ImGui::SetNextWindowPos(ImVec2(0, 0));
+		ImGui::SetNextWindowSize(ImVec2(300, 300));
+		ImGui::Begin("test", nullptr, ImGuiWindowFlags_NoDecoration);
+		s.start = ImGui::GetCursorScreenPos();
+		s.line = ImGui::GetFontSize();
+		ImGui::BeginChild("chat", ImVec2(0, 10 * s.line));
+		if (setScroll >= 0) ImGui::SetScrollY(setScroll);
+		setScroll = -1;
+		selecting = PiGui::Draw::SelectableText("##text", s.parts);
+		scroll = ImGui::GetScrollY();
+		ImGui::EndChild();
+		ImGui::End();
+		ImGui::Render();
+		for (ImTextureData *t : ImGui::GetPlatformIO().Textures)
+			if (t->Status != ImTextureStatus_Destroyed) { t->SetTexID(ImTextureID(1)); t->SetStatus(ImTextureStatus_OK); }
+	};
+	ImGuiIO &io = ImGui::GetIO();
+	frame();
+	frame();
+	setScroll = 20 * s.line; // message 20 is at the top
+	frame();
+	frame();
+	REQUIRE(scroll == 20 * s.line);
+	io.AddMousePosEvent(s.start.x, s.start.y + 3);
+	frame();
+	io.AddMouseButtonEvent(0, true);
+	frame();
+	io.AddMousePosEvent(s.start.x + 250, s.start.y + s.line + 3);
+	frame();
+	s.parts.push_back({ "AI: new, while the button is down", WHITE });
+	frame();
+	io.AddMouseButtonEvent(0, false);
+	frame();
+	s.parts.push_back({ "AI: new, after it", WHITE });
+	frame();
+	frame();
+	CHECK(selecting);
+	CHECK(scroll == 20 * s.line);
+	const ImGuiKey mod = io.ConfigMacOSXBehaviors ? ImGuiMod_Super : ImGuiMod_Ctrl;
+	io.AddKeyEvent(mod, true);
+	io.AddKeyEvent(ImGuiKey_C, true);
+	frame();
+	frame();
+	CHECK(s_clipboard == "AI: message 20\nAI: message 21");
+	io.AddKeyEvent(ImGuiKey_C, false);
+	io.AddKeyEvent(mod, false);
+	frame();
+	// The wheel still scrolls the list, over the text
+	io.AddMouseWheelEvent(0, 1);
+	for (int i = 0; i < 5; i++) frame();
+	CHECK(scroll < 20 * s.line);
+}
+
 TEST_CASE("An input field takes 4,000 pasted letters, and lines become one line")
 {
 	Screen s;

@@ -33,7 +33,7 @@ upgrade may change it.
 
 ## 3. Tests
 
-- `src/test/TestSelectableText.cpp`, part of `unit`: selects and copies with a mouse and keys that exist only inside Dear ImGui, at four widths. The clipboard is a stand-in.
+- `src/test/TestSelectableText.cpp`, part of `unit`: selects and copies with a mouse and keys that exist only inside Dear ImGui, at four widths. In a list that scrolls, new messages and the selection leave the scroll position alone. The clipboard is a stand-in.
 - `copilot-copy`, in a hidden game: the colors, an order of 4,000 letters that reaches the AI whole, and "Copy all". **Not run yet.**
 
 **Not tested:** the real clipboard, and a real mouse and keyboard.
