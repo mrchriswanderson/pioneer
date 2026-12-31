@@ -3,7 +3,7 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/tests/ai-rocks.sh
-# Version: 1.1.0
+# Version: 1.2.0
 # Changed: 2026-12-30 07:10:00 AM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
@@ -91,6 +91,14 @@ Event.Register('onAICompleted', function(ship)
 	for _, c in ipairs(Space.GetBodiesNear(ship, 2e4, 'CargoBody')) do say('%s', Rocks.onRadar(c)) end
 	ready = true
 end)
+-- For the last part: no rock is there when the mining starts, but ore of another visit is remembered
+local Mining, Sites = require 'modules.AIBridge.Mining', require 'modules.AIBridge.Sites'
+local start = Mining.start
+Mining.start = function(p)
+	for _, c in ipairs(Space.GetBodies('CargoBody')) do if c:exists() and c:IsRock() then Space.TakeRock(c) end end
+	Sites.add(p.target, 'metal_ore', 12)
+	return start(p)
+end
 LUA
 
 cd "$ROOT"
@@ -167,6 +175,13 @@ sleep 3
 ask fly '{"action":"stop"}';                                                      has 'the ship brakes'
 sleep 12
 ask status '{}';                                                                  has '"speed_m_s":[01](\.[0-9])?[,}]'
+# The mining collects the ore of another visit first. The ship waits for the rocks without the autopilot, and the program goes on (cs61)
+ask nearby '{}'
+moon=$(grep -o '{[^{}]*"name":"Adrastea"[^{}]*}' <<< "$ANSWER" | grep -o 'body:[0-9]*' | head -n 1)
+[ -n "$moon" ] || fail "no Adrastea near the ship"
+ask fly "{\"action\":\"mine\",\"target\":\"$moon\",\"keep\":\"precious metals\",\"tons\":3,\"clean\":false}"; has '"started"'
+until_done reached
+has '"shots":0'; has '"metal ore":[0-9]|"Metal ore":[0-9]'
 
 kill -TERM "$game"
 status=0
@@ -180,4 +195,5 @@ echo "The AI sees the rocks, and breaks and catches the ones it chooses."
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # 2026-12-30 - 1.0.0: First version, for cs52.
 # 2026-12-30 - 1.1.0: The parts of a broken rock have its tons, and a stop brakes (B-250).
+# 2026-12-30 - 1.2.0: The mining collects the ore of another visit first (cs61).
 #-------------------------------------------------------------------------------------/

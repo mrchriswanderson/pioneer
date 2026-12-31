@@ -37,6 +37,7 @@ class Sensors;
 class ShipController;
 class Space;
 class GunManager;
+namespace SlowMove { struct Place; } // FORK: cs79
 
 struct CollisionContact;
 struct HeatGradientParameters_t;
@@ -98,6 +99,8 @@ public:
 
 	virtual void OnDocked(SpaceStation *, int port);
 	virtual void OnUndocked(SpaceStation *, int port);
+	bool JustLeftBay() const; // FORK: cs53 -- the ship may still be inside the station
+	const vector3d &GetWayOut() const { return m_wayOut; } // FORK: cs53, in the axes of the station. Zero when it is not known
 	virtual void OnLanded(Body *);
 	virtual void OnTakeoff(Body *);
 
@@ -211,6 +214,10 @@ public:
 	void AIDock(SpaceStation *target);		// Note: defined in Ship-AI.cpp
 	void AIFlyTo(Body *target);				// Note: defined in Ship-AI.cpp
 	void AIOrbit(Body *target, double alt); // Note: defined in Ship-AI.cpp
+	void AIMove(int kind, const SlowMove::Place &place, const vector3d &goal, double amount, bool careless); // FORK: cs79 -- CustomCodeDoc/change-sets/cs79-slow-moves.md
+	bool AIIsSlowMove() const; // FORK: cs79
+	virtual bool MovesAlongWith(const Body *station) const; // FORK: cs79 -- it flies relative to a station that turns
+	bool AIIsPushing() const; // FORK: cs79 -- a slow move to another place
 	void AIHoldPosition();					// Note: defined in Ship-AI.cpp
 
 	void AIBodyDeleted(const Body *const body){}; // Note: defined in Ship-AI.cpp // todo: signals
@@ -345,6 +352,8 @@ private:
 	bool m_testLanded;
 	bool m_forceWheelUpdate;
 	float m_launchLockTimeout;
+	double m_leftBayAt = -INFINITY; // FORK: cs53, game time at which the ship came out of its bay
+	vector3d m_wayOut = vector3d(0.0); // FORK: cs53, where its nose pointed then
 	float m_wheelState;
 	int m_wheelTransition;
 

@@ -124,7 +124,7 @@ If you do not know the numbers, look at the speed: it must fall steadily, and th
 
 1. **Go to 1x.** It costs nothing, and gives you time.
 2. **Do not just switch the autopilot off.** The ship keeps its speed, and flies on towards the ground.
-3. **Order a high orbit around the same planet or moon.** The ship then aims beside it, not at it.
+3. **Order a high orbit around the same planet or moon.** It then has a goal beside the planet, not on it. Close to the ground it may only brake at first, and not climb.
 4. **If there is no time even for that**, take the controls, turn the bow to the side and push. Missing the planet is enough. You do not have to stop.
 5. **Then start again** from the orbit, with the same order. From there the ship begins slowly.
 6. **At a station:** order the autopilot to fly to another place, and come back later.
@@ -135,9 +135,8 @@ A ship that flies past its goal is not lost. The autopilot brakes, turns and com
 
 | What | In the test version of 2026-12-30 | Planned for r3.2 |
 | --- | --- | --- |
-| Real time (1x) starts | 30 seconds before the arrival | **2 minutes** before |
 | The AI cannot ignore the goal | In the last 5 minutes | The same |
 | Mining: braking power that the flight to the asteroid plans with | All of it | 80 % |
 | Mining: the landing part takes over | Below about 4.5 km, slower than 350 m/s | Later |
 
-*The method was read in the code of the test version on 2026-12-30. These flights were seen in the game, with the ship undamaged: Amalthea to Thebe, Io to Thebe, Mercury to Earth at up to 10,000x, and down to 2 km above Amalthea with a ship of 131 t. The example is calculated. Nobody has tried the steps for an approach that is too fast yet: they follow from how the autopilot works.*
+*The method was read in the code of the test version on 2026-12-30. These flights were seen in the game, with the ship undamaged: Amalthea to Thebe, Io to Thebe, Mercury to Earth at up to 10,000x, and down to 2 km above Amalthea with a ship of 131 t. The example is calculated. The high orbit in place of a fast approach was flown once, in a test version of r3.2: ordered at 8.3 km above Amalthea and 743 m/s, the ship was down to 179 m/s at 2.6 km, undamaged. In that time it only braked, and did not climb. The other steps for a fast approach follow from how the autopilot works, and nobody has tried them yet.*

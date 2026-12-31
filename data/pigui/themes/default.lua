@@ -164,6 +164,10 @@ theme.colors = {
 	navTargetDark			= styleColors.warning_300,
 	combatTarget			= styleColors.danger_300,
 	combatTargetDark		= styleColors.danger_500,
+	-- FORK: cs72 -- CustomCodeDoc/change-sets/cs72-clear-target.md
+	-- Who flies, sets the time or chose the target. The player has styleColors.primary_100
+	pilotAI					= Color "40CFFF",
+	pilotAutopilot			= Color "F0E442",
 
 	radarBackground			= styleColors.panel_900:opacity(0.60),
 	radarFrame				= styleColors.primary_500,

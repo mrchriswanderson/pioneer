@@ -2,14 +2,16 @@
 name: 2026-12-30-ai-pictures-and-screen
 description: Draft design for an AI copilot that can take a picture of the game and look at it, and that can open a map or select a thing on the screen (B-246). What the picture holds, how it reaches the AI, what it costs, fairness, the Log Book, tests, privacy and the switches. Read it before you add a tool that sees or changes the player's screen.
 metadata:
-  status: draft -- decided by Chris (2026-12-30) are the wish and the three answers in sec. 11; the rest is a proposal; nothing is built or tested
+  status: draft -- decided by Chris (2026-12-30) are the wish, the three answers in sec. 11 and the three steps of the lock with its start on Ask first (sec. 8.1); the rest is a proposal; looking is built (cs81), showing and remembering are not
   owner: Chris
   written: 2026-12-30
 ---
 
 # The AI sees the screen, and can show you things on it
 
-**What this is.** A proposal for B-246 in the [backlog](backlog.md), [issue 162](https://github.com/mrchriswanderson/pioneer/issues/162). **What this is not:** code, or a promise. Nothing was run. The code was read at `9e3a81af5`.
+**What this is.** A proposal for B-246 in the [backlog](backlog.md), [issue 162](https://github.com/mrchriswanderson/pioneer/issues/162). **What this is not:** code, or a promise. **Built since then:** the first part, looking, in [cs81](change-sets/cs81-ai-pictures.md), which counts where the two differ. The code was read at `9e3a81af5`.
+
+**Moved up (Chris, 2026-12-31):** "Let us move the screenshot option up, so we can make it easier to debug." And: "Also make this a setting in the game for AI to take screenshots."
 
 **What Chris said** (2026-12-30): "it would be good to help out by being able to take screenshots and/or control what's on the screen as part of their MCP capabilities." And: "This would also help with the back story and also maybe other testing things we want to do."
 
@@ -21,7 +23,7 @@ metadata:
 | **Does the AI click with a mouse?** | No. It has a short list of named actions, such as "open the system map" (sec. 4) |
 | **Does it learn more than its sensors know?** | No decision may come from a picture alone (sec. 5) |
 | **What does a picture cost?** | About 1,560 tokens at the usual size (sec. 3.2) |
-| **Can I switch it off?** | Yes, with two switches: one for seeing, one for changing the screen (sec. 8) |
+| **Can I switch it off?** | Yes. A switch for seeing, and a lock for changing the screen (sec. 8) |
 | **What comes first?** | A picture on request, in r4. The rest later (decided, sec. 10) |
 
 ## 1. What exists today
@@ -64,8 +66,8 @@ KSP AI Bridge, our model, has a tool for pictures too: [its features](ksp-ai-bri
 A new tool, `pioneer_screenshot`, with one optional setting, `size`: small, normal or full.
 
 1. The copilot asks the game over the local connection that it has today.
-2. The game takes the next finished picture, makes it smaller, and answers with it as text in base64. Nothing is written to the disk.
-3. The copilot gives it to the AI app as [image content](https://modelcontextprotocol.io/specification/2026-07-28/server/tools), which is a part of the MCP standard: `type: image`, the data, and `image/jpeg` or `image/png`.
+2. The game takes the next finished picture, makes it smaller, and answers with the name of a file. **Changed on 2026-12-31:** the first plan wrote nothing to the disk. A file can be sent to somebody who looks for a fault. The newest 40 stay.
+3. The copilot reads the file and gives it to the AI app as [image content](https://modelcontextprotocol.io/specification/2026-07-28/server/tools), which is a part of the MCP standard: `type: image`, the data, and `image/jpeg` or `image/png`.
 4. With it comes a short text: which screen it is, the time in the game, and that ships are known only by their handles from `pioneer_radar`.
 
 **In the code:** a small piece of C++ for the picture, one command in `AIBridge.lua`, one tool in `server.ts`. The game's limit of 256 KB is for questions to it, not for its answers.
@@ -122,7 +124,7 @@ A second tool, `pioneer_show`, with a fixed list. The scripts of the game can do
 | --- | --- |
 | You used the mouse or a key in the last 5 seconds | Refused: "the player is using the screen". The AI tells you in the chat where to look, or tries later |
 | You fly by hand | The flight screen stays. Leaving it could cost the ship |
-| A fight, or a pirate's demand | The flight screen stays |
+| A fight, a pirate's demand, a landing or a docking | The flight screen stays |
 | A question waits for Yes or No, or the settings are open | Refused |
 | Otherwise | It happens, and the chat says "The AI opened the system map", with a button **Back** |
 
@@ -162,24 +164,42 @@ The rule of the project: what the sensors do not know, the AI does not act on. A
 | **Your chat with the AI, your name and the ship's name in the game** | Are in it when they are on the screen. The AI knows the chat already |
 | **Names of files and saved games** | Kept out by refusing those screens |
 | **Where it goes** | To the AI app on your computer, and from there to the company that runs the model, as every answer of the copilot does today |
-| **Copies on your computer** | The game keeps none, except for the Log Book. **The AI app may:** Claude Code saves the original in its session folder |
+| **Copies on your computer** | The game keeps the newest 40 of the AI's pictures in its folder `screenshots`. **The AI app may:** Claude Code saves the original in its session folder |
 | **Giving a Log Book away** | The export stays text only, unless you choose the pictures too |
 
 `copilot/README.md` has to say this in the same change that brings the tool.
 
 ## 8. The switches (Proposed)
 
-Both are settings of the player in the window of the copilot, in `config.ini` and not in the saved game. Only the player can change them.
+The first is a setting of the game, the second one of the window of the copilot. Both are in `config.ini` and not in the saved game. Only the player can change them.
 
 | Switch | Choices | At the start |
 | --- | --- | --- |
-| **AI sees the screen** | On, Off | **On. Decided (Chris, 2026-12-30):** "Always" |
-| **AI changes the screen** | Off, Ask me, Always | **Ask me** |
+| **The AI may take pictures** | A check box in the settings, in the section "AI Copilot control" (Chris, 2026-12-31). [Design of that section](2026-12-30-first-officer-in-the-world.md) sec. 2.2 | **On** (Proposed). It replaces "Always" of 2026-12-30 |
+| **AI changes the screen** | Locked, Ask first, Free (sec. 8.1) | **Ask first. Decided (Chris, 2026-12-30)** |
 
 - **Full autonomy does not change them.** It is about the ship and the money, and this is about your screen.
 - **Because seeing is on from the start,** the chat line "The AI took a picture" and the words about privacy (sec. 7) belong to the first version.
 - **They do not need Let the AI fly,** because they do not move the ship.
-- With **Off**, the tool answers that the player has switched it off, and the AI does not ask again.
+- With **Off** or **Locked**, the tool answers that the player has switched it off, and the AI does not ask again.
+
+### 8.1 The lock for the screen
+
+Chris, 2026-12-30: "Can we add a mcp option to have the AI Copilot change the monitors / screen automatically? I think we might want a lock out option for control the screen."
+
+**Decided (Chris, 2026-12-30, "Love the design"): the three steps, and the start on Ask first** (form cloud-1230-7c41). The place of the button and the rules below the table are **(Proposed)**.
+
+| Step | What the AI may do |
+| --- | --- |
+| **Locked** | It cannot touch your screen. It tells you in the chat where to look |
+| **Ask first** (at the start) | It says "Shall I show you Thebe on the map?", and you press Yes. The question also has No, and Free from now on (Proposed) |
+| **Free** | It switches by itself |
+
+- **A button with a lock beside the brain button** (B-245, not merged yet) shows the step on every screen. One click locks at once, also in the middle of something. The next click goes back to the step that you had. The window of the copilot has all three to choose from.
+- **Free has limits too.** The rules of sec. 4.2 always hold: it waits while you use the mouse or the keys, never switches in a fight or a landing, and offers **Back**.
+- **Only you can change the lock.** The AI cannot, and full autonomy does not. The AI reads the step in `pioneer_status`, so it does not try in vain.
+- **The lock is not about pictures.** Those have the switch above.
+- **More than one window** is a wish of its own: B-247, [draft](2026-12-30-more-than-one-window.md). The lock counts there too.
 
 ## 9. Testing our own game (Proposed)
 
@@ -198,7 +218,7 @@ Today a test in a hidden window can tell that a panel ran without an error, but 
 | Step | What | Release |
 | --- | --- | --- |
 | **1. Look** | `pioneer_screenshot`, its switch, the rule for the system map, the words about privacy, and the pictures for our tests | **r4** |
-| **2. Show** | `pioneer_show` with its switch and the button **Back** | After r4, not chosen |
+| **2. Show** | `pioneer_show` with the lock (sec. 8.1) and the button **Back** | After r4, not chosen |
 | **3. Remember** | Pictures in the Log Book and in stories | After r4, not chosen. It fits the stories, but r5 is full |
 
 **Step 1 is done when:**
@@ -223,5 +243,7 @@ On 2026-12-30, form Mac-1230-fa69. The recommendation for question 1 was A.
 
 | When | What |
 | --- | --- |
+| 2026-12-31 | Looking is built (cs81) and moved up. Its switch is a check box in the settings (Chris). |
+| 2026-12-30 | New: a lock for the screen with three steps, sec. 8.1, after Chris asked for one. Chris decided the steps and the start on Ask first, the rest is a proposal. |
 | 2026-12-30 | Chris decided the three questions of sec. 11. |
 | 2026-12-30 | Written (Chris: "let's write this up"). |

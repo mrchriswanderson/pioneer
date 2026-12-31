@@ -1,6 +1,6 @@
 ---
 name: 2026-12-29-sensor-parts
-description: The catalog for r4 and r5 -- the sensors that a ship can buy, the upgrade modules that go into them, a mineral scanner for mining, the raw readings of each sensor and how the ship guesses from them what a thing is, a ping scanner, four levels of cloaking, their ranges, errors, prices and tech levels, what a new ship starts with, and how each of them shows on the radar screen. Read it before any work on B-041, B-042, B-168, B-169, B-170, B-173, B-174, B-176, B-225, B-226 to B-230, B-237 to B-241, or on what the radar screen shows.
+description: The catalog for r4 and r5 -- the sensors that a ship can buy, the upgrade modules that go into them, a mineral scanner for mining, the raw readings of each sensor and how the ship guesses from them what a thing is, a ping scanner, four levels of cloaking, their ranges, errors, prices and tech levels, what a new ship starts with, and how each of them shows on the radar screen. Read it before any work on B-041, B-042, B-168, B-169, B-170, B-173, B-174, B-176, B-225, B-226 to B-230, B-237 to B-241, B-355, or on what the radar screen shows.
 metadata:
   status: draft -- the main choices are made (Chris, 2026-12-29); the parts and numbers are a proposal, nothing is built
   owner: Chris
@@ -17,6 +17,7 @@ metadata:
 | Question | Answer |
 | --- | --- |
 | **What can I buy?** | Five radars, two silent sensors, three mineral scanners, and five modules that upgrade a sensor. Two ping scanners come in r5 (sec. 2, 3 and 11) |
+| **How far is the wall?** | In r3.2 every ship measures it in six directions. From r4 on a proximity sensor does, a part to buy and install (sec. 2.6, Chris) |
 | **What does a ping do?** | One loud shout. The answer is blurred marks: something is there, and you find out what. It follows nothing (sec. 2.3) |
 | **How do I know what a loose rock is made of?** | With a mineral scanner, or by eye when it is close. The radar shows only that metal is a bit brighter (sec. 11) |
 | **Does the radar show how large a thing is?** | From r4 on, yes, as an estimate from its echo. Metal looks larger, a coated ship smaller (sec. 5.4) |
@@ -102,6 +103,40 @@ Later, as in the concept: lidar, telescope, jammer, and the sensors for worlds.
 
 **It comes in r4** (Chris, 2026-12-30). It tells what a loose rock is made of. The three scanners and how mining changes are in sec. 11.
 
+### 2.6 The proximity sensor: how far the hull is from a wall (B-350)
+
+Chris, 2026-12-31: "So the AI Agent can control, and also knows when near or hitting something." And: "A wall like this is part of the physics of space in the game, so the program knows when it hits that, so can a sensor know how far a point of the ship is from the other object edge?" **Yes.** A first version comes with r3.2.
+**Decided for r4 (Chris, 2026-12-31):** the proximity sensor is a "real part that you buy and install". Its numbers, and what a ship can do without it, are **(Proposed)**.
+
+| Part | Slot | Reaches | Looks in | Looks every | Error | Says | Price | Tech level |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **Proximity sensor** | Utility, 1 | 200 m | 26 directions: sides, edges and corners | 0.1 s | 0.05 m | The free distance, how fast the gap closes, and what is there: a station, a ship, a rock | 1,200 | 5 |
+
+- **In r3.2 every ship measures without the part.** That version is simpler: six directions, and a stop before a wall.
+- **From r4 on you need the sensor (Proposed),** as with the mineral scanner. Without it there are no measured distances, and the ship does not stop by itself before a wall. Push, turn, hold still and flying to a point still work, but blind.
+- **The alternative (Claude):** the six directions and the stop stay on every ship, and the part only adds to them.
+- **Two models are possible:** a simple one with the six directions of r3.2, and this one as the better one.
+- **Why 200 m:** from 20 m/s, the limit planned for r3.2, the weakest ship with a pilot, the Pumpkinseed of the police, needs 64 m to stop. All others need less. (Calculated: its weakest direction gives 3.1 m/s2 with a full hold and a full tank.)
+- **It measures from the hull, not from the middle of the ship.** Several lines leave each side, because one line from the middle misses what a wide wing would touch. A thin pole between two lines can still be missed.
+- **It is quiet.** The waves are weak: by rule 3 of sec. 1 others hear them from about 2 km.
+- **The two Kanaras and the Varada have no utility slot.** So they could not carry the sensor, and would fly blind near walls from r4 on. **Open:** a way for these three, such as a place in the sensor slot or the computer.
+- **REAL:** cars park with short radar waves, which tell apart things [4 cm](https://www.ti.com/lit/pdf/spry331) from each other, by the maker's own numbers. Parking sensors that use sound would hear nothing in space. For docking, NASA flew a [flash lidar](https://ntrs.nasa.gov/api/citations/20110014651/downloads/20110014651.pdf) on the Shuttle.
+
+**What the game has** (read in the code, not tried):
+
+| Needed | Today |
+| --- | --- |
+| **Where a line meets a wall** | Yes: `CollisionSpace::TraceRay` finds the first thing on a line, and can leave out our own ship. Lasers, bullets and the camera use it |
+| **The ground of a planet** | **Not exactly.** That search knows a planet only as a smooth ball, without its mountains. Near the ground the height above it (`GetTerrainHeight`) has to be used too |
+| **That we touched something** | Yes, `Ship::OnCollision`. No script reads the distance before it |
+| **Things that cannot be seen** | The search uses the shape for collisions, not the picture. So it also finds an invisible wall (B-275), which helps |
+
+**On the screen:** six small numbers around the ship when something is nearer than 50 m, yellow, and red when the ship cannot stop in time. The player, the AI and the programs read the same numbers.
+
+**Not known yet:** what 26 directions with several lines each cost in speed, when it looks 10 times a second near a large station. Whether the walls and doors of every station are found from inside. The work on r3.2 answers the second one.
+
+**Done when** a ship flies out of a station along points, by program, and stops by itself in front of a wall that was put in its way.
+
 ## 3. The upgrade modules (Proposed)
 
 **A sensor has one or two sockets, and a module goes into a socket.** The game can do this already: a missile rack brings slots for its missiles, and the parts of the ship computer use the same way (the design, sec. 4.1). So an upgrade takes no
@@ -150,6 +185,7 @@ Chris decided on 2026-12-29 that traders and police say where they are, and pira
 - **Traders, police and station traffic leave it on.** So the screen looks alive, as today.
 - **Pirates switch it off.** So does anybody who hides. Finding those is what sensors and arrays are for, and "no transponder" is a warning by itself.
 - **Yours can be switched off too**, by you, your AI or a program. Near a station that is against the law, and the first time brings only a warning.
+- **Lights are a switch of their own:** see [navigation lights](2026-12-31-navigation-lights.md) (B-357).
 - **It can lie**, later: false names (B-105) fit here.
 
 ## 5. The radar screen
@@ -260,7 +296,7 @@ The lengths are read from the collision models of the ships. With an error of 50
 
 ### 5.5 Details of a ship on the system map (B-237)
 
-**The direction for the system map** (Chris, 2026-12-30): "I love the system Map and think it would be a go to place to do things." So what you find there, you should also be able to act on there. This holds for sec. 5.5 to 5.8.
+**The direction for the system map** (Chris, 2026-12-30): "I love the system Map and think it would be a go to place to do things." So what you find there, you should also be able to act on there. This holds for sec. 5.5 to 5.9.
 
 Chris, 2026-12-30: "Can we have the ability to click on the info panel and get more details, like distance speed, mass extra... What meta data does the scanner get?"
 
@@ -327,12 +363,12 @@ Hull     [##########]           100%
 
 ### 5.6 Rocks and other things on the system map (B-239)
 
-Chris, 2026-12-30: "Can we have an option to show Space Objects (Rocks, other things) like ships with two option like "Object Display Mode" and options: "None", "All Objects", "Large Objects", "Large Objects with Orbits"? As I think only Large Objects would have an Orbit?"
+Chris, 2026-12-30: "Can we have an option to show Space Objects (Rocks, other things) like ships with two option like "Object Display Mode" and options: "None", "All Objects", "Large Objects", "Large Objects with Orbits"? As I think only Large Objects would have an Orbit?" And later that day: "This would show the rocks and rubbish and other objects. It would be on and off like the ships?" The picture is in [issue 209](https://github.com/mrchriswanderson/pioneer/issues/209).
 
 **What the map does today** (read in the code):
 
 - **No loose piece ever reaches the map.** `SystemView::RefreshShips` in `src/SystemView.cpp` takes only ships from the list of bodies. Planets, stations and hyperspace clouds have ways of their own.
-- **The ship display mode** is a list with "Ships Only" and "Ships with Orbits" in the settings of the map, and a button that switches ships on and off. The choice is kept in the game's settings. A second list of this kind can use the same Lua code.
+- **The ship display mode** is a list with "Ships Only" and "Ships with Orbits" in the settings of the map, and a button. The button only switches ships on and off: clicking it again does not change the mode. The one for hyperspace clouds works the same way. The choice is kept in the game's settings. A second list of this kind can use the same Lua code.
 - **It shows every ship of the system,** however far away, whether a sensor could see it or not. From r4 on it has to follow sec. 5.1.
 
 **Do small things have orbits too?** Yes: everything that flies without engines does, however small. Their lines would only fill the map. So Chris's four options are right as they are:
@@ -346,6 +382,9 @@ Chris, 2026-12-30: "Can we have an option to show Space Objects (Rocks, other th
 
 **The rest is (Proposed):**
 
+- **The button** stands between the ones for ships and for clouds, and switches the objects on and off, like those two (Chris). Off is None. The other three options are in the list of the settings.
+- **Colors as on the radar:** each kind of rock has its own (cs52), and rubbish is dim gray (cs51).
+- **Many rocks on one spot get a number of their own,** such as "Amalthea, 12 objects". Today's number, such as "(2)", counts all that lies there, also the moon itself. A click opens a list, nearest first.
 - **Large means: 6 t and more, or 10 m and more.** 10 m alone would show nothing: the largest rock of r3.2 has 28 t, and that is only about 3 m of stone. 6 t is where the big rocks of r3.2 begin, those that a small hold cannot take in one piece. Later, wrecks and comets count too.
 - **A line is not always a circle.** A rock that a shot throws up falls back, or leaves for good if it is faster than the asteroid can hold: 12 m/s for a stone of 10 km radius. The line shows which of the two it is, and that is useful for mining.
 - **Only what we know is shown.** Things in reach of our own sensors, or of an array, are solid. Older sightings fade, as in sec. 5.2. Loose rocks are gone after 24 hours anyway, or after a jump.
@@ -355,8 +394,9 @@ Chris, 2026-12-30: "Can we have an option to show Space Objects (Rocks, other th
 **What many objects cost.** Not measured. For each thing the map calculates an orbit and a place in every picture, and a line has 100 points. Things that lie close together become one icon, and for that each one is compared with all icons so far.
 A few dozen rocks are no problem (a guess). For hundreds, the list needs a limit, such as the 200 nearest. It costs something only while the map is open.
 
-**Could a small version come in r3.2?** Yes: the four options need only a small change in `src/SystemView.cpp` and a second list in `data/pigui/modules/system-view-ui.lua`, and rocks have their tons and sizes there (cs52). It would show things up to 100 km away, as the
-radar does. **But it gives little yet:** the only loose things are the rocks that you have just shot off and dropped boxes, and they lie so close to the ship that they become one icon until you zoom in far. So r3.2 should not wait for it. It gets its worth with things to find: rocks that nobody shot loose, lost boxes and wrecks (B-174, r5).
+**When:** with r4, after r3.2. It does not wait for the things of B-174 (r5), because the rocks and the rubbish of r3.2 are there to show. They lie close to the ship, so the number and the list above matter from the first day.
+
+**How big it is:** medium. The engine has to pass on the objects, with a limit (`src/SystemView.cpp`), and the map needs a list, a button and an icon (`data/pigui/modules/system-view-ui.lua`). The number and the list for a spot are the larger part.
 
 **Done when:** each option shows the right things, a line meets the place where the rock really is a minute later, a rock out of reach is not on the map, and 200 rocks do not make the map jerk.
 
@@ -413,6 +453,68 @@ Chris, 2026-12-30: "On system Overview, it would be nice to see your ship." It i
 - **The AI has the same already:** `pioneer_status` tells it the place and the target.
 
 **Done when:** the icon is beside the right body when landed, docked and in orbit, it moves along the line during a flight from one planet to another, and it hides no moon.
+
+### 5.9 Only the hostile ships (B-279)
+
+Chris, 2026-12-30: "Maybe we have ship filter for Hostile ships": [issue 210](https://github.com/mrchriswanderson/pioneer/issues/210).
+
+**Today** (read in the code): the map shows all ships or none, all in one color. Only the target and our own ship are marked. A ship close to a planet or station disappears into its icon.
+
+**The change (Proposed, r4):**
+
+- **A second list** below the ship display mode: All Ships, Hostile Only, Friends Only. The button for ships still switches them on and off.
+- **Our own ship, the target and the selected ship** are always shown.
+- **Hostile ships stand out in every mode,** by color and by shape. In a group they mark the whole group, also under the icon of a planet.
+
+**Who is hostile?** Only what the player can know, never what the game knows:
+
+| Hostile | Not hostile |
+| --- | --- |
+| It hit us, or fired a missile at us | A ship without a transponder: that is unknown |
+| It demanded our cargo | A pirate who has done nothing yet |
+| The player marked it | A ship that attacks somebody else |
+
+**A trap in our own code:** `Standing.lua` calls a pirate hostile as soon as it starts to attack, before the first shot. The player cannot see that, so the map must not use that list as it is. The programs of the ship computer have the right rule already: hit us, or named by the player.
+**One list for all:** the map, the programs and the AI ask the same place. A friend is a ship that the player marked, or one that tells us alone where it is.
+
+**How big it is:** small, once the map follows the tracks of sec. 5.1 (B-168). It is one list, one color and one shape.
+
+**Done when:** a pirate shows as hostile after its first hit and not before, also in a group under a moon, and "Hostile Only" hides a trader but not our target.
+
+### 5.10 How large a station is, and the spheres (B-355)
+
+Chris, 2026-12-31, with the ship inside Clarke's Station: "when I zoom in on the Solar System Map the ship seems to be outside of the station but maybe we want to show the Sphere of influence around the ship": [issue 346](https://github.com/mrchriswanderson/pioneer/issues/346).
+
+**Today** (read in the code at `efa011fb3`, and seen in a picture from r3.2 test 8):
+
+- **The places are right,** but each icon stands for a center point. The ship was 463 m from the station's center, so the two icons had empty space between them.
+- **A station has no size on the map.** `RenderBody` in `src/SystemView.cpp` draws a disk for stars, planets and moons, and returns at once for a station.
+- **The spheres are there, but not shown.** They are the frames that `MakeFramesFor` in `src/Space.cpp` makes.
+
+**Decided (Chris, 2026-12-31):** only the number, such as "463 m", under the ship. "It will be understood to be the distance to the center." Few words on the map, and a wiki page explains it: [the draft](../wiki/spheres-and-distances.md).
+
+**The rest is (Proposed):**
+
+| Part | How it works |
+| --- | --- |
+| **1. A thin circle around a station in orbit** | Its true size, as soon as the circle is larger than the icon. The radius is `GetPhysRadius()`, the distance from the center to the farthest point of the collision mesh |
+| **2. The number under the ship** | While the ship is in the station's 20 km sphere. When that station is also the target, its line below the icon leaves the number out, so that it is not there twice |
+| **3. A button for the spheres, off at first** | A circle for each sphere in the table below. The one that the ship is in is lit up. The game remembers the button, like the others |
+
+| Sphere | Radius | Gravity in it (`DynamicBody::CalcExternalForce`) |
+| --- | --- | --- |
+| **Station in orbit** | 20 km | None. The sphere carries the ship along |
+| **Planet or moon, outer** | The largest of its Hill radius, 4 times its own radius, and what its moons and stations need | Its own, and no other |
+| **Planet or moon, inner,** which turns with the ground | The top of the air, or 1 km above the highest possible ground if that is more | The same, plus air drag and the forces of the turning |
+
+- **The ship gets no sphere.** It has none in the game. A ring for the reach of the proximity sensor (sec. 2.6) may follow.
+- **A station is not a ball.** Outside the circle a ship is surely outside. Inside it, it can still be in open space. The map must not say "inside".
+- **Only in the system where the ship is.** Elsewhere there are no frames and no station models to measure.
+- **Stars get no circle.** With one star, its sphere has no limit.
+- **Bases on the ground get none either.** They are in the inner sphere of their planet or moon.
+- **It needs no sensors:** stations and planets are on the chart.
+
+**Done when:** with the ship docked at Clarke's Station and the map zoomed in, the icon of the ship is inside the circle, and the number under it is the same as the distance that Lua measures. After 20 km the number goes away. With the button on, the lit circle changes when the ship leaves the station's sphere. Then a picture goes into the wiki page, and the page is published with r4, not before.
 
 ## 6. Being seen, and hiding
 
@@ -584,7 +686,7 @@ The steps are those of the design, sec. 9:
 
 | Step of r4 | Sensors in it |
 | --- | --- |
-| **3. Parts to buy** | Fast and combat radar, sockets, amplifier and track filter. The ranges count for programs |
+| **3. Parts to buy** | Proximity sensor (sec. 2.6), fast and combat radar, sockets, amplifier and track filter. The ranges count for programs |
 | **4. Equal limits** | One list of tracks for all ships, the radar screen and the other three places, transponders, long and survey radar. Others see you by the same rules (sec. 6.1) |
 | **5. A second kind of sensor** | Infrared tracker, warning receiver, radar on, off and one pulse, and the other three modules |
 
@@ -836,7 +938,7 @@ Today it does. All of these read the true kind of a piece, and from r4 they must
 
 ### 11.7 Rich spots on an asteroid (an idea)
 
-**(Proposed)** by Claude, not decided: the scanner could show good spots on the ground before you shoot. **The ground has no such spots today:** one number, the metallicity, counts for the whole asteroid. So the ground has to change first.
+**(Proposed)** by Claude, not decided: the scanner could show good spots on the ground before you shoot. **The ground has no such spots today:** one number, the metallicity, counts for the whole asteroid. So the ground has to change first. A program that scouts for spots needs that too: [program modules](2026-12-30-program-modules.md) sec. 5.1, where the question for Chris stands.
 
 ### 11.8 When, and how to test it
 
@@ -1006,7 +1108,7 @@ It was run on 2026-12-30 with the game's own Lua, outside the game, with a stand
 
 ### 12.7 Records of what was scanned
 
-It is the database of the ship computer (B-202, proposed for r4.1), and it then holds **every object and not only ships:**
+The database of the ship computer (B-202) comes in r4 and has types of records ([design](2026-12-29-ship-computer-and-sensors.md) sec. 5.6). In r4.1 the type `object` is added, and it then holds **every object and not only ships:**
 
 | In a record | Example |
 | --- | --- |
@@ -1016,7 +1118,7 @@ It is the database of the ship computer (B-202, proposed for r4.1), and it then 
 | **Names**, all of them | "MV Dorothea", before that "Kestrel" |
 
 - **A ship with a new name can be recognized** by its readings, but only as "could be the same". Two ships of one kind look alike. A coating or another load changes them.
-- **So the rule of the database changes a little.** Today's design finds a record only for a ship that is identified. A contact without a name would get `records.like(t)`: the most similar records, with a percentage.
+- **So the rule of the database changes a little.** In r4 it finds a ship only when that is identified. A contact without a name would get `db.like(t)`: the most similar records, with a percentage.
 - **Rocks and boxes are gone after a jump,** as the game deletes them. A record of one is a note about a place and not a thing to return to. Asteroids and stations stay.
 - **Records can move on a PMU, and be sold:** stations want data on strange things (B-138).
 
@@ -1131,7 +1233,7 @@ Chris, 2026-12-30: "Have a bunch of different elements and other things and add 
 | Release | Part |
 | --- | --- |
 | **r4** | Readings of radar and laser, and of infrared with step 5. Six kinds of rock, ice among them. What a rock holds. The guess, the common library, the link, radar programs, and what the AI reads |
-| **r4.1** | Records of every object (B-202) |
+| **r4.1** | Records of every object, in the database of r4 (B-202) |
 | **r5** | Mass and density. Learning from logs, PMUs, parts and own scans. Wrecks, debris, lost boxes, relics and the first creature. Three new goods |
 
 **The work,** a guess: readings and the guess are one change set, in scripts. The page on the screen, the link and the programs are one more each. The library of ships can be worked out from the game's own data, and that of rocks is short. Together it makes r4 clearly larger.
@@ -1146,6 +1248,9 @@ Chris, 2026-12-30: "Have a bunch of different elements and other things and add 
 
 | When | What |
 | --- | --- |
+| 2026-12-31 | New, sec. 5.10: how large a station is on the system map, the distance under the ship, and the spheres (Chris). The number without words is decided, the rest is a proposal. |
+| 2026-12-31 | Decided (Chris): the proximity sensor is a real part to buy and install, in r4. The numbers stay a proposal. |
+| 2026-12-31 | New, sec. 2.6: a sensor for the distance between the hull and a wall (Chris asked for it). A part to buy in r4 is a proposal. |
 | 2026-12-30 | Sec. 5.7 is cut down (Chris): no larger icons, but the icon goes away when the true size is larger. |
 | 2026-12-30 | New, sec. 5.8: your own ship on the system overview (Chris asked for it). How it looks is a proposal. |
 | 2026-12-30 | Sec. 5.5: guns, shield generators and missiles belong to the ship info, and the layout is decided (Chris). |

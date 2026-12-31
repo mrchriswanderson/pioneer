@@ -261,7 +261,7 @@ This is our old rule: the game decides the facts, and the agent writes the words
 
 - **Some journeys lie far in the past,** so there is something to find on the first day of every game.
 - **Not every journey ends badly.** Some explorers come home, settle at the end of their road (sec. 4.3), or are still flying. Otherwise each name would be an obituary.
-- **It joins the other stories:** a journey after the lost colony ships, or one that crossed the way of the grandfather (sec. 5.1).
+- **It joins the other stories:** one journey can cross the way of another.
 - **Later you may change an end.** Whoever comes in time with fuel saves the explorer. Then the wreck and the last pages do not exist. That needs care, so not in the first piece.
 
 #### What a log gives you
@@ -330,11 +330,11 @@ way to find places and to follow a story (B-244). The details are **(Proposed)**
 
 #### Which stories fit
 
-**Two days are short.** So a cloud tells of a ship that flies now, and never of one that passed years ago:
+**Two days are short.** So a ship's cloud tells of a ship that flies now, and never of one that passed years ago:
 
 | Story | The trail |
 | --- | --- |
-| **The grandfather** (sec. 5.1), asleep for decades | Not his own clouds. But somebody else is looking for him, or carries a part of his map, and you follow that ship |
+| **Something that happened long ago** | Not in ship's clouds. Stray clouds may carry it (sec. 5.2) |
 | **A lost explorer** (sec. 4.4) | Clouds only when the journey is under way at your date. An old journey has its log |
 | **A living explorer or captain** (B-143, B-193) | You follow them to the end of the known part, or race them |
 | **A pirate who fled, a smuggler** | To the base that is on nobody's map (sec. 2) |
@@ -370,33 +370,38 @@ Chris wants maps and other items that you find. Each one opens a way, and none m
 | **A beacon** | Beside an old route | Marks stars where a ship can safely stop and get fuel. It is still sending, long after its owners left | A mark on the map. A beacon as an object is B-149 |
 | **A fuel cache in the dark** | Near a lonely star | Hydrogen for one more jump, where no station is. You can leave one yourself, for the way back | A box that a script puts into space is saved with the game, but it is gone when you jump away (read in the code, not run). So the game keeps a list of caches, and puts each one back when you arrive |
 | **A jump key** | Rare, from a very old ship | One jump, much longer than your drive can do. Then it is burnt out | The range of a drive is worked out in a script, `data/modules/Equipment/Types.lua`, so this looks cheap |
-| **A relic that points** | With [relics](2026-12-29-relic-stories.md) | It gets warmer in one direction. Follow it over several stars | Later. It must keep the laws of relic matter: it connects, it does not look. So it points to its other half |
+| **A relic that points** | With relics ([messages](2026-12-29-messages-between-stars.md) sec. 1) | It gets warmer in one direction. Follow it over several stars | Later. It must keep the laws of relic matter: it connects, it does not look. So it points to its other half |
 
 - **The best find is a chain:** a log names a star, a cache there makes the next jump possible, and behind it lies something that nobody has on a map.
 - **The way back counts.** A cache or a key can bring you where you cannot leave. The AI should say so before the jump. It already checks for fuel after a jump today.
 - **They fit into stories.** The storybook agent (B-070) may give one as a reward, but the game decides which place it shows.
 
-### 5.1 The first find: a map from your grandfather
+### 5.1 The first find: an old map
 
-**From Chris** (2026-12-29): "We can start the game with a map given to the player from his grandfather. Common idea I know." The details are **(Proposed)**:
+**From Chris** (2026-12-29): the game starts with a map that the player's grandfather gave them. The details are **(Proposed)**:
 
 - **It is about 50 years old.** The planets are right. Some stations on it closed long ago, and newer ones are missing.
 - **It shows one way out,** a few stars beyond the settled worlds around Sol. Those worlds are on every map anyway (sec. 8), so this map begins where the others end.
 - **It has notes by hand,** a few words at each place: "good soup", "do not trust the harbor master", "never again". Your AI can read them with you, and compare them with what is there today.
-- **One mark lies where no other map shows anything.** He never talked about it.
+- **It can be wrong,** like every other map here.
 
-**Decided** (Chris, 2026-12-29): he is asleep in hibernation somewhere, and nobody knows. The player has a part of a map that leads toward the place. How that could go **(Proposed)**:
+**What it needs:** the list of what you know (sec. 6) with a second kind of entry, "somebody says so", and a text for each note. Small, a guess. **A place that no map shows:** a ship can only jump to a star that the
+game has. So there must be a real, dim star there, which the galaxy map leaves out until you find it. That is a change in C++. Or the place is at a star that everybody thinks is empty, which needs none.
 
-- **At home they say that he disappeared.** The game does not tell more at the start. The player finds out step by step that he sleeps.
-- **The part does not show the place, only the direction:** the mark, and a torn edge. The other parts lie in places that he visited, or with people who knew him. Each one makes the area smaller.
-- **He went to look for something,** and it is the first step of the [relic stories](2026-12-29-relic-stories.md) (sec. 3.1 there). So the search for him and the search for the relics are one trip.
-- **Waking him comes late.** A simple chamber for your own ship comes in r6 (B-131), but waking him waits for the very long sleeps of r8 (B-194). His unit is an old one, and nobody knows whether it can be opened safely. Until then you can find traces, and perhaps the unit.
-- **He has slept for decades,** so he may be hardly older than you (B-130). And he knows the galaxy as it was.
+### 5.2 What a story needs from the clouds
 
-**What makes a common idea our own:** he can be wrong. The map is one person's view, like every other map here, and the player finds out where he erred, or what he left out on purpose.
+A story may use the [stray clouds](2026-12-30-stray-clouds.md) (sec. 3.1 there, B-277). **The story line itself is not public** (Chris, 2026-12-30). What it needs from the game **(Proposed)**:
 
-**What it needs:** the list of what you know (sec. 6) with a second kind of entry, "somebody says so", and a text for each note. Small, a guess. **The mark:** a ship can only jump to a star that the
-game has. So there must be a real, dim star at that place, which the galaxy map leaves out until you find it. That is a change in C++. Or the mark sits at a star that everybody thinks is empty, which needs none.
+| Part | |
+| --- | --- |
+| **Clouds in a row** | The place in the script that opens clouds for stories. The story takes the place of an ordinary cloud |
+| **Two clouds in one system** | The way back and the next cloud. The rule there says never two at once, so this needs an exception |
+| **The analyzer reads stray clouds** | Planned there, sec. 7 part 6. A reading can hold one more line of text, which our script keeps, because the game's clouds have no place for it |
+| **Things on planets** | A place to land at, with something to see and to read. The game forgets loose objects when you leave a system, so the script must put them back. **To test:** how well a script can place a camp or a wreck on the ground |
+| **Nothing is lost by bad luck** | A story cloud waits until an analyzer is on board, and stays open for at least 10 days. If you fly by, another one comes later |
+| **You can always go home** | The ways out of the stray clouds (sec. 4.4 there) hold here too |
+
+**Release:** with the stray clouds and the map, so r5 as a proposal.
 
 ## 6. What it costs in the engine
 
@@ -448,20 +453,19 @@ Chris, 2026-12-29, form cloud-1229-25e8:
 | --- | --- | --- |
 | 4 | **How far does "around Sol" reach?** | About 50 light years, "and some rumors for maps out" |
 | 5 | **Which finds come first?** | The old map and the hidden fuel |
-| 6 | **What happened to the grandfather?** | He is asleep in hibernation somewhere, and nobody knows. "But we get a map part to where that could be" (sec. 5.1) |
 | 7 | **Are there places between the stars,** like a drifting colony ship? | Yes, as an idea without a release (B-175) |
+
+**Rows 6, 8, 14 and 16 to 21** were about the story line, which is not public (Chris, 2026-12-30).
 
 Still open:
 
 | # | Question | What Claude thinks |
 | --- | --- | --- |
-| 8 | **What is at the mark on the grandfather's map?** | The place where he sleeps, at a star that everybody thinks is empty (sec. 5.1). That needs no change in C++ |
 | 9 | **What grows on the living map?** | First the known part, later the settled part too (sec. 4.3) |
 | 10 | **How do you get a map from a person?** | You talk. Friends give it, others want money, a favor or a map |
 | 11 | **When does the living map start?** | The first explorer in r5, captains and camps in r6, new stations in r8. r5 is already full, so something may have to move |
 | 12 | **When does an AI live the journey?** | Before the release first, during your game later (sec. 4.4) |
 | 13 | **Whose name stands beside a star from a log?** | The explorer's, and below it yours as the one who found the log |
-| 14 | **Who is the first explorer?** | Somebody who knew the grandfather, so the two trails meet |
 | 15 | **When does the Hypercloud Analyzer fill the map?** | r5, with one short trail (sec. 4.5). Better analyzers and false trails later |
 
 **A possible order:**
@@ -486,11 +490,12 @@ Still open:
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | The story line is no longer in public documents (Chris). Sec. 5.1 and 5.2 keep what the game needs. |
 | 2026-12-30 | New: sec. 4.5, the Hypercloud Analyzer as a part of the story and of mapping (wanted by Chris, the design is a proposal). |
 | 2026-12-29 | Sec. 4.4: logs and maps are on a PMU, in r5 (Chris). |
 | 2026-12-29 | New: sec. 4.3, the living map, and sec. 4.4, explorers and the logs of their ships (both wanted by Chris, the designs are proposals). |
 | 2026-12-29 | Decided (Chris): the first finder's name stands beside a discovery. New: sec. 4.2. |
-| 2026-12-29 | Decided (Chris): 50 light years and rumors beyond, the first finds, and the grandfather who sleeps (sec. 5.1 and 8). Fuel caches need a list, because loose objects vanish at a jump. |
-| 2026-12-29 | New: sec. 5.1, a map from your grandfather at the start (Chris). |
+| 2026-12-29 | Decided (Chris): 50 light years and rumors beyond, and the first finds (sec. 5.1 and 8). Fuel caches need a list, because loose objects vanish at a jump. |
+| 2026-12-29 | New: sec. 5.1, an old map at the start (Chris). |
 | 2026-12-29 | Decided (Chris): what is hidden at the start, r5, and names (sec. 8). New: sec. 4.1. Settled worlds far from Sol are hidden too, so stations now give the map of their neighbors. |
 | 2026-12-29 | First draft (Chris: "Do we want to build out a system about map views and discovery of planets and systems"). |

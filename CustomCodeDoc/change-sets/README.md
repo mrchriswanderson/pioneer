@@ -12,7 +12,7 @@ metadata:
 **What this is.** Every change we carry in one of upstream's files. Check each upstream merge against it, because a merge
 can undo a change without any error.
 
-**The next number is cs59.** cs13 was not used here. cs28, cs31, cs43, cs44, cs46, cs48 to cs50, cs53, cs55 and cs57 are on branches of their own. Numbers are never used twice.
+**The next number is cs83.** cs78 is on a branch of its own. cs13 was not used here. cs28, cs31, cs43, cs44, cs46, cs48 to cs50, cs55, cs60, cs65 to cs71, cs73 and cs75 to cs77 are on branches of their own or kept for one. cs64 is a design only. Numbers are never used twice.
 
 | # | Change set | Status | Document | Work item |
 | --- | --- | --- | --- | --- |
@@ -24,11 +24,24 @@ can undo a change without any error.
 | cs06 | The version on the screen | `COMMITTED` | [cs06-version-on-screen.md](cs06-version-on-screen.md) | B-074 |
 | cs07 | Missions with a story, and the agent that writes them | `LIVE-VERIFIED` | [cs07-story-missions.md](cs07-story-missions.md) | B-069 |
 | cs08 | Scanning ships, pilots with different skill, the chance of winning | `COMMITTED` | [cs08-scan-and-pilots.md](cs08-scan-and-pilots.md) | B-072, B-075, B-076 |
+| cs79 | Slow moves without the autopilot | `LIVE-VERIFIED` | [cs79-slow-moves.md](cs79-slow-moves.md) | B-346 |
+| cs82 | Select and copy text in the AI copilot window, and the player's words in green | `LIVE-VERIFIED` | [cs82-copilot-copy.md](cs82-copilot-copy.md) | B-362 |
+| cs81 | The AI takes pictures of the game, and F12 for the player | `LIVE-VERIFIED` | [cs81-ai-pictures.md](cs81-ai-pictures.md) | B-246 |
+| cs80 | The arrow keys turn the camera | `LIVE-VERIFIED` | [cs80-arrow-keys.md](cs80-arrow-keys.md) | B-356, B-358 |
+| cs74 | A flight recorder for the AI copilot | `LIVE-VERIFIED` | [cs74-flight-recorder.md](cs74-flight-recorder.md) | B-329 |
+| cs72 | A clear color for the target on the flight screen, and a line that says what was targeted | `LIVE-VERIFIED` | [cs72-clear-target.md](cs72-clear-target.md) | B-319 |
+| cs63 | How fast the ship gets closer to its destination | `LIVE-VERIFIED` | [cs63-closing-speed.md](cs63-closing-speed.md) | B-295 |
+| cs57 | Where the ship is going, and who flies it | `LIVE-VERIFIED` | [cs57-destination.md](cs57-destination.md) | B-256 |
+| cs53 | The autopilot brakes in time for a moon, and slows time down by itself | `LIVE-VERIFIED` | [cs53-autopilot-arrival.md](cs53-autopilot-arrival.md) | B-232 |
+| cs61 | Ore that you leave waits at the asteroid, and mining takes turns | `LIVE-VERIFIED` | [cs61-loose-ore.md](cs61-loose-ore.md) | B-280 |
+| cs59 | Only the rocks that matter show their names on the flight screen | `LIVE-VERIFIED` | [cs59-rock-names.md](cs59-rock-names.md) | B-281 |
+| cs64 | Keep your parts when you trade in your ship | Design, nothing is built | [cs64-keep-parts.md](cs64-keep-parts.md) | B-309 |
 | cs52 | Rocks with real weight | `LIVE-VERIFIED` | [cs52-real-rocks.md](cs52-real-rocks.md) | B-217 |
 | cs51 | Mined pieces look like rocks | `LIVE-VERIFIED` | [cs51-mined-rocks.md](cs51-mined-rocks.md) | B-216 |
-| cs58 | A game that is saved while a beam laser fires can be opened again | `AWAITING REVIEW` | [cs58-beam-saves.md](cs58-beam-saves.md) | B-262 |
+| cs58 | A game that is saved while a beam laser fires can be opened again | `LIVE-VERIFIED` | [cs58-beam-saves.md](cs58-beam-saves.md) | B-262 |
 | cs56 | How fast time runs, who set the speed, and why | `LIVE-VERIFIED` | [cs56-time-speed.md](cs56-time-speed.md) | B-249 |
-| cs54 | A hyperspace cloud that is empty or gone does not stay selected on the system map | `AWAITING REVIEW` | [cs54-gone-cloud.md](cs54-gone-cloud.md) | B-243 |
+| cs62 | From the system overview to the system map, with the body in the middle | `LIVE-VERIFIED` | [cs62-show-in-system-map.md](cs62-show-in-system-map.md) | B-285 |
+| cs54 | A hyperspace cloud that is empty or gone does not stay selected on the system map | `LIVE-VERIFIED` | [cs54-gone-cloud.md](cs54-gone-cloud.md) | B-243 |
 | cs47 | Ships that are gone are taken off the lists of the scripts, and are not saved | `LIVE-VERIFIED` | [cs47-gone-ships.md](cs47-gone-ships.md) | B-203 |
 | cs45 | The AI trades the ship for another one | `LIVE-VERIFIED` | [cs45-trade-ships.md](cs45-trade-ships.md) | B-182 |
 | cs42 | A button on the bar at the top that opens the map with the ship in the middle | `LIVE-VERIFIED` | [cs42-find-my-ship-in-flight.md](cs42-find-my-ship-in-flight.md) | B-171 |
@@ -109,13 +122,23 @@ What an upstream merge could break, per change set.
 - **cs32:** upstream may add an autopilot command of its own at the end of `CmdName` in `src/ShipAICmd.h`. The number is in saved games, so ours must then move behind it. It may also change
   `Projectile::StaticUpdate`, `AICmdKamikaze`, which catches the pieces, or the groups of `GunManager`. Then run the test `mining`.
 - **cs37:** upstream may change how far the radar or the labels in space reach. `verify-fork.sh` then fails: take the new numbers into `Sensors.lua`.
+- **cs79:** upstream may add an autopilot command of its own to `CmdName` in `src/ShipAICmd.h`. The number is in saved games, so ours must then move behind it. It may change `Player::ManualDocking` in `src/Player.h`: without ours the open entrance of a station is a wall. It may give the walls of a station their own speed in `hitCallback` of `src/Space.cpp`: compare with cs79 sec. 4, and fly the autopilot out of a station. Then run the test `slow-moves`.
+- **cs82:** a new version of Dear ImGui may break lines in `InputTextMultiline` in another way, or allow a width of 0 for the scrollbar. Then the selection no longer lies on the text: `unit` fails. Upstream may also change the buffer in `l_pigui_input_text`.
+- **cs81:** upstream may change `Screendump`, how `GuiApplication` ends a frame, or the keys in `Pi::HandleKeyDown`. A picture must still be read before `SwapBuffers`. A new layer of the system map that shows what the sensors do not know belongs into `ShowsShips`. Then run the test `ai-pictures`.
+- **cs80:** upstream may let an axis hold two keys per direction, or give the arrow keys another job. Then drop our four `...Second` axes. It may also sign up for the keys of the system map itself: then drop `SetKeysActive`. Then run the test `arrow-keys`.
+- **cs74:** upstream may change `Propulsion::GetActualLinThrust` or `GetAngThrusterState`, or give scripts the turning itself: then drop ours. It may change `VICINITY_MIN` in `src/ShipAICmd.cpp`: take the new number into `data/libs/ShipData.lua`. Then run the test `flight-recorder`.
+- **cs57:** upstream may add an autopilot command that flies to a place: give it `GetDestination`. It may also change `drawGroupIcons` or `displayOnScreenObjects` in `system-view-ui.lua`. Then run the test `destination`.
 - **cs56:** upstream may change the buttons in `time-window.lua`, or show the speed itself: then drop ours. It may also change the distances in `Game::UpdateTimeAccel`: take the new ones into `time-info.lua`. Then run the test `time-speed`.
 - **cs42:** upstream may add a button to the bar in `fx-window.lua`. Then the count in `numButtons` must be right again, or the last button is cut off. Then run the test `find-my-ship`.
 - **cs38:** upstream may change how `SystemView::Update` sets the system, or split the atlas from `SystemMapViewport` (a FIXME there says so). It may also take the key H on the map, or add such a
   button itself: then drop ours. Then run the test `find-my-ship`.
+- **cs53:** upstream may correct `maxdecel` in `AICmdFlyTo::TimeStepUpdate` itself, or change `Game::UpdateTimeAccel`. Then drop ours, or the fall of a moon counts twice. Then run the test `autopilot-arrival`.
 - **cs51:** upstream may change `MiningLaserSpawnTastyStuff` in `src/Projectile.cpp` and `src/Beam.cpp`, or merge the two. The piece must still come from `MinedPiece`. Then run the test `mined-rocks`.
+- **cs61:** upstream may add a function of its own to `LuaSpace.cpp` that makes or removes cargo. Then use it. Then run the test `loose-ore`.
+- **cs59:** upstream may change how `displayOnScreenObjects` in `game.lua` draws the names. The choice must still come from `Rocks.names`. Then run the test `rock-names`.
 - **cs52:** upstream may change the catch in `Ship::OnCollision`, the mass in `CargoBody`, or how a `ModelBody` moves its shape. Then run the tests `real-rocks` and `ai-rocks`.
 - **cs51:** upstream may change `MiningLaserSpawnTastyStuff` in `src/Projectile.cpp` and `src/Beam.cpp`, or merge the two. The piece must still come from `MinedPiece::Make`. Then run the test `mined-rocks`.
+- **cs62:** upstream may add such an entry to `makePopup` in `system-view-ui.lua` itself. Then drop ours. Then run the test `show-in-system-map`.
 - **cs54:** upstream may fix the same in `SystemView::Update` or in `getObjectData` of `system-view-ui.lua`. Then drop ours. Then run the test `gone-cloud`.
 - **cs47:** upstream may change how `data/modules/PolicePatrol/PolicePatrol.lua` keeps its `target`. If it drops one that is gone itself, drop ours. Then run the test `gone-ships`.
 - **cs45:** nothing of upstream is touched, but `Ships.lua` repeats the rules of the ship market. Compare it with `buyShip` and `tradeInValue` in `04-shipMarket.lua` after a merge.
@@ -141,6 +164,16 @@ What an upstream merge could break, per change set.
 
 | When | What |
 | --- | --- |
+| 2026-12-31 | cs79. |
+| 2026-12-31 | cs81. |
+| 2026-12-31 | cs80. |
+| 2026-12-30 | cs74. |
+| 2026-12-30 | cs72. |
+| 2026-12-30 | cs63. |
+| 2026-12-30 | cs62. |
+| 2026-12-30 | cs57. |
+| 2026-12-30 | cs53. |
+| 2026-12-30 | cs64, a design. |
 | 2026-12-30 | cs51, cs52. |
 | 2026-12-30 | cs51. |
 | 2026-12-30 | cs58. |

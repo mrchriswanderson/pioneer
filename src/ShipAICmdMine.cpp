@@ -21,6 +21,8 @@
 static constexpr double HEIGHT = 600.0;		   // metres above the ground. FORK: cs52: the rocks are slower now, so the ship is nearer
 static constexpr double HANDOVER = 4500.0;	   // metres: from here the last way is quicker without AICmdFlyTo
 static constexpr double NEAR_HEIGHT = 15000.0;	   // below this the ship goes back to HEIGHT by itself, without the long way of AICmdFlyTo
+static constexpr double RESERVE = 0.2;			   // FORK: cs53: the way down to the ground is planned with this share of the braking kept back
+static constexpr double FAST_HEIGHT = 3000.0;	   // FORK: cs53: the fast way down ends here, clear of the hills beside the path
 static constexpr double MAX_DRIFT = 20.0;		   // m/s along the ground at the moment of the shot
 static constexpr double AIM_ERROR = DEG2RAD(1.0);
 
@@ -109,10 +111,21 @@ bool AICmdShootGround::TimeStepUpdate()
 	const double altitude = pos.Length() - terrain;
 
 	const bool flying = ship->GetFlightState() == Ship::FLYING;
-	if (!m_child && (!flying || altitude > NEAR_HEIGHT))
-		m_child.reset(new AICmdFlyTo(ship, ground, up * (terrain + height), 0.0, false));
+	// FORK: cs53 -- CustomCodeDoc/change-sets/cs53-autopilot-arrival.md. The way that the ship needs to stop with the reverse thrusters, which point
+	// at the ground here. AICmdFlyTo brakes with the main engines, and during the turn between the two the ship hardly brakes
+	const double speed = ship->GetVelocityRelTo(ground).Length();
+	const double stopping = speed * speed / (2.0 * (1.0 - RESERVE) * std::min(m_prop->GetAccelRev(), m_prop->GetAccelFwd()));
+	const double turning = speed * m_prop->GetTurnTime(M_PI);
+	const double left = altitude - height;
+	if (!m_child && (!flying || altitude > NEAR_HEIGHT || (left > 0.0 && stopping > left))) {
+		// The last way down is slow, and follows the ground below the ship. On a small moon this height stays inside its frame, and below the handover
+		const double fast = std::max(height, std::min(FAST_HEIGHT, 0.4 * (Frame::GetFrame(ground)->GetRadius() - terrain)));
+		AICmdFlyTo *way = new AICmdFlyTo(ship, ground, up * (terrain + fast), 0.0, false);
+		way->KeepReserve(RESERVE);
+		m_child.reset(way);
+	}
 	// the last kilometres are quicker without it
-	if (m_child && flying && altitude < std::min(HANDOVER, std::max(3.0 * height, 0.5 * (Frame::GetFrame(ground)->GetRadius() - terrain))) && ship->GetVelocityRelTo(ground).Length() < 350.0) m_child.reset();
+	if (m_child && flying && altitude < std::min(HANDOVER, std::max(3.0 * height, 0.5 * (Frame::GetFrame(ground)->GetRadius() - terrain))) && turning + stopping < left) m_child.reset();
 	if (!ProcessChild()) return false;
 	if (!flying) return false;
 

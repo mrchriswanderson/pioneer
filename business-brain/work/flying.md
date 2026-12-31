@@ -74,10 +74,10 @@ The distance to a planet or moon is measured to its middle, so take off its radi
 
 ## 6. Docking and mining
 
-- **Docking:** the ship stops about 15 km away, asks for a place, and goes in slowly with the engines at its bottom. It refuses when the gravity is too strong or the air too thick. A refused place is not an error: wait a little and order it again.
+- **Docking:** the ship stops about 15 km away, asks for a place, and goes in slowly with the engines at its bottom. It refuses when the gravity is too strong or the air too thick. A refused place is not an error: wait a little and order it again. If the ship pushes against a wall or flies back and forth there, read [getting a stuck ship free](getting-unstuck.md).
 - **Mining:** the autopilot flies down to a few kilometers, then `mine` lands with a reserve of its own and stays above the ground. While it mines, time goes at 1x. See [mining](mining.md).
 - **Before both**, look at the ship's load. A heavy ship needs more time for everything near the ground.
 
 ## Where this was read
 
-`src/ShipAICmd.cpp`, `src/ShipAICmdMine.cpp`, `src/AutopilotArrival.h`, `src/Game.cpp`, `data/modules/AIBridge/AIBridge.lua`, and [cs53](https://github.com/mrchriswanderson/pioneer/pull/145).
+`src/ShipAICmd.cpp`, `src/ShipAICmdMine.cpp`, `src/AutopilotArrival.h`, `src/Game.cpp`, `data/modules/AIBridge/AIBridge.lua`, and [cs53](../../CustomCodeDoc/change-sets/cs53-autopilot-arrival.md).

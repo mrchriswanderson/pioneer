@@ -23,6 +23,18 @@
     "description": "",
     "message": "After trade-in"
   },
+  "AI_COPILOT_CONTROL": {
+    "description": "Heading in the game options, above what the AI copilot may do",
+    "message": "AI Copilot control"
+  },
+  "AI_MAY_TAKE_PICTURES": {
+    "description": "Check box in the game options",
+    "message": "The AI may take pictures"
+  },
+  "AI_MAY_TAKE_PICTURES_DESC": {
+    "description": "Help text of the check box 'The AI may take pictures'",
+    "message": "Lets the AI copilot see what the game shows, never anything outside the game window. The pictures go to the AI app that you use."
+  },
   "ALLEGIANCE": {
     "description": "",
     "message": "Allegiance:"
@@ -2043,6 +2055,14 @@
     "description": "",
     "message": "Personal Information"
   },
+  "PICTURE_NOT_SAVED": {
+    "description": "The player pressed F12 for a picture of the game, and it could not be saved. The folder follows",
+    "message": "The picture could not be saved"
+  },
+  "PICTURE_SAVED": {
+    "description": "The player pressed F12 for a picture of the game. The name of the file and the folder follow",
+    "message": "Picture saved"
+  },
   "PILOT": {
     "description": "",
     "message": "Pilot"
@@ -2470,6 +2490,10 @@
   "SHOW_AUTOSAVES": {
     "description": "Button tooltip indicating whether to show autosave files",
     "message": "Show Autosaves"
+  },
+  "SHOW_IN_SYSTEM_MAP": {
+    "description": "Right-click menu of a planet, moon or station in the system overview: open the system map with it in the middle",
+    "message": "Show in System Map"
   },
   "SIMULATING_UNIVERSE_EVOLUTION_N_BYEARS": {
     "description": "",

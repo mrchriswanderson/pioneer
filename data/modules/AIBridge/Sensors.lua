@@ -9,6 +9,7 @@
 local Game = require 'Game'
 local Space = require 'Space'
 local ui = require 'pigui'
+local ShipData = require 'ShipData' -- cs74
 
 local M = {}
 
@@ -44,7 +45,7 @@ end
 
 local function degrees(x) return math.floor(math.deg(x) + 0.5) end
 
--- The list for the AI. a: name, kind, flying, distance_km, limit, skip, or body for one alone. row(t) says who a ship is
+-- The list for the AI. a: name, kind, flying, distance_km, limit, skip, fixed, or body for one alone. row(t) says who a ship is
 function M.list(a, array, row)
 	local P, all, range = Game.player, M.seen()
 	local want, near = a.name and a.name:lower(), a.distance_km and a.distance_km * 1000
@@ -65,6 +66,7 @@ function M.list(a, array, row)
 			r.bearing_deg = degrees(math.atan2(t.at.x, -t.at.z)) % 360
 			r.above_deg = degrees(math.asin(math.max(-1, math.min(t.at.y / math.max(t.d, 1), 1))))
 		end
+		for k, v in pairs(ShipData.where(t.body, a.fixed or a.body)) do r[k] = type(v) == 'table' and array(v) or v end -- cs74
 		r.players_target = (t.body == P:GetCombatTarget() or t.body == P:GetNavTarget()) and true or nil
 		out[#out + 1] = r
 	end

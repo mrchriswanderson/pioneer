@@ -13,7 +13,7 @@ metadata:
 | --- | --- |
 | **Change set** | cs54 |
 | **Work item** | B-243, [issue 154](https://github.com/mrchriswanderson/pioneer/issues/154) |
-| **Status** | `AWAITING REVIEW`, for r3.2. Seen to work in hidden games (2026-12-30) |
+| **Status** | `LIVE-VERIFIED` in hidden games (2026-12-30). For r3.2 |
 | **Touches** | `src/SystemView.cpp`, `src/SystemView.h`, `data/pigui/modules/system-view-ui.lua` |
 | **Related** | [cs38](cs38-find-my-ship.md), which changes the same files |
 
