@@ -37,7 +37,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-358**. B-356 is taken by work that is not merged yet. B-334 to B-346, B-348, B-349, B-353 and B-354 are taken, some of them by work that is not merged yet. B-327 to B-329 are left out, because work that is not merged yet may use them. B-293, B-294 and B-300 to B-303 are left out, because work that is not merged yet may use them. B-287 is taken by work that is not merged yet, and so are B-245, B-255, B-232, B-234, B-235, B-283, B-284 and B-295 to B-298.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-368**. B-356, B-358 to B-366 are taken by work that is not merged yet. B-334 to B-346, B-348, B-349, B-353 and B-354 are taken, some of them by work that is not merged yet. B-327 to B-329 are left out, because work that is not merged yet may use them. B-293, B-294 and B-300 to B-303 are left out, because work that is not merged yet may use them. B-287 is taken by work that is not merged yet, and so are B-245, B-255, B-232, B-234, B-235, B-283, B-284 and B-295 to B-298.
   B-181, B-215 and B-222 to B-224 are taken by work that is not merged yet. B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -689,6 +689,8 @@ If we do it (Chris, 2026-12-26). Pioneer is a game for one player. Its wiki says
 
 Wanted, or only an idea. The label at the end says whose.
 
+- [ ] **B-367** **Landing feet with clamps instead of wheels** (Chris, 2026-12-31: "we dock and do not move or fly", "any reason we have wheels?"). 14 of the 22 ship models stand on wheels, but no ship ever rolls. (Proposed) Height, collision shape and gear time stay, so landing and
+  docking do not change. The Coronatrix comes first. The list of ships and the work for each: [issue 364](https://github.com/mrchriswanderson/pioneer/issues/364). The Heterodon (B-336) has feet from the start
 - [ ] **B-095** **Head tracking:** a switch on the settings screen, leaning, and a test with a real device (Chris, 2026-12-28). What works today, and the devices:
   [head-tracking.md](head-tracking.md)
 - [ ] **B-032** More about the ship: shields, cargo, equipment, jump range
@@ -914,6 +916,7 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 
 | When | What |
 | --- | --- |
+| 2026-12-31 | New: B-367, landing feet with clamps instead of wheels, without a release (Chris). |
 | 2026-12-31 | New: B-357, red and green lights on in flight, with a switch and tests (Chris). r4 is a proposal. |
 | 2026-12-31 | New: B-355, how large a station is on the system map, the distance under the ship, and the spheres, for r4 (Chris). |
 | 2026-12-31 | B-339 has its name, the Inertia Field Dampener, and it comes to the shops in r4 (Chris). |
