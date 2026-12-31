@@ -169,7 +169,7 @@ A station told the ship its docking bay, the captain read it at the left of the 
 
 ## 3. Tests (2026-12-26)
 
-- `CustomCodeBuildScripts/tests/ai-radio.sh`: the radio messages, in a hidden game (B-381). Not run yet.
+- `CustomCodeBuildScripts/tests/ai-radio.sh`: the radio messages, in two hidden games, one after the other (B-381). Passed on 2026-12-31. A docking clearance that runs out is not in it.
 
 - `src/test/TestAiBridge.cpp`: the token file, eight kinds of refusal, an answer, no flight, closing during a call. 36 checks.
 - `copilot/test/changes.test.ts`: `pioneer_wait` tells only what has changed since the AI last saw the status (`copilot/src/changes.ts`, B-374).

@@ -43,6 +43,13 @@ local function letTheAIFly()
 	print('RADIOTEST FAIL the AI may not fly')
 end
 
+-- The ship of a new game has no autopilot
+local function installAutopilot()
+	local set, autopilot = Game.player:GetComponent('EquipSet'), require 'Equipment'.Get('misc.autopilot'):Instance()
+	local slot = set:GetFreeSlotForEquip(autopilot)
+	if not slot or not set:Install(autopilot, slot) then print('RADIOTEST FAIL the autopilot does not fit') end
+end
+
 local steps = {
 	talk = function()
 		Comms.Message('Proceed to bay 7', 'Port "A"')
@@ -51,10 +58,13 @@ local steps = {
 		Comms.Message('You target Mars, planet, 5 km')
 	end,
 	later = function() later = 60 end,
-	-- a line as an older version of the game has saved it
-	save = function() Game.GetCommsLines()[1].place = nil; Game.SaveGame('radio') end,
+	-- the oldest entry of the list, the same words twice, as an older version of the game has saved it
+	save = function()
+		for _, line in ipairs(Game.GetCommsLines()) do if line.text == 'Proceed to bay 7' then line.place = nil end end
+		Game.SaveGame('radio')
+	end,
 	-- the ship leaves, and other ships take every bay
-	leave = function() full = Game.player:GetDockedWith(); letTheAIFly(); print('RADIOTEST leaves ' .. tostring(full and Game.player:Undock())) end,
+	leave = function() full = Game.player:GetDockedWith(); letTheAIFly(); installAutopilot(); print('RADIOTEST leaves ' .. tostring(full and Game.player:Undock())) end,
 	look = function() end,
 }
 local write = LogBook.write

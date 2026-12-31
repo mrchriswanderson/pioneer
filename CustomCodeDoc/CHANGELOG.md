@@ -23,7 +23,7 @@ metadata:
 ## 2026-12-31 -- The AI copilot hears the radio
 
 **Work item:** B-381, [issue 393](https://github.com/mrchriswanderson/pioneer/issues/393)
-**Status:** `IN PROGRESS`, the test in a hidden game has not run yet
+**Status:** `LIVE-VERIFIED` in hidden games, for r3.2. No real AI has used it yet
 
 - [cs03](change-sets/cs03-ai-bridge.md): the messages of stations and other ships, at the left of the flight screen, reach the AI too, each one once. An important one ends its wait.
 - The AI can also read the list, with date, time and where the ship was. The place is saved with the game.
