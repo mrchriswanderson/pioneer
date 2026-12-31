@@ -185,6 +185,7 @@ Chris decided on 2026-12-29 that traders and police say where they are, and pira
 - **Traders, police and station traffic leave it on.** So the screen looks alive, as today.
 - **Pirates switch it off.** So does anybody who hides. Finding those is what sensors and arrays are for, and "no transponder" is a warning by itself.
 - **Yours can be switched off too**, by you, your AI or a program. Near a station that is against the law, and the first time brings only a warning.
+- **Lights are a switch of their own:** see [navigation lights](2026-12-31-navigation-lights.md) (B-357).
 - **It can lie**, later: false names (B-105) fit here.
 
 ## 5. The radar screen
