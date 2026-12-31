@@ -36,22 +36,22 @@
 <node id="gear_rear_right" name="gear_rear_right" type="NODE"><matrix sid="transform">1 0 0 4.2 0 0 -1 -8.6 0 1 0 -1.78 0 0 0 1</matrix><instance_geometry url="#gear_rear_right-mesh"><bind_material><technique_common><instance_material symbol="steel-material" target="#steel-material"/><instance_material symbol="dark-material" target="#dark-material"/><instance_material symbol="paint-material" target="#paint-material"/></technique_common></bind_material></instance_geometry></node>
 <node id="gear_rear_left" name="gear_rear_left" type="NODE"><matrix sid="transform">1 0 0 -4.2 0 0 -1 -8.6 0 1 0 -1.78 0 0 0 1</matrix><instance_geometry url="#gear_rear_left-mesh"><bind_material><technique_common><instance_material symbol="steel-material" target="#steel-material"/><instance_material symbol="dark-material" target="#dark-material"/><instance_material symbol="paint-material" target="#paint-material"/></technique_common></bind_material></instance_geometry></node>
 <node id="scoop_door" name="scoop_door" type="NODE"><matrix sid="transform">1 0 0 0 0 0 -1 10.55 0 1 0 -2.28 0 0 0 1</matrix><instance_geometry url="#scoop_door-mesh"><bind_material><technique_common><instance_material symbol="steel-material" target="#steel-material"/><instance_material symbol="ochre-material" target="#ochre-material"/></technique_common></bind_material></instance_geometry></node>
-<node id="thruster_linear_main_right" name="thruster_linear_main_right" type="NODE"><matrix sid="transform">1.45 0 0 4.2 0 0 -1.45 -12 0 1.45 0 0.1 0 0 0 1</matrix></node>
-<node id="thruster_linear_main_left" name="thruster_linear_main_left" type="NODE"><matrix sid="transform">1.45 0 0 -4.2 0 0 -1.45 -12 0 1.45 0 0.1 0 0 0 1</matrix></node>
-<node id="thruster_front_up_right" name="thruster_front_up_right" type="NODE"><matrix sid="transform">-0.42 0 0 3.35 0 -0.42 0 8.9 0 0 0.42 0.62 0 0 0 1</matrix></node>
-<node id="thruster_front_up_left" name="thruster_front_up_left" type="NODE"><matrix sid="transform">-0.42 0 0 -3.35 0 -0.42 0 8.9 0 0 0.42 0.62 0 0 0 1</matrix></node>
-<node id="thruster_front_down_right" name="thruster_front_down_right" type="NODE"><matrix sid="transform">0.42 0 0 3.35 0 -0.42 0 8.9 0 0 -0.42 -1.22 0 0 0 1</matrix></node>
-<node id="thruster_front_down_left" name="thruster_front_down_left" type="NODE"><matrix sid="transform">0.42 0 0 -3.35 0 -0.42 0 8.9 0 0 -0.42 -1.22 0 0 0 1</matrix></node>
-<node id="thruster_front_side_right" name="thruster_front_side_right" type="NODE"><matrix sid="transform">0 0 0.36 3.92 0.36 0 0 8.9 0 0.36 0 -0.3 0 0 0 1</matrix></node>
-<node id="thruster_front_side_left" name="thruster_front_side_left" type="NODE"><matrix sid="transform">0 0 -0.36 -3.92 -0.36 0 0 8.9 0 0.36 0 -0.3 0 0 0 1</matrix></node>
-<node id="thruster_linear_front_brake_right" name="thruster_linear_front_brake_right" type="NODE"><matrix sid="transform">-0.5 0 0 3.35 0 0 0.5 9.85 0 0.5 0 -0.3 0 0 0 1</matrix></node>
-<node id="thruster_linear_front_brake_left" name="thruster_linear_front_brake_left" type="NODE"><matrix sid="transform">-0.5 0 0 -3.35 0 0 0.5 9.85 0 0.5 0 -0.3 0 0 0 1</matrix></node>
-<node id="thruster_rear_up_right" name="thruster_rear_up_right" type="NODE"><matrix sid="transform">-0.42 0 0 4.2 0 -0.42 0 -7.6 0 0 0.42 1.98 0 0 0 1</matrix></node>
-<node id="thruster_rear_up_left" name="thruster_rear_up_left" type="NODE"><matrix sid="transform">-0.42 0 0 -4.2 0 -0.42 0 -7.6 0 0 0.42 1.98 0 0 0 1</matrix></node>
-<node id="thruster_rear_down_right" name="thruster_rear_down_right" type="NODE"><matrix sid="transform">0.42 0 0 4.2 0 -0.42 0 -6.7 0 0 -0.42 -1.78 0 0 0 1</matrix></node>
-<node id="thruster_rear_down_left" name="thruster_rear_down_left" type="NODE"><matrix sid="transform">0.42 0 0 -4.2 0 -0.42 0 -6.7 0 0 -0.42 -1.78 0 0 0 1</matrix></node>
-<node id="thruster_rear_side_right" name="thruster_rear_side_right" type="NODE"><matrix sid="transform">0 0 0.36 6.08 0.36 0 0 -7.6 0 0.36 0 0.1 0 0 0 1</matrix></node>
-<node id="thruster_rear_side_left" name="thruster_rear_side_left" type="NODE"><matrix sid="transform">0 0 -0.36 -6.08 -0.36 0 0 -7.6 0 0.36 0 0.1 0 0 0 1</matrix></node>
+<node id="thruster_linear_main_right" name="thruster_linear_main_right" type="NODE"><matrix sid="transform">5.0025 0 0 4.2 0 0 -5.0025 -12 0 5.0025 0 0.1 0 0 0 1</matrix></node>
+<node id="thruster_linear_main_left" name="thruster_linear_main_left" type="NODE"><matrix sid="transform">5.0025 0 0 -4.2 0 0 -5.0025 -12 0 5.0025 0 0.1 0 0 0 1</matrix></node>
+<node id="thruster_front_up_right" name="thruster_front_up_right" type="NODE"><matrix sid="transform">-1.449 0 0 3.35 0 -1.449 0 8.9 0 0 1.449 0.62 0 0 0 1</matrix></node>
+<node id="thruster_front_up_left" name="thruster_front_up_left" type="NODE"><matrix sid="transform">-1.449 0 0 -3.35 0 -1.449 0 8.9 0 0 1.449 0.62 0 0 0 1</matrix></node>
+<node id="thruster_front_down_right" name="thruster_front_down_right" type="NODE"><matrix sid="transform">1.449 0 0 3.35 0 -1.449 0 8.9 0 0 -1.449 -1.22 0 0 0 1</matrix></node>
+<node id="thruster_front_down_left" name="thruster_front_down_left" type="NODE"><matrix sid="transform">1.449 0 0 -3.35 0 -1.449 0 8.9 0 0 -1.449 -1.22 0 0 0 1</matrix></node>
+<node id="thruster_front_side_right" name="thruster_front_side_right" type="NODE"><matrix sid="transform">0 0 1.242 3.92 1.242 0 0 8.9 0 1.242 0 -0.3 0 0 0 1</matrix></node>
+<node id="thruster_front_side_left" name="thruster_front_side_left" type="NODE"><matrix sid="transform">0 0 -1.242 -3.92 -1.242 0 0 8.9 0 1.242 0 -0.3 0 0 0 1</matrix></node>
+<node id="thruster_linear_front_brake_right" name="thruster_linear_front_brake_right" type="NODE"><matrix sid="transform">-1.725 0 0 3.35 0 0 1.725 9.85 0 1.725 0 -0.3 0 0 0 1</matrix></node>
+<node id="thruster_linear_front_brake_left" name="thruster_linear_front_brake_left" type="NODE"><matrix sid="transform">-1.725 0 0 -3.35 0 0 1.725 9.85 0 1.725 0 -0.3 0 0 0 1</matrix></node>
+<node id="thruster_rear_up_right" name="thruster_rear_up_right" type="NODE"><matrix sid="transform">-1.449 0 0 4.2 0 -1.449 0 -7.6 0 0 1.449 1.98 0 0 0 1</matrix></node>
+<node id="thruster_rear_up_left" name="thruster_rear_up_left" type="NODE"><matrix sid="transform">-1.449 0 0 -4.2 0 -1.449 0 -7.6 0 0 1.449 1.98 0 0 0 1</matrix></node>
+<node id="thruster_rear_down_right" name="thruster_rear_down_right" type="NODE"><matrix sid="transform">1.449 0 0 4.2 0 -1.449 0 -6.7 0 0 -1.449 -1.78 0 0 0 1</matrix></node>
+<node id="thruster_rear_down_left" name="thruster_rear_down_left" type="NODE"><matrix sid="transform">1.449 0 0 -4.2 0 -1.449 0 -6.7 0 0 -1.449 -1.78 0 0 0 1</matrix></node>
+<node id="thruster_rear_side_right" name="thruster_rear_side_right" type="NODE"><matrix sid="transform">0 0 1.242 6.08 1.242 0 0 -7.6 0 1.242 0 0.1 0 0 0 1</matrix></node>
+<node id="thruster_rear_side_left" name="thruster_rear_side_left" type="NODE"><matrix sid="transform">0 0 -1.242 -6.08 -1.242 0 0 -7.6 0 1.242 0 0.1 0 0 0 1</matrix></node>
 <node id="navlight_red_1" name="navlight_red_1" type="NODE"><matrix sid="transform">0 0 -1 -6.6 -1 0 0 -0.3 0 1 0 0.1 0 0 0 1</matrix></node>
 <node id="navlight_green_1" name="navlight_green_1" type="NODE"><matrix sid="transform">0 0 1 6.6 1 0 0 -0.3 0 1 0 0.1 0 0 0 1</matrix></node>
 <node id="tag_landing" name="tag_landing" type="NODE"><matrix sid="transform">1 0 0 0 0 -1 0 0 0 0 -1 -3.65 0 0 0 1</matrix></node>

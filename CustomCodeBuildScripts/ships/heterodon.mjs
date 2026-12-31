@@ -21,6 +21,10 @@ export const MOVES = { gear_down: [0, 96], scoop_door: [120, 192] };   // frames
 // The mouth of the scoop: the opening inside, and where its door hangs
 export const MOUTH = { wide: 3.8, high: 2.5, middle: [0, -.8, -10.8], hinge: [0, -2.28, -10.55] };
 
+// A flame is as long and half as wide as the scale of its nozzle point. The same factor for all, because the game
+// works out the turning from how large the nozzles are next to each other.
+const FLAME = 3.45;
+
 // Nozzles: x (also mirrored), y, z, where the flame goes, its size, and whether it only pushes and never turns
 const NOZZLES = [
 	['main', 4.2, .1, 12.0, [0, 0, 1], 1.45, true],
@@ -129,7 +133,7 @@ export function ship(detail = 0) {
 /** Nozzles, lights, cameras and the places of parts. All have a +z that points away from the ship. */
 export function points() {
 	const out = [], AHEAD = [0, 0, -1], put = (name, at, to, size) => out.push({ name, matrix: looking(at, to, size) });
-	for (const [key, x, y, z, to, size, only] of NOZZLES) for (const [side, s] of [['right', 1], ['left', -1]]) put(`thruster_${only ? 'linear_' : ''}${key}_${side}`, [s*x, y, z], [s*to[0], to[1], to[2]], size);
+	for (const [key, x, y, z, to, size, only] of NOZZLES) for (const [side, s] of [['right', 1], ['left', -1]]) put(`thruster_${only ? 'linear_' : ''}${key}_${side}`, [s*x, y, z], [s*to[0], to[1], to[2]], size*FLAME);
 	put('navlight_red_1', [-6.6, .1, .3], [-1, 0, 0]); put('navlight_green_1', [6.6, .1, .3], [1, 0, 0]);
 	put('tag_landing', [0, -3.65, 0], [0, -1, 0]);
 	put('tag_camera_front', [0, 2.7, -9.4], AHEAD); put('tag_camera_rear', [0, .6, 10.4], [0, 0, 1]); put('tag_camera_left', [-6.9, .4, 0], [-1, 0, 0]);

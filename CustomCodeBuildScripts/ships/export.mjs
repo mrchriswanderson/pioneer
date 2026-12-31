@@ -11,7 +11,8 @@ for (const s of [heterodon]) {
 	const folder = path.join(path.dirname(fileURLToPath(import.meta.url)), '../../data/models/ships', s.NAME), write = (name, text) => fs.writeFileSync(path.join(folder, name), text);
 	fs.mkdirSync(folder, { recursive: true });
 	['hi', 'mid', 'low'].forEach((name, i) => {
-		const parts = s.ship(i);
+		// Own names in each level: every copy of a model finds its moving parts by name, and would move only the first of the same name
+		const parts = s.ship(i).map(p => ({ ...p, name: i ? `${p.name}_${name}` : p.name }));
 		write(`${s.NAME}_${name}.dae`, dae(parts, i ? [] : s.points()));
 		console.log(`${s.NAME}_${name}: ${parts.reduce((t, p) => t+triangles(p.faces).length, 0)} triangles`);
 	});
