@@ -150,8 +150,12 @@ switches it back. No enemy of the game fires missiles by itself, so the practice
 
 A station told the ship its docking bay, the captain read it at the left of the flight screen, and the AI had nothing of it. Chris: "Do we have a way for AI to get message sent?" ([issue 393](https://github.com/mrchriswanderson/pioneer/issues/393).)
 
-- **Each new message comes once,** with the next answer, as `radio_messages`: the game's time, the sender, the text, and "(important)" where the game shows it in yellow or red. An important one ends `pioneer_wait` at once.
+- **Each new message comes once,** with the next answer, as `radio_messages`: the game's time, the sender, the text, the date and the place when they changed, and "(important)" where the game shows it in yellow or red. An important one ends `pioneer_wait` at once.
 - **`pioneer_status` shows the last four that came before,** as `radio_heard`. So an AI that connects later, or after a load, knows them too.
+- **A list to check** (Chris: "for it to get a list of message to check"): `pioneer_log` with `radio`, newest first, 10 at a time, with `skip` for older ones. `radio_all` also has the lines about the target.
+- **Date, time and place** (Chris: "we need location and date and time"). The place is where our ship was: the star system and the station or body. It is one more field, `place`, in the game's own line, so it is saved
+  with the game. Lines from older saves have none, and are shown without. Where the sender was is not known: the game keeps only a name.
+- What the AI does with them is in its handbook, `work/flying.md` sec. 7.
 - **Left out:** lines about the target, which the status has, and the same words again within 10 seconds.
 - `data/modules/AIBridge/Radio.lua` listens at `Game.AddCommsLogLine`, where all these lines pass.
 

@@ -1845,6 +1845,7 @@ local commands = {
 
 	log = { args = { show = 'string', limit = 'number', skip = 'number', note = 'string' }, run = function(a)
 		if a.note then Memory.touch(); return LogBook.write(a.note) end
+		if a.show == 'radio' or a.show == 'radio_all' then return require 'modules.AIBridge.Radio'.list(a, array()) end -- B-381
 		return LogBook.read(a, array)
 	end },
 
@@ -2036,7 +2037,7 @@ local function reply(id, result, problem)
 		ok = problem == nil, error = problem, result = result, game = S.game, busy = S.program ~= nil,
 		memory = S.told ~= client and Memory.read(array) or nil, -- cs19: goes along until the AI has had it
 		player_messages = unseen(S.messages, S.seen), events = unseen(S.events, S.seen),
-		radio_messages = unseen(S.radio, S.seen), -- B-381
+		radio_messages = require 'modules.AIBridge.Radio'.new(S.radio, S.seen, array()), -- B-381
 	})
 end
 
@@ -2047,7 +2048,7 @@ local function checkWaits()
 	for i = #waits, 1, -1 do
 		local w, why = waits[i], nil
 		for _, e in ipairs(unseen(S.events, S.seen)) do why = why or e.wake or nil end
-		for _, m in ipairs(unseen(S.radio, S.seen)) do why = why or m.important and 'an important radio message' or nil end -- B-381
+		why = why or require 'modules.AIBridge.Radio'.wakes(S.radio, S.seen) -- B-381
 		if #unseen(S.messages, S.seen) > 0 then why = 'the player wrote' end
 		if not why and Engine.nowTime >= w.ends then why = 'time is up' end
 		if why or not AIBridge.IsWaiting(w.id) then

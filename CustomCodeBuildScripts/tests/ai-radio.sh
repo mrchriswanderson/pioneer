@@ -10,10 +10,10 @@
 #   FORK: cs03 -- CustomCodeDoc/change-sets/cs03-ai-bridge.md
 #   The AI copilot gets the radio messages that the player sees (B-381). Starts the game in a hidden window, and asks its local
 #   web server as an AI would: each message comes once, with time and sender, an important one ends the wait, lines about the
-#   target are left out, and the status shows the older ones.
+#   target are left out, and the status shows the older ones. Then the list, and the same list after the game was saved and loaded.
 #   Started by CustomCodeBuildScripts/test-mac.sh.
 #
-#   Limit: 60 seconds
+#   Limit: 90 seconds
 #-------------------------------------------------------------------------------------/
 
 set -euo pipefail
@@ -35,6 +35,8 @@ local steps = {
 		Comms.Message('You target Mars, planet, 5 km')
 	end,
 	later = function() later = 60 end,
+	-- a line as an older version of the game has saved it
+	save = function() Game.GetCommsLines()[1].place = nil; Game.SaveGame('radio') end,
 }
 local write = LogBook.write
 LogBook.write = function(text)
@@ -51,8 +53,24 @@ Event.Register('onGameStart', function() print('RADIOTEST ready') end)
 LUA
 
 cd "$ROOT"
-"${PIONEER:-$ROOT/build/pioneer}" -sa=0,0,0,0,18 HiddenWindow=1 DisableSound=1 HeadtrackingPort=0 EnableJoystick=0 VSync=1 > "$LOG" 2>&1 &
-game=$!
+
+# Function open_game - Start the game, and wait for the flight. Arguments: its options
+open_game() {
+  GAME_ID='' SEEN=0
+  "${PIONEER:-$ROOT/build/pioneer}" "$@" HiddenWindow=1 DisableSound=1 HeadtrackingPort=0 EnableJoystick=0 VSync=1 > "$LOG" 2>&1 &
+  game=$!
+  until grep -q 'RADIOTEST ready' "$LOG"; do kill -0 "$game" 2>/dev/null || fail "the game stopped by itself"; sleep 0.2; done
+  sleep 2
+}
+
+# Function close_game - Quit the game normally
+close_game() {
+  local status=0
+  kill -TERM "$game"
+  wait "$game" || status=$?
+  [ "$status" -eq 0 ] || fail "the game ended with exit status $status"
+  if grep -E '^(Error|Fatal)|[.]lua:[0-9]+: |Lua UI code' "$LOG"; then fail "the game reported an error"; fi
+}
 
 # Function fail - Show the end of the game's log and the reason, and stop the game
 fail() {
@@ -76,12 +94,20 @@ ask() {
   echo "$1 $2: $RADIO"
 }
 
-GAME_ID='' SEEN=0
-until grep -q 'RADIOTEST ready' "$LOG"; do kill -0 "$game" 2>/dev/null || fail "the game stopped by itself"; sleep 0.2; done
-sleep 2
+# Function list - Read the list. Arguments: the arguments in JSON. LIST gets the lines
+list() {
+  ask log "$1"
+  LIST=$(python3 -I -c 'import json, sys; r = json.load(sys.stdin)["result"]; print("\n".join(r["radio"] + ["older: %d" % r["older"]]))' <<< "$ANSWER")
+  echo "$LIST"
+}
+
+# the date, the time, and the place of our ship
+WHEN='^[^][]*[0-9]{2}:[0-9]{2}[^][]*' WHERE='\[Sol, (docked at|landed on|near) [^]]+\] '
+
+open_game -sa=0,0,0,0,18
 ask status '{}'
 ask log '{"note":"talk"}'
-grep -Eq '^[0-9]{2}:[0-9]{2} Port "A": Proceed to bay 7[|][0-9]{2}:[0-9]{2} Welcome to our space$' <<< "$RADIO" || fail "not the two messages, once each, without the target"
+grep -Eq "${WHEN}${WHERE}"'Port "A": Proceed to bay 7[|][0-9]{2}:[0-9]{2} Welcome to our space$' <<< "$RADIO" || fail "not the two messages, once each, without the target"
 ask wait '{"max_s":1}'
 [ -z "$RADIO" ] || fail "a message came twice"
 grep -q '"ended_because":"time is up"' <<< "$ANSWER" || fail "the wait ended without a reason"
@@ -94,12 +120,28 @@ ask wait '{"max_s":30}'
 grep -q '"ended_because":"an important radio message"' <<< "$ANSWER" || fail "an important message does not end the wait"
 grep -Eq '^[0-9]{2}:[0-9]{2} [(]important[)] Port "A": Your clearance has expired$' <<< "$RADIO" || fail "not the important message"
 
-kill -TERM "$game"
-status=0
-wait "$game" || status=$?
-[ "$status" -eq 0 ] || fail "the game ended with exit status $status"
-if grep -E '^(Error|Fatal)|[.]lua:[0-9]+: |Lua UI code' "$LOG"; then fail "the game reported an error"; fi
-echo "The AI gets each radio message once, and an important one at once."
+list '{"show":"radio","limit":3}'
+sed -n 1p <<< "$LIST" | grep -Eq "${WHEN}${WHERE}"'[(]important[)] Port "A": Your clearance has expired$' || fail "not the newest message first"
+sed -n 2p <<< "$LIST" | grep -Eq "${WHEN}${WHERE}"'Welcome to our space$' || fail "not the second message"
+sed -n 3p <<< "$LIST" | grep -Eq "${WHEN}${WHERE}"'Port "A": Proceed to bay 7 x 2$' || fail "the repeated message is not one line"
+list '{"show":"radio","limit":1,"skip":1}'
+sed -n 1p <<< "$LIST" | grep -q 'Welcome to our space$' || fail "skip does not lead to older messages"
+list '{"show":"radio_all"}'
+grep -q 'You target Mars' <<< "$LIST" || fail "radio_all leaves out the target"
+BEFORE=$LIST
+ask log '{"note":"save"}'
+grep -q '"step":"save"' <<< "$ANSWER" || fail "not saved"
+close_game
+
+open_game -g LoadSave=radio
+ask status '{}'
+[ -z "$RADIO" ] || fail "old messages come as new ones after a load"
+grep -Eq '"radio_heard":\[.*Your clearance has expired"\]' <<< "$ANSWER" || fail "the status after a load does not show the older messages"
+list '{"show":"radio_all"}'
+[ "$(sed '$d' <<< "$LIST" | sed '$d')" = "$(sed '$d' <<< "$BEFORE" | sed '$d')" ] || fail "the messages are not the same after a load"
+[ "$(sed '$d' <<< "$LIST" | grep -vc '\[')" -eq 1 ] || fail "a line without a place is not shown as it is"
+close_game
+echo "The AI gets each radio message once, an important one at once, and a list with date, time and place, also after a load."
 
 #=====================================================================================\
 # Change Log (oldest first; add new entries at the end)
