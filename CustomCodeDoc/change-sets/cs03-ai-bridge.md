@@ -25,6 +25,10 @@ that exchanged two files with the MCP server. A mod cannot open a port, so this 
 
 ## 2. The design
 
+**The rule: data, not pictures** (Chris, 2026-12-31: "We do not want the AI Copilot to do things by picture. We need to code this into the connection to the AI Copilot"). What the AI needs to know comes as data through this connection.
+A picture ([cs81](cs81-ai-pictures.md)) stays for how something looks, and for finding a fault. So a new thing on a screen that matters for a flight gets a field or a tool too. The AI asks the tools first, and says so when only a picture had the answer.
+What is still missing is in [issue 399](https://github.com/mrchriswanderson/pioneer/issues/399) (B-386).
+
 | Part | Does |
 | --- | --- |
 | `src/aibridge/AiBridge.cpp` | The web server, on threads of its own. It checks each request and puts it in a queue. It never touches the game |
@@ -146,7 +150,26 @@ new game, so that nothing is left of the one before. A new ship has empty shield
 they all use: `SaveGameManager::SaveGame` in `src/SaveGameManager.cpp`. `AIBridge.AllowSaves` switches it, and the end of the practice game
 switches it back. No enemy of the game fires missiles by itself, so the practice script fires them, one every 12 seconds.
 
+### The radio messages (B-381, 2026-12-31)
+
+A station told the ship its docking bay, the captain read it at the left of the flight screen, and the AI had nothing of it. Chris: "Do we have a way for AI to get message sent?" ([issue 393](https://github.com/mrchriswanderson/pioneer/issues/393).)
+
+- **Each new message comes once,** with the next answer, as `radio_messages`: the game's time, the sender, the text, the date and the place when they changed, and "(important)" where the game shows it in yellow or red. An important one ends `pioneer_wait` at once.
+- **`pioneer_status` shows the last four that came before,** as `radio_heard`. So an AI that connects later, or after a load, knows them too.
+- **A list to check** (Chris: "for it to get a list of message to check"): `pioneer_log` with `radio`, newest first, 10 at a time, with `skip` for older ones. `radio_all` also has the lines about the target.
+- **Date, time and place** (Chris: "we need location and date and time"). The place is where our ship was: the star system and the station or body. It is one more field, `place`, in the game's own line, so it is saved
+  with the game. Lines from older saves have none, and are shown without. Where the sender was is not known: the game keeps only a name.
+- **A refused docking ends the wait too** (Chris: "We need to make sure the AI Copilot also gets notified so it can change orders"). It did before, with the reason. Now the reason also says what the ship does since then,
+  such as "The ship holds its place now, 15 km from Kaliurip", and that nobody asks again. The same for too much gravity or pressure, and for an orbit that is not possible. A docking clearance that runs out ends the wait as well.
+  It does so after 10 minutes of game time (`src/SpaceStation.h`); `wiki/basic-flight.md` said 5.
+- What the AI does with them is in its handbook, `work/flying.md` sec. 7.
+- **The landing gear** is in `pioneer_status` too, as `landing_gear`: up, down or moving.
+- **Left out:** lines about the target, which the status has, and the same words again within 10 seconds.
+- `data/modules/AIBridge/Radio.lua` listens at `Game.AddCommsLogLine`, where all these lines pass.
+
 ## 3. Tests (2026-12-26)
+
+- `CustomCodeBuildScripts/tests/ai-radio.sh`: the radio messages, in two hidden games, one after the other (B-381). Passed on 2026-12-31. A docking clearance that runs out is not in it.
 
 - `src/test/TestAiBridge.cpp`: the token file, eight kinds of refusal, an answer, no flight, closing during a call. 36 checks.
 - `copilot/test/changes.test.ts`: `pioneer_wait` tells only what has changed since the AI last saw the status (`copilot/src/changes.ts`, B-374).

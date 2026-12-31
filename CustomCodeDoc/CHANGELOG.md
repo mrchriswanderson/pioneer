@@ -20,6 +20,24 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-31 -- The AI copilot hears the radio
+
+**Work item:** B-381, [issue 393](https://github.com/mrchriswanderson/pioneer/issues/393)
+**Status:** `LIVE-VERIFIED` in hidden games, for r3.2. No real AI has used it yet
+
+- [cs03](change-sets/cs03-ai-bridge.md): the messages of stations and other ships, at the left of the flight screen, reach the AI too, each one once. An important one ends its wait.
+- The AI can also read the list, with date, time and where the ship was. The place is saved with the game.
+- When the autopilot gives up, for example because a port refuses the docking, the AI also hears what the ship does now. A docking clearance that runs out ends its wait too.
+- The AI sees whether the landing gear is up or down. The rule "data, not pictures" is in the design and in the AI's handbook, and B-386 lists what is still missing.
+- `wiki/basic-flight.md`: a docking clearance expires after 10 minutes of game time, not 5.
+
+## 2026-12-31 -- The AI copilot goes on after a lost ship
+
+**Work item:** B-377, [issue 384](https://github.com/mrchriswanderson/pioneer/issues/384)
+**Status:** `LIVE-VERIFIED` in hidden games, for r3.2. No real AI has used it yet
+
+- [cs29](change-sets/cs29-escape-pod.md) sec. 6: the AI sees in the ship's status that everybody is in the escape pod, and it can choose "Go to the station now". That ends a pause too. It needs "Let the AI fly".
+
 ## 2026-12-31 -- The mining ship no longer flies into the ground
 
 **Work item:** B-359, [issue 354](https://github.com/mrchriswanderson/pioneer/issues/354)

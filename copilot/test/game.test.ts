@@ -6,7 +6,7 @@ import type { AddressInfo } from "node:net";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test, type TestContext } from "node:test";
-import { Game, GameError } from "../src/game.ts";
+import { Game, GameError, news } from "../src/game.ts";
 
 async function fakeGame(t: TestContext, answer: (request: any) => object, api = 1) {
   const requests: any[] = [];
@@ -41,6 +41,16 @@ test("a player's line is confirmed only after the AI has it", async (t) => {
   await game.call("status");
   assert.deepEqual(fake.requests.map((r) => r.seen), [0, 0, 7]);
   assert.deepEqual(fake.requests.map((r) => r.game), [undefined, "g1", "g1"]);
+});
+
+test("a radio message is told as one line of text, and confirmed like the player's words", async (t) => {
+  const fake = await fakeGame(t, () => ({ radio_messages: [{ id: 9, time: 1, important: false, text: "10:00 Port: Welcome" }] }));
+  const game = new Game(fake.file);
+  const reply = await game.call("status");
+  assert.deepEqual(news(reply), { radio_messages: ["10:00 Port: Welcome"] });
+  game.delivered(reply);
+  await game.call("status");
+  assert.equal(fake.requests[1].seen, 9);
 });
 
 test("a refusal carries the reason and the player's words", async (t) => {

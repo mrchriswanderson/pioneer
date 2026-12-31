@@ -18,7 +18,7 @@ run does not say that the game looks right.
 CustomCodeBuildScripts/test-mac.sh
 ```
 
-Expected at the end: `Total: 0 FAIL, 38 PASS`, with one PASS for each script in `CustomCodeBuildScripts/tests/`. For one test, name it:
+Expected at the end: `Total: 0 FAIL, 39 PASS`, with one PASS for each script in `CustomCodeBuildScripts/tests/`. For one test, name it:
 `CustomCodeBuildScripts/test-mac.sh --no-build renderer`.
 
 **The command starts all tests at the same time**, which is some 30 games at once. That is too much for a Mac that somebody plays on, and
@@ -32,7 +32,7 @@ slow games can reach their limits. So for now a full run goes one test after the
 | `fork` | Our changes to upstream's files are all there: `verify-fork.sh` | 30 s |
 | `quit-in-jump` | The game quits in the middle of a jump to another star, without an error | 90 s |
 | `autosave` | The game saves at docking, on the way and at the end when nobody chose, and saves nothing when autosave is off | 90 s |
-| `escape-pod` | A lost ship ends in the escape pod and at a station: in a fight, in a crash, without a station, from old saves. Combat practice has no pod | 300 s |
+| `escape-pod` | A lost ship ends in the escape pod and at a station: in a fight, in a crash, without a station, from old saves. The AI copilot can go on from a paused pod, when it may fly. Combat practice has no pod | 300 s |
 | `distress-call` | A ship without fuel gets help and pays: from a station, without a station, with too little money, after loading. A pirate may come. The call ends when the ship is lost. Not in combat practice | 300 s |
 | `age` | Everybody has an age, also from a saved game without ages, and keeps it. The screens, the hiring advert and the AI show it. A trip through hyperspace counts | 150 s |
 | `mining` | The starter ship with a mining cannon mines a ton on an asteroid without damage, and stops above the ground. A planet and an asteroid with a station are refused | 180 s |
@@ -46,6 +46,7 @@ slow games can reach their limits. So for now a full run goes one test after the
 | `find-my-ship` | The system map centers on the ship: docked, in orbit, in the flat atlas, when it showed another star, and with the button on the bar at the top of the screen | 90 s |
 | `ship-parts` | The AI copilot's orders to sell, buy and swap parts of the ship: the prices, the questions, what is refused, and that the old part comes back when the new one does not go in. The same for a trade of the whole ship. It starts no game: the station and the money are stand-ins | 60 s |
 | `ai-radar` | The AI finds ships 50, 5,000 and 900,000 km away, as many as the radar draws, and only near ones without a radar. A far ship cannot be scanned | 120 s |
+| `ai-radio` | The AI copilot gets each radio message once, an important one at once, and none about the target. Its list has date, time and place, also after a load. A refused docking ends its wait at once | 240 s |
 | `ai-pictures` | The AI gets a picture in flight and of the system map without ships, in the right size. It gets none too soon, with ships on the map, with the settings open, or when the player has switched it off. F12 works, and only the newest 40 stay | 150 s |
 | `flight-recorder` | The AI asks how the ship moves: docked, on a trip, and while the ship turns on and on. The warning wakes a call that waits, another call is answered meanwhile, and after damage the last minute is in the log | 150 s |
 | `slow-moves` | A heavy ship moves slowly without the autopilot: it holds still in a station that turns, stops before a wall, turns beside it, and leaves through the exit from point to point. The AI does the same over the web server, and wrong orders are refused. Above the ground, and after loading a game that was saved during a move | 600 s |
@@ -115,6 +116,7 @@ A correction after the full run needs the tests of what it touches again, and th
 | When | What |
 | --- | --- |
 | 2026-12-31 | The full run before a release, and its results in test-results.md. |
+| 2026-12-31 | `ai-radio`. |
 | 2026-12-31 | `mining-height`. |
 | 2026-12-31 | `automatic-run`. |
 | 2026-12-31 | `start-options`. |
