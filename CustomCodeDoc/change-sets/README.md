@@ -12,7 +12,7 @@ metadata:
 **What this is.** Every change we carry in one of upstream's files. Check each upstream merge against it, because a merge
 can undo a change without any error.
 
-**The next number is cs61.** cs13 was not used here. cs28, cs31, cs43, cs44, cs46, cs48 to cs50, cs53, cs55 and cs57 are on branches of their own. Numbers are never used twice.
+**The next number is cs65.** cs13 was not used here. cs28, cs31, cs43, cs44, cs46, cs48 to cs50, cs53, cs55, cs57 and cs59 to cs63 are on branches of their own. cs64 is a design only. Numbers are never used twice.
 
 | # | Change set | Status | Document | Work item |
 | --- | --- | --- | --- | --- |
@@ -25,6 +25,7 @@ can undo a change without any error.
 | cs07 | Missions with a story, and the agent that writes them | `LIVE-VERIFIED` | [cs07-story-missions.md](cs07-story-missions.md) | B-069 |
 | cs08 | Scanning ships, pilots with different skill, the chance of winning | `COMMITTED` | [cs08-scan-and-pilots.md](cs08-scan-and-pilots.md) | B-072, B-075, B-076 |
 | cs59 | Only the rocks that matter show their names on the flight screen | `LIVE-VERIFIED` | [cs59-rock-names.md](cs59-rock-names.md) | B-281 |
+| cs64 | Keep your parts when you trade in your ship | Design, nothing is built | [cs64-keep-parts.md](cs64-keep-parts.md) | B-309 |
 | cs52 | Rocks with real weight | `LIVE-VERIFIED` | [cs52-real-rocks.md](cs52-real-rocks.md) | B-217 |
 | cs51 | Mined pieces look like rocks | `LIVE-VERIFIED` | [cs51-mined-rocks.md](cs51-mined-rocks.md) | B-216 |
 | cs58 | A game that is saved while a beam laser fires can be opened again | `AWAITING REVIEW` | [cs58-beam-saves.md](cs58-beam-saves.md) | B-262 |
@@ -143,6 +144,7 @@ What an upstream merge could break, per change set.
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | cs64, a design. |
 | 2026-12-30 | cs51, cs52. |
 | 2026-12-30 | cs51. |
 | 2026-12-30 | cs58. |

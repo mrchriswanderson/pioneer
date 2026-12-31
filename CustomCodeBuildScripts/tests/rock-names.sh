@@ -3,8 +3,8 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/tests/rock-names.sh
-# Version: 1.0.0
-# Changed: 2026-12-30 12:05:00 PM PST
+# Version: 1.0.1
+# Changed: 2026-12-30 05:10:00 PM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   FORK: cs59 -- CustomCodeDoc/change-sets/cs59-rock-names.md
@@ -79,7 +79,10 @@ Event.Register('onPlayerCatchTooFast', function(piece, speed) say('too fast: %s 
 -- what the flight screen really writes, and what it was given
 local written, groups, names, text = {}, {}, Rocks.names, ui.addStyledText
 Rocks.names = function(g, ...) groups, written = g, {}; return names(g, ...) end
-ui.addStyledText = function(pos, a, b, label, ...) written[#written + 1] = tostring(label); return text(pos, a, b, label, ...) end
+ui.addStyledText = function(pos, a, b, label, color, ...)
+	if color ~= ui.theme.colors.black then written[#written + 1] = tostring(label) end -- not the edge around the name of a target (cs72)
+	return text(pos, a, b, label, color, ...)
+end
 
 local function isRock(b) return b:exists() and b:IsCargoContainer() and b:IsRock() end
 local function check(what)
@@ -165,4 +168,5 @@ echo "Only the nearest rocks, the valuable ones and the target show their names.
 # Change Log (oldest first; add new entries at the end)
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # 2026-12-30 - 1.0.0: First version, for cs59 (B-281).
+# 2026-12-30 - 1.0.1: The black edge around the name of a target (cs72) does not count as a name.
 #-------------------------------------------------------------------------------------/

@@ -39,6 +39,8 @@ Not in here: names that lie on each other or on the instruments (B-282).
 
 ## 4. Tests
 
-`CustomCodeBuildScripts/tests/rock-names.sh` lets a cloud grow and counts the names that the flight screen writes. It passes (2026-12-30): with 24 dots of rocks on the screen, 9 had names, 4 of them precious metals. The farthest rock had none until it was the target, and moons kept theirs.
+`CustomCodeBuildScripts/tests/rock-names.sh` lets a cloud grow and counts the names that the flight screen writes. It passes (2026-12-30): with 24 dots of rocks on the screen, 9 had names, 4 of them precious metals. The farthest rock had none until it was the target, and moons kept theirs. It also passes together with all other changes of test copy 4: 28 dots, 8 names, 2 of them precious metals.
+
+**With cs72** the place that the ship flies to keeps its name too (`target_color`). Without cs72 that value is always empty, so nothing changes.
 
 **Not tested:** the name under the mouse, and how it looks in a picture.
