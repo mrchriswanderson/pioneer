@@ -155,6 +155,7 @@ private:
 	FrameId m_frameId; // last frame of ship
 	bool m_suicideRecovery;
 	bool m_waitForTurns = false; // FORK: cs53. Not saved, as below
+	bool m_chasesAround = false; // FORK: cs53, flies around the planet after a goal in orbit, although the way is clear. Not saved: it is found again
 	double m_brakeShare = 1.0; // FORK: cs53. Not saved: only the mining sets it, and it makes a new flight after loading
 };
 

@@ -58,6 +58,10 @@ The straight way to a goal can be clear of the moon that the ship leaves, and th
 height of the highest mountains, and burned about 5% of its tank there. **Now** the autopilot looks ahead (`ThrustsInto`). When its thrust leads too near to the moon, it first flies along the ground and up a little, until the way is free.
 Only when the goal is elsewhere, not in an orbit around the same body.
 
+### A station that flies away around the planet (B-300)
+
+From Mars the ship often reaches Earth far behind Torvalds Platform. It flies around Earth after the station. As soon as the straight way was clear, it turned towards the station and matched its speed, which so far around the planet points down into it. The ship
+sank, saved itself, and began again until the tank was empty. r3.1 does the same. **Now** it looks ahead here too, and keeps flying around the planet until the station is near enough (`m_chasesAround`).
 
 ## 3. Time slows down by itself (Chris, 2026-12-30)
 
@@ -150,7 +154,8 @@ The time left is counted in seconds of game time, for a ship that brakes evenly:
   | --- | --- | --- |
   | Fly to Thebe, 67 t, two minutes of flying and braking: fuel at the end | 80.9% | 84.8%, at the same place within 0.3 km |
   | Amalthea to the port of Thebe, 67 t: fuel after docking | 73.1% | 76.7% |
-  | Mars to Torvalds Platform near Earth, 11 t (B-300) | Twice stuck beside Earth until the tank was empty | Docked, 20.5% left. One flight |
+  | Mars to Torvalds Platform near Earth, 11 t (B-300) | Stuck beside Earth: 3 flights of 4, and 1 of 1 with r3.1 | Docked, 23.3% left. One flight |
+  | The same, from a save in the middle of the stuck part, 20% left | Stuck | Docked, 17% left |
   | Docking at Torvalds Platform, 11 t: fuel for the last 2 km | 22.9% to 20.5% | 22.9% to 22.7% |
   | High orbit of Thebe, and of Jupiter, ordered while flying away from Thebe | Not flown to the end | Both end in a round orbit |
 

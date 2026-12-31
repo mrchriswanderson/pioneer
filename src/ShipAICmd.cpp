@@ -1255,7 +1255,7 @@ bool AICmdFlyTo::TimeStepUpdate()
 	if ((m_target && body != m_target) || (targframe && (!m_tangent || body != targframe->GetBody()))) {
 		int coll = CheckCollision(m_dBody, reldir, targdist, targetAlt, m_endvel, erad);
 		if (coll == 0) { // no collision
-			if (m_child) {
+			if (m_child && !m_chasesAround) { // FORK: cs53
 				m_child.reset();
 			}
 		} else if (coll == 1) { // below feature height, target not below
@@ -1305,6 +1305,28 @@ bool AICmdFlyTo::TimeStepUpdate()
 	const vector3d perpdir = (perpspeed > 1e-30) ? perpvel / perpspeed : vector3d(0, 0, 1);
 
 	double sidefactor = perpspeed / (tt * 0.5);
+
+	// FORK: cs53 -- the way to a goal in orbit can be clear, but far around the planet the goal moves in another direction than the ship. Matching that
+	// takes long and leads down into the planet. The ship then flew around, turned to the goal too early, sank, and began again until its tank was empty.
+	// So keep flying around until the goal is near enough
+	if (!m_waitForTurns && !m_tangent && body && body->IsType(ObjectType::TERRAINBODY) && targetAlt > erad && !Leaves(m_frameId, targframeId)) {
+		const vector3d pos = m_dBody->GetPosition();
+		const double accel = m_prop->GetAccelFwd(), side = std::min(sidefactor, accel);
+		const vector3d thrust = perpdir * side + reldir * sqrt(accel * accel - side * side) * (curspeed > tt * maxdecel ? -1.0 : 1.0);
+		const double seconds = side > 0.0 ? perpspeed / side : 0.0;
+		m_chasesAround = AutopilotArrival::ThrustsInto(pos, m_dBody->GetVelocity(), thrust, GetGravityAtPos(m_frameId, pos) * pos.LengthSqr(), erad * (m_chasesAround ? 1.01 : 1.0), seconds);
+		if (m_chasesAround) {
+			if (!m_child) m_child.reset(new AICmdFlyAround(m_dBody, body, erad * 1.05, 0.0));
+			static_cast<AICmdFlyAround *>(m_child.get())->SetTargPos(targpos);
+			ProcessChild();
+			m_state = -4;
+			return false;
+		}
+		m_child.reset();
+	} else if (m_chasesAround) {
+		m_chasesAround = false;
+		m_child.reset();
+	}
 	if (curspeed - m_endvel  > (tt + timestep) * maxdecel || maxdecel < sidefactor) {
 		m_prop->AIFaceDirection(relvel, 0.0, aimTime);
 		m_prop->AIMatchVel(targvel + targfall * timestep); // FORK: cs53
