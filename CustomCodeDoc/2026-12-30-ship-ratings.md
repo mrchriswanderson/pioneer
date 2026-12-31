@@ -126,7 +126,15 @@ Small is below 150 t with a full load, medium below 2,000 t. **FAIL:** less than
 | [measure-ships.sh](../CustomCodeBuildScripts/measure-ships.sh) | Flies every ship in one hidden game: 100 km to a station in orbit at 1x, docking, and a landing on the ground at 10x. Time, fuel, damage, and with cs74 the degrees turned | **Written, never run** |
 | `ship-rate.ts --flights` | Puts those flights beside the formulas. More than twice the fuel that a trip should cost needs a look | Tried with made-up flights only |
 
-**A new ship is good when** it has no FAIL, a grade that fits its price, and docks and lands without damage. The first test flights wait for two things: a gentler autopilot (B-251), because its fault would hide the ship's own numbers, and a free slot for a test game.
+**A new ship is good when** it has no FAIL, a grade that fits its price, and docks and lands without damage. The first test flights use the gentler autopilot (B-251, `fd16d5e8c`), and wait for a free slot for a test game.
+
+**What each value holds of the autopilot's fault:**
+
+| Value | Holds it? |
+| --- | --- |
+| Everything in sec. 3, also "Docking size" | No. It is calculated from the ship files |
+| The flights "trip" and "land" | Much less than before, with the gentler autopilot |
+| **The flight "dock", at a station in orbit** | **Yes, for every ship.** Beside a turning station the ship still jitters around its long axis. That took about 2.5% of a `kanara`'s tank in one docking. So its fuel says nothing about the ship until that is repaired. Its time and damage do |
 
 **Not measured by either:** take-off, fights, flying by hand, and how it feels.
 
@@ -169,4 +177,5 @@ Small is below 150 t with a full load, medium below 2,000 t. **FAIL:** less than
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | Sec. 5: which flights still hold the fault of the autopilot. |
 | 2026-12-30 | First version (Chris). |
