@@ -208,7 +208,7 @@ It has one system, a reason that is written in the game, and three possible ends
 
 ### 4.5 A station that is damaged
 
-**Shots do nothing to a station today,** and its model cannot look broken. So "damaged" is a state that a script keeps: empty shelves, no repairs, few adverts, and police that do not come.
+**Shots do nothing to a station today,** and its model cannot look broken. So "damaged" is a state that a script keeps: empty shelves, no repairs, few adverts, and police that do not come. Real damage from hits and shots is a separate entry for r9, B-352 ([issue 336](https://github.com/mrchriswanderson/pioneer/issues/336)).
 
 **It can be repaired by bringing goods:** metal alloys, machinery, medicine. That joins industry ([draft](2026-12-29-industry.md)), and it is work for months after the last shot. No station is ever removed, because saved games point to places by their number.
 
@@ -405,4 +405,5 @@ piece, and everything that one can see of it stays in r7.
 
 | When | What |
 | --- | --- |
+| 2026-12-31 | Sec. 4.5: real damage to stations is B-352, for r9 (Chris). |
 | 2026-12-29 | First version (Chris: "Yes let us put that into the backlog", with r7 for now). |

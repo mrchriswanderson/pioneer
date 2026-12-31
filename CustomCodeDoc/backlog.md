@@ -37,7 +37,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-351**. B-334 to B-346, B-348 and B-349 are taken, some of them by work that is not merged yet. B-327 to B-329 are left out, because work that is not merged yet may use them. B-293, B-294 and B-300 to B-303 are left out, because work that is not merged yet may use them. B-287 is taken by work that is not merged yet, and so are B-245, B-255, B-232, B-234, B-235, B-283, B-284 and B-295 to B-298.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-353**. B-334 to B-346, B-348 and B-349 are taken, some of them by work that is not merged yet. B-327 to B-329 are left out, because work that is not merged yet may use them. B-293, B-294 and B-300 to B-303 are left out, because work that is not merged yet may use them. B-287 is taken by work that is not merged yet, and so are B-245, B-255, B-232, B-234, B-235, B-283, B-284 and B-295 to B-298.
   B-181, B-215 and B-222 to B-224 are taken by work that is not merged yet. B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -616,7 +616,8 @@ Chris chose r7 for now for all of it. Today no faction knows a friend or an enem
 
 - [ ] **B-195** **Relations between factions:** allies, rivals and enemies, for the powers near Sol first
 - [ ] **B-196** **Tension that you can see:** patrols, smugglers (with B-102), blocked trade, and jobs from both sides
-- [ ] **B-197** **Wars at the borders:** star systems change hands, stations get damaged, and what the player does can tip it. Scripts can play a war up to "occupied", and a border that moves needs a change in C++ (sec. 9 there)
+- [ ] **B-197** **Wars at the borders:** star systems change hands, stations get damaged, and what the player does can tip it. Scripts can play a war up to "occupied", and a border that moves needs a change in C++ (sec. 9 there).
+  A station is "damaged" here only as a state that a script keeps. Real damage from hits and shots waits for B-352 in r9
 - [ ] **B-198** **Peace pays too:** talks, relief and trade can end a war, so the game is not only about fighting
 - [ ] **B-199** **Every NPC belongs somewhere:** a faction, a home and later a species, and remembers friends and enemies. It joins the captains (B-143) and the living map (B-192)
 - [ ] **B-200** **Ships know the borders:** traders avoid enemy space, and the police check strangers
@@ -629,6 +630,9 @@ Chris chose r7 for now for all of it. Today no faction knows a friend or an enem
   - Other ships lose engines too, as a second step after the player's ship (Chris)
 - [ ] **B-291** **A tow when the ship cannot move** (Chris, 2026-12-30: "call a tow truck of some sort [...] That would be a cool part of the game"). **Decided (Chris):** r7, first a tow to a station through the distress call (B-160), then the player as the
   tow truck, then an emergency club with a monthly fee (with B-122). (Proposed) What to do when nobody hears the call: [draft](2026-12-30-damage-and-towing.md) sec. 7, [issue 245](https://github.com/mrchriswanderson/pioneer/issues/245)
+
+- [ ] **B-351** **A bill for hitting a station** (Chris, 2026-12-31: "Put the bill into the backlog for r7"). Today only the ship takes damage, and nobody asks for money. (Proposed) The price follows how hard the hit was, and is paid at the next landing there.
+  The station also trusts you less for a while. No charge when our autopilot is at fault: [issue 335](https://github.com/mrchriswanderson/pioneer/issues/335)
 
 **Ships for each species, in r7** (Chris, 2026-12-29). Design: [draft](2026-12-29-species-ships.md).
 
@@ -662,6 +666,9 @@ Chris chose r7 for now for all of it. Today no faction knows a friend or an enem
 - [ ] **B-050** A shared market, messages and rankings between separate games (Claude)
 - [ ] **B-047** **Different models as captains**, with their results recorded: missions, money, fights (Chris)
 - [ ] **B-048** **AI against AI**, with rankings (Chris)
+
+- [ ] **B-352** **Stations take real damage,** cannot be used for a while, or can even be destroyed (Chris, 2026-12-31: "maybe even ability to destroy a station, or make it unusable for a period of time"). **Open: Chris wants to talk about the kinds of damage first.**
+  Today a station has no hull value. Options for the talk: what can damage it, one number or part by part, how long it is out of use, and if it can be destroyed for good. Wars at the borders (B-197) and the bill (B-351) come before it: [issue 336](https://github.com/mrchriswanderson/pioneer/issues/336)
 
 ### 4.8 Release r10: multiplayer
 
@@ -899,6 +906,7 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 
 | When | What |
 | --- | --- |
+| 2026-12-31 | New: B-351, a bill for hitting a station, for r7, and B-352, stations that take real damage, for r9 (Chris). The kinds of damage are open. |
 | 2026-12-31 | B-350: decided as a part to buy and install, in r4 (Chris). |
 | 2026-12-31 | New: B-350, a proximity sensor, for r4 (Chris asked for it; a part to buy is a proposal). B-347 gets flying to points. |
 | 2026-12-31 | New: B-347, slow moves by program, for r4 (Chris). |
