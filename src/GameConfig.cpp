@@ -4,6 +4,7 @@
 #include "GameConfig.h"
 #include "FileSystem.h"
 #include "core/OS.h"
+#include "utils.h" // FORK: cs85
 
 GameConfig::GameConfig(const map_string &override_)
 {
@@ -62,15 +63,22 @@ GameConfig::GameConfig(const map_string &override_)
 	map["EnableAutosave"] = "1"; // FORK: cs27 -- CustomCodeDoc/change-sets/cs27-autosave.md
 	map["HeadtrackingPort"] = "0"; // FORK: cs17 -- off. Set 4242 for opentrack
 	map["AiMayTakePictures"] = "1"; // FORK: cs81 -- the check boxes of data/libs/AiLimits.lua
+	map["AiMayFlyAtStart"] = "0"; // FORK: cs85 -- CustomCodeDoc/change-sets/cs85-automatic-runs.md
 
 	Read(FileSystem::userFiles, "config.ini");
 
 	for (auto i = override_.begin(); i != override_.end(); ++i) {
 		const std::string &key = (*i).first;
 		const std::string &val = (*i).second;
+		// FORK: cs85 -- what the AI may do is the player's choice in the settings. Whoever starts the game cannot make it
+		if (key.compare(0, 5, "AiMay") == 0) {
+			Output("%s is not an option for the start. It is a check box in the game's settings.\n", key.c_str());
+			continue;
+		}
 		map[key] = val;
 	}
 }
 
 // Change log (oldest first)
 // 2026-12-31 - cs81: AiMayTakePictures, a check box in the settings, starts on.
+// 2026-12-31 - cs85: AiMayFlyAtStart, off, and no option of the start may set what the AI may do.

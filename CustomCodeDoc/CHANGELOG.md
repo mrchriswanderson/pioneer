@@ -20,6 +20,31 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-31 -- The AI copilot reads less while it waits
+
+**Work item:** B-374, [issue 378](https://github.com/mrchriswanderson/pioneer/issues/378)
+**Status:** `COMMITTED`. No real AI has used it yet
+
+- `pioneer_wait` tells only what has changed since the AI last saw the status, or `nothing_changed`. `pioneer_status` still tells all of it.
+- Worked out with the 118 waits of two real AI sessions: 207,000 characters become 58,000. See `copilot/src/changes.ts` and its test.
+
+## 2026-12-31 -- Automatic runs
+
+**Work item:** B-375, [issue 380](https://github.com/mrchriswanderson/pioneer/issues/380)
+**Status:** `LIVE-VERIFIED` in hidden games
+
+- [cs85](change-sets/cs85-automatic-runs.md): with `RunAfterLoad=1` a game that is loaded at the start runs at once.
+- New check box under "AI Copilot control": "After an automatic start, the AI may fly at once". It is off, and only the player can switch it on.
+
+## 2026-12-31 -- Start the game with a saved game
+
+**Work item:** B-372, [issue 375](https://github.com/mrchriswanderson/pioneer/issues/375)
+**Status:** `LIVE-VERIFIED` in hidden games
+
+- [cs84](change-sets/cs84-start-options.md): `-g "LoadSave=<name>"` loads a saved game at the start, and `-g ContinueGame=1` does what the button "Continue" does.
+- When there is nothing to load, the main menu stays and says why.
+- For the backlog: B-373, any size for the game window, for r4.
+
 ## 2026-12-31 -- The AI copilot moves the ship slowly, without the autopilot
 
 **Work item:** B-346, [issue 334](https://github.com/mrchriswanderson/pioneer/issues/334)
@@ -122,6 +147,7 @@ metadata:
 - **Turning at 1x burns far less fuel** (B-251), also beside a turning orbital station.
 - **The messages about time** name the right body, do not repeat all the time (B-340, B-341), and say that time stays slow when the body is the goal.
 - **At 1x the autopilot no longer coasts while it turns** (B-298), so a heavy ship brakes in time beside its station. The crash of 2026-12-30 beside the port of Thebe is not repeated, so its cause is not proven.
+- **New limits (Chris, 2026-12-31):** 10,000x until 6 hours before the arrival, 1,000x until 30 minutes, 100x until 4 minutes, 10x until 1 minute, then 1x.
 - **Out of a station:** a ship flies straight on until it is out (B-349). This counts for every order, also for an orbit (B-368), and ends when the ship has left on the other side with a slow move (B-376). In the test copies of r3.2 it turned around inside a large station and flew into the wall. r3.1 does not have this fault.
 - **On the way into an orbit** time no longer goes back to 1,000x too early (B-296). The way down to a mining site keeps more braking in reserve.
 
