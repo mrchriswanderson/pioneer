@@ -89,7 +89,7 @@ On the radar and the system map it has a sign of its own. **The ring shows the t
 
 - **Any star can be the other end,** also a lonely one. If every place in the galaxy were equally likely, you would nearly always come out where nobody lives, so the mix above keeps both kinds alive.
 - **The cloud keeps its other end.** It does not change between two trips.
-- **Black holes and relics** can later get a larger share: a cloud that leads to one is a natural start for the [relic stories](2026-12-29-relic-stories.md). It never leads into another galaxy. That stays with the black hole of B-191.
+- **Black holes and relics** can later get a larger share: a cloud that leads to one is a natural start for a story. It never leads into another galaxy. That stays with the black hole of B-191.
 
 **What you know before you go in:**
 
@@ -110,9 +110,7 @@ So the analyzer turns a blind jump into a choice, which fits B-244. A reading pu
 - **A story chooses** the system and the place, the other end, how long it stays open, and what waits there. A mission, or later the storybook agent (B-070), may ask for one.
 - **The game keeps the rules:** never two at once in a system, always in reach, the crew sees the time that is left, and the ways out of sec. 4.4 hold.
 - **A story cloud looks like any other.** Only people, a letter, a mission or a reading tell you that this one is special.
-- **The first story: the player's grandfather** (Chris, 2026-12-30). A cloud carries the signature of his ship, a rare and lucky sight. You go in, find the next one in the next system, and so on,
-  through a few systems with interesting things on their planets. (Proposed) The analyzer gets one more line for every stray cloud, "Signature", which nearly always says "none". And the trail needs an exception to the rule above:
-  the way back and the next cloud are open in one system. At the end the grandfather sits in a broken escape pod that cannot go into a cloud (Chris). [Map design](2026-12-29-map-discovery.md) sec. 5.2.
+- **What a longer story needs:** several clouds in a row, two of them open in one system, and one more line in the analyzer's reading. (Proposed) That is an exception to the rule above: [map design](2026-12-29-map-discovery.md) sec. 5.2. The story line itself is not public.
 
 ## 4. Time
 
@@ -350,7 +348,6 @@ stories with bands (B-104). If nothing moves, the clouds come after the pod, and
 
 | When | What |
 | --- | --- |
-| 2026-12-30 | Sec. 3.1: the grandfather's story is a trail of several clouds, and needs two in one system (Chris wants the trail, the exception is a proposal). |
-| 2026-12-30 | Sec. 3.1: the first story for these clouds is the grandfather's ship (Chris). |
+| 2026-12-30 | Sec. 3.1: what a longer story needs from the clouds. The story line itself is not public (Chris). |
 | 2026-12-30 | Open for a random 2 to 20 days, and the crew sees it (Chris): sec. 4 is new. The mix is agreed for now, and story clouds get a place (Chris): sec. 3.1. Sec. 4.1 now counts the fuel; before, 3 g in 4 days gave 1.5 AU, which a Coronatrix can't pay for. |
 | 2026-12-30 | First version (Chris: clouds as random events in every system, and fuel and parts that may not fit far away). |

@@ -143,7 +143,7 @@ flowchart LR
 | **Hyperdrive**, civilian and military | -- | Jumps to other stars | Game | FICTION |
 | **Quick drive** | Military drive | The same range in about half the time. The game's sum already has a number for this, and no drive uses it (`factor_time` in `Types.lua`) | New | FICTION |
 | **Drive between planets** | Quick drive, heat store | Crosses a star system without speeding up the clock | r8, B-056 | FICTION |
-| **Gate to the next galaxy** | Drive between planets, long sleep, relic matter | "One galaxy at a time": many worlds have to build it together. Its story is in the [relic stories](2026-12-29-relic-stories.md) (sec. 5.2, B-191) | New, after r10 | FICTION |
+| **Gate to the next galaxy** | Drive between planets, long sleep, relic matter | "One galaxy at a time": many worlds have to build it together. What it needs in the code: [messages between the stars](2026-12-29-messages-between-stars.md) (sec. 3, B-191) | New, after r10 | FICTION |
 | **Better thrusters**, four grades | -- | More push | Game | REAL |
 | **Ion drive** | Improved thrusters | Hardly any fuel, hard to see, very weak | r4, B-112, a proposal | REAL |
 | **Fusion torch** | Naval thrusters, heat store | Very strong, thirsty, and visible from far away | r4, B-112, a proposal | PLAUSIBLE |
@@ -151,7 +151,7 @@ flowchart LR
 | **Inertia field** | Open | A ship turns as if it were lighter, in short bursts | New (Chris). A place only, the design is **open** | FICTION |
 
 **The inertia field** has a place here and no design yet (form Mac-1230-cb2d, 2026-12-30). Chris wants to design it first: its power, how it works together with shield generators, and how cargo counts.
-Whether it can also be found on the [grandfather's trail](2026-12-29-map-discovery.md) (sec. 5.2 there) is open too.
+Whether it can also be a find is open too.
 
 ### 4.2 Sensors
 
@@ -362,7 +362,7 @@ Answered by Chris on 2026-12-29, form cloud-1229-4246:
 | 5 | **When does "young again" come?** | r8 |
 | 6 | **Which ideas do we try first**, as small scenes? | Idea 1, discoveries feed the tree, and idea 3, trust opens the shelf |
 
-**Relic matter:** Chris wants the relic link, and a back story for the relics (2026-12-29). Both of the [two stories](2026-12-29-relic-stories.md) are half true. The relic link is one of the four steps in sec. 2. The other relic devices are still open in the
+**Relic matter:** Chris wants the relic link (2026-12-29). It is one of the four steps in sec. 2, and its limits are in the design for [messages](2026-12-29-messages-between-stars.md). The other relic devices are still open in the
 [computer design](2026-12-29-ship-computer-and-sensors.md) sec. 10. Here it stands at the top of four branches.
 
 **How sure is this?** The facts about our game were read in the code. Those about other games come from their pages, their documents, or reports about them. Nobody played them for this. Some X4 pages describe older versions.
@@ -479,8 +479,8 @@ power the data. A faction's opinion of you is counted from r3 on, and has [no ef
 | --- | --- |
 | 2026-12-30 | The acceleration couch and an inertia field are in the tree (Chris, form Mac-1230-cb2d). The field has a place only (sec. 4.1), its design is open. |
 | 2026-12-29 | Link to the [map that you discover](2026-12-29-map-discovery.md) (sec. 10.2). |
-| 2026-12-29 | Four ways to send messages between the stars (sec. 2), and the end of the relic stories (sec. 9) (Chris). |
-| 2026-12-29 | Chris wants the relic link. Link to the [relic stories](2026-12-29-relic-stories.md) (sec. 9). |
+| 2026-12-29 | Four ways to send messages between the stars (sec. 2) (Chris). |
+| 2026-12-29 | Chris wants the relic link (sec. 9). |
 | 2026-12-29 | One strange star comes in r4, the rest of research from r5 (Chris). Link to the four tracks (sec. 10.7). |
 | 2026-12-29 | Two answers about research: the AI's part, and what sets the speed (sec. 10.7). |
 | 2026-12-29 | Chris answered the six choices (sec. 9). New: sec. 10, a proposal for research. |
