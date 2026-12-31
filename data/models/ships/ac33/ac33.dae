@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- FORK: cs78 - CustomCodeDoc/change-sets/cs78-side-nozzles.md -->
 <COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <asset>
     <contributor>
@@ -1363,229 +1364,229 @@
         <matrix sid="transform">1 0 0 0.2252359 0 1 0 -1.730413 0 0 1 -3.992163 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_075" name="thruster_bottom_rear_right_075" type="NODE">
-        <matrix sid="transform">2 0 0 -5.045285 0 -2 3.63985e-6 -13.9751 0 -3.63985e-6 -2 -2.67821 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 -5.045285 0 -4.8 0.00000873564 -13.9751 0 -0.00000873564 -4.8 -2.67821 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_074" name="thruster_bottom_rear_right_074" type="NODE">
-        <matrix sid="transform">2 0 0 5.005245 0 -2 3.63985e-6 -13.96651 0 -3.63985e-6 -2 -2.67821 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 5.005245 0 -4.8 0.00000873564 -13.96651 0 -0.00000873564 -4.8 -2.67821 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_073" name="thruster_bottom_rear_right_073" type="NODE">
-        <matrix sid="transform">2 0 0 4.831145 0 -2 3.63985e-6 1.775012 0 -3.63985e-6 -2 -2.678208 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 4.831145 0 -4.8 0.00000873564 1.775012 0 -0.00000873564 -4.8 -2.678208 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_072" name="thruster_bottom_rear_right_072" type="NODE">
-        <matrix sid="transform">2 0 0 -4.84462 0 -2 3.63985e-6 1.801633 0 -3.63985e-6 -2 -2.678208 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 -4.84462 0 -4.8 0.00000873564 1.801633 0 -0.00000873564 -4.8 -2.678208 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_071" name="thruster_bottom_rear_right_071" type="NODE">
-        <matrix sid="transform">2 0 0 4.323961 0 -2 3.63985e-6 0.1765432 0 -3.63985e-6 -2 -2.678208 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 4.323961 0 -4.8 0.00000873564 0.1765432 0 -0.00000873564 -4.8 -2.678208 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_070" name="thruster_bottom_rear_right_070" type="NODE">
-        <matrix sid="transform">2 0 0 4.995239 0 -2 3.63985e-6 0.1765432 0 -3.63985e-6 -2 -2.678208 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 4.995239 0 -4.8 0.00000873564 0.1765432 0 -0.00000873564 -4.8 -2.678208 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_069" name="thruster_bottom_rear_right_069" type="NODE">
-        <matrix sid="transform">2 0 0 5.66192 0 -2 3.63985e-6 0.1765432 0 -3.63985e-6 -2 -2.678208 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 5.66192 0 -4.8 0.00000873564 0.1765432 0 -0.00000873564 -4.8 -2.678208 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_068" name="thruster_bottom_rear_right_068" type="NODE">
-        <matrix sid="transform">2 0 0 4.295785 0 -2 3.63985e-6 0.4926102 0 -3.63985e-6 -2 -2.678208 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 4.295785 0 -4.8 0.00000873564 0.4926102 0 -0.00000873564 -4.8 -2.678208 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_067" name="thruster_bottom_rear_right_067" type="NODE">
-        <matrix sid="transform">2 0 0 4.948672 0 -2 3.63985e-6 0.4880126 0 -3.63985e-6 -2 -2.678208 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 4.948672 0 -4.8 0.00000873564 0.4880126 0 -0.00000873564 -4.8 -2.678208 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_066" name="thruster_bottom_rear_right_066" type="NODE">
-        <matrix sid="transform">2 0 0 5.606156 0 -2 3.63985e-6 0.4926102 0 -3.63985e-6 -2 -2.678208 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 5.606156 0 -4.8 0.00000873564 0.4926102 0 -0.00000873564 -4.8 -2.678208 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_065" name="thruster_bottom_rear_right_065" type="NODE">
-        <matrix sid="transform">2 0 0 5.577178 0 -2 3.63985e-6 0.8384579 0 -3.63985e-6 -2 -2.678208 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 5.577178 0 -4.8 0.00000873564 0.8384579 0 -0.00000873564 -4.8 -2.678208 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_064" name="thruster_bottom_rear_right_064" type="NODE">
-        <matrix sid="transform">2 0 0 4.919693 0 -2 3.63985e-6 0.824665 0 -3.63985e-6 -2 -2.678208 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 4.919693 0 -4.8 0.00000873564 0.824665 0 -0.00000873564 -4.8 -2.678208 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_063" name="thruster_bottom_rear_right_063" type="NODE">
-        <matrix sid="transform">2 0 0 4.262208 0 -2 3.63985e-6 0.8384579 0 -3.63985e-6 -2 -2.678208 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 4.262208 0 -4.8 0.00000873564 0.8384579 0 -0.00000873564 -4.8 -2.678208 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_062" name="thruster_bottom_rear_right_062" type="NODE">
-        <matrix sid="transform">2 0 0 4.219437 0 -2 3.63985e-6 1.155327 0 -3.63985e-6 -2 -2.678208 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 4.219437 0 -4.8 0.00000873564 1.155327 0 -0.00000873564 -4.8 -2.678208 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_061" name="thruster_bottom_rear_right_061" type="NODE">
-        <matrix sid="transform">2 0 0 4.881519 0 -2 3.63985e-6 1.146132 0 -3.63985e-6 -2 -2.678208 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 4.881519 0 -4.8 0.00000873564 1.146132 0 -0.00000873564 -4.8 -2.678208 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_060" name="thruster_bottom_rear_right_060" type="NODE">
-        <matrix sid="transform">2 0 0 5.539004 0 -2 3.63985e-6 1.146132 0 -3.63985e-6 -2 -2.678208 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 5.539004 0 -4.8 0.00000873564 1.146132 0 -0.00000873564 -4.8 -2.678208 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_059" name="thruster_bottom_rear_right_059" type="NODE">
-        <matrix sid="transform">2 0 0 5.506229 0 -2 3.63985e-6 1.471395 0 -3.63985e-6 -2 -2.678208 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 5.506229 0 -4.8 0.00000873564 1.471395 0 -0.00000873564 -4.8 -2.678208 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_058" name="thruster_bottom_rear_right_058" type="NODE">
-        <matrix sid="transform">2 0 0 4.844146 0 -2 3.63985e-6 1.475993 0 -3.63985e-6 -2 -2.678208 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 4.844146 0 -4.8 0.00000873564 1.475993 0 -0.00000873564 -4.8 -2.678208 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_057" name="thruster_bottom_rear_right_057" type="NODE">
-        <matrix sid="transform">2 0 0 4.182064 0 -2 3.63985e-6 1.471395 0 -3.63985e-6 -2 -2.678208 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 4.182064 0 -4.8 0.00000873564 1.471395 0 -0.00000873564 -4.8 -2.678208 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_056" name="thruster_bottom_rear_right_056" type="NODE">
-        <matrix sid="transform">2 0 0 4.169873 0 -2 3.63985e-6 1.788265 0 -3.63985e-6 -2 -2.678208 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 4.169873 0 -4.8 0.00000873564 1.788265 0 -0.00000873564 -4.8 -2.678208 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_055" name="thruster_bottom_rear_right_055" type="NODE">
-        <matrix sid="transform">2 0 0 4.813565 0 -2 3.63985e-6 1.792862 0 -3.63985e-6 -2 -2.678208 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 4.813565 0 -4.8 0.00000873564 1.792862 0 -0.00000873564 -4.8 -2.678208 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_054" name="thruster_bottom_rear_right_054" type="NODE">
-        <matrix sid="transform">2 0 0 5.498636 0 -2 3.63985e-6 1.792862 0 -3.63985e-6 -2 -2.678208 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 5.498636 0 -4.8 0.00000873564 1.792862 0 -0.00000873564 -4.8 -2.678208 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_053" name="thruster_bottom_rear_right_053" type="NODE">
-        <matrix sid="transform">2 0 0 -4.150873 0 -2 3.63985e-6 1.801876 0 -3.63985e-6 -2 -2.678208 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 -4.150873 0 -4.8 0.00000873564 1.801876 0 -0.00000873564 -4.8 -2.678208 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_052" name="thruster_bottom_rear_right_052" type="NODE">
-        <matrix sid="transform">2 0 0 -4.835945 0 -2 3.63985e-6 1.801876 0 -3.63985e-6 -2 -2.678208 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 -4.835945 0 -4.8 0.00000873564 1.801876 0 -0.00000873564 -4.8 -2.678208 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_051" name="thruster_bottom_rear_right_051" type="NODE">
-        <matrix sid="transform">2 0 0 -5.479636 0 -2 3.63985e-6 1.797278 0 -3.63985e-6 -2 -2.678208 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 -5.479636 0 -4.8 0.00000873564 1.797278 0 -0.00000873564 -4.8 -2.678208 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_050" name="thruster_bottom_rear_right_050" type="NODE">
-        <matrix sid="transform">2 0 0 -5.526204 0 -2 3.63985e-6 1.472015 0 -3.63985e-6 -2 -2.678208 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 -5.526204 0 -4.8 0.00000873564 1.472015 0 -0.00000873564 -4.8 -2.678208 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_049" name="thruster_bottom_rear_right_049" type="NODE">
-        <matrix sid="transform">2 0 0 -4.864121 0 -2 3.63985e-6 1.476612 0 -3.63985e-6 -2 -2.678208 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 -4.864121 0 -4.8 0.00000873564 1.476612 0 -0.00000873564 -4.8 -2.678208 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_048" name="thruster_bottom_rear_right_048" type="NODE">
-        <matrix sid="transform">2 0 0 -4.202039 0 -2 3.63985e-6 1.472015 0 -3.63985e-6 -2 -2.678208 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 -4.202039 0 -4.8 0.00000873564 1.472015 0 -0.00000873564 -4.8 -2.678208 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_047" name="thruster_bottom_rear_right_047" type="NODE">
-        <matrix sid="transform">2 0 0 -4.24481 0 -2 3.63985e-6 1.146751 0 -3.63985e-6 -2 -2.678208 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 -4.24481 0 -4.8 0.00000873564 1.146751 0 -0.00000873564 -4.8 -2.678208 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_046" name="thruster_bottom_rear_right_046" type="NODE">
-        <matrix sid="transform">2 0 0 -4.902295 0 -2 3.63985e-6 1.146751 0 -3.63985e-6 -2 -2.678208 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 -4.902295 0 -4.8 0.00000873564 1.146751 0 -0.00000873564 -4.8 -2.678208 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_045" name="thruster_bottom_rear_right_045" type="NODE">
-        <matrix sid="transform">2 0 0 -5.564377 0 -2 3.63985e-6 1.155947 0 -3.63985e-6 -2 -2.678208 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 -5.564377 0 -4.8 0.00000873564 1.155947 0 -0.00000873564 -4.8 -2.678208 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_044" name="thruster_bottom_rear_right_044" type="NODE">
-        <matrix sid="transform">2 0 0 -5.61394 0 -2 3.63985e-6 0.8390773 0 -3.63985e-6 -2 -2.678208 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 -5.61394 0 -4.8 0.00000873564 0.8390773 0 -0.00000873564 -4.8 -2.678208 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_043" name="thruster_bottom_rear_right_043" type="NODE">
-        <matrix sid="transform">2 0 0 -4.956455 0 -2 3.63985e-6 0.8252843 0 -3.63985e-6 -2 -2.678208 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 -4.956455 0 -4.8 0.00000873564 0.8252843 0 -0.00000873564 -4.8 -2.678208 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_042" name="thruster_bottom_rear_right_042" type="NODE">
-        <matrix sid="transform">2 0 0 -4.298971 0 -2 3.63985e-6 0.8390773 0 -3.63985e-6 -2 -2.678208 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 -4.298971 0 -4.8 0.00000873564 0.8390773 0 -0.00000873564 -4.8 -2.678208 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_041" name="thruster_bottom_rear_right_041" type="NODE">
-        <matrix sid="transform">2 0 0 -4.320356 0 -2 3.63985e-6 0.5100176 0 -3.63985e-6 -2 -2.678208 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 -4.320356 0 -4.8 0.00000873564 0.5100176 0 -0.00000873564 -4.8 -2.678208 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_040" name="thruster_bottom_rear_right_040" type="NODE">
-        <matrix sid="transform">2 0 0 -4.977841 0 -2 3.63985e-6 0.50542 0 -3.63985e-6 -2 -2.678208 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 -4.977841 0 -4.8 0.00000873564 0.50542 0 -0.00000873564 -4.8 -2.678208 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_039" name="thruster_bottom_rear_right_039" type="NODE">
-        <matrix sid="transform">2 0 0 -5.630728 0 -2 3.63985e-6 0.5100176 0 -3.63985e-6 -2 -2.678208 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 -5.630728 0 -4.8 0.00000873564 0.5100176 0 -0.00000873564 -4.8 -2.678208 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_038" name="thruster_bottom_rear_right_038" type="NODE">
-        <matrix sid="transform">2 0 0 -4.314957 0 -2 3.63985e-6 0.1771626 0 -3.63985e-6 -2 -2.678208 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 -4.314957 0 -4.8 0.00000873564 0.1771626 0 -0.00000873564 -4.8 -2.678208 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_037" name="thruster_bottom_rear_right_037" type="NODE">
-        <matrix sid="transform">2 0 0 -4.981637 0 -2 3.63985e-6 0.1771626 0 -3.63985e-6 -2 -2.678208 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 -4.981637 0 -4.8 0.00000873564 0.1771626 0 -0.00000873564 -4.8 -2.678208 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_036" name="thruster_bottom_rear_right_036" type="NODE">
-        <matrix sid="transform">2 0 0 -5.652915 0 -2 3.63985e-6 0.1771626 0 -3.63985e-6 -2 -2.678208 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 -5.652915 0 -4.8 0.00000873564 0.1771626 0 -0.00000873564 -4.8 -2.678208 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_035" name="thruster_bottom_rear_right_035" type="NODE">
-        <matrix sid="transform">2 0 0 -5.710062 0 -2 3.63985e-6 -15.97055 0 -3.63985e-6 -2 -2.67821 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 -5.710062 0 -4.8 0.00000873564 -15.97055 0 -0.00000873564 -4.8 -2.67821 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_034" name="thruster_bottom_rear_right_034" type="NODE">
-        <matrix sid="transform">2 0 0 -5.038784 0 -2 3.63985e-6 -15.97055 0 -3.63985e-6 -2 -2.67821 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 -5.038784 0 -4.8 0.00000873564 -15.97055 0 -0.00000873564 -4.8 -2.67821 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_033" name="thruster_bottom_rear_right_033" type="NODE">
-        <matrix sid="transform">2 0 0 -4.372104 0 -2 3.63985e-6 -15.97055 0 -3.63985e-6 -2 -2.67821 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 -4.372104 0 -4.8 0.00000873564 -15.97055 0 -0.00000873564 -4.8 -2.67821 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_032" name="thruster_bottom_rear_right_032" type="NODE">
-        <matrix sid="transform">2 0 0 -5.696269 0 -2 3.63985e-6 -15.57054 0 -3.63985e-6 -2 -2.67821 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 -5.696269 0 -4.8 0.00000873564 -15.57054 0 -0.00000873564 -4.8 -2.67821 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_031" name="thruster_bottom_rear_right_031" type="NODE">
-        <matrix sid="transform">2 0 0 -5.043382 0 -2 3.63985e-6 -15.57514 0 -3.63985e-6 -2 -2.67821 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 -5.043382 0 -4.8 0.00000873564 -15.57514 0 -0.00000873564 -4.8 -2.67821 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_030" name="thruster_bottom_rear_right_030" type="NODE">
-        <matrix sid="transform">2 0 0 -4.385897 0 -2 3.63985e-6 -15.57054 0 -3.63985e-6 -2 -2.67821 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 -4.385897 0 -4.8 0.00000873564 -15.57054 0 -0.00000873564 -4.8 -2.67821 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_029" name="thruster_bottom_rear_right_029" type="NODE">
-        <matrix sid="transform">2 0 0 -4.381299 0 -2 3.63985e-6 -15.16593 0 -3.63985e-6 -2 -2.67821 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 -4.381299 0 -4.8 0.00000873564 -15.16593 0 -0.00000873564 -4.8 -2.67821 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_028" name="thruster_bottom_rear_right_028" type="NODE">
-        <matrix sid="transform">2 0 0 -5.038784 0 -2 3.63985e-6 -15.17973 0 -3.63985e-6 -2 -2.67821 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 -5.038784 0 -4.8 0.00000873564 -15.17973 0 -0.00000873564 -4.8 -2.67821 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_027" name="thruster_bottom_rear_right_027" type="NODE">
-        <matrix sid="transform">2 0 0 -5.696269 0 -2 3.63985e-6 -15.16593 0 -3.63985e-6 -2 -2.67821 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 -5.696269 0 -4.8 0.00000873564 -15.16593 0 -0.00000873564 -4.8 -2.67821 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_026" name="thruster_bottom_rear_right_026" type="NODE">
-        <matrix sid="transform">2 0 0 -5.705464 0 -2 3.63985e-6 -14.75673 0 -3.63985e-6 -2 -2.67821 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 -5.705464 0 -4.8 0.00000873564 -14.75673 0 -0.00000873564 -4.8 -2.67821 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_025" name="thruster_bottom_rear_right_025" type="NODE">
-        <matrix sid="transform">2 0 0 -5.043382 0 -2 3.63985e-6 -14.76593 0 -3.63985e-6 -2 -2.67821 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 -5.043382 0 -4.8 0.00000873564 -14.76593 0 -0.00000873564 -4.8 -2.67821 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_024" name="thruster_bottom_rear_right_024" type="NODE">
-        <matrix sid="transform">2 0 0 -4.385897 0 -2 3.63985e-6 -14.76593 0 -3.63985e-6 -2 -2.67821 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 -4.385897 0 -4.8 0.00000873564 -14.76593 0 -0.00000873564 -4.8 -2.67821 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_023" name="thruster_bottom_rear_right_023" type="NODE">
-        <matrix sid="transform">2 0 0 -4.376702 0 -2 3.63985e-6 -14.35672 0 -3.63985e-6 -2 -2.67821 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 -4.376702 0 -4.8 0.00000873564 -14.35672 0 -0.00000873564 -4.8 -2.67821 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_022" name="thruster_bottom_rear_right_022" type="NODE">
-        <matrix sid="transform">2 0 0 -5.038785 0 -2 3.63985e-6 -14.35212 0 -3.63985e-6 -2 -2.67821 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 -5.038785 0 -4.8 0.00000873564 -14.35212 0 -0.00000873564 -4.8 -2.67821 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_021" name="thruster_bottom_rear_right_021" type="NODE">
-        <matrix sid="transform">2 0 0 -5.700867 0 -2 3.63985e-6 -14.35672 0 -3.63985e-6 -2 -2.67821 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 -5.700867 0 -4.8 0.00000873564 -14.35672 0 -0.00000873564 -4.8 -2.67821 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_020" name="thruster_bottom_rear_right_020" type="NODE">
-        <matrix sid="transform">2 0 0 -5.69627 0 -2 3.63985e-6 -13.94752 0 -3.63985e-6 -2 -2.67821 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 -5.69627 0 -4.8 0.00000873564 -13.94752 0 -0.00000873564 -4.8 -2.67821 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_019" name="thruster_bottom_rear_right_019" type="NODE">
-        <matrix sid="transform">2 0 0 -5.052578 0 -2 3.63985e-6 -13.94292 0 -3.63985e-6 -2 -2.67821 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 -5.052578 0 -4.8 0.00000873564 -13.94292 0 -0.00000873564 -4.8 -2.67821 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_018" name="thruster_bottom_rear_right_018" type="NODE">
-        <matrix sid="transform">2 0 0 -4.367507 0 -2 3.63985e-6 -13.94292 0 -3.63985e-6 -2 -2.67821 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 -4.367507 0 -4.8 0.00000873564 -13.94292 0 -0.00000873564 -4.8 -2.67821 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_017" name="thruster_bottom_rear_right_017" type="NODE">
-        <matrix sid="transform">2 0 0 5.676523 0 -2 3.63985e-6 -13.96033 0 -3.63985e-6 -2 -2.67821 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 5.676523 0 -4.8 0.00000873564 -13.96033 0 -0.00000873564 -4.8 -2.67821 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_016" name="thruster_bottom_rear_right_016" type="NODE">
-        <matrix sid="transform">2 0 0 4.991451 0 -2 3.63985e-6 -13.96033 0 -3.63985e-6 -2 -2.67821 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 4.991451 0 -4.8 0.00000873564 -13.96033 0 -0.00000873564 -4.8 -2.67821 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_015" name="thruster_bottom_rear_right_015" type="NODE">
-        <matrix sid="transform">2 0 0 4.34776 0 -2 3.63985e-6 -13.96493 0 -3.63985e-6 -2 -2.67821 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 4.34776 0 -4.8 0.00000873564 -13.96493 0 -0.00000873564 -4.8 -2.67821 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_014" name="thruster_bottom_rear_right_014" type="NODE">
-        <matrix sid="transform">2 0 0 4.343162 0 -2 3.63985e-6 -14.37413 0 -3.63985e-6 -2 -2.67821 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 4.343162 0 -4.8 0.00000873564 -14.37413 0 -0.00000873564 -4.8 -2.67821 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_013" name="thruster_bottom_rear_right_013" type="NODE">
-        <matrix sid="transform">2 0 0 5.005245 0 -2 3.63985e-6 -14.36953 0 -3.63985e-6 -2 -2.67821 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 5.005245 0 -4.8 0.00000873564 -14.36953 0 -0.00000873564 -4.8 -2.67821 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_012" name="thruster_bottom_rear_right_012" type="NODE">
-        <matrix sid="transform">2 0 0 5.667327 0 -2 3.63985e-6 -14.37413 0 -3.63985e-6 -2 -2.67821 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 5.667327 0 -4.8 0.00000873564 -14.37413 0 -0.00000873564 -4.8 -2.67821 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_011" name="thruster_bottom_rear_right_011" type="NODE">
-        <matrix sid="transform">2 0 0 5.658132 0 -2 3.63985e-6 -14.78333 0 -3.63985e-6 -2 -2.67821 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 5.658132 0 -4.8 0.00000873564 -14.78333 0 -0.00000873564 -4.8 -2.67821 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_010" name="thruster_bottom_rear_right_010" type="NODE">
-        <matrix sid="transform">2 0 0 5.000648 0 -2 3.63985e-6 -14.78333 0 -3.63985e-6 -2 -2.67821 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 5.000648 0 -4.8 0.00000873564 -14.78333 0 -0.00000873564 -4.8 -2.67821 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_009" name="thruster_bottom_rear_right_009" type="NODE">
-        <matrix sid="transform">2 0 0 4.338565 0 -2 3.63985e-6 -14.77414 0 -3.63985e-6 -2 -2.67821 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 4.338565 0 -4.8 0.00000873564 -14.77414 0 -0.00000873564 -4.8 -2.67821 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_008" name="thruster_bottom_rear_right_008" type="NODE">
-        <matrix sid="transform">2 0 0 4.347761 0 -2 3.63985e-6 -15.18334 0 -3.63985e-6 -2 -2.67821 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 4.347761 0 -4.8 0.00000873564 -15.18334 0 -0.00000873564 -4.8 -2.67821 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_007" name="thruster_bottom_rear_right_007" type="NODE">
-        <matrix sid="transform">2 0 0 5.005245 0 -2 3.63985e-6 -15.19713 0 -3.63985e-6 -2 -2.67821 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 5.005245 0 -4.8 0.00000873564 -15.19713 0 -0.00000873564 -4.8 -2.67821 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_006" name="thruster_bottom_rear_right_006" type="NODE">
-        <matrix sid="transform">2 0 0 5.66273 0 -2 3.63985e-6 -15.18334 0 -3.63985e-6 -2 -2.67821 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 5.66273 0 -4.8 0.00000873564 -15.18334 0 -0.00000873564 -4.8 -2.67821 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_005" name="thruster_bottom_rear_right_005" type="NODE">
-        <matrix sid="transform">2 0 0 5.658132 0 -2 3.63985e-6 -15.58795 0 -3.63985e-6 -2 -2.67821 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 5.658132 0 -4.8 0.00000873564 -15.58795 0 -0.00000873564 -4.8 -2.67821 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_004" name="thruster_bottom_rear_right_004" type="NODE">
-        <matrix sid="transform">2 0 0 5.000648 0 -2 3.63985e-6 -15.59254 0 -3.63985e-6 -2 -2.67821 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 5.000648 0 -4.8 0.00000873564 -15.59254 0 -0.00000873564 -4.8 -2.67821 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_003" name="thruster_bottom_rear_right_003" type="NODE">
-        <matrix sid="transform">2 0 0 4.347761 0 -2 3.63985e-6 -15.58795 0 -3.63985e-6 -2 -2.67821 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 4.347761 0 -4.8 0.00000873564 -15.58795 0 -0.00000873564 -4.8 -2.67821 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_002" name="thruster_bottom_rear_right_002" type="NODE">
-        <matrix sid="transform">2 0 0 5.671926 0 -2 3.63985e-6 -15.98795 0 -3.63985e-6 -2 -2.67821 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 5.671926 0 -4.8 0.00000873564 -15.98795 0 -0.00000873564 -4.8 -2.67821 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right_001" name="thruster_bottom_rear_right_001" type="NODE">
-        <matrix sid="transform">2 0 0 5.005245 0 -2 3.63985e-6 -15.98795 0 -3.63985e-6 -2 -2.67821 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 5.005245 0 -4.8 0.00000873564 -15.98795 0 -0.00000873564 -4.8 -2.67821 0 0 0 1</matrix>
       </node>
       <node id="Sphere" name="Sphere" type="NODE">
         <matrix sid="transform">0.5 0 0 2.338867 0 0.5 0 18.19021 0 0 0.5 -1.756946 0 0 0 1</matrix>
@@ -1851,31 +1852,31 @@
         <matrix sid="transform">1 0 0 -20.99937 0 1 0 -22.96036 0 0 1 4.011618 0 0 0 1</matrix>
       </node>
       <node id="thruster_side_rear_left" name="thruster_side_rear_left" type="NODE">
-        <matrix sid="transform">1.02917e-6 0 -2 -12.96461 0 1 0 -18.3255 1 0 2.05834e-6 -2.120872 0 0 0 1</matrix>
+        <matrix sid="transform">0.000002470008 0 -4.8 -12.96461 0 2.4 0 -18.3255 2.4 0 0.000004940016 -2.120872 0 0 0 1</matrix>
       </node>
       <node id="thruster_side_front_left" name="thruster_side_front_left" type="NODE">
-        <matrix sid="transform">1.02917e-6 0 -2 -7.964615 0 1 0 10.90014 1 0 2.05834e-6 -1.120872 0 0 0 1</matrix>
+        <matrix sid="transform">0.000002470008 0 -4.8 -7.964615 0 2.4 0 10.90014 2.4 0 0.000004940016 -1.120872 0 0 0 1</matrix>
       </node>
       <node id="thruster_side_front_right" name="thruster_side_front_right" type="NODE">
-        <matrix sid="transform">1.02917e-6 0 2 8.035385 0 1 0 10.90014 -1 0 2.05834e-6 -1.120872 0 0 0 1</matrix>
+        <matrix sid="transform">0.000002470008 0 4.8 8.035385 0 2.4 0 10.90014 -2.4 0 0.000004940016 -1.120872 0 0 0 1</matrix>
       </node>
       <node id="thruster_side_rear_right" name="thruster_side_rear_right" type="NODE">
-        <matrix sid="transform">1.02917e-6 0 2 13.03538 0 1 0 -18.3255 -1 0 2.05834e-6 -2.120872 0 0 0 1</matrix>
+        <matrix sid="transform">0.000002470008 0 4.8 13.03538 0 2.4 0 -18.3255 -2.4 0 0.000004940016 -2.120872 0 0 0 1</matrix>
       </node>
       <node id="thruster_bottom_rear_right" name="thruster_bottom_rear_right" type="NODE">
-        <matrix sid="transform">2 0 0 4.333967 0 -2 3.63985e-6 -15.98795 0 -3.63985e-6 -2 -2.67821 0 0 0 1</matrix>
+        <matrix sid="transform">4.8 0 0 4.333967 0 -4.8 0.00000873564 -15.98795 0 -0.00000873564 -4.8 -2.67821 0 0 0 1</matrix>
       </node>
       <node id="thruster_top_rear_left" name="thruster_top_rear_left" type="NODE">
-        <matrix sid="transform">1 0 0 -6.469563 0 1 0 -15.3056 0 0 2 4.099484 0 0 0 1</matrix>
+        <matrix sid="transform">2.4 0 0 -6.469563 0 2.4 0 -15.3056 0 0 4.8 4.099484 0 0 0 1</matrix>
       </node>
       <node id="thruster_top_front_left" name="thruster_top_front_left" type="NODE">
-        <matrix sid="transform">1 0 0 -4.469563 0 1 0 11.36185 0 0 2 1.099484 0 0 0 1</matrix>
+        <matrix sid="transform">2.4 0 0 -4.469563 0 2.4 0 11.36185 0 0 4.8 1.099484 0 0 0 1</matrix>
       </node>
       <node id="thruster_top_front_right" name="thruster_top_front_right" type="NODE">
-        <matrix sid="transform">1 0 0 4.530437 0 1 0 11.36185 0 0 2 1.099484 0 0 0 1</matrix>
+        <matrix sid="transform">2.4 0 0 4.530437 0 2.4 0 11.36185 0 0 4.8 1.099484 0 0 0 1</matrix>
       </node>
       <node id="thruster_top_rear_right" name="thruster_top_rear_right" type="NODE">
-        <matrix sid="transform">1 0 0 6.530437 0 1 0 -15.3056 0 0 2 4.099484 0 0 0 1</matrix>
+        <matrix sid="transform">2.4 0 0 6.530437 0 2.4 0 -15.3056 0 0 4.8 4.099484 0 0 0 1</matrix>
       </node>
       <node id="thruster_linear_retro_left1" name="thruster_linear_retro_left1" type="NODE">
         <matrix sid="transform">1.879385 -2.052121 -1.61868e-6 -12.1 2.33618e-8 -3.86406e-6 7 0 -0.6840402 -5.638156 -4.20823e-6 -0.2 0 0 0 1</matrix>
@@ -1884,10 +1885,10 @@
         <matrix sid="transform">1.879385 2.052122 1.77328e-6 12.1 -6.48682e-8 -3.90938e-6 7 0 0.6840406 -5.638155 -4.20823e-6 -0.2 0 0 0 1</matrix>
       </node>
       <node id="thruster_linear_main_left" name="thruster_linear_main_left" type="NODE">
-        <matrix sid="transform">30 0 0 -8.253448 0 -1.91927e-5 -30 -21.98933 0 30 -1.91927e-5 0.3084292 0 0 0 1</matrix>
+        <matrix sid="transform">15 0 0 -8.253448 0 -0.00000959635 -15 -21.98933 0 15 -0.00000959635 0.3084292 0 0 0 1</matrix>
       </node>
       <node id="thruster_linear_main_right" name="thruster_linear_main_right" type="NODE">
-        <matrix sid="transform">30 0 0 8.246552 0 -1.91927e-5 -30 -21.98933 0 30 -1.91927e-5 0.3084292 0 0 0 1</matrix>
+        <matrix sid="transform">15 0 0 8.246552 0 -0.00000959635 -15 -21.98933 0 15 -0.00000959635 0.3084292 0 0 0 1</matrix>
       </node>
       <node id="GasBottles_HI" name="GasBottles_HI" type="NODE">
         <matrix sid="transform">0.3 0 0 10.85 0 0.2897778 0.0776457 -21.03 0 -0.0776457 0.2897778 -1.04511 0 0 0 1</matrix>

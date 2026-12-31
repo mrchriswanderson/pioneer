@@ -27,6 +27,7 @@ can undo a change without any error.
 | cs64 | Keep your parts when you trade in your ship | Design, nothing is built | [cs64-keep-parts.md](cs64-keep-parts.md) | B-309 |
 | cs52 | Rocks with real weight | `LIVE-VERIFIED` | [cs52-real-rocks.md](cs52-real-rocks.md) | B-217 |
 | cs51 | Mined pieces look like rocks | `LIVE-VERIFIED` | [cs51-mined-rocks.md](cs51-mined-rocks.md) | B-216 |
+| cs78 | Larger side nozzles for the ships that turned too slowly, for r4 | `COMMITTED` | [cs78-side-nozzles.md](cs78-side-nozzles.md) | B-111 |
 | cs58 | A game that is saved while a beam laser fires can be opened again | `AWAITING REVIEW` | [cs58-beam-saves.md](cs58-beam-saves.md) | B-262 |
 | cs56 | How fast time runs, who set the speed, and why | `LIVE-VERIFIED` | [cs56-time-speed.md](cs56-time-speed.md) | B-249 |
 | cs54 | A hyperspace cloud that is empty or gone does not stay selected on the system map | `AWAITING REVIEW` | [cs54-gone-cloud.md](cs54-gone-cloud.md) | B-243 |
@@ -96,6 +97,7 @@ What an upstream merge could break, per change set.
 - **cs08:** upstream may give pilots a skill of its own ("should come from AI stats" in `src/ShipAICmd.cpp`). Then set theirs in place of ours. It may also
   rename the `Make...` functions of `ShipBuilder.lua`: then all pilots are alike again, without an error.
 - **cs09:** upstream may fix the same line in `src/Beam.cpp`. Then drop ours.
+- **cs78:** if upstream changes the model of one of the eight ships, take theirs, enlarge the nozzle points again by the factors in cs78, and check with `ship-rate.ts`.
 - **cs58:** upstream may give the beam a type of its own (pioneerspacesim/pioneer#6496). Take it, and keep our check in `Body::FromJson`: saved games from before still need it. Then run the test `beam-saves`.
 - **cs17:** upstream may add a switch for head tracking, or change the lines in `src/ship/ShipViewController.cpp`. Then drop ours, or move it.
 - **cs11:** upstream may change the line in `data/modules/Pirates.lua` where a waiting pirate attacks. Then no toll taker comes by itself, without an error.
@@ -145,6 +147,7 @@ What an upstream merge could break, per change set.
 | 2026-12-30 | cs64, a design. |
 | 2026-12-30 | cs51, cs52. |
 | 2026-12-30 | cs51. |
+| 2026-12-30 | cs78. |
 | 2026-12-30 | cs58. |
 | 2026-12-30 | cs56. |
 | 2026-12-29 | cs47. |

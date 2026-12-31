@@ -3,8 +3,8 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/verify-fork.sh
-# Version: 1.36.0
-# Changed: 2026-12-30 11:23:13 AM PST
+# Version: 1.37.0
+# Changed: 2026-12-30 06:25:03 PM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   Is this fork still in order? Run it before every hand-off and during every upstream merge.
@@ -231,6 +231,8 @@ check_guards() {
   g "cs54 the panel and the menu look first" 2 'FORK: cs54' data/pigui/modules/system-view-ui.lua
   g "cs58 a beam in a saved game is loaded as a beam" 1 '!jsonObj\["projectile"\].count("life_span")' src/Body.cpp
   g "cs58 a beam saves how it moves" 2 '"base_vel"' src/Beam.cpp
+  g "cs78 the ships with larger side nozzles" 7 'FORK: cs78' data/models/ships/ac33/ac33.dae data/models/ships/bluenose/bluenose_hi.dae data/models/ships/bowfin/bowfin_hi.dae data/models/ships/dsminer/dsminer_hi.dae data/models/ships/molamola/molamola_1hi.dae data/models/ships/pumpkinseed/pumpkinseed_1hi.dae data/models/ships/venturestar/venturestar.dae
+  g "cs78 a side nozzle of the AC33 is large" 1 'transform">4.8 0 0 -5.045285' data/models/ships/ac33/ac33.dae
   g "cs56 the speed stands beside the date" 1 'ui.textShadowed(speed)' data/pigui/modules/time-window.lua
   g "cs56 the button of the current speed" 1 'runningButton(name, who.color), button_size' data/pigui/modules/time-window.lua
   g "cs56 the distances that time-info.lua repeats" 5 'dist < 1000.0\|dist < std::min(rad + 0.0001 \* AU, rad \* 1.1)\|dist < std::min(rad + 0.001 \* AU, rad \* 2.5)\|dist < std::min(rad + 0.01 \* AU, rad \* 5.0)\|dist < std::min(rad + 0.1 \* AU, rad \* 500.0)' src/Game.cpp
@@ -322,4 +324,5 @@ echo "Total: $FAILS FAIL, $WARNS WARN"
 # 2026-12-30 - 1.32.0: Guards for cs54.
 # 2026-12-30 - 1.34.0: Guards for cs56.
 # 2026-12-30 - 1.36.0: Guards for cs58.
+# 2026-12-30 - 1.37.0: Guards for cs78.
 #-------------------------------------------------------------------------------------/

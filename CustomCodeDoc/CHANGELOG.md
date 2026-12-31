@@ -20,6 +20,13 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-30 -- Larger side nozzles for the ships that turned too slowly (cs78)
+
+**Work item:** B-111, for r4
+**Status:** `COMMITTED`. Calculated, not flown
+
+- `ac33`, `venturestar`, `bluenose`, `dsminer`, `bowfin`, `pumpkinseed` with its police version, and `molamola` turn 1.5 to 4 times as fast (Chris): [cs78](change-sets/cs78-side-nozzles.md).
+
 ## 2026-12-30 -- A rating for every ship, and test flights, a draft
 
 **Work item:** B-111, B-337, B-338
