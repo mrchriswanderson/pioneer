@@ -149,6 +149,7 @@ switches it back. No enemy of the game fires missiles by itself, so the practice
 ## 3. Tests (2026-12-26)
 
 - `src/test/TestAiBridge.cpp`: the token file, eight kinds of refusal, an answer, no flight, closing during a call. 36 checks.
+- `copilot/test/changes.test.ts`: `pioneer_wait` tells only what has changed since the AI last saw the status (`copilot/src/changes.ts`, B-374).
 - `copilot/test/`: 4 tests of the MCP server's link to the game and 4 of the handbook, with `npm test`.
 - In the running game, in a hidden window, with an MCP test client: orbit around Mars, docked at Mars High, orbit around Earth, chat,
   Take controls, a second AI refused, the game closed during a wait. The flight to Earth was with the packed app.
@@ -198,6 +199,7 @@ switches it back. No enemy of the game fires missiles by itself, so the practice
 
 | When | What |
 | --- | --- |
+| 2026-12-31 | `pioneer_wait` tells only what has changed (B-374). |
 | 2026-12-28 | Several copies of the game at the same time (B-096). |
 | 2026-12-28 | ECM really works against missiles (B-106). |
 | 2026-12-28 | r2: the watch for unknown ships (B-092). |
