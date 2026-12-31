@@ -480,9 +480,12 @@ copilot (Chris, 2026-12-26). How it works is not designed yet. The first step wa
 - [ ] **B-172** **The map shows what somebody has found, not everything** (Chris, 2026-12-29). You find planets with your sensors, different people have different maps, and you find "maps and other items"
   that help you travel. The settled worlds around Sol are on every map, and everything farther out must be found. You name only what is on nobody's map: names that a civilization gave stay (Chris).
   It belongs to research (B-137). The details are a proposal: [draft](2026-12-29-map-discovery.md)
-  - **The game starts with a map from the player's grandfather** (Chris, 2026-12-29). He is asleep in hibernation somewhere, nobody knows, and the player has a part of a map that leads
+  - **The game starts with a map from the player's grandfather** (Chris, 2026-12-29). Nobody knows where he is, and the player has a part of a map that leads
     toward the place (Chris). The details are Claude's proposal (sec. 5.1 there)
-  - **A stray cloud carries the name of the grandfather's ship, which cannot be** (Chris, 2026-12-30). It is the first story for the clouds of B-277, and is read with the analyzer (B-244). How it can be is still open. The details are Claude's proposal (sec. 5.2 there)
+  - **A trail of stray clouds with the signature of the grandfather's ship** (Chris, 2026-12-30). A rare and lucky sight: you go in, find the next cloud in the next system, and pass through a few systems with
+    interesting things on their planets that tell the story. His ship is not flying around now. It is the first story for the clouds of B-277, and is read with the analyzer (B-244).
+    At the end he sits in the last system, in a broken escape pod that cannot jump into a cloud (Chris). How he lived through 50 years is open.
+    On the way the player finds technology, and "a cool race at a jump point" (Chris), read as a people and not confirmed yet. The details are Claude's proposal (sec. 5.2 there)
   - **Decided too (Chris, 2026-12-29):** the public maps reach about 50 light years, with some rumors beyond. The old map and the hidden fuel are the first finds
   - **The first pilot to find something has their name beside it on the map** (Chris, 2026-12-29). Proposals from Claude: the date stands there too, and other captains can be first (sec. 4.2 there)
 - [ ] **B-206** **PMU, the Portable Memory Unit:** a small memory that you carry from one computer to another (Chris, 2026-12-29, the name too). **Decided (Chris): a simple one for ship logs and maps comes in r5,** with the lost
@@ -518,7 +521,7 @@ copilot (Chris, 2026-12-26). How it works is not designed yet. The first step wa
 They fly in r7 (B-211, B-214), and you choose parts in r8 (B-213). The details are Claude's proposal: [draft](2026-12-29-species-ships.md).
 
 - [ ] **B-209** **Ships of their own for each species.** The body in the species file (B-159) decides the look: size, air, heat, gravity, pace. First three ships of one slow, silicon people (sec. 3 and 7 there) (Chris's wish).
-  **In r5:** outlines and models first, then one old, empty ship as a find, more than 50 light years out
+  **In r5:** outlines and models first, then one old, empty ship as a find, more than 50 light years out. It could stand on the grandfather's trail (B-172, a proposal)
 - [ ] **B-210** **A generator that makes ships from parts,** before a release and not in the running game: model, nozzles, points for guns and cameras, collision shape, and mass, thrust and cargo that follow from the parts. A test
   checks that each ship fits its docking bay, turns and is fair. By what was read, no C++ (sec. 2 and 6) (Claude)
 
@@ -639,7 +642,7 @@ Chris chose r7 for now for all of it. Today no faction knows a friend or an enem
 - [ ] **B-071** The engine agent can run in the cloud, where the player has no access to it
   **Before this one, Chris has to decide** on its cost, the accounts and what content is allowed
 - [ ] **B-194** **Very long sleeps** in the hibernation chamber (B-131), so that you wake up in a world with new technology (B-132). Split from B-131 (Claude's idea, Chris said yes on 2026-12-29).
-  Someone who slept through a long trip is younger than their date of birth says (Chris). Waking the player's grandfather belongs here too ([map design](2026-12-29-map-discovery.md) sec. 5.1)
+  Someone who slept through a long trip is younger than their date of birth says (Chris). The player's grandfather belongs here only if his escape pod has such a chamber, which is open ([map design](2026-12-29-map-discovery.md) sec. 5.2)
 - [ ] **B-132** **New technology appears in the shops as the years pass**, with a technology map that changes. It makes a long sleep exciting, and gives old ships a reason to be
   upgraded. It spreads from a few leading worlds along the trade routes, and war or disaster can make a world lose it, so old parts become treasure (Chris, 2026-12-29).
   Old technology gets easier to build, but not the military kind. Why it moves now: AI captains carry knowledge across closed borders. Discoveries and labs set the speed, with a
@@ -894,6 +897,8 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | B-172: technology and a "race" at a jump point on the grandfather's trail (Chris). B-209: the empty ship could stand there (a proposal). No release is changed. |
+| 2026-12-30 | B-172: the grandfather's story is a trail of clouds with his signature, through systems with something to find, and at the end he sits in a broken escape pod (Chris). No release is changed. |
 | 2026-12-30 | New, from the first flight of a real AI with the cleaning: B-283 and B-284, two bugs, for r3.2. |
 | 2026-12-30 | B-157, B-219: the design has a new section on drones as small ships (Chris asked). No release is changed. |
 | 2026-12-30 | New: B-333, the AI copilot's script is almost full and has to be split, for r4. |
