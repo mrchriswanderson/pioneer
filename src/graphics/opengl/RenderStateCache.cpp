@@ -293,7 +293,8 @@ void RenderStateCache::ClearBuffers(bool colorBuffer, bool depthBuffer, Color cl
 		glDisable(GL_SCISSOR_TEST);
 
 	if (colorBuffer)
-		glClearColor(clearColor.r, clearColor.g, clearColor.b, clearColor.a);
+		// FORK: cs76 -- OpenGL wants 0 to 1, not 0 to 255
+		glClearColor(clearColor.r / 255.f, clearColor.g / 255.f, clearColor.b / 255.f, clearColor.a / 255.f);
 
 	if (depthBuffer) {
 		glEnable(GL_DEPTH_TEST);

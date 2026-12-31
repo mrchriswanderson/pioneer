@@ -89,6 +89,10 @@ ui.registerModule('mainMenu', { id = 'ship-view-test', draw = function()
 		slot, ship = 0, ship + 1
 		if ship <= #s.ships then return ShipView.show(ship) end
 		say('%d slots, %d with a place on the hull', count, marked)
+		-- the last ship may have no slot with a place, so the turn is looked at on the starter ship
+		for i, type in ipairs(s.ships) do
+			if type.id == 'coronatrix' then ShipView.show(i) end
+		end
 		phase, since = 'turn', now
 	elseif phase == 'turn' then
 		-- the ship turns once in about six seconds
@@ -114,7 +118,7 @@ end })
 LUA
 
 cd "$ROOT"
-"$ROOT/build/pioneer" HiddenWindow=1 DisableSound=1 HeadtrackingPort=0 EnableJoystick=0 EnableAIBridge=0 VSync=0 > "$LOG" 2>&1 &
+"$ROOT/build/pioneer" -game HiddenWindow=1 DisableSound=1 HeadtrackingPort=0 EnableJoystick=0 EnableAIBridge=0 VSync=0 > "$LOG" 2>&1 &
 game=$!
 # The runner's time limit ends this loop when the game never gets there.
 until grep -q 'VIEWTEST ready' "$LOG"; do

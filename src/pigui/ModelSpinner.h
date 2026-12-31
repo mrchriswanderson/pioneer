@@ -60,6 +60,9 @@ namespace PiGui {
 		// Which thrusters burn, each axis from -1 to 1, as Model::SetThrust. Kept when the model changes.
 		void SetThrust(vector3d linear, vector3d angular);
 
+		// The color behind the model, transparent at first. Flames only add light, so they need an opaque one.
+		void SetBackground(const Color &color) { m_background = color; }
+
 		bool HasAnimation(const char *name);
 
 		// Move an animation of the model, such as "gear_down", to a point from 0 to 1.
@@ -89,6 +92,7 @@ namespace PiGui {
 		// FORK: cs76
 		vector3f m_linearThrust;
 		vector3f m_angularThrust;
+		Color m_background = Color(0, 0, 0, 0);
 
 		// Shoulde we spinne?
 		bool m_spinning;

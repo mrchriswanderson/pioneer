@@ -95,7 +95,7 @@ void ModelSpinner::Render()
 	r->SetLightIntensity(4, lightIntensity);
 	r->SetAmbientColor(Color(64, 64, 64));
 
-	r->ClearScreen(Color(0, 0, 0, 0));
+	r->ClearScreen(m_background); // FORK: cs76
 
 	r->SetProjection(matrix4x4f::PerspectiveMatrix(DEG2RAD(SPINNER_FOV), m_size.x / m_size.y, 1.f, 10000.f, true));
 	r->SetTransform(matrix4x4f::Identity);

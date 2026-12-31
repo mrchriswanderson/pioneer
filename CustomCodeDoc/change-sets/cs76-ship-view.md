@@ -14,7 +14,7 @@ metadata:
 | **Change set** | cs76 |
 | **Work item** | B-334, [issue 301](https://github.com/mrchriswanderson/pioneer/issues/301) |
 | **Status** | `IN PROGRESS`. r4 (Proposed): merge it only after r3.2 is published |
-| **Touches** | `data/pigui/views/mainmenu.lua`, `src/pigui/ModelSpinner.h`, `src/pigui/ModelSpinner.cpp`, `src/pigui/LuaModelSpinner.cpp` |
+| **Touches** | `data/pigui/views/mainmenu.lua`, `src/pigui/ModelSpinner.h`, `src/pigui/ModelSpinner.cpp`, `src/pigui/LuaModelSpinner.cpp`, `src/graphics/opengl/RenderStateCache.cpp` |
 | **Files of ours** | `data/pigui/modules/ship-view.lua`, `data/lang/module-shipview/en.json`, `CustomCodeBuildScripts/tests/ship-view.sh` |
 | **Related** | B-335, [issue 302](https://github.com/mrchriswanderson/pioneer/issues/302): parts that are visible on the hull, sec. 5 |
 
@@ -30,7 +30,7 @@ A button **Ships and parts** in the main menu, above Options. It opens a large w
 | Where | What |
 | --- | --- |
 | Left | The ship, from a list or with `<` and `>`. Its class, numbers, colors and pattern |
-| Middle | The ship, turning. Drag to turn it, scroll to zoom. Below it: turn or stand still, landing gear, and the engines: one direction, or all one after the other |
+| Middle | The ship, turning. Drag to turn it, scroll to zoom. Below it: turn or stand still, landing gear, the scoop door when the ship has one, and the engines: one direction, or all one after the other |
 | Right | The slots of the ship. For the chosen one, the parts on sale that fit, with price, mass and numbers |
 
 - **A ring on the hull marks each slot** that has a place in the model. The chosen one is yellow, with its name. A ring on the far side is dim. A click on a ring chooses the slot.
@@ -47,8 +47,13 @@ A button **Ships and parts** in the main menu, above Options. It opens a large w
 
 ## 4. How it is built
 
-`PiGui::ModelSpinner`, which already draws the ship in the ship market, gets six small functions for Lua: `setThrust`, `setThrusterColors`, `setAnimation`, `hasAnimation`, `hasTag` and `isTagInFront`. The other
+`PiGui::ModelSpinner`, which already draws the ship in the ship market, gets seven small functions for Lua: `setBackground`, `setThrust`, `setThrusterColors`, `setAnimation`, `hasAnimation`, `hasTag` and `isTagInFront`. The other
 screens do not call them, so they look as before. Everything else is in `ship-view.lua`.
+
+**The background is opaque** in this view. Flames only add light, and on a transparent picture they left dark blocks around them. This needed a fix in `src/graphics/opengl/RenderStateCache.cpp`: the color for clearing the
+screen went to OpenGL as 0 to 255 instead of 0 to 1, so every part of it above 0 became full.
+
+**For somebody who makes a model:** a flame is as long as the scale of its thruster (4 for the main engines of the Coronatrix), and a moving part needs its own name in each level of detail, or it moves in only one of them.
 
 **Found on the way:** the ship files name a place for each slot on the outside, but the models do not have all of them. Weapons, pylons and most missile bays have one. Utility slots, fuel scoops, turrets and the shuttle bay
 have none. The view then says that the model does not show the place.
@@ -91,12 +96,16 @@ on the outside, which today's ships do not have.
 
 `CustomCodeBuildScripts/tests/ship-view.sh` presses the button in the main menu of a hidden game, and draws every ship with each of its slots chosen, all engines, the landing gear and the tour.
 
-**Not run yet.**
+**2026-12-30, on a Mac:** `ship-view` passes with 27 ships and 555 slots, 103 of them with a place on the hull. `renderer`, `unit` and `lua-names` pass too. Pictures at 1280 x 720 of the Coronatrix, the Dropstar and the Xylophis
+were looked at: rings, flames, landing gear and part cards are right.
+
+**Not tested:** a click on a ring, the drag, the zoom, the list and the colors by hand, other sizes of the window, Windows and Linux, and the other tests with a game.
 
 ## History
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | First run in the game: opaque background, wider column for the parts, and the clear color fixed. |
 | 2026-12-30 | A switch for the scoop door, for a model with the animation `scoop_door`. The first such ship is the Heterodon ([issue 305](https://github.com/mrchriswanderson/pioneer/issues/305)), which is not merged. |
 | 2026-12-30 | Sec. 5.1, scoops, a proposal (Chris asked). |
 | 2026-12-30 | First version (Chris). |

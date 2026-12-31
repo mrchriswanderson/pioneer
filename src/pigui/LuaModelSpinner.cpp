@@ -1,5 +1,6 @@
 
 #include "Pi.h"
+#include "lua/LuaColor.h"
 #include "lua/LuaMetaType.h"
 #include "lua/LuaObject.h"
 #include "lua/LuaPushPull.h"
@@ -59,6 +60,10 @@ void LuaObject<PiGui::ModelSpinner>::RegisterClass()
 		.AddFunction("hasTag", &T::HasTag)
 		.AddFunction("isTagInFront", &T::IsTagInFront)
 		.AddFunction("setThrusterColors", &T::SetThrusterColors)
+		.AddFunction("setBackground", [](lua_State *l, T *self) {
+			self->SetBackground(LuaPull<Color4ub>(l, 2));
+			return 0;
+		})
 		.AddFunction("setThrust", &T::SetThrust)
 		.AddFunction("hasAnimation", &T::HasAnimation)
 		.AddFunction("setAnimation", &T::SetAnimation)

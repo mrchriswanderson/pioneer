@@ -170,6 +170,7 @@ local function prepare()
 	table.sort(ships, function(a, b) return a.name < b.name or a.name == b.name and a.id < b.id end)
 	for i, ship in ipairs(ships) do shipNames[i] = ship.name end
 	spinner, skin = ModelSpinner(), ModelSkin.New()
+	spinner:setBackground(colors.modalBackground)
 	showShip(current)
 end
 
@@ -291,7 +292,7 @@ local function drawMarkers(corner)
 			local hovered = overModel and (mouse - at):length() < radius * 1.5
 			if i == selected then
 				ui.addCircle(at, radius * 1.6, colors.alertYellow, 24, 3)
-				ui.addText(at + Vector2(radius * 2.2, -pionillium.body.size / 2), colors.alertYellow, entry.name)
+				ui.addTextShadowed(at + Vector2(radius * 2.2, -pionillium.body.size / 2), colors.alertYellow, entry.name, colors.modalBackground)
 			else
 				ui.addCircle(at, radius, front and colors.white or colors.fontDim, 16, front and 2 or 1)
 			end
@@ -369,13 +370,13 @@ window = ModalWindow.New('ShipView', function()
 	advance()
 	ui.withFont(pionillium.body, function()
 		local size = ui.getContentRegion() - Vector2(0, ui.getButtonHeight(pionillium.body) + ui.getItemSpacing().y)
-		local side = size.x * 0.25
-		local middle = size.x - 2 * side - 2 * ui.getItemSpacing().x
+		local side, partsSide = size.x * 0.25, size.x * 0.30
+		local middle = size.x - side - partsSide - 2 * ui.getItemSpacing().x
 		ui.child('##ship', Vector2(side, size.y), drawShipColumn)
 		ui.sameLine()
 		ui.child('##model', Vector2(middle, size.y), { 'NoScrollbar', 'NoScrollWithMouse' }, drawModelColumn)
 		ui.sameLine()
-		ui.child('##slotsAndParts', Vector2(side, size.y), drawSlotColumn)
+		ui.child('##slotsAndParts', Vector2(partsSide, size.y), drawSlotColumn)
 		if ui.button(lui.CLOSE) then window:close() end
 	end)
 end, function(_, drawPopup)
