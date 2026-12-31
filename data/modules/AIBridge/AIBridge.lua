@@ -1234,7 +1234,7 @@ local function tellWarp()
 	local P = Game.player
 	if Game.paused then return end
 	local now, asked = Game.GetTimeAcceleration(), Game.GetRequestedTimeAcceleration()
-	local was, name, distance, seconds = S.warp, Game.GetSlowedFor()
+	local was, name, distance, seconds, goal = S.warp, Game.GetSlowedFor()
 	local function tell(text, wake)
 		event(text, wake)
 		if S.allowed then chatLine('note', text) else require 'Comms'.Message(text) end
@@ -1247,8 +1247,9 @@ local function tellWarp()
 		if was and tonumber(now:match('%d+')) >= tonumber(was.now:match('%d+')) then return end -- another body, or a little faster again
 		if told[key] and Engine.ticks - told[key] < 60000 then return end
 		told[key] = Engine.ticks
-		tell(string.format('The autopilot slowed time from %s to %s: %s is %g km away%s. Time goes back to %s by itself when the way is clear',
-			was and was.now or asked, now, name, km(distance), seconds and string.format(', about %d s', round(seconds)) or '', asked),
+		tell(string.format('The autopilot slowed time from %s to %s: %s is %g km away%s. %s',
+			was and was.now or asked, now, name, km(distance), seconds and string.format(', about %d s', round(seconds)) or '',
+			goal and 'The ship flies to it, so time stays slow until it is there' or string.format('Time goes back to %s by itself when the way is clear', asked)),
 			(now == '1x' and 'the autopilot slowed time to 1x' or not was and 'the autopilot slowed time down'))
 	elseif was then
 		S.warp = nil

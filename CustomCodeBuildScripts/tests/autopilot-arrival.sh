@@ -170,6 +170,7 @@ until_log 'slow again'
 # near the goal the AI cannot overrule it. When time is slow for the moon beside it, it can, but the goal keeps time slow
 ask time '{"acceleration":"100x","ignore_slowdown":"the test asks again"}'
 grep -Eq 'less than 5 minutes away|"ignored":"Thebe"' <<< "$ANSWER" || fail "the AI could overrule the slowdown for the goal"
+ask status '{}';       has 'so time stays slow until it is there'
 # an AI that waits must wake when time goes down to 1x near the goal. Other news can end a wait too, so wait again
 for i in 1 2 3 4 5 6; do
   ask wait '{"max_s":15}'

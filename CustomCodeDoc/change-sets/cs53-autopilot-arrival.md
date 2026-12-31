@@ -94,6 +94,7 @@ The time left is counted in seconds of game time, for a ship that brakes evenly:
 - **No jumping up and down (B-341, [issue 318](https://github.com/mrchriswanderson/pioneer/issues/318)).** When time goes down, the game takes back the last step of thrust (`Ship::TimeAccelAdjust`, upstream, against overshooting). Beside Amalthea time jumped between 100x and 10x
   in nearly every frame, so a ship at full thrust kept 66 m/s, sank and burned its fuel. Now time stays slow for at least 3 real seconds after each step down (`HOLD_SECONDS`).
 - **The name is that of the body that counts.** Upstream's older limit, by distance only, can be slower than the one for the goal. Then its body is named, with its distance and no seconds.
+- **For the goal itself** the message says that time stays slow until the ship is there, not that it goes back to 10,000x when the way is clear.
 - **The same step for the same body** is told at most once a minute, and a step up is not told until time runs as asked (B-340).
 
 ## 4. The AI knows, and may overrule it

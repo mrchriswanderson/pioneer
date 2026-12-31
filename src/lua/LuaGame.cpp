@@ -517,9 +517,12 @@ static int l_game_get_slowed_for(lua_State *l)
 	if (why.name.empty()) return 0;
 	LuaPush(l, why.name);
 	LuaPush(l, why.distance);
-	if (why.seconds <= 0.0) return 2; // only the distance counts for this one
-	LuaPush(l, why.seconds);
-	return 3;
+	if (why.seconds > 0.0)
+		LuaPush(l, why.seconds);
+	else
+		lua_pushnil(l); // only the distance counts for this one
+	LuaPush<bool>(l, why.goal);
+	return 4;
 }
 
 // FORK: cs53 -- do not slow down for this one. Returns its name, distance and seconds as above, whether the ship is on course to hit it,

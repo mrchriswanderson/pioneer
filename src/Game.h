@@ -105,6 +105,7 @@ public:
 		double seconds = 0.0;  // of game time until the ship is there
 		bool hits = false;	   // the ship is on course to hit it, when it does not brake or turn
 		bool last = false;	   // it is the goal of the autopilot and near. Then it cannot be ignored
+		bool goal = false;	   // the autopilot flies to it
 	};
 	const SlowedFor &GetSlowedFor() const { return m_slowedFor; }
 	// Time does not slow down for this one any more, until the ship has passed it or the autopilot ends. Does nothing when it is the 'last' one
