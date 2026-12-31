@@ -76,12 +76,15 @@ function Destination.markGroups(groups)
 	return others
 end
 
--- The color of a line of target-log.lua in the comms log, or nil for any other line
+-- FORK: cs87 -- the last three are those of autopilot-log.lua
+local pilot_lines = { '^ targets ', '^ has targeted ', '^ asks .* for permission to ', '^ begins to ', '^ has reached ' }
+
+-- The color of a line of target-log.lua or autopilot-log.lua in the comms log, or nil for any other line
 function Destination.logColor(item)
 	if item.sender and item.sender ~= '' then return end
 	for _, who in ipairs({ TimeInfo.who.ai, TimeInfo.who.autopilot }) do
 		local rest = item.text:sub(1, #who.name) == who.name and item.text:sub(#who.name + 1) or ''
-		if rest:find('^ targets ') or rest:find('^ has targeted ') then return who.color end
+		for _, line in ipairs(pilot_lines) do if rest:find(line) then return who.color end end
 	end
 end
 
