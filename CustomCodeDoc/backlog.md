@@ -228,7 +228,7 @@ program after it depends on how fast a ship turns.
   builds the Log Book ([cs21](change-sets/cs21-game-log.md))
 - [ ] **B-111** **Turning from the real thrusters, with fuel** ([issue 297](https://github.com/mrchriswanderson/pioneer/issues/297); Chris, 2026-12-28). Built: [cs23](change-sets/cs23-thruster-placement.md). **Left: some ships may need
   a redesign.** Most need it: `ac33`, `venturestar`, `dsminer`, `bluenose`. The list with reasons is in sec. 5 there. Chris accepted the times for now (2026-12-28); a new version or design may come later. Chris chose all eight ships for r4 (2026-12-30), change set cs78: [issue 308](https://github.com/mrchriswanderson/pioneer/issues/308), [ship ratings](2026-12-30-ship-ratings.md) sec. 4
-- [ ] **B-337** **Test flights and a rating for every ship design** (Chris, 2026-12-30). The calculated rating works. The flights are written, not flown: they wait for a gentler autopilot (B-251): [issue 309](https://github.com/mrchriswanderson/pioneer/issues/309), [ship ratings](2026-12-30-ship-ratings.md) sec. 3 and 5
+- [ ] **B-337** **Test flights and a rating for every ship design** (Chris, 2026-12-30). The calculated rating works, and all 28 ships have flown the tests on 2026-12-30 (sec. 5.1). Left: the same with the nozzles of r4, and the fights: [issue 309](https://github.com/mrchriswanderson/pioneer/issues/309), [ship ratings](2026-12-30-ship-ratings.md) sec. 3 and 5
 - [x] **B-113** **Bug, also in r2.1 and upstream:** a game that was saved after a ship had burned up could not be loaded. Fixed in the loader ([cs19](change-sets/cs19-log-book.md))
 - [x] **B-116** **Bug, also in r2.1 and upstream:** when a pirate burned up or was crushed in an atmosphere, the game stopped within a minute if that pirate was lying in wait.
   Fixed for all scripts at once ([cs24](change-sets/cs24-ships-that-vanish.md))
@@ -877,6 +877,7 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 
 | When | What |
 | --- | --- |
+| 2026-12-31 | B-337: the first flights of all ships, with the results in the ratings document. |
 | 2026-12-30 | New: B-337, test flights and a rating for ships, and B-338, what the autopilot and the AI know about the ship (Chris). B-111 has a proposal with sizes. |
 | 2026-12-30 | B-157, B-219: the design has a new section on drones as small ships (Chris asked). No release is changed. |
 | 2026-12-30 | New: B-333, the AI copilot's script is almost full and has to be split, for r4. |

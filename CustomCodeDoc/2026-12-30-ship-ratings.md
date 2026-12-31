@@ -2,7 +2,7 @@
 name: 2026-12-30-ship-ratings
 description: The fuel formulas for turning and for trips, a rating for every ship with details, which ships need a redesign since r3 and how, the test flights, and a design for how the autopilot and the AI copilot know what a ship can do. Read it before you design or change a ship, its thrusters or its fuel, or teach the autopilot about ships.
 metadata:
-  status: partly decided -- Chris chose the redesigns and r4 (2026-12-30). Calculated outside the game, no test flight has run
+  status: partly decided -- Chris chose the redesigns and r4 (2026-12-30). All 28 ships have flown the tests (sec. 5.1), the redesigns of r4 have not
   owner: Chris
   written: 2026-12-30
 ---
@@ -20,6 +20,7 @@ and how the autopilot and the AI copilot learn what a ship can do (sec. 6, B-338
 - **The high fuel use is not the ship's fault.** The Coronatrix of issue 170 lost 3.8% of its tank in 68 seconds of braking. By the formula, one turn around costs 0.14%. It burned as much as 27 turns, or as thrusters that pitch the ship at 84% for the whole time. A redesign would not cure that.
 - **Some ships need a redesign for another reason:** since r3 they turn too slowly. Four are bad (`ac33`, `venturestar`, `bluenose`, `dsminer`), and three small ones are slow for their size (`bowfin`, `pumpkinseed` with its police version, `molamola`).
 - **The change is small:** larger side nozzles in the model. A ship that turns faster uses more fuel for each turn, up to 0.5% of the tank.
+- **All 28 ships have flown now** (sec. 5.1). Trips take the calculated time, and about half the calculated fuel. Two faults of the autopilot came to light: ships ram each other in front of a station, and it cannot fly the `varada`.
 - **The autopilot already knows the turning time.** It doesn't know what a trip should cost, and the AI copilot knows neither.
 
 ## 2. The formulas
@@ -123,10 +124,10 @@ Small is below 150 t with a full load, medium below 2,000 t. **FAIL:** less than
 | Tool | What it does | State |
 | --- | --- | --- |
 | `ship-rate.ts`, beside `ship-check.ts` in our skill for new ships | The rating, the fuel for turns and trips, what to change, for one ship or all. Less than a minute | Works. All numbers here come from it |
-| [measure-ships.sh](../CustomCodeBuildScripts/measure-ships.sh) | Flies every ship in one hidden game: 100 km to a station in orbit at 1x, docking, and a landing on the ground at 10x. Time, fuel, damage, and with cs74 the degrees turned | **Written, never run** |
-| `ship-rate.ts --flights` | Puts those flights beside the formulas. More than twice the fuel that a trip should cost needs a look | Tried with made-up flights only |
+| [measure-ships.sh](../CustomCodeBuildScripts/measure-ships.sh) | Flies every ship in one hidden game: 100 km to a station in orbit at 1x, docking, a landing on the ground and a take-off at 10x, and leaving the station. Time, fuel, damage, and with cs74 the degrees turned | Works. All ships take about an hour and a half |
+| `ship-rate.ts --flights` | Puts those flights beside the formulas. More than twice the fuel that a trip should cost needs a look | Works |
 
-**A new ship is good when** it has no FAIL, a grade that fits its price, and docks and lands without damage. The first test flights use the gentler autopilot (B-251, `fd16d5e8c`), and wait for a free slot for a test game.
+**A new ship is good when** it has no FAIL, a grade that fits its price, and docks and lands without damage.
 
 **What each value holds of the autopilot's fault:**
 
@@ -136,7 +137,58 @@ Small is below 150 t with a full load, medium below 2,000 t. **FAIL:** less than
 | The flights "trip" and "land" | Much less than before, with the gentler autopilot |
 | **The flight "dock", at a station in orbit** | **Yes, for every ship.** Beside a turning station the ship still jitters around its long axis. That took about 2.5% of a `kanara`'s tank in one docking. So its fuel says nothing about the ship until that is repaired. Its time and damage do |
 
-**Not measured by either:** take-off, fights, flying by hand, and how it feels.
+That table was written before the flights. In them, docking took 0.15 to 2.8% of the tank for the 19 ships that no other ship touched (sec. 5.1).
+
+**Not measured by either:** fights, flying by hand, and how it feels.
+
+### 5.1 The flights of 2026-12-30
+
+`master` at `51a876dfb`, with the new mining ship `heterodon`, at Mars High, Olympus Mons and Cydonia. Every ship full of fuel and cargo, one flight of each kind, all ships with the nozzles of today. Each cell: seconds, and % of the tank.
+
+| Ship | Trip, 100 km | Docking | Landing | Take-off | Leaving the station |
+| --- | --- | --- | --- | --- | --- |
+| `ac33` | 139 s, 0.07 | 247 s, 0.60, **hull -1%** | 868 s, 0.94 | 139 s, 0.18 | 90 s, 0.12 |
+| `bluenose` | 162 s, 0.13 | 194 s, 0.73, **hull -45%** | 2,306 s, 1.65 | 198 s, 0.29 | 99 s, 0.17 |
+| `bowfin` | 117 s, 0.14 | 96 s, 0.25 | 1,234 s, 2.38 | 132 s, 0.24 | 57 s, 0.17 |
+| `coronatrix` | 128 s, 0.16 | 95 s, 0.50 | 1,960 s, 2.73 | 116 s, 0.40 | 66 s, 0.35 |
+| `coronatrix_police` | 128 s, 0.12 | 88 s, 0.46 | 1,370 s, 1.95 | 116 s, 0.40 | 98 s, 0.40 |
+| `deneb` | 140 s, 0.58 | 120 s, 2.79 | 1,218 s, 3.57 | 144 s, 0.49 | 62 s, 0.63 |
+| `dsminer` | 336 s, 0.17 | 222 s, 0.15 | refused | 292 s, 0.23, **hull -42%** | 96 s, 0.20 |
+| `heterodon` | 142 s, 0.52 | 152 s, 15.93, **hull -41%** | 998 s, 4.33 | 141 s, 0.39 | 64 s, 1.04 |
+| `kanara` | 118 s, 0.34 | 82 s, 0.31 | 1,250 s, 4.53 | 141 s, 0.64 | 56 s, 0.69 |
+| `kanara_civ` | 123 s, 0.21 | 97 s, 0.74 | 1,048 s, 2.42, **hull -49%** | 166 s, 0.11 | 58 s, 0.39 |
+| `lodos` | 156 s, 0.28 | 196 s, 1.41 | 1,784 s, 2.58 | 161 s, 0.19 | 153 s, 0.40 |
+| `lunarshuttle` | 146 s, 0.16 | 104 s, 0.22 | 1,709 s, 2.12 | 239 s, 0.40 | 71 s, 0.27 |
+| `malabar` | 158 s, 0.16 | 212 s, 2.51, **hull -8%** | 1,844 s, 1.98 | 170 s, 0.15 | 78 s, 0.24 |
+| `molamola` | 142 s, 0.19 | 215 s, 4.27, **hull -85%** | 929 s, 0.99 | 144 s, 0.15 | 64 s, 0.34 |
+| `molaramsayi` | 147 s, 0.51 | 100 s, 1.69 | 1,060 s, 4.58 | 138 s, 0.44 | 62 s, 0.68 |
+| `natrix` | 140 s, 0.18 | 206 s, 4.71, **hull -8%** | 761 s, 1.34 | 142 s, 0.20 | 60 s, 0.23 |
+| `nerodia` | 186 s, 0.19 | 128 s, 0.88 | 2,929 s, 2.84 | 170 s, 0.23 | 118 s, 0.67 |
+| `pumpkinseed` | 119 s, 0.12 | 94 s, 0.25 | 1,087 s, 3.12 | 107 s, 0.35 | 55 s, 0.20 |
+| `pumpkinseed_police` | 109 s, 0.10 | 136 s, 0.38 | 1,391 s, 3.00 | 106 s, 0.32 | 52 s, 0.18 |
+| `sinonatrix` | 138 s, 0.19 | 138 s, 2.21 | 2,070 s, 1.94 | 132 s, 0.17 | 90 s, 0.47 |
+| `sinonatrix_police` | 126 s, 0.26 | 123 s, 1.78 | 964 s, 1.80 | 123 s, 0.19 | 62 s, 0.49 |
+| `skipjack` | 128 s, 0.24 | 91 s, 0.46 | 1,906 s, 2.92 | 129 s, 0.21 | 62 s, 0.60 |
+| `storeria` | 158 s, 0.34 | 180 s, 4.24, **hull -46%** | 1,216 s, 2.53 | 164 s, 0.23 | 80 s, 0.40 |
+| `varada` | 145 s, 5.77 | lost | 3,335 s, 32.99, **hull -17%** | 188 s, 0.12 | 95 s, 0.36 |
+| `vatakara` | 147 s, 0.13 | 170 s, 0.95 | 2,104 s, 2.74 | 164 s, 0.16 | 138 s, 0.17 |
+| `venturestar` | 138 s, 0.19 | 143 s, 0.60 | 1,280 s, 3.43 | 146 s, 0.43 | 114 s, 0.21 |
+| `wave` | 114 s, 0.33 | 110 s, 1.78 | 769 s, 5.13 | 91 s, 0.68 | 111 s, 0.79 |
+| `xylophis` | 161 s, 0.19 | 144 s, 5.71, **hull -44%** | 881 s, 1.31 | 196 s, 0.16 | 86 s, 0.42 |
+
+**A loss of hull while docking is no fault of the ship:** at every recorded hit another ship was within 42 m. How the `varada` was lost was not recorded.
+
+| What was found | Details |
+| --- | --- |
+| **The formulas hold** | Trips took 0.60 to 1.13 times the calculated time, in the middle 0.98, and 0.3 to 0.8 times the calculated fuel, in the middle half of it. Without the `varada` |
+| **The `dsminer` is too heavy for Mars** | Full, it lifts with 2.4 m/s2 and Mars pulls with 3.7. The autopilot refuses to land, and at a take-off it lost 42% of its hull. Sec. 3 gave it a FAIL for that |
+| **Ships ram each other in front of a station** | The autopilot sends all to the same point, about 1.6 km from the station, as if each were alone. With 60 seconds between two arrivals, 8 ships were damaged. With all 28 at once, 24 were destroyed |
+| **The autopilot cannot fly the `varada`** | It circles 15 km above its port for a long time, uses a third of its tank for a landing, and hits the ground at 55 m/s. One docking had not ended after 900 seconds. The cause is not known |
+| **The `heterodon` hung above its pad** | Its collision body ended 1.25 m above its feet. A port on the ground takes a ship only when that body touches the pad. Repaired, and flown again |
+
+**What these flights can't say:** one flight is one try. The docking of the `heterodon`, flown four times without a collision, took 0.55, 0.77, 1.78 and 6.1% of its tank. The `kanara_civ` lost its hull while 27 others landed, probably to one of them.
+
+**To do it again:** `measure-ships.sh --test land,takeoff`, then `--test trip --gap 60` and `--test leave --gap 45`. The gap keeps the ships apart.
 
 ## 6. How the autopilot and the AI copilot know a ship (B-338)
 
@@ -177,6 +229,7 @@ Small is below 150 t with a full load, medium below 2,000 t. **FAIL:** less than
 
 | When | What |
 | --- | --- |
+| 2026-12-31 | Sec. 5.1: the first flights of all ships, compared with the formulas. |
 | 2026-12-30 | Chris chose all redesigns and the card of abilities, for r4. |
 | 2026-12-30 | Sec. 5: which flights still hold the fault of the autopilot. |
 | 2026-12-30 | First version (Chris). |
