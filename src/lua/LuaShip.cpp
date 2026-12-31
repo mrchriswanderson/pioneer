@@ -1378,6 +1378,203 @@ static int l_ship_ai_break(lua_State *l)
 	return 0;
 }
 
+// FORK: cs79 -- CustomCodeDoc/change-sets/cs79-slow-moves.md. For data/libs/SlowMoves.lua
+/*
+ * Method: AIMove
+ *
+ * A slow move, measured from the station or the ground beside the ship. It ends by itself, and before something in the way.
+ *
+ * > ship:AIMove('GO', point, speed, careless)
+ *
+ * Parameters:
+ *
+ *   kind - 'STILL', 'GO' or 'TURN'
+ *   goal - vector. GO: a point as GetMovePlace gives it. TURN: an axis of the ship
+ *   amount - GO: the speed in m/s, limited. TURN: the angle in radians, up to pi
+ *   careless - optional boolean, true to push on at 2 m/s without looking ahead
+ *   turning - optional boolean, whether the point is in axes that turn along with the station. As GetMovePlace says if left out
+ *
+ * Returns:
+ *
+ *   started - boolean, false when a turning station would throw the ship out at that point
+ */
+static int l_ship_ai_move(lua_State *l)
+{
+	Ship *s = LuaObject<Ship>::CheckFromLua(1);
+	const std::string kind = luaL_checkstring(l, 2);
+	SlowMove::Place place;
+	if (s->GetFlightState() != Ship::FLYING || !SlowMove::FindPlace(s, place))
+		return luaL_error(l, "Ship:AIMove() needs a flying ship near a station or the ground");
+	if (kind != "STILL" && kind != "GO" && kind != "TURN") return luaL_error(l, "Ship:AIMove(): unknown kind");
+	if (!lua_isnoneornil(l, 6)) place.turning = place.IsOrbital() && lua_toboolean(l, 6);
+	// A fast ship brakes for a long way, and is no longer beside the station then
+	if (kind == "STILL" && place.VelocityOf(s).Length() > 50.0) place.turning = false;
+	const vector3d goal = kind == "STILL" ? vector3d(0.0) : LuaPull<vector3d>(l, 3);
+	const double amount = kind == "STILL" ? 0.0 : luaL_checknumber(l, 4);
+	// Far from the axis of a turning station the thrusters could not keep the ship there
+	if (kind == "GO" && place.turning) {
+		const vector3d inward = place.Spin().Cross(place.Spin().Cross(place.Axes() * goal));
+		if (inward.Length() > 0.3 * s->GetPropulsion()->GetAccelMin()) {
+			LuaPush<bool>(l, false);
+			return 1;
+		}
+	}
+	s->AIMove(kind == "STILL" ? AICmdMove::STILL : kind == "GO" ? AICmdMove::GO : AICmdMove::TURN, place, goal, amount, lua_toboolean(l, 5));
+	LuaPush<bool>(l, true);
+	return 1;
+}
+
+/*
+ * Method: GetMovePlace
+ *
+ * What slow moves are measured from, or nothing when there is no station or ground near the ship
+ *
+ * Returns:
+ *
+ *   place - the <Body>
+ *   turning - boolean, the ship and its points turn along with the station
+ *   point - vector, where the ship is, or nil when points cannot be used here
+ *   speed - number, m/s against the place
+ *   turn - number, radians per second against the place
+ *   holds - boolean, the thrusters are strong enough to stay here
+ *   axes - vectors x, y and z: the ship's right, up and back in the axes of the points
+ */
+static int l_ship_get_move_place(lua_State *l)
+{
+	Ship *s = LuaObject<Ship>::CheckFromLua(1);
+	SlowMove::Place place;
+	if (s->GetFlightState() != Ship::FLYING || !SlowMove::FindPlace(s, place)) return 0;
+	LuaObject<Body>::PushToLua(const_cast<Body *>(place.body));
+	LuaPush<bool>(l, place.turning);
+	if (place.hasPoints) LuaPush<vector3d>(l, place.PointOf(s)); else lua_pushnil(l);
+	LuaPush<double>(l, place.VelocityOf(s).Length());
+	LuaPush<double>(l, (s->GetAngVelocity() - place.Spin()).Length());
+	LuaPush<bool>(l, SlowMove::CanHold(s, place));
+	const matrix3x3d axes = place.Axes().Transpose() * s->GetOrient();
+	LuaPush<vector3d>(l, axes.VectorX());
+	LuaPush<vector3d>(l, axes.VectorY());
+	LuaPush<vector3d>(l, axes.VectorZ());
+	return 9;
+}
+
+/*
+ * Method: GetPushPoint
+ *
+ * The point for AIMove that is so far away along the ship's own axes. It works without a station too, but is of use only for AIMove then
+ *
+ * > ship:AIMove('GO', ship:GetPushPoint(Vector3(0, 0, -50)), 5)
+ */
+static int l_ship_get_push_point(lua_State *l)
+{
+	Ship *s = LuaObject<Ship>::CheckFromLua(1);
+	SlowMove::Place place;
+	if (s->GetFlightState() != Ship::FLYING || !SlowMove::FindPlace(s, place)) return 0;
+	const vector3d way = LuaPull<vector3d>(l, 2);
+	LuaPush<vector3d>(l, place.PointOf(s) + (s->GetOrient() * way) * place.Axes());
+	return 1;
+}
+
+/*
+ * Method: GetHullSize
+ *
+ * Returns:
+ *
+ *   size - vector, the ship's width, height and length in metres
+ */
+static int l_ship_get_hull_size(lua_State *l)
+{
+	const Aabb &box = LuaObject<Ship>::CheckFromLua(1)->GetAabb();
+	LuaPush<vector3d>(l, box.max - box.min);
+	return 1;
+}
+
+/*
+ * Method: GetFreeWay
+ *
+ * How far the ship can go in a direction of its own axes
+ *
+ * > local metres, body = ship:GetFreeWay(Vector3(0, 0, -1), 500)
+ *
+ * Returns:
+ *
+ *   metres - number, from the hull to the first thing there, at most the metres that were asked for
+ *   body - the <Body> in the way, or nil
+ */
+static int l_ship_get_free_way(lua_State *l)
+{
+	Ship *s = LuaObject<Ship>::CheckFromLua(1);
+	const vector3d dir = LuaPull<vector3d>(l, 2).NormalizedSafe();
+	const double reach = Clamp(luaL_checknumber(l, 3), 1.0, 20000.0);
+	if (s->GetFlightState() != Ship::FLYING || dir.LengthSqr() < 0.5) return luaL_error(l, "Ship:GetFreeWay() needs a flying ship and a direction");
+	const Body *what = nullptr;
+	LuaPush<double>(l, SlowMove::FreeWay(s, s->GetOrient() * dir, reach, what));
+	if (what) LuaObject<Body>::PushToLua(const_cast<Body *>(what)); else lua_pushnil(l);
+	return 2;
+}
+
+/*
+ * Method: GetStationExit
+ *
+ * A point before an entrance of the orbital station that the ship is at, where docking ships wait: the nearest one with a free way, or the nearest one
+ *
+ * Returns:
+ *
+ *   way - vector from the ship to it, in the ship's axes, or nil
+ */
+static int l_ship_get_station_exit(lua_State *l)
+{
+	Ship *s = LuaObject<Ship>::CheckFromLua(1);
+	SlowMove::Place place;
+	if (s->GetFlightState() != Ship::FLYING || !SlowMove::FindPlace(s, place) || !place.IsOrbital()) return 0;
+	const SpaceStationType *type = static_cast<const SpaceStation *>(place.body)->GetStationType();
+	vector3d best(0.0);
+	bool bestFree = false;
+	for (unsigned int port = 0; port < type->NumDockingPorts(); port++) {
+		SpaceStationType::positionOrient_t at;
+		if (!type->GetShipApproachWaypoints(port, DockStage::APPROACH1, at)) continue;
+		const vector3d way = place.body->GetPosition() + place.body->GetOrient() * at.pos - s->GetPosition();
+		if (best.LengthSqr() > 0.0 && bestFree && way.LengthSqr() >= best.LengthSqr()) continue;
+		const Body *what = nullptr;
+		const double length = way.Length();
+		const bool free = length < 1.0 || SlowMove::FreeWay(s, way / length, length, what) >= length - 1.0;
+		if (best.LengthSqr() > 0.0 && free == bestFree && way.LengthSqr() >= best.LengthSqr()) continue;
+		if (bestFree && !free) continue;
+		best = way;
+		bestFree = free;
+	}
+	if (best.LengthSqr() <= 0.0) return 0;
+	LuaPush<vector3d>(l, best * s->GetOrient());
+	return 1;
+}
+
+/*
+ * Method: GetWayOut
+ *
+ * A way out of the orbital station that the ship is in, around its walls, in the attitude that the ship has now. It takes a moment to find
+ *
+ * Returns:
+ *
+ *   points - a list, or nil when none was found. Each has 'at', a point as in GetMovePlace, and 'careless', true when a wall is in the way
+ */
+static int l_ship_get_way_out(lua_State *l)
+{
+	Ship *s = LuaObject<Ship>::CheckFromLua(1);
+	SlowMove::Place place;
+	if (s->GetFlightState() != Ship::FLYING || !SlowMove::FindPlace(s, place)) return 0;
+	const std::vector<SlowMove::WayPoint> way = SlowMove::FindWayOut(s, place);
+	if (way.empty()) return 0;
+	lua_createtable(l, int(way.size()), 0);
+	for (size_t i = 0; i < way.size(); i++) {
+		lua_createtable(l, 0, 2);
+		LuaPush<vector3d>(l, way[i].point);
+		lua_setfield(l, -2, "at");
+		lua_pushboolean(l, way[i].careless);
+		lua_setfield(l, -2, "careless");
+		lua_rawseti(l, -2, int(i) + 1);
+	}
+	return 1;
+}
+
 /*
  * Method: AIFlyTo
  *
@@ -1598,6 +1795,13 @@ void LuaObject<Ship>::RegisterClass()
 		{ "AIShootGround", l_ship_ai_shoot_ground }, // FORK: cs32
 		{ "AIBreak", l_ship_ai_break }, // FORK: cs52
 		{ "AICatch", l_ship_ai_catch }, // FORK: cs32
+		{ "AIMove", l_ship_ai_move }, // FORK: cs79
+		{ "GetMovePlace", l_ship_get_move_place }, // FORK: cs79
+		{ "GetPushPoint", l_ship_get_push_point }, // FORK: cs79
+		{ "GetHullSize", l_ship_get_hull_size }, // FORK: cs79
+		{ "GetFreeWay", l_ship_get_free_way }, // FORK: cs79
+		{ "GetStationExit", l_ship_get_station_exit }, // FORK: cs79
+		{ "GetWayOut", l_ship_get_way_out }, // FORK: cs79
 		{ "AIFlyTo", l_ship_ai_fly_to },
 		{ "AIDockWith", l_ship_ai_dock_with },
 		{ "AIEnterLowOrbit", l_ship_ai_enter_low_orbit },

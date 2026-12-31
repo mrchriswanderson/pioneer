@@ -37,7 +37,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-374**. B-359, B-361, B-363 to B-366 and B-369 are taken by work that is not merged yet. B-334 to B-346, B-348, B-349, B-353 and B-354 are taken, some of them by work that is not merged yet. B-327 to B-329 are left out, because work that is not merged yet may use them. B-293, B-294 and B-300 to B-303 are left out, because work that is not merged yet may use them. B-287 is taken by work that is not merged yet, and so are B-245, B-255, B-232, B-234, B-235, B-283, B-284 and B-295 to B-298.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-374**. B-359, B-361 and B-369 are taken by work that is not merged yet. B-334 to B-346, B-348, B-349, B-353 and B-354 are taken, some of them by work that is not merged yet. B-327 to B-329 are left out, because work that is not merged yet may use them. B-293, B-294 and B-300 to B-303 are left out, because work that is not merged yet may use them. B-287 is taken by work that is not merged yet, and so are B-245, B-255, B-232, B-234, B-235, B-283, B-284 and B-295 to B-298.
   B-181, B-215 and B-222 to B-224 are taken by work that is not merged yet. B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -337,6 +337,11 @@ can think and react in real time, and can take the controls at any moment. What 
   be bought. A program that is too large does not load. Every new game starts with a slow one, with one short program (Chris, 2026-12-29)
 - [ ] **B-040** **Combat programs to load:** the AI or the player writes them in Lua, shut in a room of their own. In r4 they decide, such as attack, run, jam
   missiles or dock, and make slow moves (B-347). Full steering and guns come later (Chris, 2026-12-29). The draft design for B-040 to B-043, B-145 and B-150: [2026-12-29-ship-computer-and-sensors.md](2026-12-29-ship-computer-and-sensors.md)
+- [ ] **B-364** An order for the AI copilot to leave the dock and stop at the exit point outside. r4 is a proposal: [issue 359](https://github.com/mrchriswanderson/pioneer/issues/359)
+- [ ] **B-365** **Bug:** the altitude that the AI sees beside a station is the distance from its middle. r4 is a proposal: [issue 361](https://github.com/mrchriswanderson/pioneer/issues/361)
+- [ ] **B-366** **Bug:** a message of the player can reach the AI twice after a long wait. Seen once. r4 is a proposal: [issue 362](https://github.com/mrchriswanderson/pioneer/issues/362)
+- [ ] **B-363** **Bug:** `test-mac.sh` starts all tests at once, and with 30 of them many fail from the load. One at a time should be the default. r4 is a proposal: [issue 349](https://github.com/mrchriswanderson/pioneer/issues/349)
+- [ ] **B-354** **Bug:** the autopilot can't get a ship out of the structure of a station that turns. It grinds along the walls until the ship comes free by chance. r4 is a proposal: [issue 345](https://github.com/mrchriswanderson/pioneer/issues/345)
 - [ ] **B-347** **Slow moves by program:** push, turn, hold still and fly to points X, Y, Z, so that the AI can write a quick program that gets a stuck ship out of a station (Chris, 2026-12-31) ([issue 327](https://github.com/mrchriswanderson/pioneer/issues/327)).
   The same moves as the AI copilot gets in r3.2, not a second version. The details are a proposal: [design](2026-12-29-ship-computer-and-sensors.md) sec. 5.10
 - [ ] **B-350** **A proximity sensor:** how far the hull is from a wall, for the player, the AI and programs (Chris, 2026-12-31: "knows when near or hitting something") ([issue 331](https://github.com/mrchriswanderson/pioneer/issues/331)).
@@ -798,6 +803,8 @@ above: what you build could count for its track (B-140). A station of your own (
 - [x] **B-341** **Bug** ([issue 318](https://github.com/mrchriswanderson/pioneer/issues/318)): time jumped between 100x and 10x beside a moon, and the ship sank towards it and burned its fuel (Chris's flight, 2026-12-30). In r3.2, cs53
 - [x] **B-340** **Bug** ([issue 313](https://github.com/mrchriswanderson/pioneer/issues/313)): the message said that time "slowed" from 1x to 10x, when it went faster. In r3.2, with the correction of B-251
 - [x] **B-251** **Bug** ([issue 170](https://github.com/mrchriswanderson/pioneer/issues/170)): the autopilot used 1.5% of the fuel in 28 seconds while it went into an orbit. The cause: at 1x it followed every tremble of its direction with the turning thrusters. Corrected in cs53, also beside a turning orbital station
+- [x] **B-353** **Bug, from the original Pioneer, also in r2.1, r3 and r3.1:** the wall of a station that turns counts as standing still, so a ship that touches it grinds and loses its hull ([issue 342](https://github.com/mrchriswanderson/pioneer/issues/342)). Corrected for slow moves, for r3.2: [cs79](change-sets/cs79-slow-moves.md) sec. 4
+- [x] **B-346** **Slow moves without the autopilot for the AI copilot:** push, turn, hold still and fly to points X, Y, Z, with the ship's size and the free metres from its hull (Chris, 2026-12-31: "we need it now"). For r3.2: [issue 334](https://github.com/mrchriswanderson/pioneer/issues/334), [cs79](change-sets/cs79-slow-moves.md)
 - [x] **B-329** **A flight recorder for the AI copilot** (Chris, 2026-12-30: "a very detail status pull", and "the last 10 seconds of data"). How the ship moves now, the last 60 seconds, and warnings. For r3.2, built and tested in a hidden game: [issue 289](https://github.com/mrchriswanderson/pioneer/issues/289), [cs74](change-sets/cs74-flight-recorder.md)
 - [ ] **B-333** **Split `AIBridge.lua`** (found while r3.2 was put together, 2026-12-30). Lua allows 200 local names at the top of a file, and this one has 197 to 199. With more it does not load, and the AI copilot does not work. (Proposed) The first change of r4, after r3.2 is published, with a warning from 180 names in `verify-fork.sh`: [issue 299](https://github.com/mrchriswanderson/pioneer/issues/299)
 - [ ] **B-330** **A unique ID for every object** (Chris, 2026-12-30), stored in the saved game. `UNKNOWN` for what we do not know, with a UUID behind the scenes. Missiles too, because one that misses can drift on (Chris). For r4, with the database: [issue 293](https://github.com/mrchriswanderson/pioneer/issues/293), [draft](2026-12-30-ids-for-everything.md)
@@ -925,6 +932,11 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 | When | What |
 | --- | --- |
 | 2026-12-31 | New: B-372, start with a saved game, for r3.2, and B-373, any size for the game window (Chris). r4 for B-373 is a proposal. |
+| 2026-12-31 | New: B-364 to B-366, from the flight report of an AI copilot, proposed for r4. |
+| 2026-12-31 | New: B-363, the test script that starts all tests at once, proposed for r4. |
+| 2026-12-31 | New: B-354, the autopilot in the structure of a turning station, proposed for r4. |
+| 2026-12-31 | New: B-353, the wall of a station that turns, for r3.2. |
+| 2026-12-31 | New: B-346, slow moves for the AI copilot, for r3.2 (Chris). |
 | 2026-12-31 | New: B-371, a bug: `AIBridge.lua` is almost at a limit of Lua. |
 | 2026-12-31 | New: B-362, select and copy text in the AI copilot window, and green for the player (Chris). |
 | 2026-12-31 | B-246: pictures for the AI are moved up, before r4, with a check box in the settings (Chris). |

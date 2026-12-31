@@ -3,7 +3,7 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/tests/lua-names.sh
-# Version: 1.10.0
+# Version: 1.11.0
 # Changed: 2026-12-31 10:15:00 AM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
@@ -26,7 +26,7 @@ LUA=contrib/lua/src
 cc -w -DLUA_USE_POSIX -I"$LUA" -o "$HOME/lua-names" CustomCodeBuildScripts/tests/lua-names.c \
   $(find "$LUA" -name 'l*.c' ! -name lua.c ! -name luac.c) -lm
 
-"$HOME/lua-names" data/modules/EscapePod/*.lua data/libs/CharacterAge.lua data/libs/GoneShips.lua data/libs/ShipData.lua data/libs/AiLimits.lua data/pigui/modules/pictures.lua data/pigui/modules/start-options.lua data/modules/AIBridge/*.lua data/modules/Alliances/*.lua data/modules/CombatPilots/*.lua data/modules/DistressCall/*.lua data/modules/LogBook/*.lua data/modules/Masks/*.lua data/modules/PirateTypes/*.lua data/modules/Standing/*.lua data/modules/StoryMissions/*.lua data/modules/TollTakers/*.lua data/pigui/modules/find-my-ship.lua data/pigui/modules/time-info.lua data/pigui/modules/destination.lua data/pigui/modules/flight-ui/destination-line.lua data/pigui/modules/flight-ui/target-log.lua > "$HOME/names.txt" ||
+"$HOME/lua-names" data/modules/EscapePod/*.lua data/libs/CharacterAge.lua data/libs/GoneShips.lua data/libs/ShipData.lua data/libs/SlowMoves.lua data/libs/AiLimits.lua data/pigui/modules/pictures.lua data/pigui/modules/start-options.lua data/modules/AIBridge/*.lua data/modules/Alliances/*.lua data/modules/CombatPilots/*.lua data/modules/DistressCall/*.lua data/modules/LogBook/*.lua data/modules/Masks/*.lua data/modules/PirateTypes/*.lua data/modules/Standing/*.lua data/modules/StoryMissions/*.lua data/modules/TollTakers/*.lua data/pigui/modules/find-my-ship.lua data/pigui/modules/time-info.lua data/pigui/modules/destination.lua data/pigui/modules/flight-ui/destination-line.lua data/pigui/modules/flight-ui/target-log.lua > "$HOME/names.txt" ||
   { grep -v '^data/[^ ]*:[0-9]* [^ ]*$' "$HOME/names.txt"; echo "FAIL  a script cannot be read"; exit 1; }
 UNKNOWN=$(awk -v known="$KNOWN" 'BEGIN { split(known, k, " "); for (i in k) ok[k[i]] = 1 } !($2 in ok)' "$HOME/names.txt" | sort -u)
 if [ -n "$UNKNOWN" ]; then
@@ -58,7 +58,9 @@ echo "PASS  every alert state in a comparison exists"
 # 2026-12-29 - 1.6.0: Also the script for ships that are gone (cs47).
 # 2026-12-30 - 1.7.0: Also the script that says who set the speed of time (cs56).
 # 2026-12-30 - 1.8.0: Also the scripts that show the destination (cs57).
+# 2026-12-31 - 1.9.0: Also the script of the slow moves (cs79).
 # 2026-12-30 - 1.8.0: Also the flight recorder (cs74).
 # 2026-12-31 - 1.9.0: Also the pictures and the limits of the AI (cs81).
-# 2026-12-31 - 1.10.0: Also the options for the start (cs84).
+# 2026-12-31 - 1.10.0: Also the script of the slow moves (cs79).
+# 2026-12-31 - 1.11.0: Also the options for the start (cs84).
 #-------------------------------------------------------------------------------------/

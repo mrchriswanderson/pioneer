@@ -1017,7 +1017,14 @@ static void hitCallback(CollisionContact *c)
 
 		const double invMass1 = 1.0 / mover->GetMass();
 		const vector3d hitPos1 = c->pos - mover->GetPosition();
-		const vector3d hitVel1 = linVel1 + angVel1.Cross(hitPos1);
+		// FORK: cs79 -- CustomCodeDoc/change-sets/cs79-slow-moves.md sec. 4 -- the walls of a station that turns move too, 4 m/s and more
+		// 100 m from its axis. The original (compared at 5aa96504b) takes only the speed of the ship here: a ship that turned along with the
+		// station, and only touched a wall, was kicked again and again. Our issue 342; pioneerspacesim/pioneer#6172 looks like it.
+		// Only for a ship that moves along on purpose: the autopilot stands still in space, and with this the wall hit it for real
+		const Body *wall = po1_isDynBody ? po2 : po1;
+		const bool along = mover->IsType(ObjectType::SHIP) && static_cast<const Ship *>(mover)->MovesAlongWith(wall);
+		const vector3d wallSpin = along ? wall->GetAngVelocity() : vector3d(0.0);
+		const vector3d hitVel1 = linVel1 + angVel1.Cross(hitPos1) - wallSpin.Cross(c->pos - wall->GetPosition());
 		const double relVel = hitVel1.Dot(c->normal);
 		// moving away so no collision
 		if (relVel > 0.0) return;
@@ -1057,10 +1064,13 @@ static void hitCallback(CollisionContact *c)
 		mover->SetPosition(mover->GetPosition() + correction);
 
 		const float reduction = std::max(1 - coeff_slide * c->timestep, 0.0);
-		vector3d final_vel = linVel1 * reduction + force * invMass1;
-		if (final_vel.LengthSqr() < 0.1) final_vel = vector3d(0.0);
+		const vector3d wallVel = wallSpin.Cross(mover->GetPosition() - wall->GetPosition()); // FORK: cs79 -- it slides to a stop against the wall, not against space
+		vector3d final_vel = (linVel1 - wallVel) * reduction + force * invMass1;
+		// FORK: cs79 -- a ship that pushes itself away slowly is not at rest. Or it sticks to the wall for good
+		const bool pushes = mover->IsType(ObjectType::SHIP) && static_cast<const Ship *>(mover)->AIIsPushing();
+		if (final_vel.LengthSqr() < 0.1 && !pushes) final_vel = vector3d(0.0);
 
-		mover->SetVelocity(final_vel);
+		mover->SetVelocity(final_vel + wallVel);
 		mover->SetAngVelocity(angVel1 + mover->GetAngularResponse(hitPos1.Cross(force)));
 	}
 }
