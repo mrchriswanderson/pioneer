@@ -2128,7 +2128,7 @@ local function light()
 	return green, 'AI is working'
 end
 
-local who = { you = 'You: ', ai = 'AI: ', note = '- ' }
+local ChatText = require 'modules.AIBridge.ChatText' -- cs82: a file of its own, because this one is close to Lua's limit of 200 local variables
 
 local function send(text)
 	text = text:match('^%s*(.-)%s*$')
@@ -2322,16 +2322,22 @@ function draw()
 						if d.band == e.id and not S.offer and ui.button(string.interp(la.MAKE, { deal = d.title }), Vector2(0, 0)) then proposeDeal(d.band, d.deal, true) end
 					end
 				end
-				for _, m in ipairs(opinions and {} or S.chat) do
-					ui.textColored(m.from == 'note' and colors.fontDim or colors.font, who[m.from] .. m.text)
-				end
+				local selecting = not opinions and ChatText.draw(S.chat) -- cs82: a new line must not move the text away under the mouse
 				ui.popTextWrapPos()
-				if S.scroll and not opinions then ui.setScrollHereY(1.0); S.scroll = false end
+				if S.scroll and not opinions and not selecting then
+					ui.dummy(Vector2(0, 0)) -- it scrolls to the middle of the last thing drawn, and that would be all of the messages
+					ui.setScrollHereY(1.0); S.scroll = false
+				end
 			end)
 			local entered
-			S.input, entered = ui.inputText('##aicopilot', S.input, 'Tell your copilot...', { 'EnterReturnsTrue' })
+			ui.nextItemWidth(-(ui.calcButtonSize('Send').x + ui.calcButtonSize('Copy all').x + 2 * gap)) -- cs82
+			ui.withStyleColors({ Text = ChatText.player_color }, function()
+				S.input, entered = ui.inputText('##aicopilot', S.input, 'Tell your copilot...', { 'EnterReturnsTrue' })
+			end)
 			ui.sameLine()
 			if ui.button('Send', Vector2(0, 0)) or entered then send(S.input) end
+			ui.sameLine()
+			if ui.button('Copy all', Vector2(0, 0), nil, 'Copy all messages. To copy a part, select it with the mouse and press Cmd+C or Ctrl+C') then ui.setClipboardText(ChatText.all(S.chat)) end
 		end)
 	end)
 end
