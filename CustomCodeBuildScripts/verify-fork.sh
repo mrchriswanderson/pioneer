@@ -257,7 +257,7 @@ check_guards() {
   g "cs82 scripts can draw text that can be selected" 1 '"SelectableText", l_pigui_selectable_text' src/lua/LuaPiGui.cpp
   g "cs82 a long order fits into an input line" 1 'char buffer\[8192\]; // FORK: cs82' src/lua/LuaPiGui.cpp
   g "cs82 the scripts know the two functions" 2 'FORK: cs82' data/pigui/libs/forwarded.lua
-  g "cs82 the copilot's messages can be selected" 1 "ui.selectableText('##aicopilot-chat'" data/modules/AIBridge/AIBridge.lua
+  g "cs82 the copilot's messages can be selected" 1 "ChatText.draw(S.chat)" data/modules/AIBridge/AIBridge.lua
   g "cs81 a picture is taken before the frame goes to the window" 1 'Pictures::Frame(Pi::renderer)' src/Pi.cpp
   g "cs81 F12 takes a picture" 1 'key->sym == SDLK_F12 && !CTRL' src/Pi.cpp
   g "cs81 the renderer gives the frame" 1 'RendererOGL::ReadFrame' src/graphics/opengl/RendererGL.cpp

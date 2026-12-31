@@ -14,7 +14,7 @@ metadata:
 | **Change set** | cs82 |
 | **Work item** | B-362, [issue 360](https://github.com/mrchriswanderson/pioneer/issues/360) |
 | **Status** | `LIVE-VERIFIED` in a hidden test copy |
-| **Touches** | Upstream's `src/lua/LuaPiGui.cpp` and `data/pigui/libs/forwarded.lua`. Ours: `src/pigui/SelectableText.cpp`, `src/pigui/SelectableText.h`, `src/test/TestSelectableText.cpp`, `data/modules/AIBridge/AIBridge.lua`, `CustomCodeBuildScripts/tests/copilot-copy.sh`, and a stand-in for the colors in `CustomCodeBuildScripts/tests/ship-parts.lua` |
+| **Touches** | Upstream's `src/lua/LuaPiGui.cpp` and `data/pigui/libs/forwarded.lua`. Ours: `src/pigui/SelectableText.cpp`, `src/pigui/SelectableText.h`, `src/test/TestSelectableText.cpp`, `data/modules/AIBridge/AIBridge.lua`, `data/modules/AIBridge/ChatText.lua`, `CustomCodeBuildScripts/tests/copilot-copy.sh`, and a stand-in for the colors in `CustomCodeBuildScripts/tests/ship-parts.lua` |
 
 ## 1. What it does
 

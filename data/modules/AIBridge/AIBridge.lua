@@ -2091,7 +2091,7 @@ local function light()
 	return green, 'AI is working'
 end
 
-local who = { you = 'You: ', ai = 'AI: ', note = '- ' }
+local ChatText = require 'modules.AIBridge.ChatText' -- cs82: a file of its own, because this one is close to Lua's limit of 200 local variables
 
 local function send(text)
 	text = text:match('^%s*(.-)%s*$')
@@ -2152,20 +2152,6 @@ local function setJobs(asks)
 		chatLine('note', 'The order for an attack is again the one you know: ' .. S.orders.if_attacked)
 	end
 end
-
--- cs82: the messages can be selected and copied, and what the player writes is green
-local PLAYER_COLOR = ui.theme.styleColors.success_300
-
-local function chatTexts()
-	local texts, tints = {}, {}
-	for i, m in ipairs(S.chat) do
-		texts[i] = who[m.from] .. m.text
-		tints[i] = m.from == 'you' and PLAYER_COLOR or m.from == 'note' and colors.fontDim or colors.font
-	end
-	return texts, tints
-end
-
-local function drawChat() return ui.selectableText('##aicopilot-chat', chatTexts()) end
 
 function draw()
 	if not textStep then findTextStep() end
@@ -2299,7 +2285,7 @@ function draw()
 						if d.band == e.id and not S.offer and ui.button(string.interp(la.MAKE, { deal = d.title }), Vector2(0, 0)) then proposeDeal(d.band, d.deal, true) end
 					end
 				end
-				local selecting = not opinions and drawChat() -- cs82: a new line must not move the text away under the mouse
+				local selecting = not opinions and ChatText.draw(S.chat) -- cs82: a new line must not move the text away under the mouse
 				ui.popTextWrapPos()
 				if S.scroll and not opinions and not selecting then
 					ui.dummy(Vector2(0, 0)) -- it scrolls to the middle of the last thing drawn, and that would be all of the messages
@@ -2308,13 +2294,13 @@ function draw()
 			end)
 			local entered
 			ui.nextItemWidth(-(ui.calcButtonSize('Send').x + ui.calcButtonSize('Copy all').x + 2 * gap)) -- cs82
-			ui.withStyleColors({ Text = PLAYER_COLOR }, function()
+			ui.withStyleColors({ Text = ChatText.player_color }, function()
 				S.input, entered = ui.inputText('##aicopilot', S.input, 'Tell your copilot...', { 'EnterReturnsTrue' })
 			end)
 			ui.sameLine()
 			if ui.button('Send', Vector2(0, 0)) or entered then send(S.input) end
 			ui.sameLine()
-			if ui.button('Copy all', Vector2(0, 0), nil, 'Copy all messages. To copy a part, select it with the mouse and press Cmd+C or Ctrl+C') then ui.setClipboardText(table.concat(chatTexts(), '\n')) end
+			if ui.button('Copy all', Vector2(0, 0), nil, 'Copy all messages. To copy a part, select it with the mouse and press Cmd+C or Ctrl+C') then ui.setClipboardText(ChatText.all(S.chat)) end
 		end)
 	end)
 end
