@@ -24,6 +24,7 @@ can undo a change without any error.
 | cs06 | The version on the screen | `COMMITTED` | [cs06-version-on-screen.md](cs06-version-on-screen.md) | B-074 |
 | cs07 | Missions with a story, and the agent that writes them | `LIVE-VERIFIED` | [cs07-story-missions.md](cs07-story-missions.md) | B-069 |
 | cs08 | Scanning ships, pilots with different skill, the chance of winning | `COMMITTED` | [cs08-scan-and-pilots.md](cs08-scan-and-pilots.md) | B-072, B-075, B-076 |
+| cs57 | Where the ship is going, and who flies it | `AWAITING REVIEW` | [cs57-destination.md](cs57-destination.md) | B-256 |
 | cs53 | The autopilot brakes in time for a moon, and slows time down by itself | `LIVE-VERIFIED` | [cs53-autopilot-arrival.md](cs53-autopilot-arrival.md) | B-232 |
 | cs61 | Ore that you leave waits at the asteroid, and mining takes turns | `LIVE-VERIFIED` | [cs61-loose-ore.md](cs61-loose-ore.md) | B-280 |
 | cs59 | Only the rocks that matter show their names on the flight screen | `LIVE-VERIFIED` | [cs59-rock-names.md](cs59-rock-names.md) | B-281 |
@@ -113,6 +114,7 @@ What an upstream merge could break, per change set.
 - **cs32:** upstream may add an autopilot command of its own at the end of `CmdName` in `src/ShipAICmd.h`. The number is in saved games, so ours must then move behind it. It may also change
   `Projectile::StaticUpdate`, `AICmdKamikaze`, which catches the pieces, or the groups of `GunManager`. Then run the test `mining`.
 - **cs37:** upstream may change how far the radar or the labels in space reach. `verify-fork.sh` then fails: take the new numbers into `Sensors.lua`.
+- **cs57:** upstream may add an autopilot command that flies to a place: give it `GetDestination`. It may also change `drawGroupIcons` or `displayOnScreenObjects` in `system-view-ui.lua`. Then run the test `destination`.
 - **cs56:** upstream may change the buttons in `time-window.lua`, or show the speed itself: then drop ours. It may also change the distances in `Game::UpdateTimeAccel`: take the new ones into `time-info.lua`. Then run the test `time-speed`.
 - **cs42:** upstream may add a button to the bar in `fx-window.lua`. Then the count in `numButtons` must be right again, or the last button is cut off. Then run the test `find-my-ship`.
 - **cs38:** upstream may change how `SystemView::Update` sets the system, or split the atlas from `SystemMapViewport` (a FIXME there says so). It may also take the key H on the map, or add such a
@@ -148,6 +150,7 @@ What an upstream merge could break, per change set.
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | cs57. |
 | 2026-12-30 | cs53. |
 | 2026-12-30 | cs64, a design. |
 | 2026-12-30 | cs51, cs52. |
