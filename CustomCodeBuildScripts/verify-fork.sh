@@ -236,6 +236,11 @@ check_guards() {
   g "cs47 the police forget a target that is gone" 2 "dropGoneTarget() -- FORK: cs47" data/modules/PolicePatrol/PolicePatrol.lua
   g "cs54 the map forgets a cloud that is gone" 1 'if (IsBodyGone(\*m_map->GetSelectedObject(), true))' src/SystemView.cpp
   g "cs54 the panel and the menu look first" 2 'FORK: cs54' data/pigui/modules/system-view-ui.lua
+  g "cs57 the autopilot tells where it goes" 1 '"GetAIDestination", l_ship_get_ai_destination' src/lua/LuaShip.cpp
+  g "cs57 each command has its destination" 4 'GetDestination() const override' src/ShipAICmd.h
+  g "cs57 the flight screen draws it" 4 'FORK: cs57' data/pigui/modules/flight-ui/indicators.lua
+  g "cs57 both maps draw it" 5 'FORK: cs57' data/pigui/modules/system-view-ui.lua
+  g "cs57 the copilot says that it flies" 5 '-- cs57' data/modules/AIBridge/AIBridge.lua
   g "cs58 a beam in a saved game is loaded as a beam" 1 '!jsonObj\["projectile"\].count("life_span")' src/Body.cpp
   g "cs58 a beam saves how it moves" 2 '"base_vel"' src/Beam.cpp
   g "cs56 the speed stands beside the date" 1 'ui.textShadowed(speed)' data/pigui/modules/time-window.lua
@@ -255,7 +260,9 @@ check_guards() {
   g "cs52 the ship looks before it shoots at a rock" 1 'static bool LineIsFree' src/ShipAICmdMine.cpp
   g "cs52 rubbish can hold something" 1 'local function inside' data/modules/Mining.lua
   g "cs52 rocks on the radar have a size" 1 'local function getSizeFor' data/pigui/modules/radar.lua
-  g "cs52 rocks in space have a label with tons" 1 'Rocks.label(mainBody)' data/pigui/views/game.lua
+  g "cs52 rocks in space have a label with tons" 1 'Rocks.label(named)' data/pigui/views/game.lua
+  g "cs61 scripts can place and take rocks" 2 'l_space_\(spawn\|take\)_rock }' src/lua/LuaSpace.cpp
+  g "cs59 only the rocks that matter show their names" 1 'Rocks.names(bodies_grouped, combatTarget)' data/pigui/views/game.lua
   g "cs38 the key has a name" 1 '"BIND_MAP_FIND_MY_SHIP"' data/lang/input-core/en.json
   g "cs39 the front page says that this is a changed version" 1 'This is an independent, changed version of' README.md
   g "cs41 star colors are our own" 1 'm_starColor = StarColor::FromTemperature(m_averageTemp);' src/galaxy/SystemBody.cpp
@@ -328,6 +335,7 @@ echo "Total: $FAILS FAIL, $WARNS WARN"
 # 2026-12-30 - 1.31.0: Guards for cs52.
 # 2026-12-30 - 1.32.0: Guards for cs54.
 # 2026-12-30 - 1.34.0: Guards for cs56.
+# 2026-12-30 - 1.35.0: Guards for cs57.
 # 2026-12-30 - 1.36.0: Guards for cs58.
 # 2026-12-30 - 1.37.0: Guards for cs53.
 #-------------------------------------------------------------------------------------/

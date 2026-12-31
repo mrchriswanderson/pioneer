@@ -113,6 +113,14 @@ void MinedPiece::Launch(const LuaRef &commodity, const LuaRef &hidden, int hidde
 	Fly(rock, frame, pos + 3.0 * away, speed * (cos(tilt) * up + sin(tilt) * away), speed);
 }
 
+// FORK: cs61 -- CustomCodeDoc/change-sets/cs61-loose-ore.md
+CargoBody *MinedPiece::Place(const LuaRef &commodity, int tons, FrameId frame, const vector3d &pos, const vector3d &vel)
+{
+	CargoBody *rock = Make(commodity, tons);
+	Fly(rock, frame, pos, vel, 1.0);
+	return rock;
+}
+
 void MinedPiece::Break(const CargoBody *rock, double damage)
 {
 	const int tons = rock->GetCargoQuantity();

@@ -65,6 +65,9 @@ public:
 	}
 
 	CmdName GetType() const { return m_cmdName; }
+	// FORK: cs57 -- CustomCodeDoc/change-sets/cs57-destination.md
+	// Where it flies to, for the screen. nullptr when it goes to no place, such as in a fight
+	virtual Body *GetDestination() const { return nullptr; }
 
 protected:
 	DynamicBody *m_dBody;
@@ -81,6 +84,7 @@ class AICmdDock : public AICommand {
 public:
 	virtual bool TimeStepUpdate();
 	AICmdDock(DynamicBody *dBody, SpaceStation *target);
+	Body *GetDestination() const override; // FORK: cs57
 
 	virtual const Body *GetGoal() const; // FORK: cs53
 	virtual void GetStatusText(char *str);
@@ -125,6 +129,7 @@ public:
 	virtual bool TimeStepUpdate();
 	AICmdFlyTo(DynamicBody *dBody, FrameId targframeId, const vector3d &posoff, double endvel, bool tangent);
 	AICmdFlyTo(DynamicBody *dBody, Body *target);
+	Body *GetDestination() const override; // FORK: cs57
 
 	virtual const Body *GetGoal() const { return m_target; } // FORK: cs53
 	void KeepReserve(double share) { m_brakeShare = 1.0 - share; } // FORK: cs53, this share of the braking is not planned with
@@ -169,6 +174,7 @@ public:
 		AICommand::OnDeleted(body);
 		// check against obstructor?
 	}
+	Body *GetDestination() const override { return m_obstructor; } // FORK: cs57
 	void SetTargPos(const vector3d &targpos)
 	{
 		m_targpos = targpos;
@@ -258,6 +264,7 @@ class AICmdFormation : public AICommand {
 public:
 	virtual bool TimeStepUpdate();
 	AICmdFormation(DynamicBody *dBody, DynamicBody *target, const vector3d &posoff);
+	Body *GetDestination() const override { return m_target; } // FORK: cs57
 
 	void GetStatusText(char *str);
 	virtual void SaveToJson(Json &jsonObj);

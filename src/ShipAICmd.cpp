@@ -1064,6 +1064,23 @@ AICmdFlyTo::AICmdFlyTo(DynamicBody *dBody, Body *target) :
 	if (dBody->GetPositionRelTo(target).Length() <= VICINITY_MIN) m_targframeId = FrameId::Invalid;
 }
 
+// FORK: cs57 -- CustomCodeDoc/change-sets/cs57-destination.md
+Body *AICmdDock::GetDestination() const { return m_target; }
+
+// A flight to a port or a ship on the ground keeps only the place above it, so look for what stands there
+Body *AICmdFlyTo::GetDestination() const
+{
+	if (m_target) return m_target;
+	const Frame *frame = Frame::GetFrame(m_targframeId);
+	if (!frame) return nullptr;
+	for (Body *b : Pi::game->GetSpace()->GetBodies()) {
+		if (b == m_dBody || b->GetFrame() != m_targframeId) continue;
+		if (!b->IsType(ObjectType::SPACESTATION) && !b->IsType(ObjectType::SHIP)) continue;
+		if ((b->GetPosition() + VICINITY_MIN * b->GetOrient().VectorY() - m_posoff).Length() < 1.0) return b;
+	}
+	return frame->GetBody();
+}
+
 // Specified pos, endvel should be > 0
 AICmdFlyTo::AICmdFlyTo(DynamicBody *dBody, FrameId targframe, const vector3d &posoff, double endvel, bool tangent) :
 	AICommand(dBody, CMD_FLYTO),
