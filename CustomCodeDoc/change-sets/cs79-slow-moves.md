@@ -88,6 +88,7 @@ Two smaller changes for slow moves only: a ship that pushes itself away at less 
 | The same ship, after the autopilot pushed it deeper in: dock, stop after 6 s, dock again, stop | Outside after about 3 minutes, with one order and through one wall. 0.3% lost |
 | A fresh AI with only the copilot's tools, the same saved game | Outside after 2.5 minutes: `still`, `look`, `go` with way `exit`. An earlier version without the way out, and with a wrong handbook page, did not get out in 9 minutes |
 | A player's own AI in the running game, by hand | Free: back 4 m, up 45 m, turn to the exit, go |
+| `still` at 378 m/s, 2 km from the station, in a hidden game | Stands after 32 s, 11 km out. No damage |
 | The autopilot alone, dock, stop, dock again | As before the change: 3% lost, free after about 20 s |
 
 ## History
