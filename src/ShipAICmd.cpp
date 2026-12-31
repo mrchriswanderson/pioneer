@@ -1356,8 +1356,11 @@ bool AICmdFlyTo::TimeStepUpdate()
 
 	// cap sdiff by thrust...
 	double sdiff = ispeed - curspeed;
+	// FORK: cs53 -- near the goal the plan counts on the reverse thrusters (maxdecel), so let the ship use all of them. Limited to the forward
+	// thrust, a ship with much more thrust in reverse, such as the Varada, braked too weakly, flew past its goal and turned around again and again
+	const double brakeAccel = m_state ? m_prop->GetAccelFwd() : std::max(m_prop->GetAccelFwd(), m_prop->GetAccelRev());
 	double linaccel = sdiff < 0 ?
-		std::max(sdiff, -m_prop->GetAccelFwd() * timestep) :
+		std::max(sdiff, -brakeAccel * timestep) :
 		std::min(sdiff, m_prop->GetAccelFwd() * timestep);
 
 	// linear thrust application, decel check
