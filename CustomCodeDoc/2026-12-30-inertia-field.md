@@ -174,7 +174,43 @@ The same seconds, fully loaded, if the turning weight were 75%, 50%, 25% or 5% o
 
 - **Half the weight is about 30% less time,** not half: the time goes with the square root of the weight.
 - **Below 25% hardly any ship gains,** because the crew is the limit then. Only the `dsminer` still would.
-- **It is strong, not magic.** The heavy ships before r3 turned in 3 to 5 seconds. Nothing here comes near that.
+### 5.2 Compared with the time before r3
+
+Seconds for a half turn, fully loaded. `Before r3` was measured in the game ([cs16](change-sets/cs16-ship-turning.md) sec. 5), when a ship turned like a ball, equally fast each way. The other columns are calculated for the slower way.
+Three police ships were not measured then, and the `heterodon` is new.
+
+| Ship | Before r3 | r3 today | r4 nozzles | 50% | 25% | 25% and couch |
+| --- | --- | --- | --- | --- | --- | --- |
+| `dsminer` | 12.7 | 51.7 | 30.0 | 21.2 | 15.0 | 15.0 |
+| `lodos` | 8.3 | 19.2 | 19.2 | 13.5 | 10.0 | 9.6 |
+| `vatakara` | 5.0 | 18.1 | 18.1 | 12.8 | 9.5 | 9.1 |
+| `bluenose` | 3.2 | 30.6 | 15.0 | 10.6 | 7.8 | 7.5 |
+| `venturestar` | 4.3 | 30.2 | 14.9 | 10.5 | 7.8 | 7.4 |
+| `malabar` | 4.0 | 14.7 | 14.7 | 10.5 | 8.4 | 7.3 |
+| `ac33` | 3.7 | 52.3 | 13.0 | 9.2 | 7.1 | 6.5 |
+| `storeria` | 4.8 | 12.1 | 12.1 | 9.0 | 7.9 | 6.1 |
+| `nerodia` | 5.9 | 9.9 | 9.9 | 7.7 | 7.3 | 5.1 |
+| `deneb` | 3.2 | 9.6 | 9.6 | 7.4 | 6.8 | 4.9 |
+| `natrix` | 4.6 | 8.6 | 8.6 | 6.8 | 6.5 | 4.4 |
+| `wave` | 2.8 | 8.3 | 8.3 | 6.6 | 5.8 | 4.1 |
+| `molamola` | 3.2 | 12.8 | 8.0 | 6.5 | 5.7 | 4.0 |
+| `lunarshuttle` | 2.2 | 7.8 | 7.8 | 6.4 | 5.7 | 3.9 |
+| `pumpkinseed_police` | -- | 12.7 | 7.1 | 6.0 | 5.5 | 3.5 |
+| `bowfin` | 1.4 | 10.9 | 7.0 | 6.0 | 5.6 | 3.5 |
+| `pumpkinseed` | 2.6 | 12.1 | 6.9 | 5.9 | 5.5 | 3.4 |
+| `heterodon` | -- | -- | 6.8 | 5.9 | 5.9 | 3.4 |
+| `skipjack` | 2.2 | 6.5 | 6.5 | 6.4 | 6.4 | 3.6 |
+| `sinonatrix` | 3.0 | 6.3 | 6.3 | 5.9 | 5.9 | 3.2 |
+| `molaramsayi` | 4.1 | 6.0 | 6.0 | 6.0 | 6.0 | 3.2 |
+| `coronatrix` | 1.9 | 5.9 | 5.9 | 5.8 | 5.8 | 3.0 |
+| `coronatrix_police` | -- | 5.9 | 5.9 | 5.8 | 5.8 | 3.0 |
+| `sinonatrix_police` | -- | 5.9 | 5.9 | 5.9 | 5.9 | 3.1 |
+| `kanara_civ` | 1.8 | 5.9 | 5.9 | 5.4 | 5.4 | 2.9 |
+| `kanara` | 1.8 | 5.8 | 5.8 | 5.4 | 5.4 | 2.9 |
+| `varada` | 2.1 | 5.4 | 5.4 | 5.4 | 5.4 | 2.8 |
+| `xylophis` | 1.7 | 5.4 | 5.4 | 5.4 | 5.4 | 2.7 |
+
+- **It is strong, not magic.** Before r3 most heavy ships turned in 3 to 6 seconds, and the field alone brings none of them back there (sec. 5.2).
 - **It saves fuel too.** To turn half the weight as fast takes half the push.
 - **Small ships gain little,** because their crew is the limit. That is what the couch is for.
 
