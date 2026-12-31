@@ -28,6 +28,31 @@ metadata:
 - [cs52](change-sets/cs52-real-rocks.md) sec. 5: the ship looks at the ground ahead while it goes after rocks, climbs when it is too low, and leaves rocks that lie too low. A new test, `mining-height`.
 - [cs74](change-sets/cs74-flight-recorder.md): the AI is warned when the ship is on the ground or inside it.
 
+## 2026-12-31 -- The AI copilot reads less while it waits
+
+**Work item:** B-374, [issue 378](https://github.com/mrchriswanderson/pioneer/issues/378)
+**Status:** `COMMITTED`. No real AI has used it yet
+
+- `pioneer_wait` tells only what has changed since the AI last saw the status, or `nothing_changed`. `pioneer_status` still tells all of it.
+- Worked out with the 118 waits of two real AI sessions: 207,000 characters become 58,000. See `copilot/src/changes.ts` and its test.
+
+## 2026-12-31 -- Automatic runs
+
+**Work item:** B-375, [issue 380](https://github.com/mrchriswanderson/pioneer/issues/380)
+**Status:** `LIVE-VERIFIED` in hidden games
+
+- [cs85](change-sets/cs85-automatic-runs.md): with `RunAfterLoad=1` a game that is loaded at the start runs at once.
+- New check box under "AI Copilot control": "After an automatic start, the AI may fly at once". It is off, and only the player can switch it on.
+
+## 2026-12-31 -- Start the game with a saved game
+
+**Work item:** B-372, [issue 375](https://github.com/mrchriswanderson/pioneer/issues/375)
+**Status:** `LIVE-VERIFIED` in hidden games
+
+- [cs84](change-sets/cs84-start-options.md): `-g "LoadSave=<name>"` loads a saved game at the start, and `-g ContinueGame=1` does what the button "Continue" does.
+- When there is nothing to load, the main menu stays and says why.
+- For the backlog: B-373, any size for the game window, for r4.
+
 ## 2026-12-31 -- The AI copilot moves the ship slowly, without the autopilot
 
 **Work item:** B-346, [issue 334](https://github.com/mrchriswanderson/pioneer/issues/334)

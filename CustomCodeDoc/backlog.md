@@ -292,6 +292,9 @@ A small release right after r3 (Chris, 2026-12-29). The parts go into master one
 
 A small release between r3.1 and r4 (Chris, 2026-12-30: "Can we make a release r3.2 for this as I am mining now?").
 
+- [x] **B-374** **`pioneer_wait` tells only what has changed,** so that the AI's memory lasts longer. Its answers were half of all that the game told the AI. In the copilot only. Worked out with the answers of two real flights, which get 70 to 76% shorter: [issue 378](https://github.com/mrchriswanderson/pioneer/issues/378)
+- [x] **B-375** **Automatic runs** (Chris, 2026-12-31: "auto load and options for automated running the game"). The game runs at once after an automatic start, and the AI may fly then if the player allowed it in the settings. Built, and tested in hidden games ([cs85](change-sets/cs85-automatic-runs.md)). r3.2 or r4: [issue 380](https://github.com/mrchriswanderson/pioneer/issues/380)
+- [x] **B-372** **Start the game with a saved game:** load one by name, or continue the newest one (Chris, 2026-12-31: "Can we add options to open and Load a game file, or continue a Game?"). Built, and tested in hidden games ([cs84](change-sets/cs84-start-options.md)): [issue 375](https://github.com/mrchriswanderson/pioneer/issues/375)
 - [ ] **B-216** **Mined pieces look like rocks,** with a stone for each kind, and rubbish has a dim dot on the radar (Chris). Built, and seen in hidden games ([cs51](change-sets/cs51-mined-rocks.md)). Open: Chris
   looks at it in the test app
 - [ ] **B-217** **Real weights and physics for mined rocks.** Built, and flown in hidden games ([cs52](change-sets/cs52-real-rocks.md)). Open: Chris flies it in the second test app (Chris: "Let us adjust the weight for the rock to match the true size, and also we need to match the physics of the rock and the Velocity and inertia"):
@@ -329,6 +332,7 @@ can think and react in real time, and can take the controls at any moment. What 
 - [ ] **B-274** **Bug:** Saturn's moon Rhea is about 100 times too light. Correct our one number (Chris, 2026-12-30: r4): [issue 200](https://github.com/mrchriswanderson/pioneer/issues/200)
 - [ ] **B-304** **Abandon ship by choice:** the escape pod is always an option (Chris, 2026-12-30). (Proposed) A button with a clear question first; the ship and the cargo stay behind; the AI may only suggest it. r4 is a proposal: [issue 254](https://github.com/mrchriswanderson/pioneer/issues/254),
   and the [design](2026-12-30-damage-and-towing.md) sec. 7.2
+- [ ] **B-373** **Any size for the game window** (Chris, 2026-12-31: "the current width, but I want it to be taller"). (Proposed) For r4: an own width and height in the settings, "as tall as the screen allows", and a window that is resized with the mouse and remembers its size: [issue 376](https://github.com/mrchriswanderson/pioneer/issues/376)
 - [ ] **B-289** **The AI is a real first officer in a real world** (Chris, 2026-12-30: "for real and that they are inside a real world"). It knows, does and says only what somebody on board could. **Decided (Chris, 2026-12-31), for r4:** three check boxes in a section "AI Copilot control" of the settings,
   "The AI may save and load", "The AI may pause the game" and "The AI may go to sleep by itself". A fourth, "The AI may take pictures", is built first (B-246, Chris). Pausing starts on, the other two off. A box that is off really blocks the command. Later pausing is only for tests, with no release yet. The button Sleep always works (Chris). (Proposed) Loading asks each time,
   and the texts for the AI change in r4 too: [issue 240](https://github.com/mrchriswanderson/pioneer/issues/240), [draft](2026-12-30-first-officer-in-the-world.md)
@@ -935,6 +939,9 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 | --- | --- |
 | 2026-12-31 | New: B-369, a bug: no damage from a slope. r4 is a proposal. |
 | 2026-12-31 | New: B-359, a bug: while mining, the ship flew into the ground of Amalthea (Chris). For r3.2. |
+| 2026-12-31 | New: B-374, shorter answers of `pioneer_wait`, for r3.2. |
+| 2026-12-31 | New: B-375, automatic runs (Chris). |
+| 2026-12-31 | New: B-372, start with a saved game, for r3.2, and B-373, any size for the game window (Chris). r4 for B-373 is a proposal. |
 | 2026-12-31 | New: B-361, sliders for the autopilot's time limits, for r8 (Chris). |
 | 2026-12-31 | New: B-376, a ship flies back through a station after a slow exit, for r3.2. |
 | 2026-12-31 | New: B-364 to B-366, from the flight report of an AI copilot, proposed for r4. |

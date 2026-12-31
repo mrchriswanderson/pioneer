@@ -14,6 +14,7 @@ local M = {}
 -- 'key' is the name in config.ini, 'label' and 'desc' are names in ui-core
 M.boxes = {
 	{ id = 'pictures', key = 'AiMayTakePictures', label = 'AI_MAY_TAKE_PICTURES', desc = 'AI_MAY_TAKE_PICTURES_DESC' },
+	{ id = 'fly_at_start', key = 'AiMayFlyAtStart', label = 'AI_MAY_FLY_AT_START', desc = 'AI_MAY_FLY_AT_START_DESC' }, -- cs85
 }
 
 local keys = {}
@@ -31,7 +32,18 @@ function M.check(id)
 	if not M.allows(id) then error("the captain has switched this off in the game's settings, under 'AI Copilot control'. Do not ask again. Nothing was done.", 0) end
 end
 
+-- cs85: a saved game was opened by an option of the start (data/pigui/modules/start-options.lua), and not by the player.
+-- Then the AI may fly at once if the box for it is on. It counts for one game: after any other loading the player presses the button again
+local automatic = false
+function M.automaticStart(on) automatic = on end
+function M.mayFlyNow()
+	local was = automatic
+	automatic = false
+	return was and M.allows('fly_at_start')
+end
+
 return M
 
 -- Change log (oldest first)
 -- 2026-12-31 - First version, for cs81: pictures (Chris: a setting in the game for the AI to take screenshots).
+-- 2026-12-31 - cs85: the box that lets the AI fly after an automatic start.
