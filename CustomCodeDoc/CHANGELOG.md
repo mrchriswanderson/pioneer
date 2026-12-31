@@ -23,7 +23,7 @@ metadata:
 ## 2026-12-31 -- The AI copilot goes on after a lost ship
 
 **Work item:** B-377, [issue 384](https://github.com/mrchriswanderson/pioneer/issues/384)
-**Status:** `IN PROGRESS`, the test in hidden games has not run yet
+**Status:** `LIVE-VERIFIED` in hidden games, for r3.2. No real AI has used it yet
 
 - [cs29](change-sets/cs29-escape-pod.md) sec. 6: the AI sees in the ship's status that everybody is in the escape pod, and it can choose "Go to the station now". That ends a pause too. It needs "Let the AI fly".
 

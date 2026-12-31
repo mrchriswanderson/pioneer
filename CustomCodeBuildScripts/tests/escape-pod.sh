@@ -253,7 +253,8 @@ copilot_goes_on() {
   ask status '{}' "\"escape_pod\":\{[^}]*'to_station' ends the pause[^}]*\}"
   ask distress '{"action":"call"}' 'you are in the escape pod'
   ask distress '{"action":"to_station"}' '"pause_ended":true'
-  SEEN=999999 # so that the wait ends with what comes next
+  # the AI has all that came until now, so the wait ends with what comes next
+  SEEN=$(python3 -I -c 'import json, sys; a = json.load(sys.stdin); print(max([0] + [m["id"] for k in ("events", "player_messages") for m in a[k]]))' <<< "$ANSWER")
   ask wait '{"max_s":30}' '"ended_because":"you are at a station with a new ship"'
   if grep -q '"escape_pod"' <<< "$ANSWER"; then fail "copilot: still in the pod at the station"; fi
   ask distress '{"action":"to_station"}' 'nobody is in the escape pod'
