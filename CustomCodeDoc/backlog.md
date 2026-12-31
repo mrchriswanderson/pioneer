@@ -308,6 +308,8 @@ A small release between r3.1 and r4 (Chris, 2026-12-30: "Can we make a release r
 - [x] **B-280** **Mining in turns: one hold of the ore that floats there, then one hold of the best goods** (Chris, 2026-12-30). The game keeps the ore at the moon while you are away. For r3.2, built and tested in hidden games ([cs61](change-sets/cs61-loose-ore.md)): [issue 212](https://github.com/mrchriswanderson/pioneer/issues/212)
 - [x] **B-283** **Bug, corrected:** the mining program counts ore that it leaves as rubbish, and skips rubbish that it first saw from far away. The fix is in [cs61](change-sets/cs61-loose-ore.md), for r3.2: [issue 218](https://github.com/mrchriswanderson/pioneer/issues/218)
 - [x] **B-284** **Bug, corrected:** the AI could not sell `precious_metals`, only "precious metals". The fix is in cs61, for r3.2: [issue 219](https://github.com/mrchriswanderson/pioneer/issues/219)
+- [ ] **B-369** **Bug: a ship that flies into a slope takes no damage** and can stay inside the ground. In r3, r3.1 and the original game too, by the code. r4 is a proposal: [issue 369](https://github.com/mrchriswanderson/pioneer/issues/369)
+- [x] **B-359** **Bug, corrected: while mining, the ship flew into the ground of a small moon** (Chris, 2026-12-31: "It looks like we are in the moon"). It looks at the ground ahead now, and the AI is warned at a height of 0 m. For r3.2: [issue 354](https://github.com/mrchriswanderson/pioneer/issues/354), [cs52](change-sets/cs52-real-rocks.md) sec. 5
 - [x] **B-281** **Names only for the rocks that matter,** and dots for the others (from Chris's picture of 2026-12-30). Built and tested in a hidden game ([cs59](change-sets/cs59-rock-names.md)). r3.2 is a proposal: [issue 213](https://github.com/mrchriswanderson/pioneer/issues/213)
 - [ ] **B-282** **No name on top of another or on the instruments.** After B-281. r3.2 is a proposal: [issue 214](https://github.com/mrchriswanderson/pioneer/issues/214)
 - [x] **B-232** **Bug: the autopilot flew into a moon** (Chris, 2026-12-30, [issue 146](https://github.com/mrchriswanderson/pioneer/issues/146)). On the way outward from a planet to a moon it braked too late, at any time warp. r3.1 has the same code. Chris asked with it that the
@@ -938,6 +940,8 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 
 | When | What |
 | --- | --- |
+| 2026-12-31 | New: B-369, a bug: no damage from a slope. r4 is a proposal. |
+| 2026-12-31 | New: B-359, a bug: while mining, the ship flew into the ground of Amalthea (Chris). For r3.2. |
 | 2026-12-31 | New: B-385, the autopilot says what it does, for r4 (Chris). |
 | 2026-12-31 | New: B-379, more realistic physics near stations, an idea for r10 or later (Chris). |
 | 2026-12-31 | B-355: the gray circle around a station is decided, and ships get none (Chris). |
