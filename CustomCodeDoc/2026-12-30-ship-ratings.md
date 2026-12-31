@@ -2,7 +2,7 @@
 name: 2026-12-30-ship-ratings
 description: The fuel formulas for turning and for trips, a rating for every ship with details, which ships need a redesign since r3 and how, the test flights, and a design for how the autopilot and the AI copilot know what a ship can do. Read it before you design or change a ship, its thrusters or its fuel, or teach the autopilot about ships.
 metadata:
-  status: draft -- calculated outside the game. No ship is changed, and no test flight has run
+  status: partly decided -- Chris chose the redesigns and r4 (2026-12-30). Calculated outside the game, no test flight has run
   owner: Chris
   written: 2026-12-30
 ---
@@ -97,9 +97,9 @@ Small is below 150 t with a full load, medium below 2,000 t. **FAIL:** less than
 
 "Moon to moon" is 40,000 km. The three police ships with "-" were not measured. The formula is 2 to 11 s too slow in yaw for `wave`, `deneb` and `dsminer`, so the game may be kinder to some ships than this table.
 
-## 4. Which ships to redesign (Proposed)
+## 4. Which ships to redesign
 
-**Nothing is changed. Chris decides.** The numbers are calculated: "nozzles" is how much larger the nozzle points that push up, down and sideways become in the model. Their flames get longer by as much.
+**Decided by Chris on 2026-12-30 (form Mac-1230-97bb): all of them, in r4, `venturestar` with 2.5 times.** The change is on the branch `cs/78-side-nozzles`, not merged. The numbers are calculated: "nozzles" is how much larger the nozzle points that push up, down and sideways become in the model. Their flames get longer by as much.
 
 | Ship | Why | Change | Turn | One turn, % | Grade |
 | --- | --- | --- | --- | --- | --- |
@@ -138,7 +138,9 @@ Small is below 150 t with a full load, medium below 2,000 t. **FAIL:** less than
 
 **Not measured by either:** take-off, fights, flying by hand, and how it feels.
 
-## 6. How the autopilot and the AI copilot know a ship (Proposed, B-338)
+## 6. How the autopilot and the AI copilot know a ship (B-338)
+
+**Decided by Chris on 2026-12-30:** the card of abilities comes in r4. How it works is **(Proposed)**.
 
 **Today:** the autopilot asks for the turning time before it brakes (cs16), and with cs53 for the braking. It turns with full thrusters for the smallest error. The AI copilot sees fuel, speed and engines with cs74, but not what a trip should cost.
 
@@ -163,19 +165,18 @@ Small is below 150 t with a full load, medium below 2,000 t. **FAIL:** less than
 | **When it buys a ship** | Reads the grade and the weak parts, and says them in plain words |
 | **Pirates and other captains** | Use the same card, so no ship knows more than it could |
 
-**Order of work:** (1) the card in C++ and `ShipData.lua`, and the short form in `pioneer_status`. (2) The plan before a trip, and the warning at twice the plan. (3) The autopilot's margin for each ship. (4) The measured values. All of it after r3.2 is published. r4 is a proposal.
+**Order of work:** (1) the card in C++ and `ShipData.lua`, and the short form in `pioneer_status`. (2) The plan before a trip, and the warning at twice the plan. (3) The autopilot's margin for each ship. (4) The measured values. All of it in r4, after r3.2 is published.
 
 **The script `AIBridge.lua` is nearly full** ([issue 299](https://github.com/mrchriswanderson/pioneer/issues/299)), so the card belongs in `ShipData.lua`, not there.
 
 ## 7. Open, for Chris
 
-1. Which ships get a redesign, and does `venturestar` go to 20 or 15 seconds?
-2. In which release?
-3. Are the weights of the rating right? They favor turning and braking.
+- Are the weights of the rating right? They favor turning and braking.
 
 ## History
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | Chris chose all redesigns and the card of abilities, for r4. |
 | 2026-12-30 | Sec. 5: which flights still hold the fault of the autopilot. |
 | 2026-12-30 | First version (Chris). |
