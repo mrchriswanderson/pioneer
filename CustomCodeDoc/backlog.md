@@ -37,7 +37,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-377**. B-359 and B-369 are taken by work that is not merged yet. B-334 to B-346, B-348, B-349, B-353 and B-354 are taken, some of them by work that is not merged yet. B-327 to B-329 are left out, because work that is not merged yet may use them. B-293, B-294 and B-300 to B-303 are left out, because work that is not merged yet may use them. B-287 is taken by work that is not merged yet, and so are B-245, B-255, B-232, B-234, B-235, B-283, B-284 and B-295 to B-298.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-380**. B-359, B-369, B-377 and B-378 are taken by work that is not merged yet. B-334 to B-346, B-348, B-349, B-353 and B-354 are taken, some of them by work that is not merged yet. B-327 to B-329 are left out, because work that is not merged yet may use them. B-293, B-294 and B-300 to B-303 are left out, because work that is not merged yet may use them. B-287 is taken by work that is not merged yet, and so are B-245, B-255, B-232, B-234, B-235, B-283, B-284 and B-295 to B-298.
   B-181, B-215 and B-222 to B-224 are taken by work that is not merged yet. B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -702,6 +702,8 @@ If we do it (Chris, 2026-12-26). Pioneer is a game for one player. Its wiki says
 
 - [ ] **B-055** **Multiplayer**, most likely around r10. Time warp has to be worked out between the players, as LunaMultiplayer does for Kerbal Space Program (Chris)
 - [ ] **B-051** Fights between two players in real time. By far the most work of these three (Claude)
+- [ ] **B-379** **More realistic physics near stations** (Chris, 2026-12-31: "As we get into R10 and beyond"). **An idea for r10 or later, to be discussed with Chris.** A ship beside a station drifts away slowly or flies its own orbit, unless it holds its place
+  with its thrusters. Today nothing pulls on it within 20 km of the station. What else depends on that: [issue 388](https://github.com/mrchriswanderson/pioneer/issues/388)
 
 ## 5. No release yet
 
@@ -935,6 +937,7 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 
 | When | What |
 | --- | --- |
+| 2026-12-31 | New: B-379, more realistic physics near stations, an idea for r10 or later (Chris). |
 | 2026-12-31 | B-355: the gray circle around a station is decided, and ships get none (Chris). |
 | 2026-12-31 | New: B-374, shorter answers of `pioneer_wait`, for r3.2. |
 | 2026-12-31 | New: B-375, automatic runs (Chris). |
