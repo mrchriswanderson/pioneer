@@ -41,6 +41,7 @@ the setting `PIONEER_CAPTAIN` still say "captain" for your AI, so that links and
 | [work/law-and-danger.md](work/law-and-danger.md) | Crimes, fines, pirates, fights | Before carrying cargo or shooting |
 | [work/mining.md](work/mining.md) | What the ship needs, which asteroid, what comes out, when to stop | Before the first mining |
 | [work/star-jumps.md](work/star-jumps.md) | Range, fuel stops, arriving, and the jump as an escape | Before the first jump |
+| [work/getting-unstuck.md](work/getting-unstuck.md) | Slow moves without the autopilot: free from a wall, out of a station | When the autopilot fails beside a station |
 | [world/history.md](world/history.md) | From the first satellite to the year 3226 | For the story |
 | [world/factions-and-places.md](world/factions-and-places.md) | Who rules where, and what the first ports are like | For the story, and on arrival |
 
