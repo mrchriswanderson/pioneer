@@ -1,0 +1,222 @@
+#!/usr/bin/env bash
+#=====================================================================================\
+# Project: Pioneer
+#    Repo: pioneer
+#    File: CustomCodeBuildScripts/tests/mining-height.sh
+# Version: 1.0.0
+# Changed: 2026-12-31 08:45:00 AM PST
+#+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+# Notes:
+#   FORK: B-359 -- CustomCodeDoc/change-sets/cs52-real-rocks.md
+#   Sends a mining ship after rocks near the ground of Amalthea, a very uneven moon of Jupiter, in a
+#   hidden window. The rocks float where the ground rises, so the way there leads towards a slope. It fails
+#   when the ship comes too near to the ground, or goes after a rock that lies too low.
+#   PIONEER names another game to run, for example an older one.
+#   MINING_SAVE names a saved game to load instead: the ship mines there with cleaning on, and the test
+#   says how high it was.
+#   Started by CustomCodeBuildScripts/test-mac.sh.
+#
+#   Limit: 600 seconds
+#-------------------------------------------------------------------------------------/
+
+set -euo pipefail
+
+USER_FOLDER="$HOME/Library/Application Support/Pioneer"
+MODULES="$USER_FOLDER/data/modules"
+ERRORS='^(Error|Fatal|BOX)|[.]lua:[0-9]+: |ROCKTEST FAIL'
+WHAT=${MINING_SAVE:+saved}
+mkdir -p "$MODULES" "$USER_FOLDER/savefiles"
+if [ -n "$WHAT" ]; then cp "$MINING_SAVE" "$USER_FOLDER/savefiles/saved"; fi
+echo "return '${WHAT:-new}'" > "$MODULES/HeightTestWhat.lua"
+cat > "$MODULES/HeightTest.lua" <<'LUA'
+local Commodities, Equipment, Event = require 'Commodities', require 'Equipment', require 'Event'
+local Game, Space, Timer, ui = require 'Game', require 'Space', require 'Timer', require 'pigui'
+local Mining, ShipData, WHAT = require 'modules.AIBridge.Mining', require 'ShipData', require 'modules.HeightTestWhat'
+
+local SAFE = 40   -- metres: the ship wants 120, and needs some way to stop
+local FLIGHTS = 8
+
+local function say(...) print('ROCKTEST ' .. string.format(...)) end
+local function place(name) for _, b in ipairs(Space.GetBodies()) do if b.path and b.label == name then return b end end end
+
+local function install(set, id, slot)
+	local e = Equipment.Get(id):Instance()
+	if e.SpecializeForShip then e:SpecializeForShip(set.config) end
+	local handle = slot and set:GetSlotHandle(slot)
+	if handle and handle.count then e:SetCount(handle.count) end
+	if not set:Install(e, handle) then say('FAIL %s does not fit', id) end
+end
+
+local moon, p, aim, began, done, lowest, first, next_say
+local flight, reached = 0, 0
+
+local function height(b) return b:GetAltitudeRelTo(moon) end
+
+-- A rock up to 1.9 km away, where the ground is much higher than below the ship. wanted: how high it is above the ground there
+local function uphill(least, most)
+	local best
+	for _ = 1, 1000 do
+		local c = Space.SpawnRock(Commodities.rubbish, 1, Game.player, 1200, 1900, 0)
+		local h = height(c)
+		if h >= least and h <= most and (not best or h < height(best)) then
+			if best then Space.TakeRock(best) end
+			best = c
+		else
+			Space.TakeRock(c)
+		end
+	end
+	return best
+end
+
+-- The rocks get the ship's own speed, so it stops first
+local stopping
+local function stop()
+	aim, stopping = nil, Game.time
+	Mining.hover()
+end
+
+local function go()
+	flight, done, lowest, first, began = flight + 1, nil, nil, height(Game.player), Game.time
+	-- the last one lies too low, so the ship must not go there
+	local low = flight > FLIGHTS
+	if low then aim = uphill(1, 60) else aim = uphill(200, 1e5) end
+	if not aim then
+		say('flight %d: no such place here', flight)
+		say('FAIL')
+		return
+	end
+	say('flight %d: %s a rock %.0f m away, %.0f m above the ground, the ship is at %.0f m', flight, flight % 2 == 0 and 'catch' or 'break', aim:DistanceTo(Game.player), height(aim), first)
+	Game.player:SetFlightControlState('CONTROL_AUTOPILOT')
+	if flight % 2 == 0 then Game.player:AICatch(aim) else Game.player:AIBreak(aim) end
+end
+
+Event.Register('onGameStart', function()
+	local P = Game.player
+	moon = place('Amalthea')
+	if WHAT ~= 'new' then
+		say('loaded: %.0f m high, %.2f km from the center, %s, hull %.1f%%, fuel %.0f%%', height(P), P:DistanceTo(moon) / 1e3, P:GetFlightState(), P:GetHullPercent(), P.fuel)
+		began = Game.time
+		return
+	end
+	P:SetShipType('coronatrix')
+	local set = P:GetComponent('EquipSet')
+	install(set, 'thruster.default_s1', 'thruster')
+	install(set, 'misc.autopilot', 'computer_1')
+	install(set, 'laser.miningcannon_5mw', 'laser_front_s2')
+	install(set, 'misc.cargo_scoop')
+	P:UpdateEquipStats()
+	P:SetFuelPercent(100)
+	Timer:CallAt(Game.time + 1, function()
+		Space.PutShipIntoOrbit(P, moon)
+		P:SetFlightControlState('CONTROL_AUTOPILOT')
+		P:AIShootGround(moon) -- the way down, and one shot
+		began = Game.time
+	end)
+end)
+Event.Register('onAICompleted', function(ship, err)
+	if not ship:IsPlayer() then return end
+	done = err or 'NONE'
+	if p then p.done = done end
+end)
+Event.Register('onShipScoopCargo', function(ship, success, goods, t) if p and ship:IsPlayer() then Mining.scooped(p, success, goods, t) end end)
+
+Event.Register('onShipCollided', function(ship, other) if ship:IsPlayer() then say('hit %s, %.0f m high, hull %.1f%%', other and other.label or 'something', height(ship), ship:GetHullPercent()) end end)
+
+local function report(what)
+	say('%s: %.0f m high, %.2f km from the center, %.0f m/s, hull %.1f%%', what, height(Game.player), Game.player:DistanceTo(moon) / 1e3, Game.player:GetVelocityRelTo(moon):length(), Game.player:GetHullPercent())
+end
+
+-- A saved game: 5 seconds as it is, and then mining with cleaning
+local function saved()
+	local P = Game.player
+	if not p then
+		if Game.time < began + 5 then return end
+		report('after 5 s')
+		p = { target = moon, tons = 8, floating = false }
+		Mining.start(p)
+		began, lowest = Game.time, 1e9
+	end
+	if P.frameBody == moon then lowest = math.min(lowest, height(P)) end
+	local text = ShipData.update()
+	if text then say('warning: %s', text) end
+	if Game.time > (next_say or 0) then next_say = Game.time + 5; report(tostring(p.step)) end
+	local state, reason = Mining.update(p)
+	if state or Game.time > began + 600 then
+		say('%s, %s. The lowest was %.0f m', tostring(state), tostring(reason), lowest)
+		p, began = nil, 1e12
+		say('done')
+	end
+end
+
+ui.registerModule('game', { id = 'height-test', draw = function()
+	local P = Game.player
+	if not P or not moon or not began then return end
+	local h = height(P)
+	local rate = h > 8e3 and '10x' or '1x'
+	if Game.GetTimeAcceleration() ~= rate then Game.SetTimeAcceleration(rate, rate == '1x') end
+	if WHAT ~= 'new' then return saved() end
+	if flight == 0 then
+		if done then say('the shot: %s, %.0f m high', done, h); flight = 0.5; stop() end
+		return
+	end
+	if stopping then
+		if P:GetVelocityRelTo(moon):length() > 2 and Game.time < stopping + 60 then return end
+		stopping = nil
+		flight = math.floor(flight)
+		go()
+		return
+	end
+	if not aim then return end
+	lowest = math.min(lowest or h, h)
+	local there = aim:exists()
+	if there and not done and Game.time < began + 60 then return end
+	say('flight %d: %s after %.0f s, the lowest was %.0f m, hull %.1f%%%s', flight, there and (done and 'left' or 'too late') or 'reached', Game.time - began, lowest, P:GetHullPercent(),
+		there and string.format(', the rock is %.0f m away and %.0f m above the ground, the ship is at %.0f m', aim:DistanceTo(P), height(aim), h) or '')
+	if lowest < SAFE then say('FAIL the ship was %.0f m above the ground', lowest) end
+	if flight > FLIGHTS then
+		if not there or Game.time > began + 5 then say('FAIL it went after a rock that is too low') end
+		if reached < FLIGHTS - 1 then say('FAIL only %d of %d rocks were reached', reached, FLIGHTS) end
+		aim = nil
+		say('done')
+		return
+	end
+	if not there then reached = reached + 1 else Space.TakeRock(aim) end
+	stop()
+end })
+local started
+ui.registerModule('mainMenu', { id = 'height-test', draw = function()
+	if started or WHAT == 'new' then return end
+	started = true
+	Game.LoadGame(WHAT)
+end })
+LUA
+
+cd "$ROOT"
+log="$HOME/height.txt" status=0
+start=(-sa=0,0,0,0,16)
+if [ -n "$WHAT" ]; then start=(-g); fi
+"${PIONEER:-$ROOT/build/pioneer}" "${start[@]}" HiddenWindow=1 EnableAIBridge=0 DisableSound=1 HeadtrackingPort=0 EnableJoystick=0 VSync=0 > "$log" 2>&1 &
+game=$!
+until grep -q 'ROCKTEST done' "$log"; do
+  if grep -E "$ERRORS" "$log" || ! kill -0 "$game" 2>/dev/null; then
+    grep ROCKTEST "$log" || tail -n 30 "$log"
+    echo "[mining-height] Error: the flights did not end well" >&2
+    kill -KILL "$game" 2>/dev/null || true
+    exit 1
+  fi
+  sleep 0.2
+done
+kill -TERM "$game"
+wait "$game" || status=$?
+grep ROCKTEST "$log"
+if grep -E "$ERRORS" "$log" || [ "$status" -ne 0 ]; then
+  echo "[mining-height] Error: an error at the end, or exit status $status" >&2
+  exit 1
+fi
+if [ -z "$WHAT" ]; then echo "The ship keeps its height above rising ground, and leaves a rock that lies too low."; fi
+
+#=====================================================================================\
+# Change Log (oldest first; add new entries at the end)
+#+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+# 2026-12-31 - 1.0.0: First version, for B-359.
+#-------------------------------------------------------------------------------------/

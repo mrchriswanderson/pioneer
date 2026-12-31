@@ -37,7 +37,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-358**. B-356 is taken by work that is not merged yet. B-334 to B-346, B-348, B-349, B-353 and B-354 are taken, some of them by work that is not merged yet. B-327 to B-329 are left out, because work that is not merged yet may use them. B-293, B-294 and B-300 to B-303 are left out, because work that is not merged yet may use them. B-287 is taken by work that is not merged yet, and so are B-245, B-255, B-232, B-234, B-235, B-283, B-284 and B-295 to B-298.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-370**. B-358 and B-360 to B-368 are taken by work that is not merged yet. B-356 is taken by work that is not merged yet. B-334 to B-346, B-348, B-349, B-353 and B-354 are taken, some of them by work that is not merged yet. B-327 to B-329 are left out, because work that is not merged yet may use them. B-293, B-294 and B-300 to B-303 are left out, because work that is not merged yet may use them. B-287 is taken by work that is not merged yet, and so are B-245, B-255, B-232, B-234, B-235, B-283, B-284 and B-295 to B-298.
   B-181, B-215 and B-222 to B-224 are taken by work that is not merged yet. B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -305,6 +305,8 @@ A small release between r3.1 and r4 (Chris, 2026-12-30: "Can we make a release r
 - [x] **B-280** **Mining in turns: one hold of the ore that floats there, then one hold of the best goods** (Chris, 2026-12-30). The game keeps the ore at the moon while you are away. For r3.2, built and tested in hidden games ([cs61](change-sets/cs61-loose-ore.md)): [issue 212](https://github.com/mrchriswanderson/pioneer/issues/212)
 - [x] **B-283** **Bug, corrected:** the mining program counts ore that it leaves as rubbish, and skips rubbish that it first saw from far away. The fix is in [cs61](change-sets/cs61-loose-ore.md), for r3.2: [issue 218](https://github.com/mrchriswanderson/pioneer/issues/218)
 - [x] **B-284** **Bug, corrected:** the AI could not sell `precious_metals`, only "precious metals". The fix is in cs61, for r3.2: [issue 219](https://github.com/mrchriswanderson/pioneer/issues/219)
+- [ ] **B-369** **Bug: a ship that flies into a slope takes no damage** and can stay inside the ground. In r3, r3.1 and the original game too, by the code. r4 is a proposal: [issue 369](https://github.com/mrchriswanderson/pioneer/issues/369)
+- [x] **B-359** **Bug, corrected: while mining, the ship flew into the ground of a small moon** (Chris, 2026-12-31: "It looks like we are in the moon"). It looks at the ground ahead now, and the AI is warned at a height of 0 m. For r3.2: [issue 354](https://github.com/mrchriswanderson/pioneer/issues/354), [cs52](change-sets/cs52-real-rocks.md) sec. 5
 - [x] **B-281** **Names only for the rocks that matter,** and dots for the others (from Chris's picture of 2026-12-30). Built and tested in a hidden game ([cs59](change-sets/cs59-rock-names.md)). r3.2 is a proposal: [issue 213](https://github.com/mrchriswanderson/pioneer/issues/213)
 - [ ] **B-282** **No name on top of another or on the instruments.** After B-281. r3.2 is a proposal: [issue 214](https://github.com/mrchriswanderson/pioneer/issues/214)
 - [x] **B-232** **Bug: the autopilot flew into a moon** (Chris, 2026-12-30, [issue 146](https://github.com/mrchriswanderson/pioneer/issues/146)). On the way outward from a planet to a moon it braked too late, at any time warp. r3.1 has the same code. Chris asked with it that the
@@ -912,6 +914,8 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 
 | When | What |
 | --- | --- |
+| 2026-12-31 | New: B-369, a bug: no damage from a slope. r4 is a proposal. |
+| 2026-12-31 | New: B-359, a bug: while mining, the ship flew into the ground of Amalthea (Chris). For r3.2. |
 | 2026-12-31 | New: B-357, red and green lights on in flight, with a switch and tests (Chris). r4 is a proposal. |
 | 2026-12-31 | New: B-355, how large a station is on the system map, the distance under the ship, and the spheres, for r4 (Chris). |
 | 2026-12-31 | B-339 has its name, the Inertia Field Dampener, and it comes to the shops in r4 (Chris). |

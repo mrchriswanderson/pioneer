@@ -31,13 +31,14 @@ On 2026-12-30 the ship turned on and on in front of a station, at 1,850 m/s. The
 
 The line for the ship of sec. 1, from made-up numbers: "last 10 s, speed unchanged at 1850 m/s, distance 107.9 to 89.6 km, turned 340 degrees, turning, engines off".
 
-**Warnings.** They wake a waiting AI and stand in the chat. **They stop nothing.** Only for a flight of the autopilot to a place, not in a fight or while mining.
+**Warnings.** They wake a waiting AI and stand in the chat. **They stop nothing.** The first three are only for a flight of the autopilot to a place, not in a fight or while mining.
 
 | Warning | When |
 | --- | --- |
 | **It keeps turning** | A full turn within a minute of game time, while the speed changed by less than 10%, more than 30 km from the goal |
 | **Too fast to stop** | At a station, more than 30 km away: even full braking is not enough, and for 2 seconds the ship has not braked |
 | **Fuel for nothing** | 5% of the tank used in 5 minutes of game time or more, and no nearer to the goal. It can be right on the way around a planet, and the text says so |
+| **In the ground** | The ship flies, and its height was 0 m twice in half a second (B-359). Always, also while mining |
 
 **The last minute goes into the game's log** (`output.txt`, lines with `[ShipData]`) after damage, when the ship is lost, and when a flight of the AI ends without arriving. cs21 keeps that log for one more game.
 

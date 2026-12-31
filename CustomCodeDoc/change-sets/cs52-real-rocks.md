@@ -62,6 +62,9 @@ A shot at a rock of more than 1 t breaks it into 2 to 4 smaller ones, which fly 
 
 ## 5. The mining, and the AI
 
+- **The ship keeps 120 m above the ground, below it and ahead of it** (B-359, [issue 354](https://github.com/mrchriswanderson/pioneer/issues/354), 2026-12-31). While it catches or breaks a piece, it looks along the way it wants to fly and the way it
+  drifts. It climbs when it is too low, and slows down in front of a hill until it has climbed enough. A piece that is lower than 120 m and does not rise above that within a minute is left. Before, it only stopped sinking at 120 m: over the cliffs of
+  Amalthea, more than 2 km high, it flew sideways into the ground and stayed there. **The game did no damage then,** because it takes "straight up" as the direction of every slope, and does no damage below 30 m/s. That is still so: [issue 369](https://github.com/mrchriswanderson/pioneer/issues/369).
 - `ship:AICatch(piece)` flies gently into a piece, with about 10 m/s at the touch. New: `ship:AIBreak(rock)` stays 150 m away and shoots. Both decide nothing, so that programs of the ship computer can use them in r4. A script can end
   a catch at any time and distance with `ship:CancelAI()`.
 - **The engines work while the ship turns** (`EndAISequentialThrusters`, as in fights). Before that a big ship turned so long that the next rock drifted away.
@@ -140,6 +143,14 @@ In hidden games, 2026-12-30:
 | The chances, drawn 200,000 times | 1.07% of small rubbish, 9.9% of big rubbish |
 | The answers after a stop and a break, and the speed in the status (B-250): `ai-rocks` | Right |
 
+Near the ground of Amalthea, 2026-12-31, the test `mining-height`:
+
+| Tried | Result |
+| --- | --- |
+| r3.2 test copy 8, without the correction | In 2 of 2 runs the ship was at 0 m after one or two rocks, with its hull at 100% |
+| With the first form of the correction | Never below 113 m, a rock at 4 m was left. 2 of 4 catches took more than 60 s: the ship also kept away from hills behind the rock. Corrected, not flown yet |
+| Copies of two saved games with the ship inside the ground | It climbs out by itself, and the AI is warned |
+
 **Not seen yet:** the dust in a picture, and a shot that is held back for a ship or station in the line.
 
 **Not tested:** the tooltip with the mouse; `keep` and `max_tons` in a whole mining trip; a rock too heavy for the hold with a real AI; an asteroid with strong gravity; a rock that hits a ship of somebody else; a saved game of this version in an older one.
@@ -148,4 +159,5 @@ In hidden games, 2026-12-30:
 
 | When | What |
 | --- | --- |
+| 2026-12-31 | The ship keeps its height above the ground ahead of it (B-359). |
 | 2026-12-30 | First version. |
