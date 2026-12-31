@@ -135,6 +135,7 @@ The backlog entry links to the issue, and the pull request with the fix closes i
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | Each bug gets an issue on GitHub: sec. 3 (Chris). |
 | 2026-12-30 | The draft for the crew joins the index. |
 | 2026-12-30 | The draft for a trading network and a trading computer joins the index. |
 | 2026-12-30 | The draft for the rules of a game joins the index. |

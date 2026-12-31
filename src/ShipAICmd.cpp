@@ -484,7 +484,9 @@ bool AICmdKill::TimeStepUpdate()
 
 	if (dist >= VICINITY_MIN + 1000.0) { // if really far from target, intercept
 		//		Output("%s started AUTOPILOT\n", m_ship->GetLabel().c_str());
-		m_child.reset(new AICmdFlyTo(m_dBody, m_target));
+		AICmdFlyTo *way = new AICmdFlyTo(m_dBody, m_target); // FORK: cs53, a fight goes on as it was
+		way->WaitForTurns();
+		m_child.reset(way);
 		ProcessChild();
 		return false;
 	}
@@ -1135,6 +1137,9 @@ void AICmdFlyTo::SaveToJson(Json &jsonObj)
 
 bool AICmdFlyTo::TimeStepUpdate()
 {
+	// FORK: cs53 -- CustomCodeDoc/change-sets/cs53-autopilot-arrival.md. At 1x the engines would wait while the ship turns, one axis after the other.
+	// A heavy ship turns slowly, and then flew past its goal or into the ground. So it turns and brakes at once, as at 10x and more
+	if (!m_waitForTurns) m_prop->EndAISequentialThrusters(); // FORK: cs53
 	/* TODO: ship is used ONLY to calls
 	 * wheels, launch and flightstate, so
 	 * it is better to split them in a module
@@ -1475,6 +1480,7 @@ bool AICmdDock::TimeStepUpdate()
 	Ship *ship = nullptr;
 	if (!ProcessChild()) return false;
 	if (!m_target) return true;
+	m_prop->EndAISequentialThrusters(); // FORK: cs53, as in AICmdFlyTo
 
 	if (!m_dBody->IsType(ObjectType::SHIP)) return false;
 	ship = static_cast<Ship *>(m_dBody);
@@ -1749,6 +1755,7 @@ bool AICmdFlyAround::TimeStepUpdate()
 		// return false;
 	}
 
+	m_prop->EndAISequentialThrusters(); // FORK: cs53, as in AICmdFlyTo
 	double timestep = Pi::game->GetTimeStep();
 	vector3d targpos = (!m_targmode) ? m_targpos : m_dBody->GetVelocity().NormalizedSafe() * m_dBody->GetPosition().LengthSqr();
 	vector3d obspos = m_obstructor->GetPositionRelTo(m_dBody);

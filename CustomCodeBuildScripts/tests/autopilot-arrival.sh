@@ -13,7 +13,7 @@
 #   is clear. The AI must hear both, and it may overrule the slowdown for one body.
 #   Started by CustomCodeBuildScripts/test-mac.sh.
 #
-#   Limit: 420 seconds
+#   Limit: 800 seconds
 #-------------------------------------------------------------------------------------/
 
 set -euo pipefail
@@ -101,8 +101,16 @@ Event.Register('onGameStart', function()
 		end
 		if back == true and now == '10x' then back = 'done'; say('slow again') end
 		if back == 'done' and d < 4e5 and now ~= '10x' and now ~= '1x' then ended = true; say('FAIL %s at %.0f km, %.0f m/s', now, d / 1000, v:length()) end
-		if d < 2e5 and away ~= 'near' then away = 'near'; say('arrives at %.0f m/s', v:length()) end
-		if away == 'near' and now == '1x' then ended = true; say('slow at the end, %.0f km', d / 1000); say('done') end
+		if d < 2e5 and away ~= 'near' and away ~= 'port' then away = 'near'; say('arrives at %.0f m/s', v:length()) end
+		if away == 'near' and now == '1x' then away = 'port'; say('slow at the end, %.0f km', d / 1000); Game.SetTimeAcceleration('1000x') end
+		-- the port is on the ground. A ship that does not brake while it turns flies past it, or into the ground
+		if away == 'port' then
+			local s = P:DistanceTo(station)
+			local closing = P:GetVelocityRelTo(station):dot(station:GetPositionRelTo(P):normalized())
+			if s < 14e3 and closing < -60 then ended = true; say('FAIL it flies past the port at %.0f m/s, %.1f km from it', -closing, s / 1000); say('done') end
+			if P:GetHullPercent() < 100 then ended = true; say('FAIL the hull is at %.0f%%, %.1f km from the port', P:GetHullPercent(), s / 1000); say('done') end
+			if P:GetFlightState() == 'DOCKED' then ended = true; say('docked, hull 100%%'); say('done') end
+		end
 	end)
 end)
 Event.Register('onPlayerShipLost', function(_, by) say('FAIL the ship is lost, by %s', by and by.label or '?'); say('done') end)
@@ -134,8 +142,10 @@ ask() {
   local info="$USER_FOLDER/ai-bridge/bridge.json" port token
   port=$(sed -n 's/.*"port": *\([0-9]*\).*/\1/p' "$info"); token=$(sed -n 's/.*"token": *"\([^"]*\)".*/\1/p' "$info")
   ANSWER=$(curl -s -m 20 -H 'Content-Type: application/json' -H "X-Pioneer-Token: $token" -H 'User-Agent:' \
-    -d "{\"client\":\"test\",\"method\":\"$1\",\"params\":$2${GAME_ID:+,\"game\":\"$GAME_ID\"}}" "http://127.0.0.1:$port/rpc") || fail "$1: no answer"
+    -d "{\"client\":\"test\",\"method\":\"$1\",\"params\":$2${GAME_ID:+,\"game\":\"$GAME_ID\"},\"seen\":$SEEN}" "http://127.0.0.1:$port/rpc") || fail "$1: no answer"
   GAME_ID=$(sed -n 's/.*"game":"\([^"]*\)".*/\1/p' <<< "$ANSWER")
+  # as the server does: news that the AI has had does not come again, and does not end the next wait
+  local id; for id in $(grep -Eo '"id":[0-9]+' <<< "$ANSWER" | cut -d: -f2); do [ "$id" -le "$SEEN" ] || SEEN=$id; done
   echo "$ANSWER" >> "$HOME/ai.txt" # all of it: the news can stand at the end
   echo "$1 $2: ${ANSWER:0:900}"
 }
@@ -144,6 +154,7 @@ ask() {
 has() { grep -Eq "$1" "$HOME/ai.txt" || fail "the AI did not hear: $1"; }
 
 GAME_ID=
+SEEN=0
 until_log 'under way'
 ask time '{"acceleration":"1000x"}'
 sleep 0.3
@@ -161,13 +172,14 @@ ask time '{"acceleration":"100x","ignore_slowdown":"the test asks again"}'
 grep -Eq 'less than 5 minutes away|"ignored":"Thebe"' <<< "$ANSWER" || fail "the AI could overrule the slowdown for the goal"
 # an AI that waits must wake when time goes down to 1x near the goal. Other news can end a wait too, so wait again
 for i in 1 2 3 4 5 6; do
-  ask wait '{"seconds":15}'
+  ask wait '{"max_s":15}'
   ! grep -q '"ended_because":"the autopilot slowed time to 1x"' <<< "$ANSWER" || break
 done
 has '"ended_because":"the autopilot slowed time to 1x"'
 until_log done
 grep 'ARRIVALTEST' "$LOG" | sed 's/^.*ARRIVALTEST/ /'
 ! grep -q 'ARRIVALTEST FAIL' "$LOG" || fail "the flight failed"
+grep -q "ARRIVALTEST docked" "$LOG" || fail "the ship did not dock"
 speed=$(sed -n 's/.*ARRIVALTEST arrives at \([0-9]*\) m.*/\1/p' "$LOG")
 [ "${speed:-99999}" -lt 2000 ] || fail "too fast at 200 km: ${speed:-?} m/s. Before cs53 it was some 4,000"
 grep -q 'AIBridge\] slowdown for Thebe.*the test asks for it' "$LOG" || fail "the AI's reason is not in the log"
