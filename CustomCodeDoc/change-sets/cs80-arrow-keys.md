@@ -36,7 +36,7 @@ Other languages show the English names.
 
 ## 3. Tests
 
-`CustomCodeBuildScripts/tests/arrow-keys.sh` presses each arrow key and its key of the number pad in the three views and compares how far the picture turned. It also checks that nothing turns in the cockpit and while typing.
+`CustomCodeBuildScripts/tests/arrow-keys.sh` presses each arrow key and its key of the number pad in the three views and compares how far the picture turned. It also checks that nothing turns in the cockpit and while typing. And `+` and `-` of the number pad must zoom the system map.
 
 ## History
 

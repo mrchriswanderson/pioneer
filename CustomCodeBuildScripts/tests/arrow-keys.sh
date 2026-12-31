@@ -10,7 +10,7 @@
 #   FORK: cs80 -- CustomCodeDoc/change-sets/cs80-arrow-keys.md
 #   Presses the arrow keys and the number pad in a hidden window: in the outside view, on the system map and on the
 #   sector map. Each arrow key must turn the picture as its key of the number pad does. In the cockpit view, and while
-#   the player types in a text field, the arrow keys must not turn it. Before "up", the view goes down a little.
+#   the player types in a text field, the arrow keys must not turn it. + and - of the number pad must zoom the system map. Before "up", the view goes down a little.
 #   A small library in the game presses the keys, through SDL, because a hidden window gets none from the keyboard.
 #   Started by CustomCodeBuildScripts/test-mac.sh.
 #
@@ -108,6 +108,11 @@ local views = {
 		Game.systemView:SetDisplayMode('Orrery')
 		Game.systemView:ResetViewpoint()
 	end, look = planet },
+	-- only + and - of the number pad. A smaller number is nearer
+	{ name = 'map-zoom', still = true, keys = { { 'plus', 1073741911 }, { 'minus', 1073741910 } }, open = function()
+		Game.SetView('SystemView')
+		Game.systemView:ResetViewpoint()
+	end, look = function() return math.log(Game.systemView:GetZoom()) * 100, 0 end },
 	-- scripts cannot read how this map is turned, so the shell reads it in a saved game
 	{ name = 'sector-map', saves = true, open = function() Game.SetView('SectorView') Game.sectorView:GetMap():ResetView() end },
 }
@@ -127,11 +132,12 @@ ui.registerModule('game', { id = 'arrow-keys-test', draw = function()
 	if not started or not view then return end
 	since = since or ui.getTime()
 	local waited = ui.getTime() - since
-	local code = KEYS[k][pad + 1]
+	local keys = view.keys or KEYS
+	local code = keys[k][pad + 1]
 	if step == 'open' then
 		view.open()
 		-- some views start at their upper limit, so they go down a little before they can go up
-		step = KEYS[k][1] == 'up' and 'tilt' or 'press'
+		step = keys[k][1] == 'up' and 'tilt' or 'press'
 	elseif step == 'tilt' and waited > 1 then
 		say('key 1 %d', DOWN)
 		step = 'tilted'
@@ -146,7 +152,7 @@ ui.registerModule('game', { id = 'arrow-keys-test', draw = function()
 		say('key 0 %d', code)
 		step = 'look'
 	elseif step == 'look' and waited > 1 then
-		local which = view.name .. ' ' .. KEYS[k][1] .. ' ' .. (pad == 1 and 'arrow' or 'pad')
+		local which = view.name .. ' ' .. keys[k][1] .. ' ' .. (pad == 1 and 'arrow' or 'pad')
 		if view.saves then
 			Game.SaveGame((which:gsub(' ', '-')))
 			say('saved %s', which)
@@ -156,7 +162,7 @@ ui.registerModule('game', { id = 'arrow-keys-test', draw = function()
 		end
 		step, pad = 'open', pad + 1
 		if pad > 2 or view.still then pad, k = 1, k + 1 end
-		if k > #KEYS then k, v = 1, v + 1 end
+		if k > #keys then k, v = 1, v + 1 end
 		if not views[v] then say('ready') end
 	else
 		return
@@ -216,6 +222,10 @@ for key in 'left', 'right', 'up', 'down':
         moved['sector-map', key, pair] = new['rot_z'] - old['rot_z'], new['rot_x'] - old['rot_x']
 
 bad = 0
+for key, way in ('plus', -1), ('minus', 1):
+    zoom = moved.pop(('map-zoom', key, 'arrow'))[0]
+    bad += zoom * way < 1
+    print('PASS' if zoom * way >= 1 else 'FAIL', 'system-map number pad', key, 'changes the distance by', zoom, '% (log)')
 for (view, key, pair), arrow in moved.items():
     if pair != 'arrow': continue
     size = math.hypot(*arrow)
