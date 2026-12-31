@@ -18,7 +18,7 @@ run does not say that the game looks right.
 CustomCodeBuildScripts/test-mac.sh
 ```
 
-Expected at the end: `Total: 0 FAIL, 37 PASS`, with one PASS for each script in `CustomCodeBuildScripts/tests/`. For one test, name it:
+Expected at the end: `Total: 0 FAIL, 38 PASS`, with one PASS for each script in `CustomCodeBuildScripts/tests/`. For one test, name it:
 `CustomCodeBuildScripts/test-mac.sh --no-build renderer`.
 
 **The command starts all tests at the same time**, which is some 30 games at once. That is too much for a Mac that somebody plays on, and
@@ -40,6 +40,7 @@ slow games can reach their limits. So for now a full run goes one test after the
 | `rock-names` | In a cloud of rocks only the target, the 5 nearest and the 5 nearest valuable ones show their names | 300 s |
 | `real-rocks` | Rocks of a mining cannon have the size and the speed that fit their tons, a shot gives several, and the ship fills its hold without damage. `ROCKS_CANNON=17` takes the big cannon | 420 s |
 | `rubbish` | Rubbish turns into dust or breaks, what was inside comes out with the right tons, also after loading, the chances are right, and the mining program leaves the place clean | 420 s |
+| `mining-height` | Above the uneven ground of Amalthea, the ship keeps its height while it goes after rocks, and leaves one that lies too low | 700 s |
 | `ai-rocks` | The AI sees the rocks with tons, size and speed, breaks one and catches one. Wrong requests are refused | 300 s |
 | `mined-rocks` | Mined pieces are rocks, one stone for each kind. Cargo from a hold is a box. Both stay the same after saving and loading | 240 s |
 | `find-my-ship` | The system map centers on the ship: docked, in orbit, in the flat atlas, when it showed another star, and with the button on the bar at the top of the screen | 90 s |
@@ -114,6 +115,7 @@ A correction after the full run needs the tests of what it touches again, and th
 | When | What |
 | --- | --- |
 | 2026-12-31 | The full run before a release, and its results in test-results.md. |
+| 2026-12-31 | `mining-height`. |
 | 2026-12-31 | `automatic-run`. |
 | 2026-12-31 | `start-options`. |
 | 2026-12-31 | `copilot-copy`. |
