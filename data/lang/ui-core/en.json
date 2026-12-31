@@ -27,6 +27,14 @@
     "description": "Heading in the game options, above what the AI copilot may do",
     "message": "AI Copilot control"
   },
+  "AI_MAY_FLY_AT_START": {
+    "description": "Check box in the game options",
+    "message": "After an automatic start, the AI may fly at once"
+  },
+  "AI_MAY_FLY_AT_START_DESC": {
+    "description": "Help text of the check box 'After an automatic start, the AI may fly at once'",
+    "message": "When a script or an AI starts the game with a saved game, the AI copilot has the controls without your click on 'Let the AI fly'. Everything else still needs that click. 'Take controls' stops the AI as always."
+  },
   "AI_MAY_TAKE_PICTURES": {
     "description": "Check box in the game options",
     "message": "The AI may take pictures"

@@ -27,6 +27,22 @@ metadata:
 
 - [cs29](change-sets/cs29-escape-pod.md) sec. 6: the AI sees in the ship's status that everybody is in the escape pod, and it can choose "Go to the station now". That ends a pause too. It needs "Let the AI fly".
 
+## 2026-12-31 -- The AI copilot reads less while it waits
+
+**Work item:** B-374, [issue 378](https://github.com/mrchriswanderson/pioneer/issues/378)
+**Status:** `COMMITTED`. No real AI has used it yet
+
+- `pioneer_wait` tells only what has changed since the AI last saw the status, or `nothing_changed`. `pioneer_status` still tells all of it.
+- Worked out with the 118 waits of two real AI sessions: 207,000 characters become 58,000. See `copilot/src/changes.ts` and its test.
+
+## 2026-12-31 -- Automatic runs
+
+**Work item:** B-375, [issue 380](https://github.com/mrchriswanderson/pioneer/issues/380)
+**Status:** `LIVE-VERIFIED` in hidden games
+
+- [cs85](change-sets/cs85-automatic-runs.md): with `RunAfterLoad=1` a game that is loaded at the start runs at once.
+- New check box under "AI Copilot control": "After an automatic start, the AI may fly at once". It is off, and only the player can switch it on.
+
 ## 2026-12-31 -- Start the game with a saved game
 
 **Work item:** B-372, [issue 375](https://github.com/mrchriswanderson/pioneer/issues/375)

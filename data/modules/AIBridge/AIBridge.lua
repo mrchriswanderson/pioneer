@@ -2433,7 +2433,12 @@ Event.Register('onGameStart', function()
 		if Game.player:GetCurrentAICommand() then chatLine('note', 'The autopilot still flies') end
 		if was.question then chatLine('note', 'This question was open, and the AI has to ask it again: ' .. was.question) end
 	end
-	chatLine('note', "Connect an AI, then write here. It flies only after you press 'Let the AI fly'.")
+	if require 'AiLimits'.mayFlyNow() == true then -- cs85: the player's own choice in the settings, and nothing else that looks like a yes
+		S.allowed = true
+		chatLine('note', "The AI may fly now: this game started by itself, and you allowed that in the settings under 'AI Copilot control'")
+	else
+		chatLine('note', "Connect an AI, then write here. It flies only after you press 'Let the AI fly'.")
+	end
 end)
 Event.Register('onAutoSaveBeforeGameEnds', function() if S and S.told then Memory.leave() end end) -- cs19
 Event.Register('onGameEnd', function()

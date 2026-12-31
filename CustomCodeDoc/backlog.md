@@ -292,6 +292,8 @@ A small release right after r3 (Chris, 2026-12-29). The parts go into master one
 
 A small release between r3.1 and r4 (Chris, 2026-12-30: "Can we make a release r3.2 for this as I am mining now?").
 
+- [x] **B-374** **`pioneer_wait` tells only what has changed,** so that the AI's memory lasts longer. Its answers were half of all that the game told the AI. In the copilot only. Worked out with the answers of two real flights, which get 70 to 76% shorter: [issue 378](https://github.com/mrchriswanderson/pioneer/issues/378)
+- [x] **B-375** **Automatic runs** (Chris, 2026-12-31: "auto load and options for automated running the game"). The game runs at once after an automatic start, and the AI may fly then if the player allowed it in the settings. Built, and tested in hidden games ([cs85](change-sets/cs85-automatic-runs.md)). r3.2 or r4: [issue 380](https://github.com/mrchriswanderson/pioneer/issues/380)
 - [x] **B-372** **Start the game with a saved game:** load one by name, or continue the newest one (Chris, 2026-12-31: "Can we add options to open and Load a game file, or continue a Game?"). Built, and tested in hidden games ([cs84](change-sets/cs84-start-options.md)): [issue 375](https://github.com/mrchriswanderson/pioneer/issues/375)
 - [ ] **B-216** **Mined pieces look like rocks,** with a stone for each kind, and rubbish has a dim dot on the radar (Chris). Built, and seen in hidden games ([cs51](change-sets/cs51-mined-rocks.md)). Open: Chris
   looks at it in the test app
@@ -934,6 +936,8 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 
 | When | What |
 | --- | --- |
+| 2026-12-31 | New: B-374, shorter answers of `pioneer_wait`, for r3.2. |
+| 2026-12-31 | New: B-375, automatic runs (Chris). |
 | 2026-12-31 | New: B-372, start with a saved game, for r3.2, and B-373, any size for the game window (Chris). r4 for B-373 is a proposal. |
 | 2026-12-31 | New: B-361, sliders for the autopilot's time limits, for r8 (Chris). |
 | 2026-12-31 | New: B-377, the AI copilot goes on after a lost ship, for r3.2 (Chris). |
