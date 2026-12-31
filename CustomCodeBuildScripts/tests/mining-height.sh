@@ -30,6 +30,7 @@ if [ -n "$WHAT" ]; then cp "$MINING_SAVE" "$USER_FOLDER/savefiles/saved"; fi
 echo "return '${WHAT:-new}'" > "$MODULES/HeightTestWhat.lua"
 cat > "$MODULES/HeightTest.lua" <<'LUA'
 local Commodities, Equipment, Event = require 'Commodities', require 'Equipment', require 'Event'
+local Engine = require 'Engine'
 local Game, Space, Timer, ui = require 'Game', require 'Space', require 'Timer', require 'pigui'
 local Mining, ShipData, WHAT = require 'modules.AIBridge.Mining', require 'ShipData', require 'modules.HeightTestWhat'
 
@@ -53,6 +54,18 @@ local ready -- the first shot is done
 local low, low_done -- a rock that lies too low: once, at the first place that has one
 
 local function height(b) return b:GetAltitudeRelTo(moon) end
+
+-- What the thrusters do, to prove the cause when a ship gets too low. Shares are -1 to 1 of each axis (right, up, back), the push is in m/s2:
+-- up from the ground, and sideways along it. A climb that also pushes sideways flew the ship into a wall (B-359)
+local function push()
+	local P = Game.player
+	local t = P:GetThrusterState()
+	local function accel(share, plus, minus) return share * P:GetThrusterAcceleration(Engine.GetEnumValue('ShipTypeThruster', share > 0 and plus or minus)) end
+	local a = Vector3(accel(t.x, 'RIGHT', 'LEFT'), accel(t.y, 'UP', 'DOWN'), accel(t.z, 'REVERSE', 'FORWARD'))
+	local _, pitch, roll = P:GetHeadingPitchRoll('planet')
+	local up = Vector3(math.cos(pitch) * math.sin(roll), math.cos(pitch) * math.cos(roll), -math.sin(pitch)) -- in the axes of the ship
+	return string.format('thrusters %.2f %.2f %.2f, push %.1f up %.1f sideways, pitch %.0f roll %.0f', t.x, t.y, t.z, a:dot(up), (a - up * a:dot(up)):length(), math.deg(pitch), math.deg(roll))
+end
 
 -- A rock up to 1.9 km away, where the ground is much higher than below the ship. wanted: how high it is above the ground there
 local function uphill(least, most)
@@ -177,9 +190,9 @@ ui.registerModule('game', { id = 'height-test', draw = function()
 	if not aim then return end
 	lowest = math.min(lowest or h, h)
 	if Game.time > (next_say or 0) then
-		next_say = Game.time + 1
+		next_say = Game.time + 0.25
 		local v, up = P:GetVelocityRelTo(moon), P:GetPositionRelTo(moon):normalized()
-		print(string.format('HEIGHT %.0f s: %.0f m high, %.0f m/s sideways, %.0f m/s up', Game.time - began, h, (v - up * v:dot(up)):length(), v:dot(up)))
+		print(string.format('HEIGHT %.2f s: %.0f m high, %.0f m/s sideways, %.0f m/s up, %s, rock %.0f m', Game.time - began, h, (v - up * v:dot(up)):length(), v:dot(up), push(), aim:exists() and aim:DistanceTo(P) or 0))
 	end
 	local there = aim:exists()
 	if there and not done and Game.time < began + 60 then return end
