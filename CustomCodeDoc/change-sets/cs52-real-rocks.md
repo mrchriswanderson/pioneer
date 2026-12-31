@@ -151,6 +151,8 @@ Near the ground of Amalthea, 2026-12-31, the test `mining-height`:
 | With the first form of the correction, looking every 60 to 115 m at high speed | One run never came below 113 m, but 2 of 4 catches took more than 60 s, because the ship kept away from hills behind the rock. In another run the ship was at 0 m for a moment: it flew through a thin ridge |
 | Looking every 15 m, and only as far as the rock | 8 of 8 rocks in 19 to 27 s each, never below 187 m |
 | 594 calculated flights against ridges of 15 to 300 m, in the unit tests (`src/test/TestGroundAhead.cpp`) | The first form flew into ridges of up to 60 m. Now all pass |
+| Two more hidden runs with that form | The first passed: 7 of 8 rocks, never below 108 m. In the second the ship was at 0 m on its seventh flight, at a wall more than 600 m high, with its hull at 100% |
+| 400 calculated flights over landscapes of cliffs, with the thrusters of a starter ship | With that form 51 went into a wall. Each axis of the ship was cut to its thrust by itself, so a tilted ship that climbed hard also pushed itself sideways. Now the change keeps its direction, and a ship that is too fast sideways brakes first: none goes in. Not flown in the game yet |
 | Copies of two saved games with the ship inside the ground | It climbs out by itself, and the AI is warned |
 
 **Not seen yet:** the dust in a picture, and a shot that is held back for a ship or station in the line.
