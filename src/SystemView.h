@@ -185,6 +185,7 @@ public:
 	~SystemView() override;
 	void Update() override;
 	void Draw3D() override;
+	void OnSwitchTo() override; // FORK: cs80
 	void OnSwitchFrom() override;
 
 	Mode GetDisplayMode() { return m_displayMode; }
@@ -265,6 +266,7 @@ public:
 
 	void Update(float deltaTime);
 	void HandleInput(float deltaTime);
+	void SetKeysActive(bool active); // FORK: cs80 -- the keys of the map work only while this is on
 	void Draw3D();
 
 	Projectable *GetSelectedObject() { return &m_selectedObject; }

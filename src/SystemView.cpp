@@ -346,8 +346,15 @@ void SystemView::Draw3D()
 	background->SetDrawFlags(cachedFlags);
 }
 
+// FORK: cs80 -- the original never signs up for the keys of the map, so not even the number pad turned it (B-358)
+void SystemView::OnSwitchTo()
+{
+	m_map->SetKeysActive(true);
+}
+
 void SystemView::OnSwitchFrom()
 {
+	m_map->SetKeysActive(false); // FORK: cs80
 	// because ships from the previous system may remain after last update
 	// m_projected.clear();
 }
@@ -989,6 +996,15 @@ void SystemMapViewport::DrawAtlasView()
 	RenderAtlasBody(m_atlasLayout, vector3f{ -m_atlasPosDefault.x, m_atlasPosDefault.y, 0.0f }, cameraTrans);
 }
 
+// FORK: cs80
+void SystemMapViewport::SetKeysActive(bool active)
+{
+	if (active)
+		m_input.manager->AddInputFrame(&m_input);
+	else
+		m_input.manager->RemoveInputFrame(&m_input);
+}
+
 void SystemMapViewport::HandleInput(float ft)
 {
 	Input::Manager *inputMgr = m_app->GetInput();
@@ -1030,9 +1046,11 @@ void SystemMapViewport::HandleInput(float ft)
 		else
 			m_atlasZoomTo -= m_input.mapViewZoom->GetValue() * ATLAS_SCROLL_SENS;
 	}
-	// FORK: cs80 -- both pairs of keys together turn no faster than one
-	m_rot_y_to += Clamp(m_input.mapViewYaw->GetValue() + m_input.mapViewYawSecond->GetValue(), -1.f, 1.f) * ft * 60;
-	m_rot_x_to += Clamp(m_input.mapViewPitch->GetValue() + m_input.mapViewPitchSecond->GetValue(), -1.f, 1.f) * ft * 60;
+	// FORK: cs80 -- both pairs of keys together turn no faster than one. The flat overview does not turn
+	if (m_displayMode == SystemView::Mode::Orrery) {
+		m_rot_y_to += Clamp(m_input.mapViewYaw->GetValue() + m_input.mapViewYawSecond->GetValue(), -1.f, 1.f) * ft * 60;
+		m_rot_x_to += Clamp(m_input.mapViewPitch->GetValue() + m_input.mapViewPitchSecond->GetValue(), -1.f, 1.f) * ft * 60;
+	}
 
 	m_rot_x_to = Clamp(m_rot_x_to, -80.0f, 80.0f);
 

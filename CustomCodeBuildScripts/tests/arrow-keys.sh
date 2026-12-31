@@ -10,7 +10,7 @@
 #   FORK: cs80 -- CustomCodeDoc/change-sets/cs80-arrow-keys.md
 #   Presses the arrow keys and the number pad in a hidden window: in the outside view, on the system map and on the
 #   sector map. Each arrow key must turn the picture as its key of the number pad does. In the cockpit view, and while
-#   the player types in a text field, the arrow keys must not turn it.
+#   the player types in a text field, the arrow keys must not turn it. Before "up", the view goes down a little.
 #   A small library in the game presses the keys, through SDL, because a hidden window gets none from the keyboard.
 #   Started by CustomCodeBuildScripts/test-mac.sh.
 #
@@ -112,6 +112,7 @@ local views = {
 	{ name = 'sector-map', saves = true, open = function() Game.SetView('SectorView') Game.sectorView:GetMap():ResetView() end },
 }
 
+local DOWN = KEYS[4][3]
 local v, k, pad, step, since, x, y = 1, 1, 1, 'open', nil, 0, 0
 local text, started = '', false
 Event.Register('onGameStart', function() started = true end)
@@ -129,9 +130,16 @@ ui.registerModule('game', { id = 'arrow-keys-test', draw = function()
 	local code = KEYS[k][pad + 1]
 	if step == 'open' then
 		view.open()
+		-- some views start at their upper limit, so they go down a little before they can go up
+		step = KEYS[k][1] == 'up' and 'tilt' or 'press'
+	elseif step == 'tilt' and waited > 1 then
+		say('key 1 %d', DOWN)
+		step = 'tilted'
+	elseif step == 'tilted' and waited > 0.5 then
+		say('key 0 %d', DOWN)
 		step = 'press'
 	elseif step == 'press' and waited > 1 then
-		if view.look then x, y = view.look() end
+		if view.saves then Game.SaveGame(('before-%s-%s'):format(KEYS[k][1], pad == 1 and 'arrow' or 'pad')) else x, y = view.look() end
 		say('key 1 %d', code)
 		step = 'release'
 	elseif step == 'release' and waited > 0.3 then
@@ -180,7 +188,9 @@ wait "$game" || status=$?
 grep -o 'ARROWTEST moved .*' "$LOG" > "$HOME/moved.txt"
 for key in left right up down; do
   for pair in arrow pad; do
-    "$ROOT/build/savegamedump" "sector-map-$key-$pair" "$key-$pair.json" > "$HOME/dump.txt" 2>&1 || { cat "$HOME/dump.txt"; exit 1; }
+    for when in before sector-map; do
+      "$ROOT/build/savegamedump" "$when-$key-$pair" "$when-$key-$pair.json" > "$HOME/dump.txt" 2>&1 || { cat "$HOME/dump.txt"; exit 1; }
+    done
   done
 done
 cat > "$HOME/compare.py" <<'PY'
@@ -200,15 +210,10 @@ moved = {}
 for line in open(sys.argv[1]):
     _, _, view, key, pair, x, y = line.split()
     moved[view, key, pair] = float(x), float(y)
-turned = {}
 for key in 'left', 'right', 'up', 'down':
     for pair in 'arrow', 'pad':
-        sector = find(json.loads((Path(sys.argv[2]) / f'{key}-{pair}.json').read_text()), 'sector_map')
-        turned[key, pair] = sector['rot_z'], sector['rot_x']
-# Up and down leave the first angle as it was, left and right the second one
-start = turned['up', 'pad'][0], turned['left', 'pad'][1]
-for (key, pair), where in turned.items():
-    moved['sector-map', key, pair] = where[0] - start[0], where[1] - start[1]
+        old, new = (find(json.loads((Path(sys.argv[2]) / f'{when}-{key}-{pair}.json').read_text()), 'sector_map') for when in ('before', 'sector-map'))
+        moved['sector-map', key, pair] = new['rot_z'] - old['rot_z'], new['rot_x'] - old['rot_x']
 
 bad = 0
 for (view, key, pair), arrow in moved.items():
