@@ -27,6 +27,15 @@ metadata:
 
 - [cs29](change-sets/cs29-escape-pod.md) sec. 6: the AI sees in the ship's status that everybody is in the escape pod, and it can choose "Go to the station now". That ends a pause too. It needs "Let the AI fly".
 
+## 2026-12-31 -- Start the game with a saved game
+
+**Work item:** B-372, [issue 375](https://github.com/mrchriswanderson/pioneer/issues/375)
+**Status:** `LIVE-VERIFIED` in hidden games
+
+- [cs84](change-sets/cs84-start-options.md): `-g "LoadSave=<name>"` loads a saved game at the start, and `-g ContinueGame=1` does what the button "Continue" does.
+- When there is nothing to load, the main menu stays and says why.
+- For the backlog: B-373, any size for the game window, for r4.
+
 ## 2026-12-31 -- The AI copilot moves the ship slowly, without the autopilot
 
 **Work item:** B-346, [issue 334](https://github.com/mrchriswanderson/pioneer/issues/334)

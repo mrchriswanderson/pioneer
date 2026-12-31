@@ -1915,6 +1915,10 @@
     "description": "",
     "message": "No missions."
   },
+  "NO_SAVED_GAME_TO_CONTINUE": {
+    "description": "Error message when the game was started with the option to continue the newest saved game, and there is none",
+    "message": "There is no saved game to continue."
+  },
   "NO_VALID_ROUTE": {
     "description": "Message in the sector map, issued by the autoroute function.",
     "message": "No valid route to the selected system."
