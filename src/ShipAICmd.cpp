@@ -48,6 +48,7 @@ AICommand *AICommand::LoadFromJson(const Json &jsonObj)
 		case CMD_FORMATION: return new AICmdFormation(aiCommandObj);
 		case CMD_SHOOTGROUND: return new AICmdShootGround(aiCommandObj); // FORK: cs32
 		case CMD_CATCH: return new AICmdCatch(aiCommandObj); // FORK: cs52
+		case CMD_MOVE: return new AICmdMove(aiCommandObj); // FORK: cs79
 		}
 	} catch (Json::type_error &) {
 		throw SavedGameCorruptException();

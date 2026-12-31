@@ -3,8 +3,8 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/verify-fork.sh
-# Version: 1.42.0
-# Changed: 2026-12-31 09:45:00 AM PST
+# Version: 1.44.0
+# Changed: 2026-12-31 09:48:05 AM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   Is this fork still in order? Run it before every hand-off and during every upstream merge.
@@ -254,6 +254,18 @@ check_guards() {
   g "cs57 the copilot says that it flies" 5 '-- cs57' data/modules/AIBridge/AIBridge.lua
   g "cs58 a beam in a saved game is loaded as a beam" 1 '!jsonObj\["projectile"\].count("life_span")' src/Body.cpp
   g "cs58 a beam saves how it moves" 2 '"base_vel"' src/Beam.cpp
+  g "cs79 the command of the slow moves is loaded from a saved game" 1 'case CMD_MOVE:' src/ShipAICmd.cpp
+  g "cs79 its number has a name" 1 '"CMD_MOVE"' src/enum_table.cpp
+  g "cs79 the entrance of a station is open for a slow move" 1 'AIIsSlowMove()' src/Player.h
+  g "cs79 the ship can start one" 1 'AIMove(int kind' src/Ship.h
+  g "cs79 and does" 1 'void Ship::AIMove(' src/Ship-AI.cpp
+  g "cs79 the wall of a station that turns moves too" 1 'MovesAlongWith(wall)' src/Space.cpp
+  g "cs79 the ship of the player says when it moves along" 1 'bool Player::MovesAlongWith' src/Player.cpp
+  g "cs79 scripts can start one, and measure" 7 '}, // FORK: cs79' src/lua/LuaShip.cpp
+  g "cs82 scripts can draw text that can be selected" 1 '"SelectableText", l_pigui_selectable_text' src/lua/LuaPiGui.cpp
+  g "cs82 a long order fits into an input line" 1 'char buffer\[8192\]; // FORK: cs82' src/lua/LuaPiGui.cpp
+  g "cs82 the scripts know the two functions" 2 'FORK: cs82' data/pigui/libs/forwarded.lua
+  g "cs82 the copilot's messages can be selected" 1 "ChatText.draw(S.chat)" data/modules/AIBridge/AIBridge.lua
   g "cs81 a picture is taken before the frame goes to the window" 1 'Pictures::Frame(Pi::renderer)' src/Pi.cpp
   g "cs81 F12 takes a picture" 1 'key->sym == SDLK_F12 && !CTRL' src/Pi.cpp
   g "cs81 the renderer gives the frame" 1 'RendererOGL::ReadFrame' src/graphics/opengl/RendererGL.cpp
@@ -370,4 +382,6 @@ echo "Total: $FAILS FAIL, $WARNS WARN"
 # 2026-12-30 - 1.37.0: Guards for cs53.
 # 2026-12-31 - 1.41.0: Guards for cs80.
 # 2026-12-31 - 1.42.0: Guards for cs81.
+# 2026-12-31 - 1.43.0: Guards for cs82.
+# 2026-12-31 - 1.44.0: Guards for cs79.
 #-------------------------------------------------------------------------------------/
