@@ -67,7 +67,17 @@ sank, saved itself, and began again until the tank was empty. r3.1 does the same
 
 The bays of the largest stations in orbit lead out through the middle of the station. The autopilot takes a station for a solid ball: inside it, it wants to fly away from the middle, which is back towards the bay. In r3.1 the engines
 waited while the ship turned (B-298), so the ship had passed the middle before it was done, and flew out on the other side. With cs53 it braked while it turned, stopped inside, and flew into the wall: Chris's ship lost half its hull
-at Clarke's Station. **Now** a ship that has just come out of its bay (`JustLeftBay`, 60 seconds) flies straight on with the main engine until it is out of the station.
+at Clarke's Station. **Now** a ship that has just come out of its bay (`JustLeftBay`, 120 seconds) flies straight on with the main engine until it is out of the station.
+
+**Straight on is where the bay points,** in the axes of the station (`GetWayOut`), and not where the ship drifts. At first it was the direction of its speed. When the order comes a few seconds after the bay, the ship has only the
+sideways speed of the turning station, about 5 m/s.
+
+**The same for all orders (B-368, [issue 365](https://github.com/mrchriswanderson/pioneer/issues/365)).** At first this was a part of "fly to" only. An order for a high orbit around Europa steers by itself at once, because Clarke's Station is lower than that orbit, so the ship turned
+inside the station and hit it. Now `FlyOutOfStation` is asked in one place, `Ship::AITimeStep`, before any order, for all ships. An order that must not wait for it says so with `LeavesStationFirst` (holding the position). And on the way into an orbit the autopilot looks out for a station that is near.
+- **The player's own hands always win:** without an autopilot order nothing of this runs. Stopping the autopilot ends it too.
+- **Stations on the ground** are left as before.
+- **A launch by hand** is not covered (B-370, [issue 371](https://github.com/mrchriswanderson/pioneer/issues/371)): that ship is still on its pad, where the way straight on is blocked. With an order at that moment it scrapes along the bay, as before.
+- **What it does not do:** it does not look out for other ships at the exit (B-345). A formation or a fight with a ship on the other side of the station does not fly around the station.
 
 ## 3. Time slows down by itself (Chris, 2026-12-30)
 

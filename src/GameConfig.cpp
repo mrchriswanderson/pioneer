@@ -61,6 +61,7 @@ GameConfig::GameConfig(const map_string &override_)
 	map["SortGeoPatches"] = "1";
 	map["EnableAutosave"] = "1"; // FORK: cs27 -- CustomCodeDoc/change-sets/cs27-autosave.md
 	map["HeadtrackingPort"] = "0"; // FORK: cs17 -- off. Set 4242 for opentrack
+	map["AiMayTakePictures"] = "1"; // FORK: cs81 -- the check boxes of data/libs/AiLimits.lua
 
 	Read(FileSystem::userFiles, "config.ini");
 
@@ -70,3 +71,6 @@ GameConfig::GameConfig(const map_string &override_)
 		map[key] = val;
 	}
 }
+
+// Change log (oldest first)
+// 2026-12-31 - cs81: AiMayTakePictures, a check box in the settings, starts on.

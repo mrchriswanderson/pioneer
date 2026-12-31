@@ -43,15 +43,17 @@ name it: `CustomCodeBuildScripts/test-mac.sh --no-build renderer`.
 | `find-my-ship` | The system map centers on the ship: docked, in orbit, in the flat atlas, when it showed another star, and with the button on the bar at the top of the screen | 90 s |
 | `ship-parts` | The AI copilot's orders to sell, buy and swap parts of the ship: the prices, the questions, what is refused, and that the old part comes back when the new one does not go in. The same for a trade of the whole ship. It starts no game: the station and the money are stand-ins | 60 s |
 | `ai-radar` | The AI finds ships 50, 5,000 and 900,000 km away, as many as the radar draws, and only near ones without a radar. A far ship cannot be scanned | 120 s |
+| `ai-pictures` | The AI gets a picture in flight and of the system map without ships, in the right size. It gets none too soon, with ships on the map, with the settings open, or when the player has switched it off. F12 works, and only the newest 40 stay | 150 s |
 | `flight-recorder` | The AI asks how the ship moves: docked, on a trip, and while the ship turns on and on. The warning wakes a call that waits, another call is answered meanwhile, and after damage the last minute is in the log | 150 s |
 | `gone-ships` | Ships that disappear are taken off the lists of our scripts: no warning at saving, and the game loads. A saved game that was damaged before cs47 loads too | 180 s |
 | `autopilot-arrival` | The autopilot flies from Amalthea to Thebe at 100x and brakes in time. Time slows down and comes back, and the AI hears it and overrules it | 800 s |
-| `leave-station` | The autopilot takes a ship out of the largest kind of station in orbit, through its middle, three times, with the hull at 100% | 400 s |
+| `leave-station` | The autopilot takes a ship out of the largest kind of station in orbit, through its middle, with 13 kinds of orders, and the hull stays at 100% | 600 s |
 | `gone-cloud` | A hyperspace cloud that is selected on the system map becomes empty, or goes away: the game goes on, and nothing stays selected. The cloud of a ship that left shows its details for two days | 120 s |
 | `time-speed` | The speed stands beside the date, its button is light and pulses, both speeds show when time runs slower than asked, and the color and a line say who set it: docked, paused, on the system map and in flight | 90 s |
 | `destination` | The flight screen, the system map and the atlas show where the ship goes and who flies: the autopilot to a moon, a port, a station and an orbit, the AI copilot, another target picked in flight, and no target. The speed beside the distance is how fast the distance really changes | 120 s |
 | `beam-saves` | A game that is saved while a beam laser fires, with a shot, a missile, an explosion, a loose piece and hyperspace clouds, loads with all of them. One without the values that cs58 added loads too | 180 s |
 | `show-in-system-map` | The menu of the system overview shows a planet, a moon, a station and the star in the system map, each with its own icon in the middle, and leaves the target alone | 90 s |
+| `arrow-keys` | The arrow keys turn the outside view and both maps and move the flat overview, as the mouse does. With Shift or Ctrl they zoom. Nothing happens in the cockpit or while the player types | 300 s |
 | `lua-names` | Our game scripts use no name that nothing defines. The game would close at that line | 60 s |
 
 - **A test that hangs is stopped at its limit and fails.** So is everything it started.
@@ -87,6 +89,8 @@ Tried on 2026-12-25 with stand-ins:
 | When | What |
 | --- | --- |
 | 2026-12-31 | `mining-height`. |
+| 2026-12-31 | `ai-pictures`. |
+| 2026-12-31 | `arrow-keys`. |
 | 2026-12-31 | `leave-station`. |
 | 2026-12-30 | `show-in-system-map`. |
 | 2026-12-30 | `destination`. |

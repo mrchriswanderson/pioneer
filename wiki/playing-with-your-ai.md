@@ -59,6 +59,7 @@ It can also be wrong. When it names a price or a danger, the game's own screen i
 Two boxes in its window decide this:
 
 - **AI spends:** how much money it may use without a question, at each stop.
+- **The AI may take pictures:** a check box in the game options, under AI Copilot control. It lets the AI look at what the game shows. It is on at the start.
 - **AI asks about:** five steps, from **All: all jobs** to **Nothing: full autonomy**. The [table](https://github.com/mrchriswanderson/pioneer/wiki/Connect-an-AI-copilot#4-choose-what-it-asks-about) shows each one.
 
 | Style | AI asks about | AI spends |

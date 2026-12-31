@@ -28,6 +28,15 @@ metadata:
 - [cs52](change-sets/cs52-real-rocks.md) sec. 5: the ship looks at the ground ahead while it goes after rocks, climbs when it is too low, and leaves rocks that lie too low. A new test, `mining-height`.
 - [cs74](change-sets/cs74-flight-recorder.md): the AI is warned when the ship is on the ground or inside it.
 
+## 2026-12-31 -- The AI takes pictures of the game, and F12 for you
+
+**Work item:** B-246, [issue 162](https://github.com/mrchriswanderson/pioneer/issues/162)
+**Status:** `LIVE-VERIFIED` in a hidden game
+
+- [cs81](change-sets/cs81-ai-pictures.md): the AI copilot sees what the game shows, with `pioneer_screenshot`. It gets only what the game draws, and no system map with ships on it.
+- F12 saves a picture, and a message names the file. It is in the folder `screenshots`.
+- New in the game options: the section "AI Copilot control", with the check box "The AI may take pictures". It starts on.
+
 ## 2026-12-31 -- Navigation lights, a design (documents only)
 
 **Work item:** B-357, [issue 350](https://github.com/mrchriswanderson/pioneer/issues/350)
@@ -103,7 +112,7 @@ metadata:
 - **Turning at 1x burns far less fuel** (B-251), also beside a turning orbital station.
 - **The messages about time** name the right body, do not repeat all the time (B-340, B-341), and say that time stays slow when the body is the goal.
 - **At 1x the autopilot no longer coasts while it turns** (B-298), so a heavy ship brakes in time beside its station. The crash of 2026-12-30 beside the port of Thebe is not repeated, so its cause is not proven.
-- **Out of a station:** a ship flies straight on until it is out (B-349). In the test copies of r3.2 it turned around inside a large station and flew into the wall. r3.1 does not have this fault.
+- **Out of a station:** a ship flies straight on until it is out (B-349). This counts for every order, also for an orbit (B-368). In the test copies of r3.2 it turned around inside a large station and flew into the wall. r3.1 does not have this fault.
 - **On the way into an orbit** time no longer goes back to 1,000x too early (B-296). The way down to a mining site keeps more braking in reserve.
 
 ## 2026-12-30 -- The ore that you leave waits for you, and mining takes turns
