@@ -42,13 +42,14 @@ namespace AutopilotArrival {
 		return thrustAccel - (shipFall - targetFall).Dot(dirToTarget);
 	}
 
-	// Does a ship that leaves a moon or planet come nearer than 'radius' to its middle, when it thrusts in this direction from now on? 'gm' is its gravity times distance squared
-	inline bool ThrustsInto(vector3d pos, vector3d vel, const vector3d &thrust, double gm, double radius)
+	// Does a ship that leaves a moon or planet come nearer than 'radius' to its middle, when it thrusts in this direction from now on,
+	// for at most so many seconds? 'gm' is its gravity times distance squared
+	inline bool ThrustsInto(vector3d pos, vector3d vel, const vector3d &thrust, double gm, double radius, double seconds = INFINITY)
 	{
 		const double accel = thrust.Length();
 		if (accel <= 0.0) return false;
 		const double step = sqrt(2.0 * pos.Length() / accel) / 25.0;
-		for (int i = 0; i < 75; i++) {
+		for (int i = 0; i < 75 && i * step < seconds; i++) {
 			if (vel.Dot(pos) >= 0.0 && thrust.Dot(pos) >= 0.0) return false; // from here on it only gets farther away
 			vel += (thrust - pos * (gm / (pos.LengthSqr() * pos.Length()))) * step;
 			pos += vel * step;

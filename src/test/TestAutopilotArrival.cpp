@@ -44,6 +44,12 @@ TEST_CASE("Autopilot arrival: leaving a moon")
 	{
 		CHECK_FALSE(ThrustsInto(pos, still, still, gm, 167e3));
 	}
+	SUBCASE("in an orbit of Earth, a long thrust down leads into it, and a short one does not")
+	{
+		const vector3d orbit(6.62e6, 0, 0), along(0, 7500, 0), down(-18, 10, 0);
+		CHECK(ThrustsInto(orbit, along, down, 3.986e14, 6.53e6, 300.0)); // as in B-300
+		CHECK_FALSE(ThrustsInto(orbit, along, down, 3.986e14, 6.53e6, 30.0));
+	}
 }
 
 TEST_CASE("Autopilot arrival: time")
