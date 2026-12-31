@@ -308,8 +308,13 @@ local function warn(kind, text, why)
 end
 
 -- Is something wrong with a trip of the autopilot? Only a report: nothing is stopped here
-local function check()
+local function check(before)
 	local s = last
+	-- B-359: the game shows 0 for every height below the ground, and a ship can get in there without harm. This counts for all that the ship does
+	if s.flight == 'FLYING' and s.altitude and s.altitude <= 0 and before and before.altitude and before.altitude <= 0 then
+		local text, why = warn('ground', string.format('the ship is on the ground or inside it: its height is 0 m, at %d m/s. It has to climb', round(s.speed_near)), 'the ship is in the ground')
+		if text then return text, why end
+	end
 	if not TRIPS[s.doing] or not s.body or s.flight ~= 'FLYING' then state.best = nil; return end
 
 	-- Turning on and on, while the speed stays the same
@@ -364,10 +369,11 @@ function M.update()
 	samples[#samples + 1], last = s, s
 	if #samples > KEEP then table.remove(samples, 1) end
 	if before and before.hull - s.hull >= 0.5 and s.real - state.kept > AGAIN then M.keep(string.format('hull %d%% to %d%%', round(before.hull), round(s.hull))) end
-	return check()
+	return check(before)
 end
 
 return M
 
 -- Change log (oldest first)
 -- 2026-12-30 - cs74: First version. What the ship does now, the last 60 seconds, and three warnings.
+-- 2026-12-31 - B-359: A fourth warning, when the ship is in the ground.

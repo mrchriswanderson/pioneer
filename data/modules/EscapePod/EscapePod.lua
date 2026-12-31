@@ -313,7 +313,7 @@ local function draw()
 	ui.window('escape-pod', flags, function()
 		heading(l.TITLE)
 		body()
-		if not S.skip and S.stage ~= 'aboard' and ui.button(l.SKIP, Vector2(0, 0), nil, l.SKIP_TIP) then S.skip = true end
+		if not S.skip and S.stage ~= 'aboard' and ui.button(l.SKIP, Vector2(0, 0), nil, l.SKIP_TIP) then M.skip() end
 	end)
 end
 
@@ -323,6 +323,19 @@ ui.registerModule('game', { id = 'escape-pod', showInHyperspace = true, draw = d
 
 -- Is the player in the pod now?
 function M.active() return S ~= nil and S.stage ~= 'safe' end
+
+-- What the player reads in the window, for the AI. Nil when nobody is in the pod
+function M.status()
+	if not M.active() then return nil end
+	return { stage = S.stage, text = table.concat(lines(), ' '), going_to_station = S.skip or nil }
+end
+
+-- What the button "Go to the station now" does. True if it still made a difference
+function M.skip()
+	if not M.active() or S.skip or S.stage == 'aboard' then return false end
+	S.skip = true
+	return true
+end
 
 -- The ship that comes, or nil. For the test
 function M.rescuer() return S and S.rescuer end
@@ -343,3 +356,6 @@ Serializer:Register('EscapePod', function()
 end, function(data) loaded = next(data) and data or nil end)
 
 return M
+
+-- Change log (oldest first)
+-- 2026-12-31 - B-377: 'status' and 'skip', so that the AI copilot can go on after a lost ship.

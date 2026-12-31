@@ -147,6 +147,14 @@
     "description": "Descriptive name for the MapWarpToSelectedSystem action.",
     "message": "Warp to Selected System"
   },
+  "BIND_NEXT_VIEW": {
+    "description": "Descriptive name for the action that opens the next view in the row of buttons at the top of the screen.",
+    "message": "Next View"
+  },
+  "BIND_PREVIOUS_VIEW": {
+    "description": "Descriptive name for the action that opens the previous view in the row of buttons at the top of the screen.",
+    "message": "Previous View"
+  },
   "BIND_PRIMARY_FIRE": {
     "description": "Descriptive name for the PrimaryFire action.",
     "message": "Primary Fire"

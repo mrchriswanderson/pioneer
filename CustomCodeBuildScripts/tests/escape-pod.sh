@@ -3,8 +3,8 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/tests/escape-pod.sh
-# Version: 1.0.0
-# Changed: 2026-12-29 08:30:00 AM PST
+# Version: 1.1.0
+# Changed: 2026-12-31 12:25:00 PM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   FORK: cs29 -- CustomCodeDoc/change-sets/cs29-escape-pod.md
@@ -14,6 +14,7 @@
 #     old       a saved game without anything of the pod gets one too
 #     empty     a system without a station: the rescue ship jumps to another one
 #     crash     the ship falls on Mars at great speed
+#     copilot   the game is paused in the pod, and the AI copilot goes on: only when it may fly, and then to the station at once
 #     practice  combat practice has no pod: the player's ship is destroyed as always
 #   "escape-pod.sh fight" plays only that part ("load" and "old" need the saves of "fight").
 #   Started by CustomCodeBuildScripts/test-mac.sh.
@@ -154,7 +155,7 @@ Event.Register('onGameStart', function()
 			addMissions()
 			say('before: crew %d, cargo %d, missions %d', P:CrewNumber(), P.usedCargo, count(Character.persistent.player.missions))
 			enemy = pirate(P)
-		elseif WHAT == 'old' or WHAT == 'practice' then enemy = pirate(P)
+		elseif WHAT == 'old' or WHAT == 'practice' or WHAT == 'copilot' then enemy = pirate(P)
 		elseif WHAT == 'crash' then P:SetVelocity(P:GetPositionRelTo(P.frameBody):normalized() * -300000)
 		elseif WHAT == 'empty' then
 			local star = Game.system:GetNearbySystems(20, function(s) return #s:GetStationPaths() == 0 end)[1]
@@ -172,7 +173,10 @@ end)
 Event.Register('onPlayerShipLost', function(P, by)
 	lost = Game.time
 	say('the ship is lost, by %s', by and by:GetLabel() or '?')
-	Timer:CallAt(Game.time + 3, function() Game.SetTimeAcceleration('10x', true) end)
+	Timer:CallAt(Game.time + 3, function()
+		Game.SetTimeAcceleration(WHAT == 'copilot' and 'paused' or '10x', true)
+		if WHAT == 'copilot' then say('paused in the pod') end
+	end)
 end)
 Event.Register('onShipDestroyed', function(ship) if ship:IsPlayer() then say('the player is dead'); say('done') end end)
 Event.Register('onPlayerDocked', function(P)
@@ -182,8 +186,23 @@ end)
 
 -- A loaded game waits for the player, paused
 ui.registerModule('game', { id = 'pod-test-go', draw = function()
-	if Game.paused then Game.SetTimeAcceleration(WHAT == 'load' and '10x' or '1x', true) end
+	if Game.paused and WHAT ~= 'copilot' then Game.SetTimeAcceleration(WHAT == 'load' and '10x' or '1x', true) end
 end })
+
+-- The player's button 'Let the AI fly', pressed by a note for the Log Book
+if WHAT == 'copilot' then
+	local write = LogBook.write
+	LogBook.write = function(text)
+		if text ~= 'allow' then return write(text) end
+		for _, cb in ipairs(Event.callbacks.onGameStart) do
+			for i = 1, 60 do
+				local n, v = debug.getupvalue(cb.func, i)
+				if n == 'S' and type(v) == 'table' and v.allowed ~= nil then v.allowed = true return { step = 'allow' } end
+			end
+		end
+		error('no button found')
+	end
+end
 
 -- The main menu, for the parts that do not start with a new game
 local started
@@ -206,6 +225,41 @@ fail() {
   exit 1
 }
 
+# Function ask - Send one request as the AI, and expect this in the answer. Arguments: the method, its arguments in JSON, the text
+ask() {
+  local info="$USER_FOLDER/ai-bridge/bridge.json" port token
+  port=$(sed -n 's/.*"port": *\([0-9]*\).*/\1/p' "$info"); token=$(sed -n 's/.*"token": *"\([^"]*\)".*/\1/p' "$info")
+  ANSWER=$(curl -s -m 60 -H 'Content-Type: application/json' -H "X-Pioneer-Token: $token" -H 'User-Agent:' \
+    -d "{\"client\":\"test\",\"method\":\"$1\",\"params\":$2${GAME_ID:+,\"game\":\"$GAME_ID\",\"seen\":$SEEN}}" "http://127.0.0.1:$port/rpc") || fail "$1: no answer"
+  GAME_ID=$(sed -n 's/.*"game":"\([^"]*\)".*/\1/p' <<< "$ANSWER")
+  grep -Eq "$3" <<< "$ANSWER" || fail "$1 $2: not '$3' in ${ANSWER:0:1500}"
+  echo "  $1 $2: $(grep -Eo "$3" <<< "$ANSWER" | head -n 1)"
+}
+
+# Function copilot_goes_on - The AI copilot in the pod, while the game is paused
+copilot_goes_on() {
+  local tries=0
+  GAME_ID='' SEEN=0
+  until grep -q 'PODTEST paused in the pod' "$LOG"; do
+    kill -0 "$game" 2>/dev/null || fail "copilot: the game stopped by itself"
+    tries=$((tries + 1)); [ "$tries" -lt 300 ] || fail "copilot: the ship was not lost in 60 seconds"
+    sleep 0.2
+  done
+  sleep 1
+  ask status '{}' '"escape_pod":\{[^}]*the player has the controls[^}]*\}'
+  ask status '{}' '"time_acceleration":"paused"'
+  ask distress '{"action":"to_station"}' "the player has the controls. Ask them to press 'Go to the station now'"
+  ask log '{"note":"allow"}' '"step":"allow"'
+  ask status '{}' "\"escape_pod\":\{[^}]*'to_station' ends the pause[^}]*\}"
+  ask distress '{"action":"call"}' 'you are in the escape pod'
+  ask distress '{"action":"to_station"}' '"pause_ended":true'
+  # the AI has all that came until now, so the wait ends with what comes next
+  SEEN=$(python3 -I -c 'import json, sys; a = json.load(sys.stdin); print(max([0] + [m["id"] for k in ("events", "player_messages") for m in a[k]]))' <<< "$ANSWER")
+  ask wait '{"max_s":30}' '"ended_because":"you are at a station with a new ship"'
+  if grep -q '"escape_pod"' <<< "$ANSWER"; then fail "copilot: still in the pod at the station"; fi
+  ask distress '{"action":"to_station"}' 'nobody is in the escape pod'
+}
+
 # Function play - Play one part until it is done, and quit
 # Arguments: the part, and the option that starts a game, if any
 play() {
@@ -215,6 +269,7 @@ play() {
   LOG="$HOME/$part.txt"
   DYLD_INSERT_LIBRARIES="$HOME/boxes.dylib" "$GAME" "$@" HiddenWindow=1 DisableSound=1 HeadtrackingPort=0 EnableJoystick=0 VSync=0 > "$LOG" 2>&1 &
   game=$!
+  if [ "$part" = copilot ]; then copilot_goes_on; fi
   until grep -q 'PODTEST done' "$LOG"; do
     kill -0 "$game" 2>/dev/null || fail "$part: the game stopped by itself"
     seconds=$((seconds + 1))
@@ -242,7 +297,7 @@ saved_at_station() {
 
 cd "$ROOT"
 PARTS=("$@")
-[ ${#PARTS[@]} -gt 0 ] || PARTS=(fight load old empty crash practice)
+[ ${#PARTS[@]} -gt 0 ] || PARTS=(fight load old empty crash copilot practice)
 for part in "${PARTS[@]}"; do
   echo "$part"
   case "$part" in
@@ -269,6 +324,9 @@ for part in "${PARTS[@]}"; do
       play crash -sa=0,0,0,0,16
       expect 'log book: Picked up by a rescue crew'
       saved_at_station crash ;;
+    copilot)
+      play copilot -sa=0,0,0,0,16
+      saved_at_station copilot ;;
     practice)
       play practice -game
       expect 'start practice, pod false, property 0'
@@ -283,4 +341,5 @@ echo "A lost ship ends in the escape pod and at a station, and a lost practice f
 # Change Log (oldest first; add new entries at the end)
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # 2026-12-29 - 1.0.0: First version, for cs29.
+# 2026-12-31 - 1.1.0: The part 'copilot': the AI copilot goes on after a lost ship (B-377).
 #-------------------------------------------------------------------------------------/
