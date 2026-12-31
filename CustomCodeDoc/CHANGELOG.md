@@ -23,7 +23,7 @@ metadata:
 ## 2026-12-31 -- The mining ship no longer flies into the ground
 
 **Work item:** B-359, [issue 354](https://github.com/mrchriswanderson/pioneer/issues/354)
-**Status:** `IN PROGRESS`, for r3.2
+**Status:** `LIVE-VERIFIED` in hidden games, for r3.2
 
 - [cs52](change-sets/cs52-real-rocks.md) sec. 5: the ship looks at the ground ahead while it goes after rocks, climbs when it is too low, and leaves rocks that lie too low. A new test, `mining-height`.
 - [cs74](change-sets/cs74-flight-recorder.md): the AI is warned when the ship is on the ground or inside it.
