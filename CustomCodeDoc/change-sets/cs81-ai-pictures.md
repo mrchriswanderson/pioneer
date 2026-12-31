@@ -13,7 +13,7 @@ metadata:
 | --- | --- |
 | **Change set** | cs81 |
 | **Work item** | B-246, the first part, [issue 162](https://github.com/mrchriswanderson/pioneer/issues/162) |
-| **Status** | `COMMITTED`. The test in a hidden game has not run yet (sec. 6) |
+| **Status** | `LIVE-VERIFIED` in a hidden game on 2026-12-31 (sec. 6) |
 | **Touches** | `src/Pi.cpp`, `src/GameConfig.cpp`, `src/graphics/Renderer.h`, `src/graphics/opengl/RendererGL.h`, `src/graphics/opengl/RendererGL.cpp`, `src/lua/LuaSystemView.cpp`, `data/pigui/modules/settings-window.lua`, `data/lang/ui-core/en.json` |
 | **Our own files** | New: `src/Pictures.h`, `src/Pictures.cpp`, `src/test/TestPictures.cpp`, `data/libs/AiLimits.lua`, `data/modules/AIBridge/Pictures.lua`, `data/pigui/modules/pictures.lua`, `CustomCodeBuildScripts/tests/ai-pictures.sh`. Changed: `src/aibridge/LuaAiBridge.cpp`, `AIBridge.lua`, `copilot/src/game.ts`, `copilot/src/server.ts` |
 | **Related** | [The design](../2026-12-30-ai-pictures-and-screen.md) |
@@ -65,7 +65,7 @@ Both are in the folder `screenshots` of the game's user folder. **On a MacBook, 
 | --- | --- |
 | `src/test/TestPictures.cpp`: the right way up, and smaller | Passed, 2026-12-31, with all other unit tests |
 | `copilot/test/game.test.ts`: reads a picture, and no other file | Passed, 2026-12-31 |
-| `ai-pictures`, a hidden game | Written, not run yet |
+| `ai-pictures`, a hidden game | **Passed** on 2026-12-31, in 38 seconds. The three pictures were looked at: sharp, the right way up, and the small text is readable. They took 0.5 MB, 0.9 MB and 1.1 MB |
 | A real AI app that reads the small text on the screen | Not tried |
 
 ## 7. Not in this part

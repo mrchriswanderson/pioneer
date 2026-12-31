@@ -3,8 +3,8 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/verify-fork.sh
-# Version: 1.41.0
-# Changed: 2026-12-31 09:10:00 AM PST
+# Version: 1.42.0
+# Changed: 2026-12-31 09:45:00 AM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   Is this fork still in order? Run it before every hand-off and during every upstream merge.
@@ -229,13 +229,14 @@ check_guards() {
   g "cs53 the autopilot knows that a moon falls too" 1 'BrakingAccel(m_brakeShare \* maxdecel, reldir, shipfall, targfall)' src/ShipAICmd.cpp
   g "cs53 the autopilot brakes while it turns" 3 'EndAISequentialThrusters(); // FORK: cs53' src/ShipAICmd.cpp
   g "cs53 an orbit has a goal" 1 'return m_obstructor; } // FORK: cs53' src/ShipAICmd.h
-  g "cs53 the autopilot aims gently" 3 'AIFaceDirection(.*, 0.0, aimTime);' src/ShipAICmd.cpp
+  g "cs53 the autopilot aims gently" 2 'AIFaceDirection(.*, 0.0, aimTime);' src/ShipAICmd.cpp
   g "cs53 the ship flies around the moon it leaves" 1 'if (AutopilotArrival::ThrustsInto(pos' src/ShipAICmd.cpp
   g "cs53 the ship flies around a planet after a station" 1 'm_chasesAround = AutopilotArrival::ThrustsInto(pos' src/ShipAICmd.cpp
-  g "cs53 a ship flies straight out of a station" 1 '>JustLeftBay()) {' src/ShipAICmd.cpp
+  g "cs53 a ship flies straight out of a station" 1 'LeavesStationFirst() && FlyOutOfStation(this)' src/Ship-AI.cpp
+  g "cs53 an orbit looks out for the station beside the ship" 1 'if (besideStation ||' src/ShipAICmd.cpp
   g "cs53 a ship knows that it just left its bay" 1 'm_leftBayAt = Pi::game->GetTime(); // FORK: cs53' src/Ship.cpp
   g "cs53 time does not jump up and down" 1 'GetTime() < m_notFasterBefore' src/Game.cpp
-  g "cs53 markers in ShipAICmd.cpp" 19 'FORK: cs53' src/ShipAICmd.cpp
+  g "cs53 markers in ShipAICmd.cpp" 20 'FORK: cs53' src/ShipAICmd.cpp
   g "cs53 the autopilot slows time down" 1 'SlowDownForAutopilot(newTimeAccel);' src/Game.cpp
   g "cs53 scripts can ask why, and overrule it" 2 '}, // FORK: cs53' src/lua/LuaGame.cpp
   g "cs47 the police forget a target that is gone" 2 "dropGoneTarget() -- FORK: cs47" data/modules/PolicePatrol/PolicePatrol.lua
@@ -260,6 +261,11 @@ check_guards() {
   g "cs81 scripts can ask if the map shows ships" 1 '"ShowsShips"' src/lua/LuaSystemView.cpp
   g "cs81 the check boxes for the AI are in the settings" 1 'ipairs(AiLimits.boxes)' data/pigui/modules/settings-window.lua
   g "cs81 the game itself refuses a picture" 1 "AiLimits.check('pictures')" data/modules/AIBridge/Pictures.lua
+  g "cs80 the arrow keys turn the outside view" 2 'Axis({}, { SDLK_\(DOWN\|LEFT\) }' src/ship/ShipViewController.cpp
+  g "cs80 the arrow keys turn both maps" 2 'AXIS_BINDING("BindMapView.*Second"' src/SectorMap.cpp
+  g "cs80 the system map signs up for its keys" 2 'm_map->SetKeysActive(' src/SystemView.cpp
+  g "cs80 the system map listens to them" 2 'yawSecond, -1.f, 1.f)\|pitchSecond, -1.f, 1.f)' src/SystemView.cpp
+  g "cs80 Shift or Ctrl zooms" 3 'IsZoomModifierHeld()' src/ship/ShipViewController.cpp src/SectorMap.cpp src/SystemView.cpp
   g "cs74 scripts can read how the ship turns and pushes" 1 '"GetMotion", l_ship_get_motion' src/lua/LuaShip.cpp
   g "cs74 the autopilot still flies to 15 km first, as ShipData.lua says" 1 'VICINITY_MIN = 15000.0;' src/ShipAICmd.cpp
   g "cs56 the speed stands beside the date" 1 'ui.textShadowed(speed)' data/pigui/modules/time-window.lua
@@ -361,5 +367,6 @@ echo "Total: $FAILS FAIL, $WARNS WARN"
 # 2026-12-30 - 1.37.0: Guards for cs74.
 # 2026-12-30 - 1.38.0: Guards for cs62.
 # 2026-12-30 - 1.37.0: Guards for cs53.
-# 2026-12-31 - 1.41.0: Guards for cs81.
+# 2026-12-31 - 1.41.0: Guards for cs80.
+# 2026-12-31 - 1.42.0: Guards for cs81.
 #-------------------------------------------------------------------------------------/
