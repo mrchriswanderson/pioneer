@@ -28,6 +28,46 @@ metadata:
 - [cs74](change-sets/cs74-flight-recorder.md): the AI can ask at any time how the ship turns, where the nose points and what the engines do, and look back up to 60 seconds. Three warnings wake a waiting AI.
 - The radar list gives places and speeds as x, y, z too.
 
+## 2026-12-30 -- From the system overview to the system map
+
+**Work item:** B-285, [issue 220](https://github.com/mrchriswanderson/pioneer/issues/220)
+**Status:** `AWAITING REVIEW`, for r3.2
+
+- [cs62](change-sets/cs62-show-in-system-map.md): the right-click menu of the system overview has "Show in System Map". It opens that map with the body selected, in the middle, and near enough to see it.
+
+## 2026-12-30 -- The autopilot no longer crashes into a moon
+
+**Work item:** B-232
+**Status:** `LIVE-VERIFIED` in hidden games, for r3.2
+
+- **The bug:** on the way outward from Jupiter to a moon, the autopilot counted on Jupiter's gravity for braking, and arrived several km/s too fast. Chris's ship was lost that way. r3.1 has the same code.
+- **Time slows down by itself** while the autopilot flies, before the ship reaches something, and the chosen speed comes back afterwards (Chris). The AI and the player hear why, and the AI may
+  overrule it for one body. See [cs53](change-sets/cs53-autopilot-arrival.md).
+- **Each bug now gets an issue on GitHub** (Chris): [README](README.md) sec. 3.
+- **At 1x the autopilot no longer coasts while it turns** (B-298), so a heavy ship brakes in time beside its station. The crash of 2026-12-30 beside the port of Thebe is not repeated, so its cause is not proven.
+- **On the way into an orbit** time no longer goes back to 1,000x too early (B-296). The way down to a mining site keeps more braking in reserve.
+
+## 2026-12-30 -- The ore that you leave waits for you, and mining takes turns
+
+**Work item:** B-280, B-283, B-284
+**Status:** `LIVE-VERIFIED` in hidden games, also through the AI's connection, for r3.2
+
+- [cs61](change-sets/cs61-loose-ore.md): ore that a miner leaves waits at the asteroid. On the next visit the mining program collects it first. When you keep only the best goods, the visits take turns: a hold of ore, then a hold of the best goods. The counts of the mining are right, and the AI can write the names of goods in both ways.
+
+## 2026-12-30 -- Names only for the rocks that matter
+
+**Work item:** B-281
+**Status:** `LIVE-VERIFIED` in a hidden game, for r3.2 (Proposed)
+
+- [cs59](change-sets/cs59-rock-names.md): the target, the 5 nearest rocks and the 5 nearest valuable ones show their names on the flight screen. The others are dots, with the name under the mouse.
+
+## 2026-12-30 -- Drones as small ships without a crew, a draft
+
+**Work item:** B-157, B-219
+**Status:** `COMMITTED`, documents only
+
+- [The ship computer design](2026-12-29-ship-computer-and-sensors.md) sec. 12: what a drone shares with missiles and with ships, what is missing, the bay, and three kinds. All of it is a proposal.
+
 ## 2026-12-30 -- Unique ids, and programs outside the game, two drafts
 
 **Work item:** B-330, [issue 293](https://github.com/mrchriswanderson/pioneer/issues/293), and B-331, [issue 292](https://github.com/mrchriswanderson/pioneer/issues/292)

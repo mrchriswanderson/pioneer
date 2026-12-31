@@ -190,6 +190,15 @@ static int l_systemview_view_selected_object(lua_State *l)
 	return 0;
 }
 
+// FORK: cs62 -- CustomCodeDoc/change-sets/cs62-show-in-system-map.md
+// Zoom so that a thing at this distance (in m) from the viewed object is on the screen
+static int l_systemview_zoom_to_distance(lua_State *l)
+{
+	SystemView *sv = LuaObject<SystemView>::CheckFromLua(1);
+	sv->GetMap()->ZoomToDistance(luaL_checknumber(l, 2));
+	return 0;
+}
+
 // FORK: cs38 -- CustomCodeDoc/change-sets/cs38-find-my-ship.md
 static int l_systemview_find_player_ship(lua_State *l)
 {
@@ -401,6 +410,7 @@ void LuaObject<SystemView>::RegisterClass()
 		{ "ViewSelectedObject", l_systemview_view_selected_object },
 		{ "ResetViewpoint", l_systemview_reset_viewpoint },
 		{ "FindPlayerShip", l_systemview_find_player_ship }, // FORK: cs38
+		{ "ZoomToDistance", l_systemview_zoom_to_distance }, // FORK: cs62
 		{ "SetVisibility", l_systemview_set_visibility },
 		{ "SetColor", l_systemview_set_color },
 		{ "SetRotateMode", l_systemview_set_rotate_mode },

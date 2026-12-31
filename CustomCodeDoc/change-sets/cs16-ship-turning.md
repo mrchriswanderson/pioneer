@@ -12,7 +12,7 @@ metadata:
 | | |
 | --- | --- |
 | **Change set** | cs16 |
-| **Work item** | B-093 |
+| **Work item** | B-093, [issue 297](https://github.com/mrchriswanderson/pioneer/issues/297) |
 | **Status** | `COMMITTED` |
 | **Touches** | `src/DynamicBody.h`, `src/DynamicBody.cpp`, `src/Ship.cpp`, `src/Space.cpp`, `src/ShipAICmd.h`, `src/ShipAICmd.cpp`, `src/ship/Propulsion.h`, `src/ship/Propulsion.cpp`, `src/ship/PlayerShipController.cpp`, `src/lua/LuaShip.cpp`; new: `src/ship/ShipTurning.h`, `src/ship/ShipTurning.cpp`, `src/test/TestShipTurning.cpp`; ours: `data/modules/AIBridge/Scan.lua` |
 | **Related** | [cs08](cs08-scan-and-pilots.md), the chance of winning |
