@@ -926,8 +926,9 @@ bool FlyOutOfStation(Ship *ship)
 	Propulsion *prop = ship->GetComponent<Propulsion>();
 	prop->EndAISequentialThrusters();
 	ship->SetWheelState(false);
-	const vector3d vel = ship->GetVelocity();
-	const vector3d ahead = vel.Length() > 5.0 ? vel.Normalized() : -ship->GetOrient().VectorZ();
+	// the way that the bay points, which turns with the station. Not where the ship drifts: a bay far from the middle moves sideways at 5 m/s and more
+	const vector3d &way = ship->GetWayOut();
+	const vector3d ahead = way.LengthSqr() > 0.5 ? body->GetOrient() * way : -ship->GetOrient().VectorZ();
 	// only the main engine: the side nozzles would push the ship off its way
 	const double ang = prop->AIFaceDirection(ahead, 0.0, AutopilotArrival::AIM_SECONDS);
 	prop->SetLinThrusterState(vector3d(0.0, 0.0, ang < 0.05 ? -1.0 : 0.0));

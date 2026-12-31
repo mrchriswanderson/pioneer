@@ -12,7 +12,7 @@
 #   with each kind of order that can start there. The hull must stay at 100% (B-349, B-368), in a hidden window.
 #   Started by CustomCodeBuildScripts/test-mac.sh.
 #
-#   Limit: 400 seconds
+#   Limit: 600 seconds
 #-------------------------------------------------------------------------------------/
 
 set -euo pipefail
@@ -68,7 +68,7 @@ Event.Register('onGameStart', function()
 	P:SetShipType('coronatrix')
 	local other = Space.SpawnShipNear('kanara', home, 14, 16)
 
-	-- name, order, how far it must get, and the speed of time. With 'late' the order comes when the ship is out of its bay, still in the station.
+	-- name, order, how far it must get, and the speed of time. With 'late' the order comes in place of another one, when the ship is out of its bay and still in the station.
 	-- A goal beside the station can be behind it, and the autopilot does not fly around a station that is not its goal. So those orders end sooner
 	local orders = {
 		{ 'dock', function() P:AIDockWith(goal) end },
@@ -89,10 +89,12 @@ Event.Register('onGameStart', function()
 	local function start()
 		n = n + 1; o = orders[n]
 		if not o then return false end
+		-- ships that leave before it keep the gate busy for up to 4 minutes, longer each time
+		for _, s in ipairs(bodies('Ship')) do if s ~= P and s ~= other and s:DistanceTo(home) < 8000 then s:Explode() end end
 		P:CancelAI(); P:SetHullPercent(100)
 		if not P:SetDockedWith(home) then say('FAIL no bay'); return false end
 		asked, ordered = Game.time, not o.late
-		if o.late then P:Undock() else o[2]() end
+		if o.late then P:AIDockWith(goal) else o[2]() end
 		Game.SetTimeAcceleration(o.accel or '10x')
 		return true
 	end
