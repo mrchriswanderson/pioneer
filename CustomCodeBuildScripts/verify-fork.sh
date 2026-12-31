@@ -3,8 +3,8 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/verify-fork.sh
-# Version: 1.40.0
-# Changed: 2026-12-30 10:50:00 AM PST
+# Version: 1.41.0
+# Changed: 2026-12-31 09:10:00 AM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   Is this fork still in order? Run it before every hand-off and during every upstream merge.
@@ -253,6 +253,13 @@ check_guards() {
   g "cs57 the copilot says that it flies" 5 '-- cs57' data/modules/AIBridge/AIBridge.lua
   g "cs58 a beam in a saved game is loaded as a beam" 1 '!jsonObj\["projectile"\].count("life_span")' src/Body.cpp
   g "cs58 a beam saves how it moves" 2 '"base_vel"' src/Beam.cpp
+  g "cs81 a picture is taken before the frame goes to the window" 1 'Pictures::Frame(Pi::renderer)' src/Pi.cpp
+  g "cs81 F12 takes a picture" 1 'key->sym == SDLK_F12 && !CTRL' src/Pi.cpp
+  g "cs81 the renderer gives the frame" 1 'RendererOGL::ReadFrame' src/graphics/opengl/RendererGL.cpp
+  g "cs81 the AI may take pictures from the start" 1 'map."AiMayTakePictures". = "1"' src/GameConfig.cpp
+  g "cs81 scripts can ask if the map shows ships" 1 '"ShowsShips"' src/lua/LuaSystemView.cpp
+  g "cs81 the check boxes for the AI are in the settings" 1 'ipairs(AiLimits.boxes)' data/pigui/modules/settings-window.lua
+  g "cs81 the game itself refuses a picture" 1 "AiLimits.check('pictures')" data/modules/AIBridge/Pictures.lua
   g "cs74 scripts can read how the ship turns and pushes" 1 '"GetMotion", l_ship_get_motion' src/lua/LuaShip.cpp
   g "cs74 the autopilot still flies to 15 km first, as ShipData.lua says" 1 'VICINITY_MIN = 15000.0;' src/ShipAICmd.cpp
   g "cs56 the speed stands beside the date" 1 'ui.textShadowed(speed)' data/pigui/modules/time-window.lua
@@ -354,4 +361,5 @@ echo "Total: $FAILS FAIL, $WARNS WARN"
 # 2026-12-30 - 1.37.0: Guards for cs74.
 # 2026-12-30 - 1.38.0: Guards for cs62.
 # 2026-12-30 - 1.37.0: Guards for cs53.
+# 2026-12-31 - 1.41.0: Guards for cs81.
 #-------------------------------------------------------------------------------------/

@@ -67,8 +67,10 @@ A system command changes the game and not the world: nobody on board can save or
 | --- | --- | --- | --- |
 | **The AI may save and load** | It saves at once and goes on. Before it loads, the game asks you each time | Asked to save, it tells the captain where the button is | **Off (Chris)** |
 | **The AI may pause the game** | It pauses at once | `paused` is refused. The AI can still go down to 1x | **On (Chris)** |
+| **The AI may take pictures** (Chris, 2026-12-31) | `pioneer_screenshot` gives it a picture of the game window. **Built,** [cs81](change-sets/cs81-ai-pictures.md) | Refused, and the AI hears why. Your own key F12 always works | **On** (Proposed) |
 | **The AI may go to sleep by itself** | Its `sleep: true` saves and pauses, also when the other two boxes are off | It works only after you have pressed **Sleep** (sec. 2.4) | **Off (Chris)** |
 
+- **The fourth box came first.** Pictures are built before the other three. The section reads a list, `data/libs/AiLimits.lua`, and the other three join it there.
 - **Each box works alone.** Saving does not pause, and pausing does not save. Sleep does both, so its help text says so: "Includes saving and pausing the game. Your own Sleep button always works."
 - **Where:** Options, Game options, section "AI Copilot control", and the same three boxes on the rules page of a new game (B-310, [draft](2026-12-30-game-rules.md)).
 - **Kept in** `config.ini`, not in the saved game. Only the player can change them. Full autonomy does not change them: that is about ship and money.
@@ -189,6 +191,7 @@ Counted at `322ad7bcd`, by searching for the words:
 
 | When | What |
 | --- | --- |
+| 2026-12-31 | A fourth check box, "The AI may take pictures" (Chris). It is built first (cs81). |
 | 2026-12-31 | A third check box, for sleep, and the section "AI Copilot control" in the settings. Saving and loading, and sleep, start off (Chris). It replaces the rule that the AI alone needs both boxes for sleep. |
 | 2026-12-31 | Sleep is the captain's action, and the boxes are about what the AI does through its tools (Chris). `sleep: true` from the AI alone needs both boxes (Proposed). It replaces a question with Yes and No. |
 | 2026-12-31 | Chris: both boxes in r4, pausing starts on, and later it is only for tests. A box that is off really blocks: new sec. 2.4 with the ways around it, and going to rest (Proposed). |
