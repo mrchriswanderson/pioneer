@@ -42,6 +42,7 @@ name it: `CustomCodeBuildScripts/test-mac.sh --no-build renderer`.
 | `find-my-ship` | The system map centers on the ship: docked, in orbit, in the flat atlas, when it showed another star, and with the button on the bar at the top of the screen | 90 s |
 | `ship-parts` | The AI copilot's orders to sell, buy and swap parts of the ship: the prices, the questions, what is refused, and that the old part comes back when the new one does not go in. The same for a trade of the whole ship. It starts no game: the station and the money are stand-ins | 60 s |
 | `ai-radar` | The AI finds ships 50, 5,000 and 900,000 km away, as many as the radar draws, and only near ones without a radar. A far ship cannot be scanned | 120 s |
+| `flight-recorder` | The AI asks how the ship moves: docked, on a trip, and while the ship turns on and on. The warning wakes a call that waits, another call is answered meanwhile, and after damage the last minute is in the log | 150 s |
 | `gone-ships` | Ships that disappear are taken off the lists of our scripts: no warning at saving, and the game loads. A saved game that was damaged before cs47 loads too | 180 s |
 | `autopilot-arrival` | The autopilot flies from Amalthea to Thebe at 100x and brakes in time. Time slows down and comes back, and the AI hears it and overrules it | 800 s |
 | `gone-cloud` | A hyperspace cloud that is selected on the system map becomes empty, or goes away: the game goes on, and nothing stays selected. The cloud of a ship that left shows its details for two days | 120 s |
@@ -90,6 +91,7 @@ Tried on 2026-12-25 with stand-ins:
 | 2026-12-30 | `mined-rocks`, `real-rocks`, `ai-rocks`, `rubbish`. |
 | 2026-12-30 | `mined-rocks`. |
 | 2026-12-30 | `beam-saves`. |
+| 2026-12-30 | `flight-recorder`. |
 | 2026-12-30 | `time-speed`. |
 | 2026-12-30 | `gone-cloud`. |
 | 2026-12-29 | `gone-ships`. |

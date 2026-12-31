@@ -247,6 +247,8 @@ check_guards() {
   g "cs57 the copilot says that it flies" 5 '-- cs57' data/modules/AIBridge/AIBridge.lua
   g "cs58 a beam in a saved game is loaded as a beam" 1 '!jsonObj\["projectile"\].count("life_span")' src/Body.cpp
   g "cs58 a beam saves how it moves" 2 '"base_vel"' src/Beam.cpp
+  g "cs74 scripts can read how the ship turns and pushes" 1 '"GetMotion", l_ship_get_motion' src/lua/LuaShip.cpp
+  g "cs74 the autopilot still flies to 15 km first, as ShipData.lua says" 1 'VICINITY_MIN = 15000.0;' src/ShipAICmd.cpp
   g "cs56 the speed stands beside the date" 1 'ui.textShadowed(speed)' data/pigui/modules/time-window.lua
   g "cs56 the button of the current speed" 1 'runningButton(name, who.color), button_size' data/pigui/modules/time-window.lua
   g "cs56 the distances that time-info.lua repeats" 5 'dist < 1000.0\|dist < std::min(rad + 0.0001 \* AU, rad \* 1.1)\|dist < std::min(rad + 0.001 \* AU, rad \* 2.5)\|dist < std::min(rad + 0.01 \* AU, rad \* 5.0)\|dist < std::min(rad + 0.1 \* AU, rad \* 500.0)' src/Game.cpp
@@ -343,6 +345,7 @@ echo "Total: $FAILS FAIL, $WARNS WARN"
 # 2026-12-30 - 1.39.0: Guard for cs63.
 # 2026-12-30 - 1.40.0: Guards for cs72.
 # 2026-12-30 - 1.36.0: Guards for cs58.
+# 2026-12-30 - 1.37.0: Guards for cs74.
 # 2026-12-30 - 1.38.0: Guards for cs62.
 # 2026-12-30 - 1.37.0: Guards for cs53.
 #-------------------------------------------------------------------------------------/
