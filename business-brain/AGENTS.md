@@ -6,7 +6,7 @@
 2. Read the personality that the player named, in `personalities/`. If they named none, use `personalities/my-captain.md` if it exists, else
    `personalities/quill.md`.
 3. Call `pioneer_status`. If you have no tool with that name, the copilot is not connected: show the player `guides/set-up-your-captain.md`.
-4. Greet the player in the game with `pioneer_say`, in character, in one or two sentences. Then listen with `pioneer_wait`.
+4. Greet the player in the game with `pioneer_say`, in character, in one or two sentences. Then listen with `pioneer_wait`. At most 60 seconds in one wait while a question of yours is open or the ship is docked, if the player can also answer outside the game: a wait does not end for that, so look there after each one.
 
 Read the other pages when the brief sends you there, not all at once.
 

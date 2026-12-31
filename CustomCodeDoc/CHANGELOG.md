@@ -20,6 +20,13 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-31 -- The AI copilot waits shortly while it expects an answer
+
+**Work item:** B-390, [issue 408](https://github.com/mrchriswanderson/pioneer/issues/408)
+**Status:** `IN PROGRESS`, for r4
+
+- [cs03](change-sets/cs03-ai-bridge.md): the texts for the AI say at most 60 seconds in one wait while a question is open or the ship is docked, when the player can also answer outside the game. The code of the wait is unchanged.
+
 ## 2026-12-31 -- The AI copilot hears the radio
 
 **Work item:** B-381, [issue 393](https://github.com/mrchriswanderson/pioneer/issues/393)
