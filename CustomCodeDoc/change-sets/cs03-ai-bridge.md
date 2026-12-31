@@ -155,6 +155,8 @@ A station told the ship its docking bay, the captain read it at the left of the 
 - **A list to check** (Chris: "for it to get a list of message to check"): `pioneer_log` with `radio`, newest first, 10 at a time, with `skip` for older ones. `radio_all` also has the lines about the target.
 - **Date, time and place** (Chris: "we need location and date and time"). The place is where our ship was: the star system and the station or body. It is one more field, `place`, in the game's own line, so it is saved
   with the game. Lines from older saves have none, and are shown without. Where the sender was is not known: the game keeps only a name.
+- **A refused docking ends the wait too** (Chris: "We need to make sure the AI Copilot also gets notified so it can change orders"). It did before, with the reason. Now the reason also says what the ship does since then,
+  such as "The ship holds its place now, 15 km from Kaliurip", and that nobody asks again. The same for too much gravity or pressure, and for an orbit that is not possible. A docking clearance that runs out ends the wait as well.
 - What the AI does with them is in its handbook, `work/flying.md` sec. 7.
 - **Left out:** lines about the target, which the status has, and the same words again within 10 seconds.
 - `data/modules/AIBridge/Radio.lua` listens at `Game.AddCommsLogLine`, where all these lines pass.

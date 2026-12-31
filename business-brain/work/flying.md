@@ -85,7 +85,8 @@ They come by themselves as `radio_messages`. `pioneer_log` with `radio` lists th
 | Message | What to do |
 | --- | --- |
 | **Clearance granted, bay 7** | Nothing: the autopilot asks for the bay and flies to it. Tell the captain the bay if they ask |
-| **Clearance denied, or expired** | Look at the program with `pioneer_status`. If it ended, give the order to dock again |
+| **Clearance denied** | Your program ends with "the station refused permission to dock" and says what the ship does now. Nobody asks again by itself: give the order to dock again after a minute or two, or tell the captain |
+| **Clearance expired** | While you dock, the autopilot asks for a new one by itself. Otherwise nothing is lost: it asks when you give the order to dock |
 | **Entering or leaving controlled space** | You are near a station. Its police see a crime here: no shots, and no illegal cargo thrown out |
 | **Ship detected nearby** | Look once with `pioneer_radar`. Time runs at 10x at most while it is near. It is no attack yet |
 | **Police: respect the law** | A warning only. Look whether there is illegal cargo or an unpaid fine on board (`work/law-and-danger.md`) |

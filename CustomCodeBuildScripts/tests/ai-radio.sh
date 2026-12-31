@@ -11,9 +11,10 @@
 #   The AI copilot gets the radio messages that the player sees (B-381). Starts the game in a hidden window, and asks its local
 #   web server as an AI would: each message comes once, with time and sender, an important one ends the wait, lines about the
 #   target are left out, and the status shows the older ones. Then the list, and the same list after the game was saved and loaded.
+#   At the end a station without a free bay refuses the ship: the wait ends at once, with the reason and what the ship does now.
 #   Started by CustomCodeBuildScripts/test-mac.sh.
 #
-#   Limit: 90 seconds
+#   Limit: 240 seconds
 #-------------------------------------------------------------------------------------/
 
 set -euo pipefail
@@ -24,9 +25,24 @@ mkdir -p "$USER_FOLDER/data/modules"
 
 # The AI has no command that makes others talk, so notes for the Log Book do it
 cat > "$USER_FOLDER/data/modules/RadioTest.lua" <<'LUA'
-local Comms, Event, Game = require 'Comms', require 'Event', require 'Game'
+local Comms, Event, Game, Space = require 'Comms', require 'Event', require 'Game', require 'Space'
 local LogBook, ui = require 'modules.LogBook.LogBook', require 'pigui'
-local later
+local later, full
+
+-- The player's button 'Let the AI fly'
+local function letTheAIFly()
+	for _, cb in ipairs(Event.callbacks.onGameStart) do
+		if debug.getinfo(cb.func).source:find('AIBridge', 1, true) then
+			for i = 1, 60 do
+				local n, v = debug.getupvalue(cb.func, i)
+				if not n then break end
+				if n == 'S' then v.allowed = true; return end
+			end
+		end
+	end
+	print('RADIOTEST FAIL the AI may not fly')
+end
+
 local steps = {
 	talk = function()
 		Comms.Message('Proceed to bay 7', 'Port "A"')
@@ -37,14 +53,20 @@ local steps = {
 	later = function() later = 60 end,
 	-- a line as an older version of the game has saved it
 	save = function() Game.GetCommsLines()[1].place = nil; Game.SaveGame('radio') end,
+	-- the ship leaves, and other ships take every bay
+	leave = function() full = Game.player:GetDockedWith(); letTheAIFly(); print('RADIOTEST leaves ' .. tostring(full and Game.player:Undock())) end,
+	look = function() end,
 }
 local write = LogBook.write
 LogBook.write = function(text)
 	if not steps[text] then return write(text) end
 	steps[text]()
-	return { step = text }
+	return { step = text, flight = Game.player:GetFlightState(), station = full and 'body:' .. full.path.bodyIndex or nil }
 end
 ui.registerModule('game', { id = 'radio-test', draw = function()
+	if full and Game.player and Game.player:GetFlightState() == 'FLYING' then
+		for _ = 1, 50 do if not Space.SpawnShipDocked('coronatrix', full) then break end end
+	end
 	if not later then return end
 	later = later - 1
 	if later == 0 then later = nil Comms.ImportantMessage('Your clearance has expired', 'Port "A"') end
@@ -140,8 +162,29 @@ grep -Eq '"radio_heard":\[.*Your clearance has expired"\]' <<< "$ANSWER" || fail
 list '{"show":"radio_all"}'
 [ "$(sed '$d' <<< "$LIST" | sed '$d')" = "$(sed '$d' <<< "$BEFORE" | sed '$d')" ] || fail "the messages are not the same after a load"
 [ "$(sed '$d' <<< "$LIST" | grep -vc '\[')" -eq 1 ] || fail "a line without a place is not shown as it is"
+
+ask log '{"note":"leave"}'
+STATION=$(sed -n 's/.*"station":"\([^"]*\)".*/\1/p' <<< "$ANSWER")
+[ -n "$STATION" ] || fail "the ship was not docked, so this test cannot run"
+tries=0
+until grep -q '"flight":"FLYING"' <<< "$ANSWER"; do
+  tries=$((tries + 1)); [ "$tries" -lt 60 ] || fail "the ship did not leave its bay"
+  sleep 1; ask log '{"note":"look"}'
+done
+sleep 1
+ask fly "{\"action\":\"dock\",\"target\":\"$STATION\"}"
+grep -q '"started"' <<< "$ANSWER" || fail "the order to dock was not taken: $ANSWER"
+tries=0
+until grep -q 'refused permission to dock' <<< "$ANSWER"; do
+  tries=$((tries + 1)); [ "$tries" -lt 6 ] || fail "the AI does not hear that the station refused: $ANSWER"
+  ask wait '{"max_s":30}'
+done
+echo "$ANSWER"
+grep -q '"ended_because":"your program ended"' <<< "$ANSWER" || fail "the refusal does not end the wait"
+grep -Eq 'refused permission to dock[.] The ship (holds its place now|coasts now, at [0-9.]+ m/s), [0-9.]+ km from ' <<< "$ANSWER" || fail "the AI does not hear what the ship does now"
+if grep -q 'RADIOTEST FAIL' "$LOG"; then fail "the test could not let the AI fly"; fi
 close_game
-echo "The AI gets each radio message once, an important one at once, and a list with date, time and place, also after a load."
+echo "The AI gets each radio message once, an important one at once, and a list with date, time and place, also after a load. A refused docking ends its wait at once."
 
 #=====================================================================================\
 # Change Log (oldest first; add new entries at the end)
