@@ -418,7 +418,7 @@ void Game::SlowDownForAutopilot(TimeAccel &accel)
 		}
 		if (reach < seconds) {
 			seconds = reach;
-			why = { b->GetLabel(), std::max(toBody.Length() - radius, 0.0), reach, AutopilotArrival::OnCourseToHit(toBody, vel, radius), last };
+			why = { b->GetLabel(), std::max(toBody.Length() - radius, 0.0), reach, AutopilotArrival::OnCourseToHit(toBody, vel, radius), last, b == goal };
 		}
 	}
 	if (!ignoredIsNear) m_ignoredBody.clear(); // it is behind the ship. The next one slows time down again
@@ -508,7 +508,7 @@ bool Game::UpdateTimeAccel()
 					}
 					// FORK: cs53 -- this one slows time down more than what is on the way, so it is the one to name. No seconds: only its distance counts
 					if (newTimeAccel < soFar && newTimeAccel < before && m_player->AIIsActive())
-						m_slowedFor = { b->GetLabel(), std::max(dist - b->GetPhysRadius(), 0.0), 0.0, false, false };
+						m_slowedFor = { b->GetLabel(), std::max(dist - b->GetPhysRadius(), 0.0), 0.0, false, false, m_player->GetAICommand()->GetGoal() == b };
 				}
 			}
 

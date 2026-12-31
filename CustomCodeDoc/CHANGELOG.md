@@ -44,6 +44,9 @@ metadata:
 - **Time slows down by itself** while the autopilot flies, before the ship reaches something, and the chosen speed comes back afterwards (Chris). The AI and the player hear why, and the AI may
   overrule it for one body. See [cs53](change-sets/cs53-autopilot-arrival.md).
 - **Each bug now gets an issue on GitHub** (Chris): [README](README.md) sec. 3.
+- **Time no longer jumps up and down beside a moon** (B-341), and the ship first flies around the moon that it leaves. Before, it sank towards Amalthea at full thrust.
+- **Turning at 1x burns far less fuel** (B-251), also beside a turning orbital station.
+- **The messages about time** name the right body, do not repeat all the time (B-340, B-341), and say that time stays slow when the body is the goal.
 - **At 1x the autopilot no longer coasts while it turns** (B-298), so a heavy ship brakes in time beside its station. The crash of 2026-12-30 beside the port of Thebe is not repeated, so its cause is not proven.
 - **On the way into an orbit** time no longer goes back to 1,000x too early (B-296). The way down to a mining site keeps more braking in reserve.
 
