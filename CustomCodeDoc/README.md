@@ -41,7 +41,7 @@ the `CustomCode*` folders, `wiki/` and `business-brain/`. **What this is not:** 
 | Read the draft of the technology tree: what exists, what can come, how it spreads, ten mixed ideas, and a proposal for research. Partly decided | [2026-12-29-technology-tree.md](2026-12-29-technology-tree.md) |
 | Read the draft for four tracks (science, military, trade, faith) that build up the universe, and for NPC captains with careers. Not decided | [2026-12-29-tracks-and-captains.md](2026-12-29-tracks-and-captains.md) |
 | Read the draft for industry: refining, fuel from planets, making parts, and plants that you build or buy, up to a station of your own. Partly decided | [2026-12-29-industry.md](2026-12-29-industry.md) |
-| Read the draft of the relics' back story: two stories, how they play and end, and four ways to send a message between stars, and the way into a new galaxy. Partly decided | [2026-12-29-relic-stories.md](2026-12-29-relic-stories.md) |
+| Read the draft of four ways to send a message between stars, and what a second galaxy needs in the code. Partly decided | [2026-12-29-messages-between-stars.md](2026-12-29-messages-between-stars.md) |
 | Read the draft of a map that you discover: what is hidden, how planets are found, maps to trade, who names things and who found them, the living map, explorers and their logs, trails read with the Hypercloud Analyzer, finds that help you travel. Partly decided | [2026-12-29-map-discovery.md](2026-12-29-map-discovery.md) |
 | Read the draft for r7: factions with friends and enemies, wars at the borders, peace that pays, and people who belong somewhere. Not decided | [2026-12-29-factions-and-wars.md](2026-12-29-factions-and-wars.md) |
 | Read the draft of the file that describes a creature or plant: its body, which planet it can live on, life codes, and three examples. Partly decided | [2026-12-29-species-file.md](2026-12-29-species-file.md) |
@@ -156,7 +156,7 @@ The backlog entry links to the issue, and the pull request with the fix closes i
 | 2026-12-29 | The page about Pioneer's other repositories joins the index. |
 | 2026-12-29 | The draft of the map that you discover joins the index. |
 | 2026-12-29 | The catalog of sensor parts joins the index. |
-| 2026-12-29 | The draft of the relic stories joins the index. |
+| 2026-12-29 | The draft of [messages between the stars](2026-12-29-messages-between-stars.md) joins the index. |
 | 2026-12-29 | The draft for four tracks and NPC captains joins the index. |
 | 2026-12-29 | The draft of the technology tree joins the index. |
 | 2026-12-26 | Four documents join the index: the copilot plan, what an AI needs, KSP AI Bridge's features, and the sensor concept. |

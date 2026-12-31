@@ -249,7 +249,7 @@ Chris: "We need to talk about other technology areas that we do not have the abi
 
 1. **Relays and satellites** (B-147, B-158) carry a call farther inside a system, and around a planet.
 2. **Mail ships and data pods** (B-158) take a call along when they pass. The news is as old as their trip.
-3. **The whisper jump and the relic link** ([relic stories](2026-12-29-relic-stories.md)) send a few words between the stars at once. The first is researched, the second is found.
+3. **The whisper jump and the relic link** ([messages between the stars](2026-12-29-messages-between-stars.md)) send a few words between the stars at once. The first is researched, the second is found.
 
 ### 7.2 Abandon ship: the escape pod by choice
 
