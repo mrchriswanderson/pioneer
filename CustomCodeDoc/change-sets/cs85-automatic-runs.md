@@ -13,7 +13,7 @@ metadata:
 | --- | --- |
 | **Change set** | cs85 |
 | **Work item** | B-375, [issue 380](https://github.com/mrchriswanderson/pioneer/issues/380) |
-| **Status** | `IN PROGRESS`. The test in hidden games has not run yet (sec. 5) |
+| **Status** | `LIVE-VERIFIED` in hidden games on 2026-12-31 (sec. 5) |
 | **Touches** | `src/GameConfig.cpp`, `data/lang/ui-core/en.json` |
 | **Our own files** | New: `CustomCodeBuildScripts/tests/automatic-run.sh`. Changed: `data/libs/AiLimits.lua`, `data/pigui/modules/start-options.lua`, `data/modules/AIBridge/AIBridge.lua` |
 | **Related** | [cs84](cs84-start-options.md), the options that load a saved game. [cs81](cs81-ai-pictures.md), the first check box |
@@ -50,7 +50,7 @@ build/pioneer -g "LoadSave=my trip" RunAfterLoad=1
 
 | What | Result |
 | --- | --- |
-| `automatic-run`, hidden games: the box off, with an option that tries to switch it on; the box on; a second game loaded by hand | Not run yet |
+| `automatic-run`, hidden games: the box off, with an option that tries to switch it on; the box on; a second game loaded by hand | **Passed**, 2026-12-31, in 19 seconds |
 | `lua-names` | Passed, 2026-12-31 |
 
 ## 6. Not in this change

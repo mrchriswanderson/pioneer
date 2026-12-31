@@ -13,7 +13,7 @@ metadata:
 | --- | --- |
 | **Change set** | cs84 |
 | **Work item** | B-372, [issue 375](https://github.com/mrchriswanderson/pioneer/issues/375) |
-| **Status** | `IN PROGRESS`. The test in a hidden game has not run yet (sec. 5) |
+| **Status** | `LIVE-VERIFIED` in hidden games on 2026-12-31 (sec. 5) |
 | **Touches** | `data/lang/ui-core/en.json` (one text) |
 | **Our own files** | New: `data/pigui/modules/start-options.lua`, `CustomCodeBuildScripts/tests/start-options.sh`. Changed: `tests/lua-names.sh` |
 
@@ -59,7 +59,7 @@ On purpose. The game promises that the AI cannot give itself that permission. An
 
 | What | Result |
 | --- | --- |
-| `start-options`, hidden games: both options, once each, and five cases where there is nothing to load | Not run yet |
+| `start-options`, hidden games: both options, once each, and five cases where there is nothing to load | **Passed**, 2026-12-31, in 25 seconds |
 | `lua-names`, `ship-parts` | Passed, 2026-12-31 |
 
 ## History
