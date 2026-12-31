@@ -433,14 +433,30 @@ The rest of this section is **(Proposed)**. The clouds are [stray clouds](2026-1
 3. **Land, and find out what he found.** Each place tells one part, and each has a word from him.
 4. **What you find there points to the next cloud,** in the same system: "I left on the dark side of the second moon." So you see the place before you travel on, and you need not search a whole system.
 
-**An example with four systems.** The finds are steps 1 to 4 of the [relic stories](2026-12-29-relic-stories.md) (sec. 3.1 there), because he went to look for them:
+**Two more wishes** (Chris, 2026-12-30): "Also we get some neat technology a long the way, and find a cool race at a jump point." Claude reads "race" as a people, and not as a competition. **Chris has not confirmed that yet.**
+The "jump point" is read as the place where the clouds open.
 
-| System | On the planet | What you learn about him |
-| --- | --- | --- |
-| **1** | An ice moon with a hole, drilled by hand. Grains in the old ice | He was here, and he was looking for something |
-| **2** | A camp in a canyon, with a half whose edge is too straight | He began to doubt that it is ash |
-| **3** | The wreck of a lost colony ship, and its log | He knew whose ship it was, and told nobody |
-| **4** | The last page of that log, and his own last note | Where he meant to go next |
+**An example with five systems (Proposed).** The first three finds are steps 1 to 4 of the [relic stories](2026-12-29-relic-stories.md) (sec. 3.1 there), because he went to look for them:
+
+| System | What you find | What you learn about him | Technology that you take along |
+| --- | --- | --- | --- |
+| **1** | An ice moon with a hole, drilled by hand. Grains in the old ice | He was here, and he was looking for something | **His sampler:** the part that takes a sample after a landing (B-159). It is old, and it works |
+| **2** | A camp in a canyon, with a half whose edge is too straight | He began to doubt that it is ash | **His own analyzer:** it also reads a ship's cloud that is already empty, the second level of sec. 4.5 |
+| **3** | The wreck of a lost colony ship, its log, and the last page of it | He knew whose ship it was, and told nobody | **A workshop on board:** makes spare parts from cargo, far from any station ([technology tree](2026-12-29-technology-tree.md) sec. 4.6) |
+| **4** | **The jump point:** the clouds open here again and again, and something old waits beside it | He was not the first one here | **Their way to feel a cloud coming:** your ship notices stray clouds from much farther away (FICTION) |
+| **5** | The grandfather, in his broken pod | Everything that he left off the map | What he knows |
+
+- **Each find lets you do something new,** and none is a weapon. Each fits what is planned already, so only the fourth is a new idea.
+- **You get one piece.** Whether others can build it too depends on what you do with it: publish, sell or keep it (B-137).
+
+**Who is at the jump point? (Proposed)** The people of the slow stone. They are decided as the first species with ships (B-209, B-211), and strange life is found only beyond about 50 light years, so the trail must lead that far.
+
+- **Why there:** they need about 40 hours to answer anything ([species file](2026-12-29-species-file.md) sec. 2). A cloud of 20 days is a short moment for them, and 50 years are not long. To them, ships are weather.
+- **In r5 you do not meet them.** What was decided for r5 is one old, empty ship as a find, and that ship can stand here. It looks dead. The lines on its hull have changed when you come back, and nobody explains it.
+- **Talking to them** is planned for r6, which Chris has not confirmed. Then they can tell what they saw: a small thing came out of the weather, and it was broken.
+- **One people, at one place.** So intelligent life stays the rare mystery that Chris wants.
+
+**If Chris means a competition:** then other captains have seen the cloud too, and whoever goes in first gets the find. That needs captains who can travel through clouds, which the stray clouds plan for later.
 
 **The end of the trail** (Chris, 2026-12-30): "He will be solar system in a escape pod, that is not working as it is not jump into hyperclouds." So in the last system you find the grandfather himself, and he could not get away
 because his pod cannot go into a cloud. An ordinary pod can (B-276).
@@ -466,7 +482,7 @@ because his pod cannot go into a cloud. An ordinary pod can (B-276).
 | **Not too early** | Only after some systems, when you have read a few ordinary clouds |
 | **You can always go home** | The ways out of the stray clouds (sec. 4.4 there) hold here too. You may leave the trail and come back to it later |
 
-**Release:** with the stray clouds and the map, so r5 as a proposal. A first piece is one cloud, one system and one find. The full trail is larger than that: two or three change sets, a guess.
+**Release:** with the stray clouds and the map, so r5 as a proposal. A first piece is one cloud, one system and one find. The full trail is larger than that: two or three change sets, a guess, and the technology of systems 2 to 4 comes on top, each with its own work.
 
 ## 6. What it costs in the engine
 
@@ -542,6 +558,8 @@ Still open:
 | 15 | **When does the Hypercloud Analyzer fill the map?** | r5, with one short trail (sec. 4.5). Better analyzers and false trails later |
 | 16 | **Why is his signature still in a cloud after 50 years?** | The last cloud held him for 50 years, and when it let him out, his old clouds opened again (sec. 5.2, A). His ship is not flying around (Chris, 2026-12-30) |
 | 19 | **How did he live through 50 years in a pod?** | For him it was only days, by the same event (sec. 5.2, A). The other way is a hibernation unit in the pod |
+| 20 | **What is the "race" at the jump point?** | A people: the slow stone's, with their old, empty ship in r5 (sec. 5.2) |
+| 21 | **Which technology lies on the trail?** | His sampler, his analyzer, a workshop, and a way to feel a cloud coming (sec. 5.2) |
 
 **A possible order:**
 
@@ -565,6 +583,7 @@ Still open:
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | Sec. 5.2: technology to find on the trail, and a people at a jump point (Chris's wishes; which ones is a proposal, and "race" is not confirmed). The example has five systems now. |
 | 2026-12-30 | Sec. 5.2 is rewritten: a trail of clouds with the grandfather's signature, through systems with something to find (Chris). His ship does not fly around, so the three explanations are gone. At the end he sits in a broken escape pod (Chris), which replaces the sleep of sec. 5.1. How he lived through 50 years is open. |
 | 2026-12-30 | New: sec. 5.2, the name of the grandfather's ship in a stray cloud (Chris's idea). How it can be is open. |
 | 2026-12-30 | New: sec. 4.5, the Hypercloud Analyzer as a part of the story and of mapping (wanted by Chris, the design is a proposal). |
