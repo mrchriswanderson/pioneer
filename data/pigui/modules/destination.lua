@@ -76,16 +76,26 @@ function Destination.markGroups(groups)
 	return others
 end
 
--- FORK: cs87 -- the last three are those of autopilot-log.lua
-local pilot_lines = { '^ targets ', '^ has targeted ', '^ asks .* for permission to ', '^ begins to ', '^ has reached ' }
+local target_lines = { '^ targets ', '^ has targeted ' }
+local step_lines = { '^ asks .* for permission to ', '^ begins to ', '^ has reached ' } -- FORK: cs87 -- those of autopilot-log.lua
 
--- The color of a line of target-log.lua or autopilot-log.lua in the comms log, or nil for any other line
-function Destination.logColor(item)
+local function pilotOf(item, patterns)
 	if item.sender and item.sender ~= '' then return end
 	for _, who in ipairs({ TimeInfo.who.ai, TimeInfo.who.autopilot }) do
 		local rest = item.text:sub(1, #who.name) == who.name and item.text:sub(#who.name + 1) or ''
-		for _, line in ipairs(pilot_lines) do if rest:find(line) then return who.color end end
+		for _, pattern in ipairs(patterns) do if rest:find(pattern) then return who end end
 	end
+end
+
+-- The color of a line of target-log.lua or autopilot-log.lua in the comms log, or nil for any other line
+function Destination.logColor(item)
+	local who = pilotOf(item, target_lines) or pilotOf(item, step_lines)
+	return who and who.color
+end
+
+-- FORK: cs87 -- a line that says only what was targeted, also by the player. The AI copilot is not told of these, but of what the autopilot does
+function Destination.isTargetLine(item)
+	return pilotOf(item, target_lines) ~= nil or (item.sender or '') == '' and item.text:find('^You target ') ~= nil
 end
 
 function Destination.distance(body)
