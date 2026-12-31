@@ -1,0 +1,172 @@
+---
+name: 2026-12-30-ship-ratings
+description: The fuel formulas for turning and for trips, a rating for every ship with details, which ships need a redesign since r3 and how, the test flights, and a design for how the autopilot and the AI copilot know what a ship can do. Read it before you design or change a ship, its thrusters or its fuel, or teach the autopilot about ships.
+metadata:
+  status: draft -- calculated outside the game. No ship is changed, and no test flight has run
+  owner: Chris
+  written: 2026-12-30
+---
+
+# How good is a ship, and who knows it?
+
+**What this is.** Four things that belong together: the fuel formulas (sec. 2), the rating of all ships (sec. 3), a proposal which ships to redesign (sec. 4, B-111, [issue 308](https://github.com/mrchriswanderson/pioneer/issues/308)), test flights (sec. 5, B-337, [issue 309](https://github.com/mrchriswanderson/pioneer/issues/309)),
+and how the autopilot and the AI copilot learn what a ship can do (sec. 6, B-338, [issue 310](https://github.com/mrchriswanderson/pioneer/issues/310)). **What this is not:** the repair of the autopilot's fuel use. That is B-251, [issue 170](https://github.com/mrchriswanderson/pioneer/issues/170).
+
+> **Chris, 2026-12-30:** "Do we need to change the ship design? [...] So we might want to have a test run for ships we design to have a run and fuel usage formula, and or test suite like the landing and the other factor to make a good ship. A rating and details about this would be helpful.
+> Maybe we need to redesign some of the ships we have as we change the physics a bit. Also how should the AI Agent and Autopillot know how to handle this."
+
+## 1. In short
+
+- **The high fuel use is not the ship's fault.** The Coronatrix of issue 170 lost 3.8% of its tank in 68 seconds of braking. By the formula, one turn around costs 0.14%. It burned as much as 27 turns, or as thrusters that pitch the ship at 84% for the whole time. A redesign would not cure that.
+- **Some ships need a redesign for another reason:** since r3 they turn too slowly. Four are bad (`ac33`, `venturestar`, `bluenose`, `dsminer`), and three small ones are slow for their size (`bowfin`, `pumpkinseed` with its police version, `molamola`).
+- **The change is small:** larger side nozzles in the model. A ship that turns faster uses more fuel for each turn, up to 0.5% of the tank.
+- **The autopilot already knows the turning time.** It doesn't know what a trip should cost, and the AI copilot knows neither.
+
+## 2. The formulas
+
+From the code of `9db3e4b13`: `src/ship/Propulsion.cpp` and `src/ship/ShipTurning.cpp` ([cs16](change-sets/cs16-ship-turning.md), [cs23](change-sets/cs23-thruster-placement.md)). Mass `m` in kg, speed in m/s.
+
+| What | Fuel in kg |
+| --- | --- |
+| **Change the speed by `dv`** | `m * (1 - exp(-k * dv / Ve))`. `Ve` is the exhaust speed in the ship file. `k` is 1 for the main engines, and forward thrust / thrust of that side for the others ([issue 185](https://github.com/mrchriswanderson/pioneer/issues/185)) |
+| **Turn and stop again** | `2 * w * I / T * (Fs / 10000 + Fm / Ve)` |
+| **A trip over `D` meters, from rest to rest** | A change of speed by `2 * v`, and two turns by 180 degrees |
+
+- `w` is the top speed of the turn, `sqrt(angle * T / I)`, but no more than the crew can stand. `I` is the inertia. `T` is the torque of the nozzles that turn the ship, `Fs` the force of the side nozzles among them, and `Fm` that of the main and reverse ones.
+- `v` is the top speed of the trip, `sqrt(2 * D * a * 0.81 / 1.81)`, because the autopilot plans to brake with 81% of its thrust. On a long trip it coasts, because it keeps a quarter of a full tank back.
+- **Why turning costs so much:** the side thrusters' exhaust is 10 km/s, that of the main engines 7,900 to 18,900 km/s. One turn of a full Coronatrix costs as much as 6 km/s with the main engines.
+- **Left out:** gravity, air, equipment, and the fuel that burns away on the way.
+
+**Compared with flights that others have made:**
+
+| Flight | Measured | Formula |
+| --- | --- | --- |
+| `coronatrix`, 67 t, 68 s of braking (issue 170) | 3.35% a minute | At most 4.0% a minute with the pitch thrusters fully open. Braking alone: 0.03% in all |
+| The same ship, 28 s into an orbit (issue 170) | 3.2% a minute | The same |
+| `kanara`, 1.23 AU, Mars to Earth ([issue 303](https://github.com/mrchriswanderson/pioneer/issues/303)) | 76% when it came near | 72% |
+
+The first two show thrusters that work nearly all the time. The third shows that the formula for a trip is about right. Its load is not known, but hardly matters there.
+
+## 3. The rating
+
+A ship gets 0 to 100 points for each part. The weights and limits are **(Proposed)**. A ship with a FAIL gets 49 points at most.
+
+| Part | Weight | 100 points | 50 points |
+| --- | --- | --- | --- |
+| Turn by 180 degrees, the slower of pitch and yaw. Small, medium, heavy | 25 | 7, 10, 15 s | 12, 20, 30 s |
+| Stop from 1 km/s, the faster way, with the turn | 20 | 45 s | 110 s |
+| Thrust up | 15 | 1.5 g | 1.1 g |
+| Speed from a full tank | 15 | 8,000 km/s | 4,000 km/s |
+| Thrust to the side, for docking | 10 | 0.8 g | 0.2 g |
+| Docking size | 10 | under 20 m. Under 33 m: 80 | under 50 m |
+| Fuel for one turn by 180 degrees | 5 | 0.15% | 0.5% |
+
+Small is below 150 t with a full load, medium below 2,000 t. **FAIL:** less than 1 g of thrust up, or 1.5 times slower to turn than the 50 points. A: 85 and more, B: 70, C: 55, D: 40.
+
+**All ships with a full load, calculated.** "Before r3" and "in the game" are seconds for a turn sideways, measured in cs16 and cs23.
+
+| Ship | Grade | Points | Turn, slower way | Before r3 | In the game | Stop | Up | One turn, % | Moon to moon, % |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `skipjack` | A | 99 | 6.5 s | 2.2 | 6.0 | 38 s | 2.60 g | 0.17 | 1.4 |
+| `sinonatrix` | A | 98 | 6.3 s | 3.0 | 5.8 | 43 s | 2.00 g | 0.14 | 1.1 |
+| `sinonatrix_police` | A | 97 | 5.9 s | - | - | 32 s | 2.11 g | 0.15 | 1.6 |
+| `coronatrix` | A | 97 | 5.9 s | 1.9 | 5.5 | 39 s | 2.10 g | 0.13 | 1.6 |
+| `coronatrix_police` | A | 97 | 5.9 s | - | - | 39 s | 2.10 g | 0.13 | 1.6 |
+| `natrix` | A | 95 | 8.6 s | 4.6 | 7.2 | 51 s | 1.80 g | 0.21 | 1.3 |
+| `molaramsayi` | A | 94 | 6.0 s | 4.1 | 5.7 | 52 s | 1.92 g | 0.41 | 1.6 |
+| `kanara_civ` | A | 93 | 5.9 s | 1.8 | 5.2 | 37 s | 2.00 g | 0.11 | 2.0 |
+| `deneb` | A | 93 | 9.6 s | 3.2 | 7.6 | 54 s | 2.00 g | 0.52 | 1.9 |
+| `wave` | A | 93 | 8.3 s | 2.8 | 6.0 | 31 s | 1.80 g | 0.24 | 2.0 |
+| `lunarshuttle` | A | 93 | 7.8 s | 2.2 | 5.6 | 57 s | 1.80 g | 0.10 | 1.4 |
+| `varada` | A | 92 | 5.4 s | 2.1 | 5.2 | 46 s | 2.21 g | 0.06 | 1.4 |
+| `malabar` | A | 90 | 14.7 s | 4.0 | 9.3 | 68 s | 2.00 g | 0.17 | 0.9 |
+| `vatakara` | A | 87 | 18.1 s | 5.0 | 11.2 | 60 s | 1.70 g | 0.17 | 1.1 |
+| `xylophis` | A | 87 | 5.4 s | 1.7 | 5.1 | 68 s | 2.00 g | 0.09 | 1.7 |
+| `kanara` | A | 86 | 5.8 s | 1.8 | 5.2 | 35 s | 2.22 g | 0.14 | 4.0 |
+| `pumpkinseed` | B | 85 | 12.1 s | 2.6 | 5.4 | 36 s | 3.02 g | 0.11 | 1.6 |
+| `bowfin` | B | 85 | 10.9 s | 1.4 | 6.3 | 41 s | 2.50 g | 0.11 | 2.0 |
+| `pumpkinseed_police` | B | 84 | 12.7 s | - | - | 36 s | 3.06 g | 0.10 | 1.5 |
+| `lodos` | B | 83 | 19.2 s | 8.3 | 12.3 | 66 s | 1.53 g | 0.40 | 1.5 |
+| `storeria` | B | 82 | 12.1 s | 4.8 | 8.7 | 68 s | 1.20 g | 0.29 | 1.3 |
+| `nerodia` | B | 78 | 9.9 s | 5.9 | 8.5 | 78 s | 1.00 g | 0.26 | 1.4 |
+| `molamola` | B | 77 | 12.8 s | 3.2 | 6.6 | 56 s | 1.81 g | 0.14 | 1.7 |
+| `ac33` | **D** | 49 | 52.3 s | 3.7 | 39.1 | 57 s | 2.10 g | 0.09 | 1.0 |
+| `bluenose` | **D** | 49 | 30.6 s | 3.2 | 13.8 | 64 s | 1.82 g | 0.10 | 1.1 |
+| `venturestar` | **D** | 49 | 30.2 s | 4.3 | 23.0 | 51 s | 2.50 g | 0.20 | 1.4 |
+| `dsminer` | **E** | 37 | 51.7 s | 12.7 | 40.7 | 168 s | 0.25 g | 0.10 | 0.9 |
+
+"Moon to moon" is 40,000 km. The three police ships with "-" were not measured. The formula is 2 to 11 s too slow in yaw for `wave`, `deneb` and `dsminer`, so the game may be kinder to some ships than this table.
+
+## 4. Which ships to redesign (Proposed)
+
+**Nothing is changed. Chris decides.** The numbers are calculated: "nozzles" is how much larger the nozzle points that push up, down and sideways become in the model. Their flames get longer by as much.
+
+| Ship | Why | Change | Turn | One turn, % | Grade |
+| --- | --- | --- | --- | --- | --- |
+| **`ac33`**, a heavy fighter | 52 s to turn. Its two main nozzle points have size 30, twice that of its sister `venturestar`, so each small one counts for little | Main nozzle points of size 15, as in `venturestar`. The others 2.4 times | 52 to 13 s | 0.09 to 0.45 | D to A |
+| **`venturestar`** | 30 s. Only 4 small nozzles on top against 76 below | 1.55 times, or 2.5 times | 30 to 20 s, or to 15 s | 0.20 to 0.31, or 0.50 | D to B, or A |
+| **`bluenose`** | 31 s in pitch, 13 s in yaw. Small nozzles beside big engines | 2.15 times | 31 to 15 s | 0.10 to 0.22 | D to B |
+| **`dsminer`** | 52 s. Tiny nozzles for 5,358 t | 2.05 times | 52 to 30 s | 0.10 to 0.22 | E to D |
+| `bowfin`, a fighter | 11 s, slow for a fighter | 2.05 times | 11 to 7 s | 0.11 to 0.17 | B to A |
+| `pumpkinseed`, and its police version | 12 to 13 s | 2.15 and 2.2 times | 12 and 13 to 7 s | 0.11 to 0.16 | B to A |
+| `molamola` | 13 s | 1.8 times | 13 to 8 s | 0.14 to 0.21 | B to A |
+
+- **The first four are the ones that suffer most from r3.** `ac33` turned around in 3.7 s before, and needs 39 s in the game now.
+- **Not on the list:** `lodos`, `vatakara`, `storeria` and `malabar` need 12 to 19 s. That is fair for a freighter of their weight.
+- **`dsminer` stays at D for another reason:** full, it pushes up with 0.25 g, so it cannot leave a planet. That is from the original game, and fits a ship that mines asteroids. `nerodia` has just 1.00 g, so with equipment it cannot leave Earth when it is full.
+- **Fights change** when `ac33`, `bowfin` and `pumpkinseed` turn faster. Pirates fly them too, so the fights have to be measured again with `measure-fights.sh`.
+- **More nozzles at bow and stern** would look better than large ones on some ships, and save fuel, because a long lever needs less force. That is work on the model itself.
+- **Another way, for all ships at once:** the exhaust speed of the side thrusters (`SIDE_EXHAUST_VELOCITY`, 10 km/s). Twice as much nearly halves the fuel for turning. Not proposed now: first the autopilot's fault has to go, or it hides what is right.
+
+## 5. The tools
+
+| Tool | What it does | State |
+| --- | --- | --- |
+| `ship-rate.ts`, beside `ship-check.ts` in our skill for new ships | The rating, the fuel for turns and trips, what to change, for one ship or all. Less than a minute | Works. All numbers here come from it |
+| [measure-ships.sh](../CustomCodeBuildScripts/measure-ships.sh) | Flies every ship in one hidden game: 100 km to a station in orbit at 1x, docking, and a landing on the ground at 10x. Time, fuel, damage, and with cs74 the degrees turned | **Written, never run** |
+| `ship-rate.ts --flights` | Puts those flights beside the formulas. More than twice the fuel that a trip should cost needs a look | Tried with made-up flights only |
+
+**A new ship is good when** it has no FAIL, a grade that fits its price, and docks and lands without damage. The first test flights wait for two things: a gentler autopilot (B-251), because its fault would hide the ship's own numbers, and a free slot for a test game.
+
+**Not measured by either:** take-off, fights, flying by hand, and how it feels.
+
+## 6. How the autopilot and the AI copilot know a ship (Proposed, B-338)
+
+**Today:** the autopilot asks for the turning time before it brakes (cs16), and with cs53 for the braking. It turns with full thrusters for the smallest error. The AI copilot sees fuel, speed and engines with cs74, but not what a trip should cost.
+
+**One card of abilities for each ship,** in `ShipData.lua` (cs74), next to what the ship does now. So the copilot, the ship computer and outside programs read the same names and units. The game works it out, and again when the load, a part or damage changes it:
+
+| On the card | From |
+| --- | --- |
+| Seconds and fuel for a turn by 90 and 180 degrees | `GetTurnTime`, and the formula of sec. 2 |
+| Thrust each way, in g. Can it hover and take off here? | The ship and the gravity of the place |
+| Distance and seconds to stop from the present speed, and by which engines | Sec. 2, with the turn |
+| Fuel, time and top speed for the trip to the target, and what is left at the end | Sec. 2 |
+| **Measured on this ship:** what its last turns and trips really took | The flight recorder. When that differs by more than a quarter, the measured value counts |
+
+**What each one does with it:**
+
+| Who | Acts so |
+| --- | --- |
+| **The autopilot,** many times a second | Starts to brake a turn earlier, as now. Brakes with the reverse thrusters when that is faster than turning around. Leaves an aiming error alone that costs more to correct than it does harm: a slow ship needs a wider margin. Keeps the fuel for its last turns |
+| **The time warp** | Slows down earlier for a ship that needs long to turn |
+| **The AI copilot,** before a trip | Asks for the plan, and tells the captain when less than a quarter of the tank would be left. It chooses the goal, and never works the thrusters itself |
+| **The AI copilot,** on the way | Compares fuel used with fuel planned. At twice the plan it looks into the flight recorder, and tells the captain. That would have shown issue 170 within half a minute |
+| **When it buys a ship** | Reads the grade and the weak parts, and says them in plain words |
+| **Pirates and other captains** | Use the same card, so no ship knows more than it could |
+
+**Order of work:** (1) the card in C++ and `ShipData.lua`, and the short form in `pioneer_status`. (2) The plan before a trip, and the warning at twice the plan. (3) The autopilot's margin for each ship. (4) The measured values. All of it after r3.2 is published. r4 is a proposal.
+
+**The script `AIBridge.lua` is nearly full** ([issue 299](https://github.com/mrchriswanderson/pioneer/issues/299)), so the card belongs in `ShipData.lua`, not there.
+
+## 7. Open, for Chris
+
+1. Which ships get a redesign, and does `venturestar` go to 20 or 15 seconds?
+2. In which release?
+3. Are the weights of the rating right? They favor turning and braking.
+
+## History
+
+| When | What |
+| --- | --- |
+| 2026-12-30 | First version (Chris). |

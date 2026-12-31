@@ -37,7 +37,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-334**. B-327 to B-329 are left out, because work that is not merged yet may use them. B-293, B-294 and B-300 to B-303 are left out, because work that is not merged yet may use them. B-287 is taken by work that is not merged yet, and so are B-245, B-255, B-232, B-234, B-235, B-283, B-284 and B-295 to B-298.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-339**. B-334 to B-336 are taken by work that is not merged yet. B-327 to B-329 are left out, because work that is not merged yet may use them. B-293, B-294 and B-300 to B-303 are left out, because work that is not merged yet may use them. B-287 is taken by work that is not merged yet, and so are B-245, B-255, B-232, B-234, B-235, B-283, B-284 and B-295 to B-298.
   B-181, B-215 and B-222 to B-224 are taken by work that is not merged yet. B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -227,7 +227,8 @@ program after it depends on how fast a ship turns.
 - [x] **B-110** **Bug, from the original Pioneer, so r2 probably has it too:** closing the game during a jump to another star ends in a script error. Found by the thread that
   builds the Log Book ([cs21](change-sets/cs21-game-log.md))
 - [ ] **B-111** **Turning from the real thrusters, with fuel** ([issue 297](https://github.com/mrchriswanderson/pioneer/issues/297); Chris, 2026-12-28). Built: [cs23](change-sets/cs23-thruster-placement.md). **Left: some ships may need
-  a redesign.** Most need it: `ac33`, `venturestar`, `dsminer`, `bluenose`. The list with reasons is in sec. 5 there. Chris accepted the times for now (2026-12-28); a new version or design may come later
+  a redesign.** Most need it: `ac33`, `venturestar`, `dsminer`, `bluenose`. The list with reasons is in sec. 5 there. Chris accepted the times for now (2026-12-28); a new version or design may come later. The proposal with sizes, for seven ships and one police version: [issue 308](https://github.com/mrchriswanderson/pioneer/issues/308), [ship ratings](2026-12-30-ship-ratings.md) sec. 4
+- [ ] **B-337** **Test flights and a rating for every ship design** (Chris, 2026-12-30). The calculated rating works. The flights are written, not flown: they wait for a gentler autopilot (B-251): [issue 309](https://github.com/mrchriswanderson/pioneer/issues/309), [ship ratings](2026-12-30-ship-ratings.md) sec. 3 and 5
 - [x] **B-113** **Bug, also in r2.1 and upstream:** a game that was saved after a ship had burned up could not be loaded. Fixed in the loader ([cs19](change-sets/cs19-log-book.md))
 - [x] **B-116** **Bug, also in r2.1 and upstream:** when a pirate burned up or was crushed in an atmosphere, the game stopped within a minute if that pirate was lying in wait.
   Fixed for all scripts at once ([cs24](change-sets/cs24-ships-that-vanish.md))
@@ -318,6 +319,7 @@ can think and react in real time, and can take the controls at any moment. What 
 - [ ] **B-275** **The first work of r4: five small repairs from Pioneer** (Chris, 2026-12-30). The autopilot rolls without end, it hangs above the landing pad, an invisible wall when leaving a station, the guns fire while you only turn (B-271),
   and the tank does not fill to 100% by scooping. Each one is tested in our game first. The list with pull requests, authors and licenses: [issue 201](https://github.com/mrchriswanderson/pioneer/issues/201)
 - [ ] **B-274** **Bug:** Saturn's moon Rhea is about 100 times too light. Correct our one number (Chris, 2026-12-30: r4): [issue 200](https://github.com/mrchriswanderson/pioneer/issues/200)
+- [ ] **B-338** **The autopilot and the AI copilot know what the ship can do** (Chris, 2026-12-30): turning, stopping, and what a trip should cost. (Proposed) One card of abilities in `ShipData.lua`, a plan before the trip, and a warning at twice the planned fuel. r4 is a proposal: [issue 310](https://github.com/mrchriswanderson/pioneer/issues/310), [design](2026-12-30-ship-ratings.md) sec. 6
 - [ ] **B-304** **Abandon ship by choice:** the escape pod is always an option (Chris, 2026-12-30). (Proposed) A button with a clear question first; the ship and the cargo stay behind; the AI may only suggest it. r4 is a proposal: [issue 254](https://github.com/mrchriswanderson/pioneer/issues/254),
   and the [design](2026-12-30-damage-and-towing.md) sec. 7.2
 - [ ] **B-043** **A computer in the ship**, with a CPU, a memory and ports. How fast the ship reacts depends on a chain: sensor, port, CPU, port. Better parts can
@@ -875,6 +877,7 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | New: B-337, test flights and a rating for ships, and B-338, what the autopilot and the AI know about the ship (Chris). B-111 has a proposal with sizes. |
 | 2026-12-30 | B-157, B-219: the design has a new section on drones as small ships (Chris asked). No release is changed. |
 | 2026-12-30 | New: B-333, the AI copilot's script is almost full and has to be split, for r4. |
 | 2026-12-30 | New in r8: B-332, what can be replaced and repaired where (Chris). B-312: a class 1 or 2 hyperdrive can be fitted in space (Chris). |

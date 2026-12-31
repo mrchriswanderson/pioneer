@@ -17,6 +17,7 @@ All of them run in bash 3.2 and newer, so also on a Mac. None of them commits, m
 | [package-mac-app.sh](package-mac-app.sh) | Packs the compiled game as an app to double-click, and with `--release` as a download. Its parts are in `mac-app/` | After `build-mac.sh`: [mac-build.md](../CustomCodeDoc/mac-build.md) sec. 5 |
 | [test-mac.sh](test-mac.sh) | Builds the game on a Mac and runs every test in [tests/](tests/), each with a time limit | After a change, and before every hand-off: [testing.md](../CustomCodeDoc/testing.md) |
 | [measure-fights.sh](measure-fights.sh) | Flies test fights in a hidden game and prints who wins. Its other part is in `measure/` | After a change of turning, weapons, pilots or pirates: [cs22](../CustomCodeDoc/change-sets/cs22-fight-tuning.md) |
+| [measure-ships.sh](measure-ships.sh) | Flies one of each ship in a hidden game: a short trip, docking, landing. **Not yet run in a game.** Its other part is in `measure/` | For a new or changed ship: [ship ratings](../CustomCodeDoc/2026-12-30-ship-ratings.md) sec. 5 |
 | [mined-rocks/](mined-rocks/) | Makes the rocks of mining as models, and draws pictures of them. Needs Node | After a change of the rocks: [cs51](../CustomCodeDoc/change-sets/cs51-mined-rocks.md) |
 | [verify-fork.sh](verify-fork.sh) | Checks the remotes, the branch, the license files, our changes to upstream's files, and the guards. Offline | Before every hand-off, and during a merge |
 | [check-upstream.sh](check-upstream.sh) | Shows what is new upstream. With a version, it checks and previews that merge. Needs GitHub and git 2.38 | When we watch upstream, and before a merge |
@@ -28,6 +29,7 @@ All of them run in bash 3.2 and newer, so also on a Mac. None of them commits, m
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | `measure-ships.sh`. |
 | 2026-12-30 | `mined-rocks/`. |
 | 2026-12-28 | `measure-fights.sh`. |
 | 2026-12-25 | `test-mac.sh`. |

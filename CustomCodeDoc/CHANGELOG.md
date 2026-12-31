@@ -20,6 +20,14 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-30 -- A rating for every ship, and test flights, a draft
+
+**Work item:** B-111, B-337, B-338
+**Status:** `COMMITTED`. No ship and no game code is changed. The test flights have never run in a game
+
+- [Ship ratings](2026-12-30-ship-ratings.md): the fuel formulas, a calculated rating of all 27 ships, a proposal for the ships that turn too slowly, and how the autopilot and the AI copilot learn what a ship can do.
+- `measure-ships.sh`, with `measure/MeasureShips.lua`: flies one of each ship in a hidden game.
+
 ## 2026-12-30 -- Drones as small ships without a crew, a draft
 
 **Work item:** B-157, B-219
