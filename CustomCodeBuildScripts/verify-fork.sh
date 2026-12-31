@@ -3,8 +3,8 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/verify-fork.sh
-# Version: 1.37.0
-# Changed: 2026-12-30 12:18:40 PM PST
+# Version: 1.38.0
+# Changed: 2026-12-30 11:23:13 AM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   Is this fork still in order? Run it before every hand-off and during every upstream merge.
@@ -234,6 +234,8 @@ check_guards() {
   g "cs53 scripts can ask why, and overrule it" 2 '}, // FORK: cs53' src/lua/LuaGame.cpp
   g "cs47 the police forget a target that is gone" 2 "dropGoneTarget() -- FORK: cs47" data/modules/PolicePatrol/PolicePatrol.lua
   g "cs54 the map forgets a cloud that is gone" 1 'if (IsBodyGone(\*m_map->GetSelectedObject(), true))' src/SystemView.cpp
+  g "cs62 the overview shows a body in the system map" 1 'ui.selectable(luc.SHOW_IN_SYSTEM_MAP' data/pigui/modules/system-view-ui.lua
+  g "cs62 scripts can zoom the system map" 1 '"ZoomToDistance", l_systemview_zoom_to_distance' src/lua/LuaSystemView.cpp
   g "cs54 the panel and the menu look first" 2 'FORK: cs54' data/pigui/modules/system-view-ui.lua
   g "cs57 the autopilot tells where it goes" 1 '"GetAIDestination", l_ship_get_ai_destination' src/lua/LuaShip.cpp
   g "cs57 each command has its destination" 4 'GetDestination() const override' src/ShipAICmd.h
@@ -336,5 +338,6 @@ echo "Total: $FAILS FAIL, $WARNS WARN"
 # 2026-12-30 - 1.34.0: Guards for cs56.
 # 2026-12-30 - 1.35.0: Guards for cs57.
 # 2026-12-30 - 1.36.0: Guards for cs58.
+# 2026-12-30 - 1.38.0: Guards for cs62.
 # 2026-12-30 - 1.37.0: Guards for cs53.
 #-------------------------------------------------------------------------------------/
