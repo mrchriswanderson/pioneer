@@ -50,6 +50,7 @@ local function planetOf(station) return Space.GetBody(station.path:GetSystemBody
 
 local function begin(f, test)
 	f.test, f.from, f.fuel, f.hull, f.turned, f.top, f.waited, f.done = test, Game.time, f.ship.fuel, f.ship:GetHullPercent(), 0, 0, 0, nil
+	f.seen = nil
 	f.now = f.fuel
 	f.goal = (test == 'land' or test == 'takeoff') and ground or orbital
 	f.start_km = f.ship:DistanceTo(f.goal) / 1000
@@ -123,9 +124,21 @@ local function watchStart(f)
 	if f.done and f.done ~= 'NONE' then return finish(f, f.done) end
 end
 
+-- Where and how fast a ship was when its hull lost something. Within STEP, so the place is a bit off
+local function watchHull(f)
+	local hull = f.ship:GetHullPercent()
+	if hull < (f.seen or f.hull) - 0.001 then
+		out('HIT', string.format('%s %s: %.2f%% of the hull after %.1f s, %.0f m from %s, %.1f m/s, %s, autopilot %s', f.id, f.test, (f.seen or f.hull) - hull,
+			Game.time - f.from, f.ship:DistanceTo(f.goal), f.goal.label, f.ship:GetVelocityRelTo(f.goal):length(), f.ship.flightState,
+			(f.out or not AWAY[f.test]) and 'on' or 'not yet'))
+	end
+	f.seen = hull
+end
+
 local function watch(f)
 	local ship = f.ship
 	if not ship:exists() then return finish(f, 'lost') end
+	watchHull(f)
 	if ship:GetHullPercent() < f.hull - 0.5 and f.test == 'trip' then return finish(f, 'hit something') end
 	if AWAY[f.test] then return watchStart(f) end
 	if f.test ~= 'trip' and ship:GetDockedWith() == f.goal then return finish(f, 'ok') end

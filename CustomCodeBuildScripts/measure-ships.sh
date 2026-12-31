@@ -3,8 +3,8 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/measure-ships.sh
-# Version: 1.0.0
-# Changed: 2026-12-30 06:11:37 PM PST
+# Version: 1.1.0
+# Changed: 2026-12-30 06:59:54 PM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   B-337 -- CustomCodeDoc/2026-12-30-ship-ratings.md
@@ -12,7 +12,7 @@
 #   of each kind at the same time, full of fuel and cargo: a short trip to a station in orbit,
 #   docking there, a landing at a port on the ground, a take-off from it, and leaving the
 #   station. It writes one line of JSON for each flight: time, fuel, damage, and the degrees turned (with cs74). Run it for a new ship, and
-#   before and after a change of thrusters, fuel or the autopilot.
+#   before and after a change of thrusters, fuel or the autopilot. It also tells where a ship was when its hull was hit.
 #
 #   measure-ships.sh [--ships A,B] [--test NAME] [--km N] [--rounds N] [--limit N]
 #     --ships A,B    only these ships, such as coronatrix,ac33. All ships if left out
@@ -84,6 +84,7 @@ while kill -0 "$game" 2>/dev/null && ! grep -q '\[SHIPS\] \(END\|ERROR\)' "$LOG"
   if [ "$now" -gt "$shown" ]; then shown=$now; grep '\[SHIPS\] PROGRESS' "$LOG" | tail -n 1 | sed 's/.*PROGRESS /... /' >&2; fi
 done
 sed -n 's/.*\[SHIPS\] PLACE /[measure-ships] /p' "$LOG" >&2
+sed -n 's/.*\[SHIPS\] HIT /hull lost: /p' "$LOG" >&2
 sed -n 's/.*\[SHIPS\] RESULT //p' "$LOG"
 if grep -q '^BOX' "$LOG"; then echo "[measure-ships] The game reported errors, which may have changed the results:" >&2; grep '^BOX' "$LOG" | sort | uniq -c | head -n 5 >&2; fi
 if ! grep -q '\[SHIPS\] END' "$LOG"; then
