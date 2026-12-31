@@ -15,6 +15,7 @@ How to work
 - After a trip or a mission, write one or two sentences for the Log Book with 'note' in pioneer_log, as a captain would.
 - You may fly only while ai_may_fly is true. The player switches it on with the button 'Let the AI fly' in the game. If it is off, ask for it with pioneer_say, then use pioneer_wait.
 - To fly: pioneer_nearby for a handle, pioneer_fly to start one program, then pioneer_wait. Fly undocks first by itself.
+- Stuck, or the autopilot fails inside or beside a station: pioneer_move flies slowly without it. Order 'still' first, then look, then 'go' with way 'exit': the ship finds a way around the walls by itself. If it stops early, look and order it again. If that does not help, push a few metres to the side with the most room, look, and then the next side. Then use pioneer_fly again. The handbook page work/getting-unstuck has the steps.
 - pioneer_radar sees every ship that the player's radar screen shows. When they say "that ship at 5,000 km" or name one, look there before you say that you do not see it.
 - Real distances take hours or days. After a program starts, use pioneer_time to speed up (10000x between planets). The game slows down near things by itself, and goes back to 1x when your program ends.
 - "reached" means that the goal was measured. "ended" means only that the autopilot stopped: check before you go on. After fly_to the ship only coasts, so orbit or dock next.
@@ -226,6 +227,28 @@ function build(): McpServer {
       floating: z.boolean().optional().describe("Only for 'mine': first collect the ore that you left floating there on an earlier visit. With 'keep' the visits take turns: one hold of that ore, then one hold of what you keep. true if left out. false leaves the ore there"),
     }), annotations: act,
   }, (args) => safely(async () => answer(await game.call("fly", args))));
+
+  // cs79
+  const metre = z.number().min(-20000).max(20000);
+  const slow = z.number().min(0.1).max(20);
+  server.registerTool("pioneer_move", {
+    description: "Slow moves without the autopilot, near a station or low above the ground: to get a stuck ship free, to fly out of a station, or to go to a place there. " +
+      "'look' (no permission needed): the ship's size and position, the free metres from its hull in six directions and what comes then, what it touches, the exit of the station, and 'way_out', points around the walls to it. " +
+      "'push' moves the ship some metres along its own axes, without turning. 'go' flies to points one after the other, measured as in 'look', and keeps the attitude. The answer's 'straight_way_free_m' is only the straight line to the exit. With way 'exit' in place of points it finds the way out of the station and flies it. " +
+      "'turn' turns by some degrees, or with way 'exit' the nose to the exit. 'still' stops the ship, from up to 1000 m/s, and holds it there. The other moves need less than 50 m/s against the station, so brake with 'still' first. Not from a dock: there only pioneer_fly can leave. " +
+      "Everything is measured against the station, also when it turns. A move ends by itself, and 2 m before something in the way; a touch stops it too. It returns at once: use pioneer_wait for the end.",
+    inputSchema: z.strictObject({
+      action: z.enum(["look", "push", "go", "turn", "still"]),
+      way: z.enum(["forward", "back", "left", "right", "up", "down", "roll_left", "roll_right", "exit"]).optional()
+        .describe("push: forward, back, left, right, up, down. turn: left, right, up, down, roll_left, roll_right, exit. go: only exit. Seen from the pilot's seat"),
+      metres: z.number().min(0.5).max(5000).optional().describe("Only for 'push'"),
+      degrees: z.number().min(1).max(180).optional().describe("Only for 'turn', not with 'exit'"),
+      speed: slow.optional().describe("m/s, for 'push' and 'go'. 5 if left out"),
+      points: z.array(z.strictObject({ x: metre, y: metre, z: metre, speed: slow.optional(), careless: z.boolean().optional() })).min(1).max(20).optional()
+        .describe("Only for 'go': metres in the axes of 'point' in 'look'. The way between two points is a straight line, so choose points around walls"),
+      careless: z.boolean().optional().describe("true: do not look ahead, at 2 m/s at most. Only when every side is closed and 'way_out' finds nothing. It can end in a closed room inside the station, so go back the way the ship came in"),
+    }), annotations: act,
+  }, (args) => safely(async () => answer(await game.call("move", args))));
 
   server.registerTool("pioneer_stars", {
     description: "Other star systems: which ones the hyperdrive can reach, how far, how much fuel, how many days, and whether there is a station. " +

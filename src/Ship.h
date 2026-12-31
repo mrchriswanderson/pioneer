@@ -37,6 +37,7 @@ class Sensors;
 class ShipController;
 class Space;
 class GunManager;
+namespace SlowMove { struct Place; } // FORK: cs79
 
 struct CollisionContact;
 struct HeatGradientParameters_t;
@@ -213,6 +214,10 @@ public:
 	void AIDock(SpaceStation *target);		// Note: defined in Ship-AI.cpp
 	void AIFlyTo(Body *target);				// Note: defined in Ship-AI.cpp
 	void AIOrbit(Body *target, double alt); // Note: defined in Ship-AI.cpp
+	void AIMove(int kind, const SlowMove::Place &place, const vector3d &goal, double amount, bool careless); // FORK: cs79 -- CustomCodeDoc/change-sets/cs79-slow-moves.md
+	bool AIIsSlowMove() const; // FORK: cs79
+	virtual bool MovesAlongWith(const Body *station) const; // FORK: cs79 -- it flies relative to a station that turns
+	bool AIIsPushing() const; // FORK: cs79 -- a slow move to another place
 	void AIHoldPosition();					// Note: defined in Ship-AI.cpp
 
 	void AIBodyDeleted(const Body *const body){}; // Note: defined in Ship-AI.cpp // todo: signals
