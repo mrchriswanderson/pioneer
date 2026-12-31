@@ -1,7 +1,7 @@
 // Building blocks for ships made by script: shapes, and the .dae file that the game reads.
 //
 // Directions are those of the game, in meters: x to the right, y up, and the bow at -z. A shape is a list of flat faces, each with
-// a material. No textures yet: the colors are in the .model file.
+// a material. paint.mjs gives every corner its place in the texture.
 
 export const sub = (a, b) => [a[0]-b[0], a[1]-b[1], a[2]-b[2]];
 export const dot = (a, b) => a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
@@ -74,7 +74,7 @@ export function triangles(faces) {
 	const out = [];
 	faces.forEach((f, i) => {
 		const n = f.at.map(p => { const t = [0, 0, 0]; for (const j of around.get(key(p))) if (dot(flat[i], flat[j]) > .766) for (let k = 0; k < 3; k++) t[k] += flat[j][k]; return unit(t); });
-		for (let k = 1; k+1 < f.at.length; k++) out.push({ material: f.material, at: [f.at[0], f.at[k], f.at[k+1]], normal: [n[0], n[k], n[k+1]] });
+		for (let k = 1; k+1 < f.at.length; k++) out.push({ material: f.material, at: [f.at[0], f.at[k], f.at[k+1]], normal: [n[0], n[k], n[k+1]], uv: f.uv && [f.uv[0], f.uv[k], f.uv[k+1]] });
 	});
 	return out;
 }
@@ -84,15 +84,15 @@ export function triangles(faces) {
  * Blender's way up (z) is used, because all other ships of the game have it.
  */
 export function dae(parts, points = []) {
-	const up = [1, 0, 0, 0, 0, 0, -1, 0, 0, 1, 0, 0, 0, 0, 0, 1], num = v => +v.toFixed(4)+0, m = a => times(up, a).map(num).join(' ');
+	const up = [1, 0, 0, 0, 0, 0, -1, 0, 0, 1, 0, 0, 0, 0, 0, 1], num = v => +v.toFixed(5)+0, m = a => times(up, a).map(num).join(' ');
 	const used = [...new Set(parts.flatMap(p => p.faces.map(f => f.material)))];
 	const source = (id, list, names) => `<source id="${id}"><float_array id="${id}-array" count="${list.length*names.length}">${list.map(v => v.map(num).join(' ')).join(' ')}</float_array><technique_common><accessor source="#${id}-array" count="${list.length}" stride="${names.length}">${names.map(n => `<param name="${n}" type="float"/>`).join('')}</accessor></technique_common></source>`;
 	const geometry = parts.map(({ name, faces }) => {
-		const at = [], normal = [], ids = [new Map(), new Map()], put = (list, map, v) => { const k = v.map(num).join(); if (!map.has(k)) { map.set(k, list.length); list.push(v); } return map.get(k); };
-		const groups = new Map(); for (const t of triangles(faces)) { if (!groups.has(t.material)) groups.set(t.material, []); groups.get(t.material).push(...t.at.flatMap((p, i) => [put(at, ids[0], p), put(normal, ids[1], t.normal[i])])); }
+		const at = [], normal = [], uv = [], ids = [new Map(), new Map(), new Map()], skin = faces.some(f => f.uv), put = (list, map, v) => { const k = v.map(num).join(); if (!map.has(k)) { map.set(k, list.length); list.push(v); } return map.get(k); };
+		const groups = new Map(); for (const t of triangles(faces)) { if (!groups.has(t.material)) groups.set(t.material, []); groups.get(t.material).push(...t.at.flatMap((p, i) => [put(at, ids[0], p), put(normal, ids[1], t.normal[i]), ...(skin ? [put(uv, ids[2], t.uv ? t.uv[i] : [0, 0])] : [])])); }
 		const id = name+'-mesh';
-		return `<geometry id="${id}" name="${name}"><mesh>${source(id+'-at', at, ['X', 'Y', 'Z'])}${source(id+'-normal', normal, ['X', 'Y', 'Z'])}<vertices id="${id}-vertices"><input semantic="POSITION" source="#${id}-at"/></vertices>`
-			+[...groups].map(([mat, p]) => `<triangles material="${mat}-material" count="${p.length/6}"><input semantic="VERTEX" source="#${id}-vertices" offset="0"/><input semantic="NORMAL" source="#${id}-normal" offset="1"/><p>${p.join(' ')}</p></triangles>`).join('\n')+'</mesh></geometry>';
+		return `<geometry id="${id}" name="${name}"><mesh>${source(id+'-at', at, ['X', 'Y', 'Z'])}${source(id+'-normal', normal, ['X', 'Y', 'Z'])}${skin ? source(id+'-uv', uv, ['S', 'T']) : ''}<vertices id="${id}-vertices"><input semantic="POSITION" source="#${id}-at"/></vertices>`
+			+[...groups].map(([mat, p]) => `<triangles material="${mat}-material" count="${p.length/(skin ? 9 : 6)}"><input semantic="VERTEX" source="#${id}-vertices" offset="0"/><input semantic="NORMAL" source="#${id}-normal" offset="1"/>${skin ? `<input semantic="TEXCOORD" source="#${id}-uv" offset="2" set="0"/>` : ''}<p>${p.join(' ')}</p></triangles>`).join('\n')+'</mesh></geometry>';
 	});
 	const moving = parts.filter(p => p.keys).map(({ name, keys }) => {
 		const id = name+'-moves', list = (key, type, values, stride, param) => `<source id="${id}-${key}"><${type}_array id="${id}-${key}-array" count="${values.length}">${values.join(' ')}</${type}_array><technique_common><accessor source="#${id}-${key}-array" count="${keys.length}" stride="${stride}">${param}</accessor></technique_common></source>`;

@@ -1,32 +1,19 @@
 version 2
 # Made by CustomCodeBuildScripts/ships/export.mjs
 
-material "paint" {
+material "hull" {
 	shader "multi"
-	diffuse 0.780 0.770 0.720
-	specular 0.250 0.250 0.250
-	shininess 30
-}
+	diffuse 1.0 1.0 1.0
+	specular 1.0 1.0 1.0
+	shininess 35
 
-material "ochre" {
-	shader "multi"
-	diffuse 0.860 0.520 0.090
-	specular 0.250 0.250 0.250
-	shininess 30
-}
+	texture diffuse  "heterodon_diff.dds"
+	texture specular "heterodon_spec.dds"
+	texture normal   "heterodon_norm.png"
+	texture glow     "heterodon_glow.dds"
+	texture ambient  "heterodon_ambient.dds"
 
-material "steel" {
-	shader "multi"
-	diffuse 0.330 0.350 0.380
-	specular 0.450 0.450 0.450
-	shininess 50
-}
-
-material "dark" {
-	shader "multi"
-	diffuse 0.100 0.105 0.120
-	specular 0.300 0.300 0.300
-	shininess 40
+	use_patterns
 }
 
 material "glass" {
@@ -34,22 +21,6 @@ material "glass" {
 	diffuse 0.030 0.050 0.080
 	specular 1.000 1.000 1.000
 	shininess 120
-}
-
-material "lamp" {
-	shader "multi"
-	diffuse 1.000 0.950 0.800
-	specular 0.000 0.000 0.000
-	shininess 1
-	emissive 1.000 0.920 0.700
-}
-
-material "ember" {
-	shader "multi"
-	diffuse 0.900 0.350 0.080
-	specular 0.000 0.000 0.000
-	shininess 1
-	emissive 0.950 0.380 0.100
 }
 
 lod 300 {

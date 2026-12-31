@@ -2,6 +2,7 @@
 //
 // The name is that of the hognose snake, which digs with its turned-up snout. Our own shape.
 import { apply, both, box, loft, looking, mirrored, move, nozzle, oct, placed, plate, round, times, triangles, tube, turnX, turnZ } from './kit.mjs';
+import { cloud, hash, lettering, mix, noise, plates, step } from './paint.mjs';
 
 export const NAME = 'heterodon';
 
@@ -157,3 +158,71 @@ export const collision = () => [{ name: 'collision', faces: [
 /** The shield: an egg around the whole ship. */
 export const shield = () => [{ name: 'shield', faces: loft(Array.from({ length: 15 }, (_, i) => { const a = Math.PI*(i+.12)/14.24, z = -.4-15.2*Math.cos(a), s = Math.sin(a)**.75; return Array.from({ length: 24 }, (_, k) => { const b = 2*Math.PI*k/24; return [8.6*s*Math.cos(b), .1+5*s*Math.sin(b), z]; }); }), 'paint') }];
 export { triangles, mirrored };
+
+// ---- the paint ----
+
+const ORE = [.42, .25, .15], SOOT = [.07, .065, .06], METAL = [.42, .43, .45];
+const isTank = (p, material) => material === 'ochre' && Math.abs(p[0]) > 2.9 && p[2] > -5 && p[2] < 5.6;
+const isEngine = (p, material) => p[2] > 5.9 && Math.hypot(Math.abs(p[0])-4.2, p[1]-.1) > 1 && Math.abs(p[0]) > 2.5 && material === 'paint';
+
+/** The plate at a place: how far to its edge in meters, and its number by chance. */
+function plate_at([x, y, z], n, material) {
+	const p = [x, y, z], around = (cx, cy, r) => Math.atan2(y-cy, Math.abs(x)-cx)*r;
+	if (Math.abs(n[2]) > .95 && (isTank([x, y, z*.99], material) || isEngine(p, material))) return { gap: 1, id: .5 };   // their flat ends are one plate
+	if (isTank(p, material)) return plates(z+20, around(4.75, -.2, 1.72)+20, 2.5, 2.7);
+	if (isEngine(p, material)) return plates(z+20, around(4.2, .1, 1.65)+20, 1.9, 1.73);
+	if (material === 'dark') return { gap: 1, id: .5 };
+	const [a, b] = Math.abs(n[2]) > .8 ? [x, y] : Math.abs(n[1]) > .72 ? [z, x] : [z, y];
+	return material === 'steel' ? plates(a+40, b+40.3, 1.7, .95) : plates(a+40, Math.abs(b)+40.1, 2.4, 1.25);
+}
+
+/** How far something stands out, in meters: joints between plates, dents, and the ribs of the cooling fins. */
+export function height(p, n, material, part) {
+	const { gap, id } = plate_at(p, n, material), fin = material === 'dark' && p[1] > 2 && p[2] > 4;
+	let h = -.012*(1-step(.008, .035, gap))+.004*id*step(.0, .04, gap)+.012*noise(p[0]*1.3, p[1]*1.3, p[2]*1.3);
+	if (fin) h += .02*Math.abs((p[2]*5)%1-.5);
+	if (material === 'steel' || part.startsWith('scoop')) h += .006*noise(p[0]*9, p[1]*9, p[2]*9);
+	return h;
+}
+
+/** The color of a place, how much it shines, its own light, and where the buyer's colors go. */
+export function look(p, n, material, part, light) {
+	const [x, y, z] = p, side = Math.abs(x), M = MATERIALS[material], { gap, id } = plate_at(p, n, material), joint = 1-step(.006, .035, gap);
+	const spots = cloud(x*1.1+3, y*1.1, z*1.1), streaks = cloud(x*2.4, y*2.4+7, z*.35), fineness = noise(x*14, y*14, z*14);
+	let color = [...M.color], shine = M.shine, glow = [0, 0, 0], tint = 0, tint2 = [0, 0];
+	if (material === 'lamp') return { color: [1, .96, .85], shine: 0, glow: [1, .95, .8], tint: [0, 0], tint2: [0, 0] };
+	if (material === 'ember') return { color: [1, .5, .18], shine: 0, glow: [1, .6, .3], tint: [0, 0], tint2: [0, 0] };
+
+	if (material === 'paint') {
+		color = [.86, .85, .81].map(v => v*(.93+.1*id)); tint = 1; tint2 = [0, 1];
+		// The second paint job: blotches along the back, as on a hognose snake
+		if (Math.abs(n[2]) < .95 && y > -1.2) { const beat = Math.sin(z*1.45+1.2*noise(z*.7, 3, x*.4)), wide = 2.55*Math.max(0, beat)+.7*noise(x*1.5, z*1.5, 2)-.25; if (side < wide && y > .9) tint2 = [.5, 1]; }
+		if (isEngine(p, material)) { const burnt = step(9.8, 11, z+.5*spots); color = mix(color, [.36, .31, .29], .75*burnt); shine += .15*burnt; tint -= .8*burnt; tint2 = [tint2[0], 1-.8*burnt]; }
+		// Name on the back, readable from behind
+		if (n[1] > .8 && lettering('HETERODON', x+1.62, 6.75-z, .42)) { color = [.16, .16, .17]; tint = 0; tint2 = [0, 0]; }
+		// A row of small windows in the hump behind the cabin
+		if (side > 1.2 && Math.abs(n[0]) > .8 && y > 2.32 && y < 2.62 && z > -5.75 && z < -4.55 && (z+5.75)%.42 < .27) { color = [.9, .85, .7]; glow = [.85, .75, .5]; tint = 0; tint2 = [0, 0]; }
+	} else if (material === 'ochre') {
+		color = M.color.map(v => v*(.93+.1*id)); tint2 = [.5, 0];
+		// Black stripes on the edges of the mouth and of its door
+		if ((z < -9.9 && y < .7 && n[2] < -.5) || part.startsWith('scoop')) { const s = ((part.startsWith('scoop') ? y*1.1 : y*1.1+side*.9)+20)%.62; if (s < .31) { color = [.09, .09, .1]; shine = .15; } }
+		// Numbers on the tanks
+		if (isTank(p, material) && side > 5.3) { const right = x > 0, front = z < .3, middle = front ? -2.4 : 3, across = right ? middle-z : z-middle; if (lettering(front ? (right ? '1' : '2') : (right ? '3' : '4'), across+.38, y+.72, 1.06)) color = [.12, .11, .1]; }
+		// Paint comes off to the metal, mostly at the front
+		const worn = step(.63, .7, spots*.75+.25*fineness+(z < -9.9 || part.startsWith('scoop') ? .08 : 0)-(isTank(p, material) && side > 5.3 && Math.abs(y+.2) < .9 ? .16 : 0)); color = mix(color, METAL, worn); shine += .25*worn;
+	} else if (material === 'steel') {
+		color = M.color.map(v => v*(.85+.25*id+.2*(fineness-.5))); shine *= .7+.5*spots;
+		if (part.startsWith('scoop')) color = mix(color, [.5, .5, .5], .4*step(.5, .7, streaks));
+	} else if (material === 'dark') {
+		if (z > 10.9 && side > 2) { const hot = step(11.5, 12.05, z+.15*spots); color = mix(color, [.27, .19, .16], hot); color = mix(color, [.17, .2, .3], .6*step(11.1, 11.35, z)*(1-step(11.45, 11.7, z))); shine += .2; }
+		else if (y > 2 && z > 4) color = color.map(v => v*(.8+.6*Math.abs((z*5)%1-.5)));
+	}
+
+	// Joints, dirt in the corners, streaks to the back, and dust of the ore around the mouth
+	color = color.map(v => v*(1-.55*joint)); shine *= 1-.6*joint;
+	const dirt = Math.min(.75, .55*(1-Math.min(1, light*1.35))*(.6+.8*spots)+.42*step(.56, .8, streaks)*(material === 'dark' ? .3 : 1)); color = mix(color, SOOT.map(v => v*2.1), dirt*.62); shine *= 1-.7*dirt;
+	const mouth = Math.hypot(side*.8, (y+.9)*1.1, Math.max(0, z+10.2)*.8, Math.min(0, z+11)), dust = Math.min(.8, (1-step(1.2, 4.6, mouth))*(.25+.85*spots)); if (material !== 'dark' || z < -6) { color = mix(color, ORE, dust*.7); shine *= 1-.7*dust; }
+	// Ore runs down below the lids of the tanks
+	if (isTank(p, material)) { const lid = Math.min(Math.abs(z+2.4), Math.abs(z-3)), run = (1-step(.15, .5, lid+.25*noise(z*6, y*.8, x)))*step(-1.4, 1.2, y); color = mix(color, ORE, .55*run*(.4+spots)); }
+	return { color: color.map(v => v*(.97+.06*fineness)), shine: Math.max(0, shine), glow, tint: [0, Math.max(0, tint)], tint2 };
+}

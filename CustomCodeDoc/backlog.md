@@ -660,7 +660,7 @@ If we do it (Chris, 2026-12-26). Pioneer is a game for one player. Its wiki says
 
 ## 5. No release yet
 
-- [ ] **B-336** **A small ship made for mining,** the Heterodon: a mount for the large mining cannon, a scoop mouth under the nose, 60 t of hold and two seats (Chris, 2026-12-30: "Mining ship sounds great"). A first draft in plain colors is
+- [ ] **B-336** **A small ship made for mining,** the Heterodon: a mount for the large mining cannon, a scoop mouth under the nose, 60 t of hold and two seats (Chris, 2026-12-30: "Mining ship sounds great"). Shape and textures are made, a test flight is not. It is
   made by a script, `CustomCodeBuildScripts/ships/`. Its look, numbers and release are not decided: [issue 305](https://github.com/mrchriswanderson/pioneer/issues/305). It has not been in the game yet.
 
 Wanted, or only an idea. The label at the end says whose.
