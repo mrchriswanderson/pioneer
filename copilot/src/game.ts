@@ -84,6 +84,16 @@ export class Game {
     return reply;
   }
 
+  /** A picture that this game has just made for the AI: src/Pictures.cpp in the game. Only such a file, whatever the game answers. */
+  async picture(file: unknown): Promise<string> {
+    if (typeof file !== "string" || !/^ai-\d{8}-\d{6}\.jpg$/.test(file)) throw new GameError("The game's answer has no picture in it.");
+    try {
+      return (await readFile(join(dirname(dirname(this.infoFile)), "screenshots", file))).toString("base64");
+    } catch {
+      throw new GameError(`The game took the picture ${file}, but it could not be read from the folder screenshots in the game's user folder.`);
+    }
+  }
+
   /** Lets another AI connect at once. */
   async bye(): Promise<void> {
     if (this.met) await this.call("bye", {}, 1).catch(() => undefined);
@@ -216,3 +226,6 @@ function withNews(text: string, reply: Reply): string {
   const extra = news(reply);
   return Object.keys(extra).length ? `${text}\n${JSON.stringify(extra)}` : text;
 }
+
+// Change log (oldest first)
+// 2026-12-31 - cs81: picture(), which reads a picture of the game.

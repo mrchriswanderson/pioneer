@@ -3,8 +3,8 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/verify-fork.sh
-# Version: 1.42.0
-# Changed: 2026-12-31 07:56:00 AM PST
+# Version: 1.43.0
+# Changed: 2026-12-31 09:45:00 AM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   Is this fork still in order? Run it before every hand-off and during every upstream merge.
@@ -262,6 +262,13 @@ check_guards() {
   g "cs79 the wall of a station that turns moves too" 1 'MovesAlongWith(wall)' src/Space.cpp
   g "cs79 the ship of the player says when it moves along" 1 'bool Player::MovesAlongWith' src/Player.cpp
   g "cs79 scripts can start one, and measure" 7 '}, // FORK: cs79' src/lua/LuaShip.cpp
+  g "cs81 a picture is taken before the frame goes to the window" 1 'Pictures::Frame(Pi::renderer)' src/Pi.cpp
+  g "cs81 F12 takes a picture" 1 'key->sym == SDLK_F12 && !CTRL' src/Pi.cpp
+  g "cs81 the renderer gives the frame" 1 'RendererOGL::ReadFrame' src/graphics/opengl/RendererGL.cpp
+  g "cs81 the AI may take pictures from the start" 1 'map."AiMayTakePictures". = "1"' src/GameConfig.cpp
+  g "cs81 scripts can ask if the map shows ships" 1 '"ShowsShips"' src/lua/LuaSystemView.cpp
+  g "cs81 the check boxes for the AI are in the settings" 1 'ipairs(AiLimits.boxes)' data/pigui/modules/settings-window.lua
+  g "cs81 the game itself refuses a picture" 1 "AiLimits.check('pictures')" data/modules/AIBridge/Pictures.lua
   g "cs80 the arrow keys turn the outside view" 2 'Axis({}, { SDLK_\(DOWN\|LEFT\) }' src/ship/ShipViewController.cpp
   g "cs80 the arrow keys turn both maps" 2 'AXIS_BINDING("BindMapView.*Second"' src/SectorMap.cpp
   g "cs80 the system map signs up for its keys" 2 'm_map->SetKeysActive(' src/SystemView.cpp
@@ -369,5 +376,6 @@ echo "Total: $FAILS FAIL, $WARNS WARN"
 # 2026-12-30 - 1.38.0: Guards for cs62.
 # 2026-12-30 - 1.37.0: Guards for cs53.
 # 2026-12-31 - 1.41.0: Guards for cs80.
-# 2026-12-31 - 1.42.0: Guards for cs79.
+# 2026-12-31 - 1.42.0: Guards for cs81.
+# 2026-12-31 - 1.43.0: Guards for cs79.
 #-------------------------------------------------------------------------------------/

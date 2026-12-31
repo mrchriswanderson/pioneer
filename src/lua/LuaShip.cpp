@@ -1407,6 +1407,8 @@ static int l_ship_ai_move(lua_State *l)
 		return luaL_error(l, "Ship:AIMove() needs a flying ship near a station or the ground");
 	if (kind != "STILL" && kind != "GO" && kind != "TURN") return luaL_error(l, "Ship:AIMove(): unknown kind");
 	if (!lua_isnoneornil(l, 6)) place.turning = place.IsOrbital() && lua_toboolean(l, 6);
+	// A fast ship brakes for a long way, and is no longer beside the station then
+	if (kind == "STILL" && place.VelocityOf(s).Length() > 50.0) place.turning = false;
 	const vector3d goal = kind == "STILL" ? vector3d(0.0) : LuaPull<vector3d>(l, 3);
 	const double amount = kind == "STILL" ? 0.0 : luaL_checknumber(l, 4);
 	// Far from the axis of a turning station the thrusters could not keep the ship there

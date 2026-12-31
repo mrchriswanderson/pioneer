@@ -114,6 +114,7 @@ namespace Graphics {
 		bool ReloadShaders() final;
 
 		bool Screendump(ScreendumpState &sd) final;
+		bool ReadFrame(ScreendumpState &sd) final; // FORK: cs81
 
 		void RecordDrawStats(PrimitiveType pt, uint32_t numElements, uint32_t numInstances);
 
@@ -162,3 +163,6 @@ namespace Graphics {
 #define CHECKERRORS() RendererOGL::CheckErrors(__FUNCTION__, __LINE__)
 
 } // namespace Graphics
+
+// Change log (oldest first)
+// 2026-12-31 - cs81: ReadFrame, for pictures of the game.
