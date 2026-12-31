@@ -1,6 +1,6 @@
 ---
 name: 2026-12-30-inertia-field
-description: The design of the inertia field, a device with relic matter that lets a ship turn as if its weight sat near its middle, and of power generators, their fuels and heat -- how a shield generator runs the field, what it does to shields and cargo weight, its limits, the acceleration couch beside it, and how the player could get it on the grandfather's trail. Read it before any work on turning technology, shield generators or that trail.
+description: The design of the inertia field, a device with relic matter that lets a ship turn as if its weight sat near its middle, and of power generators, their fuels and heat -- how a shield generator runs the field, what it does to shields and cargo weight, its limits, and the acceleration couch beside it. Read it before any work on turning technology or shield generators.
 metadata:
   status: draft -- Chris wants both parts in the technology tree (2026-12-30). How the field works is a proposal, and nothing is built
   owner: Chris
@@ -14,7 +14,6 @@ metadata:
 > **Chris, 2026-12-30:** "What we need to invent is some technology that make space easier to turn in."
 > On the field (form Mac-1230-cb2d): "How do we power the deploy the 'inertia field' for a ship, it would be like the force fields, and maybe we can talk about how work together or maybe only some shield generator can do one at a time on cannot do 'inertia fields'. Also we would just calculate the ship as less weight, even with cargo?"
 > On power, the same day: "What we can talk about is different energy sources, as that make sense to find and find special elements. So power generator and heat created is key to talk about."
-> On finding it on the grandfather's trail: "Maybe. Let us talk about this as it is a major part of the game play."
 
 ## 1. In short
 
@@ -202,34 +201,11 @@ It follows the laws of relic matter ([concept](2026-12-26-sensors-and-ship-compu
 | **Every use spends it** | A core lasts for 30 full charges, 10 minutes of turning. Then you need another grain, and those are found, not made |
 | **Use makes heat** | The hull glows faintly while it runs, and heats the ship (sec. 3.2) |
 
-**It fits both [relic stories](2026-12-29-relic-stories.md):** ash that still remembers being one thing, or a thread that once tied worlds together, now wound up in a ship.
-
 **More limits:** no field in thick air, and none beside a station, because the bays do not allow it. It cannot be switched on when the ship already spins faster than its crew allows.
 
 ## 8. How the player gets it: open
 
-Chris wants to talk about this first. Three ways:
-
-| | How it goes | Good | Bad |
-| --- | --- | --- | --- |
-| **A. His broken machine** (recommended) | Your grandfather left you an odd shield generator. It works as a shield, and has a part that nobody can explain. On his trail you find what is missing, piece by piece, and it wakes up | The device is with you from the first day, and grows with the story. It ties the ship, the relics and him together | Who never follows the trail never has it, and wonders about the part |
-| **B. One find on the trail** | One system of the trail has a working one | Simple, a clear reward | It is just a part that lies there |
-| **C. A trail of knowledge** | The trail gives only his notes. You bring them to a world that can build it | The player changes the galaxy | Long, and it needs research (B-137) first |
-
-**How A could go,** along the five systems of the [map design](2026-12-29-map-discovery.md) (sec. 5.2). Each step does something at once:
-
-| When | What happens | The field |
-| --- | --- | --- |
-| **Start of the game** | An old generator in your hold or in your ship, with a note in his hand: "Do not sell this one." | None. It is an ordinary shield |
-| **System 1,** grains in old ice | The part hums when a grain is near. Your AI notices it, the game says nothing | One turn, once, by surprise. Then the grain is spent |
-| **System 2,** the half with the straight edge | It fits. Somebody cut it for exactly this | Works at half strength |
-| **System 3,** the log of the lost colony ship | They used it to turn a ship of a kilometer. The log says how to switch it | You can switch between shield and field |
-| **System 4,** the jump point | The other half | Full strength |
-| **System 5,** the grandfather | He tells why he left it at home, and not in his own ship | You decide: keep it, sell it, or publish how it is made (B-137) |
-
-**What happens afterwards is the large part.** If you publish it, leading worlds build it after some time, and then pirates have it too. If you keep it, you stay the only one, and people start to ask. The core still needs relic matter, so it stays rare in any case.
-
-**For a player who does not follow the trail:** the couch, larger nozzles and lighter loads. Nobody needs the field to play well.
+Chris wants to talk about it first. **Nobody needs the field to play well:** the couch, larger nozzles and lighter loads help too. The core needs relic matter, so the field stays rare in any case.
 
 ## 9. The autopilot and the AI copilot
 
@@ -248,11 +224,10 @@ Chris wants to talk about this first. Three ways:
 | The couch | The two limits in `src/ship/ShipTurning.cpp`, and rest for the crew | Small, the rest is medium |
 | A button, the glow, and the display of the charge | Screens and shaders | Medium |
 | Power generators, their fuels, and the heat gauge | Parts, goods, `Ship::StaticUpdate`, one display | Large. Shields and the field only, see sec. 3.3 |
-| The steps on the trail | Missions, after the trail itself | Large |
 
-**Order:** the couch first, because it stands alone. Then the field as a part that only tests can get, with fights measured before and after (`measure-fights.sh`). Then the story.
+**Order:** the couch first, because it stands alone. Then the field as a part that only tests can get, with fights measured before and after (`measure-fights.sh`).
 
-**Release (Proposed):** the couch in r4. Power generators, heat, the field and the trail in r5, where the new goods and the relic stories are.
+**Release (Proposed):** the couch in r4. Power generators, heat and the field in r5, where the new goods are.
 
 ## 11. Open, for Chris
 
