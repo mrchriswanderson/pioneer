@@ -24,7 +24,7 @@ can undo a change without any error.
 | cs06 | The version on the screen | `COMMITTED` | [cs06-version-on-screen.md](cs06-version-on-screen.md) | B-074 |
 | cs07 | Missions with a story, and the agent that writes them | `LIVE-VERIFIED` | [cs07-story-missions.md](cs07-story-missions.md) | B-069 |
 | cs08 | Scanning ships, pilots with different skill, the chance of winning | `COMMITTED` | [cs08-scan-and-pilots.md](cs08-scan-and-pilots.md) | B-072, B-075, B-076 |
-| cs86 | Shift with right or left goes through the views | `COMMITTED` | [cs86-shift-views.md](cs86-shift-views.md) | B-378 |
+| cs86 | Shift with right or left goes through the views | `LIVE-VERIFIED` | [cs86-shift-views.md](cs86-shift-views.md) | B-378 |
 | cs85 | Automatic runs: the game runs at once, and the AI may fly if the player allowed it | `LIVE-VERIFIED` | [cs85-automatic-runs.md](cs85-automatic-runs.md) | B-375 |
 | cs84 | Start the game with a saved game | `LIVE-VERIFIED` | [cs84-start-options.md](cs84-start-options.md) | B-372 |
 | cs79 | Slow moves without the autopilot | `LIVE-VERIFIED` | [cs79-slow-moves.md](cs79-slow-moves.md) | B-346 |

@@ -26,7 +26,7 @@ The system map shows one star system from outside: planets, moons, stations, shi
 | Mouse wheel | Zoom. With **Shift** faster, with **Ctrl** slower |
 | Hold the middle mouse button and move | Turn the view |
 | Arrow keys (from r3.2) | Turn the view, as the mouse does. With **Shift** or **Ctrl**, up and down zoom |
-| **Shift** with the right or left arrow key (in one of the next releases) | Go to the next or the previous view, in the order of the buttons at the top of the screen |
+| **Shift** with the right or left arrow key (from r3.2) | Go to the next or the previous view, in the order of the buttons at the top of the screen |
 | Click something | Select it. The panel on the left tells you about it |
 | Double click something | Put it in the middle |
 | Double click on empty space | Set the view back |

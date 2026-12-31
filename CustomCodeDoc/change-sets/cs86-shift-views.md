@@ -12,8 +12,8 @@ metadata:
 | | |
 | --- | --- |
 | **Change set** | cs86 |
-| **Work item** | B-378, [issue 387](https://github.com/mrchriswanderson/pioneer/issues/387). For r3.2 or r4 |
-| **Status** | `COMMITTED`. The test in a running game is still to come |
+| **Work item** | B-378, [issue 387](https://github.com/mrchriswanderson/pioneer/issues/387). For r3.2 |
+| **Status** | `LIVE-VERIFIED` in a hidden game, 2026-12-31 |
 | **Touches** | `data/pigui/modules/fx-window.lua`, `data/lang/input-core/en.json` |
 | **Files of ours** | `data/pigui/modules/view-keys.lua`, `CustomCodeBuildScripts/tests/arrow-keys.sh` |
 
@@ -33,6 +33,8 @@ Two actions with a key chord each, for the left and the right Shift. While such 
 ## 3. Tests
 
 The last part of `arrow-keys.sh` goes forward and back through all views while docked, and past the missing station in flight, with both Shift keys, and presses the keys while typing. `ONLY_VIEWS=1` runs only that part.
+
+2026-12-31: that part passed, 23 of 23 steps, in 28 s. The rest of `arrow-keys.sh` was not run again after this change.
 
 ## History
 
