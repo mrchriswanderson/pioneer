@@ -32,6 +32,7 @@ local pionillium, orbiteer = ui.fonts.pionillium, ui.fonts.orbiteer
 
 local GEAR = 'gear_down'     -- the name of the animation in every ship model
 local GEAR_SECONDS = 3
+local DOOR = 'scoop_door'    -- only in a model whose scoop has a door
 local ENGINE_SECONDS = 2     -- how long each direction burns when all are shown in turn
 local TOUR_SECONDS = 3       -- how long the tour stays at a slot
 local G = 9.8106
@@ -83,6 +84,7 @@ local engines = 2
 local engineTime, tourTime = 0, 0
 local tour = false
 local gearDown, gear = false, 0
+local doorOpen, door = false, 0
 
 local function shipDef() return ShipDef[ships[current].id] end
 
@@ -183,8 +185,10 @@ local function advance()
 	spinner:setThrust(ENGINES[mode].linear or NO_THRUST, ENGINES[mode].angular or NO_THRUST)
 
 	local step = seconds / GEAR_SECONDS
-	gear = gearDown and math.min(1, gear + step) or not gearDown and math.max(0, gear - step) or gear
+	gear = gearDown and math.min(1, gear + step) or math.max(0, gear - step)
+	door = doorOpen and math.min(1, door + step) or math.max(0, door - step)
 	spinner:setAnimation(GEAR, gear)
+	spinner:setAnimation(DOOR, door)
 
 	if tour then
 		tourTime = tourTime + seconds
@@ -314,6 +318,11 @@ local function drawModelColumn()
 		if changed then gearDown = value end
 		ui.sameLine()
 	end
+	if spinner:hasAnimation(DOOR) then
+		changed, value = ui.checkbox(l.SCOOP_DOOR, doorOpen)
+		if changed then doorOpen = value end
+		ui.sameLine()
+	end
 	ui.text(l.ENGINES)
 	ui.sameLine()
 	ui.nextItemWidth(ui.getContentRegion().x)
@@ -392,6 +401,7 @@ function ShipView.set(what)
 	if what.engines then engines, engineTime = what.engines, 0 end
 	if what.tour ~= nil then tour, tourTime = what.tour, 0 end
 	if what.gearDown ~= nil then gearDown = what.gearDown end
+	if what.doorOpen ~= nil then doorOpen = what.doorOpen end
 end
 
 return ShipView

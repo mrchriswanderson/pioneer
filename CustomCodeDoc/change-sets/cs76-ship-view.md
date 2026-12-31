@@ -97,5 +97,6 @@ on the outside, which today's ships do not have.
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | A switch for the scoop door, for a model with the animation `scoop_door`. The first such ship is the Heterodon ([issue 305](https://github.com/mrchriswanderson/pioneer/issues/305)), which is not merged. |
 | 2026-12-30 | Sec. 5.1, scoops, a proposal (Chris asked). |
 | 2026-12-30 | First version (Chris). |

@@ -15,6 +15,10 @@
     "description": "Checkbox: the landing gear is down",
     "message": "Landing gear"
   },
+  "SCOOP_DOOR": {
+    "description": "Checkbox: the door of the cargo scoop is open. Only for a ship that has such a door",
+    "message": "Scoop door"
+  },
   "ENGINES": {
     "description": "Label before the list of thrusters to run",
     "message": "Engines"
