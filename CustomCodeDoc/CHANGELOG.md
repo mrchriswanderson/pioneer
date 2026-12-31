@@ -28,6 +28,7 @@ metadata:
 - [cs03](change-sets/cs03-ai-bridge.md): the messages of stations and other ships, at the left of the flight screen, reach the AI too, each one once. An important one ends its wait.
 - The AI can also read the list, with date, time and where the ship was. The place is saved with the game.
 - When the autopilot gives up, for example because a port refuses the docking, the AI also hears what the ship does now. A docking clearance that runs out ends its wait too.
+- `wiki/basic-flight.md`: a docking clearance expires after 10 minutes of game time, not 5.
 
 ## 2026-12-31 -- The AI copilot reads less while it waits
 
