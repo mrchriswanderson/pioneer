@@ -15,10 +15,11 @@ local AGAIN_S = 600 -- the AI copilot may give several orders for one place, as 
 
 local AutopilotLog = {}
 
--- The words for a step, or nil when it is not told. station: 'port', 'orbital' or nil
-function AutopilotLog.words(step, who, label, station, docked)
+-- The words for a step, or nil when it is not told. The second value is who says it on the radio: only what a station is asked.
+-- station: 'port', 'orbital' or nil
+function AutopilotLog.words(step, who, label, station, docked, ship)
 	local land = station == 'port' and 'land' or 'dock'
-	if step == 'asks' then return string.format('%s asks %s for permission to %s', who, label, land) end
+	if step == 'asks' then return string.format('%s, asking for clearance to %s.', label, land), Destination.radioName(ship, who) end
 	if step == 'begins' then return string.format('%s begins to %s at %s', who, land, label) end
 	if step == 'reached' and not docked then return string.format('%s has reached %s', who, label) end
 end
@@ -38,8 +39,8 @@ Event.Register('onAutopilotStep', function(ship, step, body)
 	end
 	local who = Destination.aiProgram() and TimeInfo.who.ai or TimeInfo.who.autopilot
 	local station = body.superType == 'STARPORT' and (body.type == 'STARPORT_ORBITAL' and 'orbital' or 'port') or nil
-	local text = AutopilotLog.words(step, who.name, body.label, station, ship.flightState == 'DOCKED')
-	if text then Comms.Message(text) end
+	local text, sender = AutopilotLog.words(step, who.name, body.label, station, ship.flightState == 'DOCKED', ship.label)
+	if text then Comms.Message(text, sender) end
 end)
 
 return AutopilotLog

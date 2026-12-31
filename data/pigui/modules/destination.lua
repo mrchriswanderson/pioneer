@@ -77,7 +77,13 @@ function Destination.markGroups(groups)
 end
 
 local target_lines = { '^ targets ', '^ has targeted ' }
-local step_lines = { '^ asks .* for permission to ', '^ begins to ', '^ has reached ' } -- FORK: cs87 -- those of autopilot-log.lua
+local step_lines = { '^ begins to ', '^ has reached ' } -- FORK: cs87 -- those of autopilot-log.lua
+
+-- FORK: cs87 -- the name of a pilot on the radio, after the name of the ship: "VD-2135 autopilot"
+local radio_name = { [TimeInfo.who.ai] = 'AI copilot', [TimeInfo.who.autopilot] = 'autopilot' }
+function Destination.radioName(ship_label, name)
+	return ship_label .. ' ' .. (name == TimeInfo.who.ai.name and radio_name[TimeInfo.who.ai] or radio_name[TimeInfo.who.autopilot])
+end
 
 local function pilotOf(item, patterns)
 	if item.sender and item.sender ~= '' then return end
@@ -89,6 +95,10 @@ end
 
 -- The color of a line of target-log.lua or autopilot-log.lua in the comms log, or nil for any other line
 function Destination.logColor(item)
+	-- FORK: cs87 -- what a pilot says on the radio
+	for _, who in ipairs({ TimeInfo.who.ai, TimeInfo.who.autopilot }) do
+		if (item.sender or ''):sub(-#radio_name[who] - 1) == ' ' .. radio_name[who] then return who.color end
+	end
 	local who = pilotOf(item, target_lines) or pilotOf(item, step_lines)
 	return who and who.color
 end
