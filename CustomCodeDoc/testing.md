@@ -33,6 +33,7 @@ name it: `CustomCodeBuildScripts/test-mac.sh --no-build renderer`.
 | `distress-call` | A ship without fuel gets help and pays: from a station, without a station, with too little money, after loading. A pirate may come. The call ends when the ship is lost. Not in combat practice | 300 s |
 | `age` | Everybody has an age, also from a saved game without ages, and keeps it. The screens, the hiring advert and the AI show it. A trip through hyperspace counts | 150 s |
 | `mining` | The starter ship with a mining cannon mines a ton on an asteroid without damage, and stops above the ground. A planet and an asteroid with a station are refused | 180 s |
+| `rock-names` | In a cloud of rocks only the target, the 5 nearest and the 5 nearest valuable ones show their names |
 | `real-rocks` | Rocks of a mining cannon have the size and the speed that fit their tons, a shot gives several, and the ship fills its hold without damage. `ROCKS_CANNON=17` takes the big cannon | 420 s |
 | `rubbish` | Rubbish turns into dust or breaks, what was inside comes out with the right tons, also after loading, the chances are right, and the mining program leaves the place clean | 420 s |
 | `ai-rocks` | The AI sees the rocks with tons, size and speed, breaks one and catches one. Wrong requests are refused | 300 s |
@@ -78,6 +79,7 @@ Tried on 2026-12-25 with stand-ins:
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | `rock-names`. |
 | 2026-12-30 | `mined-rocks`, `real-rocks`, `ai-rocks`, `rubbish`. |
 | 2026-12-30 | `mined-rocks`. |
 | 2026-12-30 | `beam-saves`. |
