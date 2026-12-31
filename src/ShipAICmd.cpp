@@ -916,6 +916,26 @@ int CheckCollision(DynamicBody *dBody, const vector3d &pathdir, double pathdist,
 	return 0;
 }
 
+// FORK: cs53 -- CustomCodeDoc/change-sets/cs53-autopilot-arrival.md, "Out of a station"
+bool FlyOutOfStation(Ship *ship)
+{
+	if (ship->GetFlightState() != Ship::FLYING || !ship->JustLeftBay()) return false;
+	Body *body = Frame::GetFrame(ship->GetFrame())->GetBody();
+	if (!body || !body->IsType(ObjectType::SPACESTATION) || !static_cast<SpaceStation *>(body)->GetStationType()->IsOrbitalStation()) return false;
+	if (ship->GetPosition().Length() >= MaxFeatureRad(body)) return false;
+
+	Propulsion *prop = ship->GetComponent<Propulsion>();
+	prop->EndAISequentialThrusters();
+	ship->SetWheelState(false);
+	// the way that the bay points, which turns with the station. Not where the ship drifts: a bay far from the middle moves sideways at 5 m/s and more
+	const vector3d &way = ship->GetWayOut();
+	const vector3d ahead = way.LengthSqr() > 0.5 ? body->GetOrient() * way : -ship->GetOrient().VectorZ();
+	// only the main engine: the side nozzles would push the ship off its way
+	const double ang = prop->AIFaceDirection(ahead, 0.0, AutopilotArrival::AIM_SECONDS);
+	prop->SetLinThrusterState(vector3d(0.0, 0.0, ang < 0.05 ? -1.0 : 0.0));
+	return true;
+}
+
 // ok, need thing to step down through bodies and find closest approach
 // modify targpos directly to aim short of dangerous bodies
 static bool ParentSafetyAdjust(DynamicBody *dBody, FrameId targframeId, vector3d &targpos, vector3d &targvel)
@@ -1259,13 +1279,6 @@ bool AICmdFlyTo::TimeStepUpdate()
 			if (m_child && !m_chasesAround) { // FORK: cs53
 				m_child.reset();
 			}
-		} else if (coll == 1 && body->IsType(ObjectType::SPACESTATION) && static_cast<SpaceStation *>(body)->GetStationType()->IsOrbitalStation() && static_cast<Ship *>(m_dBody)->JustLeftBay()) {
-			// FORK: cs53 -- still inside the station: straight on. Away from its middle, as below, there may be a wall
-			const vector3d vel = m_dBody->GetVelocity();
-			const vector3d ahead = vel.Length() > 5.0 ? vel.Normalized() : -m_dBody->GetOrient().VectorZ();
-			// only the main engine: the side nozzles would push the ship off its way
-			const double ang = m_prop->AIFaceDirection(ahead, 0.0, aimTime);
-			m_prop->SetLinThrusterState(vector3d(0.0, 0.0, ang < 0.05 ? -1.0 : 0.0));
 		} else if (coll == 1) { // below feature height, target not below
 			double ang = m_prop->AIFaceDirection(m_dBody->GetPosition());
 			m_prop->AIMatchVel(ang < 0.05 ? 1000.0 * m_dBody->GetPosition().Normalized() : vector3d(0.0));
@@ -1821,8 +1834,12 @@ bool AICmdFlyAround::TimeStepUpdate()
 	double targetDist = relpos.Length();
 	vector3d shipToTargDir = relpos / targetDist;
 
+	// FORK: cs53 -- beside a station, AICmdFlyTo does it, which looks out for the station. The code below does not (B-368)
+	const Body *near = Frame::GetFrame(m_dBody->GetFrame())->GetBody();
+	const bool besideStation = near && near != m_obstructor && near->IsType(ObjectType::SPACESTATION);
+
 	// if too far away or overshoot -> fly to tangent
-	if (obsdist > 1.1 * m_alt || m_dBody->GetVelocity().Dot(shipToTargDir) < 0) {
+	if (besideStation || obsdist > 1.1 * m_alt || m_dBody->GetVelocity().Dot(shipToTargDir) < 0) {
 		double v;
 		FrameId obsframeId = Frame::GetFrame(m_obstructor->GetFrame())->GetNonRotFrame();
 		vector3d tangent = GenerateTangent(m_dBody, obsframeId, targpos, m_alt);

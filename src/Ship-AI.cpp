@@ -31,7 +31,8 @@ bool Ship::AITimeStep(float timeStep)
 	}
 
 	m_propulsion->BeginAISequentialThrusters();
-	const bool aiComplete = m_curAICmd->TimeStepUpdate();
+	// FORK: cs53 -- the one place for all orders (B-368)
+	const bool aiComplete = !(m_curAICmd->LeavesStationFirst() && FlyOutOfStation(this)) && m_curAICmd->TimeStepUpdate();
 	m_propulsion->EndAISequentialThrusters();
 	if (aiComplete) {
 		AIClearInstructions();
