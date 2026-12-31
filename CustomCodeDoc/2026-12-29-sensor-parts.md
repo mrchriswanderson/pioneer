@@ -17,7 +17,7 @@ metadata:
 | Question | Answer |
 | --- | --- |
 | **What can I buy?** | Five radars, two silent sensors, three mineral scanners, and five modules that upgrade a sensor. Two ping scanners come in r5 (sec. 2, 3 and 11) |
-| **How far is the wall?** | From r3.2 on, every ship measures it in six directions. A proximity sensor for r4 sees farther and more (sec. 2.6, proposed) |
+| **How far is the wall?** | From r3.2 on, every ship measures it in six directions. In r4 you can buy a proximity sensor that sees farther and more (sec. 2.6, Chris) |
 | **What does a ping do?** | One loud shout. The answer is blurred marks: something is there, and you find out what. It follows nothing (sec. 2.3) |
 | **How do I know what a loose rock is made of?** | With a mineral scanner, or by eye when it is close. The radar shows only that metal is a bit brighter (sec. 11) |
 | **Does the radar show how large a thing is?** | From r4 on, yes, as an estimate from its echo. Metal looks larger, a coated ship smaller (sec. 5.4) |
@@ -106,7 +106,7 @@ Later, as in the concept: lidar, telescope, jammer, and the sensors for worlds.
 ### 2.6 The proximity sensor: how far the hull is from a wall (B-350)
 
 Chris, 2026-12-31: "So the AI Agent can control, and also knows when near or hitting something." And: "A wall like this is part of the physics of space in the game, so the program knows when it hits that, so can a sensor know how far a point of the ship is from the other object edge?" **Yes.** A first version comes with r3.2.
-For r4, everything here is **(Proposed)**, and Chris has not answered yet whether it should be a part to buy.
+**Decided for r4 (Chris, 2026-12-31):** the proximity sensor is a "real part that you buy and install". Its numbers, and what stays on every ship, are **(Proposed)**.
 
 | Part | Slot | Reaches | Looks in | Looks every | Error | Says | Price | Tech level |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1210,6 +1210,7 @@ Chris, 2026-12-30: "Have a bunch of different elements and other things and add 
 
 | When | What |
 | --- | --- |
+| 2026-12-31 | Decided (Chris): the proximity sensor is a real part to buy and install, in r4. The numbers stay a proposal. |
 | 2026-12-31 | New, sec. 2.6: a sensor for the distance between the hull and a wall (Chris asked for it). A part to buy in r4 is a proposal. |
 | 2026-12-30 | Sec. 5.7 is cut down (Chris): no larger icons, but the icon goes away when the true size is larger. |
 | 2026-12-30 | New, sec. 5.8: your own ship on the system overview (Chris asked for it). How it looks is a proposal. |

@@ -840,7 +840,7 @@ Chris, 2026-12-31, about simple, slow moves for the AI: "Yes - but we need it no
 
 **New to read:** `ship.inside`, the station that the ship is inside of, or `nil`. It costs one more word on the port.
 
-**Where the walls are (B-350).** Chris, 2026-12-31: the AI "also knows when near or hitting something". `tracks` shows ships only, so the hull sensors get words of their own. They are on every ship, and a better one can be bought ([catalog](2026-12-29-sensor-parts.md) sec. 2.6, proposed):
+**Where the walls are (B-350).** Chris, 2026-12-31: the AI "also knows when near or hitting something". `tracks` shows ships only, so the hull sensors get words of their own. They are on every ship, and a better one is a part to buy in r4 (Chris; [catalog](2026-12-29-sensor-parts.md) sec. 2.6). The words are a proposal:
 
 | Word | What |
 | --- | --- |
