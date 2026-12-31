@@ -18,7 +18,7 @@ run does not say that the game looks right.
 CustomCodeBuildScripts/test-mac.sh
 ```
 
-Expected at the end: `Total: 0 FAIL, 15 PASS`. The tests run one after the other, which takes some 20 minutes. The first build takes a few minutes more. For one test,
+Expected at the end: `Total: 0 FAIL, 28 PASS`. The tests run one after the other, which takes about 35 minutes. The first build takes a few minutes more. For one test,
 name it: `CustomCodeBuildScripts/test-mac.sh --no-build renderer`.
 
 **`--together` runs all tests at the same time.** That opens some ten games at once. Use it only on a Mac that nobody is using: it slows everything down, and tests can fail only because they ran out of time.
@@ -35,10 +35,23 @@ name it: `CustomCodeBuildScripts/test-mac.sh --no-build renderer`.
 | `distress-call` | A ship without fuel gets help and pays: from a station, without a station, with too little money, after loading. A pirate may come. The call ends when the ship is lost. Not in combat practice | 300 s |
 | `age` | Everybody has an age, also from a saved game without ages, and keeps it. The screens, the hiring advert and the AI show it. A trip through hyperspace counts | 150 s |
 | `mining` | The starter ship with a mining cannon mines a ton on an asteroid without damage, and stops above the ground. A planet and an asteroid with a station are refused | 180 s |
+| `loose-ore` | Ore that a miner leaves is remembered, also in a saved game, and the visits take turns: a hold of ore without a shot, then the best goods |
+| `rock-names` | In a cloud of rocks only the target, the 5 nearest and the 5 nearest valuable ones show their names |
+| `real-rocks` | Rocks of a mining cannon have the size and the speed that fit their tons, a shot gives several, and the ship fills its hold without damage. `ROCKS_CANNON=17` takes the big cannon | 420 s |
+| `rubbish` | Rubbish turns into dust or breaks, what was inside comes out with the right tons, also after loading, the chances are right, and the mining program leaves the place clean | 420 s |
+| `ai-rocks` | The AI sees the rocks with tons, size and speed, breaks one and catches one. Wrong requests are refused | 300 s |
+| `mined-rocks` | Mined pieces are rocks, one stone for each kind. Cargo from a hold is a box. Both stay the same after saving and loading | 240 s |
 | `find-my-ship` | The system map centers on the ship: docked, in orbit, in the flat atlas, when it showed another star, and with the button on the bar at the top of the screen | 90 s |
 | `ship-parts` | The AI copilot's orders to sell, buy and swap parts of the ship: the prices, the questions, what is refused, and that the old part comes back when the new one does not go in. The same for a trade of the whole ship. It starts no game: the station and the money are stand-ins | 60 s |
 | `ai-radar` | The AI finds ships 50, 5,000 and 900,000 km away, as many as the radar draws, and only near ones without a radar. A far ship cannot be scanned | 120 s |
+| `flight-recorder` | The AI asks how the ship moves: docked, on a trip, and while the ship turns on and on. The warning wakes a call that waits, another call is answered meanwhile, and after damage the last minute is in the log | 150 s |
 | `gone-ships` | Ships that disappear are taken off the lists of our scripts: no warning at saving, and the game loads. A saved game that was damaged before cs47 loads too | 180 s |
+| `autopilot-arrival` | The autopilot flies from Amalthea to Thebe at 100x and brakes in time. Time slows down and comes back, and the AI hears it and overrules it | 800 s |
+| `gone-cloud` | A hyperspace cloud that is selected on the system map becomes empty, or goes away: the game goes on, and nothing stays selected. The cloud of a ship that left shows its details for two days | 120 s |
+| `time-speed` | The speed stands beside the date, its button is light and pulses, both speeds show when time runs slower than asked, and the color and a line say who set it: docked, paused, on the system map and in flight | 90 s |
+| `destination` | The flight screen, the system map and the atlas show where the ship goes and who flies: the autopilot to a moon, a port, a station and an orbit, the AI copilot, another target picked in flight, and no target. The speed beside the distance is how fast the distance really changes | 120 s |
+| `beam-saves` | A game that is saved while a beam laser fires, with a shot, a missile, an explosion, a loose piece and hyperspace clouds, loads with all of them. One without the values that cs58 added loads too | 180 s |
+| `show-in-system-map` | The menu of the system overview shows a planet, a moon, a station and the star in the system map, each with its own icon in the middle, and leaves the target alone | 90 s |
 | `lua-names` | Our game scripts use no name that nothing defines. The game would close at that line | 60 s |
 
 - **A test that hangs is stopped at its limit and fails.** So is everything it started.
@@ -74,6 +87,16 @@ Tried on 2026-12-25 with stand-ins:
 | When | What |
 | --- | --- |
 | 2026-12-30 | The tests run one after the other, unless you ask for `--together`. |
+| 2026-12-30 | `show-in-system-map`. |
+| 2026-12-30 | `destination`. |
+| 2026-12-30 | `autopilot-arrival`. |
+| 2026-12-30 | `rock-names`, `loose-ore`. |
+| 2026-12-30 | `mined-rocks`, `real-rocks`, `ai-rocks`, `rubbish`. |
+| 2026-12-30 | `mined-rocks`. |
+| 2026-12-30 | `beam-saves`. |
+| 2026-12-30 | `flight-recorder`. |
+| 2026-12-30 | `time-speed`. |
+| 2026-12-30 | `gone-cloud`. |
 | 2026-12-29 | `gone-ships`. |
 | 2026-12-29 | `distress-call`. |
 | 2026-12-29 | `escape-pod`. |

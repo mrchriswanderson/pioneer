@@ -164,6 +164,10 @@ theme.colors = {
 	navTargetDark			= styleColors.warning_300,
 	combatTarget			= styleColors.danger_300,
 	combatTargetDark		= styleColors.danger_500,
+	-- FORK: cs72 -- CustomCodeDoc/change-sets/cs72-clear-target.md
+	-- Who flies, sets the time or chose the target. The player has styleColors.primary_100
+	pilotAI					= Color "40CFFF",
+	pilotAutopilot			= Color "F0E442",
 
 	radarBackground			= styleColors.panel_900:opacity(0.60),
 	radarFrame				= styleColors.primary_500,
@@ -305,6 +309,11 @@ theme.colors = {
 	radarStation			= styleColors.accent_300,
 	radarLandingGuide		= styleColors.accent_300:opacity(0.6),
 	radarUnknown			= styleColors.gray_500,
+	radarRubbish			= styleColors.gray_600, -- FORK: cs51
+	radarMetalOre			= Color "C0603C", -- FORK: cs52: as the stones, but none like a ship, a missile, a station or a target
+	radarCarbonOre			= Color "9A6FD0", -- black would not show
+	radarMetalAlloys		= Color "F0F3F7",
+	radarPreciousMetals		= Color "FFD800",
 
 	systemMapGrid			= styleColors.panel_900,
 	systemMapGridLeg		= styleColors.gray_600,

@@ -29,7 +29,8 @@ public:
 		CMD_KAMIKAZE,
 		CMD_HOLDPOSITION,
 		CMD_FORMATION,
-		CMD_SHOOTGROUND // FORK: cs32
+		CMD_SHOOTGROUND, // FORK: cs32
+		CMD_CATCH // FORK: cs52
 	};
 
 	AICommand(DynamicBody *dBody, CmdName name) :
@@ -42,6 +43,7 @@ public:
 
 	virtual bool TimeStepUpdate() = 0;
 	bool ProcessChild(); // returns false if child is active
+	virtual const Body *GetGoal() const { return nullptr; } // FORK: cs53, the body that the ship flies to
 	virtual void GetStatusText(char *str)
 	{
 		if (m_child)
@@ -63,6 +65,9 @@ public:
 	}
 
 	CmdName GetType() const { return m_cmdName; }
+	// FORK: cs57 -- CustomCodeDoc/change-sets/cs57-destination.md
+	// Where it flies to, for the screen. nullptr when it goes to no place, such as in a fight
+	virtual Body *GetDestination() const { return nullptr; }
 
 protected:
 	DynamicBody *m_dBody;
@@ -79,7 +84,9 @@ class AICmdDock : public AICommand {
 public:
 	virtual bool TimeStepUpdate();
 	AICmdDock(DynamicBody *dBody, SpaceStation *target);
+	Body *GetDestination() const override; // FORK: cs57
 
+	virtual const Body *GetGoal() const; // FORK: cs53
 	virtual void GetStatusText(char *str);
 	virtual void SaveToJson(Json &jsonObj);
 	AICmdDock(const Json &jsonObj);
@@ -122,7 +129,11 @@ public:
 	virtual bool TimeStepUpdate();
 	AICmdFlyTo(DynamicBody *dBody, FrameId targframeId, const vector3d &posoff, double endvel, bool tangent);
 	AICmdFlyTo(DynamicBody *dBody, Body *target);
+	Body *GetDestination() const override; // FORK: cs57
 
+	virtual const Body *GetGoal() const { return m_target; } // FORK: cs53
+	void KeepReserve(double share) { m_brakeShare = 1.0 - share; } // FORK: cs53, this share of the braking is not planned with
+	void WaitForTurns() { m_waitForTurns = true; } // FORK: cs53, at 1x the engines wait while the ship turns
 	virtual void GetStatusText(char *str);
 	virtual void SaveToJson(Json &jsonObj);
 	AICmdFlyTo(const Json &jsonObj);
@@ -143,6 +154,9 @@ private:
 	vector3d m_reldir; // target direction relative to ship at last frame change
 	FrameId m_frameId; // last frame of ship
 	bool m_suicideRecovery;
+	bool m_waitForTurns = false; // FORK: cs53. Not saved, as below
+	bool m_chasesAround = false; // FORK: cs53, flies around the planet after a goal in orbit, although the way is clear. Not saved: it is found again
+	double m_brakeShare = 1.0; // FORK: cs53. Not saved: only the mining sets it, and it makes a new flight after loading
 };
 
 class AICmdFlyAround : public AICommand {
@@ -151,6 +165,7 @@ public:
 	AICmdFlyAround(DynamicBody *dBody, Body *obstructor, double relalt, int mode = 2);
 	AICmdFlyAround(DynamicBody *dBody, Body *obstructor, double alt, double vel, int mode = 1);
 
+	virtual const Body *GetGoal() const { return m_obstructor; } // FORK: cs53, the path to an orbit misses the body, but time must stay slow for it
 	virtual void GetStatusText(char *str);
 	virtual void SaveToJson(Json &jsonObj);
 	AICmdFlyAround(const Json &jsonObj);
@@ -160,6 +175,7 @@ public:
 		AICommand::OnDeleted(body);
 		// check against obstructor?
 	}
+	Body *GetDestination() const override { return m_obstructor; } // FORK: cs57
 	void SetTargPos(const vector3d &targpos)
 	{
 		m_targpos = targpos;
@@ -249,6 +265,7 @@ class AICmdFormation : public AICommand {
 public:
 	virtual bool TimeStepUpdate();
 	AICmdFormation(DynamicBody *dBody, DynamicBody *target, const vector3d &posoff);
+	Body *GetDestination() const override { return m_target; } // FORK: cs57
 
 	void GetStatusText(char *str);
 	virtual void SaveToJson(Json &jsonObj);
@@ -282,6 +299,31 @@ private:
 	Planet *m_target = nullptr;
 	double m_hitTime = 0.0; // when the shot reaches the ground, 0 before the shot
 	bool m_firing = false;	// not saved: after loading, the ship aims again
+	uint32_t m_group = 0;
+	const Body *m_oldAim = nullptr;
+
+	int m_targetIndex; // used during deserialisation
+};
+
+// FORK: cs52 -- CustomCodeDoc/change-sets/cs52-real-rocks.md, in src/ShipAICmdMine.cpp
+// Takes loose cargo gently with the scoop. With shoot: stays away from it and fires the mining cannon until it breaks
+class AICmdCatch : public AICommand {
+public:
+	virtual bool TimeStepUpdate();
+	AICmdCatch(DynamicBody *dBody, Body *target, bool shoot);
+	AICmdCatch(const Json &jsonObj);
+	~AICmdCatch();
+
+	virtual void SaveToJson(Json &jsonObj);
+	virtual void PostLoadFixup(Space *space);
+	virtual void OnDeleted(const Body *body);
+
+private:
+	void HoldFire();
+
+	Body *m_target = nullptr;
+	bool m_shoot = false;
+	bool m_firing = false; // not saved
 	uint32_t m_group = 0;
 	const Body *m_oldAim = nullptr;
 

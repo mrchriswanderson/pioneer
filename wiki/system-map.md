@@ -92,7 +92,7 @@ They are two points on the orbit of a planet or moon. **L4 runs 60 degrees ahead
 
 On the map itself both look alike, so read the name. A cloud lasts for two days at most. **An arrival disappears from the map as soon as its ship has come out.** In the flight view, the empty cloud stays for a while, with the name *Arrival (Remnant)*.
 
-> **Warning: do not leave an arrival selected.** By the code, the game closes with an error when the ship of a selected **Arrival** comes out while the map is open. We have not seen it happen, but be careful: **save first, and click an empty spot before the ship arrives.** Details: [issue 154](https://github.com/mrchriswanderson/pioneer/issues/154).
+> **Known problem: do not leave an arrival selected.** When the ship of a selected **Arrival** comes out while the map is open, the panel with the facts on the left goes blank. It stays blank until you start the game again. The game itself goes on. **Click an empty spot before the ship arrives.** Also close the right-click menu of a cloud or ship in time: by the code, the game can close when its ship or cloud goes away, though nobody has seen that. The fix comes with r3.2. Details: [issue 154](https://github.com/mrchriswanderson/pioneer/issues/154).
 
 ### What are they good for?
 

@@ -1185,6 +1185,28 @@ static int l_ship_get_turn_time(lua_State *l)
 	return 1;
 }
 
+/* Method: GetMotion
+ *
+ * FORK: cs74 -- CustomCodeDoc/change-sets/cs74-flight-recorder.md
+ * Returns how the ship turns and how its engines push now, all along its own axes: x to the right, y up, z to the back
+ *
+ * Returns:
+ *
+ *   turning - vector, radians per second around each axis
+ *   turnThrusters - vector, how hard the thrusters turn the ship, from -1 to 1
+ *   push - vector, the acceleration by the engines in m/s/s, without gravity
+ *
+ */
+static int l_ship_get_motion(lua_State *l)
+{
+	Ship *s = LuaObject<Ship>::CheckFromLua(1);
+	const Propulsion *prop = s->GetComponent<Propulsion>();
+	LuaPush<vector3d>(l, s->GetAngVelocity() * s->GetOrient());
+	LuaPush<vector3d>(l, prop->GetAngThrusterState());
+	LuaPush<vector3d>(l, prop->GetActualLinThrust() / s->GetMass());
+	return 3;
+}
+
 /* Method: GetOrbit
  *
  * Returns current orbital parameters in a table
@@ -1326,7 +1348,7 @@ static int l_ship_ai_shoot_ground(lua_State *l)
 /*
  * Method: AICatch
  *
- * Fly into a cargo body, so that the cargo scoop takes it. Ends when it is gone.
+ * Fly gently into a cargo body, so that the cargo scoop takes it. Ends when it is gone, or too near to the ground.
  *
  * > ship:AICatch(cargobody)
  */
@@ -1335,7 +1357,24 @@ static int l_ship_ai_catch(lua_State *l)
 	Ship *s = LuaObject<Ship>::CheckFromLua(1);
 	if (s->GetFlightState() == Ship::HYPERSPACE)
 		return luaL_error(l, "Ship:AICatch() cannot be called on a ship in hyperspace");
-	s->AIKamikaze(LuaObject<CargoBody>::CheckFromLua(2));
+	s->AICatch(LuaObject<CargoBody>::CheckFromLua(2), false); // FORK: cs52
+	return 0;
+}
+
+// FORK: cs52 -- CustomCodeDoc/change-sets/cs52-real-rocks.md
+/*
+ * Method: AIBreak
+ *
+ * Stay near a mined rock and fire the mining cannon at it. Ends when it is gone, or too near to the ground.
+ *
+ * > ship:AIBreak(cargobody)
+ */
+static int l_ship_ai_break(lua_State *l)
+{
+	Ship *s = LuaObject<Ship>::CheckFromLua(1);
+	if (s->GetFlightState() == Ship::HYPERSPACE)
+		return luaL_error(l, "Ship:AIBreak() cannot be called on a ship in hyperspace");
+	s->AICatch(LuaObject<CargoBody>::CheckFromLua(2), true);
 	return 0;
 }
 
@@ -1463,6 +1502,19 @@ static int l_ship_get_current_ai_command(lua_State *l)
 	}
 }
 
+// FORK: cs57 -- CustomCodeDoc/change-sets/cs57-destination.md
+// The body that the autopilot flies to, or nil. It can differ from the navigation target, which the player may change during a flight
+static int l_ship_get_ai_destination(lua_State *l)
+{
+	const AICommand *cmd = LuaObject<Ship>::CheckFromLua(1)->GetAICommand();
+	Body *body = cmd ? cmd->GetDestination() : nullptr;
+	if (body)
+		LuaObject<Body>::PushToLua(body);
+	else
+		lua_pushnil(l);
+	return 1;
+}
+
 /*
  * Method: CancelAI
  *
@@ -1544,6 +1596,7 @@ void LuaObject<Ship>::RegisterClass()
 		{ "AIKill", l_ship_ai_kill },
 		{ "AIKamikaze", l_ship_ai_kamikaze },
 		{ "AIShootGround", l_ship_ai_shoot_ground }, // FORK: cs32
+		{ "AIBreak", l_ship_ai_break }, // FORK: cs52
 		{ "AICatch", l_ship_ai_catch }, // FORK: cs32
 		{ "AIFlyTo", l_ship_ai_fly_to },
 		{ "AIDockWith", l_ship_ai_dock_with },
@@ -1567,6 +1620,7 @@ void LuaObject<Ship>::RegisterClass()
 		{ "GetThrusterState", l_ship_get_thruster_state },
 		{ "GetThrusterAcceleration", l_ship_get_thruster_acceleration },
 		{ "GetTurnTime", l_ship_get_turn_time }, // FORK: cs16
+		{ "GetMotion", l_ship_get_motion }, // FORK: cs74
 		{ "SetShieldsPercent", l_ship_set_shields_percent }, // FORK: cs22
 		{ "GetOrbit", l_ship_get_orbit },
 
@@ -1590,6 +1644,7 @@ void LuaObject<Ship>::RegisterClass()
 		{ "GetFlightControlState", l_ship_get_flight_control_state },
 		{ "SetFlightControlState", l_ship_set_flight_control_state },
 		{ "GetCurrentAICommand", l_ship_get_current_ai_command },
+		{ "GetAIDestination", l_ship_get_ai_destination }, // FORK: cs57
 
 		{ 0, 0 }
 	};

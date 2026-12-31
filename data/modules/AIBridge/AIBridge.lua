@@ -21,6 +21,9 @@ local SpaceStation = require 'SpaceStation'
 local PlayerState = require 'PlayerState'
 local ShipDef = require 'ShipDef'
 local ui = require 'pigui'
+local TimeInfo = require 'pigui.modules.time-info' -- cs56
+local Destination = require 'pigui.modules.destination' -- cs57
+local ShipData = require 'ShipData' -- cs74
 local Practice = require 'modules.AIBridge.Practice'
 local Scan = require 'modules.AIBridge.Scan'
 local Memory = require 'modules.AIBridge.Memory' -- cs19
@@ -81,6 +84,9 @@ end
 local S
 local client, lastCall   -- the AI that is connected, and the real time of its last call
 local waits = {}         -- the calls of 'wait' that are still open
+
+Destination.aiProgram = function() return S and S.program end -- cs57
+ShipData.program = function() if S and S.program then return S.program.action, S.program.target end end -- cs74
 
 local function newState()
 	return {
@@ -179,6 +185,7 @@ local function measure(target)
 	end
 	if P.frameBody and P:GetFlightState() == 'FLYING' then
 		m.near = P.frameBody.label
+		m.speed_m_s = round(P:GetVelocityRelTo(P.frameBody):length(), 1) -- cs52: also without a program
 		m.altitude_km = km(P:GetAltitudeRelTo(P.frameBody))
 		local o = P:GetOrbit()
 		if o and o.eccentricity >= 0 and o.eccentricity < 1 then
@@ -199,6 +206,19 @@ local hasRadar = Sensors.hasRadar
 local function shipHandle(s)
 	if not S.handles[s] then S.shipCount = S.shipCount + 1; S.handles[s] = 'ship:' .. S.shipCount end
 	return S.handles[s]
+end
+
+-- cs52: loose cargo has handles too
+local function cargoHandle(b)
+	if not S.handles[b] then S.cargoCount = (S.cargoCount or 0) + 1; S.handles[b] = 'cargo:' .. S.cargoCount end
+	return S.handles[b]
+end
+
+local function findCargo(handle)
+	for b, h in pairs(S.handles) do
+		if h == handle and b:exists() then return b end
+	end
+	error("there is no loose cargo '" .. tostring(handle) .. "' any more. Look with pioneer_radar and kind 'cargo'. Nothing was done.", 0)
 end
 
 local function scannerLevel() return Game.player["target_scanner_level_cap"] or 0 end
@@ -237,6 +257,7 @@ end
 local function onRadar(a)
 	return Sensors.list(a, array, function(t)
 		if t.kind == 'ship' then return contact(t.body, t.d) end
+		if t.kind == 'cargo' then return Mining.describe(t.body, cargoHandle(t.body), t.d) end -- cs52
 		return { kind = t.kind, name = t.name, distance_km = km(t.d) }
 	end)
 end
@@ -269,7 +290,7 @@ local function nearby(a)
 		local kind = kindOf(b)
 		if (not want or b.label:lower():find(want, 1, true)) and (not a.kind or kind == a.kind) then
 			local parent = b:GetSystemBody() and b:GetSystemBody().parent
-			found[#found + 1] = { handle = handleOf(b), name = b.label, kind = kind, asteroid = Mining.isAsteroid(b) or nil, d = P:DistanceTo(b), at = parent and parent.name or nil }
+			found[#found + 1] = { handle = handleOf(b), name = b.label, kind = kind, asteroid = Mining.isAsteroid(b) or nil, floating_ore_t = Mining.isAsteroid(b) and Mining.floating(b) or nil, d = P:DistanceTo(b), at = parent and parent.name or nil }
 		end
 	end
 	table.sort(found, function(x, y) return x.d < y.d end)
@@ -367,6 +388,7 @@ local function status(a)
 			money = round(PlayerState.GetMoney()),
 		},
 		place = measure(nil),
+		motion = ShipData.short(), -- cs74
 		nav_target = brief(P:GetNavTarget()),
 		program = programInfo(S.program),
 		standing_order = S.orders,
@@ -430,7 +452,7 @@ end
 local function prices(a)
 	local station, out = dockedStation(), array()
 	local hold = Game.player:GetComponent('CargoManager')
-	local fee, want = Economy.TradeFeeSplit * 0.01, a.name and a.name:lower()
+	local fee, want = Economy.TradeFeeSplit * 0.01, a.name and a.name:lower():gsub('_', ' ') -- cs61: as in 'keep' and the cargo
 	local found = 0
 	for id, item in pairs(Commodities) do
 		local label = item:GetName()
@@ -624,7 +646,7 @@ end
 local function money(x) return Format.Money(x, true) end
 
 local function findGoods(name)
-	local want, part = name:lower(), {}
+	local want, part = name:lower():gsub('_', ' '), {} -- cs61: "precious_metals", as in 'keep' and the cargo
 	for id, item in pairs(Commodities) do
 		if item.purchasable and Game.system:IsCommodityLegal(id) then
 			local label = item:GetName():lower()
@@ -895,6 +917,8 @@ local function check(a)
 end
 
 -- What the AI does by itself, and what it asks the player
+local concern
+do -- cs61: a block, because Lua allows only 200 local names at the top of a file, and this one was full
 local ILLEGAL = { goods = 'it is about illegal goods', arms = 'it is about weapons for a dealer' }
 
 -- Why a mission is illegal, or nil
@@ -918,7 +942,7 @@ local function riskyJob(ad)
 end
 
 -- Why the player has to be asked, or nil
-local function concern(station, a, deal)
+function concern(station, a, deal)
 	if not S.allowed then return 'the player has the controls' end
 	if fullAutonomy() then return nil end -- cs36
 	if a.action == 'accept_mission' then
@@ -939,6 +963,7 @@ local function concern(station, a, deal)
 		return 'you have spent ' .. money(purse.total) .. ' since the player set the limit. They can start a new count in the window'
 	end
 end
+end -- of the block for 'concern'
 
 local BIG_DEAL = 1000  -- from this price on, the Log Book keeps what the AI did in full autonomy (cs36)
 
@@ -1023,6 +1048,7 @@ end
 local function finish(state, reason)
 	local p = S.program
 	if not p then return end
+	if state ~= 'reached' then ShipData.keep(p.label .. ' ' .. state .. ': ' .. reason) end -- cs74
 	S.program = nil
 	p.state, p.reason, p.measured = state, reason, measure(p.target)
 	S.last = p
@@ -1134,7 +1160,7 @@ local function updateJump(p)
 	if P:GetWheelState() == 1 then P:ToggleWheelState() end
 	if p.state == 'leaving' then
 		p.state = 'getting away'
-		if p.accel then Game.SetTimeAcceleration(p.accel) end
+		if p.accel then Game.SetTimeAcceleration(p.accel) TimeInfo.set('ai') end -- cs56
 	end
 	if P:GetWheelState() ~= 0 then return end -- with the landing gear down the game breaks the jump off
 	if not Stars.farEnough() then
@@ -1191,6 +1217,7 @@ local function watch()
 		closing > 0 and 'coming nearer' or 'moving away', math.abs(round(closing)))
 	if accel ~= '1x' then
 		Game.SetTimeAcceleration('1x')
+		TimeInfo.set('game', 'because an unknown ship is near') -- cs56
 		if S.program then S.program.accel = nil end
 		S.slowed = { accel = accel, waited = 0, program = S.program }
 		text = text .. string.format('. Time went from %s down to 1x. Scan the ship with pioneer_scan and tell the player in one sentence what you think. If it looks harmless, %s', accel,
@@ -1201,12 +1228,52 @@ local function watch()
 	event(text, 'an unknown ship is near')
 end
 
+-- cs53: the autopilot slows time down before it reaches something, and the speed that was asked for comes back afterwards. The AI and the player hear why.
+-- The first step down, the step to 1x and the way back end the AI's wait. The steps between only ride along with the next answer.
+local function tellWarp()
+	local P = Game.player
+	if Game.paused then return end
+	local now, asked = Game.GetTimeAcceleration(), Game.GetRequestedTimeAcceleration()
+	local was, name, distance, seconds, goal = S.warp, Game.GetSlowedFor()
+	local function tell(text, wake)
+		event(text, wake)
+		if S.allowed then chatLine('note', text) else require 'Comms'.Message(text) end
+	end
+	if name then
+		if was and was.now == now and was.asked == asked and was.name == name then return end
+		-- time goes up and down near a moon. The same step for the same body is news only once in a while
+		local told, key = S.warpTold or {}, name .. now
+		S.warp, S.warpTold = { now = now, asked = asked, name = name }, told
+		if was and tonumber(now:match('%d+')) >= tonumber(was.now:match('%d+')) then return end -- another body, or a little faster again
+		if told[key] and Engine.ticks - told[key] < 60000 then return end
+		told[key] = Engine.ticks
+		tell(string.format('The autopilot slowed time from %s to %s: %s is %g km away%s. %s',
+			was and was.now or asked, now, name, km(distance), seconds and string.format(', about %d s', round(seconds)) or '',
+			goal and 'The ship flies to it, so time stays slow until it is there' or string.format('Time goes back to %s by itself when the way is clear', asked)),
+			(now == '1x' and 'the autopilot slowed time to 1x' or not was and 'the autopilot slowed time down'))
+	elseif was then
+		S.warp = nil
+		-- not when the flight is over, or when somebody has chosen another speed
+		if now == was.asked and asked == was.asked and P:GetFlightState() == 'FLYING' then
+			tell(string.format('%s is no longer in the way. Time goes at %s again', was.name, now), 'time goes fast again')
+		end
+	end
+end
+
 local function updateProgram()
 	if S.react then local by = S.react; S.react = nil; react(by) end
 	if S.allowed then defend() end
 	local p, P = S.program, Game.player
 	if not p then return end
 	if p.action == 'jump' then return updateJump(p) end
+	if p.action == 'catch' or p.action == 'break' then -- cs52
+		local state, reason = Mining.updateOne(p)
+		if state then
+			finish(state, reason)
+			if P:GetFlightState() == 'FLYING' then Mining.hover() end
+		end
+		return
+	end
 	if not p.target:exists() then
 		if p.action ~= 'attack' then return finish('failed', 'the target is gone') end
 		finish(p.destroyed and 'reached' or 'ended', p.destroyed and 'the other ship is destroyed' or 'the other ship is gone')
@@ -1219,7 +1286,7 @@ local function updateProgram()
 		if flight ~= 'FLYING' then return end
 		if P:GetWheelState() == 1 then P:ToggleWheelState() end
 		p.state = 'flying'
-		if p.accel then Game.SetTimeAcceleration(p.accel) end
+		if p.accel then Game.SetTimeAcceleration(p.accel) TimeInfo.set('ai') end -- cs56
 		return
 	end
 	if p.action == 'mine' then -- cs32
@@ -1241,16 +1308,24 @@ local function updateProgram()
 		return finish(ok and 'reached' or 'ended', ok and yes or no)
 	end
 	-- a command of the mining may have ended in this very frame, and its event comes in the next one
-	p.idle = not P:GetCurrentAICommand() and not Game.paused and (p.idle or 0) + 1 or 0
+	p.idle = not P:GetCurrentAICommand() and not Game.paused and not p.holding and (p.idle or 0) + 1 or 0
 	if p.frames > 5 and p.idle > (p.action == 'mine' and 10 or 0) then
 		finish('stopped', 'the autopilot was switched off in the game')
 	end
 end
 
+-- cs74: a warning about the flight wakes a waiting AI. The ship flies on: what to do is for the AI and the player to say
+local function tellMotion()
+	local text, why = ShipData.update()
+	if not text then return end
+	event(text .. '. pioneer_telemetry shows the details', why)
+	chatLine('note', text:sub(1, 1):upper() .. text:sub(2))
+end
+
 local function stopProgram(reason)
 	if not S.program then return false end
 	if S.program.state == 'charging' then Game.player:AbortHyperjump() end
-	local mining = S.program.action == 'mine'
+	local mining = S.program.action == 'mine' or S.program.action == 'catch' or S.program.action == 'break' -- cs52
 	finish('stopped', reason)
 	local flight = Game.player:GetFlightState()
 	if mining and flight == 'FLYING' then return Mining.hover() end -- cs32
@@ -1679,6 +1754,21 @@ function jump(a)
 	return ask('Jump to ' .. about.name .. ', where there is no fuel and no way back', function() go() end)
 end
 
+-- cs52: catch or break one chosen piece
+local function oneRock(a)
+	if Practice.active then error('not in a practice game. Nothing was done.', 0) end
+	if not a.target then error("a target is needed: a handle from pioneer_radar with kind 'cargo'. Nothing was done.", 0) end
+	local b = findCargo(a.target)
+	local why = Mining.whyNot(b, a.action)
+	if why then error(why .. '. Nothing was done.', 0) end
+	local _, replaced = readyToGo()
+	local p = { action = a.action, target = b, targetInfo = { handle = a.target, name = b.label, kind = 'cargo' }, label = (a.action == 'catch' and 'Catching ' or 'Breaking ') .. b.label, state = 'flying' }
+	Mining.startOne(p)
+	S.program = p
+	chatLine('note', p.label .. ' started')
+	return { started = programInfo(p), replaced = replaced, next = 'use pioneer_wait' }
+end
+
 local accels = { paused = true, ['1x'] = true, ['10x'] = true, ['100x'] = true, ['1000x'] = true, ['10000x'] = true }
 
 -- ---------------------------------------------------------------------------------------------------------------------
@@ -1749,9 +1839,9 @@ local commands = {
 
 	nearby = { args = { name = 'string', kind = 'string', limit = 'number' }, run = nearby },
 
-	radar = { args = { target = 'string', name = 'string', kind = 'string', flying = 'boolean', distance_km = 'number', limit = 'number', skip = 'number' }, run = function(a) -- cs37
+	radar = { args = { target = 'string', name = 'string', kind = 'string', flying = 'boolean', distance_km = 'number', limit = 'number', skip = 'number', fixed = 'boolean' }, run = function(a) -- cs37, cs74: fixed
 		local one = a.target and findShip(a.target)
-		local out = onRadar({ body = one, name = a.name, kind = a.kind, flying = a.flying, distance_km = a.distance_km, limit = a.limit, skip = a.skip })
+		local out = onRadar({ body = one, name = a.name, kind = a.kind, flying = a.flying, distance_km = a.distance_km, limit = a.limit, skip = a.skip, fixed = a.fixed })
 		if one and out.found == 0 then error(one.label .. ' is out of sight now. Nothing was done.', 0) end
 		return out
 	end },
@@ -1782,6 +1872,7 @@ local commands = {
 		mayFly()
 		local b = findBody(a.target)
 		Game.player:SetNavTarget(b)
+		Destination.setByAI(b) -- cs57
 		return { nav_target = brief(b), distance_km = km(Game.player:DistanceTo(b)) }
 	end },
 
@@ -1793,14 +1884,16 @@ local commands = {
 
 	fight = { args = { action = 'string', target = 'string', run_below_hull = 'number', if_attacked = 'string', mask = 'string' }, run = fight },
 
-	fly = { args = { action = 'string', target = 'string', orbit = 'string', tons = 'number' }, run = function(a)
+	fly = { args = { action = 'string', target = 'string', orbit = 'string', tons = 'number', keep = 'string', max_tons = 'number', clean = 'boolean', floating = 'boolean' }, run = function(a)
 		local P = Game.player
 		if a.action == 'stop' then
 			if Game.InHyperspace() then error('the ship is in hyperspace. It cannot stop there. Nothing was done.', 0) end
+			local mining = S.program and (S.program.action == 'mine' or S.program.action == 'catch' or S.program.action == 'break') -- cs52: B-250
 			local stopped = stopProgram('stopped by the AI')
-			return { stopped = stopped, note = stopped and 'the ship holds its speed' or 'no program of yours was running' }
+			return { stopped = stopped, note = not stopped and 'no program of yours was running' or mining and 'the ship brakes, and then stays where it is' or 'the ship holds its speed' }
 		end
 		mayFly()
+		if a.action == 'catch' or a.action == 'break' then return oneRock(a) end -- cs52
 		if a.action ~= 'fly_to' and a.action ~= 'orbit' and a.action ~= 'dock' and a.action ~= 'mine' then error('unknown action. Nothing was done.', 0) end
 		if not a.target then error('a target is needed. Nothing was done.', 0) end
 		local b = findBody(a.target)
@@ -1812,13 +1905,15 @@ local commands = {
 		if a.action == 'mine' then -- cs32
 			if Practice.active then error('not in a practice game. Nothing was done.', 0) end
 			local why = Mining.why(b)
+			if not why then a.keep, why = Mining.kinds(a.keep) end -- cs52
 			if why then error(why .. '. Nothing was done.', 0) end
 		end
 		local state, replaced = readyToGo()
 		local orbit = a.action == 'orbit' and (a.orbit or 'low') or nil
 		local label = ({ fly_to = 'Flight to ', dock = 'Docking at ', orbit = 'Orbit around ', mine = 'Mining on ' })[a.action] .. info.name
-		local p = { action = a.action, orbit = orbit, target = b, targetInfo = info, label = label, state = 'leaving', tons = a.tons }
+		local p = { action = a.action, orbit = orbit, target = b, targetInfo = info, label = label, state = 'leaving', tons = a.tons, keep = a.keep, max_tons = a.max_tons, clean = a.clean ~= false, floating = a.floating ~= false } -- cs52: keep, max_tons, clean. cs61: floating
 		P:SetNavTarget(b)
+		Destination.setByAI(b) -- cs57
 		-- The autopilot comes before the undocking. Without a running program the game takes the pilot for a human,
 		-- and leaves the ship inside the station for them to fly out.
 		startAutopilot(p)
@@ -1828,13 +1923,35 @@ local commands = {
 		return { started = programInfo(p), replaced = replaced, next = 'use pioneer_wait; pioneer_time makes a long trip shorter' }
 	end },
 
-	time = { args = { acceleration = 'string' }, run = function(a)
+	-- cs74: only looks, so it needs no permission
+	telemetry = { args = { last_s = 'number' }, run = function(a)
+		local s = math.max(0, math.min(a.last_s or 10, 60))
+		local now, rows = ShipData.now(), array()
+		if not now then error('the ship is in hyperspace: there is nothing to measure.', 0) end
+		if s > 0 then for i, r in ipairs(ShipData.last(s)) do rows[i] = array(r) end end
+		return { now = now, summary = s > 0 and ShipData.summary(s) or nil, columns = #rows > 0 and array(ShipData.columns) or nil, last = #rows > 0 and rows or nil }
+	end },
+
+	time = { args = { acceleration = 'string', ignore_slowdown = 'string' }, run = function(a)
 		mayFly()
 		if not accels[a.acceleration] then error('unknown time acceleration. Nothing was done.', 0) end
+		if a.ignore_slowdown then -- cs53: the AI may overrule the autopilot, for this one body only (Chris)
+			local name, distance, seconds, hits, refused = Game.IgnoreSlowdown()
+			if not name then error('the autopilot is not slowing time down now. Nothing was done.', 0) end
+			if refused then error(name .. ' is where the autopilot takes the ship, and it is less than 5 minutes away. Time stays slow until the ship is there, or it could crash into it. Nothing was done.', 0) end
+			S.warp = nil
+			Game.SetTimeAcceleration(a.acceleration)
+			local reason = a.ignore_slowdown:sub(1, 200)
+			chatLine('note', string.format('The AI does not slow down for %s: %s', name, reason))
+			print(string.format('[AIBridge] slowdown for %s ignored at %g km, %s asked: %s', name, km(distance), a.acceleration, reason))
+			return { asked = a.acceleration, ignored = name, distance_km = km(distance),
+				warning = hits and string.format('the ship is on course to hit %s. Without braking or turning that is in about %d s of game time', name, round(seconds / 2)) or nil,
+				note = 'this counts only for ' .. name .. ', until the ship has passed it. The next thing on the way slows time down again' }
+		end
 		-- the game drops back to 10x while a ship leaves a station, so ask again when it is out
 		if S.program and S.program.state == 'leaving' then S.program.accel = a.acceleration end
 		Game.SetTimeAcceleration(a.acceleration)
-		return { asked = a.acceleration, note = 'near ships, stations and planets the game uses less by itself. It goes back to 1x when your program ends.' }
+		return { asked = a.acceleration, note = 'near ships, stations and planets the game uses less by itself, tells you why, and goes back to this speed when the way is clear. It goes back to 1x when your program ends.' }
 	end },
 
 	say = { args = { text = 'string' }, run = function(a)
@@ -1858,6 +1975,7 @@ local function handle(req)
 	end
 	local ok, r = pcall(c.run, args)
 	if not ok then return nil, tostring(r) end
+	if req.method == 'time' or args.sleep then TimeInfo.set('ai') end -- cs56
 	return r
 end
 
@@ -1949,6 +2067,8 @@ end
 -- ---------------------------------------------------------------------------------------------------------------------
 -- The window
 
+local draw
+do -- cs61: a block, as above for 'concern'
 local colors = ui.theme.colors
 local la = Lang.GetResource('module-alliances') -- cs18
 
@@ -2022,7 +2142,7 @@ local function setJobs(asks)
 	end
 end
 
-local function draw()
+function draw()
 	if not textStep then findTextStep() end
 	local percent = TEXT_STEPS[textStep] / 100
 	local size = Vector2(math.min(ui.screenWidth * 0.24 * percent, ui.screenWidth - 24), math.min(ui.screenHeight * 0.36 * math.max(percent, 1), ui.screenHeight - 24))
@@ -2167,6 +2287,7 @@ local function draw()
 		end)
 	end)
 end
+end -- of the block for 'draw'
 
 -- ---------------------------------------------------------------------------------------------------------------------
 -- Hooks into the game
@@ -2214,7 +2335,7 @@ Event.Register('onShipHit', function(ship, by)
 end)
 Event.Register('onShipCollided', function(ship, o)
 	if not S or not ship:IsPlayer() then return end
-	if S.program and S.program.action == 'mine' and o and o:isa('CargoBody') then return end -- cs32: that is how a piece is caught
+	if S.program and S.program.mined and o and o:isa('CargoBody') then return end -- cs32: that is how a piece is caught
 	event('the ship bumped into ' .. (o and o.label or 'something'), true)
 end)
 playerEvent('onEnterSystem', function() Stars.forget(); return 'arrived in ' .. Game.system.name end)
@@ -2225,6 +2346,8 @@ end)
 
 Event.Register('onGameStart', function()
 	S = newState()
+	Destination.setByAI(nil) -- cs57
+	ShipData.reset() -- cs74
 	waits = {}
 	local kept = Practice.carried()
 	if kept then S.allowed, S.orders = kept.allowed, kept.orders end
@@ -2251,8 +2374,15 @@ Event.Register('onGameEnd', function()
 end)
 
 -- cs32
-Event.Register('onShipScoopCargo', function(ship, success, goods)
-	if S and S.program and S.program.action == 'mine' and ship:IsPlayer() then Mining.scooped(S.program, success, goods) end
+Event.Register('onShipScoopCargo', function(ship, success, goods, tons)
+	if S and S.program and S.program.mined and ship:IsPlayer() then Mining.scooped(S.program, success, goods, tons) end -- cs52: tons, and a single catch
+end)
+
+-- cs52: something of value was in a rubbish rock. The mining program catches it by itself, like every good rock
+Event.Register('onFoundInRubbish', function(piece)
+	if not S or not piece:exists() then return end
+	event(string.format('found %s inside the rubbish: %d t', piece.label:lower(), piece:GetTons()))
+	if S.program and S.program.mined then Mining.found(S.program, piece) end
 end)
 
 -- FORK: cs07
@@ -2269,6 +2399,7 @@ Masks.news = function(text) if S then event(text); chatLine('note', text) end en
 EscapePod.news = function(text, wake) if S then event(text, wake); chatLine('note', text) end end
 Event.Register('onPlayerShipLost', function()
 	if not S then return end
+	ShipData.keep('the ship is lost') -- cs74
 	finish('failed', 'the ship is lost')
 	S.react, S.offer = nil, nil
 	endFight('lost the ship')
@@ -2289,6 +2420,8 @@ Practice.orders = function() return S.allowed and S.orders.if_attacked .. ' ' ..
 ui.registerModule('game', { id = 'ai-bridge', showInHyperspace = true, draw = function()
 	if not S or not Game.player or not AIBridge.Port() then return end
 	updateProgram()
+	tellWarp()
+	tellMotion() -- cs74
 	watchFight()
 	watch()
 	Practice.update()

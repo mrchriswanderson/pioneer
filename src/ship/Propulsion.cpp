@@ -481,7 +481,7 @@ void Propulsion::AIMatchAngVelObjSpace(const vector3d &angvel, const vector3d &p
 }
 
 // get updir as close as possible just using roll thrusters
-double Propulsion::AIFaceUpdir(const vector3d &updir, double av)
+double Propulsion::AIFaceUpdir(const vector3d &updir, double av, double calmTime)
 {
 	double maxAccel = GetTurnAccel().z; // FORK: cs16
 	double frameAccel = maxAccel * Pi::game->GetTimeStep();
@@ -492,7 +492,13 @@ double Propulsion::AIFaceUpdir(const vector3d &updir, double av)
 	uphead.Normalize(); // only care about roll axis
 
 	double ang = 0.0, dav = 0.0;
-	if (uphead.y < 0.99999999) {
+	if (calmTime > Pi::game->GetTimeStep()) {
+		// FORK: cs53 -- turn along with the station, and close the rest of the angle slowly. Without the sign of av, the ship turned with and against the station in turn
+		const double off = -atan2(uphead.x, uphead.y);
+		ang = std::abs(off);
+		const double closing = std::min(calc_ivel_pos(ang, 0.0, maxAccel), ang / calmTime);
+		dav = Clamp(av + std::copysign(closing, off), -std::max(m_turning.maxRate, std::abs(av)), std::max(m_turning.maxRate, std::abs(av)));
+	} else if (uphead.y < 0.99999999) {
 		ang = acos(Clamp(uphead.y, -1.0, 1.0));					 // scalar angle from head to curhead
 		double iangvel = std::min(av + calc_ivel_pos(ang, 0.0, maxAccel), std::max(m_turning.maxRate, av)); // ideal angvel at current time. FORK: cs16, the limit
 
@@ -519,7 +525,7 @@ double Propulsion::AIFaceUpdir(const vector3d &updir, double av)
 // Applies thrust directly
 // old: returns whether it can reach that direction in this frame
 // returns angle to target
-double Propulsion::AIFaceDirection(const vector3d &dir, double av)
+double Propulsion::AIFaceDirection(const vector3d &dir, double av, double calmTime)
 {
 	const vector3d axisAccel = GetTurnAccel(); // FORK: cs16
 
@@ -527,15 +533,19 @@ double Propulsion::AIFaceDirection(const vector3d &dir, double av)
 	vector3d dav(0.0, 0.0, 0.0);							   // desired angular velocity
 
 	double ang = 0.0;
-	if (head.z > -0.99999999) {
-		ang = acos(Clamp(-head.z, -1.0, 1.0));					 // scalar angle from head to curhead
+	// FORK: cs53 -- acos sees no angle below 0.0001, and then the ship jumps from "on target" to a full correction
+	const bool calm = calmTime > Pi::game->GetTimeStep();
+	const double side = sqrt(head.x * head.x + head.y * head.y);
+	if (calm ? side > 1e-12 || head.z > 0.0 : head.z > -0.99999999) {
+		ang = calm ? atan2(side, -head.z) : acos(Clamp(-head.z, -1.0, 1.0)); // scalar angle from head to curhead
 
 		// Normalize (head.x, head.y) to give desired angvel direction
 		if (head.z > 0.999999) head.x = 1.0;
 		double head2dnorm = 1.0 / sqrt(head.x * head.x + head.y * head.y); // NAN fix shouldn't be necessary if inputs are normalized
 		// FORK: cs16 -- the acceleration around the axis of this turn, and the limit
 		const double maxAccel = GetTurnAccel(vector3d(head.y * head2dnorm, -head.x * head2dnorm, 0.0));
-		const double iangvel = std::min(av + calc_ivel_pos(ang, 0.0, maxAccel), std::max(m_turning.maxRate, av)); // ideal angvel at current time
+		double iangvel = std::min(av + calc_ivel_pos(ang, 0.0, maxAccel), std::max(m_turning.maxRate, av)); // ideal angvel at current time
+		if (calm) iangvel = std::min(iangvel, av + ang / calmTime); // FORK: cs53
 		dav.x = head.y * head2dnorm * iangvel;
 		dav.y = -head.x * head2dnorm * iangvel;
 	}

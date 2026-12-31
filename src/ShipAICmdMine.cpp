@@ -6,6 +6,7 @@
 // One shot of the mining cannon into the ground of an asteroid. The ship flies there, stays above the ground with its bow down,
 // fires once, and the command ends when the shot must have hit. It decides nothing: which piece to catch, and when to stop, is up to the caller.
 
+#include "CargoBody.h"
 #include "Frame.h"
 #include "Game.h"
 #include "JsonUtils.h"
@@ -17,8 +18,11 @@
 #include "ship/GunManager.h"
 #include "ship/Propulsion.h"
 
-static constexpr double HEIGHT = 1500.0;		   // metres above the ground: time enough to get in the way of a piece
+static constexpr double HEIGHT = 600.0;		   // metres above the ground. FORK: cs52: the rocks are slower now, so the ship is nearer
+static constexpr double HANDOVER = 4500.0;	   // metres: from here the last way is quicker without AICmdFlyTo
 static constexpr double NEAR_HEIGHT = 15000.0;	   // below this the ship goes back to HEIGHT by itself, without the long way of AICmdFlyTo
+static constexpr double RESERVE = 0.2;			   // FORK: cs53: the way down to the ground is planned with this share of the braking kept back
+static constexpr double FAST_HEIGHT = 3000.0;	   // FORK: cs53: the fast way down ends here, clear of the hills beside the path
 static constexpr double MAX_DRIFT = 20.0;		   // m/s along the ground at the moment of the shot
 static constexpr double AIM_ERROR = DEG2RAD(1.0);
 
@@ -107,10 +111,21 @@ bool AICmdShootGround::TimeStepUpdate()
 	const double altitude = pos.Length() - terrain;
 
 	const bool flying = ship->GetFlightState() == Ship::FLYING;
-	if (!m_child && (!flying || altitude > NEAR_HEIGHT))
-		m_child.reset(new AICmdFlyTo(ship, ground, up * (terrain + height), 0.0, false));
+	// FORK: cs53 -- CustomCodeDoc/change-sets/cs53-autopilot-arrival.md. The way that the ship needs to stop with the reverse thrusters, which point
+	// at the ground here. AICmdFlyTo brakes with the main engines, and during the turn between the two the ship hardly brakes
+	const double speed = ship->GetVelocityRelTo(ground).Length();
+	const double stopping = speed * speed / (2.0 * (1.0 - RESERVE) * std::min(m_prop->GetAccelRev(), m_prop->GetAccelFwd()));
+	const double turning = speed * m_prop->GetTurnTime(M_PI);
+	const double left = altitude - height;
+	if (!m_child && (!flying || altitude > NEAR_HEIGHT || (left > 0.0 && stopping > left))) {
+		// The last way down is slow, and follows the ground below the ship. On a small moon this height stays inside its frame, and below the handover
+		const double fast = std::max(height, std::min(FAST_HEIGHT, 0.4 * (Frame::GetFrame(ground)->GetRadius() - terrain)));
+		AICmdFlyTo *way = new AICmdFlyTo(ship, ground, up * (terrain + fast), 0.0, false);
+		way->KeepReserve(RESERVE);
+		m_child.reset(way);
+	}
 	// the last kilometres are quicker without it
-	if (m_child && flying && altitude < 3.0 * height && ship->GetVelocityRelTo(ground).Length() < 350.0) m_child.reset();
+	if (m_child && flying && altitude < std::min(HANDOVER, std::max(3.0 * height, 0.5 * (Frame::GetFrame(ground)->GetRadius() - terrain))) && turning + stopping < left) m_child.reset();
 	if (!ProcessChild()) return false;
 	if (!flying) return false;
 
@@ -136,6 +151,9 @@ bool AICmdShootGround::TimeStepUpdate()
 	const vector3d upHere = toShipFrame * up;
 	const vector3d drift = toShipFrame * ship->GetVelocityRelTo(ground); // over the ground
 	const vector3d error = climb * upHere - drift;
+	// FORK: cs52. All axes turn at once, and the engines work meanwhile. One axis after the other never ends when the ground is behind the ship
+	// and exactly to its side: the first axis has nothing to do then, and the others wait for it
+	m_prop->EndAISequentialThrusters();
 	const double angle = m_prop->AIFaceDirection(-upHere);
 	m_prop->AIChangeVelBy(error * ship->GetOrient());
 
@@ -150,6 +168,158 @@ bool AICmdShootGround::TimeStepUpdate()
 		guns->SetGroupFireWithoutTargeting(m_group, true);
 		guns->SetGroupFiring(m_group, true);
 		m_firing = true;
+	}
+	return false;
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// FORK: cs52 -- CustomCodeDoc/change-sets/cs52-real-rocks.md. One piece: catch it, or break it with the cannon
+
+static constexpr double TOUCH_SPEED = 0.5 * CargoBody::CATCH_SPEED; // m/s towards the piece when the ship touches it
+static constexpr double SHOOT_FROM = 150.0;							// metres between the ship and a rock that it breaks
+static constexpr double LOWEST = 120.0;								// metres above the ground: no piece is worth more than the ship
+
+AICmdCatch::AICmdCatch(DynamicBody *dBody, Body *target, bool shoot) :
+	AICommand(dBody, CMD_CATCH),
+	m_target(target),
+	m_shoot(shoot)
+{
+	m_prop = dBody->GetComponent<Propulsion>();
+	assert(m_prop != nullptr);
+}
+
+AICmdCatch::AICmdCatch(const Json &jsonObj) :
+	AICommand(jsonObj, CMD_CATCH)
+{
+	try {
+		m_targetIndex = jsonObj["index_for_target"];
+		m_shoot = jsonObj["shoot"];
+	} catch (Json::type_error &) {
+		throw SavedGameCorruptException();
+	}
+}
+
+AICmdCatch::~AICmdCatch()
+{
+	HoldFire();
+}
+
+void AICmdCatch::SaveToJson(Json &jsonObj)
+{
+	Json aiCommandObj({});
+	AICommand::SaveToJson(aiCommandObj);
+	aiCommandObj["index_for_target"] = Pi::game->GetSpace()->GetIndexForBody(m_target);
+	aiCommandObj["shoot"] = m_shoot;
+	jsonObj["ai_command"] = aiCommandObj;
+}
+
+void AICmdCatch::PostLoadFixup(Space *space)
+{
+	AICommand::PostLoadFixup(space);
+	m_target = space->GetBodyByIndex(m_targetIndex);
+	m_prop = m_dBody->GetComponent<Propulsion>();
+	assert(m_prop != nullptr);
+	if (GunManager *guns = m_shoot ? m_dBody->GetComponent<GunManager>() : nullptr) guns->SetAllGroupsFiring(false);
+}
+
+void AICmdCatch::OnDeleted(const Body *body)
+{
+	if (m_oldAim == body) m_oldAim = nullptr;
+	if (m_target == body) {
+		HoldFire();
+		m_target = nullptr;
+	}
+	AICommand::OnDeleted(body);
+}
+
+void AICmdCatch::HoldFire()
+{
+	if (!m_firing) return;
+	m_firing = false;
+	GunManager *guns = m_dBody->GetComponent<GunManager>();
+	guns->SetGroupFiring(m_group, false);
+	guns->SetGroupTarget(m_group, m_oldAim);
+	m_oldAim = nullptr;
+}
+
+// Is nothing but the target, and rubbish, in the way of the shot or behind it? A shot that misses flies on
+static bool LineIsFree(const Ship *ship, const Body *target, double range)
+{
+	const vector3d dir = target->GetPositionRelTo(ship).NormalizedSafe();
+	for (const Body *b : Pi::game->GetSpace()->GetBodies()) {
+		if (b == ship || b == target || b->IsDead()) continue;
+		const bool cargo = b->IsType(ObjectType::CARGOBODY);
+		if (!cargo && !b->IsType(ObjectType::SHIP) && !b->IsType(ObjectType::SPACESTATION)) continue;
+		if (cargo && static_cast<const CargoBody *>(b)->IsRubbish()) continue;
+		const vector3d pos = b->GetPositionRelTo(ship);
+		const double along = pos.Dot(dir);
+		if (along < 0.0 || along > range + b->GetPhysRadius()) continue;
+		// room for the size of the body, the guns' error, and its own movement until the shot is there
+		if ((pos - along * dir).Length() < b->GetPhysRadius() + 5.0 + 0.02 * along) return false;
+	}
+	return true;
+}
+
+bool AICmdCatch::TimeStepUpdate()
+{
+	if (!m_target || m_target->IsDead() || !m_dBody->IsType(ObjectType::SHIP)) return true;
+	Ship *ship = static_cast<Ship *>(m_dBody);
+	if (ship->GetFlightState() == Ship::JUMPING) return false;
+	if (ship->GetFlightState() != Ship::FLYING) return true;
+
+	const vector3d toTarget = m_target->GetPositionRelTo(ship);
+	const vector3d dir = toTarget.NormalizedSafe();
+	const double dist = toTarget.Length();
+	const double brake = 0.25 * std::min(m_prop->GetAccelRev(), m_prop->GetAccelFwd());
+
+	// Fast from far away and slow at the end, always measured from the piece
+	double closing;
+	if (m_shoot) {
+		const double off = dist - SHOOT_FROM;
+		closing = (off < 0.0 ? -1.0 : 1.0) * std::min(std::abs(off) * 0.5, sqrt(2.0 * brake * std::abs(off)));
+	} else {
+		const double gap = std::max(0.0, dist - ship->GetPhysRadius() - m_target->GetPhysRadius());
+		closing = std::min(TOUCH_SPEED + 0.5 * gap, sqrt(TOUCH_SPEED * TOUCH_SPEED + 2.0 * brake * gap));
+	}
+	vector3d want = m_target->GetVelocityRelTo(ship->GetFrame()) + closing * dir;
+
+	// Near the ground the ship never sinks faster than it can brake, and it leaves a piece that is too low
+	const Frame *frame = Frame::GetFrame(ship->GetFrame());
+	if (Body *b = frame->GetBody(); b && b->IsType(ObjectType::PLANET)) {
+		const FrameId ground = Frame::GetFrame(b->GetFrame())->GetRotFrame();
+		const Planet *planet = static_cast<Planet *>(b);
+		const vector3d pos = ship->GetPositionRelTo(ground), piece = m_target->GetPositionRelTo(ground);
+		const double high = pos.Length() - planet->GetTerrainHeight(pos.NormalizedSafe());
+		// a fresh rock rises from the ground: the ship waits above it. One that is low and falls is lost
+		if (piece.Length() - planet->GetTerrainHeight(piece.NormalizedSafe()) < LOWEST && m_target->GetVelocityRelTo(ground).Dot(piece) <= 0.0) return true;
+		const vector3d up = Frame::GetFrame(ground)->GetOrientRelTo(ship->GetFrame()) * pos.NormalizedSafe();
+		const double sink = -sqrt(2.0 * brake * std::max(0.0, high - LOWEST));
+		if (want.Dot(up) < sink) want += (sink - want.Dot(up)) * up;
+	}
+
+	// The engines work while the ship turns, as in a fight. Otherwise a big ship turns so long that the rock is gone
+	m_prop->EndAISequentialThrusters();
+	m_prop->ClearLinThrusterState();
+	m_prop->ClearAngThrusterState();
+	m_prop->AIFaceDirection(dir);
+	m_prop->AIChangeVelBy((want - ship->GetVelocity()) * ship->GetOrient());
+
+	if (m_shoot) {
+		GunManager *guns = ship->GetComponent<GunManager>();
+		size_t index;
+		const GunManager::WeaponState *cannon = FindMiningCannon(guns, index);
+		if (!cannon) return true;
+		const bool ready = dist < 2.0 * SHOOT_FROM && dist > 0.5 * SHOOT_FROM && std::abs(closing) < 20.0 &&
+			LineIsFree(ship, m_target, cannon->data.projectile.speed * cannon->data.projectile.lifespan);
+		if (ready && !m_firing) {
+			m_group = cannon->group;
+			m_oldAim = guns->GetGroupTarget(m_group);
+			guns->SetGroupTarget(m_group, m_target); // the guns aim ahead of it, and fire only when it is in front of them
+			guns->SetGroupFireWithoutTargeting(m_group, false);
+			guns->SetGroupFiring(m_group, true);
+			m_firing = true;
+		} else if (!ready)
+			HoldFire();
 	}
 	return false;
 }

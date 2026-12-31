@@ -1339,6 +1339,10 @@
     "description": "Tooltip: describe what the thrust indicator shows",
     "message": "Show current thrust levels for maneuvering (outer ring) and primary or retro engines (center circle)"
   },
+  "HUD_TIME_ACCEL_ASKED": {
+    "description": "Beside the speed that time runs at, when it is slower than the speed that was asked for: 10x (asked for 100x)",
+    "message": "(asked for {time})"
+  },
   "HUD_WARNING_DESCENT_RATE": {
     "description": "Shown on HUD as a warning flasher",
     "message": "DESCENT RATE"
@@ -2107,6 +2111,14 @@
     "description": "Indicates a profitable trade route.",
     "message": "Profitable Trade"
   },
+  "PULSE_TIME_BUTTON": {
+    "description": "Game option: the button of the current time acceleration gets lighter and darker, slowly",
+    "message": "Pulse the time button"
+  },
+  "PULSE_TIME_BUTTON_DESC": {
+    "description": "Tooltip of the game option PULSE_TIME_BUTTON",
+    "message": "The button of the current speed pulses softly while time runs faster than 1x"
+  },
   "PUMP_DOWN": {
     "description": "Drain the fuel tank",
     "message": "Pump down"
@@ -2458,6 +2470,10 @@
   "SHOW_AUTOSAVES": {
     "description": "Button tooltip indicating whether to show autosave files",
     "message": "Show Autosaves"
+  },
+  "SHOW_IN_SYSTEM_MAP": {
+    "description": "Right-click menu of a planet, moon or station in the system overview: open the system map with it in the middle",
+    "message": "Show in System Map"
   },
   "SIMULATING_UNIVERSE_EVOLUTION_N_BYEARS": {
     "description": "",

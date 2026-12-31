@@ -3,6 +3,8 @@
 
 #include "ShipAICmd.h"
 
+#include "AutopilotArrival.h" // FORK: cs53
+
 #include "Frame.h"
 #include "Game.h"
 #include "JsonUtils.h"
@@ -45,6 +47,7 @@ AICommand *AICommand::LoadFromJson(const Json &jsonObj)
 		case CMD_HOLDPOSITION: return new AICmdHoldPosition(aiCommandObj);
 		case CMD_FORMATION: return new AICmdFormation(aiCommandObj);
 		case CMD_SHOOTGROUND: return new AICmdShootGround(aiCommandObj); // FORK: cs32
+		case CMD_CATCH: return new AICmdCatch(aiCommandObj); // FORK: cs52
 		}
 	} catch (Json::type_error &) {
 		throw SavedGameCorruptException();
@@ -481,7 +484,9 @@ bool AICmdKill::TimeStepUpdate()
 
 	if (dist >= VICINITY_MIN + 1000.0) { // if really far from target, intercept
 		//		Output("%s started AUTOPILOT\n", m_ship->GetLabel().c_str());
-		m_child.reset(new AICmdFlyTo(m_dBody, m_target));
+		AICmdFlyTo *way = new AICmdFlyTo(m_dBody, m_target); // FORK: cs53, a fight goes on as it was
+		way->WaitForTurns();
+		m_child.reset(way);
 		ProcessChild();
 		return false;
 	}
@@ -793,6 +798,39 @@ static vector3d GetVelInFrame(FrameId frameId, FrameId targetId, const vector3d 
 	return target->GetOrientRelTo(frameId) * vel + target->GetVelocityRelTo(frameId);
 }
 
+// FORK: cs53
+const Body *AICmdDock::GetGoal() const { return m_target; }
+
+// FORK: cs53 -- CustomCodeDoc/change-sets/cs53-autopilot-arrival.md
+// A moon or an orbital station falls around the same body as the ship does. This is its acceleration, in the ship's frame.
+// Zero for a target that stands still there, such as a place on the ground.
+static vector3d GetTargetFall(FrameId shipFrameId, FrameId targframeId, const vector3d &targpos)
+{
+	Frame *shipFrame = Frame::GetFrame(shipFrameId);
+	const FrameId around = shipFrame->GetNonRotFrame();
+	Body *body = shipFrame->GetBody();
+	if (!body || body->IsType(ObjectType::SPACESTATION)) return vector3d(0.0);
+
+	FrameId id = Frame::GetFrame(targframeId)->GetNonRotFrame();
+	if (id == around) return vector3d(0.0);
+	while (id.valid()) {
+		const FrameId parent = Frame::GetFrame(id)->GetParent();
+		if (!parent.valid()) break;
+		id = Frame::GetFrame(parent)->GetNonRotFrame();
+		if (id == around) return -targpos.NormalizedSafe() * G * body->GetMass() / targpos.LengthSqr();
+	}
+	return vector3d(0.0); // the target is not in this frame
+}
+
+// FORK: cs53 -- is the target neither at the body of the ship's frame nor in an orbit around it?
+static bool Leaves(FrameId shipFrameId, FrameId targframeId)
+{
+	const FrameId around = Frame::GetFrame(shipFrameId)->GetNonRotFrame();
+	for (FrameId id = targframeId; id.valid(); id = Frame::GetFrame(id)->GetParent())
+		if (Frame::GetFrame(id)->GetNonRotFrame() == around) return false;
+	return true;
+}
+
 // generates from (0,0,0) to spos, in plane of target
 // formula uses similar triangles
 // shiptarg in ship's frame
@@ -1035,6 +1073,23 @@ AICmdFlyTo::AICmdFlyTo(DynamicBody *dBody, Body *target) :
 	if (dBody->GetPositionRelTo(target).Length() <= VICINITY_MIN) m_targframeId = FrameId::Invalid;
 }
 
+// FORK: cs57 -- CustomCodeDoc/change-sets/cs57-destination.md
+Body *AICmdDock::GetDestination() const { return m_target; }
+
+// A flight to a port or a ship on the ground keeps only the place above it, so look for what stands there
+Body *AICmdFlyTo::GetDestination() const
+{
+	if (m_target) return m_target;
+	const Frame *frame = Frame::GetFrame(m_targframeId);
+	if (!frame) return nullptr;
+	for (Body *b : Pi::game->GetSpace()->GetBodies()) {
+		if (b == m_dBody || b->GetFrame() != m_targframeId) continue;
+		if (!b->IsType(ObjectType::SPACESTATION) && !b->IsType(ObjectType::SHIP)) continue;
+		if ((b->GetPosition() + VICINITY_MIN * b->GetOrient().VectorY() - m_posoff).Length() < 1.0) return b;
+	}
+	return frame->GetBody();
+}
+
 // Specified pos, endvel should be > 0
 AICmdFlyTo::AICmdFlyTo(DynamicBody *dBody, FrameId targframe, const vector3d &posoff, double endvel, bool tangent) :
 	AICommand(dBody, CMD_FLYTO),
@@ -1091,6 +1146,9 @@ void AICmdFlyTo::SaveToJson(Json &jsonObj)
 
 bool AICmdFlyTo::TimeStepUpdate()
 {
+	// FORK: cs53 -- CustomCodeDoc/change-sets/cs53-autopilot-arrival.md. At 1x the engines would wait while the ship turns, one axis after the other.
+	// A heavy ship turns slowly, and then flew past its goal or into the ground. So it turns and brakes at once, as at 10x and more
+	if (!m_waitForTurns) m_prop->EndAISequentialThrusters(); // FORK: cs53
 	/* TODO: ship is used ONLY to calls
 	 * wheels, launch and flightstate, so
 	 * it is better to split them in a module
@@ -1114,6 +1172,7 @@ bool AICmdFlyTo::TimeStepUpdate()
 
 	// generate base target pos (with vicinity adjustment) & vel
 	double timestep = Pi::game->GetTimeStep();
+	const double aimTime = m_waitForTurns ? 0.0 : AutopilotArrival::AIM_SECONDS; // FORK: cs53, fights and missiles aim at once
 	vector3d targpos, targvel;
 	if (m_target) {
 		targpos = m_target->GetPositionRelTo(m_dBody->GetFrame());
@@ -1196,7 +1255,7 @@ bool AICmdFlyTo::TimeStepUpdate()
 	if ((m_target && body != m_target) || (targframe && (!m_tangent || body != targframe->GetBody()))) {
 		int coll = CheckCollision(m_dBody, reldir, targdist, targetAlt, m_endvel, erad);
 		if (coll == 0) { // no collision
-			if (m_child) {
+			if (m_child && !m_chasesAround) { // FORK: cs53
 				m_child.reset();
 			}
 		} else if (coll == 1) { // below feature height, target not below
@@ -1216,8 +1275,10 @@ bool AICmdFlyTo::TimeStepUpdate()
 	if (m_state < 0) m_state = targdist > 10000000.0 ? 1 : 0;  // still lame
 
 	double maxdecel = m_state ? m_prop->GetAccelFwd() : m_prop->GetAccelRev();
-	double gravdir = -reldir.Dot(m_dBody->GetPosition().Normalized());
-	maxdecel -= gravdir * GetGravityAtPos(m_dBody->GetFrame(), m_dBody->GetPosition());
+	// FORK: cs53 -- the gravity here helps or hurts only as far as the target does not fall with the ship
+	const vector3d shipfall = -m_dBody->GetPosition().Normalized() * GetGravityAtPos(m_dBody->GetFrame(), m_dBody->GetPosition());
+	const vector3d targfall = reldir * GetTargetFall(m_dBody->GetFrame(), targframeId, targpos).Dot(reldir); // only along the way: sideways it would lead nearer to the planet
+	maxdecel = AutopilotArrival::BrakingAccel(m_brakeShare * maxdecel, reldir, shipfall, targfall);
 	bool bZeroDecel = false;
 	if (maxdecel < 0) {
 		maxdecel = 0.0;
@@ -1244,9 +1305,31 @@ bool AICmdFlyTo::TimeStepUpdate()
 	const vector3d perpdir = (perpspeed > 1e-30) ? perpvel / perpspeed : vector3d(0, 0, 1);
 
 	double sidefactor = perpspeed / (tt * 0.5);
+
+	// FORK: cs53 -- the way to a goal in orbit can be clear, but far around the planet the goal moves in another direction than the ship. Matching that
+	// takes long and leads down into the planet. The ship then flew around, turned to the goal too early, sank, and began again until its tank was empty.
+	// So keep flying around until the goal is near enough
+	if (!m_waitForTurns && !m_tangent && body && body->IsType(ObjectType::TERRAINBODY) && targetAlt > erad && !Leaves(m_frameId, targframeId)) {
+		const vector3d pos = m_dBody->GetPosition();
+		const double accel = m_prop->GetAccelFwd(), side = std::min(sidefactor, accel);
+		const vector3d thrust = perpdir * side + reldir * sqrt(accel * accel - side * side) * (curspeed > tt * maxdecel ? -1.0 : 1.0);
+		const double seconds = side > 0.0 ? perpspeed / side : 0.0;
+		m_chasesAround = AutopilotArrival::ThrustsInto(pos, m_dBody->GetVelocity(), thrust, GetGravityAtPos(m_frameId, pos) * pos.LengthSqr(), erad * (m_chasesAround ? 1.01 : 1.0), seconds);
+		if (m_chasesAround) {
+			if (!m_child) m_child.reset(new AICmdFlyAround(m_dBody, body, erad * 1.05, 0.0));
+			static_cast<AICmdFlyAround *>(m_child.get())->SetTargPos(targpos);
+			ProcessChild();
+			m_state = -4;
+			return false;
+		}
+		m_child.reset();
+	} else if (m_chasesAround) {
+		m_chasesAround = false;
+		m_child.reset();
+	}
 	if (curspeed - m_endvel  > (tt + timestep) * maxdecel || maxdecel < sidefactor) {
-		m_prop->AIFaceDirection(relvel);
-		m_prop->AIMatchVel(targvel);
+		m_prop->AIFaceDirection(relvel, 0.0, aimTime);
+		m_prop->AIMatchVel(targvel + targfall * timestep); // FORK: cs53
 		m_state = -5;
 		return false;
 	} else
@@ -1278,7 +1361,8 @@ bool AICmdFlyTo::TimeStepUpdate()
 		std::min(sdiff, m_prop->GetAccelFwd() * timestep);
 
 	// linear thrust application, decel check
-	vector3d vdiff = linaccel * reldir + perpspeed * perpdir;
+	// FORK: cs53 -- the thrusters hold the ship against its whole fall, so give back what the target falls
+	vector3d vdiff = linaccel * reldir + perpspeed * perpdir + targfall * timestep;
 	bool decel = sdiff <= 0;
 
 	// work out which way to head
@@ -1294,6 +1378,19 @@ bool AICmdFlyTo::TimeStepUpdate()
 	// check that head does not become zero length
 	if (maxdecel > 0.001 || abs(sidefactor) > 0.001) {
 		head = head * maxdecel + perpdir * sidefactor;
+	}
+
+	// FORK: cs53 -- the way to the goal can be clear, and the thrust still leads into the moon that the ship leaves, because it also has to match
+	// the speed of the goal. Then first go around: along the ground and up a little. Only for a goal elsewhere, not for one in an orbit around this body
+	if (!m_waitForTurns && !decel && body && body->IsType(ObjectType::TERRAINBODY) && Leaves(m_frameId, targframeId)) {
+		const vector3d pos = m_dBody->GetPosition(), up = pos.Normalized();
+		const double accel = m_prop->GetAccelFwd(), gravity = GetGravityAtPos(m_frameId, pos);
+		if (AutopilotArrival::ThrustsInto(pos, m_dBody->GetVelocity(), head.Normalized() * accel, gravity * pos.LengthSqr(), erad)) {
+			vector3d along = head - up * head.Dot(up);
+			if (along.Length() < 0.01 * head.Length()) along = up.Cross(fabs(up.y) < 0.9 ? vector3d(0, 1, 0) : vector3d(1, 0, 0));
+			head = along.Normalized() + up * (0.3 + gravity / accel);
+			vdiff = head.Normalized() * accel * timestep;
+		}
 	}
 
 	// face appropriate direction
@@ -1312,7 +1409,7 @@ bool AICmdFlyTo::TimeStepUpdate()
 		m_prop->AIMatchAngVelObjSpace(vector3d(0.0));
 		return true;
 	} else
-		m_prop->AIFaceDirection(head);
+		m_prop->AIFaceDirection(head, 0.0, aimTime);
 	if (body && body->IsType(ObjectType::PLANET) && m_dBody->GetPosition().LengthSqr() < 2 * erad * erad)
 		m_prop->AIFaceUpdir(m_dBody->GetPosition()); // turn bottom thruster towards planet
 
@@ -1428,6 +1525,7 @@ bool AICmdDock::TimeStepUpdate()
 	Ship *ship = nullptr;
 	if (!ProcessChild()) return false;
 	if (!m_target) return true;
+	m_prop->EndAISequentialThrusters(); // FORK: cs53, as in AICmdFlyTo
 
 	if (!m_dBody->IsType(ObjectType::SHIP)) return false;
 	ship = static_cast<Ship *>(m_dBody);
@@ -1534,7 +1632,10 @@ bool AICmdDock::TimeStepUpdate()
 		af = m_prop->AIFaceDirection(m_dBody->GetPosition().Cross(m_dBody->GetOrient().VectorX()));
 	}
 	if (af < 0.01) {
-		af = m_prop->AIFaceUpdir(trot * m_dockupdir, av) - ang;
+		// FORK: cs53 -- turn gently along with an orbital station, to save fuel. At 100x and more as before
+		const bool calm = Pi::game->GetTimeStep() < AutopilotArrival::AIM_SECONDS;
+		const double spin = ((m_target->GetOrientRelTo(m_dBody->GetFrame()) * m_target->GetAngVelocity()) * m_dBody->GetOrient()).z;
+		af = m_prop->AIFaceUpdir(trot * m_dockupdir, calm ? spin : av, AutopilotArrival::AIM_SECONDS) - ang;
 	}
 
 	m_prop->AIChangeVelDir(vdiff * m_dBody->GetOrient());
@@ -1702,6 +1803,7 @@ bool AICmdFlyAround::TimeStepUpdate()
 		// return false;
 	}
 
+	m_prop->EndAISequentialThrusters(); // FORK: cs53, as in AICmdFlyTo
 	double timestep = Pi::game->GetTimeStep();
 	vector3d targpos = (!m_targmode) ? m_targpos : m_dBody->GetVelocity().NormalizedSafe() * m_dBody->GetPosition().LengthSqr();
 	vector3d obspos = m_obstructor->GetPositionRelTo(m_dBody);
@@ -1747,7 +1849,7 @@ bool AICmdFlyAround::TimeStepUpdate()
 	double ivel = calc_ivel(alt - m_alt, 0.0, m_prop->GetAccelMin());
 
 	vector3d finalvel = tanvel + ivel * obsdir;
-	m_prop->AIFaceDirection(fwddir);
+	m_prop->AIFaceDirection(fwddir, 0.0, AutopilotArrival::AIM_SECONDS); // FORK: cs53
 	m_prop->AIFaceUpdir(-obsdir);
 	m_prop->AIMatchVel(finalvel);
 

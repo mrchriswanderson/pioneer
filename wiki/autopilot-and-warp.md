@@ -11,7 +11,7 @@ metadata:
 
 # Autopilot and warp
 
-> **This page is by our fork.** It is not a copy from the official wiki. It describes release r3.1. We work on the autopilot for r3.2, and then this page changes.
+> **This page is by our fork.** It is not a copy from the official wiki. It describes release r3.1, and says what changes with r3.2, which is not published yet.
 
 The autopilot flies from one place to another and lands. **Warp** makes the time run faster, so that a flight of hours takes minutes. Together they do most of the flying in Pioneer.
 
@@ -37,6 +37,7 @@ Every ship needs an autopilot on board. The ship of the Mars start has one. **A 
 - It turns, speeds up, turns around in the middle and brakes.
 - With **Dock with**, it asks for a place within reach of the station, puts the gear out and lands.
 - It keeps some fuel back for braking.
+- **How it does this**, with an example and what to do when it comes in too fast: [How the autopilot flies and brakes](how-the-autopilot-flies.md) (from r3.2).
 
 It does **not** look for pirates, pay fines, buy fuel, or check that your mission is in time.
 
@@ -53,15 +54,17 @@ It does **not** look for pirates, pay fines, buy fuel, or check that your missio
 
 **From a planet to one of its moons, or from an inner moon to an outer one, the autopilot of r3.1 can brake too late.** It then flies past the moon or hits it. In a test, a ship hit Thebe, a moon of Jupiter, at 3,730 m/s. **It is not the fault of warp**: it also happens at 1x. Details are in [issue 146](https://github.com/mrchriswanderson/pioneer/issues/146).
 
-A repair is written and is being tested ([pull request 145](https://github.com/mrchriswanderson/pioneer/pull/145)). It is not part of r3.1.
+**From r3.2:** the autopilot brakes in time for moons, and time slows down before the ship arrives. The flight that hit Thebe was repeated with the repair, and the ship docked with its hull at 100%. The repair is still being tested ([pull request 145](https://github.com/mrchriswanderson/pioneer/pull/145)).
 
-Until then:
+**In r3.1:**
 
 - **Fly such trips by hand, at least the last part.** [How to fly without autopilot](how-to-fly-without-autopilot.md) explains how.
 - If you use the autopilot, watch the distance and the speed. Half of the way should be braking.
 - Not every flight goes wrong. In another test, two trips to Deimos and back were fine.
 
 ## How fast time may run
+
+> **From r3.2** the time buttons show who set the speed, and why, and time slows down by itself while the autopilot flies. The page [Time acceleration](time-acceleration.md) explains the buttons, the colors, the gray box and all messages. The keys and limits below stay the same.
 
 You choose the speed at the bottom left, or with these keys:
 
@@ -86,13 +89,13 @@ You choose the speed at the bottom left, or with these keys:
 
 Around large planets and stars the limits end earlier, so the numbers are only a guide.
 
-**You can force more speed:** hold **Ctrl** while you click or press the key. It does not work while you are under fire, or during docking and jumps. **Use it rarely.** The limits are there because a ship at high warp makes large steps, and can be inside a planet before anybody can react.
+**You can force more speed:** hold **Ctrl** while you click or press the key. It does not work while you are under fire, or during docking and jumps. **Use it rarely.** The limits are there because a ship at high warp makes large steps, and can be inside a planet before anybody can react. From r3.2, Ctrl also switches off the slowdown for the autopilot.
 
 **An unknown ship sets the time to 1x**, so that the AI can look at it. This needs a radar and a [connected AI](whats-new-in-r3.1.md#the-ai-copilot). You can speed up again afterwards.
 
 ## When to slow down yourself
 
-1. **On the last part of a flight to a moon.** 10x or less, with a hand near the controls.
+1. **On the last part of a flight to a moon.** 10x or less, with a hand near the controls. From r3.2 the game does this by itself while the autopilot flies.
 2. **When a ship comes closer** and you do not know what it wants.
 3. **Before you give a new order.** At 10,000x, one second at the keyboard is almost three hours in the game.
 4. **When you fly by hand.** Steering is hard above 10x.

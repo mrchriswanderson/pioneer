@@ -81,6 +81,13 @@ void Ship::AIShootGround(Planet *target)
 	m_curAICmd = new AICmdShootGround(this, target);
 }
 
+// FORK: cs52 -- CustomCodeDoc/change-sets/cs52-real-rocks.md
+void Ship::AICatch(Body *target, bool shoot)
+{
+	AIClearInstructions();
+	m_curAICmd = new AICmdCatch(this, target, shoot);
+}
+
 bool Ship::IsAIAttacking(const Ship *target) const
 {
 	return m_curAICmd &&
