@@ -135,7 +135,6 @@ A ship that flies past its goal is not lost. The autopilot brakes, turns and com
 
 | What | In the test version of 2026-12-30 | Planned for r3.2 |
 | --- | --- | --- |
-| Real time (1x) starts | 30 seconds before the arrival | **2 minutes** before |
 | The AI cannot ignore the goal | In the last 5 minutes | The same |
 | Mining: braking power that the flight to the asteroid plans with | All of it | 80 % |
 | Mining: the landing part takes over | Below about 4.5 km, slower than 350 m/s | Later |
