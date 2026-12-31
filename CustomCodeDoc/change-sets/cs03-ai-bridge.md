@@ -25,6 +25,10 @@ that exchanged two files with the MCP server. A mod cannot open a port, so this 
 
 ## 2. The design
 
+**The rule: data, not pictures** (Chris, 2026-12-31: "We do not want the AI Copilot to do things by picture. We need to code this into the connection to the AI Copilot"). What the AI needs to know comes as data through this connection.
+A picture ([cs81](cs81-ai-pictures.md)) stays for how something looks, and for finding a fault. So a new thing on a screen that matters for a flight gets a field or a tool too. The AI asks the tools first, and says so when only a picture had the answer.
+What is still missing is in [issue 399](https://github.com/mrchriswanderson/pioneer/issues/399) (B-386).
+
 | Part | Does |
 | --- | --- |
 | `src/aibridge/AiBridge.cpp` | The web server, on threads of its own. It checks each request and puts it in a queue. It never touches the game |
@@ -159,6 +163,7 @@ A station told the ship its docking bay, the captain read it at the left of the 
   such as "The ship holds its place now, 15 km from Kaliurip", and that nobody asks again. The same for too much gravity or pressure, and for an orbit that is not possible. A docking clearance that runs out ends the wait as well.
   It does so after 10 minutes of game time (`src/SpaceStation.h`); `wiki/basic-flight.md` said 5.
 - What the AI does with them is in its handbook, `work/flying.md` sec. 7.
+- **The landing gear** is in `pioneer_status` too, as `landing_gear`: up, down or moving.
 - **Left out:** lines about the target, which the status has, and the same words again within 10 seconds.
 - `data/modules/AIBridge/Radio.lua` listens at `Game.AddCommsLogLine`, where all these lines pass.
 

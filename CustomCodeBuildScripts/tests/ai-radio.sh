@@ -128,6 +128,7 @@ WHEN='^[^][]*[0-9]{2}:[0-9]{2}[^][]*' WHERE='\[Sol, (docked at|landed on|near) [
 
 open_game -sa=0,0,0,0,18
 ask status '{}'
+grep -Eq '"landing_gear":"(up|down)"' <<< "$ANSWER" || fail "the status does not show the landing gear"
 ask log '{"note":"talk"}'
 grep -Eq "${WHEN}${WHERE}"'Port "A": Proceed to bay 7[|][0-9]{2}:[0-9]{2} Welcome to our space$' <<< "$RADIO" || fail "not the two messages, once each, without the target"
 ask wait '{"max_s":1}'

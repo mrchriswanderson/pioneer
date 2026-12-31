@@ -49,6 +49,8 @@ Both are in the folder `screenshots` of the game's user folder. **On a MacBook, 
 | The settings or the saved games are open | Names of files are not part of the flight |
 | No flight, or the ship is lost | The game answers no commands then |
 
+**A picture is not how the AI gets its facts** (Chris, 2026-12-31): the rule is in [cs03](cs03-ai-bridge.md) sec. 2.
+
 ## 5. How
 
 - **From the game's own drawing, before it goes to the window** (`RendererOGL::ReadFrame`, called in `Pi::App::PostUpdate`). So nothing outside the game can be in it, and macOS needs no permission. The old way read the

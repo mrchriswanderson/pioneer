@@ -378,6 +378,7 @@ local function status(a)
 		ai_may_fly = S.allowed,
 		ship = {
 			type = P.shipId, name = P.label, flight_state = P:GetFlightState(),
+			landing_gear = P:GetWheelState() == 0 and 'up' or P:GetWheelState() == 1 and 'down' or 'moving', -- B-381
 			hull_percent = round(P:GetHullPercent()), fuel_percent = round(P.fuel, 1),
 			alert = P:GetAlertState(),
 			shields_percent = P:GetShieldsPercent() and round(P:GetShieldsPercent()) or nil,
