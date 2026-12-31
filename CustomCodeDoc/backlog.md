@@ -480,12 +480,8 @@ copilot (Chris, 2026-12-26). How it works is not designed yet. The first step wa
 - [ ] **B-172** **The map shows what somebody has found, not everything** (Chris, 2026-12-29). You find planets with your sensors, different people have different maps, and you find "maps and other items"
   that help you travel. The settled worlds around Sol are on every map, and everything farther out must be found. You name only what is on nobody's map: names that a civilization gave stay (Chris).
   It belongs to research (B-137). The details are a proposal: [draft](2026-12-29-map-discovery.md)
-  - **The game starts with a map from the player's grandfather** (Chris, 2026-12-29). Nobody knows where he is, and the player has a part of a map that leads
-    toward the place (Chris). The details are Claude's proposal (sec. 5.1 there)
-  - **A trail of stray clouds with the signature of the grandfather's ship** (Chris, 2026-12-30). A rare and lucky sight: you go in, find the next cloud in the next system, and pass through a few systems with
-    interesting things on their planets that tell the story. His ship is not flying around now. It is the first story for the clouds of B-277, and is read with the analyzer (B-244).
-    At the end he sits in the last system, in a broken escape pod that cannot jump into a cloud (Chris). How he lived through 50 years is open.
-    On the way the player finds technology, and "a cool race at a jump point" (Chris), read as a people and not confirmed yet. The details are Claude's proposal (sec. 5.2 there)
+  - **The game starts with an old map,** a gift from the player's grandfather (Chris, 2026-12-29). The details are Claude's proposal (sec. 5.1 there)
+  - **Stories may use this map and the clouds of B-277** (Chris). What they need from the game is in sec. 5.2 there. The story line itself is not public
   - **Decided too (Chris, 2026-12-29):** the public maps reach about 50 light years, with some rumors beyond. The old map and the hidden fuel are the first finds
   - **The first pilot to find something has their name beside it on the map** (Chris, 2026-12-29). Proposals from Claude: the date stands there too, and other captains can be first (sec. 4.2 there)
 - [ ] **B-206** **PMU, the Portable Memory Unit:** a small memory that you carry from one computer to another (Chris, 2026-12-29, the name too). **Decided (Chris): a simple one for ship logs and maps comes in r5,** with the lost
@@ -521,7 +517,7 @@ copilot (Chris, 2026-12-26). How it works is not designed yet. The first step wa
 They fly in r7 (B-211, B-214), and you choose parts in r8 (B-213). The details are Claude's proposal: [draft](2026-12-29-species-ships.md).
 
 - [ ] **B-209** **Ships of their own for each species.** The body in the species file (B-159) decides the look: size, air, heat, gravity, pace. First three ships of one slow, silicon people (sec. 3 and 7 there) (Chris's wish).
-  **In r5:** outlines and models first, then one old, empty ship as a find, more than 50 light years out. It could stand on the grandfather's trail (B-172, a proposal)
+  **In r5:** outlines and models first, then one old, empty ship as a find, more than 50 light years out.
 - [ ] **B-210** **A generator that makes ships from parts,** before a release and not in the running game: model, nozzles, points for guns and cameras, collision shape, and mass, thrust and cargo that follow from the parts. A test
   checks that each ship fits its docking bay, turns and is fair. By what was read, no C++ (sec. 2 and 6) (Claude)
 
@@ -642,7 +638,7 @@ Chris chose r7 for now for all of it. Today no faction knows a friend or an enem
 - [ ] **B-071** The engine agent can run in the cloud, where the player has no access to it
   **Before this one, Chris has to decide** on its cost, the accounts and what content is allowed
 - [ ] **B-194** **Very long sleeps** in the hibernation chamber (B-131), so that you wake up in a world with new technology (B-132). Split from B-131 (Claude's idea, Chris said yes on 2026-12-29).
-  Someone who slept through a long trip is younger than their date of birth says (Chris). The player's grandfather belongs here only if his escape pod has such a chamber, which is open ([map design](2026-12-29-map-discovery.md) sec. 5.2)
+  Someone who slept through a long trip is younger than their date of birth says (Chris).
 - [ ] **B-132** **New technology appears in the shops as the years pass**, with a technology map that changes. It makes a long sleep exciting, and gives old ships a reason to be
   upgraded. It spreads from a few leading worlds along the trade routes, and war or disaster can make a world lose it, so old parts become treasure (Chris, 2026-12-29).
   Old technology gets easier to build, but not the military kind. Why it moves now: AI captains carry knowledge across closed borders. Discoveries and labs set the speed, with a
@@ -814,9 +810,9 @@ real. These figures and those of the drone are Claude's estimates from usual den
 **Places between the stars** (Chris, 2026-12-29). **No release yet.**
 
 - [ ] **B-175** **Places between the stars,** such as a drifting colony ship (Claude's idea, Chris said yes on 2026-12-29 to an entry without a release). It needs work in the engine: a ship can only
-  jump to a star. It fits the lost colony ships in the [relic stories](2026-12-29-relic-stories.md) (sec. 3.1)
-- [ ] **B-191** **Through a black hole into a new galaxy,** one galaxy at a time (Claude's idea, Chris said yes on 2026-12-29). It is part of the back story of the relics
-  ([draft](2026-12-29-relic-stories.md) sec. 5.2). A big change in C++: the game has only one galaxy built in, and an address of a star does not say which galaxy it is in
+  jump to a star
+- [ ] **B-191** **Through a black hole into a new galaxy,** one galaxy at a time (Claude's idea, Chris said yes on 2026-12-29). What the code
+  needs: [draft](2026-12-29-messages-between-stars.md) sec. 3. A big change in C++: the game has only one galaxy built in, and an address of a star does not say which galaxy it is in
 - [ ] **B-192** **The living map:** people give you maps of where they come from, and areas grow, because travelers branch off from them with their ships (Chris, 2026-12-29: "We do want to have NPCs that
   can provide maps to where they come from"). It joins the map (B-172) and the captains (B-143). Claude proposes the smallest piece for r5, captains and camps for r6, and new stations for r8
   ([draft](2026-12-29-map-discovery.md) sec. 4.3). **Chris has not chosen a release**
@@ -853,7 +849,7 @@ real. These figures and those of the drone are Claude's estimates from usual den
   - **The relic link,** rare, for contact without delay (Claude's idea, Chris on 2026-12-29: "Love the Relic link"). One half must be carried there first, and each use spends it
     ([concept](2026-12-26-sensors-and-ship-computer.md) sec. 5.2 and 5.3). **It needs a story and names of its own:** in EVE Online, two halves of one droplet link two places and wear out with
     the data sent ([source](https://universe.eveonline.com/scientific-articles/faster-than-light-communication))
-  - **A back story for the relics,** "maybe even two different back stores" (Chris, 2026-12-29). Both are half true, and players find out slowly (decided). The names are open: [2026-12-29-relic-stories.md](2026-12-29-relic-stories.md)
+  - **Limits of each way,** and who had such ideas before: [draft](2026-12-29-messages-between-stars.md)
   - **Decided (Chris, 2026-12-29): four ways to talk across light years, found one after another** (B-137). What each one costs is a proposal from Claude:
     1. Mail ships and data pods.
     2. A *whisper jump*: a hyperdrive opens a tiny hole and pushes a few words through. It costs much fuel, and others see the flash.
@@ -897,8 +893,7 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 
 | When | What |
 | --- | --- |
-| 2026-12-30 | B-172: technology and a "race" at a jump point on the grandfather's trail (Chris). B-209: the empty ship could stand there (a proposal). No release is changed. |
-| 2026-12-30 | B-172: the grandfather's story is a trail of clouds with his signature, through systems with something to find, and at the end he sits in a broken escape pod (Chris). No release is changed. |
+| 2026-12-30 | The story line is no longer in public documents (Chris). B-158, B-172, B-191 and others keep what the game needs. |
 | 2026-12-30 | New, from the first flight of a real AI with the cleaning: B-283 and B-284, two bugs, for r3.2. |
 | 2026-12-30 | B-157, B-219: the design has a new section on drones as small ships (Chris asked). No release is changed. |
 | 2026-12-30 | New: B-333, the AI copilot's script is almost full and has to be split, for r4. |
@@ -906,7 +901,6 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 | 2026-12-30 | New: B-330, unique ids, for r4, and B-331, programs outside the game, r5 proposed (Chris). B-329 is on a branch of its own. |
 | 2026-12-30 | B-310: "parts that fail" starts with *Hits and crashes* in a new game (Chris). |
 | 2026-12-30 | Chris's answers about the crew: B-059 and B-322 in r4, and B-326, tiredness, in r7. |
-| 2026-12-30 | B-172: the name of the grandfather's ship in a stray cloud (B-277), as the first story for these clouds (Chris). |
 | 2026-12-30 | New: B-320 to B-323, the crew, and two bugs, B-324 and B-325. Everyone can repair, repairs take time, and an operator tunes sensors (Chris). B-059 says more; r4 is a proposal. |
 | 2026-12-30 | B-311, the trading network, is in r4: at connected stations, and from afar with a trading computer (B-313). New: B-318, the ship computer trades by itself, r7 (Chris). |
 | 2026-12-30 | New: B-312, spare parts in the hold, with a tech level for install and repair (Chris). r4, r5 and r7 are proposals. |
@@ -993,9 +987,9 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 | 2026-12-29 | New in r7: B-178, the game on Steam. Until then, releases are on GitHub only (Chris). |
 | 2026-12-29 | New in r4: B-177, a bug: traders never drop cargo when they are attacked. |
 | 2026-12-29 | B-174, things that float in space, goes to r4 with debris and lost cargo first (Chris). New, with no release yet: B-176, fines for dumping (Chris). |
-| 2026-12-29 | B-159, creatures and traces of other life, goes to r5. B-172: the sleeping grandfather, 50 light years of public maps, and the first finds. New, with no release yet: B-175, places between the stars (Chris). |
+| 2026-12-29 | B-159, creatures and traces of other life, goes to r5. B-172: 50 light years of public maps, and the first finds. New, with no release yet: B-175, places between the stars (Chris). |
 | 2026-12-29 | Decided (Chris): honest ships say where they are, the active cloak comes in r5, every mark of a ping is real, and whose arrays you can link into (B-162, B-168 to B-170). New, with no release yet: B-173, a power limit for the ship, and B-174, things that float in space. |
-| 2026-12-29 | B-172: the game could start with a map from the player's grandfather (Chris). |
+| 2026-12-29 | B-172: the game could start with an old map (Chris). |
 | 2026-12-29 | B-172, the map that you discover, goes to r5. Decided too: what is hidden at the start, and who names things (Chris). |
 | 2026-12-29 | New, with no release yet: B-172, a map that you discover, and finds that help you travel (Chris). A first [design](2026-12-29-map-discovery.md) is a draft. |
 | 2026-12-29 | New release r4.1: drones and connected sensor arrays, B-162. New in r4: B-168, sensor parts, upgrade modules, and a radar screen that shows only what they pick up (Chris). Also new: B-169, a ping scanner, and B-170, cloaking in levels (Chris). |
@@ -1008,8 +1002,7 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 | 2026-12-29 | New, with no release yet: B-162, a sensor array that helps the ship computer (Chris). A first design is in sec. 11 of the ship computer document. Claude proposes r4.1. |
 | 2026-12-29 | New in r3.1: B-160, a distress call for a ship without fuel (Chris). |
 | 2026-12-29 | New in r3: B-161, wiki pages for players (Chris). |
-| 2026-12-29 | Decided (Chris): four ways to talk across light years, radio inside a star system first, and how the relic stories end (B-158). Creatures and plants first, intelligent life as a rare mystery (B-159). |
-| 2026-12-29 | B-158: Chris wants a back story for the relics. The [relic stories](2026-12-29-relic-stories.md) are a first draft. |
+| 2026-12-29 | Decided (Chris): four ways to talk across light years, and radio inside a star system first (B-158). Creatures and plants first, intelligent life as a rare mystery (B-159). |
 | 2026-12-29 | New, with no release yet: B-159, creatures made from a pattern, based on carbon, silicon or another chemistry (Chris). |
 | 2026-12-29 | B-158: Chris wants the relic link, or another carrier that is discovered or researched. Four steps are proposed (Claude). |
 | 2026-12-29 | New, with no release yet: B-158, a communication network, with mail ships between the stars and data pods that ships carry. A web of drones that keeps watch is part of B-157 (Chris). |
