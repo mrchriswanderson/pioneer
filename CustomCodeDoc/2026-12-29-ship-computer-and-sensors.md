@@ -243,7 +243,7 @@ end
 | **`devices`, `autopilot`** | What is on board and what it can do, and how the flight goes (sec. 5.9) |
 | **`tracks`**, a list | `id`, `hostile`, `kind`, `bearing`, `distance`, `closing`, `hull`, `shields`, `error`, `age` |
 | **`pieces`**, a list, for mining (sec. 5.5) | `id`, `good`, `distance`, `closing` |
-| **`order`** | `attack(id)`, `escape()`, `hold()`, `ecm()`, `dock()`, `jump_away()`, `tell(text)`, `mine()`, `collect(id)`, and the slow moves `push`, `turn` and `still` (sec. 5.10) |
+| **`order`** | `attack(id)`, `escape()`, `hold()`, `ecm()`, `dock()`, `jump_away()`, `tell(text)`, `mine()`, `collect(id)`, and the slow moves `push`, `move`, `turn` and `still` (sec. 5.10) |
 | **`port`** | `tracks`: how many ships to read. `pieces`: how many loose pieces, 0 if the program says nothing |
 | **`memory`** | Whatever it wants to keep |
 | **From Lua** | `if`, loops, functions, tables, `ipairs`, `pairs`, `type`, `tostring`, `tonumber`, simple `math`, `table.insert`, `table.remove` |
@@ -732,7 +732,7 @@ autopilot.time_left               -- about 1200 seconds
 | --- | --- |
 | **`order.go(place)`, `order.dock(station)`, `order.orbit(body)`** | Yes |
 | **`order.hold()`** | Yes: the autopilot stops. The ship only coasts then, also towards the ground |
-| **`order.push(way, meters)`, `order.turn(way)`, `order.still()`** | Not yet. The moves are being made for r3.2 (sec. 5.10) |
+| **`order.push(way, meters)`, `order.move(points, speed)`, `order.turn(way)`, `order.still()`** | Not yet. The moves are being made for r3.2 (sec. 5.10) |
 | **`order.go(body, position)`** | C++ can, scripts cannot yet |
 | **Land on open ground** | **No.** The autopilot can only dock, also at a station on the ground. Later |
 | **Fire a gun, or steer freely** | No script can (sec. 9). A program gives `order.attack` or `order.mine`, and the autopilot aims |
@@ -814,7 +814,7 @@ range, were stopped. The readings were made up, and nothing of this ran in the g
 | **r4, steps 3 to 5** | Sheets for the radars, their modules and the silent sensors |
 | **Later** | Landing on open ground, following a ship, and full steering by program |
 
-### 5.10 Slow moves: push, turn, hold still (B-347)
+### 5.10 Slow moves: push, turn, hold still, and go to a point (B-347)
 
 Chris, 2026-12-31, about simple, slow moves for the AI: "Yes - but we need it now. And we need to have this as a programable option in r4 ship computer, so AI Copilot could also write a quick program to do this."
 
@@ -825,6 +825,7 @@ Chris, 2026-12-31, about simple, slow moves for the AI: "Yes - but we need it no
 | Order | What it does |
 | --- | --- |
 | **`order.push(way, meters)`** | Moves the ship slowly by that much, then stops it. `way` is `forward`, `back`, `up`, `down`, `left` or `right`, seen from the pilot's seat |
+| **`order.move(points, speed)`** | Flies slowly from point to point and stops at the last one. A point is `{ x, y, z }`, in meters, measured as `ship.position` (sec. 5.6). In a station it is measured from the station and turns with it |
 | **`order.turn(way)`** | Turns the nose, then stops the turning. What `way` can be is decided with r3.2 |
 | **`order.still()`** | Stops the ship and its turning, seen from the station or the ground beside it. `order.hold()` is different: it only switches the autopilot off, and the ship drifts on |
 
@@ -837,7 +838,19 @@ Chris, 2026-12-31, about simple, slow moves for the AI: "Yes - but we need it no
 - **The autopilot and a slow move never fly together.** The newer order ends the older one. **Take controls** stops both.
 - **It is not for fights.** The moves are too slow to dodge, and a program still cannot aim or fire by itself.
 
-**New to read:** `ship.inside`, the station that the ship is inside of, or `nil`. It costs one more word on the port. **A program does not see walls:** `tracks` shows ships only. Whether it can read the room around the ship depends on what r3.2 finds out about it.
+**New to read:** `ship.inside`, the station that the ship is inside of, or `nil`. It costs one more word on the port.
+
+**Where the walls are (B-350).** Chris, 2026-12-31: the AI "also knows when near or hitting something". `tracks` shows ships only, so the hull sensors get words of their own. They are on every ship, and a better one can be bought ([catalog](2026-12-29-sensor-parts.md) sec. 2.6, proposed):
+
+| Word | What |
+| --- | --- |
+| **`clear.forward`**, and `back`, `up`, `down`, `left`, `right` | Free meters between the hull and the next thing on that side. `nil` when nothing is within reach |
+| **`clear.nearest`, `clear.closing`** | The smallest gap around the ship, and how fast it shrinks. Only with the proximity sensor |
+| **`ship.size`** | `length`, `width` and `height` of the ship, in meters |
+| **`ship.touched`** | What the hull last touched, and how many seconds ago. `nil` if nothing |
+
+- **On the port:** 6 words for the six sides, 0.06 s with the first computer. Only a program that uses them pays for them.
+- **The game stops the ship in front of a wall, not the program.** With 1.8 s of delay a program would be too late. The words are for choosing a way.
 
 **An example.** It ran outside the game, with a made-up station: it got out over 60 m, gave up at a wall after 30 m, and gave up after 20 pushes.
 
@@ -1338,6 +1351,7 @@ How many ships fit was not measured yet. A measurement is planned. **Until then 
 
 | When | What |
 | --- | --- |
+| 2026-12-31 | Sec. 5.10: flying to points at a low speed, and reading how far the walls are (Chris). The words are a proposal. |
 | 2026-12-31 | Chris: programs get simple, slow moves in r4, the same ones as the AI copilot in r3.2. Sec. 5.10 is new, and its details are a proposal. This changes "decisions first, steering later" for these moves only. |
 | 2026-12-30 | New: sec. 12, drones as small ships without a crew (Chris asked). A proposal, no release is changed. |
 | 2026-12-30 | New: sec. 5.9, devices and the autopilot, and sec. 9.1, testing by playing. Chris asked for both. The details are a proposal. |

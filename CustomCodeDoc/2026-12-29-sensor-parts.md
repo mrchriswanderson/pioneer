@@ -17,6 +17,7 @@ metadata:
 | Question | Answer |
 | --- | --- |
 | **What can I buy?** | Five radars, two silent sensors, three mineral scanners, and five modules that upgrade a sensor. Two ping scanners come in r5 (sec. 2, 3 and 11) |
+| **How far is the wall?** | From r3.2 on, every ship measures it in six directions. A proximity sensor for r4 sees farther and more (sec. 2.6, proposed) |
 | **What does a ping do?** | One loud shout. The answer is blurred marks: something is there, and you find out what. It follows nothing (sec. 2.3) |
 | **How do I know what a loose rock is made of?** | With a mineral scanner, or by eye when it is close. The radar shows only that metal is a bit brighter (sec. 11) |
 | **Does the radar show how large a thing is?** | From r4 on, yes, as an estimate from its echo. Metal looks larger, a coated ship smaller (sec. 5.4) |
@@ -101,6 +102,38 @@ Later, as in the concept: lidar, telescope, jammer, and the sensors for worlds.
 ### 2.5 The mineral scanner, for a utility slot
 
 **It comes in r4** (Chris, 2026-12-30). It tells what a loose rock is made of. The three scanners and how mining changes are in sec. 11.
+
+### 2.6 The proximity sensor: how far the hull is from a wall (B-350)
+
+Chris, 2026-12-31: "So the AI Agent can control, and also knows when near or hitting something." And: "A wall like this is part of the physics of space in the game, so the program knows when it hits that, so can a sensor know how far a point of the ship is from the other object edge?" **Yes.** A first version comes with r3.2.
+For r4, everything here is **(Proposed)**, and Chris has not answered yet whether it should be a part to buy.
+
+| Part | Slot | Reaches | Looks in | Looks every | Error | Says | Price | Tech level |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **Hull sensors**, on every ship | None | As far as r3.2 makes it | 6 directions | 0.25 s | 0.1 m | The free distance | Included | -- |
+| **Proximity sensor** | Utility, 1 | 200 m | 26 directions: sides, edges and corners | 0.1 s | 0.05 m | Also how fast the gap closes, and what is there: a station, a ship, a rock | 1,200 | 5 |
+
+- **Nothing is taken away.** What every ship can do in r3.2 stays standard equipment in r4. The part you buy only adds to it.
+- **Why 200 m:** from 20 m/s, the limit planned for r3.2, the weakest ship with a pilot, the Pumpkinseed of the police, needs 64 m to stop. All others need less. (Calculated: its weakest direction gives 3.1 m/s2 with a full hold and a full tank.)
+- **It measures from the hull, not from the middle of the ship.** Several lines leave each side, because one line from the middle misses what a wide wing would touch. A thin pole between two lines can still be missed.
+- **It is quiet.** The waves are weak: by rule 3 of sec. 1 others hear them from about 2 km.
+- **The two Kanaras and the Varada have no utility slot.** They keep the hull sensors.
+- **REAL:** cars park with short radar waves, which tell apart things [4 cm](https://www.ti.com/lit/pdf/spry331) from each other, by the maker's own numbers. Parking sensors that use sound would hear nothing in space. For docking, NASA flew a [flash lidar](https://ntrs.nasa.gov/api/citations/20110014651/downloads/20110014651.pdf) on the Shuttle.
+
+**What the game has** (read in the code, not tried):
+
+| Needed | Today |
+| --- | --- |
+| **Where a line meets a wall** | Yes: `CollisionSpace::TraceRay` finds the first thing on a line, and can leave out our own ship. Lasers, bullets and the camera use it |
+| **The ground of a planet** | **Not exactly.** That search knows a planet only as a smooth ball, without its mountains. Near the ground the height above it (`GetTerrainHeight`) has to be used too |
+| **That we touched something** | Yes, `Ship::OnCollision`. No script reads the distance before it |
+| **Things that cannot be seen** | The search uses the shape for collisions, not the picture. So it also finds an invisible wall (B-275), which helps |
+
+**On the screen:** six small numbers around the ship when something is nearer than 50 m, yellow, and red when the ship cannot stop in time. The player, the AI and the programs read the same numbers.
+
+**Not known yet:** what 26 directions with several lines each cost in speed, when it looks 10 times a second near a large station. Whether the walls and doors of every station are found from inside. The work on r3.2 answers the second one.
+
+**Done when** a ship flies out of a station along points, by program, and stops by itself in front of a wall that was put in its way.
 
 ## 3. The upgrade modules (Proposed)
 
@@ -615,7 +648,7 @@ The steps are those of the design, sec. 9:
 
 | Step of r4 | Sensors in it |
 | --- | --- |
-| **3. Parts to buy** | Fast and combat radar, sockets, amplifier and track filter. The ranges count for programs |
+| **3. Parts to buy** | Proximity sensor (sec. 2.6), fast and combat radar, sockets, amplifier and track filter. The ranges count for programs |
 | **4. Equal limits** | One list of tracks for all ships, the radar screen and the other three places, transponders, long and survey radar. Others see you by the same rules (sec. 6.1) |
 | **5. A second kind of sensor** | Infrared tracker, warning receiver, radar on, off and one pulse, and the other three modules |
 
@@ -1177,6 +1210,7 @@ Chris, 2026-12-30: "Have a bunch of different elements and other things and add 
 
 | When | What |
 | --- | --- |
+| 2026-12-31 | New, sec. 2.6: a sensor for the distance between the hull and a wall (Chris asked for it). A part to buy in r4 is a proposal. |
 | 2026-12-30 | Sec. 5.7 is cut down (Chris): no larger icons, but the icon goes away when the true size is larger. |
 | 2026-12-30 | New, sec. 5.8: your own ship on the system overview (Chris asked for it). How it looks is a proposal. |
 | 2026-12-30 | Sec. 5.5: guns, shield generators and missiles belong to the ship info, and the layout is decided (Chris). |
