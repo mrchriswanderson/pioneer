@@ -118,8 +118,8 @@ While the autopilot flies, the game looks at how long the ship needs to the next
 | More than 10 hours | 10,000x |
 | 1 to 10 hours | 1,000x |
 | 5 minutes to 1 hour | 100x |
-| 30 seconds to 5 minutes | 10x |
-| The last 30 seconds | 1x |
+| 2 to 5 minutes | 10x |
+| The last 2 minutes | 1x |
 
 - **Time speeds up again by itself**, a little later than these numbers say, so that it does not jump up and down.
 - **If you choose another speed on the way**, that is the one that comes back.
