@@ -110,7 +110,7 @@ ui.registerModule('game', { id = 'real-rocks-test', draw = function()
 	local held, worth = 16, 0
 	local free = P:GetComponent('CargoManager'):GetUsedSpace()
 	for name, n in pairs(m.goods) do say('goods: %s %d t', name, n) end
-	say('%s: %s. %d shots, %d t, %d missed, %d broken, %d left behind', state, reason, m.shots, m.tons, m.missed, m.broken, m.rubbish_left)
+	say('%s: %s. %d shots, %d t, %d missed, %d broken, %d left behind', state, reason, m.shots, m.tons, m.missed, m.broken, m.rubbish_left + m.other_goods_left)
 	say('%d rocks of %.1f t, the heaviest %d t, up to %d at once. %.0f s since the first shot. Fuel %.1f%%, hull %.3f%%', count, tons / count, heaviest, most, Game.time - began, P.fuel, P:GetHullPercent())
 	say('cleaned %d t in %.0f s, %d finds', m.cleaned_t, cleaning, m.found or 0)
 	if not SETUP.clean and cleaning > 0 then say('FAIL it cleaned') end

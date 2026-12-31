@@ -285,7 +285,7 @@ local function nearby(a)
 		local kind = kindOf(b)
 		if (not want or b.label:lower():find(want, 1, true)) and (not a.kind or kind == a.kind) then
 			local parent = b:GetSystemBody() and b:GetSystemBody().parent
-			found[#found + 1] = { handle = handleOf(b), name = b.label, kind = kind, asteroid = Mining.isAsteroid(b) or nil, d = P:DistanceTo(b), at = parent and parent.name or nil }
+			found[#found + 1] = { handle = handleOf(b), name = b.label, kind = kind, asteroid = Mining.isAsteroid(b) or nil, floating_ore_t = Mining.isAsteroid(b) and Mining.floating(b) or nil, d = P:DistanceTo(b), at = parent and parent.name or nil }
 		end
 	end
 	table.sort(found, function(x, y) return x.d < y.d end)
@@ -446,7 +446,7 @@ end
 local function prices(a)
 	local station, out = dockedStation(), array()
 	local hold = Game.player:GetComponent('CargoManager')
-	local fee, want = Economy.TradeFeeSplit * 0.01, a.name and a.name:lower()
+	local fee, want = Economy.TradeFeeSplit * 0.01, a.name and a.name:lower():gsub('_', ' ') -- cs61: as in 'keep' and the cargo
 	local found = 0
 	for id, item in pairs(Commodities) do
 		local label = item:GetName()
@@ -640,7 +640,7 @@ end
 local function money(x) return Format.Money(x, true) end
 
 local function findGoods(name)
-	local want, part = name:lower(), {}
+	local want, part = name:lower():gsub('_', ' '), {} -- cs61: "precious_metals", as in 'keep' and the cargo
 	for id, item in pairs(Commodities) do
 		if item.purchasable and Game.system:IsCommodityLegal(id) then
 			local label = item:GetName():lower()
@@ -911,6 +911,8 @@ local function check(a)
 end
 
 -- What the AI does by itself, and what it asks the player
+local concern
+do -- cs61: a block, because Lua allows only 200 local names at the top of a file, and this one was full
 local ILLEGAL = { goods = 'it is about illegal goods', arms = 'it is about weapons for a dealer' }
 
 -- Why a mission is illegal, or nil
@@ -934,7 +936,7 @@ local function riskyJob(ad)
 end
 
 -- Why the player has to be asked, or nil
-local function concern(station, a, deal)
+function concern(station, a, deal)
 	if not S.allowed then return 'the player has the controls' end
 	if fullAutonomy() then return nil end -- cs36
 	if a.action == 'accept_mission' then
@@ -955,6 +957,7 @@ local function concern(station, a, deal)
 		return 'you have spent ' .. money(purse.total) .. ' since the player set the limit. They can start a new count in the window'
 	end
 end
+end -- of the block for 'concern'
 
 local BIG_DEAL = 1000  -- from this price on, the Log Book keeps what the AI did in full autonomy (cs36)
 
@@ -1292,7 +1295,7 @@ local function updateProgram()
 		return finish(ok and 'reached' or 'ended', ok and yes or no)
 	end
 	-- a command of the mining may have ended in this very frame, and its event comes in the next one
-	p.idle = not P:GetCurrentAICommand() and not Game.paused and (p.idle or 0) + 1 or 0
+	p.idle = not P:GetCurrentAICommand() and not Game.paused and not p.holding and (p.idle or 0) + 1 or 0
 	if p.frames > 5 and p.idle > (p.action == 'mine' and 10 or 0) then
 		finish('stopped', 'the autopilot was switched off in the game')
 	end
@@ -1859,7 +1862,7 @@ local commands = {
 
 	fight = { args = { action = 'string', target = 'string', run_below_hull = 'number', if_attacked = 'string', mask = 'string' }, run = fight },
 
-	fly = { args = { action = 'string', target = 'string', orbit = 'string', tons = 'number', keep = 'string', max_tons = 'number', clean = 'boolean' }, run = function(a)
+	fly = { args = { action = 'string', target = 'string', orbit = 'string', tons = 'number', keep = 'string', max_tons = 'number', clean = 'boolean', floating = 'boolean' }, run = function(a)
 		local P = Game.player
 		if a.action == 'stop' then
 			if Game.InHyperspace() then error('the ship is in hyperspace. It cannot stop there. Nothing was done.', 0) end
@@ -1886,7 +1889,7 @@ local commands = {
 		local state, replaced = readyToGo()
 		local orbit = a.action == 'orbit' and (a.orbit or 'low') or nil
 		local label = ({ fly_to = 'Flight to ', dock = 'Docking at ', orbit = 'Orbit around ', mine = 'Mining on ' })[a.action] .. info.name
-		local p = { action = a.action, orbit = orbit, target = b, targetInfo = info, label = label, state = 'leaving', tons = a.tons, keep = a.keep, max_tons = a.max_tons, clean = a.clean ~= false } -- cs52: keep, max_tons, clean
+		local p = { action = a.action, orbit = orbit, target = b, targetInfo = info, label = label, state = 'leaving', tons = a.tons, keep = a.keep, max_tons = a.max_tons, clean = a.clean ~= false, floating = a.floating ~= false } -- cs52: keep, max_tons, clean. cs61: floating
 		P:SetNavTarget(b)
 		-- The autopilot comes before the undocking. Without a running program the game takes the pilot for a human,
 		-- and leaves the ship inside the station for them to fly out.
@@ -2032,6 +2035,8 @@ end
 -- ---------------------------------------------------------------------------------------------------------------------
 -- The window
 
+local draw
+do -- cs61: a block, as above for 'concern'
 local colors = ui.theme.colors
 local la = Lang.GetResource('module-alliances') -- cs18
 
@@ -2105,7 +2110,7 @@ local function setJobs(asks)
 	end
 end
 
-local function draw()
+function draw()
 	if not textStep then findTextStep() end
 	local percent = TEXT_STEPS[textStep] / 100
 	local size = Vector2(math.min(ui.screenWidth * 0.24 * percent, ui.screenWidth - 24), math.min(ui.screenHeight * 0.36 * math.max(percent, 1), ui.screenHeight - 24))
@@ -2250,6 +2255,7 @@ local function draw()
 		end)
 	end)
 end
+end -- of the block for 'draw'
 
 -- ---------------------------------------------------------------------------------------------------------------------
 -- Hooks into the game

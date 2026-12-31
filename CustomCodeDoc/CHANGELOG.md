@@ -32,6 +32,27 @@ metadata:
 - **At 1x the autopilot no longer coasts while it turns** (B-298), so a heavy ship brakes in time beside its station. The crash of 2026-12-30 beside the port of Thebe is not repeated, so its cause is not proven.
 - **On the way into an orbit** time no longer goes back to 1,000x too early (B-296). The way down to a mining site keeps more braking in reserve.
 
+## 2026-12-30 -- The ore that you leave waits for you, and mining takes turns
+
+**Work item:** B-280, B-283, B-284
+**Status:** `LIVE-VERIFIED` in hidden games, also through the AI's connection, for r3.2
+
+- [cs61](change-sets/cs61-loose-ore.md): ore that a miner leaves waits at the asteroid. On the next visit the mining program collects it first. When you keep only the best goods, the visits take turns: a hold of ore, then a hold of the best goods. The counts of the mining are right, and the AI can write the names of goods in both ways.
+
+## 2026-12-30 -- Names only for the rocks that matter
+
+**Work item:** B-281
+**Status:** `LIVE-VERIFIED` in a hidden game, for r3.2 (Proposed)
+
+- [cs59](change-sets/cs59-rock-names.md): the target, the 5 nearest rocks and the 5 nearest valuable ones show their names on the flight screen. The others are dots, with the name under the mouse.
+
+## 2026-12-30 -- Drones as small ships without a crew, a draft
+
+**Work item:** B-157, B-219
+**Status:** `COMMITTED`, documents only
+
+- [The ship computer design](2026-12-29-ship-computer-and-sensors.md) sec. 12: what a drone shares with missiles and with ships, what is missing, the bay, and three kinds. All of it is a proposal.
+
 ## 2026-12-30 -- Unique ids, and programs outside the game, two drafts
 
 **Work item:** B-330, [issue 293](https://github.com/mrchriswanderson/pioneer/issues/293), and B-331, [issue 292](https://github.com/mrchriswanderson/pioneer/issues/292)
