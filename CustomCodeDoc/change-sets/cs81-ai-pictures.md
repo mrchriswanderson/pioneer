@@ -57,6 +57,8 @@ Both are in the folder `screenshots` of the game's user folder. **On a MacBook, 
 - **The file is packed on a thread of its own,** because that takes longer than a frame.
 - **The bridge sends only the name of the file.** The copilot reads the file and gives it to the AI app as an image. It reads only names of the form `ai-<date>-<time>.jpg` in that one folder.
 
+**A limit:** when the path of the user folder goes through a symbolic link, the game's `RemoveFile` refuses, and the old pictures stay. Saved games have the same limit.
+
 ## 6. Tests
 
 | What | Result |
