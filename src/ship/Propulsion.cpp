@@ -481,7 +481,7 @@ void Propulsion::AIMatchAngVelObjSpace(const vector3d &angvel, const vector3d &p
 }
 
 // get updir as close as possible just using roll thrusters
-double Propulsion::AIFaceUpdir(const vector3d &updir, double av)
+double Propulsion::AIFaceUpdir(const vector3d &updir, double av, double calmTime)
 {
 	double maxAccel = GetTurnAccel().z; // FORK: cs16
 	double frameAccel = maxAccel * Pi::game->GetTimeStep();
@@ -492,7 +492,13 @@ double Propulsion::AIFaceUpdir(const vector3d &updir, double av)
 	uphead.Normalize(); // only care about roll axis
 
 	double ang = 0.0, dav = 0.0;
-	if (uphead.y < 0.99999999) {
+	if (calmTime > Pi::game->GetTimeStep()) {
+		// FORK: cs53 -- turn along with the station, and close the rest of the angle slowly. Without the sign of av, the ship turned with and against the station in turn
+		const double off = -atan2(uphead.x, uphead.y);
+		ang = std::abs(off);
+		const double closing = std::min(calc_ivel_pos(ang, 0.0, maxAccel), ang / calmTime);
+		dav = Clamp(av + std::copysign(closing, off), -std::max(m_turning.maxRate, std::abs(av)), std::max(m_turning.maxRate, std::abs(av)));
+	} else if (uphead.y < 0.99999999) {
 		ang = acos(Clamp(uphead.y, -1.0, 1.0));					 // scalar angle from head to curhead
 		double iangvel = std::min(av + calc_ivel_pos(ang, 0.0, maxAccel), std::max(m_turning.maxRate, av)); // ideal angvel at current time. FORK: cs16, the limit
 

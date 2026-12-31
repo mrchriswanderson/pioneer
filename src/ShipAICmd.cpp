@@ -1571,7 +1571,10 @@ bool AICmdDock::TimeStepUpdate()
 		af = m_prop->AIFaceDirection(m_dBody->GetPosition().Cross(m_dBody->GetOrient().VectorX()));
 	}
 	if (af < 0.01) {
-		af = m_prop->AIFaceUpdir(trot * m_dockupdir, av) - ang;
+		// FORK: cs53 -- turn gently along with an orbital station, to save fuel. At 100x and more as before
+		const bool calm = Pi::game->GetTimeStep() < AutopilotArrival::AIM_SECONDS;
+		const double spin = ((m_target->GetOrientRelTo(m_dBody->GetFrame()) * m_target->GetAngVelocity()) * m_dBody->GetOrient()).z;
+		af = m_prop->AIFaceUpdir(trot * m_dockupdir, calm ? spin : av, AutopilotArrival::AIM_SECONDS) - ang;
 	}
 
 	m_prop->AIChangeVelDir(vdiff * m_dBody->GetOrient());
