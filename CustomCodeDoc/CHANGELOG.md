@@ -26,6 +26,7 @@ metadata:
 **Status:** `COMMITTED`, documents only. Nothing is built
 
 - [2026-12-30-first-officer-in-the-world.md](2026-12-30-first-officer-in-the-world.md) sec. 2: pausing gets a check box of its own (Chris), beside saving and loading. "Ask first" stays only for loading (Proposed).
+- Chris: both boxes come in r4, pausing starts on, and a box that is off really blocks. Sec. 2.4 lists the ways around it in today's code.
 - [2026-12-30-game-rules.md](2026-12-30-game-rules.md): the same two boxes on the rules page.
 
 ## 2026-12-31 -- A bill for hitting a station, and stations that take damage (documents only)

@@ -2,7 +2,7 @@
 name: 2026-12-30-first-officer-in-the-world
 description: The design rule that the AI copilot is a real first officer in a real world, the two settings for saving, loading and pausing, and the texts that break the role today. Read it before you add a tool for the AI, or write a text that the AI reads or says.
 metadata:
-  status: draft -- the rule and the pause as a check box of its own are Chris's; the other details are a proposal, and nothing is built
+  status: draft -- the rule, the two check boxes in r4, the pause box on at the start, and that a box that is off really blocks are Chris's; the other details are a proposal, and nothing is built
   owner: Chris
   written: 2026-12-30
 ---
@@ -54,17 +54,22 @@ A system command changes the game and not the world: nobody on board can save or
 
 **Today there is no such check box.** The AI pauses with `pioneer_time`, as soon as **Let the AI fly** is on.
 
-**Decided (Chris):** pausing gets a check box of its own, beside the one for saving and loading. Everything else in this section is **(Proposed)**.
+**Decided (Chris, 2026-12-31, form cloud-1231-fb3f).** Everything else in sec. 2 is **(Proposed)**.
+
+- Pausing gets a check box of its own, beside the one for saving and loading. **Both come in r4.**
+- **Pausing starts on,** for now.
+- **A box that is off really blocks:** "we want to make sure it can't do that if we check or turn off the checkboxes" (sec. 2.4).
+- **Later, pausing is only for testing** and similar work, with no release yet: "We want to have the AI feel like it cannot control pause for thinking and other things as part of the game style."
 
 | Check box | On | Off | At the start |
 | --- | --- | --- | --- |
 | **The AI may save and load** | It saves at once and goes on. Before it loads, the game asks you each time | Asked to save, it tells the captain where the button is | Off (Proposed) |
-| **The AI may pause the game** | It pauses at once | `paused` is refused. The AI can still go down to 1x | **Open, Chris is asked** |
+| **The AI may pause the game** | It pauses at once | `paused` is refused. The AI can still go down to 1x | **On (Chris)** |
 
 - **Each box works alone.** Saving does not pause, and pausing does not save.
 - **Where:** Options, Game options, under "AI and the game", and the same two boxes on the rules page of a new game (B-310, [draft](2026-12-30-game-rules.md)).
 - **Kept in** `config.ini`, not in the saved game. Only the player can change them. Full autonomy does not change them: that is about ship and money.
-- **If the pause box starts off,** the AI loses something that it can do today.
+- **Before pausing becomes a thing for tests,** the ship needs another way to be safe while the AI thinks, or while it waits for the captain. An order to stop and stay in one place is one (B-253).
 
 **What happens to "Ask first".** The first draft had one setting with three steps: Off, Ask first, and On for testing. A check box has only two, so:
 
@@ -72,7 +77,7 @@ A system command changes the game and not the world: nobody on board can save or
 | --- | --- |
 | **Off** | The box is off |
 | **Ask first** | No longer a step. It becomes a fixed rule for loading, because only loading takes you out of the game that you are in: "Load 'Ganymede'? This game is saved first", with Yes and No |
-| **On, for testing** | Goes away, with its "Test" sign. Saving and pausing work at once anyway. After a load, somebody has to press **Let the AI fly** in any case (sec. 2.5), so one more Yes costs a tester little |
+| **On, for testing** | Goes away, with its "Test" sign. Saving and pausing work at once anyway. After a load, somebody has to press **Let the AI fly** in any case (sec. 2.6), so one more Yes costs a tester little |
 
 ### 2.3 What each box allows (Proposed)
 
@@ -86,13 +91,42 @@ A system command changes the game and not the world: nobody on board can save or
 
 **Never, with any box:** delete a saved game, or change the AI's own limits. These are **Let the AI fly**, the spending limit, **AI asks about**, the lock for the screen and these two boxes.
 
-### 2.4 What stays when both boxes are off
+### 2.4 A box that is off really blocks (Proposed)
 
-- **Going to rest.** It is part of the role: the first officer writes its notes and goes off duty. The game saves and pauses with it, whatever the boxes say, or the memory would be lost.
+**The game refuses, not the text of a tool.** The check sits in the script in the game that carries out the AI's commands, so it holds for every AI app and for an old copilot too. The answer says why: "The captain has switched this off. Nothing was done."
+
+**Ways around it in today's code,** read at `1cbb66ed8`. All must be closed:
+
+| Way | Today | In r4 |
+| --- | --- | --- |
+| `pioneer_time` with `paused` | Pauses, if the AI may fly | Asks the pause box |
+| The same, with `ignore_slowdown` | Pauses on a path of its own | The same check, before both paths |
+| `paused` asked while the ship leaves a station | Is remembered, and set again later | The box is asked again at that moment |
+| `pioneer_memory` with `sleep: true` | **Saves and pauses, even without Let the AI fly** | See below |
+
+**Going to rest** is part of the role: the first officer writes its notes and goes off duty. But it saves and pauses, so it must not be a back door:
+
+| Who wants it | What happens |
+| --- | --- |
+| **You press Sleep** | As today, whatever the boxes say. It is your command, not the AI's |
+| **The AI, with both boxes on** | As today |
+| **The AI, with one box or both off** | It writes its notes. Then the game asks you: "Your first officer wants to go to rest. Save and pause?" Only your Yes does it |
+
+With the boxes as they start, the AI's wish to rest therefore always needs one Yes. Without it the notes are not lost: they go into the next save.
+
+**What the boxes do not reach:**
+
+- **Saves that the game makes by itself,** every few minutes and before the AI's first flight. The AI cannot ask for one or name it, and they protect you.
+- **An AI app that may use your computer,** its files or its keyboard. It could press the keys of the game. Only the settings of that app can stop this.
+
+**Tested in r4,** in a hidden game: each command and each way in the table, with each box on and off, by calling the game directly and not through the copilot.
+
+### 2.5 What stays when both boxes are off
+
 - **Fast time.** Without it no trip works. In the role it is "the hours pass", and later the hibernation chamber gives it a place in the world (B-131).
 - **Choosing a copy of the game,** before the role begins. It is only needed when several are open.
 
-### 2.5 Loading breaks more than the role
+### 2.6 Loading breaks more than the role
 
 - **The AI app still knows what came after the save,** such as where the pirate waited. The memory in the saved game does not, but the chat does. So after a load the AI is told: "Go by your notes. What came later has not happened". That is a request, and nothing can enforce it.
 - **The permission to fly ends with a load,** as today. So somebody has to press **Let the AI fly**.
@@ -138,16 +172,17 @@ Counted at `322ad7bcd`, by searching for the words:
 | Step | What | Size |
 | --- | --- | --- |
 | **1** | The texts of sec. 3, and the check | Small, but many places. The AI has to be tried afterwards, because its instructions change |
-| **2** | The two check boxes, with save (B-252) and pause | Small |
+| **2** | The two check boxes, with save (B-252), pause, and no way around them (sec. 2.4) | Small to medium |
 | **3** | Load, with its question | Medium. The connection has to survive a change of game. Not looked at yet |
 
 **Done when** an AI flies a trip and goes to rest without a word that nobody on board would say, and when each box allows exactly what its line says, alone and together with the other.
 
-**Release, and how the pause box starts:** open, Chris is asked.
+**Release:** r4 for the two check boxes (Chris), steps 2 and 3. Step 1 in r4 too (Proposed). No code before r3.2 is published.
 
 ## History
 
 | When | What |
 | --- | --- |
+| 2026-12-31 | Chris: both boxes in r4, pausing starts on, and later it is only for tests. A box that is off really blocks: new sec. 2.4 with the ways around it, and going to rest (Proposed). |
 | 2026-12-31 | Pausing gets a check box of its own (Chris). (Proposed) Two boxes replace the setting with three steps, "Ask first" stays only for loading, and new game, menu and quit are not planned. |
 | 2026-12-30 | First version, after Chris asked for an AI in a real world, and for a setting for system commands. |
