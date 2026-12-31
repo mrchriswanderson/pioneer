@@ -87,11 +87,12 @@ Event.Register('onGameStart', function()
 		return true
 	end
 	say('out of %s at the back of its bay, radius %.0f m', home.label, home:GetPhysicalRadius())
-	local begun
+	local begun, told = nil, Game.time
 	Timer:CallEvery(0.1, function()
 		if not begun then begun = true; if not start() then say('done') return true end return end
 		local d, hull, state = P:DistanceTo(home), P:GetHullPercent(), P:GetFlightState()
 		local good
+		if Game.time > told + 60 then told = Game.time; say('  %s: %s, %s, %.0f m, hull %.0f%%, %s, %.0f s', o[1], stage, state, d, hull, Game.GetTimeAcceleration(), Game.time - asked) end
 		if stage == 'bay' and state == 'FLYING' then
 			released, stage = Game.time, 'back'
 			if o.slow then
@@ -150,8 +151,15 @@ fail() {
 }
 
 # The runner's time limit ends it
-until grep -q 'BACKTEST done' "$LOG"; do kill -0 "$game" 2>/dev/null || fail "the game stopped by itself"; sleep 0.2; done
-grep 'BACKTEST' "$LOG" | sed 's/^.*BACKTEST/ /'
+# Function show - Show the test's new lines at once, so that they are there when the time limit ends the test
+shown=0
+show() {
+  local lines
+  lines=$(grep 'BACKTEST' "$LOG" | tail -n +$((shown + 1)) | sed 's/^.*BACKTEST/ /' || true)
+  [ -z "$lines" ] || { echo "$lines"; shown=$((shown + $(wc -l <<< "$lines"))); }
+}
+until grep -q 'BACKTEST done' "$LOG"; do kill -0 "$game" 2>/dev/null || fail "the game stopped by itself"; show; sleep 1; done
+show
 ! grep -q 'BACKTEST FAIL' "$LOG" || fail "an order hurt the ship"
 [ "$(grep -c 'BACKTEST order .*hull 100%' "$LOG")" -eq 7 ] || fail "not all orders were flown"
 

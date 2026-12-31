@@ -71,14 +71,15 @@ local function save()
 	local function store(d)
 		local ok, why = pcall(Game.SaveGame, 'leave-' .. n)
 		say('%s%s: saved at %.0f m, %s, %.0f s after the bay', ok and '' or 'FAIL ' .. tostring(why) .. ' ', names[n], d, P:GetFlightState(), released and Game.time - released or 0)
-		stage = 'next'
+		if P:GetHullPercent() < 100 then say('FAIL saved with a hull of %.0f%%', P:GetHullPercent()) end
+		stage = n == 1 and 'leaving' or 'next'
 	end
 	Timer:CallEvery(0.1, function()
 		local d, state = P:DistanceTo(home), P:GetFlightState()
 		if stage == 'next' then
 			n = n + 1
 			if not names[n] then say('done') return true end
-			P:CancelAI()
+			P:CancelAI(); P:SetHullPercent(100)
 			for _, s in ipairs(bodies('Ship')) do if s ~= P and s:DistanceTo(home) < 8000 then s:Explode() end end
 			if not P:SetDockedWith(home) then say('FAIL no bay'); say('done') return true end
 			P:AIEnterHighOrbit(planet)
@@ -87,6 +88,9 @@ local function save()
 		elseif stage == 'bay' then
 			if n == 1 and state == 'UNDOCKING' then store(d) return end
 			if state == 'FLYING' then stage, released = 'inside', Game.time; Game.SetTimeAcceleration('1x') end
+		elseif stage == 'leaving' then
+			-- a new bay in the middle of an undocking would hurt the ship
+			if d > 9000 then stage = 'next' end
 		elseif stage == 'inside' and n == 2 then
 			if Game.time - released > 2 then store(d) end
 		elseif stage == 'inside' and Game.time - released > 3 and P:GetVelocityRelTo(home):length() > 20 then
