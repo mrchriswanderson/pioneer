@@ -146,7 +146,18 @@ new game, so that nothing is left of the one before. A new ship has empty shield
 they all use: `SaveGameManager::SaveGame` in `src/SaveGameManager.cpp`. `AIBridge.AllowSaves` switches it, and the end of the practice game
 switches it back. No enemy of the game fires missiles by itself, so the practice script fires them, one every 12 seconds.
 
+### The radio messages (B-381, 2026-12-31)
+
+A station told the ship its docking bay, the captain read it at the left of the flight screen, and the AI had nothing of it. Chris: "Do we have a way for AI to get message sent?" ([issue 393](https://github.com/mrchriswanderson/pioneer/issues/393).)
+
+- **Each new message comes once,** with the next answer, as `radio_messages`: the game's time, the sender, the text, and "(important)" where the game shows it in yellow or red. An important one ends `pioneer_wait` at once.
+- **`pioneer_status` shows the last four that came before,** as `radio_heard`. So an AI that connects later, or after a load, knows them too.
+- **Left out:** lines about the target, which the status has, and the same words again within 10 seconds.
+- `data/modules/AIBridge/Radio.lua` listens at `Game.AddCommsLogLine`, where all these lines pass.
+
 ## 3. Tests (2026-12-26)
+
+- `CustomCodeBuildScripts/tests/ai-radio.sh`: the radio messages, in a hidden game (B-381). Not run yet.
 
 - `src/test/TestAiBridge.cpp`: the token file, eight kinds of refusal, an answer, no flight, closing during a call. 36 checks.
 - `copilot/test/changes.test.ts`: `pioneer_wait` tells only what has changed since the AI last saw the status (`copilot/src/changes.ts`, B-374).

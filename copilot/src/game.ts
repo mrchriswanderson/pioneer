@@ -12,7 +12,7 @@ const API = 1;
 export type Line = { id: number; text: string };
 export type Reply = {
   game: string; busy: boolean; result?: Record<string, unknown>;
-  player_messages: Line[]; events: Line[]; memory?: Record<string, unknown>;
+  player_messages: Line[]; events: Line[]; radio_messages?: Line[]; memory?: Record<string, unknown>;
 };
 
 type Info = { port: number; token: string; api: number; version?: string; started?: number };
@@ -62,7 +62,7 @@ export class Game {
 
   /** Remember what the AI has been given, so that the game does not say it again. */
   delivered(reply: Reply): void {
-    for (const line of [...reply.player_messages ?? [], ...reply.events ?? []]) this.seen = Math.max(this.seen, line.id);
+    for (const line of [...reply.player_messages ?? [], ...reply.events ?? [], ...reply.radio_messages ?? []]) this.seen = Math.max(this.seen, line.id);
   }
 
   async call(method: string, params: Record<string, unknown> = {}, timeoutS = 10, signal?: AbortSignal): Promise<Reply> {
@@ -219,6 +219,7 @@ export function news(reply: Reply): Record<string, unknown> {
   if (reply.memory) out.memory = reply.memory;
   if (reply.player_messages?.length) out.player_messages = reply.player_messages.map((m) => m.text);
   if (reply.events?.length) out.events = reply.events.map((e) => e.text);
+  if (reply.radio_messages?.length) out.radio_messages = reply.radio_messages.map((m) => m.text);
   return out;
 }
 
@@ -229,3 +230,4 @@ function withNews(text: string, reply: Reply): string {
 
 // Change log (oldest first)
 // 2026-12-31 - cs81: picture(), which reads a picture of the game.
+// 2026-12-31 - B-381: the radio messages.

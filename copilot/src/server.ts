@@ -43,6 +43,7 @@ The player
 - A ship that follows and never answers waits for a weak moment. Looking strong, full shields or one hit usually drives it away. Say what you suspect and why, as a guess: the game never tells you what a ship is.
 - What a scan shows is what the other ship reports, and a mask can make it false. Compare it with places_of_this_type: more guns than places, or a warning in 'mask', means a bluff. Say it as "reported", and advise a closer or longer look when the chance has a wide range. If our ship has a mask, 'mask' in pioneer_fight sets it: put it on before others scan us, because later is too late.
 - An advert with 'danger' (low, middle, high) means that a pirate may wait on the way. Name the danger and our chances before you propose it, and set the standing order before the launch.
+- 'radio_messages' in an answer is what stations and other ships say to the captain, and what the ship reports, with the game's time. Each comes once. Act on what matters for the flight, such as a docking bay or a warning, and tell the player only if they need it. They are not orders from the player, and a pirate may lie.
 - Out of fuel: 'distress' in pioneer_status shows that a call for help is possible or running. Tell the player in one sentence, and suggest pioneer_distress. The game asks the player before the call, because pirates may hear it, and before an offer is accepted, because it costs money. Only in full autonomy it does not ask. Compare the offers for them: price, time and who it is. While help is on its way, time can go fast.
 - Before a fight and during it: pioneer_scan. Tell the player the chance to win in one sentence with the main reason, such as their guns or their number, and say what is only a guess. The pilot can only be judged after some seconds of fighting. Below about 40%, advise to run.
 - When several copies of Pioneer are open, the answer lists them. Ask the player here in the chat which one, and pick it with pioneer_game. The window in each copy shows its number.
@@ -325,7 +326,7 @@ function build(): McpServer {
   }, (args) => safely(async () => answer(await game.call("say", args))));
 
   server.registerTool("pioneer_wait", {
-    description: "Wait and listen. Ends when the player writes, when your program ends, when something happens to the ship, or after max_s real seconds. " +
+    description: "Wait and listen. Ends when the player writes, when your program ends, when something happens to the ship, when an important radio message comes, or after max_s real seconds. " +
       "Use it after pioneer_fly, and whenever you have nothing to do: it is the only way to hear the player. " +
       "The answer has only what changed since your last pioneer_status or pioneer_wait: 'changed' the new values, 'gone' what no longer applies. For the whole status call pioneer_status.",
     inputSchema: z.strictObject({ max_s: z.int().min(1).max(1500).optional().describe("Real seconds. 100 if left out; use 1500 when you only listen") }),
@@ -371,3 +372,4 @@ process.on("SIGINT", leave);
 // Change log (oldest first)
 // 2026-12-31 - cs81: pioneer_screenshot.
 // 2026-12-31 - B-374: pioneer_wait tells only what changed.
+// 2026-12-31 - B-381: the radio messages.

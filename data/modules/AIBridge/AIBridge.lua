@@ -98,6 +98,7 @@ local function newState()
 		chat = {},        -- {id, from, text}
 		messages = {},    -- the player's lines
 		events = {},
+		radio = require 'modules.AIBridge.Radio'.before(), -- B-381: what others say to the ship
 		seen = 0,         -- the AI has every line and event up to this id
 		nextId = 1,
 		input = "",
@@ -1847,7 +1848,12 @@ local commands = {
 		return LogBook.read(a, array)
 	end },
 
-	status = { args = { all = 'boolean' }, run = status },
+	status = { args = { all = 'boolean' }, run = function(a)
+		local out = status(a)
+		local heard = require 'modules.AIBridge.Radio'.heard(S.radio, S.seen) -- B-381
+		if #heard > 0 then out.radio_heard = array(heard) end
+		return out
+	end },
 
 	nearby = { args = { name = 'string', kind = 'string', limit = 'number' }, run = nearby },
 
@@ -2030,6 +2036,7 @@ local function reply(id, result, problem)
 		ok = problem == nil, error = problem, result = result, game = S.game, busy = S.program ~= nil,
 		memory = S.told ~= client and Memory.read(array) or nil, -- cs19: goes along until the AI has had it
 		player_messages = unseen(S.messages, S.seen), events = unseen(S.events, S.seen),
+		radio_messages = unseen(S.radio, S.seen), -- B-381
 	})
 end
 
@@ -2040,6 +2047,7 @@ local function checkWaits()
 	for i = #waits, 1, -1 do
 		local w, why = waits[i], nil
 		for _, e in ipairs(unseen(S.events, S.seen)) do why = why or e.wake or nil end
+		for _, m in ipairs(unseen(S.radio, S.seen)) do why = why or m.important and 'an important radio message' or nil end -- B-381
 		if #unseen(S.messages, S.seen) > 0 then why = 'the player wrote' end
 		if not why and Engine.nowTime >= w.ends then why = 'time is up' end
 		if why or not AIBridge.IsWaiting(w.id) then
@@ -2434,6 +2442,8 @@ Event.Register('onGameEnd', function()
 	waits = {}
 end)
 
+require 'modules.AIBridge.Radio'.hear = function(message) if S then push(S.radio, message) end end -- B-381
+
 -- cs32
 Event.Register('onShipScoopCargo', function(ship, success, goods, tons)
 	if S and S.program and S.program.mined and ship:IsPlayer() then Mining.scooped(S.program, success, goods, tons) end -- cs52: tons, and a single catch
@@ -2495,3 +2505,4 @@ return {}
 
 -- Change log (oldest first)
 -- 2026-12-31 - cs81: the command 'screenshot'.
+-- 2026-12-31 - B-381: the radio messages.

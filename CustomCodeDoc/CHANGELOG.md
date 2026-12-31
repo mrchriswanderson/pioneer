@@ -20,6 +20,13 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-31 -- The AI copilot hears the radio
+
+**Work item:** B-381, [issue 393](https://github.com/mrchriswanderson/pioneer/issues/393)
+**Status:** `IN PROGRESS`, the test in a hidden game has not run yet
+
+- [cs03](change-sets/cs03-ai-bridge.md): the messages of stations and other ships, at the left of the flight screen, reach the AI too, each one once. An important one ends its wait.
+
 ## 2026-12-31 -- The AI copilot reads less while it waits
 
 **Work item:** B-374, [issue 378](https://github.com/mrchriswanderson/pioneer/issues/378)

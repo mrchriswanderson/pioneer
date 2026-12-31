@@ -12,12 +12,15 @@ const CLOCK = "game_date";
 // Only 'all: true' brings these. A wait does not, and that does not mean that they are gone
 const ONLY_WITH_ALL = ["places", "cargo", "ships_near", "on_the_screen", "on_board", "standing"];
 
+// Only pioneer_status brings the older messages
+const ONLY_STATUS = ["radio_heard"];
+
 export class Changes {
   private seen: { game: string; status: Fields } | undefined;
 
   /** The AI has been given this whole status. */
   saw(game: string, status: Fields, all = false): void {
-    this.seen = { game, status: all ? Object.fromEntries(Object.entries(status).filter(([key]) => !ONLY_WITH_ALL.includes(key))) : status };
+    this.seen = { game, status: Object.fromEntries(Object.entries(status).filter(([key]) => !ONLY_STATUS.includes(key) && !(all && ONLY_WITH_ALL.includes(key)))) };
   }
 
   /** The answer for the AI: the whole status the first time in a game, then what has changed. It counts as seen from now on. */
@@ -48,3 +51,4 @@ function inside(before: unknown, now: unknown): unknown {
 
 // Change log (oldest first)
 // 2026-12-31 - First version, for B-374.
+// 2026-12-31 - B-381: radio_heard.
