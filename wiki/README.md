@@ -62,6 +62,7 @@ reviews code and design. **What this is not:** our own documents. Those are in `
 | [Manual](manual.md) | 2024 |  | Pioneer is a space adventure game set in the Milky-way galaxy at the turn of the 31st century. The game is... |
 | [Your first hour](your-first-hour.md) | 2026 | our own page | From the main menu to the first money: a job, take-off, autopilot, docking, pay. |
 | [System map](system-map.md) | 2026 | our own page | Every button of the system map, its two clocks, finding your ship, L4 and L5, and the hyperspace clouds. |
+| [Spheres and distances](spheres-and-distances.md) | 2026 | our own page | **Planned for r4.** The circle around a station, the number under your ship, and whose gravity pulls on you. |
 | [Autopilot and warp](autopilot-and-warp.md) | 2026 | our own page | How to give orders to the autopilot, where it is not safe, and when to slow down. |
 | [Time acceleration](time-acceleration.md) | 2026 | our own page | From r3.2: the time buttons, the colors, the gray box, and what each message means. |
 | [How the autopilot flies and brakes](how-the-autopilot-flies.md) | 2026 | our own page | From r3.2: when it starts to brake, why a heavy ship needs more room, and what to do when an approach is too fast. |
@@ -394,6 +395,7 @@ The wiki sends these names to another page.
 
 | When | What |
 | --- | --- |
+| 2026-12-31 | A draft for r4, Spheres and distances (Chris). It goes on the GitHub wiki with r4, not before. |
 | 2026-12-30 | A page of our own about r3.1. |
 | 2026-12-29 | Eight pages of our own about r3, for players (Chris). They are on the GitHub wiki since r3 was published, the same day. |
 | 2026-12-25 | First copy (Chris: "I want to pull the wiki into Markdown files"). |
