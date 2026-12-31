@@ -1241,13 +1241,15 @@ local function tellWarp()
 	end
 	if name then
 		if was and was.now == now and was.asked == asked and was.name == name then return end
-		S.warp = { now = now, asked = asked, name = name }
-		if was and was.now == now then return end -- another body, the same speed
-		if was and tonumber(now:match('%d+')) > tonumber(was.now:match('%d+')) then
-			return tell(string.format('Time goes faster again, from %s to %s, but not yet at %s: %s is %g km away, about %d s', was.now, now, asked, name, km(distance), round(seconds)))
-		end
-		tell(string.format('The autopilot slowed time from %s to %s: %s is %g km away, about %d s. Time goes back to %s by itself when the way is clear',
-			was and was.now or asked, now, name, km(distance), round(seconds), asked), (now == '1x' and 'the autopilot slowed time to 1x' or not was and 'the autopilot slowed time down'))
+		-- time goes up and down near a moon. The same step for the same body is news only once in a while
+		local told, key = S.warpTold or {}, name .. now
+		S.warp, S.warpTold = { now = now, asked = asked, name = name }, told
+		if was and tonumber(now:match('%d+')) >= tonumber(was.now:match('%d+')) then return end -- another body, or a little faster again
+		if told[key] and Engine.ticks - told[key] < 60000 then return end
+		told[key] = Engine.ticks
+		tell(string.format('The autopilot slowed time from %s to %s: %s is %g km away%s. Time goes back to %s by itself when the way is clear',
+			was and was.now or asked, now, name, km(distance), seconds and string.format(', about %d s', round(seconds)) or '', asked),
+			(now == '1x' and 'the autopilot slowed time to 1x' or not was and 'the autopilot slowed time down'))
 	elseif was then
 		S.warp = nil
 		-- not when the flight is over, or when somebody has chosen another speed

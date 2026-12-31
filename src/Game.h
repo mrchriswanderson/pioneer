@@ -191,6 +191,8 @@ private:
 	bool m_forceTimeAccel;
 	std::string m_ignoredBody; // FORK: cs53, not saved either
 	SlowedFor m_slowedFor; // FORK: cs53, not saved: it is found again in the next frame
+	SlowedFor m_heldFor; // FORK: cs53, why time went down last
+	double m_notFasterBefore = 0.0; // FORK: cs53, game time. Until then the autopilot's flight stays slow
 	static const float s_timeAccelRates[];
 	static const float s_timeInvAccelRates[];
 };

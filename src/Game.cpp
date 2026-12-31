@@ -429,6 +429,7 @@ void Game::SlowDownForAutopilot(TimeAccel &accel)
 Game::SlowedFor Game::IgnoreSlowdown()
 {
 	if (!m_slowedFor.last) m_ignoredBody = m_slowedFor.name;
+	m_notFasterBefore = 0.0;
 	return m_slowedFor;
 }
 
@@ -483,8 +484,10 @@ bool Game::UpdateTimeAccel()
 
 			// if not forced - check if we aren't too near to objects for timeaccel
 			else {
+				const TimeAccel before = newTimeAccel; // FORK: cs53
 				for (const Body *b : m_space->GetBodies()) {
 					if (b == m_player.get()) continue;
+					const TimeAccel soFar = newTimeAccel; // FORK: cs53
 					if (b->IsType(ObjectType::HYPERSPACECLOUD)) continue;
 					if (!m_ignoredBody.empty() && b->GetLabel() == m_ignoredBody) continue; // FORK: cs53
 
@@ -503,6 +506,9 @@ bool Game::UpdateTimeAccel()
 					} else if (dist < std::min(rad + 0.1 * AU, rad * 500.0)) {
 						newTimeAccel = std::min(newTimeAccel, Game::TIMEACCEL_10000X);
 					}
+					// FORK: cs53 -- this one slows time down more than what is on the way, so it is the one to name. No seconds: only its distance counts
+					if (newTimeAccel < soFar && newTimeAccel < before && m_player->AIIsActive())
+						m_slowedFor = { b->GetLabel(), std::max(dist - b->GetPhysRadius(), 0.0), 0.0, false, false };
 				}
 			}
 
@@ -519,6 +525,17 @@ bool Game::UpdateTimeAccel()
 					newTimeAccel = std::min(newTimeAccel, Game::TIMEACCEL_1000X);
 				}
 			}
+		}
+	}
+
+	// FORK: cs53 -- not up and down in every frame
+	if (m_player->AIIsActive() && !m_forceTimeAccel && m_player->GetFlightState() == Ship::FLYING && m_timeAccel >= TIMEACCEL_1X) {
+		if (newTimeAccel < m_timeAccel && newTimeAccel < m_requestedTimeAccel) {
+			m_notFasterBefore = GetTime() + AutopilotArrival::HOLD_SECONDS * s_timeAccelRates[newTimeAccel];
+			m_heldFor = m_slowedFor;
+		} else if (newTimeAccel > m_timeAccel && GetTime() < m_notFasterBefore) {
+			newTimeAccel = m_timeAccel;
+			m_slowedFor = m_heldFor;
 		}
 	}
 

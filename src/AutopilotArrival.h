@@ -23,6 +23,9 @@ namespace AutopilotArrival {
 	static constexpr double LAST_SECONDS = SECONDS_FOR[1];
 	// Time speeds up again only when there is this much more, or it would jump up and down at a limit
 	static constexpr double MARGIN_UP = 1.25;
+	// After a step down, time stays slow for this many real seconds. Each step down takes back the last step of thrust (Ship::TimeAccelAdjust),
+	// so when time jumped up and down in every frame, a ship at full thrust hardly moved and sank towards a moon (B-341)
+	static constexpr double HOLD_SECONDS = 3.0;
 	// Something is in the way when the ship passes it within its radius and this part of the distance, because the ship can still turn
 	static constexpr double PATH_WIDTH = 0.25;
 	// This near its goal, in metres, the direction does not matter: the ship may be flying around a moon to the far side
