@@ -260,7 +260,7 @@ The lengths are read from the collision models of the ships. With an error of 50
 
 ### 5.5 Details of a ship on the system map (B-237)
 
-**The direction for the system map** (Chris, 2026-12-30): "I love the system Map and think it would be a go to place to do things." So what you find there, you should also be able to act on there. This holds for sec. 5.5 to 5.8.
+**The direction for the system map** (Chris, 2026-12-30): "I love the system Map and think it would be a go to place to do things." So what you find there, you should also be able to act on there. This holds for sec. 5.5 to 5.9.
 
 Chris, 2026-12-30: "Can we have the ability to click on the info panel and get more details, like distance speed, mass extra... What meta data does the scanner get?"
 
@@ -327,12 +327,12 @@ Hull     [##########]           100%
 
 ### 5.6 Rocks and other things on the system map (B-239)
 
-Chris, 2026-12-30: "Can we have an option to show Space Objects (Rocks, other things) like ships with two option like "Object Display Mode" and options: "None", "All Objects", "Large Objects", "Large Objects with Orbits"? As I think only Large Objects would have an Orbit?"
+Chris, 2026-12-30: "Can we have an option to show Space Objects (Rocks, other things) like ships with two option like "Object Display Mode" and options: "None", "All Objects", "Large Objects", "Large Objects with Orbits"? As I think only Large Objects would have an Orbit?" And later that day: "This would show the rocks and rubbish and other objects. It would be on and off like the ships?" The picture is in [issue 209](https://github.com/mrchriswanderson/pioneer/issues/209).
 
 **What the map does today** (read in the code):
 
 - **No loose piece ever reaches the map.** `SystemView::RefreshShips` in `src/SystemView.cpp` takes only ships from the list of bodies. Planets, stations and hyperspace clouds have ways of their own.
-- **The ship display mode** is a list with "Ships Only" and "Ships with Orbits" in the settings of the map, and a button that switches ships on and off. The choice is kept in the game's settings. A second list of this kind can use the same Lua code.
+- **The ship display mode** is a list with "Ships Only" and "Ships with Orbits" in the settings of the map, and a button. The button only switches ships on and off: clicking it again does not change the mode. The one for hyperspace clouds works the same way. The choice is kept in the game's settings. A second list of this kind can use the same Lua code.
 - **It shows every ship of the system,** however far away, whether a sensor could see it or not. From r4 on it has to follow sec. 5.1.
 
 **Do small things have orbits too?** Yes: everything that flies without engines does, however small. Their lines would only fill the map. So Chris's four options are right as they are:
@@ -346,6 +346,9 @@ Chris, 2026-12-30: "Can we have an option to show Space Objects (Rocks, other th
 
 **The rest is (Proposed):**
 
+- **The button** stands between the ones for ships and for clouds, and switches the objects on and off, like those two (Chris). Off is None. The other three options are in the list of the settings.
+- **Colors as on the radar:** each kind of rock has its own (cs52), and rubbish is dim gray (cs51).
+- **Many rocks on one spot get a number of their own,** such as "Amalthea, 12 objects". Today's number, such as "(2)", counts all that lies there, also the moon itself. A click opens a list, nearest first.
 - **Large means: 6 t and more, or 10 m and more.** 10 m alone would show nothing: the largest rock of r3.2 has 28 t, and that is only about 3 m of stone. 6 t is where the big rocks of r3.2 begin, those that a small hold cannot take in one piece. Later, wrecks and comets count too.
 - **A line is not always a circle.** A rock that a shot throws up falls back, or leaves for good if it is faster than the asteroid can hold: 12 m/s for a stone of 10 km radius. The line shows which of the two it is, and that is useful for mining.
 - **Only what we know is shown.** Things in reach of our own sensors, or of an array, are solid. Older sightings fade, as in sec. 5.2. Loose rocks are gone after 24 hours anyway, or after a jump.
@@ -355,8 +358,9 @@ Chris, 2026-12-30: "Can we have an option to show Space Objects (Rocks, other th
 **What many objects cost.** Not measured. For each thing the map calculates an orbit and a place in every picture, and a line has 100 points. Things that lie close together become one icon, and for that each one is compared with all icons so far.
 A few dozen rocks are no problem (a guess). For hundreds, the list needs a limit, such as the 200 nearest. It costs something only while the map is open.
 
-**Could a small version come in r3.2?** Yes: the four options need only a small change in `src/SystemView.cpp` and a second list in `data/pigui/modules/system-view-ui.lua`, and rocks have their tons and sizes there (cs52). It would show things up to 100 km away, as the
-radar does. **But it gives little yet:** the only loose things are the rocks that you have just shot off and dropped boxes, and they lie so close to the ship that they become one icon until you zoom in far. So r3.2 should not wait for it. It gets its worth with things to find: rocks that nobody shot loose, lost boxes and wrecks (B-174, r5).
+**When:** with r4, after r3.2. It does not wait for the things of B-174 (r5), because the rocks and the rubbish of r3.2 are there to show. They lie close to the ship, so the number and the list above matter from the first day.
+
+**How big it is:** medium. The engine has to pass on the objects, with a limit (`src/SystemView.cpp`), and the map needs a list, a button and an icon (`data/pigui/modules/system-view-ui.lua`). The number and the list for a spot are the larger part.
 
 **Done when:** each option shows the right things, a line meets the place where the rock really is a minute later, a rock out of reach is not on the map, and 200 rocks do not make the map jerk.
 
@@ -413,6 +417,33 @@ Chris, 2026-12-30: "On system Overview, it would be nice to see your ship." It i
 - **The AI has the same already:** `pioneer_status` tells it the place and the target.
 
 **Done when:** the icon is beside the right body when landed, docked and in orbit, it moves along the line during a flight from one planet to another, and it hides no moon.
+
+### 5.9 Only the hostile ships (B-279)
+
+Chris, 2026-12-30: "Maybe we have ship filter for Hostile ships": [issue 210](https://github.com/mrchriswanderson/pioneer/issues/210).
+
+**Today** (read in the code): the map shows all ships or none, all in one color. Only the target and our own ship are marked. A ship close to a planet or station disappears into its icon.
+
+**The change (Proposed, r4):**
+
+- **A second list** below the ship display mode: All Ships, Hostile Only, Friends Only. The button for ships still switches them on and off.
+- **Our own ship, the target and the selected ship** are always shown.
+- **Hostile ships stand out in every mode,** by color and by shape. In a group they mark the whole group, also under the icon of a planet.
+
+**Who is hostile?** Only what the player can know, never what the game knows:
+
+| Hostile | Not hostile |
+| --- | --- |
+| It hit us, or fired a missile at us | A ship without a transponder: that is unknown |
+| It demanded our cargo | A pirate who has done nothing yet |
+| The player marked it | A ship that attacks somebody else |
+
+**A trap in our own code:** `Standing.lua` calls a pirate hostile as soon as it starts to attack, before the first shot. The player cannot see that, so the map must not use that list as it is. The programs of the ship computer have the right rule already: hit us, or named by the player.
+**One list for all:** the map, the programs and the AI ask the same place. A friend is a ship that the player marked, or one that tells us alone where it is.
+
+**How big it is:** small, once the map follows the tracks of sec. 5.1 (B-168). It is one list, one color and one shape.
+
+**Done when:** a pirate shows as hostile after its first hit and not before, also in a group under a moon, and "Hostile Only" hides a trader but not our target.
 
 ## 6. Being seen, and hiding
 
@@ -836,7 +867,7 @@ Today it does. All of these read the true kind of a piece, and from r4 they must
 
 ### 11.7 Rich spots on an asteroid (an idea)
 
-**(Proposed)** by Claude, not decided: the scanner could show good spots on the ground before you shoot. **The ground has no such spots today:** one number, the metallicity, counts for the whole asteroid. So the ground has to change first.
+**(Proposed)** by Claude, not decided: the scanner could show good spots on the ground before you shoot. **The ground has no such spots today:** one number, the metallicity, counts for the whole asteroid. So the ground has to change first. A program that scouts for spots needs that too: [program modules](2026-12-30-program-modules.md) sec. 5.1, where the question for Chris stands.
 
 ### 11.8 When, and how to test it
 
@@ -1006,7 +1037,7 @@ It was run on 2026-12-30 with the game's own Lua, outside the game, with a stand
 
 ### 12.7 Records of what was scanned
 
-It is the database of the ship computer (B-202, proposed for r4.1), and it then holds **every object and not only ships:**
+The database of the ship computer (B-202) comes in r4 and has types of records ([design](2026-12-29-ship-computer-and-sensors.md) sec. 5.6). In r4.1 the type `object` is added, and it then holds **every object and not only ships:**
 
 | In a record | Example |
 | --- | --- |
@@ -1016,7 +1047,7 @@ It is the database of the ship computer (B-202, proposed for r4.1), and it then 
 | **Names**, all of them | "MV Dorothea", before that "Kestrel" |
 
 - **A ship with a new name can be recognized** by its readings, but only as "could be the same". Two ships of one kind look alike. A coating or another load changes them.
-- **So the rule of the database changes a little.** Today's design finds a record only for a ship that is identified. A contact without a name would get `records.like(t)`: the most similar records, with a percentage.
+- **So the rule of the database changes a little.** In r4 it finds a ship only when that is identified. A contact without a name would get `db.like(t)`: the most similar records, with a percentage.
 - **Rocks and boxes are gone after a jump,** as the game deletes them. A record of one is a note about a place and not a thing to return to. Asteroids and stations stay.
 - **Records can move on a PMU, and be sold:** stations want data on strange things (B-138).
 
@@ -1131,7 +1162,7 @@ Chris, 2026-12-30: "Have a bunch of different elements and other things and add 
 | Release | Part |
 | --- | --- |
 | **r4** | Readings of radar and laser, and of infrared with step 5. Six kinds of rock, ice among them. What a rock holds. The guess, the common library, the link, radar programs, and what the AI reads |
-| **r4.1** | Records of every object (B-202) |
+| **r4.1** | Records of every object, in the database of r4 (B-202) |
 | **r5** | Mass and density. Learning from logs, PMUs, parts and own scans. Wrecks, debris, lost boxes, relics and the first creature. Three new goods |
 
 **The work,** a guess: readings and the guess are one change set, in scripts. The page on the screen, the link and the programs are one more each. The library of ships can be worked out from the game's own data, and that of rocks is short. Together it makes r4 clearly larger.

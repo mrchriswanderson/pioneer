@@ -89,6 +89,7 @@ function gameView:updateModules()
 end
 
 local getBodyIcon = require 'pigui.modules.flight-ui.body-icons'
+local Rocks = require 'Rocks' -- FORK: cs52
 local Destination = require 'pigui.modules.destination' -- FORK: cs72 -- CustomCodeDoc/change-sets/cs72-clear-target.md
 
 local function setTarget(body)
@@ -117,6 +118,8 @@ local function displayOnScreenObjects()
 
 	local bodies_grouped = Destination.markGroups(ui.getProjectedBodiesGrouped(cluster_size, IN_SPACE_INDICATOR_SHIP_MAX_DISTANCE)) -- FORK: cs72
 
+	local names = should_show_label and Rocks.names(bodies_grouped, combatTarget) -- FORK: cs59 -- CustomCodeDoc/change-sets/cs59-rock-names.md
+
 	for _,group in ipairs(bodies_grouped) do
 		local mainBody = group.mainBody
 		local mainCoords = group.screenCoordinates
@@ -124,8 +127,10 @@ local function displayOnScreenObjects()
 		local draw, color = group.target_color and Destination or ui, group.target_color or colors.frame -- FORK: cs72
 		draw.addIcon(mainCoords, getBodyIcon(mainBody, true), color, iconsize, ui.anchor.center, ui.anchor.center)
 
-		if should_show_label then
-			local label = mainBody:GetLabel()
+		-- FORK: cs59: a rock without a name shows it under the mouse
+		local named = names and (names[group] or (ui.getMousePos() - mainCoords):length() < click_radius and ui.isWindowHovered() and mainBody)
+		if named then
+			local label = Rocks.label(named) -- FORK: cs52 -- CustomCodeDoc/change-sets/cs52-real-rocks.md
 			if group.multiple then
 				label = label .. " (" .. #group.bodies .. ")"
 			end
@@ -168,7 +173,7 @@ local function displayOnScreenObjects()
 				ui.icon(getBodyIcon(b, true), small_iconsize, colors.frame)
 				ui.sameLine()
 				ui.alignTextToLineHeight(small_iconsize.y)
-				if ui.selectable(b:GetLabel() .. "##" .. tostring(b), b == navTarget, {}) then
+				if ui.selectable(Rocks.label(b) .. "##" .. tostring(b), b == navTarget, {}) then
 					if b:IsShip() then
 						player:SetCombatTarget(b)
 					else
