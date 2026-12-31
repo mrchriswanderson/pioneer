@@ -4,19 +4,19 @@
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/measure-ships.sh
 # Version: 1.0.0
-# Changed: 2026-12-30 05:26:28 PM PST
+# Changed: 2026-12-30 06:11:37 PM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   B-337 -- CustomCodeDoc/2026-12-30-ship-ratings.md
 #   Test flights for ship designs, in one hidden copy of the game. The autopilot flies one ship
 #   of each kind at the same time, full of fuel and cargo: a short trip to a station in orbit,
-#   docking there, and a landing at a port on the ground. It writes one line of JSON for each
-#   flight: time, fuel, damage, and the degrees turned (with cs74). Run it for a new ship, and
+#   docking there, a landing at a port on the ground, a take-off from it, and leaving the
+#   station. It writes one line of JSON for each flight: time, fuel, damage, and the degrees turned (with cs74). Run it for a new ship, and
 #   before and after a change of thrusters, fuel or the autopilot.
 #
-#   measure-ships.sh [--ships A,B] [--test trip|land] [--km N] [--rounds N] [--limit N]
+#   measure-ships.sh [--ships A,B] [--test NAME] [--km N] [--rounds N] [--limit N]
 #     --ships A,B    only these ships, such as coronatrix,ac33. All ships if left out
-#     --test NAME    only the trip with its docking (trip), or only the landing (land)
+#     --test NAME    only one of: trip (with its docking), land, takeoff, leave
 #     --km N         where the trip begins, from 50 to 1000 km from the station (100)
 #     --rounds N     how often each test is flown (1). The direction is new each time
 #     --limit N      real seconds, after which the game is stopped (1200)
@@ -33,7 +33,7 @@ wrong() { echo "[measure-ships] Error: $*. Nothing was run." >&2; exit 2; }
 
 ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 SHIPS=
-TESTS="'trip', 'land'"
+TESTS="'trip', 'land', 'takeoff', 'leave'"
 KM=100
 ROUNDS=1
 LIMIT=1200
@@ -41,7 +41,7 @@ while [ $# -gt 0 ]; do
   case "$1" in
     -h|--help) usage; exit 0 ;;
     --ships)   SHIPS=${2:-}; [[ "$SHIPS" =~ ^[a-z0-9_]+(,[a-z0-9_]+)*$ ]] || wrong "--ships needs names, such as coronatrix,ac33"; shift ;;
-    --test)    case "${2:-}" in trip|land) TESTS="'$2'" ;; *) wrong "--test needs trip or land" ;; esac; shift ;;
+    --test)    case "${2:-}" in trip|land|takeoff|leave) TESTS="'$2'" ;; *) wrong "--test needs trip, land, takeoff or leave" ;; esac; shift ;;
     --km)      KM=${2:-}; [[ "$KM" =~ ^[1-9][0-9]{1,3}$ ]] && [ "$KM" -ge 50 ] && [ "$KM" -le 1000 ] || wrong "--km needs a number from 50 to 1000"; shift ;;
     --rounds)  ROUNDS=${2:-}; [[ "$ROUNDS" =~ ^[1-9][0-9]?$ ]] || wrong "--rounds needs a number from 1 to 99"; shift ;;
     --limit)   LIMIT=${2:-}; [[ "$LIMIT" =~ ^[1-9][0-9]{1,4}$ ]] || wrong "--limit needs a number of seconds"; shift ;;
@@ -56,7 +56,7 @@ fi
 for ship in ${SHIPS//,/ }; do [ -f "$ROOT/data/ships/$ship.json" ] || wrong "there is no ship '$ship' in data/ships"; done
 [ -x "$ROOT/build/pioneer" ] || wrong "there is no built game. Run build-mac.sh first"
 # The program itself, not a shell that holds this text
-if ps -axo command= | grep '^/[^ ]*build/pioneer .*HiddenWindow=1' >/dev/null; then wrong "another test game is running"; fi
+if ps -axo command= | grep '^[^ ]*build/pioneer .*HiddenWindow=1' >/dev/null; then wrong "another test game is running"; fi
 
 WORK=$(mktemp -d "${TMPDIR:-/tmp}/pioneer-ships.XXXXXX")
 game=
@@ -83,6 +83,7 @@ while kill -0 "$game" 2>/dev/null && ! grep -q '\[SHIPS\] \(END\|ERROR\)' "$LOG"
   now=$(grep -c '\[SHIPS\] PROGRESS' "$LOG" || true)
   if [ "$now" -gt "$shown" ]; then shown=$now; grep '\[SHIPS\] PROGRESS' "$LOG" | tail -n 1 | sed 's/.*PROGRESS /... /' >&2; fi
 done
+sed -n 's/.*\[SHIPS\] PLACE /[measure-ships] /p' "$LOG" >&2
 sed -n 's/.*\[SHIPS\] RESULT //p' "$LOG"
 if grep -q '^BOX' "$LOG"; then echo "[measure-ships] The game reported errors, which may have changed the results:" >&2; grep '^BOX' "$LOG" | sort | uniq -c | head -n 5 >&2; fi
 if ! grep -q '\[SHIPS\] END' "$LOG"; then
