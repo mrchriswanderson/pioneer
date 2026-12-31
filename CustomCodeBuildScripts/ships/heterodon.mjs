@@ -22,6 +22,10 @@ export const MOVES = { gear_down: [0, 96], scoop_door: [120, 192] };   // frames
 // The mouth of the scoop: the opening inside, and where its door hangs
 export const MOUTH = { wide: 3.8, high: 2.5, middle: [0, -.8, -10.8], hinge: [0, -2.28, -10.55] };
 
+// The height of the ground under the ship, and its feet: x (also mirrored), z, y while they are up, and how long the legs are
+const GROUND = -3.65;
+const GEAR = [['front', 2.15, -5.1, -2.5, 1.9], ['rear', 4.2, 8.6, -1.78, 2.6]];
+
 // A flame is as long and half as wide as the scale of its nozzle point. The same factor for all, because the game
 // works out the turning from how large the nozzles are next to each other.
 const FLAME = 3.45;
@@ -123,8 +127,8 @@ export function ship(detail = 0) {
 	// Landing gear: straight up into the hull. The first pose is "up"
 	const leg = long => { const out = [...placed(tube(0, 0, 0, long, .2, few, 'steel'), times(move(0, .2, 0), turnX(-90))), ...box(0, .13, 0, 1.25, .26, 1.7, 'dark', .1)]; if (some) out.push(...placed(tube(0, 0, long*.45, long, .29, few, 'paint'), times(move(0, .2, 0), turnX(-90)))); return out; };
 	const parts = [{ name: 'body', faces: body.filter(f => f.at.length > 2) }];
-	for (const [key, x, z, up, long] of [['front', 2.15, -5.1, -2.5, 1.9], ['rear', 4.2, 8.6, -1.78, 2.6]]) for (const [side, s] of [['right', 1], ['left', -1]])
-		parts.push({ name: `gear_${key}_${side}`, faces: leg(long), keys: [[0, move(s*x, up, z)], [96, move(s*x, -3.65, z)]] });
+	for (const [key, x, z, up, long] of GEAR) for (const [side, s] of [['right', 1], ['left', -1]])
+		parts.push({ name: `gear_${key}_${side}`, faces: leg(long), keys: [[0, move(s*x, up, z)], [96, move(s*x, GROUND, z)]] });
 
 	// The door of the mouth hangs on its lower edge and opens like a jaw
 	const lid = [...plate([[-.76, 2.84], [-.02, .02], [.14, .06], [-.6, 2.88]], -1.84, 1.84, 'steel')];
@@ -138,7 +142,7 @@ export function points() {
 	const out = [], AHEAD = [0, 0, -1], put = (name, at, to, size) => out.push({ name, matrix: looking(at, to, size) });
 	for (const [key, x, y, z, to, size, only] of NOZZLES) for (const [side, s] of [['right', 1], ['left', -1]]) put(`thruster_${only ? 'linear_' : ''}${key}_${side}`, [s*x, y, z], [s*to[0], to[1], to[2]], size*FLAME);
 	put('navlight_red_1', [-6.6, .1, .3], [-1, 0, 0]); put('navlight_green_1', [6.6, .1, .3], [1, 0, 0]);
-	put('tag_landing', [0, -3.65, 0], [0, -1, 0]);
+	put('tag_landing', [0, GROUND, 0], [0, -1, 0]);
 	put('tag_camera_front', [0, 2.7, -9.4], AHEAD); put('tag_camera_rear', [0, .6, 10.4], [0, 0, 1]); put('tag_camera_left', [-6.9, .4, 0], [-1, 0, 0]);
 	put('tag_camera_right', [6.9, .4, 0], [1, 0, 0]); put('tag_camera_top', [0, 3.8, -4], [0, 1, 0]); put('tag_camera_bottom', [0, -3.1, 0], [0, -1, 0]);
 	put('tag_weapon_mining', [0, 1.5, -12.95], AHEAD); put('tag_weapon_s1', [2.95, 1.45, -10.35], AHEAD);
@@ -148,11 +152,12 @@ export function points() {
 	return out;
 }
 
-/** A simple closed body for bumps and shots. */
+/** A simple closed body for bumps and shots. Its feet reach the ground: a port on the ground docks a ship only when this body touches the pad. */
 export const collision = () => [{ name: 'collision', faces: [
 	...loft([oct(-12.9, .5, 1.95, 1, .2), oct(-11.4, 2.5, 1.85, .4, .4), oct(-10.5, 2.85, 1.8, -2.35, .4), oct(-6, 3.1, 2.3, -2.4, .8), oct(5, 3.1, 2.3, -2.4, .8), oct(9.9, 1.9, 1.5, -1.2, .6)], 'paint'),
 	...loft([oct(-9.6, .8, 1.9, 1.6, .1), oct(-8.5, 1.4, 2.95, 1.6, .4), oct(-6.8, 1.65, 3.4, 1.6, .5), oct(-4.4, 1.65, 3.4, 1.6, .5), oct(-1.6, 1.3, 2.4, 1.6, .3)], 'paint'),
 	...both([...loft([round(-4.9, 1, 4.75, -.2, 8), round(-4.1, 1.8, 4.75, -.2, 8), round(4.7, 1.8, 4.75, -.2, 8), round(5.5, 1, 4.75, -.2, 8)], 'paint'), ...loft([round(6, 1.2, 4.2, .1, 8), round(6.5, 1.75, 4.2, .1, 8), round(9.6, 1.75, 4.2, .1, 8), round(12, 1.4, 4.2, .1, 8)], 'paint')]),
+	...GEAR.flatMap(([, x, z, up]) => both(box(x, (GROUND+up+.7)/2, z, 1.25, up+.7-GROUND, 1.7, 'paint'))),
 ] }];
 
 /** The shield: an egg around the whole ship. */
