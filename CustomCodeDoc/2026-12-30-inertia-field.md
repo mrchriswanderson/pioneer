@@ -173,7 +173,7 @@ The same seconds, fully loaded, if the turning weight were 75%, 50%, 25%, 10% or
 | `xylophis` | 18 t | 5.4 | 5.4 | 5.4 | 5.4 | 5.4 | 5.4 | 2.7 | 2.7 | 2.7 |
 
 - **Half the weight is about 30% less time,** not half: the time goes with the square root of the weight.
-- **Below 25% hardly any ship gains,** because the crew is the limit then. Only the `dsminer` still would.
+- **Below 25% most ships gain nothing,** because the crew is the limit then. With the nozzles of r4, the heaviest gain 1 to 5 seconds more down to 10%, and below that only the `dsminer` still does.
 ### 5.2 Compared with the time before r3
 
 Seconds for a half turn, fully loaded. `Before r3` was measured in the game ([cs16](change-sets/cs16-ship-turning.md) sec. 5), when a ship turned like a ball, equally fast each way. The other columns are calculated for the slower way.
