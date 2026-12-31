@@ -2,7 +2,7 @@
 name: 2026-12-30-inertia-field
 description: The design of the inertia field, a device that lets a ship turn as if it had 25% or 10% of its weight, and of power generators, their fuels and heat -- how a shield generator runs the field, what it does to shields and cargo weight and its limits. Read it before any work on turning technology or shield generators.
 metadata:
-  status: draft -- decided by Chris on 2026-12-30: two fields, 25% and 10%, 20 seconds for each charge, no couch. On 2026-12-31: the part is called inertia field dampener, is sold in shops and comes in r4, and a relic focus module makes it 10%. The rest is a proposal, and nothing is built
+  status: draft -- decided by Chris on 2026-12-30: two fields, 25% and 10%, 20 seconds for each charge, no couch. On 2026-12-31: the part is called inertia field dampener, is sold in shops and comes in r4, and a later upgrade brings it to 10%. The rest is a proposal, and nothing is built
   owner: Chris
   written: 2026-12-30
 ---
@@ -15,7 +15,7 @@ metadata:
 > On the field (form Mac-1230-cb2d): "How do we power the deploy the 'inertia field' for a ship, it would be like the force fields, and maybe we can talk about how work together or maybe only some shield generator can do one at a time on cannot do 'inertia fields'. Also we would just calculate the ship as less weight, even with cargo?"
 > On power, the same day: "What we can talk about is different energy sources, as that make sense to find and find special elements. So power generator and heat created is key to talk about."
 > And at 8:02 PM: "I not a fin of the couch. We need to keep it simpler. So we have two type of Fields, one at 25% and one at 10%. For now the seconds by a charge for 20 seconds make sense, but as we work out more tech and power sources, we will review this for different devices."
-> **On 2026-12-31** (form Mac-1230-27cf), to shops on worlds with high technology, in r4: "A - We have a tech level right, what is that level for the plants we have access to visit right now? And for the 'field' can we call it the 'inertia field dampener' and we have the 25% as the base and 10% when we find the 'relic focus module' to enhance the effects."
+> **On 2026-12-31** (form Mac-1230-27cf), Chris chose shops on worlds with high technology, in r4, and the name "inertia field dampener", with "25% as the base".
 
 ## 1. In short
 
@@ -25,7 +25,7 @@ metadata:
 | **Does the ship weigh less?** | For turning, yes, with its cargo and fuel. For everything else no (sec. 4) |
 | **What powers it?** | The charge of a shield generator (sec. 2). A power generator fills that charge, and its fuel is something to find (sec. 3) |
 | **What limits it?** | Heat. Too much of it, and the field and the shields stop (sec. 3.2) |
-| **How strong is it?** | **The inertia field dampener** brings the weight down to 25%. With a **relic focus module** in it, to 10% (Chris). Cargo and fuel count too |
+| **How strong is it?** | **The inertia field dampener** brings the weight down to 25%. A later upgrade brings it to 10% (Chris). Cargo and fuel count too |
 | **And the crew?** | Feels the same percentage of the force. So a turn of 4 g feels like 1 g at 25% (Chris's idea) |
 | **How long?** | 20 seconds of turning for each charge (Chris, to be reviewed with new power sources) |
 | **Shield and field at once?** | One generator does one or the other. A ship with two can use one for each |
@@ -42,7 +42,7 @@ metadata:
 | **Slot** | Shield, size 1 to 4 | The largest shield slot of the ship, in place of a shield generator. A second one adds time, not strength |
 | **Shield** | Yes | Yes, as strong as an ordinary one of its size |
 | **Inertia field** | Never | Yes, after a switch. One at a time |
-| **Where it comes from** | Shops | **The dampener, 25%:** shops of tech level 9 and more (sec. 8). **The relic focus module, 10%:** no shop has it, you find it. It goes into the dampener, and holds a relic core: a grain of relic matter that is split in two |
+| **Where it comes from** | Shops | Shops of tech level 9 and more (sec. 8) |
 
 **How it runs:**
 
@@ -68,7 +68,6 @@ metadata:
 | **Helium-3 fusion** | The dust of old moons without air | 125 s | Little | The fuel is far from the busy worlds, or expensive | PLAUSIBLE |
 | **Antimatter cell** | Not found: made in a few places, a little at a time | 50 s | Very much, all at once | A hit on it is the end of the ship. Not allowed on many worlds | PLAUSIBLE |
 
-- **Relic matter is not a fuel.** The power generator makes the field run. A relic core makes the 10% possible.
 - **Lithium** makes a battery: one more charge, kept for the right moment. It fills slowly and needs a utility slot.
 - **Uranium with thorium, helium-3 and lithium** are goods of their own in the [list of minerals](2026-12-29-sensor-parts.md) (sec. 12.11 there). They waited for a use, and this is one. Uranium with thorium is planned for r5, the others for when something needs them.
 - **An empty generator does not strand you.** The engines burn hydrogen as they do today. Without power the shield and the field just do not fill.
@@ -160,22 +159,15 @@ Three police ships were not measured then, and the `heterodon` is new. The last 
 
 Chris, 2026-12-30: "We need to keep it simpler." The field protects the crew itself, so a seat for hard turns is not needed.
 
-## 7. The laws
+## 7. Limits
 
-The 10% field follows the laws of relic matter ([concept](2026-12-26-sensors-and-ship-computer.md) sec. 5.3):
-
-| Law | Here |
-| --- | --- |
-| **It connects, it does not look** | The two halves tie the bow to the stern, so that both ends answer as one. The field connects the ship with itself |
-| **Two halves only** | One core for one ship. Taken apart, it is two dead grains, unless both go into the next ship |
-| **Every use spends it** | A core lasts for 30 full charges, 10 minutes of turning. Then you need another grain, and those are found, not made |
-| **Use makes heat** | The hull glows faintly while it runs, and heats the ship (sec. 3.2) |
+**Use makes heat:** the hull glows faintly while the field runs, and heats the ship (sec. 3.2).
 
 **More limits:** no field in thick air, and none beside a station, because the bays do not allow it. It cannot be switched on when the ship already spins faster than its crew allows.
 
 ## 8. How the player gets it
 
-**Decided by Chris on 2026-12-31:** the dampener is sold in shops on worlds with high technology, and comes in r4. The relic focus module is found, not bought. **Nobody needs either to play well:** larger nozzles and lighter loads help too.
+**Decided by Chris on 2026-12-31:** the dampener is sold in shops on worlds with high technology, and comes in r4. **Nobody needs it to play well:** larger nozzles and lighter loads help too.
 
 **Tech level 9 (Proposed).** Each station has a level from 1 to 12, and sells parts up to its own level. For comparison: the small shield needs 5, the mask 8, the largest shield but one 9, the hyperspace cloud analyzer 10.
 
@@ -219,7 +211,7 @@ Mars High, where many test flights begin, has 6. So the player has to travel a l
 
 **Order:** first the dampener, 25%, with the shield charge of today, which needs no power generators, and fights measured before and after (`measure-fights.sh`). Then power generators and heat, then the 10%.
 
-**Release:** the dampener in r4 (Chris). (Proposed) Power generators, heat and the relic focus module in r5, where the new goods are.
+**Release:** the dampener in r4 (Chris). (Proposed) Power generators, heat and the upgrade to 10% in r5, where the new goods are.
 
 ## 11. Open, for Chris
 
@@ -231,6 +223,6 @@ Mars High, where many test flights begin, has 6. So the player has to travel a l
 
 | When | What |
 | --- | --- |
-| 2026-12-31 | The names: inertia field dampener, and relic focus module. The dampener is sold in shops, in r4 (Chris). Sec. 8 has the tech levels of the stations around Sol. |
+| 2026-12-31 | The name: inertia field dampener. It is sold in shops, in r4 (Chris). Sec. 8 has the tech levels of the stations around Sol. |
 | 2026-12-30 | Two fields, 25% and 10%, that protect the crew too. No couch (Chris). The formula by generator size and the tables of other percentages are gone. |
 | 2026-12-30 | First version, with power generators, fuels and heat (Chris). |
