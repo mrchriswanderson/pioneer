@@ -20,6 +20,15 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-31 -- The AI takes pictures of the game, and F12 for you
+
+**Work item:** B-246, [issue 162](https://github.com/mrchriswanderson/pioneer/issues/162)
+**Status:** `LIVE-VERIFIED` in a hidden game
+
+- [cs81](change-sets/cs81-ai-pictures.md): the AI copilot sees what the game shows, with `pioneer_screenshot`. It gets only what the game draws, and no system map with ships on it.
+- F12 saves a picture, and a message names the file. It is in the folder `screenshots`.
+- New in the game options: the section "AI Copilot control", with the check box "The AI may take pictures". It starts on.
+
 ## 2026-12-31 -- Navigation lights, a design (documents only)
 
 **Work item:** B-357, [issue 350](https://github.com/mrchriswanderson/pioneer/issues/350)
