@@ -2414,7 +2414,7 @@ Event.Register('onGameStart', function()
 		if Game.player:GetCurrentAICommand() then chatLine('note', 'The autopilot still flies') end
 		if was.question then chatLine('note', 'This question was open, and the AI has to ask it again: ' .. was.question) end
 	end
-	if require 'AiLimits'.mayFlyNow() then -- cs85: the player's own choice in the settings
+	if require 'AiLimits'.mayFlyNow() == true then -- cs85: the player's own choice in the settings, and nothing else that looks like a yes
 		S.allowed = true
 		chatLine('note', "The AI may fly now: this game started by itself, and you allowed that in the settings under 'AI Copilot control'")
 	else
