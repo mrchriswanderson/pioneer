@@ -14,8 +14,8 @@ local TimeInfo = {
 	-- The ship computer (r4) gets an entry of its own
 	who = {
 		player = { color = ui.theme.styleColors.primary_100 },
-		ai = { name = 'AI copilot', color = Color '56B4E9' },
-		autopilot = { name = 'Autopilot', color = Color 'F0E442' },
+		ai = { name = 'AI copilot', color = ui.theme.colors.pilotAI },
+		autopilot = { name = 'Autopilot', color = ui.theme.colors.pilotAutopilot },
 		game = { name = 'Game', color = Color 'FF9A3C' },
 	}
 }
