@@ -765,6 +765,7 @@ above: what you build could count for its track (B-140). A station of your own (
 
 **Power** (Chris, 2026-12-29). **No release yet.**
 
+- [ ] **B-339** **The Inertia Field Dampener,** with which a ship turns as if it had only 25% of its weight, for 20 seconds with each charge of a shield generator, and 10% with a later upgrade (Chris, 2026-12-30 and 2026-12-31). The Inertia Field Dampener is sold in shops of tech level 9 and more, and comes in **r4** (Chris). No acceleration couch (Chris). Proposed: in r5 the upgrade, power generators, fuels to find, and heat: [issue 317](https://github.com/mrchriswanderson/pioneer/issues/317), [design](2026-12-30-inertia-field.md)
 - [ ] **B-173** **A power limit for the whole ship:** each part needs power, and not everything can run at once. Not in r4 (Chris, 2026-12-29: "let us put in back log"). It would change every part and ship of the
   game. Today the shop shows a power draw of 0 for all ([catalog](2026-12-29-sensor-parts.md) sec. 1)
 
@@ -782,8 +783,8 @@ above: what you build could count for its track (B-140). A station of your own (
 - [x] **B-341** **Bug** ([issue 318](https://github.com/mrchriswanderson/pioneer/issues/318)): time jumped between 100x and 10x beside a moon, and the ship sank towards it and burned its fuel (Chris's flight, 2026-12-30). In r3.2, cs53
 - [x] **B-340** **Bug** ([issue 313](https://github.com/mrchriswanderson/pioneer/issues/313)): the message said that time "slowed" from 1x to 10x, when it went faster. In r3.2, with the correction of B-251
 - [x] **B-251** **Bug** ([issue 170](https://github.com/mrchriswanderson/pioneer/issues/170)): the autopilot used 1.5% of the fuel in 28 seconds while it went into an orbit. The cause: at 1x it followed every tremble of its direction with the turning thrusters. Corrected in cs53, also beside a turning orbital station
-- [ ] **B-353** **Bug, from the original Pioneer, also in r2.1, r3 and r3.1:** the wall of a station that turns counts as standing still, so a ship that touches it grinds and loses its hull ([issue 342](https://github.com/mrchriswanderson/pioneer/issues/342)). Corrected for slow moves, for r3.2: [cs79](change-sets/cs79-slow-moves.md) sec. 4
-- [ ] **B-346** **Slow moves without the autopilot for the AI copilot:** push, turn, hold still and fly to points X, Y, Z, with the ship's size and the free metres from its hull (Chris, 2026-12-31: "we need it now"). For r3.2: [issue 334](https://github.com/mrchriswanderson/pioneer/issues/334), [cs79](change-sets/cs79-slow-moves.md)
+- [x] **B-353** **Bug, from the original Pioneer, also in r2.1, r3 and r3.1:** the wall of a station that turns counts as standing still, so a ship that touches it grinds and loses its hull ([issue 342](https://github.com/mrchriswanderson/pioneer/issues/342)). Corrected for slow moves, for r3.2: [cs79](change-sets/cs79-slow-moves.md) sec. 4
+- [x] **B-346** **Slow moves without the autopilot for the AI copilot:** push, turn, hold still and fly to points X, Y, Z, with the ship's size and the free metres from its hull (Chris, 2026-12-31: "we need it now"). For r3.2: [issue 334](https://github.com/mrchriswanderson/pioneer/issues/334), [cs79](change-sets/cs79-slow-moves.md)
 - [x] **B-329** **A flight recorder for the AI copilot** (Chris, 2026-12-30: "a very detail status pull", and "the last 10 seconds of data"). How the ship moves now, the last 60 seconds, and warnings. For r3.2, built and tested in a hidden game: [issue 289](https://github.com/mrchriswanderson/pioneer/issues/289), [cs74](change-sets/cs74-flight-recorder.md)
 - [ ] **B-333** **Split `AIBridge.lua`** (found while r3.2 was put together, 2026-12-30). Lua allows 200 local names at the top of a file, and this one has 197 to 199. With more it does not load, and the AI copilot does not work. (Proposed) The first change of r4, after r3.2 is published, with a warning from 180 names in `verify-fork.sh`: [issue 299](https://github.com/mrchriswanderson/pioneer/issues/299)
 - [ ] **B-330** **A unique ID for every object** (Chris, 2026-12-30), stored in the saved game. `UNKNOWN` for what we do not know, with a UUID behind the scenes. Missiles too, because one that misses can drift on (Chris). For r4, with the database: [issue 293](https://github.com/mrchriswanderson/pioneer/issues/293), [draft](2026-12-30-ids-for-everything.md)
@@ -913,11 +914,13 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 | 2026-12-31 | New: B-354, the autopilot in the structure of a turning station, proposed for r4. |
 | 2026-12-31 | New: B-353, the wall of a station that turns, for r3.2. |
 | 2026-12-31 | New: B-346, slow moves for the AI copilot, for r3.2 (Chris). |
+| 2026-12-31 | B-339 has its name, the Inertia Field Dampener, and it comes to the shops in r4 (Chris). |
 | 2026-12-31 | B-289: three check boxes for the AI, saving and loading, pausing, and sleep. They come in r4 with B-252, pausing starts on and the other two off (Chris). |
 | 2026-12-31 | New: B-351, a bill for hitting a station, for r7, and B-352, stations that take real damage, for r9 (Chris). The kinds of damage are open. |
 | 2026-12-31 | B-350: decided as a part to buy and install, in r4 (Chris). |
 | 2026-12-31 | New: B-350, a proximity sensor, for r4 (Chris asked for it; a part to buy is a proposal). B-347 gets flying to points. |
 | 2026-12-31 | New: B-347, slow moves by program, for r4 (Chris). |
+| 2026-12-30 | New: B-339, two inertia fields, with power generators and heat (Chris). An acceleration couch was dropped the same day. |
 | 2026-12-30 | The story line is no longer in public documents (Chris). B-158, B-172, B-191 and others keep what the game needs. |
 | 2026-12-30 | New, from the first flight of a real AI with the cleaning: B-283 and B-284, two bugs, for r3.2. |
 | 2026-12-30 | B-157, B-219: the design has a new section on drones as small ships (Chris asked). No release is changed. |

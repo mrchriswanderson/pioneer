@@ -23,13 +23,20 @@ metadata:
 ## 2026-12-31 -- The AI copilot moves the ship slowly, without the autopilot
 
 **Work item:** B-346, [issue 334](https://github.com/mrchriswanderson/pioneer/issues/334)
-**Status:** `IN PROGRESS`, for r3.2
+**Status:** `LIVE-VERIFIED`, for r3.2
 
 - [cs79](change-sets/cs79-slow-moves.md): the AI can push, turn and hold the ship still, and fly from point to point, to get a stuck ship free and out of a station.
 - `go` with way `exit`: the ship finds the way out of the station around its walls, and flies it.
 - It knows the ship's size and place, how many metres are free from the hull in six directions, and what the ship touches. The ship brakes early enough to stop 2 m before a wall.
 - A ship that turns along with a station is no longer kicked by its walls (B-353, [issue 342](https://github.com/mrchriswanderson/pioneer/issues/342)). The original has the same fault.
 - A new page of the captain's handbook: [getting a stuck ship free](../business-brain/work/getting-unstuck.md).
+
+## 2026-12-31 -- The Inertia Field Dampener, a design (documents only)
+
+**Work item:** B-339, [issue 317](https://github.com/mrchriswanderson/pioneer/issues/317)
+**Status:** `COMMITTED`, a design. Nothing is built
+
+- [The design](2026-12-30-inertia-field.md): ships turn as if they had 25% of their weight, for 20 seconds with each charge of a shield generator. Sold in shops of tech level 9 and more, in r4 (Chris). A later upgrade brings it to 10%. Power generators, their fuels and heat are a proposal.
 
 ## 2026-12-31 -- Three check boxes for what the AI may do with the game (documents only)
 

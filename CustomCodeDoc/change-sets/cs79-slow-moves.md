@@ -13,7 +13,7 @@ metadata:
 | --- | --- |
 | **Change set** | cs79 |
 | **Work item** | B-346, [issue 334](https://github.com/mrchriswanderson/pioneer/issues/334), and B-353, [issue 342](https://github.com/mrchriswanderson/pioneer/issues/342). For r3.2 |
-| **Status** | `IN PROGRESS` |
+| **Status** | `LIVE-VERIFIED` |
 | **Touches** | `src/ShipAICmd.h`, `src/ShipAICmd.cpp`, `src/enum_table.cpp`, `src/Ship.h`, `src/Ship-AI.cpp`, `src/Player.h`, `src/Player.cpp`, `src/Space.cpp`, `src/lua/LuaShip.cpp` |
 | **Our own files** | New: `src/ShipAICmdMove.cpp`, `data/libs/SlowMoves.lua`, `CustomCodeBuildScripts/tests/slow-moves.sh`. Changed: `AIBridge.lua`, `copilot/src/server.ts` |
 | **Related** | B-347 (programs of the ship computer) and B-350 (a proximity sensor), both r4. [cs53](cs53-autopilot-arrival.md) corrects the autopilot itself |
