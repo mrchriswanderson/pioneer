@@ -1,6 +1,6 @@
 ---
 name: 2026-12-29-sensor-parts
-description: The catalog for r4 and r5 -- the sensors that a ship can buy, the upgrade modules that go into them, a mineral scanner for mining, the raw readings of each sensor and how the ship guesses from them what a thing is, a ping scanner, four levels of cloaking, their ranges, errors, prices and tech levels, what a new ship starts with, and how each of them shows on the radar screen. Read it before any work on B-041, B-042, B-168, B-169, B-170, B-173, B-174, B-176, B-225, B-226 to B-230, B-237 to B-241, or on what the radar screen shows.
+description: The catalog for r4 and r5 -- the sensors that a ship can buy, the upgrade modules that go into them, a mineral scanner for mining, the raw readings of each sensor and how the ship guesses from them what a thing is, a ping scanner, four levels of cloaking, their ranges, errors, prices and tech levels, what a new ship starts with, and how each of them shows on the radar screen. Read it before any work on B-041, B-042, B-168, B-169, B-170, B-173, B-174, B-176, B-225, B-226 to B-230, B-237 to B-241, B-355, or on what the radar screen shows.
 metadata:
   status: draft -- the main choices are made (Chris, 2026-12-29); the parts and numbers are a proposal, nothing is built
   owner: Chris
@@ -479,6 +479,41 @@ Chris, 2026-12-30: "Maybe we have ship filter for Hostile ships": [issue 210](ht
 **How big it is:** small, once the map follows the tracks of sec. 5.1 (B-168). It is one list, one color and one shape.
 
 **Done when:** a pirate shows as hostile after its first hit and not before, also in a group under a moon, and "Hostile Only" hides a trader but not our target.
+
+### 5.10 How large a station is, and the spheres (B-355)
+
+Chris, 2026-12-31, with the ship inside Clarke's Station: "when I zoom in on the Solar System Map the ship seems to be outside of the station but maybe we want to show the Sphere of influence around the ship": [issue 346](https://github.com/mrchriswanderson/pioneer/issues/346).
+
+**Today** (read in the code at `efa011fb3`, and seen in a picture from r3.2 test 8):
+
+- **The places are right,** but each icon stands for a center point. The ship was 463 m from the station's center, so the two icons had empty space between them.
+- **A station has no size on the map.** `RenderBody` in `src/SystemView.cpp` draws a disk for stars, planets and moons, and returns at once for a station.
+- **The spheres are there, but not shown.** They are the frames that `MakeFramesFor` in `src/Space.cpp` makes.
+
+**Decided (Chris, 2026-12-31):** only the number, such as "463 m", under the ship. "It will be understood to be the distance to the center." Few words on the map, and a wiki page explains it: [the draft](../wiki/spheres-and-distances.md).
+
+**The rest is (Proposed):**
+
+| Part | How it works |
+| --- | --- |
+| **1. A thin circle around a station in orbit** | Its true size, as soon as the circle is larger than the icon. The radius is `GetPhysRadius()`, the distance from the center to the farthest point of the collision mesh |
+| **2. The number under the ship** | While the ship is in the station's 20 km sphere. When that station is also the target, its line below the icon leaves the number out, so that it is not there twice |
+| **3. A button for the spheres, off at first** | A circle for each sphere in the table below. The one that the ship is in is lit up. The game remembers the button, like the others |
+
+| Sphere | Radius | Gravity in it (`DynamicBody::CalcExternalForce`) |
+| --- | --- | --- |
+| **Station in orbit** | 20 km | None. The sphere carries the ship along |
+| **Planet or moon, outer** | The largest of its Hill radius, 4 times its own radius, and what its moons and stations need | Its own, and no other |
+| **Planet or moon, inner,** which turns with the ground | The top of the air, or 1 km above the highest possible ground if that is more | The same, plus air drag and the forces of the turning |
+
+- **The ship gets no sphere.** It has none in the game. A ring for the reach of the proximity sensor (sec. 2.6) may follow.
+- **A station is not a ball.** Outside the circle a ship is surely outside. Inside it, it can still be in open space. The map must not say "inside".
+- **Only in the system where the ship is.** Elsewhere there are no frames and no station models to measure.
+- **Stars get no circle.** With one star, its sphere has no limit.
+- **Bases on the ground get none either.** They are in the inner sphere of their planet or moon.
+- **It needs no sensors:** stations and planets are on the chart.
+
+**Done when:** with the ship docked at Clarke's Station and the map zoomed in, the icon of the ship is inside the circle, and the number under it is the same as the distance that Lua measures. After 20 km the number goes away. With the button on, the lit circle changes when the ship leaves the station's sphere. Then a picture goes into the wiki page, and the page is published with r4, not before.
 
 ## 6. Being seen, and hiding
 
@@ -1212,6 +1247,7 @@ Chris, 2026-12-30: "Have a bunch of different elements and other things and add 
 
 | When | What |
 | --- | --- |
+| 2026-12-31 | New, sec. 5.10: how large a station is on the system map, the distance under the ship, and the spheres (Chris). The number without words is decided, the rest is a proposal. |
 | 2026-12-31 | Decided (Chris): the proximity sensor is a real part to buy and install, in r4. The numbers stay a proposal. |
 | 2026-12-31 | New, sec. 2.6: a sensor for the distance between the hull and a wall (Chris asked for it). A part to buy in r4 is a proposal. |
 | 2026-12-30 | Sec. 5.7 is cut down (Chris): no larger icons, but the icon goes away when the true size is larger. |
