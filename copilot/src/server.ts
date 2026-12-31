@@ -191,6 +191,7 @@ function build(): McpServer {
 
   server.registerTool("pioneer_fly", {
     description: "Start or stop the game's autopilot. 'orbit' (a planet, moon or star), 'dock' (a station), 'fly_to' (near a place, then coast), 'stop'. " +
+      "'fly_to' a planet, moon or star stops about 4 radii from its middle, so from nearer the ship flies outward: use orbit or dock there. " +
       "'mine' (a place with asteroid: true) flies there, shoots rocks out of the ground with the mining cannon and catches them with the cargo scoop. " +
       "'catch' and 'break' take one piece of loose cargo, with a handle from pioneer_radar: catch flies gently into it, break shoots a big rock into smaller ones, and rubbish up to 5 t into dust. " +
       "It undocks or takes off first if needed, and replaces a running program. It returns at once: use pioneer_wait for the end.",
