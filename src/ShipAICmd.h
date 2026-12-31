@@ -17,6 +17,10 @@ class Ship;
 class Space;
 class SpaceStation;
 
+// FORK: cs53 -- a ship that has just come out of its bay flies straight on until it is out of the station, whatever its order is.
+// Returns true while it does that
+bool FlyOutOfStation(Ship *ship);
+
 class AICommand {
 public:
 	// This enum is solely to make the serialization work
@@ -44,6 +48,7 @@ public:
 	virtual bool TimeStepUpdate() = 0;
 	bool ProcessChild(); // returns false if child is active
 	virtual const Body *GetGoal() const { return nullptr; } // FORK: cs53, the body that the ship flies to
+	virtual bool LeavesStationFirst() const { return true; } // FORK: cs53, see FlyOutOfStation
 	virtual void GetStatusText(char *str)
 	{
 		if (m_child)
@@ -256,6 +261,7 @@ private:
 
 class AICmdHoldPosition : public AICommand {
 public:
+	bool LeavesStationFirst() const override { return false; } // FORK: cs53, the order is to stay
 	virtual bool TimeStepUpdate();
 	AICmdHoldPosition(DynamicBody *dBody);
 	AICmdHoldPosition(const Json &jsonObj);

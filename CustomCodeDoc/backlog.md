@@ -37,7 +37,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-361**. B-359 is taken by work that is not merged yet. B-334 to B-346, B-348, B-349, B-353 and B-354 are taken, some of them by work that is not merged yet. B-327 to B-329 are left out, because work that is not merged yet may use them. B-293, B-294 and B-300 to B-303 are left out, because work that is not merged yet may use them. B-287 is taken by work that is not merged yet, and so are B-245, B-255, B-232, B-234, B-235, B-283, B-284 and B-295 to B-298.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-370**. B-359, B-361 to B-366 and B-369 are taken by work that is not merged yet. B-334 to B-346, B-348, B-349, B-353 and B-354 are taken, some of them by work that is not merged yet. B-327 to B-329 are left out, because work that is not merged yet may use them. B-293, B-294 and B-300 to B-303 are left out, because work that is not merged yet may use them. B-287 is taken by work that is not merged yet, and so are B-245, B-255, B-232, B-234, B-235, B-283, B-284 and B-295 to B-298.
   B-181, B-215 and B-222 to B-224 are taken by work that is not merged yet. B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -692,6 +692,8 @@ If we do it (Chris, 2026-12-26). Pioneer is a game for one player. Its wiki says
 
 Wanted, or only an idea. The label at the end says whose.
 
+- [ ] **B-367** **Landing feet with clamps instead of wheels** (Chris, 2026-12-31: "we dock and do not move or fly", "any reason we have wheels?"). 14 of the 22 ship models stand on wheels, but no ship ever rolls. (Proposed) Height, collision shape and gear time stay, so landing and
+  docking do not change. The Coronatrix comes first. The list of ships and the work for each: [issue 364](https://github.com/mrchriswanderson/pioneer/issues/364). The Heterodon (B-336) has feet from the start
 - [ ] **B-095** **Head tracking:** a switch on the settings screen, leaning, and a test with a real device (Chris, 2026-12-28). What works today, and the devices:
   [head-tracking.md](head-tracking.md)
 - [ ] **B-032** More about the ship: shields, cargo, equipment, jump range
@@ -786,6 +788,8 @@ above: what you build could count for its track (B-140). A station of your own (
   for a fast ship, and in the way of a scanner. Small moons with so little gravity lose the fast pieces to space. Also: a spot that is mined for long gets poorer. Today a piece disappears after 24 hours, and a spot never runs out
 - [ ] **B-342** **Bug** ([issue 319](https://github.com/mrchriswanderson/pioneer/issues/319)): on the way to a station near a moon the autopilot brakes, turns around, speeds up and turns back once more. Safe, but it costs about 40 s and 0.3% of the tank. Not planned for r3.2
 - [x] **B-349** **Bug** ([issue 329](https://github.com/mrchriswanderson/pioneer/issues/329)): on autopilot a ship that left a large station in orbit turned around inside it and flew into the wall (Chris's flight in test copy 5). New with cs53, r3.1 does not have it. In r3.2
+- [x] **B-368** **Bug** ([issue 365](https://github.com/mrchriswanderson/pioneer/issues/365)): the way out of B-349 did not count for an order for a high orbit, so the ship hit Clarke's Station again (Chris's flight in test copy 8). Corrected for all orders in one place, for r3.2. In 162 departures of 23 kinds of ships for a high orbit nothing was hit
+- [ ] **B-370** **Bug, for r4 (proposed)** ([issue 371](https://github.com/mrchriswanderson/pioneer/issues/371)): after a launch by hand from a large station, an order to the autopilot while the ship is still on its pad scrapes it along the bay. Older than B-368
 - [x] **B-341** **Bug** ([issue 318](https://github.com/mrchriswanderson/pioneer/issues/318)): time jumped between 100x and 10x beside a moon, and the ship sank towards it and burned its fuel (Chris's flight, 2026-12-30). In r3.2, cs53
 - [x] **B-340** **Bug** ([issue 313](https://github.com/mrchriswanderson/pioneer/issues/313)): the message said that time "slowed" from 1x to 10x, when it went faster. In r3.2, with the correction of B-251
 - [x] **B-251** **Bug** ([issue 170](https://github.com/mrchriswanderson/pioneer/issues/170)): the autopilot used 1.5% of the fuel in 28 seconds while it went into an orbit. The cause: at 1x it followed every tremble of its direction with the turning thrusters. Corrected in cs53, also beside a turning orbital station
@@ -915,6 +919,7 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 
 | When | What |
 | --- | --- |
+| 2026-12-31 | New: B-367, landing feet with clamps instead of wheels, without a release (Chris). |
 | 2026-12-31 | New: B-357, red and green lights on in flight, with a switch and tests (Chris). r4 is a proposal. |
 | 2026-12-31 | New: B-355, how large a station is on the system map, the distance under the ship, and the spheres, for r4 (Chris). |
 | 2026-12-31 | B-339 has its name, the Inertia Field Dampener, and it comes to the shops in r4 (Chris). |
