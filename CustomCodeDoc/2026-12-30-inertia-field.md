@@ -138,6 +138,43 @@ Seconds for a turn by 180 degrees, the slower way, with the larger side nozzles 
 | `vatakara` | 4 of size 3 | 18.1 | 16.6 | 13.7 | 13.7 | 11.8 |
 | `dsminer` | 3 of size 3 | 30.0 | 27.7 | 24.4 | 19.0 | 16.0 |
 
+### 5.1 All ships, by how much weight is left
+
+The same seconds, fully loaded, if the turning weight were 75%, 50%, 25% or 5% of the real one. `100%` is without a field. The formula of sec. 4 never goes below 25%.
+
+| Ship | Full weight | 100% | 75% | 50% | 25% | 5% | 25% with the couch |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `dsminer` | 5,358 t | 30.0 | 26.0 | 21.2 | 15.0 | 8.0 | 15.0 |
+| `lodos` | 5,318 t | 19.2 | 16.6 | 13.5 | 10.0 | 8.6 | 9.6 |
+| `vatakara` | 4,791 t | 18.1 | 15.7 | 12.8 | 9.5 | 8.1 | 9.1 |
+| `bluenose` | 671 t | 15.0 | 13.0 | 10.6 | 7.8 | 6.3 | 7.5 |
+| `venturestar` | 1,879 t | 14.9 | 12.9 | 10.5 | 7.8 | 6.5 | 7.4 |
+| `malabar` | 3,127 t | 14.7 | 12.7 | 10.5 | 8.4 | 8.1 | 7.3 |
+| `ac33` | 1,411 t | 13.0 | 11.3 | 9.2 | 7.1 | 6.6 | 6.5 |
+| `storeria` | 1,845 t | 12.1 | 10.5 | 9.0 | 7.9 | 7.9 | 6.1 |
+| `nerodia` | 2,498 t | 9.9 | 8.8 | 7.7 | 7.3 | 7.3 | 5.1 |
+| `deneb` | 477 t | 9.6 | 8.5 | 7.4 | 6.8 | 6.8 | 4.9 |
+| `natrix` | 433 t | 8.6 | 7.7 | 6.8 | 6.5 | 6.5 | 4.4 |
+| `wave` | 69 t | 8.3 | 7.5 | 6.6 | 5.8 | 5.8 | 4.1 |
+| `molamola` | 135 t | 8.0 | 7.2 | 6.5 | 5.7 | 5.4 | 4.0 |
+| `lunarshuttle` | 47 t | 7.8 | 7.1 | 6.4 | 5.7 | 5.7 | 3.9 |
+| `pumpkinseed_police` | 30 t | 7.1 | 6.6 | 6.0 | 5.5 | 5.5 | 3.5 |
+| `bowfin` | 44 t | 7.0 | 6.5 | 6.0 | 5.6 | 5.6 | 3.5 |
+| `pumpkinseed` | 27 t | 6.9 | 6.4 | 5.9 | 5.5 | 5.5 | 3.4 |
+| `heterodon` | 162 t | 6.8 | 6.4 | 5.9 | 5.9 | 5.9 | 3.4 |
+| `skipjack` | 281 t | 6.5 | 6.4 | 6.4 | 6.4 | 6.4 | 3.6 |
+| `sinonatrix` | 117 t | 6.3 | 6.0 | 5.9 | 5.9 | 5.9 | 3.2 |
+| `molaramsayi` | 1,063 t | 6.0 | 6.0 | 6.0 | 6.0 | 6.0 | 3.2 |
+| `coronatrix` | 60 t | 5.9 | 5.8 | 5.8 | 5.8 | 5.8 | 3.0 |
+| `coronatrix_police` | 60 t | 5.9 | 5.8 | 5.8 | 5.8 | 5.8 | 3.0 |
+| `sinonatrix_police` | 124 t | 5.9 | 5.9 | 5.9 | 5.9 | 5.9 | 3.1 |
+| `kanara_civ` | 22 t | 5.9 | 5.7 | 5.4 | 5.4 | 5.4 | 2.9 |
+| `kanara` | 23 t | 5.8 | 5.6 | 5.4 | 5.4 | 5.4 | 2.9 |
+| `varada` | 12 t | 5.4 | 5.4 | 5.4 | 5.4 | 5.4 | 2.8 |
+| `xylophis` | 18 t | 5.4 | 5.4 | 5.4 | 5.4 | 5.4 | 2.7 |
+
+- **Half the weight is about 30% less time,** not half: the time goes with the square root of the weight.
+- **Below 25% hardly any ship gains,** because the crew is the limit then. Only the `dsminer` still would.
 - **It is strong, not magic.** The heavy ships before r3 turned in 3 to 5 seconds. Nothing here comes near that.
 - **It saves fuel too.** To turn half the weight as fast takes half the push.
 - **Small ships gain little,** because their crew is the limit. That is what the couch is for.
