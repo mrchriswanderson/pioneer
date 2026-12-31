@@ -222,6 +222,7 @@ A station told the ship its docking bay, the captain read it at the left of the 
 
 | When | What |
 | --- | --- |
+| 2026-12-31 | `pioneer_wait`: at most 60 seconds while an answer can come outside the game (B-390). |
 | 2026-12-31 | `pioneer_wait` tells only what has changed (B-374). |
 | 2026-12-28 | Several copies of the game at the same time (B-096). |
 | 2026-12-28 | ECM really works against missiles (B-106). |
