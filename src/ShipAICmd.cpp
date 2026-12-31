@@ -1259,6 +1259,13 @@ bool AICmdFlyTo::TimeStepUpdate()
 			if (m_child && !m_chasesAround) { // FORK: cs53
 				m_child.reset();
 			}
+		} else if (coll == 1 && body->IsType(ObjectType::SPACESTATION) && static_cast<SpaceStation *>(body)->GetStationType()->IsOrbitalStation() && static_cast<Ship *>(m_dBody)->JustLeftBay()) {
+			// FORK: cs53 -- still inside the station: straight on. Away from its middle, as below, there may be a wall
+			const vector3d vel = m_dBody->GetVelocity();
+			const vector3d ahead = vel.Length() > 5.0 ? vel.Normalized() : -m_dBody->GetOrient().VectorZ();
+			// only the main engine: the side nozzles would push the ship off its way
+			const double ang = m_prop->AIFaceDirection(ahead, 0.0, aimTime);
+			m_prop->SetLinThrusterState(vector3d(0.0, 0.0, ang < 0.05 ? -1.0 : 0.0));
 		} else if (coll == 1) { // below feature height, target not below
 			double ang = m_prop->AIFaceDirection(m_dBody->GetPosition());
 			m_prop->AIMatchVel(ang < 0.05 ? 1000.0 * m_dBody->GetPosition().Normalized() : vector3d(0.0));

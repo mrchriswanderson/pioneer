@@ -35,6 +35,10 @@ namespace AutopilotArrival {
 	// ten times as much as its engines (B-251). So it comes on target in about this many seconds. At 100x and more a step is longer than this, and nothing changes
 	static constexpr double AIM_SECONDS = 0.5;
 
+	// A ship that comes out of its bay is still inside the station, and some bays lead out through its middle. For so many seconds,
+	// or until it is out, it flies straight on, because on every other way there may be a wall
+	static constexpr double SECONDS_TO_LEAVE = 60.0;
+
 	// How hard the ship brakes on its way to the target. Both fall: the ship by the gravity where it is, and a moon or an
 	// orbital station by the gravity where that is. Only the difference helps or hurts.
 	inline double BrakingAccel(double thrustAccel, const vector3d &dirToTarget, const vector3d &shipFall, const vector3d &targetFall)
