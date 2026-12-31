@@ -4,6 +4,7 @@
 #include "GameConfig.h"
 #include "FileSystem.h"
 #include "core/OS.h"
+#include "utils.h" // FORK: cs85
 
 GameConfig::GameConfig(const map_string &override_)
 {
