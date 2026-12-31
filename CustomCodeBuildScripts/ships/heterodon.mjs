@@ -110,7 +110,7 @@ export function ship(detail = 0) {
 		add(loft([oct(-2.4, .9, -2.35, -2.85, .15), oct(.2, 1, -2.3, -2.75, .15)], 'steel'), box(0, -2.6, -2.42, 1.4, .34, .08, 'dark', .03));   // fuel scoop
 	}
 	if (fine) {
-		for (const [x, z, w, l] of [[0, -.4, 1.5, 1.0], [0, 3.6, 1.1, 1.3], [0, 5.6, 1.6, .9]]) add(box(x, 2.3-(z > 5 ? .1 : 0), z, w, .18, l, 'paint', .04));
+		for (const [x, z, w, l] of [[0, -.4, 1.5, 1.0], [0, 3.6, 1.1, 1.3], [0, 5.6, 1.6, .9]]) add(placed(box(0, 0, 0, w, .18, l, 'paint', .04), times(move(x, z > 5 ? 2.3-(z-5)/9 : 2.3, z), turnX(z > 5 ? 6.34 : 0))));   // the last one lies on the slope
 		for (const z of [-4.6, -1.5, 1.6]) add(both(box(1.5, -2.42, z, 1.0, .08, 1.9, 'steel', .03)));
 		for (const z of [-5.2, 5.9]) add(both(box(3.05, -.6, z, .16, 1.5, .8, 'steel', .05)));
 		add(both(tube(1.55, 1.9, -11.2, -9.9, .07, 8, 'steel')));
@@ -200,7 +200,7 @@ export function look(p, n, material, part, light) {
 			tint2[0] = BUYER[0]+(BUYER[1]-BUYER[0])*step(-.07, .07, Math.min(wide-side, y-.95)); }
 		if (isEngine(p, material)) { const burnt = step(9.8, 11, z+.5*spots); color = mix(color, [.36, .31, .29], .75*burnt); shine += .15*burnt; tint -= .8*burnt; tint2 = [tint2[0], 1-.8*burnt]; }
 		// Name on the back, readable from behind
-		if (n[1] > .8 && lettering('HETERODON', x+1.62, 6.75-z, .42)) { color = [.16, .16, .17]; tint = 0; tint2 = [tint2[0], 0]; }
+		if (n[1] > .8 && lettering('HETERODON', x+1.62, 6.75-z, .42)) { color = [.16, .16, .17]; }   // takes the buyer's color too: dark stays dark, and no light edge shows
 		// A row of small windows in the hump behind the cabin
 		if (side > 1.2 && Math.abs(n[0]) > .8 && y > 2.32 && y < 2.62 && z > -5.75 && z < -4.55 && (z+5.75)%.42 < .27) { color = [.9, .85, .7]; glow = [.85, .75, .5]; tint = 0; tint2 = [tint2[0], 0]; }
 	} else if (material === 'ochre') {
