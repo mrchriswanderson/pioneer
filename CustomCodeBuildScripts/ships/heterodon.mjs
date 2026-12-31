@@ -56,7 +56,7 @@ export function ship(detail = 0) {
 		add(both(plate([[-10.9, .2], [-10.8, -.1], [-7.6, -.1], [-7.6, .2]], 1.78, 1.92, 'ember')));            // light inside
 		for (const y of [-1.35, -.35]) {                                                                      // two rollers that break the ore
 			const roller = tube(0, 0, -1.85, 1.85, .4, few, 'steel');
-			if (fine) for (let k = 0; k < 6; k++) for (let a = 0; a < 6; a++) roller.push(...placed(box(.42, 0, -1.5+k*.6, .24, .16, .24, 'ochre', .06), turnZ(a*60+k*20)));
+			if (fine) for (let k = 0; k < 6; k++) for (let a = 0; a < 5; a++) roller.push(...placed(box(.42, 0, -1.5+k*.6, .24, .16, .24, 'ochre', .06), turnZ(a*72+k*24)));
 			add(placed(roller, times(move(0, y, -7.8+(y > -1 ? .3 : 0)), [0, 0, 1, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 0, 1])));
 		}
 	}
@@ -124,11 +124,20 @@ export function ship(detail = 0) {
 		add(placed(tube(0, 0, 0, 1.5, .035, 6, 'steel'), times(move(-.9, 2.3, 5.2), turnX(-90))), placed(tube(0, 0, 0, 1.0, .035, 6, 'steel'), times(move(-.6, 2.3, 5.5), turnX(-90))));
 	}
 
-	// Landing gear: straight up into the hull. The first pose is "up"
+	// Landing gear: straight up into the hull. The first pose is "up". A ship lands and docks but never rolls, so it has
+	// feet and no wheels. When a foot is down, the clamps at both its ends fold out and hold on to the pad.
+	const claw = x => [...plate([[-.08, .1], [.3, .13], [.42, .02], [.3, -.04], [-.08, -.08]], x-.13, x+.13, 'steel'), ...plate([[.27, .11], [.42, .05], [.6, -.2], [.47, -.2]], x-.1, x+.1, 'ochre')];
+	const claws = some ? [...claw(-.36), ...claw(.36)] : [], DOWN = 72;
 	const leg = long => { const out = [...placed(tube(0, 0, 0, long, .2, few, 'steel'), times(move(0, .2, 0), turnX(-90))), ...box(0, .13, 0, 1.25, .26, 1.7, 'dark', .1)]; if (some) out.push(...placed(tube(0, 0, long*.45, long, .29, few, 'paint'), times(move(0, .2, 0), turnX(-90)))); return out; };
 	const parts = [{ name: 'body', faces: body.filter(f => f.at.length > 2) }];
-	for (const [key, x, z, up, long] of GEAR) for (const [side, s] of [['right', 1], ['left', -1]])
-		parts.push({ name: `gear_${key}_${side}`, faces: leg(long), keys: [[0, move(s*x, up, z)], [96, move(s*x, GROUND, z)]] });
+	for (const [key, x, z, up, long] of GEAR) for (const [side, s] of [['right', 1], ['left', -1]]) {
+		parts.push({ name: `gear_${key}_${side}`, faces: leg(long), keys: [[0, move(s*x, up, z)], [DOWN, move(s*x, GROUND, z)], [96, move(s*x, GROUND, z)]] });
+		if (some) for (const [end, e] of [['ahead', -1], ['behind', 1]]) {
+			const fold = (y, turn) => times(move(s*x, y+.2, z+e*.8), turnX(-e*turn));   // the hinge, .2 above the ground
+			const faces = e > 0 ? claws : placed(claws, [-1, 0, 0, 0, 0, 1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1]);
+			parts.push({ name: `gear_${key}_${side}_clamp_${end}`, faces, keys: [[0, fold(up, 80)], [DOWN, fold(GROUND, 80)], [84, fold(GROUND, 40)], [96, fold(GROUND, 0)]] });
+		}
+	}
 
 	// The door of the mouth hangs on its lower edge and opens like a jaw
 	const lid = [...plate([[-.76, 2.84], [-.02, .02], [.14, .06], [-.6, 2.88]], -1.84, 1.84, 'steel')];

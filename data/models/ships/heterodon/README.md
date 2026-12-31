@@ -1,6 +1,6 @@
 # Heterodon
 
-A mining ship. Shape and textures of 2026-12-30.
+A mining ship. Shape and textures of 2026-12-30, feet with clamps of 2026-12-31.
 
 - **Made by:** Claude (AI) for this fork, with the scripts in `CustomCodeBuildScripts/ships/`. No model or picture of another work was used.
 - **The idea of a small ship built only for mining** is also in other free games, such as the Sunder of [Endless Sky](https://github.com/endless-sky/endless-sky) (picture by

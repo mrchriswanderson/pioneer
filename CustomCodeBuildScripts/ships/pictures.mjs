@@ -59,7 +59,7 @@ if (!only) {
 	const work = fs.mkdtempSync(path.join(os.tmpdir(), 'ships-')), parts = s.ship(0), skin = paint([parts], s);
 	for (const m in MAPS) fs.writeFileSync(path.join(work, m), skin[m]);
 	fs.writeFileSync(path.join(work, 'parts'), JSON.stringify({ size: skin.size, parts }));
-	const names = ['1-front', '2-back', '3-landed-mouth-open', '4-sides', '5-mouth', '6-paint-jobs'], next = () => new Promise(done => { const name = names.shift(); if (!name) return done(); spawn(process.execPath, [fileURLToPath(import.meta.url), folder, name, work], { stdio: 'inherit' }).on('exit', code => { if (code) process.exitCode = 1; done(next()); }); });
+	const names = ['1-front', '2-back', '3-landed-mouth-open', '4-sides', '5-mouth', '6-paint-jobs', '7-feet'], next = () => new Promise(done => { const name = names.shift(); if (!name) return done(); spawn(process.execPath, [fileURLToPath(import.meta.url), folder, name, work], { stdio: 'inherit' }).on('exit', code => { if (code) process.exitCode = 1; done(next()); }); });
 	await Promise.all([next(), next(), next()]);
 	fs.rmSync(work, { recursive: true });
 } else {
@@ -72,6 +72,7 @@ if (!only) {
 		'3-landed-mouth-open': () => one({ dir: [.62, -.1, .95], center: [0, -.4, -3], meters: 23, far: 40, gear: 1, scoop: 1 }),
 		'4-sides': () => sheet([[one({ ...flat, dir: [1, 0, 0] }), one({ ...flat, dir: [0, -1, 0], up: [1, 0, 0] })], [one({ ...flat, dir: [0, 0, 1], meters: 20, scoop: 1, gear: 1 }), one({ ...flat, dir: [0, 0, -1], meters: 20 })]]),
 		'5-mouth': () => one({ dir: [.3, .1, 1], center: [0, -.6, -10], meters: 10.5, far: 22, scoop: 1 }),
+		'7-feet': () => sheet([[0, .75, 1].map(gear => one({ dir: [-.75, -.22, .62], center: [2.15, -2.9, -5.1], meters: 4.6, far: 14, w: 532, h: 420, gear }))]),
 		'6-paint-jobs': () => sheet([[small([[1, 1, 1], [.45, .33, .2], [1, 1, 1]], 'tint2'), small([[.35, .5, .42], [.1, .1, .1], [1, 1, 1]], 'tint')], [small([[.7, .16, .12], [1, 1, 1], [1, 1, 1]], 'tint'), small([[.75, .68, .5], [.12, .13, .15], [1, 1, 1]], 'tint2')]]),
 	};
 	const { w, h, rgb } = PICTURES[only](), file = path.join(folder, `${s.NAME}-${only}.png`); fs.writeFileSync(file, png(w, h, rgb, 3)); console.log(file);
