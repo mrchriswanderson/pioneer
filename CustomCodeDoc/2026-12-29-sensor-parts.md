@@ -491,15 +491,25 @@ Chris, 2026-12-31, with the ship inside Clarke's Station: "when I zoom in on the
 - **A station has no size on the map.** `RenderBody` in `src/SystemView.cpp` draws a disk for stars, planets and moons, and returns at once for a station.
 - **The spheres are there, but not shown.** They are the frames that `MakeFramesFor` in `src/Space.cpp` makes.
 
-**Decided (Chris, 2026-12-31):** only the number, such as "463 m", under the ship. "It will be understood to be the distance to the center." Few words on the map, and a wiki page explains it: [the draft](../wiki/spheres-and-distances.md).
+**Decided (Chris, 2026-12-31):**
 
-**The rest is (Proposed):**
+- **The icons and names stay as they are,** for ships and for the station. "I think it's good that we have it like this and keep it that way."
+- **No circles around ships.** "You just put the circle around the Clark station."
+- **A thin gray circle around the station,** so that one sees how large it is and which ships are near its center.
+- **The station's influence can be seen too,** its 20 km sphere, in the same quiet gray: "that gray circle or a capability for us to know the influence of the space station".
+- **Only the number under our own ship,** such as "463 m". "It will be understood to be the distance to the center." Few words on the map, and a wiki page explains it: [the draft](../wiki/spheres-and-distances.md).
+
+**How it works (Proposed):**
 
 | Part | How it works |
 | --- | --- |
-| **1. A thin circle around a station in orbit** | Its true size, as soon as the circle is larger than the icon. The radius is `GetPhysRadius()`, the distance from the center to the farthest point of the collision mesh |
-| **2. The number under the ship** | While the ship is in the station's 20 km sphere. When that station is also the target, its line below the icon leaves the number out, so that it is not there twice |
-| **3. A button for the spheres, off at first** | A circle for each sphere in the table below. The one that the ship is in is lit up. The game remembers the button, like the others |
+| **1. The circle for the size** | Around each station in orbit, always on, a solid line. It appears as soon as it is larger than the icon. The radius is `GetPhysRadius()`, the distance from the center to the farthest point of the collision mesh |
+| **2. The number** | Under our own ship, while it is in the station's 20 km sphere |
+| **3. The station's sphere** | A dashed line in the same gray, so that it is not taken for the size. A button switches it, and **it starts on** |
+| **4. The spheres of planets and moons** | A choice behind the gear, **off at first**. The same button switches them |
+
+- **Why the station's sphere starts on:** Chris wants to see it, and nobody looks for a button they do not know. It rarely gets in the way: zoomed in on the station it is larger than the window, and zoomed out it becomes smaller than the icon and goes away. The spheres of planets and moons are large and lie inside each other, so they would fill the map.
+- **The sphere that our ship is in** is a little brighter. The game remembers the button and the choice, like the others.
 
 | Sphere | Radius | Gravity in it (`DynamicBody::CalcExternalForce`) |
 | --- | --- | --- |
@@ -507,14 +517,14 @@ Chris, 2026-12-31, with the ship inside Clarke's Station: "when I zoom in on the
 | **Planet or moon, outer** | The largest of its Hill radius, 4 times its own radius, and what its moons and stations need | Its own, and no other |
 | **Planet or moon, inner,** which turns with the ground | The top of the air, or 1 km above the highest possible ground if that is more | The same, plus air drag and the forces of the turning |
 
-- **The ship gets no sphere.** It has none in the game. A ring for the reach of the proximity sensor (sec. 2.6) may follow.
+- **Ships get no sphere.** They have none in the game. A ring for the reach of the proximity sensor (sec. 2.6) may follow.
 - **A station is not a ball.** Outside the circle a ship is surely outside. Inside it, it can still be in open space. The map must not say "inside".
 - **Only in the system where the ship is.** Elsewhere there are no frames and no station models to measure.
 - **Stars get no circle.** With one star, its sphere has no limit.
 - **Bases on the ground get none either.** They are in the inner sphere of their planet or moon.
 - **It needs no sensors:** stations and planets are on the chart.
 
-**Done when:** with the ship docked at Clarke's Station and the map zoomed in, the icon of the ship is inside the circle, and the number under it is the same as the distance that Lua measures. After 20 km the number goes away. With the button on, the lit circle changes when the ship leaves the station's sphere. Then a picture goes into the wiki page, and the page is published with r4, not before.
+**Done when:** with the ship docked at Clarke's Station and the map zoomed in, the icon of the ship is inside the circle, and the number under it is the same as the distance that Lua measures. After 20 km the number goes away. Other ships keep their icons and names, without circles. In a new game the station's dashed circle is there and those of planets and moons are not, and the button hides it. Then a picture goes into the wiki page, and the page is published with r4, not before.
 
 ## 6. Being seen, and hiding
 
@@ -1248,6 +1258,7 @@ Chris, 2026-12-30: "Have a bunch of different elements and other things and add 
 
 | When | What |
 | --- | --- |
+| 2026-12-31 | Sec. 5.10: the gray circle around a station is decided, icons stay as they are, and ships get no circles (Chris). The station's sphere starts on: a proposal. |
 | 2026-12-31 | New, sec. 5.10: how large a station is on the system map, the distance under the ship, and the spheres (Chris). The number without words is decided, the rest is a proposal. |
 | 2026-12-31 | Decided (Chris): the proximity sensor is a real part to buy and install, in r4. The numbers stay a proposal. |
 | 2026-12-31 | New, sec. 2.6: a sensor for the distance between the hull and a wall (Chris asked for it). A part to buy in r4 is a proposal. |
