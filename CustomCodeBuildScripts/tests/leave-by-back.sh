@@ -12,7 +12,7 @@
 #   The way that its bay points leads back through the station then. The hull must stay at 100% with every order, in a hidden window.
 #   Started by CustomCodeBuildScripts/test-mac.sh.
 #
-#   Limit: 500 seconds
+#   Limit: 900 seconds
 #-------------------------------------------------------------------------------------/
 
 set -euo pipefail
@@ -66,22 +66,22 @@ Event.Register('onGameStart', function()
 
 	-- The first ship takes the slow exit of the AI copilot, at 1x, as in the flight that was lost. The others get there faster: they turn their speed around
 	local orders = {
-		{ 'slow exit, then dock', function() P:AIDockWith(home) end, slow = true },
-		{ 'dock at the same station', function() P:AIDockWith(home) end },
+		{ 'slow exit, then dock', function() P:AIDockWith(home) end, slow = true, docks = true },
+		{ 'dock at the same station', function() P:AIDockWith(home) end, docks = true },
 		{ 'dock at another one', function() P:AIDockWith(goal) end },
 		{ 'high orbit', function() P:AIEnterHighOrbit(planet) end },
 		{ 'low orbit', function() P:AIEnterLowOrbit(planet) end },
 		{ 'fly to another station', function() P:AIFlyTo(goal) end },
 		{ 'a second slow move', function() assert(SlowMoves.start({ action = 'push', way = 'up', metres = 20 })) end, moves = true },
 	}
-	local n, o, asked, released, stage = 0, nil, 0, nil, nil
+	local n, o, asked, released, stage, farthest = 0, nil, 0, nil, nil, 0
 	local function start()
 		n = n + 1; o = orders[n]
 		if not o then return false end
 		SlowMoves.stop(); P:CancelAI(); P:SetHullPercent(100)
 		for _, s in ipairs(bodies('Ship')) do if s ~= P and s:DistanceTo(home) < 8000 then s:Explode() end end
 		if not P:SetDockedWith(home) then say('FAIL no bay'); return false end
-		asked, released, stage = Game.time, nil, 'bay'
+		asked, released, stage, farthest = Game.time, nil, 'bay', 0
 		P:AIDockWith(goal)
 		Game.SetTimeAcceleration('10x')
 		return true
@@ -122,13 +122,14 @@ Event.Register('onGameStart', function()
 				if at == 'stopped' then say('FAIL %s stopped: %s', o[1], tostring(why)) end
 				good = at == 'done'
 			else
-				good = state == 'DOCKED' or d > 9000
+				good = state == 'DOCKED' or d > 9000 and not o.docks
+				farthest = math.max(farthest, d)
 			end
 		end
-		local bad = hull < 100 and string.format('the hull is at %.0f%%', hull) or Game.time - asked > 700 and 'it takes too long, ' .. state
+		local bad = hull < 100 and string.format('the hull is at %.0f%%', hull) or Game.time - asked > 1500 and 'it takes too long, ' .. state
 		if bad then say('FAIL %s: %s, %.0f m from the middle, %s', o[1], bad, d, stage) end
 		if bad or good then
-			if not bad then say('order %s: hull 100%%, %s', o[1], state) end
+			if not bad then say('order %s: hull 100%%, %s, up to %.0f m from the middle, %.0f s', o[1], state, farthest, Game.time - asked) end
 			if not start() then say('done') return true end
 		end
 	end)
