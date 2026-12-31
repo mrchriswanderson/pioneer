@@ -31,6 +31,7 @@ local Mining = require 'modules.AIBridge.Mining' -- cs32
 local Parts = require 'modules.AIBridge.Parts' -- cs40
 local Ships = require 'modules.AIBridge.Ships' -- cs45
 local Sensors = require 'modules.AIBridge.Sensors' -- cs37
+local Pictures = require 'modules.AIBridge.Pictures' -- cs81
 local LogBook = require 'modules.LogBook.LogBook' -- cs19
 local Stars = require 'modules.AIBridge.Stars' -- cs10
 local Serializer = require 'Serializer'
@@ -1266,6 +1267,12 @@ local function updateProgram()
 	local p, P = S.program, Game.player
 	if not p then return end
 	if p.action == 'jump' then return updateJump(p) end
+	if p.action == 'move' then -- cs79
+		local state, reason = p.moves.update()
+		p.step = p.moves.progress()
+		if state ~= 'going' then finish(state == 'done' and 'reached' or 'stopped', reason) end
+		return
+	end
 	if p.action == 'catch' or p.action == 'break' then -- cs52
 		local state, reason = Mining.updateOne(p)
 		if state then
@@ -1325,6 +1332,11 @@ end
 local function stopProgram(reason)
 	if not S.program then return false end
 	if S.program.state == 'charging' then Game.player:AbortHyperjump() end
+	if S.program.action == 'move' then -- cs79
+		local moves = S.program.moves
+		finish('stopped', reason)
+		return moves.stop()
+	end
 	local mining = S.program.action == 'mine' or S.program.action == 'catch' or S.program.action == 'break' -- cs52
 	finish('stopped', reason)
 	local flight = Game.player:GetFlightState()
@@ -1920,7 +1932,33 @@ local commands = {
 		if state == 'FLYING' then p.state = 'flying' else letGo(state) end
 		S.program = p
 		chatLine('note', label .. ' started')
-		return { started = programInfo(p), replaced = replaced, next = 'use pioneer_wait; pioneer_time makes a long trip shorter' }
+		local caught = state == 'FLYING' and require 'SlowMoves'.caught() -- cs79
+		return { started = programInfo(p), replaced = replaced, next = 'use pioneer_wait; pioneer_time makes a long trip shorter',
+			warning = caught and 'the ship is caught in ' .. caught.label .. '. The autopilot does not know how to get out of there and costs hull. Better: pioneer_move, look first' or nil }
+	end },
+
+	-- cs79: without the autopilot. 'look' needs no permission. This file has no room for another local name at its top (B-333)
+	move = { args = { action = 'string', way = 'string', metres = 'number', degrees = 'number', speed = 'number', points = 'table', careless = 'boolean' }, run = function(a)
+		local moves = require 'SlowMoves'
+		if a.action == 'look' then
+			local seen, why = moves.look()
+			if not seen then error(why .. '. Nothing was done.', 0) end
+			if type(seen.way_out) == 'table' then array(seen.way_out.points) end
+			return seen
+		end
+		mayFly()
+		local why = moves.whyNot(a)
+		if why then error(why .. '. Nothing was done.', 0) end
+		local replaced = S.program and S.program.label
+		if S.program then stopProgram('replaced by a slow move') end
+		local ok, problem = moves.start(a)
+		if not ok then error(problem .. '. The ship holds still.', 0) end
+		local by = Game.player:GetMovePlace()
+		local label = 'Slow move: ' .. (a.action == 'go' and 'to ' .. (#a.points == 1 and 'a point' or #a.points .. ' points') or a.action == 'still' and 'hold still'
+			or a.action .. ' ' .. a.way .. (a.metres and a.action == 'push' and string.format(' %g m', a.metres) or a.degrees and a.way ~= 'exit' and string.format(' %g degrees', a.degrees) or ''))
+		S.program = { action = 'move', moves = moves, targetInfo = { handle = handleOf(by), name = by.label, kind = kindOf(by) }, label = label, state = 'flying', step = moves.progress() }
+		chatLine('note', label .. ' started')
+		return { started = programInfo(S.program), replaced = replaced, next = 'use pioneer_wait. The move ends by itself, and the ship holds still then' }
 	end },
 
 	-- cs74: only looks, so it needs no permission
@@ -2041,6 +2079,11 @@ local function take(id, req)
 		waits[#waits + 1] = { id = id, ends = now + math.max(0, math.min(s, 60)) }
 		return
 	end
+	if req.method == 'screenshot' then -- cs81: the answer comes in a later frame, when the picture is a file
+		local ok, problem = pcall(Pictures.ask, id, type(req.params) == 'table' and req.params or {})
+		if not ok then reply(id, nil, tostring(problem)) end
+		return
+	end
 	reply(id, handle(req))
 end
 
@@ -2061,6 +2104,11 @@ local function poll()
 		if req.method == 'hello' then hello(id) elseif story then StoryBridge.take(id, req) else take(id, req) end
 	end
 	checkWaits()
+	Pictures.update(function(id, result, problem) -- cs81
+		lastCall = Engine.nowTime
+		if result then chatLine('note', 'The AI took a picture of the game') end
+		reply(id, result, problem)
+	end)
 	StoryBridge.update()
 end
 
@@ -2080,7 +2128,7 @@ local function light()
 	return green, 'AI is working'
 end
 
-local who = { you = 'You: ', ai = 'AI: ', note = '- ' }
+local ChatText = require 'modules.AIBridge.ChatText' -- cs82: a file of its own, because this one is close to Lua's limit of 200 local variables
 
 local function send(text)
 	text = text:match('^%s*(.-)%s*$')
@@ -2274,16 +2322,22 @@ function draw()
 						if d.band == e.id and not S.offer and ui.button(string.interp(la.MAKE, { deal = d.title }), Vector2(0, 0)) then proposeDeal(d.band, d.deal, true) end
 					end
 				end
-				for _, m in ipairs(opinions and {} or S.chat) do
-					ui.textColored(m.from == 'note' and colors.fontDim or colors.font, who[m.from] .. m.text)
-				end
+				local selecting = not opinions and ChatText.draw(S.chat) -- cs82: a new line must not move the text away under the mouse
 				ui.popTextWrapPos()
-				if S.scroll and not opinions then ui.setScrollHereY(1.0); S.scroll = false end
+				if S.scroll and not opinions and not selecting then
+					ui.dummy(Vector2(0, 0)) -- it scrolls to the middle of the last thing drawn, and that would be all of the messages
+					ui.setScrollHereY(1.0); S.scroll = false
+				end
 			end)
 			local entered
-			S.input, entered = ui.inputText('##aicopilot', S.input, 'Tell your copilot...', { 'EnterReturnsTrue' })
+			ui.nextItemWidth(-(ui.calcButtonSize('Send').x + ui.calcButtonSize('Copy all').x + 2 * gap)) -- cs82
+			ui.withStyleColors({ Text = ChatText.player_color }, function()
+				S.input, entered = ui.inputText('##aicopilot', S.input, 'Tell your copilot...', { 'EnterReturnsTrue' })
+			end)
 			ui.sameLine()
 			if ui.button('Send', Vector2(0, 0)) or entered then send(S.input) end
+			ui.sameLine()
+			if ui.button('Copy all', Vector2(0, 0), nil, 'Copy all messages. To copy a part, select it with the mouse and press Cmd+C or Ctrl+C') then ui.setClipboardText(ChatText.all(S.chat)) end
 		end)
 	end)
 end
@@ -2369,6 +2423,8 @@ Event.Register('onGameEnd', function()
 	resetPurse(0)
 	jobs.asks = 'risky' -- cs34
 	S = nil
+	local picture = Pictures.stop() -- cs81
+	if picture then waits[#waits + 1] = { id = picture } end
 	for _, w in ipairs(waits) do refuse(w.id, 'The flight has ended: the player left the game, or loads another one.') end
 	waits = {}
 end)
@@ -2431,3 +2487,6 @@ ui.registerModule('game', { id = 'ai-bridge', showInHyperspace = true, draw = fu
 end })
 
 return {}
+
+-- Change log (oldest first)
+-- 2026-12-31 - cs81: the command 'screenshot'.

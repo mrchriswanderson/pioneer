@@ -28,6 +28,7 @@
 #include "pigui/LuaFlags.h"
 #include "pigui/LuaPiGui.h"
 #include "pigui/PiGui.h"
+#include "pigui/SelectableText.h" // FORK: cs82
 #include "pigui/Widgets.h"
 #include "ship/PlayerShipController.h"
 #include "sound/Sound.h"
@@ -1531,6 +1532,32 @@ static int l_pigui_text_colored(lua_State *l)
 	ImColor color = LuaPull<ImColor>(l, 1);
 	std::string text = LuaPull<std::string>(l, 2);
 	ImGui::TextColored(color, "%s", text.c_str());
+	return 0;
+}
+
+// FORK: cs82 -- CustomCodeDoc/change-sets/cs82-copilot-copy.md
+// ui.selectableText(id, texts, colors): each text in its color, from a new line. The mouse selects, Cmd+C or Ctrl+C copies.
+// Returns true while something is selected.
+static int l_pigui_selectable_text(lua_State *l)
+{
+	PROFILE_SCOPED()
+	std::string id = LuaPull<std::string>(l, 1);
+	luaL_checktype(l, 2, LUA_TTABLE);
+	luaL_checktype(l, 3, LUA_TTABLE);
+	std::vector<PiGui::Draw::ColoredText> parts;
+	for (size_t i = 1; i <= lua_rawlen(l, 2); i++) {
+		lua_rawgeti(l, 2, i);
+		lua_rawgeti(l, 3, i);
+		parts.push_back({ LuaPull<std::string>(l, -2), LuaPull<ImColor>(l, -1) });
+		lua_pop(l, 2);
+	}
+	LuaPush<bool>(l, PiGui::Draw::SelectableText(id.c_str(), parts));
+	return 1;
+}
+
+static int l_pigui_set_clipboard_text(lua_State *l) // FORK: cs82
+{
+	ImGui::SetClipboardText(LuaPull<std::string>(l, 1).c_str());
 	return 0;
 }
 
@@ -3074,15 +3101,15 @@ static int l_pigui_input_text(lua_State *l)
 
 	// callback
 	// user_data
-	char buffer[1024];
-	memset(buffer, 0, 1024);
-	strncpy(buffer, text.c_str(), 1023);
+	char buffer[8192]; // FORK: cs82, it was 1024, too short for a long order to the AI copilot
+	memset(buffer, 0, sizeof(buffer));
+	strncpy(buffer, text.c_str(), sizeof(buffer) - 1);
 	bool result;
 
 	if (!hint.empty()) {
-		result = ImGui::InputTextWithHint(label.c_str(), hint.c_str(), buffer, 1024, flags);
+		result = ImGui::InputTextWithHint(label.c_str(), hint.c_str(), buffer, sizeof(buffer), flags);
 	} else {
-		result = ImGui::InputText(label.c_str(), buffer, 1024, flags);
+		result = ImGui::InputText(label.c_str(), buffer, sizeof(buffer), flags);
 	}
 
 	LuaPush<const char *>(l, buffer);
@@ -3826,6 +3853,8 @@ void LuaObject<PiGui::Instance>::RegisterClass()
 		{ "TextWrapped", l_pigui_text_wrapped },
 		{ "TextEllipsis", l_pigui_text_ellipsis },
 		{ "TextColored", l_pigui_text_colored },
+		{ "SelectableText", l_pigui_selectable_text }, // FORK: cs82
+		{ "SetClipboardText", l_pigui_set_clipboard_text }, // FORK: cs82
 		{ "TextLinkOpenURL", l_pigui_text_link_open_url },
 		{ "SetScrollHereY", l_pigui_set_scroll_here_y },
 		{ "Button", l_pigui_button },

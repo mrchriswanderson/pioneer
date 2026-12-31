@@ -2,6 +2,7 @@
 -- Licensed under the terms of the GPL v3. See licenses/GPL-3.txt
 
 local Engine = require 'Engine'
+local AiLimits = require 'AiLimits' -- FORK: cs81
 local Event = require 'Event'
 local Input = require 'Input'
 local Game = require 'Game'
@@ -699,6 +700,15 @@ local function showGameOptions()
 		Engine.SettingsSetInt("SteadyTimeButton", pulse and 0 or 1)
 		Engine.SaveSettings()
 	end
+
+	-- FORK: cs81 -- CustomCodeDoc/change-sets/cs81-ai-pictures.md
+	ui.separator()
+	ui.text(lui.AI_COPILOT_CONTROL)
+	for _, box in ipairs(AiLimits.boxes) do
+		local on
+		c,on = checkbox(lui[box.label], AiLimits.allows(box.id), lui[box.desc])
+		if c then AiLimits.set(box.id, on) end
+	end
 end
 
 local optionsTabs = {
@@ -806,3 +816,6 @@ function ui.optionsWindow:close()
 end
 
 return {}
+
+-- Change log (oldest first)
+-- 2026-12-31 - cs81: the section AI Copilot control in the game options.

@@ -75,7 +75,7 @@ local P = setmetatable({ shipId = 'coronatrix', cargo_cap = 16, usedCargo = 0, l
 -- The window is drawn only for the buttons: 'pressed' is the one that the player clicks
 local ui = { modules = {}, pressed = nil }
 stub.pigui = setmetatable({ registerModule = function(_, m) ui.modules[m.id] = m end, shouldDrawUI = function() return ui.pressed ~= nil end, screenWidth = 1600, screenHeight = 900,
-	fonts = { pionillium = { details = { name = 'x', size = 14 } } }, theme = { colors = {} }, window = function(_, _, draw) draw() end, withFont = function(_, _, draw) draw() end,
+	fonts = { pionillium = { details = { name = 'x', size = 14 } } }, theme = { colors = {}, styleColors = {} }, window = function(_, _, draw) draw() end, withFont = function(_, _, draw) draw() end,
 	button = function(label) return label == ui.pressed end, combo = function(_, at) return false, at end, inputText = function(_, text) return text, false end, collapsingHeader = function() return false end,
 }, { __index = anything })
 stub.Game = setmetatable({ player = P, time = 1000, paused = false, system = { name = 'Sol', path = {} }, GetSlowedFor = function() end }, { __index = anything })

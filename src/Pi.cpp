@@ -28,7 +28,6 @@
 #include "ModelCache.h"
 #include "NavLights.h"
 #include "Player.h"
-#include "PngWriter.h"
 #include "Projectile.h"
 #include "SaveGameManager.h"
 #include "SectorView.h"
@@ -64,6 +63,7 @@
 #include "core/PreviousLog.h" // FORK: cs21
 
 #include "lua/Lua.h"
+#include "Pictures.h" // FORK: cs81
 #include "aibridge/AiBridge.h" // FORK: cs03
 #include "aibridge/LuaAiBridge.h"
 #include "lua/LuaConsole.h"
@@ -450,6 +450,7 @@ void Pi::App::OnShutdown()
 	PROFILE_SCOPED()
 	Output("Pi shutting down.\n");
 	AiBridge::Stop(); // FORK: cs03
+	Pictures::Stop(); // FORK: cs81
 
 #ifdef REMOTE_LUA_REPL
 	Pi::luaConsole->CloseTCPDebugConnection();
@@ -776,6 +777,11 @@ void Pi::StartGame(Game *game)
 void Pi::HandleKeyDown(SDL_Keysym *key)
 {
 	const bool CTRL = input->KeyState(SDLK_LCTRL) || input->KeyState(SDLK_RCTRL);
+	// FORK: cs81 -- a picture with one key, which every keyboard has. The message is in data/pigui/modules/pictures.lua
+	if (key->sym == SDLK_F12 && !CTRL) {
+		Pictures::TakeForPlayer();
+		return;
+	}
 	if (!CTRL) {
 		return;
 	}
@@ -784,16 +790,8 @@ void Pi::HandleKeyDown(SDL_Keysym *key)
 	switch (key->sym) {
 	case SDLK_PRINTSCREEN: // print
 	case SDLK_KP_MULTIPLY: // screen
-	{
-		char buf[256];
-		const time_t t = time(0);
-		struct tm *_tm = localtime(&t);
-		strftime(buf, sizeof(buf), "screenshot-%Y%m%d-%H%M%S.png", _tm);
-		Graphics::ScreendumpState sd;
-		Pi::renderer->Screendump(sd);
-		write_screenshot(sd, buf);
+		Pictures::TakeForPlayer(); // FORK: cs81
 		break;
-	}
 
 #if 0 // FIXME: find a better home / interface for video recording
 	case SDLK_SCROLLLOCK: // toggle video recording
@@ -912,6 +910,8 @@ void Pi::App::PreUpdate()
 void Pi::App::PostUpdate()
 {
 	PROFILE_SCOPED()
+
+	Pictures::Frame(Pi::renderer); // FORK: cs81 -- everything is drawn, and nothing has gone to the window yet
 
 	HandleRequests();
 }
@@ -1382,3 +1382,6 @@ void printShipStats()
 	}
 }
 #endif
+
+// Change log (oldest first)
+// 2026-12-31 - cs81: F12 and Ctrl+Print Screen save a picture through src/Pictures.cpp, before the frame goes to the window.

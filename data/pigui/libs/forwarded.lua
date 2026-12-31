@@ -49,6 +49,8 @@ ui.listBox = pigui.ListBox
 ui.textWrapped = pigui.TextWrapped ---@type fun(text: string)
 ui.textEllipsis = pigui.TextEllipsis ---@type fun(text: string, clipWidth: number?)
 ui.textColored = pigui.TextColored ---@type fun(color: Color, text: string)
+ui.selectableText = pigui.SelectableText ---@type fun(id: string, texts: string[], colors: Color[]): boolean FORK: cs82
+ui.setClipboardText = pigui.SetClipboardText ---@type fun(text: string) FORK: cs82
 ---@type fun(label: string, text: string, flags: any?)
 ---@overload fun(label: string, text: string, hint: string, flags: any?)
 ui.inputText = pigui.InputText

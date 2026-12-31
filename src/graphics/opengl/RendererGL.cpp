@@ -1246,4 +1246,49 @@ namespace Graphics {
 		return true;
 	}
 
+	// FORK: cs81 -- CustomCodeDoc/change-sets/cs81-ai-pictures.md
+	bool RendererOGL::ReadFrame(ScreendumpState &sd)
+	{
+		if (!m_activeRenderTarget) return false;
+		FlushCommandBuffers();
+		m_renderStateCache->ApplyRenderState(RenderStateDesc{}); // a scissor would cut off a part
+
+		const int w = m_activeRenderTarget->GetDesc().width, h = m_activeRenderTarget->GetDesc().height;
+		sd.width = w;
+		sd.height = h;
+		sd.bpp = 3;
+		sd.stride = sd.bpp * sd.width;
+		sd.pixels.reset(new Uint8[size_t(sd.stride) * sd.height]);
+
+		// A buffer of our own in between, because the one of the game cannot be read directly when antialiasing is on
+		GLuint buffer = 0, colors = 0;
+		glGenFramebuffers(1, &buffer);
+		glGenRenderbuffers(1, &colors);
+		glBindRenderbuffer(GL_RENDERBUFFER, colors);
+		glRenderbufferStorage(GL_RENDERBUFFER, GL_RGBA8, w, h);
+		glBindRenderbuffer(GL_RENDERBUFFER, 0);
+		m_renderStateCache->SetRenderTarget(nullptr);
+		glBindFramebuffer(GL_DRAW_FRAMEBUFFER, buffer);
+		glFramebufferRenderbuffer(GL_DRAW_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_RENDERBUFFER, colors);
+		const bool complete = glCheckFramebufferStatus(GL_DRAW_FRAMEBUFFER) == GL_FRAMEBUFFER_COMPLETE;
+		if (complete) {
+			m_activeRenderTarget->Bind(OGL::RenderTarget::READ);
+			glBlitFramebuffer(0, 0, w, h, 0, 0, w, h, GL_COLOR_BUFFER_BIT, GL_NEAREST);
+			glBindFramebuffer(GL_READ_FRAMEBUFFER, buffer);
+			glPixelStorei(GL_PACK_ALIGNMENT, 1);
+			glReadPixels(0, 0, w, h, GL_RGB, GL_UNSIGNED_BYTE, sd.pixels.get());
+			glPixelStorei(GL_PACK_ALIGNMENT, 4);
+			m_activeRenderTarget->Unbind(OGL::RenderTarget::READ);
+		}
+		glBindFramebuffer(GL_FRAMEBUFFER, 0);
+		glDeleteFramebuffers(1, &buffer);
+		glDeleteRenderbuffers(1, &colors);
+		m_drawCommandList->AddRenderPassCmd(m_activeRenderTarget, m_viewport);
+		CheckRenderErrors(__FUNCTION__, __LINE__);
+		return complete;
+	}
+
 } // namespace Graphics
+
+// Change log (oldest first)
+// 2026-12-31 - cs81: ReadFrame, for pictures of the game.
