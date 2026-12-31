@@ -28,6 +28,10 @@ namespace AutopilotArrival {
 	// This near its goal, in metres, the direction does not matter: the ship may be flying around a moon to the far side
 	static constexpr double NEAR_GOAL = 10000e3;
 
+	// The direction the autopilot flies in trembles by some 0.0005 at 1x. When the ship follows that in every step, its turning thrusters burn
+	// ten times as much as its engines (B-251). So it comes on target in about this many seconds. At 100x and more a step is longer than this, and nothing changes
+	static constexpr double AIM_SECONDS = 0.5;
+
 	// How hard the ship brakes on its way to the target. Both fall: the ship by the gravity where it is, and a moon or an
 	// orbital station by the gravity where that is. Only the difference helps or hurts.
 	inline double BrakingAccel(double thrustAccel, const vector3d &dirToTarget, const vector3d &shipFall, const vector3d &targetFall)

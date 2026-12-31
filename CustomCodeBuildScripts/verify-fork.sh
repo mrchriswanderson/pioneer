@@ -229,7 +229,8 @@ check_guards() {
   g "cs53 the autopilot knows that a moon falls too" 1 'BrakingAccel(m_brakeShare \* maxdecel, reldir, shipfall, targfall)' src/ShipAICmd.cpp
   g "cs53 the autopilot brakes while it turns" 3 'EndAISequentialThrusters(); // FORK: cs53' src/ShipAICmd.cpp
   g "cs53 an orbit has a goal" 1 'return m_obstructor; } // FORK: cs53' src/ShipAICmd.h
-  g "cs53 markers in ShipAICmd.cpp" 11 'FORK: cs53' src/ShipAICmd.cpp
+  g "cs53 the autopilot aims gently" 2 'AIFaceDirection(.*, 0.0, aimTime);' src/ShipAICmd.cpp
+  g "cs53 markers in ShipAICmd.cpp" 13 'FORK: cs53' src/ShipAICmd.cpp
   g "cs53 the autopilot slows time down" 1 'SlowDownForAutopilot(newTimeAccel);' src/Game.cpp
   g "cs53 scripts can ask why, and overrule it" 2 '}, // FORK: cs53' src/lua/LuaGame.cpp
   g "cs47 the police forget a target that is gone" 2 "dropGoneTarget() -- FORK: cs47" data/modules/PolicePatrol/PolicePatrol.lua

@@ -1146,6 +1146,7 @@ bool AICmdFlyTo::TimeStepUpdate()
 
 	// generate base target pos (with vicinity adjustment) & vel
 	double timestep = Pi::game->GetTimeStep();
+	const double aimTime = m_waitForTurns ? 0.0 : AutopilotArrival::AIM_SECONDS; // FORK: cs53, fights and missiles aim at once
 	vector3d targpos, targvel;
 	if (m_target) {
 		targpos = m_target->GetPositionRelTo(m_dBody->GetFrame());
@@ -1279,7 +1280,7 @@ bool AICmdFlyTo::TimeStepUpdate()
 
 	double sidefactor = perpspeed / (tt * 0.5);
 	if (curspeed - m_endvel  > (tt + timestep) * maxdecel || maxdecel < sidefactor) {
-		m_prop->AIFaceDirection(relvel);
+		m_prop->AIFaceDirection(relvel, 0.0, aimTime);
 		m_prop->AIMatchVel(targvel + targfall * timestep); // FORK: cs53
 		m_state = -5;
 		return false;
@@ -1347,7 +1348,7 @@ bool AICmdFlyTo::TimeStepUpdate()
 		m_prop->AIMatchAngVelObjSpace(vector3d(0.0));
 		return true;
 	} else
-		m_prop->AIFaceDirection(head);
+		m_prop->AIFaceDirection(head, 0.0, aimTime);
 	if (body && body->IsType(ObjectType::PLANET) && m_dBody->GetPosition().LengthSqr() < 2 * erad * erad)
 		m_prop->AIFaceUpdir(m_dBody->GetPosition()); // turn bottom thruster towards planet
 
@@ -1784,7 +1785,7 @@ bool AICmdFlyAround::TimeStepUpdate()
 	double ivel = calc_ivel(alt - m_alt, 0.0, m_prop->GetAccelMin());
 
 	vector3d finalvel = tanvel + ivel * obsdir;
-	m_prop->AIFaceDirection(fwddir);
+	m_prop->AIFaceDirection(fwddir, 0.0, AutopilotArrival::AIM_SECONDS); // FORK: cs53
 	m_prop->AIFaceUpdir(-obsdir);
 	m_prop->AIMatchVel(finalvel);
 

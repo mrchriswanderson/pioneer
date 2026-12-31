@@ -45,6 +45,13 @@ when it had to brake: at 455 m/s past its station. **Now** the autopilot's fligh
 
 **The crash of 2026-12-30 beside the port of Thebe is not repeated.** A copilot switched from 10x to 1x on the way down, and the ship hit the ground. This coasting fits, but it is not proven to be the cause.
 
+### Turning fuel (B-251)
+
+At 1x the direction the autopilot flies in trembles by up to 0.0006 from one step to the next. The ship followed that 60 times a second, often with strong thrust, so its turning thrusters burned most of the fuel: about 0.3% of the tank
+in 5 seconds of even braking, against 0.003% for the engines. **Now** the autopilot's flights come on target in about half a second (`AIM_SECONDS` in `src/AutopilotArrival.h`). At 100x and more nothing changes. Fights and missiles aim as before.
+
+**Not corrected yet:** beside a turning orbital station the same happens around the ship's long axis (`AIFaceUpdir`). One docking there used about 2.5% of the tank of a Kanara.
+
 ## 3. Time slows down by itself (Chris, 2026-12-30)
 
 "We should have it slow down but it will restart the warp to the level it was."
@@ -123,6 +130,15 @@ The time left is counted in seconds of game time, for a ship that brakes evenly:
   | The same, held at 10x on the way down, then 1x | At 11, 7 and 4 km: docked each time | At 7 km: docked |
   | Hover over Amalthea, then dock at Thebe, 81 t | Docked | Docked |
   | High orbit, Thebe to Amalthea, 1,000x asked | Not flown | In orbit, 199 km up. Time stayed at 100x and 10x |
+
+- **Turning fuel** (2026-12-30), at 1x, hull at 100% in all:
+
+  | Flight | Before | With the slower aim |
+  | --- | --- | --- |
+  | Fly to Thebe, 67 t, two minutes of flying and braking: fuel at the end | 80.9% | 84.8%, at the same place within 0.3 km |
+  | Amalthea to the port of Thebe, 67 t: fuel after docking | 73.1% | 76.7% |
+  | Mars to Torvalds Platform near Earth, 11 t (B-300) | Twice stuck beside Earth until the tank was empty | Docked, 20.5% left. One flight |
+  | High orbit of Thebe, and of Jupiter, ordered while flying away from Thebe | Not flown to the end | Both end in a round orbit |
 
   10,000x past a planet near the path has not been flown. The second and third flight and those to Amalthea and from Mercury were flown before a ship that hardly moves counted, and before the faster docking.
 
