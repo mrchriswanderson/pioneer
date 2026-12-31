@@ -210,6 +210,40 @@ Three police ships were not measured then, and the `heterodon` is new.
 | `varada` | 2.1 | 5.4 | 5.4 | 5.4 | 5.4 | 2.8 |
 | `xylophis` | 1.7 | 5.4 | 5.4 | 5.4 | 5.4 | 2.7 |
 
+### 5.3 The ships as they are today
+
+The same without the larger side nozzles of cs78, so with the ships of r3. Seconds for a half turn, fully loaded.
+
+| Ship | Before r3 | 100% (r3 today) | 75% | 50% | 25% | 5% |
+| --- | --- | --- | --- | --- | --- | --- |
+| `ac33` | 3.7 | 52.3 | 45.3 | 37.0 | 26.1 | 11.7 |
+| `dsminer` | 12.7 | 51.7 | 44.8 | 36.6 | 25.9 | 11.6 |
+| `bluenose` | 3.2 | 30.6 | 26.5 | 21.6 | 15.3 | 7.3 |
+| `venturestar` | 4.3 | 30.2 | 26.1 | 21.3 | 15.1 | 7.3 |
+| `lodos` | 8.3 | 19.2 | 16.6 | 13.5 | 10.0 | 8.6 |
+| `vatakara` | 5.0 | 18.1 | 15.7 | 12.8 | 9.5 | 8.1 |
+| `malabar` | 4.0 | 14.7 | 12.7 | 10.5 | 8.4 | 8.1 |
+| `molamola` | 3.2 | 12.8 | 11.1 | 9.1 | 7.1 | 5.4 |
+| `pumpkinseed_police` | -- | 12.7 | 11.0 | 9.1 | 7.0 | 5.5 |
+| `pumpkinseed` | 2.6 | 12.1 | 10.5 | 8.6 | 6.8 | 5.5 |
+| `storeria` | 4.8 | 12.1 | 10.5 | 9.0 | 7.9 | 7.9 |
+| `bowfin` | 1.4 | 10.9 | 9.5 | 8.0 | 6.5 | 5.6 |
+| `nerodia` | 5.9 | 9.9 | 8.8 | 7.7 | 7.3 | 7.3 |
+| `deneb` | 3.2 | 9.6 | 8.5 | 7.4 | 6.8 | 6.8 |
+| `natrix` | 4.6 | 8.6 | 7.7 | 6.8 | 6.5 | 6.5 |
+| `wave` | 2.8 | 8.3 | 7.5 | 6.6 | 5.8 | 5.8 |
+| `lunarshuttle` | 2.2 | 7.8 | 7.1 | 6.4 | 5.7 | 5.7 |
+| `skipjack` | 2.2 | 6.5 | 6.4 | 6.4 | 6.4 | 6.4 |
+| `sinonatrix` | 3.0 | 6.3 | 6.0 | 5.9 | 5.9 | 5.9 |
+| `molaramsayi` | 4.1 | 6.0 | 6.0 | 6.0 | 6.0 | 6.0 |
+| `coronatrix` | 1.9 | 5.9 | 5.8 | 5.8 | 5.8 | 5.8 |
+| `coronatrix_police` | -- | 5.9 | 5.8 | 5.8 | 5.8 | 5.8 |
+| `sinonatrix_police` | -- | 5.9 | 5.9 | 5.9 | 5.9 | 5.9 |
+| `kanara_civ` | 1.8 | 5.9 | 5.7 | 5.4 | 5.4 | 5.4 |
+| `kanara` | 1.8 | 5.8 | 5.6 | 5.4 | 5.4 | 5.4 |
+| `varada` | 2.1 | 5.4 | 5.4 | 5.4 | 5.4 | 5.4 |
+| `xylophis` | 1.7 | 5.4 | 5.4 | 5.4 | 5.4 | 5.4 |
+
 - **It is strong, not magic.** Before r3 most heavy ships turned in 3 to 6 seconds, and the field alone brings none of them back there (sec. 5.2).
 - **It saves fuel too.** To turn half the weight as fast takes half the push.
 - **Small ships gain little,** because their crew is the limit. That is what the couch is for.
