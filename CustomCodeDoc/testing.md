@@ -53,6 +53,7 @@ name it: `CustomCodeBuildScripts/test-mac.sh --no-build renderer`.
 | `beam-saves` | A game that is saved while a beam laser fires, with a shot, a missile, an explosion, a loose piece and hyperspace clouds, loads with all of them. One without the values that cs58 added loads too | 180 s |
 | `show-in-system-map` | The menu of the system overview shows a planet, a moon, a station and the star in the system map, each with its own icon in the middle, and leaves the target alone | 90 s |
 | `arrow-keys` | The arrow keys turn the outside view and both maps and move the flat overview, as the mouse does. With Shift or Ctrl they zoom. Nothing happens in the cockpit or while the player types | 300 s |
+| `start-options` | The game starts with a saved game by name, or with the newest one, and only once. With a wrong name, a broken or empty file, or no saved game, the main menu stays and says why | 180 s |
 | `lua-names` | Our game scripts use no name that nothing defines. The game would close at that line | 60 s |
 
 - **A test that hangs is stopped at its limit and fails.** So is everything it started.
@@ -87,6 +88,7 @@ Tried on 2026-12-25 with stand-ins:
 
 | When | What |
 | --- | --- |
+| 2026-12-31 | `start-options`. |
 | 2026-12-31 | `ai-pictures`. |
 | 2026-12-31 | `arrow-keys`. |
 | 2026-12-31 | `leave-station`. |

@@ -20,6 +20,15 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-31 -- Start the game with a saved game
+
+**Work item:** B-372, [issue 375](https://github.com/mrchriswanderson/pioneer/issues/375)
+**Status:** `IN PROGRESS`, the test in a hidden game has not run yet
+
+- [cs84](change-sets/cs84-start-options.md): `-g "LoadSave=<name>"` loads a saved game at the start, and `-g ContinueGame=1` does what the button "Continue" does.
+- When there is nothing to load, the main menu stays and says why.
+- For the backlog: B-373, any size for the game window, for r4.
+
 ## 2026-12-31 -- The AI takes pictures of the game, and F12 for you
 
 **Work item:** B-246, [issue 162](https://github.com/mrchriswanderson/pioneer/issues/162)

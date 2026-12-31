@@ -3,8 +3,8 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/verify-fork.sh
-# Version: 1.42.0
-# Changed: 2026-12-31 09:45:00 AM PST
+# Version: 1.44.0
+# Changed: 2026-12-31 10:15:00 AM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   Is this fork still in order? Run it before every hand-off and during every upstream merge.
@@ -261,6 +261,8 @@ check_guards() {
   g "cs81 scripts can ask if the map shows ships" 1 '"ShowsShips"' src/lua/LuaSystemView.cpp
   g "cs81 the check boxes for the AI are in the settings" 1 'ipairs(AiLimits.boxes)' data/pigui/modules/settings-window.lua
   g "cs81 the game itself refuses a picture" 1 "AiLimits.check('pictures')" data/modules/AIBridge/Pictures.lua
+  g "cs84 an option of the start is not kept in the settings" 1 "Engine.SettingsSetString('LoadSave', '')" data/pigui/modules/start-options.lua
+  g "cs84 the main menu still calls the modules" 1 "callModules('mainMenu')" data/pigui/views/mainmenu.lua
   g "cs80 the arrow keys turn the outside view" 2 'Axis({}, { SDLK_\(DOWN\|LEFT\) }' src/ship/ShipViewController.cpp
   g "cs80 the arrow keys turn both maps" 2 'AXIS_BINDING("BindMapView.*Second"' src/SectorMap.cpp
   g "cs80 the system map signs up for its keys" 2 'm_map->SetKeysActive(' src/SystemView.cpp
@@ -369,4 +371,5 @@ echo "Total: $FAILS FAIL, $WARNS WARN"
 # 2026-12-30 - 1.37.0: Guards for cs53.
 # 2026-12-31 - 1.41.0: Guards for cs80.
 # 2026-12-31 - 1.42.0: Guards for cs81.
+# 2026-12-31 - 1.44.0: Guards for cs84.
 #-------------------------------------------------------------------------------------/
