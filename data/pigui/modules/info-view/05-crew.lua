@@ -8,6 +8,8 @@ local PiGuiFace = require 'pigui.libs.face'
 local Hiring = require 'modules.CrewContracts.CrewContracts' -- FORK: cs70
 local CrewWork = require 'modules.CrewWork.CrewWork' -- FORK: cs73 -- CustomCodeDoc/change-sets/cs73-hull-repair-takes-time.md
 local HullRepair = require 'modules.CrewWork.HullRepair' -- FORK: cs73
+local PartHealth = require 'PartHealth' -- FORK: cs75 -- CustomCodeDoc/change-sets/cs75-repair-parts.md
+local PartMend = require 'modules.CrewWork.PartMend' -- FORK: cs75
 local PartFit = require 'modules.CrewWork.PartFit' -- FORK: cs67 -- CustomCodeDoc/change-sets/cs67-fit-in-flight.md
 
 local ui = require 'pigui'
@@ -190,6 +192,13 @@ local function drawWork()
 			if ui.button(text:interp({ name = name, old = fit.old and fit.old:GetName(), hours = string.format("%.1f", fit.hours), names = CrewWork.names(fit.people) }) .. "##fit" .. i, Vector2(0, 0)) then chosen = fit end
 			if fit.may_fail then ui.sameLine(); ui.text(lparts.CREW_MAY_FAIL) end
 		else ui.text(lparts.CREW_CANNOT:interp({ name = name, why = offer.why })) end
+	end
+	-- FORK: cs75 -- the damaged parts
+	for i, offer in ipairs(PartMend.offers()) do
+		local name, percent, mend = offer.part:GetName(), string.format("%d", PartHealth.of(offer.part) * 100), offer.plan
+		if mend then
+			if ui.button(lparts.CREW_MEND:interp({ name = name, percent = percent, tons = mend.data.alloys, hours = string.format("%.1f", mend.hours), names = CrewWork.names(mend.people) }) .. "##mend" .. i, Vector2(0, 0)) then chosen = mend end
+		else ui.text(lparts.CREW_MEND_CANNOT:interp({ name = name, percent = percent, why = offer.why })) end
 	end
 	if chosen then CrewWork.start(chosen) end
 end

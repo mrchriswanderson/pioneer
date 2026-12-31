@@ -15,7 +15,9 @@ local ModelSpinner = require 'PiGui.Modules.ModelSpinner'
 local ModelSkin = require 'SceneGraph.ModelSkin'
 local Lang = require 'Lang'
 local PlayerState = require 'PlayerState'
+local PartHealth = require 'PartHealth' -- FORK: cs75 -- CustomCodeDoc/change-sets/cs75-repair-parts.md
 local l = Lang.GetResource("ui-core")
+local lparts = Lang.GetResource("module-spareparts") -- FORK: cs75
 
 local rescaleVector = ui.rescaleUI(Vector2(1, 1), Vector2(1600, 900), true)
 
@@ -189,6 +191,26 @@ local function resetPreview()
 	changesMade = false
 end
 
+-- FORK: cs75 -- the damaged parts, in the ship and in the hold
+local function drawPartRepair()
+	local list, station = PartHealth.damaged(Game.player), Game.player:GetDockedWith()
+	if #list == 0 or not station then return end
+	ui.withFont(pionillium.heading, function() ui.text(lparts.YARD_MEND_HEADING) end)
+	ui.withFont(pionillium.body, function()
+		for i, d in ipairs(list) do
+			local about, cost = { name = d.part:GetName(), percent = string.format("%d", PartHealth.of(d.part) * 100), level = PartHealth.level(d.part) }, PartHealth.yardCost(station, d.part)
+			if not cost then ui.text(lparts.YARD_MEND_LEVEL:interp(about))
+			else
+				about.price = Format.Money(cost)
+				if ui.button(lparts.YARD_MEND:interp(about) .. "##part" .. i, Vector2(0, 0)) then
+					if PartHealth.yardRepair(station, d.part) then ui.playSfx("Repairing_Ship") else popup:open() end
+				end
+			end
+		end
+	end)
+	ui.newLine()
+end
+
 local function drawShipRepair()
 
 	local hullPercent = round(Game.player:GetHullPercent())
@@ -204,7 +226,7 @@ local function drawShipRepair()
 
 			ui.withFont(pionillium.body, function ()
 				if hullPercent > 99.9 then
-					ui.text(l.SHIP_IS_ALREADY_FULLY_REPAIRED)
+					ui.text(#PartHealth.damaged(Game.player) > 0 and lparts.YARD_HULL_FINE or l.SHIP_IS_ALREADY_FULLY_REPAIRED) -- FORK: cs75
 				else
 					ui.text(getRepairMessage(damageToRepair, repair_cost))
 					ui.pushItemWidth(widgetSizes.gaugeWidth)
@@ -230,6 +252,7 @@ local function drawShipRepair()
 			ui.gauge(gaugePos, hullPercent, '', l.HULL_INTEGRITY, 0, 100, icons.hull, true, colors.gaugeEquipmentMarket, l.HUD_HULL_STRENGTH, widgetSizes.gaugeWidth, ui.getTextLineHeightWithSpacing())
 
 			ui.newLine()
+			drawPartRepair() -- FORK: cs75
 
 			ui.withFont(pionillium.heading, function()
 				local paintshopAvailable = determinePaintshopAvailability()

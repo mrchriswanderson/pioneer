@@ -12,6 +12,7 @@ local CrewWork = require 'modules.CrewWork.CrewWork'
 local EquipSet = require 'EquipSet'
 local Game = require 'Game'
 local Lang = require 'Lang'
+local PartHealth = require 'PartHealth' -- cs75
 local Rules = require 'modules.CrewWork.Rules'
 local SpareParts = require 'SpareParts'
 
@@ -37,7 +38,7 @@ local function whyNot(part, slot, old, best)
 	if slot and (slot.count or 1) ~= (part.count or 1) then return l.OTHER_COUNT end
 	if part.SpecializeForShip then
 		local new = SpareParts.made(set().config, part, function(p) return p.price end)
-		if new.price ~= part.price or new.mass ~= part.mass then return l.YARD_MAKES_IT end
+		if new.price ~= (part.full_price or part.price) or new.mass ~= part.mass then return l.YARD_MAKES_IT end
 	end
 	local state = Game.player:GetFlightState()
 	local here = (state == 'LANDED' or state == 'DOCKED') and Rules.GROUND or Rules.FLIGHT
@@ -61,6 +62,8 @@ local function labelOf(part)
 	if not part.work_label then count = count + 1; part.work_label = string.format('%.0f-%d', Game.time, count) end
 	return part.work_label
 end
+
+PartFit.labelOf, PartFit.onHull = labelOf, onHull -- cs75
 
 -- The part in the hold, its place, and what is in that place now. Or nil and the reason
 local function find(data)
@@ -93,8 +96,7 @@ CrewWork.register('part', {
 			return l.FIT_NOT_DONE:interp({ name = data.name, why = why or l.NO_PLACE })
 		end
 		if ok then return l.FIT_DONE:interp({ name = data.name }) end
-		-- It works. Until parts can have damage (r7), it is only worth half
-		part.price = part.price / 2
+		PartHealth.set(part, PartHealth.of(part) / 2) -- it works, and is worth half
 		return l.FIT_SPOILED:interp({ name = data.name })
 	end,
 })
