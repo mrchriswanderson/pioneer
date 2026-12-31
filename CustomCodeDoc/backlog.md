@@ -400,6 +400,8 @@ can think and react in real time, and can take the controls at any moment. What 
   ([draft](../wiki/spheres-and-distances.md), published with r4). (Proposed) A thin circle in the station's true size, and a button, off at first, for the spheres of stations, planets and moons: [issue 346](https://github.com/mrchriswanderson/pioneer/issues/346), [design](2026-12-29-sensor-parts.md) sec. 5.10
 - [ ] **B-357** **Red and green lights on in flight, with a switch** (Chris, 2026-12-31: "How do we document the design to have lights, and we need to test also"). Today a ship shows them only while its landing gear is out.
   (Proposed) Always on and steady, a switch for the player, the AI and programs, pirates fly dark, red on the left and green on the right in every model, and three tests. r4 is a proposal: [issue 350](https://github.com/mrchriswanderson/pioneer/issues/350), [design](2026-12-31-navigation-lights.md)
+- [ ] **B-367** **Landing feet with clamps instead of wheels, for the Coronatrix** (Chris, 2026-12-31: "we dock and do not move or fly", "any reason we have wheels?"; for r4: "Yes"). Height, collision shape and gear time stay, so landing and docking do not change. It is built on
+  `cs/83-coronatrix-feet` and is merged after r3.2 is published. The other 13 ship models with wheels have no release yet. The list and the work for each: [issue 364](https://github.com/mrchriswanderson/pioneer/issues/364). The Heterodon (B-336) has feet from the start
 - [ ] **B-241** **Your own ship on the system overview,** the view that lines up the planets (Chris, 2026-12-30: "it would be nice to see your ship"). (Proposed) A small icon beside the body where the ship is, and on a line to the target while it
   travels. r4 is a proposal: [issue 150](https://github.com/mrchriswanderson/pioneer/issues/150), [design](2026-12-29-sensor-parts.md) sec. 5.8
 - [ ] **B-256** **Show where the autopilot or the AI copilot is heading** (Chris, 2026-12-30: "I'm not sure where the Copilot or Autopilot is heading"): an icon at the destination, the time until arrival, and possibly a marker that the AI places itself (Chris).
@@ -692,8 +694,6 @@ If we do it (Chris, 2026-12-26). Pioneer is a game for one player. Its wiki says
 
 Wanted, or only an idea. The label at the end says whose.
 
-- [ ] **B-367** **Landing feet with clamps instead of wheels** (Chris, 2026-12-31: "we dock and do not move or fly", "any reason we have wheels?"). 14 of the 22 ship models stand on wheels, but no ship ever rolls. (Proposed) Height, collision shape and gear time stay, so landing and
-  docking do not change. The Coronatrix comes first. The list of ships and the work for each: [issue 364](https://github.com/mrchriswanderson/pioneer/issues/364). The Heterodon (B-336) has feet from the start
 - [ ] **B-095** **Head tracking:** a switch on the settings screen, leaning, and a test with a real device (Chris, 2026-12-28). What works today, and the devices:
   [head-tracking.md](head-tracking.md)
 - [ ] **B-032** More about the ship: shields, cargo, equipment, jump range
@@ -919,6 +919,7 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 
 | When | What |
 | --- | --- |
+| 2026-12-31 | B-367: landing feet for the Coronatrix move to r4 (Chris). The other 13 ships stay without a release. |
 | 2026-12-31 | New: B-367, landing feet with clamps instead of wheels, without a release (Chris). |
 | 2026-12-31 | New: B-357, red and green lights on in flight, with a switch and tests (Chris). r4 is a proposal. |
 | 2026-12-31 | New: B-355, how large a station is on the system map, the distance under the ship, and the spheres, for r4 (Chris). |
