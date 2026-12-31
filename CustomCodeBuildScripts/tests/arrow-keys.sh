@@ -8,13 +8,15 @@
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   FORK: cs80 -- CustomCodeDoc/change-sets/cs80-arrow-keys.md
-#   Presses the arrow keys and the number pad in a hidden window: in the outside view, on the system map and on the
-#   sector map. Each arrow key must turn the picture as its key of the number pad does. In the cockpit view, and while
-#   the player types in a text field, the arrow keys must not turn it. + and - of the number pad must zoom the system map. Before "up", the view goes down a little.
+#   Presses the arrow keys and the number pad in a hidden window: in the outside view, on the system map, on the flat system
+#   overview and on the sector map. The arrow keys must turn or move the picture the way the held middle mouse button does.
+#   On both maps, that is the opposite of the number pad. With Shift or Ctrl, up and down must zoom and not turn.
+#   + and - of the number pad must zoom the system map. In the cockpit view, and while the player types in a text field,
+#   the arrow keys must do nothing.
 #   A small library in the game presses the keys, through SDL, because a hidden window gets none from the keyboard.
 #   Started by CustomCodeBuildScripts/test-mac.sh.
 #
-#   Limit: 180 seconds
+#   Limit: 300 seconds
 #-------------------------------------------------------------------------------------/
 
 set -euo pipefail
@@ -76,10 +78,14 @@ local THING = Engine.GetEnumValue('ProjectableTypes', 'OBJECT')
 
 local function say(...) print('ARROWTEST ' .. string.format(...)) end
 
-local KEYS = {
-	{ 'left', 1073741904, 1073741916 }, { 'right', 1073741903, 1073741918 }, -- the arrow key and its key of the number pad
-	{ 'up', 1073741906, 1073741920 }, { 'down', 1073741905, 1073741914 },
-}
+local LEFT, RIGHT, UP, DOWN = 1073741904, 1073741903, 1073741906, 1073741905
+local PAD_DOWN, PAD_PLUS, PAD_MINUS = 1073741914, 1073741911, 1073741910
+-- a key, and its key of the number pad when that is pressed too
+local KEYS = { { 'left', LEFT, 1073741916 }, { 'right', RIGHT, 1073741918 }, { 'up', UP, 1073741920 }, { 'down', DOWN, PAD_DOWN } }
+local ALONE = { { 'left', LEFT }, { 'right', RIGHT }, { 'up', UP }, { 'down', DOWN } }
+local LSHIFT, RSHIFT, LCTRL = 1073742049, 1073742053, 1073742048
+local ZOOM = { { 'in-shift', UP, hold = LSHIFT }, { 'out-shift', DOWN, hold = LSHIFT }, { 'in-ctrl', UP, hold = LCTRL }, { 'out-ctrl', DOWN, hold = LCTRL },
+	{ 'in-right-shift', UP, hold = RSHIFT } }
 
 local function shipForward()
 	local p = Engine.ShipSpaceToScreenSpace(Vector3(0, 0, -1))
@@ -96,28 +102,39 @@ local function planet()
 	return 0, 0
 end
 
+local function inMap(mode)
+	return function()
+		Game.SetView('SystemView')
+		Game.systemView:SetDisplayMode(mode)
+		Game.systemView:ResetViewpoint()
+	end
+end
+local function howFar() return math.log(Game.systemView:GetZoom()) * 100, 0 end
+-- where the planet is from the middle: the direction in degrees stays when the map only zooms
+local function howFarAndWhere()
+	local px, py = planet()
+	return howFar(), math.deg(math.atan2(py - ui.screenHeight / 2, px - ui.screenWidth / 2))
+end
+
 local typing = false
 local function outside() Game.SetView('WorldView') Game.SetWorldCamType('external') end
+local function sector() Game.SetView('SectorView') Game.sectorView:GetMap():ResetView() end
+-- Scripts cannot read how the sector map is turned, nor how far away the outside camera is: 'saves' reads it in saved games
 local views = {
-	{ name = 'outside', open = outside, look = shipForward },
-	{ name = 'cockpit', still = true, open = function() Game.SetView('WorldView') Game.SetWorldCamType('internal') end, look = shipForward },
-	{ name = 'typing', still = true, open = function() outside() typing = true end, look = shipForward },
-	{ name = 'system-map', open = function()
-		typing = false
-		Game.SetView('SystemView')
-		Game.systemView:SetDisplayMode('Orrery')
-		Game.systemView:ResetViewpoint()
-	end, look = planet },
-	-- only + and - of the number pad. A smaller number is nearer
-	{ name = 'map-zoom', still = true, keys = { { 'plus', 1073741911 }, { 'minus', 1073741910 } }, open = function()
-		Game.SetView('SystemView')
-		Game.systemView:ResetViewpoint()
-	end, look = function() return math.log(Game.systemView:GetZoom()) * 100, 0 end },
-	-- scripts cannot read how this map is turned, so the shell reads it in a saved game
-	{ name = 'sector-map', saves = true, open = function() Game.SetView('SectorView') Game.sectorView:GetMap():ResetView() end },
+	{ name = 'outside', keys = KEYS, open = outside, look = shipForward },
+	{ name = 'outside-zoom', keys = ZOOM, saves = true, open = outside },
+	{ name = 'cockpit', keys = ALONE, open = function() Game.SetView('WorldView') Game.SetWorldCamType('internal') end, look = shipForward },
+	{ name = 'typing', keys = ALONE, open = function() outside() typing = true end, look = shipForward },
+	{ name = 'system-map', keys = KEYS, open = function() typing = false inMap('Orrery')() end, look = planet },
+	{ name = 'system-zoom', keys = ZOOM, open = inMap('Orrery'), look = howFarAndWhere },
+	{ name = 'pad-zoom', keys = { { 'in', PAD_PLUS }, { 'out', PAD_MINUS } }, open = inMap('Orrery'), look = howFar },
+	{ name = 'overview', keys = ALONE, open = inMap('Atlas'), look = planet },
+	{ name = 'overview-zoom', keys = ZOOM, open = inMap('Atlas'), look = howFar },
+	{ name = 'sector-map', keys = KEYS, saves = true, open = sector },
+	{ name = 'sector-zoom', keys = ZOOM, saves = true, open = sector },
 }
 
-local DOWN = KEYS[4][3]
+local tilt
 local v, k, pad, step, since, x, y = 1, 1, 1, 'open', nil, 0, 0
 local text, started = '', false
 Event.Register('onGameStart', function() started = true end)
@@ -132,36 +149,41 @@ ui.registerModule('game', { id = 'arrow-keys-test', draw = function()
 	if not started or not view then return end
 	since = since or ui.getTime()
 	local waited = ui.getTime() - since
-	local keys = view.keys or KEYS
-	local code = keys[k][pad + 1]
+	local keys = view.keys
+	local key = keys[k]
+	local code = key[pad + 1]
+	local which = view.name .. '=' .. key[1] .. '=' .. (pad == 1 and 'arrow' or 'pad')
 	if step == 'open' then
 		view.open()
-		-- some views start at their upper limit, so they go down a little before they can go up
-		step = keys[k][1] == 'up' and 'tilt' or 'press'
-	elseif step == 'tilt' and waited > 1 then
-		say('key 1 %d', DOWN)
+		-- some views start at a limit, so they first go a little away from it
+		tilt = nil
+		if view.keys == KEYS and (key[1] == 'up' or key[1] == 'down') then tilt = PAD_DOWN end
+		if view.name == 'overview-zoom' and key[2] == DOWN then tilt = PAD_PLUS end
+		step = tilt and 'tilt' or 'press'
+	elseif step == 'tilt' and waited > 0.8 then
+		say('key 1 %d', tilt)
 		step = 'tilted'
 	elseif step == 'tilted' and waited > 0.5 then
-		say('key 0 %d', DOWN)
+		say('key 0 %d', tilt)
 		step = 'press'
-	elseif step == 'press' and waited > 1 then
-		if view.saves then Game.SaveGame(('before-%s-%s'):format(KEYS[k][1], pad == 1 and 'arrow' or 'pad')) else x, y = view.look() end
+	elseif step == 'press' and waited > 0.8 then
+		if view.saves then Game.SaveGame('before=' .. which) else x, y = view.look() end
+		if key.hold then say('key 1 %d', key.hold) end
 		say('key 1 %d', code)
 		step = 'release'
 	elseif step == 'release' and waited > 0.3 then
 		say('key 0 %d', code)
+		if key.hold then say('key 0 %d', key.hold) end
 		step = 'look'
-	elseif step == 'look' and waited > 1 then
-		local which = view.name .. ' ' .. keys[k][1] .. ' ' .. (pad == 1 and 'arrow' or 'pad')
+	elseif step == 'look' and waited > 0.8 then
 		if view.saves then
-			Game.SaveGame((which:gsub(' ', '-')))
-			say('saved %s', which)
+			Game.SaveGame('after=' .. which)
 		else
 			local x2, y2 = view.look()
-			say('moved %s %.1f %.1f', which, x2 - x, y2 - y)
+			say('moved %s=%.1f=%.1f', which, x2 - x, y2 - y)
 		end
 		step, pad = 'open', pad + 1
-		if pad > 2 or view.still then pad, k = 1, k + 1 end
+		if not key[pad + 1] then pad, k = 1, k + 1 end
 		if k > #keys then k, v = 1, v + 1 end
 		if not views[v] then say('ready') end
 	else
@@ -192,12 +214,9 @@ wait "$game" || status=$?
 [ "$status" -eq 0 ] || { echo "[arrow-keys] Error: the game ended with exit status $status" >&2; exit 1; }
 
 grep -o 'ARROWTEST moved .*' "$LOG" > "$HOME/moved.txt"
-for key in left right up down; do
-  for pair in arrow pad; do
-    for when in before sector-map; do
-      "$ROOT/build/savegamedump" "$when-$key-$pair" "$when-$key-$pair.json" > "$HOME/dump.txt" 2>&1 || { cat "$HOME/dump.txt"; exit 1; }
-    done
-  done
+for save in "$USER_DIR/savefiles/"before=* "$USER_DIR/savefiles/"after=*; do
+  name=$(basename "$save")
+  "$ROOT/build/savegamedump" "$name" "$name.json" > "$HOME/dump.txt" 2>&1 || { cat "$HOME/dump.txt"; exit 1; }
 done
 cat > "$HOME/compare.py" <<'PY'
 import json, math, sys
@@ -212,42 +231,53 @@ def find(node, key):
             found = find(child, key)
             if found is not None: return found
 
-moved = {}
-for line in open(sys.argv[1]):
-    _, _, view, key, pair, x, y = line.split()
-    moved[view, key, pair] = float(x), float(y)
-for key in 'left', 'right', 'up', 'down':
-    for pair in 'arrow', 'pad':
-        old, new = (find(json.loads((Path(sys.argv[2]) / f'{when}-{key}-{pair}.json').read_text()), 'sector_map') for when in ('before', 'sector-map'))
-        moved['sector-map', key, pair] = new['rot_z'] - old['rot_z'], new['rot_x'] - old['rot_x']
-
 bad = 0
-for key, way in ('plus', -1), ('minus', 1):
-    zoom = moved.pop(('map-zoom', key, 'arrow'))[0]
-    bad += zoom * way < 1
-    print('PASS' if zoom * way >= 1 else 'FAIL', 'system-map number pad', key, 'changes the distance by', zoom, '% (log)')
+def check(good, *text):
+    global bad
+    bad += not good
+    print('PASS' if good else 'FAIL', *text)
+
+moved, zoomed = {}, {}
+for line in open(sys.argv[1]):
+    view, key, pair, x, y = line.split(' ', 2)[2].strip().split('=')
+    (zoomed if view.endswith('-zoom') else moved)[view, key, pair] = float(x), float(y)
+for file in Path(sys.argv[2]).glob('before=*.json'):
+    _, view, key, pair = file.stem.split('=')
+    part = 'external' if view.startswith('outside') else 'sector_map'
+    old, new = (find(json.loads(f.read_text()), part) for f in (file, file.with_name(file.name.replace('before', 'after', 1))))
+    if view == 'sector-map': moved[view, key, pair] = new['rot_z'] - old['rot_z'], new['rot_x'] - old['rot_x']
+    elif view == 'sector-zoom': zoomed[view, key, pair] = math.log(new['zoom'] / old['zoom']) * 100, abs(new['rot_z'] - old['rot_z']) + abs(new['rot_x'] - old['rot_x'])
+    else: zoomed[view, key, pair] = math.log(new['dist'] / old['dist']) * 100, math.degrees(abs(new['rot_y'] - old['rot_y']) + abs(new['rot_x'] - old['rot_x']))
+
 for (view, key, pair), arrow in moved.items():
     if pair != 'arrow': continue
     size = math.hypot(*arrow)
     if view in ('cockpit', 'typing'):
-        good, pad = size < 0.5, 'nothing'
+        check(size < 0.5, view, key, arrow, 'should stay')
+    elif view == 'overview':
+        way = {'left': (-1, 0), 'right': (1, 0), 'up': (0, -1), 'down': (0, 1)}[key]
+        check(size > 1 and arrow[0] * way[0] + arrow[1] * way[1] > 0.9 * size, view, key, arrow, 'should go the way of the arrow')
     else:
         pad = moved[view, key, 'pad']
         other = math.hypot(*pad)
         same = (arrow[0] * pad[0] + arrow[1] * pad[1]) / (size * other or 1)
+        if view != 'outside': same = -same # the arrow keys go with the mouse, and the number pad of the original does not
         # The sector map turns by a step per picture, not per second, so there only the direction counts
-        good = min(size, other) > 1 and same > 0.9 and (view == 'sector-map' or 0.5 < size / other < 2)
-    bad += not good
-    print('PASS' if good else 'FAIL', view, key, 'arrow', arrow, 'should be like', pad)
+        check(min(size, other) > 1 and same > 0.9 and (view == 'sector-map' or 0.5 < size / other < 2),
+              view, key, arrow, 'should be like' if view == 'outside' else 'should be the opposite of', pad)
 for view in 'outside', 'system-map', 'sector-map':
     for a, b in ('left', 'right'), ('up', 'down'):
         p, q = moved[view, a, 'arrow'], moved[view, b, 'arrow']
-        if p[0] * q[0] + p[1] * q[1] >= 0: bad += 1; print('FAIL', view, a, 'and', b, 'turn the same way')
-sys.exit(len(moved) != 32 or bad > 0)
+        check(p[0] * q[0] + p[1] * q[1] < 0, view, a, 'and', b, 'go opposite ways')
+for (view, key, pair), (far, turn) in zoomed.items():
+    turn = abs((turn + 180) % 360 - 180)
+    check((far < -1 if key.startswith('in') else far > 1) and turn < 1, view, key, f'changes the distance by {far:.0f} % (log) and turns by {turn:.2f} degrees')
+check(len(moved) == 36 and len(zoomed) == 22, len(moved), 'turns and', len(zoomed), 'zooms were measured')
+sys.exit(bad > 0)
 PY
 python3 -I "$HOME/compare.py" "$HOME/moved.txt" "$USER_DIR/savefiles" || { echo "[arrow-keys] Error: see the FAIL lines" >&2; exit 1; }
 if grep -E "$ERRORS|ARROWTEST FAIL" "$LOG"; then exit 1; fi
-echo "The arrow keys turn the outside view, the system map and the sector map as the number pad does, and nothing in the cockpit or while typing."
+echo "The arrow keys turn and move the views as the mouse does, zoom with Shift or Ctrl, and do nothing in the cockpit or while typing."
 
 #=====================================================================================\
 # Change Log (oldest first; add new entries at the end)

@@ -256,7 +256,8 @@ check_guards() {
   g "cs80 the arrow keys turn the outside view" 2 'Axis({}, { SDLK_\(DOWN\|LEFT\) }' src/ship/ShipViewController.cpp
   g "cs80 the arrow keys turn both maps" 2 'AXIS_BINDING("BindMapView.*Second"' src/SectorMap.cpp
   g "cs80 the system map signs up for its keys" 2 'm_map->SetKeysActive(' src/SystemView.cpp
-  g "cs80 the system map listens to them" 2 'Second->GetValue(), -1.f, 1.f)' src/SystemView.cpp
+  g "cs80 the system map listens to them" 2 'yawSecond, -1.f, 1.f)\|pitchSecond, -1.f, 1.f)' src/SystemView.cpp
+  g "cs80 Shift or Ctrl zooms" 3 'IsZoomModifierHeld()' src/ship/ShipViewController.cpp src/SectorMap.cpp src/SystemView.cpp
   g "cs74 scripts can read how the ship turns and pushes" 1 '"GetMotion", l_ship_get_motion' src/lua/LuaShip.cpp
   g "cs74 the autopilot still flies to 15 km first, as ShipData.lua says" 1 'VICINITY_MIN = 15000.0;' src/ShipAICmd.cpp
   g "cs56 the speed stands beside the date" 1 'ui.textShadowed(speed)' data/pigui/modules/time-window.lua

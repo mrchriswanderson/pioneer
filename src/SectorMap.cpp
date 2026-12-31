@@ -418,9 +418,9 @@ REGISTER_INPUT_BINDING(SectorMap)
 	KEY_BINDING("BindResetOrientationAndZoom", SDLK_t, 0)
 	AXIS_BINDING("BindMapViewYaw", SDLK_KP_4, SDLK_KP_6)
 	AXIS_BINDING("BindMapViewPitch", SDLK_KP_8, SDLK_KP_2)
-	// FORK: cs80 -- the arrow keys turn both maps too
-	AXIS_BINDING("BindMapViewYawSecond", SDLK_LEFT, SDLK_RIGHT)
-	AXIS_BINDING("BindMapViewPitchSecond", SDLK_UP, SDLK_DOWN)
+	// FORK: cs80 -- the arrow keys turn both maps too, the way the held middle mouse button does. The number pad turns them the other way
+	AXIS_BINDING("BindMapViewYawSecond", SDLK_RIGHT, SDLK_LEFT)
+	AXIS_BINDING("BindMapViewPitchSecond", SDLK_DOWN, SDLK_UP)
 	AXIS_BINDING("BindMapViewZoom", SDLK_KP_PLUS, SDLK_KP_MINUS)
 	AXIS_BINDING("BindMapViewMoveUp", SDLK_r, SDLK_f)
 	AXIS_BINDING("BindMapViewMoveLeft", SDLK_a, SDLK_d)
@@ -1141,11 +1141,17 @@ void SectorMap::Update(float frameTime)
 
 	if (InputBindings.mapViewZoom->IsActive()) m_zoomMovingTo -= move * InputBindings.mapViewZoom->GetValue();
 
+	// FORK: cs80 -- with Shift or Ctrl, up and down of the arrow keys zoom and do not turn
+	const bool zoomKeys = input->IsZoomModifierHeld();
+	const float yawSecond = zoomKeys ? 0.f : InputBindings.mapViewYawSecond->GetValue();
+	const float pitchSecond = zoomKeys ? 0.f : InputBindings.mapViewPitchSecond->GetValue();
+	if (zoomKeys) m_zoomMovingTo += frameTime * m_zoomClamped * InputBindings.mapViewPitchSecond->GetValue();
+
 	m_zoomMovingTo = Clamp(m_zoomMovingTo, 0.1f, FAR_MAX);
 
 	// FORK: cs80 -- both pairs of keys together turn no faster than one
-	m_rotZMovingTo += 0.5f * moveSpeed * Clamp(InputBindings.mapViewYaw->GetValue() + InputBindings.mapViewYawSecond->GetValue(), -1.f, 1.f);
-	m_rotXMovingTo += 0.5f * moveSpeed * Clamp(InputBindings.mapViewPitch->GetValue() + InputBindings.mapViewPitchSecond->GetValue(), -1.f, 1.f);
+	m_rotZMovingTo += 0.5f * moveSpeed * Clamp(InputBindings.mapViewYaw->GetValue() + yawSecond, -1.f, 1.f);
+	m_rotXMovingTo += 0.5f * moveSpeed * Clamp(InputBindings.mapViewPitch->GetValue() + pitchSecond, -1.f, 1.f);
 
 	// to capture mouse when button was pressed and release when released
 	if (input->MouseButtonState(SDL_BUTTON_MIDDLE) != m_rotateWithMouseButton) {

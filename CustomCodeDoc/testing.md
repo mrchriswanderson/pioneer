@@ -51,7 +51,7 @@ name it: `CustomCodeBuildScripts/test-mac.sh --no-build renderer`.
 | `destination` | The flight screen, the system map and the atlas show where the ship goes and who flies: the autopilot to a moon, a port, a station and an orbit, the AI copilot, another target picked in flight, and no target. The speed beside the distance is how fast the distance really changes | 120 s |
 | `beam-saves` | A game that is saved while a beam laser fires, with a shot, a missile, an explosion, a loose piece and hyperspace clouds, loads with all of them. One without the values that cs58 added loads too | 180 s |
 | `show-in-system-map` | The menu of the system overview shows a planet, a moon, a station and the star in the system map, each with its own icon in the middle, and leaves the target alone | 90 s |
-| `arrow-keys` | The arrow keys turn the outside view, the system map and the sector map as the number pad does, and nothing in the cockpit or while the player types | 180 s |
+| `arrow-keys` | The arrow keys turn the outside view and both maps and move the flat overview, as the mouse does. With Shift or Ctrl they zoom. Nothing happens in the cockpit or while the player types | 300 s |
 | `lua-names` | Our game scripts use no name that nothing defines. The game would close at that line | 60 s |
 
 - **A test that hangs is stopped at its limit and fails.** So is everything it started.

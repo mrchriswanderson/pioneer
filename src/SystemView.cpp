@@ -1046,10 +1046,22 @@ void SystemMapViewport::HandleInput(float ft)
 		else
 			m_atlasZoomTo -= m_input.mapViewZoom->GetValue() * ATLAS_SCROLL_SENS;
 	}
-	// FORK: cs80 -- both pairs of keys together turn no faster than one. The flat overview does not turn
+	// FORK: cs80 -- the arrow keys do what the held middle mouse button does: they turn this map and move the flat overview.
+	// With Shift or Ctrl, up and down zoom instead
+	const bool zoomKeys = inputMgr->IsZoomModifierHeld();
+	const float yawSecond = zoomKeys ? 0.f : m_input.mapViewYawSecond->GetValue();
+	const float pitchSecond = zoomKeys ? 0.f : m_input.mapViewPitchSecond->GetValue();
+	const float zoomSecond = zoomKeys ? m_input.mapViewPitchSecond->GetValue() * ft : 0.f;
 	if (m_displayMode == SystemView::Mode::Orrery) {
-		m_rot_y_to += Clamp(m_input.mapViewYaw->GetValue() + m_input.mapViewYawSecond->GetValue(), -1.f, 1.f) * ft * 60;
-		m_rot_x_to += Clamp(m_input.mapViewPitch->GetValue() + m_input.mapViewPitchSecond->GetValue(), -1.f, 1.f) * ft * 60;
+		m_zoomTo *= pow(ZOOM_IN_SPEED * 0.006 + 1, -zoomSecond * 60);
+		// both pairs of keys together turn no faster than one
+		m_rot_y_to += Clamp(m_input.mapViewYaw->GetValue() + yawSecond, -1.f, 1.f) * ft * 60;
+		m_rot_x_to += Clamp(m_input.mapViewPitch->GetValue() + pitchSecond, -1.f, 1.f) * ft * 60;
+	} else {
+		m_atlasZoomTo += zoomSecond * m_atlasZoomTo;
+		// half the height of the view in a second
+		m_atlasPosTo.x += yawSecond * ft * 0.5f * m_atlasViewH * m_atlasZoom;
+		m_atlasPosTo.y += pitchSecond * ft * 0.5f * m_atlasViewH * m_atlasZoom;
 	}
 
 	m_rot_x_to = Clamp(m_rot_x_to, -80.0f, 80.0f);
