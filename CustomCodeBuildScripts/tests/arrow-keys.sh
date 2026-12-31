@@ -88,11 +88,11 @@ end
 local function planet()
 	for _, group in ipairs(Game.systemView:GetProjectedGrouped(Vector2(1, 1), 1e64)) do
 		local object = group.mainObject
-		if object.type == THING and object.ref and object.ref.name == 'Jupiter' then
+		if object.type == THING and object.ref and object.ref.name == 'Neptune' then
 			return group.screenCoordinates.x, group.screenCoordinates.y
 		end
 	end
-	say('FAIL Jupiter is not on the map')
+	say('FAIL Neptune is not on the map')
 	return 0, 0
 end
 
@@ -235,7 +235,8 @@ for (view, key, pair), arrow in moved.items():
         pad = moved[view, key, 'pad']
         other = math.hypot(*pad)
         same = (arrow[0] * pad[0] + arrow[1] * pad[1]) / (size * other or 1)
-        good = other > 1 and same > 0.9 and 0.5 < size / other < 2
+        # The sector map turns by a step per picture, not per second, so there only the direction counts
+        good = min(size, other) > 1 and same > 0.9 and (view == 'sector-map' or 0.5 < size / other < 2)
     bad += not good
     print('PASS' if good else 'FAIL', view, key, 'arrow', arrow, 'should be like', pad)
 for view in 'outside', 'system-map', 'sector-map':
