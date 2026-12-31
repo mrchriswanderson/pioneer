@@ -3,7 +3,7 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/verify-fork.sh
-# Version: 1.46.0
+# Version: 1.47.0
 # Changed: 2026-12-31 10:15:00 AM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
@@ -274,6 +274,7 @@ check_guards() {
   g "cs81 scripts can ask if the map shows ships" 1 '"ShowsShips"' src/lua/LuaSystemView.cpp
   g "cs81 the check boxes for the AI are in the settings" 1 'ipairs(AiLimits.boxes)' data/pigui/modules/settings-window.lua
   g "cs81 the game itself refuses a picture" 1 "AiLimits.check('pictures')" data/modules/AIBridge/Pictures.lua
+  g "cs86 F2 goes back to the last map" 1 'if onmap then current_map_view = current_view end' data/pigui/modules/fx-window.lua
   g "cs85 no option of the start decides what the AI may do" 1 'key.compare(0, 5, "AiMay") == 0' src/GameConfig.cpp
   g "cs85 the AI may not fly by itself from the start" 1 'map."AiMayFlyAtStart". = "0"' src/GameConfig.cpp
   g "cs84 an option of the start is not kept in the settings" 1 "Engine.SettingsSetString('LoadSave', '')" data/pigui/modules/start-options.lua
@@ -390,4 +391,5 @@ echo "Total: $FAILS FAIL, $WARNS WARN"
 # 2026-12-31 - 1.44.0: Guards for cs79.
 # 2026-12-31 - 1.45.0: Guards for cs84.
 # 2026-12-31 - 1.46.0: Guards for cs85.
+# 2026-12-31 - 1.47.0: Guard for cs86.
 #-------------------------------------------------------------------------------------/
