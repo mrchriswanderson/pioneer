@@ -151,7 +151,7 @@ flowchart LR
 | **Inertia Field Dampener** | Open | A ship turns as if it had only 25% of its weight, cargo included, in short bursts. A later upgrade brings it to 10% | r4, B-339. In shops of tech level 9 and more (Chris, 2026-12-31) | FICTION |
 
 **The Inertia Field Dampener** has its name, its 25%, its shops and its release from Chris (forms Mac-1230-27cf and Mac-1231-3076, 2026-12-31). How it shares a ship with shield generators, and what it costs in power and heat, is still a proposal:
-[issue 317](https://github.com/mrchriswanderson/pioneer/issues/317).
+[issue 317](https://github.com/mrchriswanderson/pioneer/issues/317), [design](2026-12-30-inertia-field.md).
 
 ### 4.2 Sensors
 

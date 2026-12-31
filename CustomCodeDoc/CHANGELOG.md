@@ -20,6 +20,13 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-31 -- The Inertia Field Dampener, a design (documents only)
+
+**Work item:** B-339, [issue 317](https://github.com/mrchriswanderson/pioneer/issues/317)
+**Status:** `COMMITTED`, a design. Nothing is built
+
+- [The design](2026-12-30-inertia-field.md): ships turn as if they had 25% of their weight, for 20 seconds with each charge of a shield generator. Sold in shops of tech level 9 and more, in r4 (Chris). A later upgrade brings it to 10%. Power generators, their fuels and heat are a proposal.
+
 ## 2026-12-31 -- Three check boxes for what the AI may do with the game (documents only)
 
 **Work item:** B-289, [issue 240](https://github.com/mrchriswanderson/pioneer/issues/240), and B-252, [issue 171](https://github.com/mrchriswanderson/pioneer/issues/171)
