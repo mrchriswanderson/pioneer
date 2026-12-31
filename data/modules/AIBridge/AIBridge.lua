@@ -98,6 +98,7 @@ local function newState()
 		chat = {},        -- {id, from, text}
 		messages = {},    -- the player's lines
 		events = {},
+		radio = require 'modules.AIBridge.Radio'.before(), -- B-381: what others say to the ship
 		seen = 0,         -- the AI has every line and event up to this id
 		nextId = 1,
 		input = "",
@@ -385,6 +386,7 @@ local function status(a)
 		ai_may_fly = S.allowed,
 		ship = {
 			type = P.shipId, name = P.label, flight_state = P:GetFlightState(),
+			landing_gear = P:GetWheelState() == 0 and 'up' or P:GetWheelState() == 1 and 'down' or 'moving', -- B-381
 			hull_percent = round(P:GetHullPercent()), fuel_percent = round(P.fuel, 1),
 			alert = P:GetAlertState(),
 			shields_percent = P:GetShieldsPercent() and round(P:GetShieldsPercent()) or nil,
@@ -1108,6 +1110,16 @@ local errors = {
 	ORBIT_IMPOSSIBLE = 'no such orbit is possible there',
 }
 
+-- B-381: why the autopilot gave up, and what the ship does since then. A field of the table, because this file is near Lua's limit of 200 local names.
+-- PlayerShipController::StaticUpdate holds the ship's place beside a planet or a station that turns, and else lets it coast
+function errors.tell(p)
+	local P = Game.player
+	local now = P.frameRotating and 'The ship ' .. (p.done == 'GRAV_TOO_HIGH' and 'tries to hold' or 'holds') .. ' its place now'
+		or string.format('The ship coasts now, at %g m/s', round(P:GetVelocityRelTo(p.target):length()))
+	return string.format('%s. %s, %g km from %s%s', errors[p.done] or p.done, now, km(P:DistanceTo(p.target)), p.target.label,
+		p.done == 'REFUSED_PERM' and '. Nobody asks again by itself: give the order to dock again after a minute or two, or another order' or '')
+end
+
 -- Runs in every frame while the AI may fly: ECM is of use only in the seconds before a missile hits.
 -- It reaches 4 km, and the chance to stop a missile grows as the missile comes nearer. So the first try comes when there is just time for a second one.
 local ECM_RANGE = 4000
@@ -1315,7 +1327,7 @@ local function updateProgram()
 	p.frames = p.frames + 1
 	if p.action == 'dock' and P:GetDockedWith() == p.target then return finish('reached', 'docked') end
 	if flight == 'DOCKING' then return end
-	if p.done and p.done ~= 'NONE' then return finish('failed', errors[p.done] or p.done) end
+	if p.done and p.done ~= 'NONE' then return finish('failed', errors.tell(p)) end
 	if p.done and p.action ~= 'mine' then
 		-- a docking bay takes the ship a moment after the autopilot lets go
 		p.doneAt = p.doneAt or Game.time
@@ -1863,10 +1875,16 @@ local commands = {
 
 	log = { args = { show = 'string', limit = 'number', skip = 'number', note = 'string' }, run = function(a)
 		if a.note then Memory.touch(); return LogBook.write(a.note) end
+		if a.show == 'radio' or a.show == 'radio_all' then return require 'modules.AIBridge.Radio'.list(a, array()) end -- B-381
 		return LogBook.read(a, array)
 	end },
 
-	status = { args = { all = 'boolean' }, run = status },
+	status = { args = { all = 'boolean' }, run = function(a)
+		local out = status(a)
+		local heard = require 'modules.AIBridge.Radio'.heard(S.radio, S.seen) -- B-381
+		if #heard > 0 then out.radio_heard = array(heard) end
+		return out
+	end },
 
 	nearby = { args = { name = 'string', kind = 'string', limit = 'number' }, run = nearby },
 
@@ -2049,6 +2067,7 @@ local function reply(id, result, problem)
 		ok = problem == nil, error = problem, result = result, game = S.game, busy = S.program ~= nil,
 		memory = S.told ~= client and Memory.read(array) or nil, -- cs19: goes along until the AI has had it
 		player_messages = unseen(S.messages, S.seen), events = unseen(S.events, S.seen),
+		radio_messages = require 'modules.AIBridge.Radio'.new(S.radio, S.seen, array()), -- B-381
 	})
 end
 
@@ -2059,6 +2078,7 @@ local function checkWaits()
 	for i = #waits, 1, -1 do
 		local w, why = waits[i], nil
 		for _, e in ipairs(unseen(S.events, S.seen)) do why = why or e.wake or nil end
+		why = why or require 'modules.AIBridge.Radio'.wakes(S.radio, S.seen) -- B-381
 		if #unseen(S.messages, S.seen) > 0 then why = 'the player wrote' end
 		if not why and Engine.nowTime >= w.ends then why = 'time is up' end
 		if why or not AIBridge.IsWaiting(w.id) then
@@ -2369,6 +2389,13 @@ Event.Register('onAICompleted', function(ship, err)
 	if S and S.program and ship:IsPlayer() then S.program.done = err or 'NONE' end
 end)
 
+-- B-381: AICmdDock asks again in the next moment when it has no bay any more
+Event.Register('onDockingClearanceExpired', function(station, ship)
+	if not S or not ship:IsPlayer() then return end
+	local docks = S.program and S.program.action == 'dock' and S.program.target == station
+	event('the docking clearance of ' .. station.label .. ' ran out. ' .. (docks and 'The autopilot asks for a new one by itself' or 'Nobody asks for a new one by itself'), 'the docking clearance ran out')
+end)
+
 local function playerEvent(name, text, wake)
 	Event.Register(name, function(ship, other)
 		if S and ship:IsPlayer() then event(text(other), wake) end
@@ -2453,6 +2480,8 @@ Event.Register('onGameEnd', function()
 	waits = {}
 end)
 
+require 'modules.AIBridge.Radio'.hear = function(message) if S then push(S.radio, message) end end -- B-381
+
 -- cs32
 Event.Register('onShipScoopCargo', function(ship, success, goods, tons)
 	if S and S.program and S.program.mined and ship:IsPlayer() then Mining.scooped(S.program, success, goods, tons) end -- cs52: tons, and a single catch
@@ -2515,3 +2544,4 @@ return {}
 -- Change log (oldest first)
 -- 2026-12-31 - cs81: the command 'screenshot'.
 -- 2026-12-31 - B-377: the escape pod in 'status', and 'to_station' in 'distress'.
+-- 2026-12-31 - B-381: the radio messages.

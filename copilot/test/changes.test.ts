@@ -53,3 +53,9 @@ test("lists come whole, and what only 'all' brings is not called gone", () => {
   assert.deepEqual(changes.tell("g1", { ...flying, ships_near: two }).changed, { ships_near: two });
   assert.deepEqual(changes.tell("g1", flying).gone, ["ships_near"]);
 });
+
+test("the older radio messages of pioneer_status are not reported as gone", () => {
+  const changes = new Changes();
+  changes.saw("g1", { ...flying, radio_heard: ["10:00 Port: Welcome"] });
+  assert.equal(changes.tell("g1", flying).nothing_changed, true);
+});
