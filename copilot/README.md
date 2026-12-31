@@ -189,6 +189,11 @@ ask `Can we make a deal with the pirates here?` Each deal shows its terms first,
 With a **mining cannon** and a **cargo scoop** on board, tell your copilot: `Mine an asteroid until the hold is full.` The ship flies there, shoots pieces out of the ground and
 catches them. Only asteroids break, and not near a station, where weapons are a crime. **Take controls** ends it at any time.
 
+### Stuck at a station
+
+If the ship is stuck in a station, or the autopilot does not find the way out, tell your copilot: `Get us out of here slowly.` It looks how far the walls are from the hull, pushes the
+ship away, turns it to the exit and flies out from point to point, at 20 m/s at most. The ship stops by itself before a wall. `Hold still` keeps it in one place. **Take controls** ends it at any time.
+
 ### A mask
 
 Some stations sell a **mask**, which takes one utility place. Set it in the AI copilot window, or let the AI do it. **Lion** makes your ship look stronger to other

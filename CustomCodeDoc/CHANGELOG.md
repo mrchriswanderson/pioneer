@@ -20,6 +20,15 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-31 -- The AI copilot moves the ship slowly, without the autopilot
+
+**Work item:** B-346, [issue 334](https://github.com/mrchriswanderson/pioneer/issues/334)
+**Status:** `IN PROGRESS`, for r3.2
+
+- [cs79](change-sets/cs79-slow-moves.md): the AI can push, turn and hold the ship still, and fly from point to point, to get a stuck ship free and out of a station.
+- It knows the ship's size and place, how many metres are free from the hull in six directions, and what the ship touches. The ship brakes early enough to stop 2 m before a wall.
+- A new page of the captain's handbook: [getting a stuck ship free](../business-brain/work/getting-unstuck.md).
+
 ## 2026-12-31 -- A proximity sensor for r4 (documents only)
 
 **Work item:** B-350, [issue 331](https://github.com/mrchriswanderson/pioneer/issues/331)
