@@ -41,8 +41,9 @@ namespace GroundAhead {
 			const double speed = way.Length();
 			if (speed < 0.1) continue;
 			const vector3d dir = way / speed;
-			double look = std::max(LOOK_LEAST, speed * LOOK_SECONDS + speed * speed / (2.0 * brake));
-			if (!drifting) look = std::min(look, reach);
+			const double stop = speed * LOOK_SECONDS + speed * speed / (2.0 * brake);
+			// Only the way along the ground counts: a wall beside a rock that is right below the ship must not keep the ship up
+			const double look = drifting ? stop : std::min(std::max(LOOK_LEAST, stop), reach * speed / want.Length());
 			const int steps = std::clamp(int(look / LOOK_STEP) + 1, 1, LOOK_MOST);
 			const double step = look / steps;
 			for (int i = 1; i <= steps; i++) {

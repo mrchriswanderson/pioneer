@@ -10,13 +10,14 @@
 #   FORK: B-359 -- CustomCodeDoc/change-sets/cs52-real-rocks.md
 #   Sends a mining ship after rocks near the ground of Amalthea, a very uneven moon of Jupiter, in a
 #   hidden window. The rocks float where the ground rises, so the way there leads towards a slope. It fails
-#   when the ship comes too near to the ground, or goes after a rock that lies too low.
+#   when the ship comes too near to the ground, or goes after a rock that lies too low, or
+#   misses more than one of 8 rocks that stay high enough. It writes down the thrusters four times a second.
 #   PIONEER names another game to run, for example an older one.
 #   MINING_SAVE names a saved game to load instead: the ship mines there with cleaning on, and the test
 #   says how high it was.
 #   Started by CustomCodeBuildScripts/test-mac.sh.
 #
-#   Limit: 600 seconds
+#   Limit: 700 seconds
 #-------------------------------------------------------------------------------------/
 
 set -euo pipefail
@@ -49,7 +50,9 @@ local function install(set, id, slot)
 end
 
 local moon, p, aim, began, done, lowest, first, next_say
-local flight, reached = 0, 0
+local flight, reached, sunk = 0, 0, 0
+local LOWEST = 120 -- metres: the ship gives up a rock that is lower. The same number as in src/GroundAhead.h
+local MOST_SUNK = 6 -- so many rocks may come too low on the way, for each of them another one is flown
 local ready -- the first shot is done
 local low, low_done -- a rock that lies too low: once, at the first place that has one
 
@@ -192,7 +195,7 @@ ui.registerModule('game', { id = 'height-test', draw = function()
 	if Game.time > (next_say or 0) then
 		next_say = Game.time + 0.25
 		local v, up = P:GetVelocityRelTo(moon), P:GetPositionRelTo(moon):normalized()
-		print(string.format('HEIGHT %.2f s: %.0f m high, %.0f m/s sideways, %.0f m/s up, %s, rock %.0f m', Game.time - began, h, (v - up * v:dot(up)):length(), v:dot(up), push(), aim:exists() and aim:DistanceTo(P) or 0))
+		print(string.format('HEIGHT %.2f s: %.0f m high, %.0f m/s sideways, %.0f m/s up, %s, rock %.0f m away, %.0f m high', Game.time - began, h, (v - up * v:dot(up)):length(), v:dot(up), push(), aim:exists() and aim:DistanceTo(P) or 0, aim:exists() and height(aim) or 0))
 	end
 	local there = aim:exists()
 	if there and not done and Game.time < began + 60 then return end
@@ -206,10 +209,19 @@ ui.registerModule('game', { id = 'height-test', draw = function()
 		stop()
 		return
 	end
-	if there then Space.TakeRock(aim) else reached = reached + 1 end
-	if flight >= FLIGHTS then
+	-- The rocks drift over cliffs. Giving one up is right only when it is too low at that moment, and then it does not count as one of the flights
+	if there and done and height(aim) < LOWEST + 1 then
+		sunk, flight = sunk + 1, flight - 1
+		say('this rock came too low, %.0f m: another one instead', height(aim))
+		if sunk > MOST_SUNK then say('FAIL %d rocks came too low', sunk) end
+	elseif not there then
+		reached = reached + 1
+	end
+	if there then Space.TakeRock(aim) end
+	if flight >= FLIGHTS or sunk > MOST_SUNK then
 		if not low_done then say('no place here has a rock that is too low') end
 		if reached < FLIGHTS - 1 then say('FAIL only %d of %d rocks were reached', reached, FLIGHTS) end
+		say('%d of %d rocks were reached, %d more came too low', reached, FLIGHTS, sunk)
 		aim = nil
 		say('done')
 		return

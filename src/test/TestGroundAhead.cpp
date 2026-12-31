@@ -143,6 +143,32 @@ TEST_CASE("Ground ahead: a ship that goes after a rock")
 		CHECK(f.there);
 		CHECK(f.seconds < 60.0);
 	}
+	SUBCASE("it comes down to a rock right below it, with a wall beside the rock")
+	{
+		// in a hidden game the ship stayed 60 to 100 m above such a rock, because it looked 50 m to the side
+		for (double wall : { 25.0, 35.0, 45.0 })
+			for (double aside : { -15.0, 0.0, 10.0 }) {
+				CAPTURE(wall);
+				CAPTURE(aside);
+				const auto height = [&](const vector3d &p) { return p.Length() - RADIUS - (p.y > wall ? 800.0 : 0.0); };
+				const vector3d piece(RADIUS + 131.0, 0, 0);
+				vector3d pos(RADIUS + 230.0, aside, 0), vel(0.0, 1.0, 0.0);
+				double gap = 1e9, t = 0.0, lowest = 1e9;
+				for (; t < 60.0 && gap > 0.0; t += 1.0 / 60.0) {
+					const vector3d way = piece - pos;
+					gap = std::max(0.0, way.Length() - 20.0);
+					const vector3d want = way.Normalized() * std::min(10.0 + 0.5 * gap, sqrt(100.0 + 7.5 * gap));
+					vector3d change = KeepAbove(height, pos, vel, want, 6.0, way.Length()) - vel;
+					if (change.Length() > 15.0 / 60.0) change = change.Normalized() * 15.0 / 60.0;
+					vel += change;
+					pos += vel / 60.0;
+					lowest = std::min(lowest, height(pos));
+				}
+				CHECK(gap <= 0.0);
+				CHECK(t < 30.0);
+				CHECK(lowest > 60.0);
+			}
+	}
 	SUBCASE("a ship inside the ground climbs out")
 	{
 		const auto height = [](const vector3d &p) { return p.Length() - RADIUS; };

@@ -152,7 +152,9 @@ Near the ground of Amalthea, 2026-12-31, the test `mining-height`:
 | Looking every 15 m, and only as far as the rock | 8 of 8 rocks in 19 to 27 s each, never below 187 m |
 | 594 calculated flights against ridges of 15 to 300 m, in the unit tests (`src/test/TestGroundAhead.cpp`) | The first form flew into ridges of up to 60 m. Now all pass |
 | Two more hidden runs with that form | The first passed: 7 of 8 rocks, never below 108 m. In the second the ship was at 0 m on its seventh flight, at a wall more than 600 m high, with its hull at 100% |
-| 400 calculated flights over landscapes of cliffs, with the thrusters of a starter ship | With that form 51 went into a wall. Each axis of the ship was cut to its thrust by itself, so a tilted ship that climbed hard also pushed itself sideways. Now the change keeps its direction, and a ship that is too fast sideways brakes first: none goes in. Not flown in the game yet |
+| 400 calculated flights over landscapes of cliffs, with the thrusters of a starter ship | With that form 51 went into a wall. Each axis of the ship was cut to its thrust by itself, so a tilted ship that climbed hard also pushed itself sideways. Now the change keeps its direction, and a ship that is too fast sideways brakes first: none goes in |
+| 3 hidden runs with that, 24 flights | Never below 100 m, hull 100%. The first 2 passed. In the third only 4 of 8 rocks were reached: 3 had come lower than 120 m (83, 92 and 119 m) and were rightly given up, at 1 the ship stayed 60 to 100 m above the rock, most likely because it looked 50 m to the side and found a slope there |
+| 9 calculated flights to a rock right below the ship, 25 to 45 m from a wall | 2 took 42 s, now all take less than 30 s: only the way along the ground to the rock is looked at. The test now flies another rock for each one that came lower than 120 m, up to 6. Not flown in the game yet |
 | Copies of two saved games with the ship inside the ground | It climbs out by itself, and the AI is warned |
 
 **Not seen yet:** the dust in a picture, and a shot that is held back for a ship or station in the line.
