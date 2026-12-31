@@ -30,7 +30,7 @@ const NOZZLES = [
 	['main', 4.2, .1, 12.0, [0, 0, 1], 1.45, true],
 	['front_up', 3.35, .62, -8.9, [0, 1, 0], .42], ['front_down', 3.35, -1.22, -8.9, [0, -1, 0], .42],
 	['front_side', 3.92, -.3, -8.9, [1, 0, 0], .36], ['front_brake', 3.35, -.3, -9.85, [0, 0, -1], .5, true],
-	['rear_up', 4.2, 1.98, 7.6, [0, 1, 0], .42], ['rear_down', 4.2, -1.78, 6.7, [0, -1, 0], .42], ['rear_side', 6.08, .1, 7.6, [1, 0, 0], .36],
+	['rear_up', 5.35, 1.72, 7.1, [0, 1, 0], .42], ['rear_down', 5.35, -1.52, 7.1, [0, -1, 0], .42], ['rear_side', 6.08, .1, 7.6, [1, 0, 0], .36],
 ];
 
 /** detail: 0 the finest, 1 the middle, 2 the coarsest. */
@@ -82,7 +82,9 @@ export function ship(detail = 0) {
 	// Engines
 	const engine = [...loft([round(6, 1.1, 4.2, .1, n), round(6.5, 1.6, 4.2, .1, n), round(9.6, 1.7, 4.2, .1, n), round(11, 1.35, 4.2, .1, n)], 'paint'), ...box(2.8, .1, 7.7, 2, 1.5, 2.6, 'steel', .2)];
 	if (some) engine.push(...tube(4.2, .1, 9.3, 9.6, 1.76, n, 'ochre', .04), ...tube(4.2, .1, 6.9, 7.0, 1.7, n, 'dark', .02));
-	engine.push(...placed(nozzle(1.05, 1.42, 1.05, n, 'dark', 'ember'), move(4.2, .1, 11)));
+	if (some) engine.push(...box(5.3, .1, 7.1, .7, 2.9, .9, 'steel', .15));   // carries the small nozzles, far out, so that the engine does not hide their flames
+	// Dark inside: a material that glows does so with the engines off too. The game draws the flame.
+	engine.push(...placed(nozzle(1.05, 1.42, 1.05, n, 'dark', 'dark'), move(4.2, .1, 11)));
 	add(both(engine));
 
 	// Cooling fins at the tail
