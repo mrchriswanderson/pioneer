@@ -37,7 +37,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-372**. B-359, B-361, B-363 to B-366 and B-369 are taken by work that is not merged yet. B-334 to B-346, B-348, B-349, B-353 and B-354 are taken, some of them by work that is not merged yet. B-327 to B-329 are left out, because work that is not merged yet may use them. B-293, B-294 and B-300 to B-303 are left out, because work that is not merged yet may use them. B-287 is taken by work that is not merged yet, and so are B-245, B-255, B-232, B-234, B-235, B-283, B-284 and B-295 to B-298.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-375**. B-370 to B-373 are taken, some of them by work that is not merged yet. B-359, B-361, B-363 to B-366 and B-369 are taken by work that is not merged yet. B-334 to B-346, B-348, B-349, B-353 and B-354 are taken, some of them by work that is not merged yet. B-327 to B-329 are left out, because work that is not merged yet may use them. B-293, B-294 and B-300 to B-303 are left out, because work that is not merged yet may use them. B-287 is taken by work that is not merged yet, and so are B-245, B-255, B-232, B-234, B-235, B-283, B-284 and B-295 to B-298.
   B-181, B-215 and B-222 to B-224 are taken by work that is not merged yet. B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -292,6 +292,7 @@ A small release right after r3 (Chris, 2026-12-29). The parts go into master one
 
 A small release between r3.1 and r4 (Chris, 2026-12-30: "Can we make a release r3.2 for this as I am mining now?").
 
+- [x] **B-374** **`pioneer_wait` tells only what has changed,** so that the AI's memory lasts longer. Its answers were half of all that the game told the AI. In the copilot only. Worked out with the answers of two real flights, which get 70 to 76% shorter: [issue 378](https://github.com/mrchriswanderson/pioneer/issues/378)
 - [ ] **B-216** **Mined pieces look like rocks,** with a stone for each kind, and rubbish has a dim dot on the radar (Chris). Built, and seen in hidden games ([cs51](change-sets/cs51-mined-rocks.md)). Open: Chris
   looks at it in the test app
 - [ ] **B-217** **Real weights and physics for mined rocks.** Built, and flown in hidden games ([cs52](change-sets/cs52-real-rocks.md)). Open: Chris flies it in the second test app (Chris: "Let us adjust the weight for the rock to match the true size, and also we need to match the physics of the rock and the Velocity and inertia"):
@@ -922,6 +923,7 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 
 | When | What |
 | --- | --- |
+| 2026-12-31 | New: B-374, shorter answers of `pioneer_wait`, for r3.2. |
 | 2026-12-31 | New: B-371, a bug: `AIBridge.lua` is almost at a limit of Lua. |
 | 2026-12-31 | New: B-362, select and copy text in the AI copilot window, and green for the player (Chris). |
 | 2026-12-31 | B-246: pictures for the AI are moved up, before r4, with a check box in the settings (Chris). |
