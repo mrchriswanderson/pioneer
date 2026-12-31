@@ -244,6 +244,46 @@ The same without the larger side nozzles of cs78, so with the ships of r3. Secon
 | `varada` | 2.1 | 5.4 | 5.4 | 5.4 | 5.4 | 5.4 | 5.4 |
 | `xylophis` | 1.7 | 5.4 | 5.4 | 5.4 | 5.4 | 5.4 | 5.4 |
 
+### 5.4 If the field protects the crew too
+
+**Chris's idea, 2026-12-30:** "What is the G force with out the couch, and maybe the 'inertia field' helps with that on a percentage." Not decided. In sec. 5.1 to 5.3 and in sec. 6 the field does nothing for the crew.
+
+Here the crew feels only the same percentage of the force and of the spin. Each cell has the seconds for a half turn and the g that the turn really makes at the pilot's seat, at its highest. **What the crew feels never goes above 1 g.** With the nozzles of r4, fully loaded, without a couch.
+
+| Ship | Before r3 | No field | 50% | 25% | 10% | 5% |
+| --- | --- | --- | --- | --- | --- | --- |
+| `dsminer` | 12.7 s | 30.0 s, 0.1 g | 21.2 s, 0.2 g | 15.0 s, 0.5 g | 9.5 s, 1.2 g | 6.7 s, 2.4 g |
+| `lodos` | 8.3 s | 19.2 s, 0.3 g | 13.5 s, 0.7 g | 9.6 s, 1.4 g | 6.1 s, 3.5 g | 4.3 s, 6.9 g |
+| `vatakara` | 5.0 s | 18.1 s, 0.3 g | 12.8 s, 0.7 g | 9.1 s, 1.4 g | 5.7 s, 3.4 g | 4.1 s, 6.9 g |
+| `bluenose` | 3.2 s | 15.0 s, 0.3 g | 10.6 s, 0.5 g | 7.5 s, 1.1 g | 4.7 s, 2.7 g | 3.3 s, 5.4 g |
+| `venturestar` | 4.3 s | 14.9 s, 0.3 g | 10.5 s, 0.6 g | 7.4 s, 1.2 g | 4.7 s, 3.1 g | 3.3 s, 6.2 g |
+| `malabar` | 4.0 s | 14.7 s, 0.5 g | 10.4 s, 1.1 g | 7.3 s, 2.1 g | 4.6 s, 5.3 g | 3.3 s, 10.6 g |
+| `ac33` | 3.7 s | 13.0 s, 0.4 g | 9.2 s, 0.9 g | 6.5 s, 1.8 g | 4.1 s, 4.4 g | 2.9 s, 8.9 g |
+| `storeria` | 4.8 s | 12.1 s, 0.7 g | 8.5 s, 1.4 g | 6.0 s, 2.9 g | 3.8 s, 7.2 g | 2.7 s, 14.5 g |
+| `nerodia` | 5.9 s | 9.9 s, 0.8 g | 7.0 s, 1.5 g | 4.9 s, 3.1 g | 3.1 s, 7.6 g | 2.2 s, 15.3 g |
+| `deneb` | 3.2 s | 9.6 s, 0.8 g | 6.8 s, 1.5 g | 4.8 s, 3.0 g | 3.0 s, 7.5 g | 2.1 s, 15.1 g |
+| `natrix` | 4.6 s | 8.6 s, 0.7 g | 6.1 s, 1.5 g | 4.3 s, 3.1 g | 2.7 s, 7.6 g | 1.9 s, 15.3 g |
+| `wave` | 2.8 s | 8.3 s, 0.4 g | 5.7 s, 1.2 g | 4.1 s, 2.4 g | 2.6 s, 5.9 g | 1.8 s, 11.8 g |
+| `molamola` | 3.2 s | 8.0 s, 0.2 g | 5.5 s, 0.6 g | 3.9 s, 1.2 g | 2.4 s, 2.9 g | 1.7 s, 5.9 g |
+| `lunarshuttle` | 2.2 s | 7.8 s, 0.4 g | 5.3 s, 1.2 g | 3.7 s, 2.5 g | 2.3 s, 6.1 g | 1.7 s, 12.3 g |
+| `pumpkinseed_police` | -- | 7.1 s, 0.3 g | 4.6 s, 1.0 g | 3.2 s, 2.3 g | 2.0 s, 5.7 g | 1.4 s, 11.4 g |
+| `bowfin` | 1.4 s | 7.0 s, 0.3 g | 4.5 s, 1.1 g | 3.1 s, 2.7 g | 2.0 s, 6.7 g | 1.4 s, 13.4 g |
+| `pumpkinseed` | 2.6 s | 6.9 s, 0.3 g | 4.4 s, 1.0 g | 3.1 s, 2.5 g | 1.9 s, 6.3 g | 1.4 s, 12.7 g |
+| `heterodon` | -- | 6.8 s, 0.6 g | 4.4 s, 1.6 g | 3.1 s, 3.2 g | 2.0 s, 8.0 g | 1.4 s, 15.9 g |
+| `skipjack` | 2.2 s | 6.5 s, 0.9 g | 4.5 s, 2.0 g | 3.2 s, 4.0 g | 2.0 s, 9.9 g | 1.4 s, 19.8 g |
+| `sinonatrix` | 3.0 s | 6.3 s, 0.7 g | 3.9 s, 1.7 g | 2.8 s, 3.5 g | 1.8 s, 8.7 g | 1.2 s, 17.4 g |
+| `molaramsayi` | 4.1 s | 6.0 s, 0.8 g | 3.8 s, 2.0 g | 2.7 s, 4.0 g | 1.7 s, 10.0 g | 1.2 s, 20.0 g |
+| `coronatrix` | 1.9 s | 5.9 s, 0.7 g | 3.4 s, 1.7 g | 2.4 s, 3.6 g | 1.5 s, 9.0 g | 1.1 s, 18.0 g |
+| `coronatrix_police` | -- | 5.9 s, 0.7 g | 3.4 s, 1.7 g | 2.4 s, 3.6 g | 1.5 s, 9.0 g | 1.1 s, 18.0 g |
+| `sinonatrix_police` | -- | 5.9 s, 0.8 g | 3.6 s, 2.0 g | 2.5 s, 4.0 g | 1.6 s, 10.0 g | 1.1 s, 20.0 g |
+| `kanara_civ` | 1.8 s | 5.9 s, 0.3 g | 3.4 s, 0.9 g | 2.1 s, 2.8 g | 1.3 s, 7.6 g | 0.9 s, 15.3 g |
+| `kanara` | 1.8 s | 5.8 s, 0.3 g | 3.3 s, 0.9 g | 2.0 s, 2.8 g | 1.3 s, 7.7 g | 0.9 s, 15.5 g |
+| `varada` | 2.1 s | 5.4 s, 0.7 g | 2.9 s, 1.5 g | 1.7 s, 3.9 g | 1.0 s, 9.8 g | 0.7 s, 19.6 g |
+| `xylophis` | 1.7 s | 5.4 s, 0.7 g | 2.9 s, 1.5 g | 1.6 s, 3.8 g | 1.0 s, 10.0 g | 0.7 s, 20.0 g |
+
+- **Small ships gain too,** which the field alone does not give them. The couch is then the cheaper part that comes first.
+- **It has to be measured in fights** before the limit is chosen: at 10% and below, small ships turn faster than before r3.
+
 - **It is strong, not magic.** Before r3 most heavy ships turned in 3 to 6 seconds, and the field alone brings none of them back there (sec. 5.2).
 - **It saves fuel too.** To turn half the weight as fast takes half the push.
 - **Small ships gain little,** because their crew is the limit. That is what the couch is for.
