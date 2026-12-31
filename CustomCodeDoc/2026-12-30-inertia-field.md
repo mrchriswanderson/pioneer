@@ -2,7 +2,7 @@
 name: 2026-12-30-inertia-field
 description: The design of the inertia field, a device that lets a ship turn as if it had 25% or 10% of its weight, and of power generators, their fuels and heat -- how a shield generator runs the field, what it does to shields and cargo weight and its limits. Read it before any work on turning technology or shield generators.
 metadata:
-  status: draft -- decided by Chris on 2026-12-30: two fields, 25% and 10%, 20 seconds for each charge, no couch. On 2026-12-31: the part is called inertia field dampener, is sold in shops and comes in r4, and a later upgrade brings it to 10%. The rest is a proposal, and nothing is built
+  status: draft -- decided by Chris on 2026-12-30: two fields, 25% and 10%, 20 seconds for each charge, no couch. On 2026-12-31: the part is called Inertia Field Dampener, is sold in shops of tech level 9 and more, and comes in r4, and a later upgrade brings it to 10%. The rest is a proposal, and nothing is built
   owner: Chris
   written: 2026-12-30
 ---
@@ -25,7 +25,7 @@ metadata:
 | **Does the ship weigh less?** | For turning, yes, with its cargo and fuel. For everything else no (sec. 4) |
 | **What powers it?** | The charge of a shield generator (sec. 2). A power generator fills that charge, and its fuel is something to find (sec. 3) |
 | **What limits it?** | Heat. Too much of it, and the field and the shields stop (sec. 3.2) |
-| **How strong is it?** | **The inertia field dampener** brings the weight down to 25%. A later upgrade brings it to 10% (Chris). Cargo and fuel count too |
+| **How strong is it?** | **The Inertia Field Dampener** brings the weight down to 25%. A later upgrade brings it to 10% (Chris). Cargo and fuel count too |
 | **And the crew?** | Feels the same percentage of the force. So a turn of 4 g feels like 1 g at 25% (Chris's idea) |
 | **How long?** | 20 seconds of turning for each charge (Chris, to be reviewed with new power sources) |
 | **Shield and field at once?** | One generator does one or the other. A ship with two can use one for each |
@@ -37,7 +37,7 @@ metadata:
 
 **Shields have a store today:** a charge that hits use up, and that fills again in 250 seconds (`Ship::StaticUpdate` in `src/Ship.cpp`). The field uses that charge. Where the power to fill it comes from is not in the game yet: every part shows "Power draw", but the value is always 0 (B-173). That is sec. 3.
 
-| | Ordinary shield generator | **Inertia field dampener** |
+| | Ordinary shield generator | **Inertia Field Dampener** |
 | --- | --- | --- |
 | **Slot** | Shield, size 1 to 4 | The largest shield slot of the ship, in place of a shield generator. A second one adds time, not strength |
 | **Shield** | Yes | Yes, as strong as an ordinary one of its size |
@@ -167,9 +167,9 @@ Chris, 2026-12-30: "We need to keep it simpler." The field protects the crew its
 
 ## 8. How the player gets it
 
-**Decided by Chris on 2026-12-31:** the dampener is sold in shops on worlds with high technology, and comes in r4. **Nobody needs it to play well:** larger nozzles and lighter loads help too.
+**Decided by Chris on 2026-12-31:** the Inertia Field Dampener is sold in shops on worlds with high technology, and comes in r4. **Nobody needs it to play well:** larger nozzles and lighter loads help too.
 
-**Tech level 9 (Proposed).** Each station has a level from 1 to 12, and sells parts up to its own level. For comparison: the small shield needs 5, the mask 8, the largest shield but one 9, the hyperspace cloud analyzer 10.
+**Tech level 9 (Chris, 2026-12-31, form Mac-1231-3076).** Each station has a level from 1 to 12, and sells parts up to its own level. For comparison: the small shield needs 5, the mask 8, the largest shield but one 9, the hyperspace cloud analyzer 10.
 
 | Level needed | Stations within 40 light years of Sol | Of the 27 in Sol |
 | --- | --- | --- |
@@ -205,24 +205,24 @@ Mars High, where many test flights begin, has 6. So the player has to travel a l
 | --- | --- | --- |
 | The turning weight and the limits of the crew | One factor in `DynamicBody::GetAngularInertiaAxes`, which the turning and the autopilot's turning time use, and the same factor on the limits in `src/ship/ShipTurning.cpp` | Small |
 | The switch, the charge, and the shield's part that is gone | `Ship::StaticUpdate`, and the shield value that the parts add up to | Medium. Today all generators share one store, so each one's part has to be kept apart |
-| The dampener and the module as parts | `data/modules/Equipment/Internal.lua` | Small |
+| The Inertia Field Dampener as a part | `data/modules/Equipment/Internal.lua` | Small |
 | A button, the glow, and the display of the charge | Screens and shaders | Medium |
 | Power generators, their fuels, and the heat gauge | Parts, goods, `Ship::StaticUpdate`, one display | Large. Shields and the field only, see sec. 3.3 |
 
-**Order:** first the dampener, 25%, with the shield charge of today, which needs no power generators, and fights measured before and after (`measure-fights.sh`). Then power generators and heat, then the 10%.
+**Order:** first the Inertia Field Dampener, 25%, with the shield charge of today, which needs no power generators, and fights measured before and after (`measure-fights.sh`). Then power generators and heat, then the 10%.
 
-**Release:** the dampener in r4 (Chris). (Proposed) Power generators, heat and the upgrade to 10% in r5, where the new goods are.
+**Release:** the Inertia Field Dampener in r4 (Chris). (Proposed) Power generators, heat and the upgrade to 10% in r5, where the new goods are.
 
 ## 11. Open, for Chris
 
-1. Is tech level 9 right for the dampener (sec. 8)?
-2. Shield or field from the same generator, one at a time (sec. 2)?
-3. Power and heat: only for shields and the field at first (sec. 3.3)?
+1. Shield or field from the same generator, one at a time (sec. 2)?
+2. Power and heat: only for shields and the field at first (sec. 3.3)?
 
 ## History
 
 | When | What |
 | --- | --- |
-| 2026-12-31 | The name: inertia field dampener. It is sold in shops, in r4 (Chris). Sec. 8 has the tech levels of the stations around Sol. |
+| 2026-12-31 | Tech level 9 is decided, and the name is written with capitals: Inertia Field Dampener (Chris). |
+| 2026-12-31 | The name: Inertia Field Dampener. It is sold in shops, in r4 (Chris). Sec. 8 has the tech levels of the stations around Sol. |
 | 2026-12-30 | Two fields, 25% and 10%, that protect the crew too. No couch (Chris). The formula by generator size and the tables of other percentages are gone. |
 | 2026-12-30 | First version, with power generators, fuels and heat (Chris). |
