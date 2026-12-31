@@ -12,7 +12,7 @@ metadata:
 **What this is.** Every change we carry in one of upstream's files. Check each upstream merge against it, because a merge
 can undo a change without any error.
 
-**The next number is cs85.** cs78 and cs83 are on branches of their own. cs13 was not used here. cs28, cs31, cs43, cs44, cs46, cs48 to cs50, cs55, cs60, cs65 to cs71, cs73 and cs75 to cs77 are on branches of their own or kept for one. cs64 is a design only. Numbers are never used twice.
+**The next number is cs86.** cs78 and cs83 are on branches of their own. cs13 was not used here. cs28, cs31, cs43, cs44, cs46, cs48 to cs50, cs55, cs60, cs65 to cs71, cs73 and cs75 to cs77 are on branches of their own or kept for one. cs64 is a design only. Numbers are never used twice.
 
 | # | Change set | Status | Document | Work item |
 | --- | --- | --- | --- | --- |
@@ -24,6 +24,7 @@ can undo a change without any error.
 | cs06 | The version on the screen | `COMMITTED` | [cs06-version-on-screen.md](cs06-version-on-screen.md) | B-074 |
 | cs07 | Missions with a story, and the agent that writes them | `LIVE-VERIFIED` | [cs07-story-missions.md](cs07-story-missions.md) | B-069 |
 | cs08 | Scanning ships, pilots with different skill, the chance of winning | `COMMITTED` | [cs08-scan-and-pilots.md](cs08-scan-and-pilots.md) | B-072, B-075, B-076 |
+| cs85 | Automatic runs: the game runs at once, and the AI may fly if the player allowed it | `LIVE-VERIFIED` | [cs85-automatic-runs.md](cs85-automatic-runs.md) | B-375 |
 | cs84 | Start the game with a saved game | `LIVE-VERIFIED` | [cs84-start-options.md](cs84-start-options.md) | B-372 |
 | cs79 | Slow moves without the autopilot | `LIVE-VERIFIED` | [cs79-slow-moves.md](cs79-slow-moves.md) | B-346 |
 | cs82 | Select and copy text in the AI copilot window, and the player's words in green | `LIVE-VERIFIED` | [cs82-copilot-copy.md](cs82-copilot-copy.md) | B-362 |
@@ -123,6 +124,7 @@ What an upstream merge could break, per change set.
 - **cs32:** upstream may add an autopilot command of its own at the end of `CmdName` in `src/ShipAICmd.h`. The number is in saved games, so ours must then move behind it. It may also change
   `Projectile::StaticUpdate`, `AICmdKamikaze`, which catches the pieces, or the groups of `GunManager`. Then run the test `mining`.
 - **cs37:** upstream may change how far the radar or the labels in space reach. `verify-fork.sh` then fails: take the new numbers into `Sensors.lua`.
+- **cs85:** upstream may change how `GameConfig` takes the options of the command line. An option that begins with `AiMay` must still be ignored. Then run the test `automatic-run`.
 - **cs84:** upstream may add such an option itself: then drop ours. It may change `Game.LoadGame`, `Game.ListSaves`, or how the main menu calls its modules. Then run the test `start-options`.
 - **cs79:** upstream may add an autopilot command of its own to `CmdName` in `src/ShipAICmd.h`. The number is in saved games, so ours must then move behind it. It may change `Player::ManualDocking` in `src/Player.h`: without ours the open entrance of a station is a wall. It may give the walls of a station their own speed in `hitCallback` of `src/Space.cpp`: compare with cs79 sec. 4, and fly the autopilot out of a station. Then run the test `slow-moves`.
 - **cs82:** a new version of Dear ImGui may break lines in `InputTextMultiline` in another way, or allow a width of 0 for the scrollbar. Then the selection no longer lies on the text: `unit` fails. Upstream may also change the buffer in `l_pigui_input_text`.
@@ -166,6 +168,7 @@ What an upstream merge could break, per change set.
 
 | When | What |
 | --- | --- |
+| 2026-12-31 | cs85. |
 | 2026-12-31 | cs84. |
 | 2026-12-31 | cs79. |
 | 2026-12-31 | cs81. |

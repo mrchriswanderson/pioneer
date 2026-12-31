@@ -20,6 +20,14 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-31 -- Automatic runs
+
+**Work item:** B-375, [issue 380](https://github.com/mrchriswanderson/pioneer/issues/380)
+**Status:** `LIVE-VERIFIED` in hidden games
+
+- [cs85](change-sets/cs85-automatic-runs.md): with `RunAfterLoad=1` a game that is loaded at the start runs at once.
+- New check box under "AI Copilot control": "After an automatic start, the AI may fly at once". It is off, and only the player can switch it on.
+
 ## 2026-12-31 -- Start the game with a saved game
 
 **Work item:** B-372, [issue 375](https://github.com/mrchriswanderson/pioneer/issues/375)
