@@ -112,7 +112,7 @@ So the analyzer turns a blind jump into a choice, which fits B-244. A reading pu
 - **A story cloud looks like any other.** Only people, a letter, a mission or a reading tell you that this one is special.
 - **The first story: the player's grandfather** (Chris, 2026-12-30). A cloud carries the signature of his ship, a rare and lucky sight. You go in, find the next one in the next system, and so on,
   through a few systems with interesting things on their planets. (Proposed) The analyzer gets one more line for every stray cloud, "Signature", which nearly always says "none". And the trail needs an exception to the rule above:
-  the way back and the next cloud are open in one system. [Map design](2026-12-29-map-discovery.md) sec. 5.2.
+  the way back and the next cloud are open in one system. At the end the grandfather sits in a broken escape pod that cannot go into a cloud (Chris). [Map design](2026-12-29-map-discovery.md) sec. 5.2.
 
 ## 4. Time
 
