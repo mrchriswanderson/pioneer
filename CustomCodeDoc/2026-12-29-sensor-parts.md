@@ -526,6 +526,25 @@ Chris, 2026-12-31, with the ship inside Clarke's Station: "when I zoom in on the
 
 **Done when:** with the ship docked at Clarke's Station and the map zoomed in, the icon of the ship is inside the circle, and the number under it is the same as the distance that Lua measures. After 20 km the number goes away. Other ships keep their icons and names, without circles. In a new game the station's dashed circle is there and those of planets and moons are not, and the button hides it. Then a picture goes into the wiki page, and the page is published with r4, not before.
 
+### 5.11 The path of a ship only when you click it (B-392)
+
+Chris, 2026-12-31: "Can we have an object option for ships in the System Map to not display the flight path blue line but only when it is clicked to display the flight line? Add to r4": [issue 411](https://github.com/mrchriswanderson/pioneer/issues/411).
+
+**Today** (read in the code at `6fe9d948f`): "Ship Display Mode" in the map's settings has "Ships Only" and "Ships with Orbits". With orbits every flying ship has a blue line, and the clicked one an orange line. Without them the clicked ship has none either.
+
+**How it works (Proposed):**
+
+- **A third choice, "Ships, Path of the Clicked One".** Icons and names of all ships stay.
+- **A click on a ship** shows its path, in the orange of today. A click on another object moves on to that one, and a click on empty space hides it.
+- **The same click opens the panel with the ship's data** (B-389). Closing the panel leaves the path.
+- **It is the choice from the start**, also for a player who has "Ships with Orbits" now. After that the map remembers what is chosen, as today.
+- **Our own path and the orbits of planets, moons and stations** stay as they are.
+- **A docked or landed ship** has no path, as today.
+
+**How to build it:** a new value of `ShipDrawing` in `src/SystemView.h`, and `SystemView::AddShipTracks` then draws the line only for the selected ship. The choice goes to the end of the list in `data/pigui/modules/system-view-ui.lua`. A new name for the setting makes it the choice from the start, also for a player who has saved another one. It does not need the sensors.
+
+**Why a second click on the same ship does not hide it:** two clicks are a double click, which brings the map to the ship.
+
 ## 6. Being seen, and hiding
 
 Chris, 2026-12-29: "If other ships have better sensors and arrays then they can see us. We also want cloaking and different levels and also we should have a scanner we can use to scan when we want that does not track but create a ping,
@@ -1258,6 +1277,7 @@ Chris, 2026-12-30: "Have a bunch of different elements and other things and add 
 
 | When | What |
 | --- | --- |
+| 2026-12-31 | New, sec. 5.11: the path of a ship only when you click it (Chris). How it works is a proposal. |
 | 2026-12-31 | Sec. 5.10: the gray circle around a station is decided, icons stay as they are, and ships get no circles (Chris). The station's sphere starts on: a proposal. |
 | 2026-12-31 | New, sec. 5.10: how large a station is on the system map, the distance under the ship, and the spheres (Chris). The number without words is decided, the rest is a proposal. |
 | 2026-12-31 | Decided (Chris): the proximity sensor is a real part to buy and install, in r4. The numbers stay a proposal. |

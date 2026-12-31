@@ -57,7 +57,7 @@ In the code it does, on the radar and in the window: nothing there drops it. Thr
 
 ## 4. The panel (Proposed)
 
-**One panel for every dot:** on the radar, through the window and on the system map. It looks like the one on the map, stands at the same place, and has the same lines in the same order. It shows the object that was clicked last, also when the autopilot or the AI copilot chose it. It closes with an X, and opens again with the next click.
+**One panel for every dot:** on the radar, through the window and on the system map. It looks like the one on the map, stands at the left too, and has the same lines in the same order. It shows the object that was clicked last, also when the autopilot or the AI copilot chose it. It closes with an X, and opens again with the next click.
 
 | Object | Always | More, with the right part on board |
 | --- | --- | --- |
