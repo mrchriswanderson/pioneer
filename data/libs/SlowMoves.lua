@@ -65,6 +65,16 @@ end
 
 function M.running() return move ~= nil end
 
+-- The station in orbit that the ship is caught in, or nil: hardly any room on three sides or more
+function M.caught()
+	local at, tight = place(), 0
+	if not at or not at.turning then return end
+	for _, way in pairs(WAYS) do
+		if Game.player:GetFreeWay(way, 1) < 0.3 then tight = tight + 1 end
+	end
+	return tight >= 3 and at.body or nil
+end
+
 -- For the AI: only looks, and changes nothing
 function M.look()
 	local P, at = Game.player, place()

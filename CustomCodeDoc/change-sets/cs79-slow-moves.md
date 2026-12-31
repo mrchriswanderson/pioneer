@@ -12,9 +12,9 @@ metadata:
 | | |
 | --- | --- |
 | **Change set** | cs79 |
-| **Work item** | B-346, [issue 334](https://github.com/mrchriswanderson/pioneer/issues/334). For r3.2 |
+| **Work item** | B-346, [issue 334](https://github.com/mrchriswanderson/pioneer/issues/334), and B-353, [issue 342](https://github.com/mrchriswanderson/pioneer/issues/342). For r3.2 |
 | **Status** | `IN PROGRESS` |
-| **Touches** | `src/ShipAICmd.h`, `src/ShipAICmd.cpp`, `src/enum_table.cpp`, `src/Ship.h`, `src/Ship-AI.cpp`, `src/Player.h`, `src/lua/LuaShip.cpp` |
+| **Touches** | `src/ShipAICmd.h`, `src/ShipAICmd.cpp`, `src/enum_table.cpp`, `src/Ship.h`, `src/Ship-AI.cpp`, `src/Player.h`, `src/Player.cpp`, `src/Space.cpp`, `src/lua/LuaShip.cpp` |
 | **Our own files** | New: `src/ShipAICmdMove.cpp`, `data/libs/SlowMoves.lua`, `CustomCodeBuildScripts/tests/slow-moves.sh`. Changed: `AIBridge.lua`, `copilot/src/server.ts` |
 | **Related** | B-347 (programs of the ship computer) and B-350 (a proximity sensor), both r4. [cs53](cs53-autopilot-arrival.md) corrects the autopilot itself |
 
@@ -49,7 +49,20 @@ On 2026-12-31 a ship stuck to the inside of an orbital station. The autopilot pu
 - **It also stops** at a touch once the ship was free for 2 s, at 3% less hull, when it does not get any farther for 8 s, and when it takes too long. Time stays at 1x.
 - **`careless`** does not look ahead and goes at 2 m/s at most, for a ship that is stuck so tightly that every push is refused.
 
-## 4. Limits
+## 4. The wall of a station that turns (B-353)
+
+| | |
+| --- | --- |
+| **What the original does** | `hitCallback` in `src/Space.cpp`, the branch in which one body cannot move: it uses only the speed of the ship, for the push, the damage and the friction. Compared at upstream `5aa96504b`. Their report pioneerspacesim/pioneer#6172 looks like it |
+| **Why we changed it** | The wall moves at 4 m/s and more, 100 m from the axis. A ship that turned along and only touched it was kicked again and again: 3% of the hull in 22 s for holding still |
+| **What ours does** | For a ship that moves along on purpose (`MovesAlongWith`: a slow move, or the game's own control when it follows the turning of the station) only the speed between the two counts |
+| **Not for the autopilot** | It stands still in space. With the wall's speed in every touch the wall hit it for real, and it lost 14% instead of 3% and did not come free. So for all other ships nothing changes |
+
+Two smaller changes for slow moves only: a ship that pushes itself away at less than 0.3 m/s is no longer set to 0 at each touch, or it sticks to the wall for good. And the thrusters work at once after a launch (`AITimeStep` in `src/Ship-AI.cpp`), or the ship sinks into the pad.
+
+**The autopilot still does not know how to get out of a structure that turns.** The AI copilot gets a warning when it orders a flight with a ship that is caught. A correction is a work item of its own.
+
+## 5. Limits
 
 - The lines are about a seventh of the ship's width apart. A thin pole between two of them is not seen.
 - Other ships count where they are now, not where they will be.
@@ -57,13 +70,15 @@ On 2026-12-31 a ship stuck to the inside of an orbital station. The autopilot pu
 - `CMD_MOVE` is a number in saved games. A game that is saved during a move does not open in an older version.
 - The copilot does not remember the move after loading. The ship finishes it, or its present part.
 
-## 5. Tests
+## 6. Tests
 
 | What | Result |
 | --- | --- |
 | Unit tests, `lua-names`, the copilot's tests, `verify-fork.sh` | Passed on 2026-12-31 |
 | `slow-moves`, a hidden game | Not run yet |
-| A ship that is stuck in a station | Not run yet |
+| A saved game with a ship that is stuck in Clarke's Station, by a test script, in hidden games | Passed on 2026-12-31: free and 1.5 km outside after about 3 minutes, 0.2% of the hull lost |
+| The same ship, after the autopilot pushed it deeper in: dock, stop after 6 s, dock again, stop | One push of 25 m with `careless` brought it out in 28 s, 0.4% lost. With looking it only moved back and forth between two walls |
+| The autopilot alone, dock, stop, dock again | As before the change: 3% lost, free after about 20 s |
 
 ## History
 

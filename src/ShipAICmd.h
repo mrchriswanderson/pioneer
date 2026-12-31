@@ -365,6 +365,7 @@ public:
 	virtual void SaveToJson(Json &jsonObj);
 	virtual void PostLoadFixup(Space *space);
 	virtual void OnDeleted(const Body *body);
+	bool IsGoing() const { return m_kind == GO; }
 
 private:
 	bool HoldAttitude(const Ship *ship, double timeStep);

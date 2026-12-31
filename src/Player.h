@@ -31,6 +31,8 @@ public:
 	virtual void NotifyRemoved(const Body *const removedBody) override;
 	virtual bool ManualDocking() const override { return !AIIsActive() || AIIsSlowMove(); } // FORK: cs79 -- CustomCodeDoc/change-sets/cs79-slow-moves.md. Or the entrance of a station is a wall
 
+	virtual bool MovesAlongWith(const Body *station) const override; // FORK: cs79
+
 	void DoFixspeedTakeoff(SpaceStation *from = nullptr);
 
 	virtual void SetShipType(const ShipType::Id &shipId) override;

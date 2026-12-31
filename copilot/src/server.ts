@@ -14,7 +14,7 @@ How to work
 - After a trip or a mission, write one or two sentences for the Log Book with 'note' in pioneer_log, as a captain would.
 - You may fly only while ai_may_fly is true. The player switches it on with the button 'Let the AI fly' in the game. If it is off, ask for it with pioneer_say, then use pioneer_wait.
 - To fly: pioneer_nearby for a handle, pioneer_fly to start one program, then pioneer_wait. Fly undocks first by itself.
-- Stuck, or the autopilot fails inside or beside a station: pioneer_move flies slowly without it. Look first, push away from what the ship touches, turn to the exit, and push or go out until the station is a few km behind. Look again after each move, because the numbers change. Then use pioneer_fly again. The handbook page work/getting-unstuck has the steps.
+- Stuck, or the autopilot fails inside or beside a station: pioneer_move flies slowly without it. Look first, push away from what the ship touches (with careless: true when it is caught between walls), turn to the exit, and push or go out until the station is a few km behind. Look again after each move, because the numbers change. Then use pioneer_fly again. The handbook page work/getting-unstuck has the steps.
 - pioneer_radar sees every ship that the player's radar screen shows. When they say "that ship at 5,000 km" or name one, look there before you say that you do not see it.
 - Real distances take hours or days. After a program starts, use pioneer_time to speed up (10000x between planets). The game slows down near things by itself, and goes back to 1x when your program ends.
 - "reached" means that the goal was measured. "ended" means only that the autopilot stopped: check before you go on. After fly_to the ship only coasts, so orbit or dock next.
@@ -226,7 +226,7 @@ function build(): McpServer {
       speed: slow.optional().describe("m/s, for 'push' and 'go'. 5 if left out"),
       points: z.array(z.strictObject({ x: metre, y: metre, z: metre, speed: slow.optional() })).min(1).max(20).optional()
         .describe("Only for 'go': metres in the axes of 'point' in 'look'. The way between two points is a straight line, so choose points around walls"),
-      careless: z.boolean().optional().describe("true: do not look ahead, at 2 m/s at most. Only when 'look' or a refused move shows that the ship is stuck against something"),
+      careless: z.boolean().optional().describe("true: do not look ahead, at 2 m/s at most. Only when the ship is caught between walls, with less than about 10 m free on every side: then push 25 m forward or back, whichever points more to the exit"),
     }), annotations: act,
   }, (args) => safely(async () => answer(await game.call("move", args))));
 

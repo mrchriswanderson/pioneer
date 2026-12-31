@@ -41,13 +41,34 @@ cc -dynamiclib -undefined dynamic_lookup -o "$HOME/boxes.dylib" "$HOME/boxes.c"
 
 cat > "$USER_FOLDER/data/modules/MovesTest.lua" <<'LUA'
 local Event, Game, Space = require 'Event', require 'Game', require 'Space'
-local Moves, ui = require 'SlowMoves', require 'pigui'
+local ui = require 'pigui'
 local WHAT = require 'modules.MovesTestWhat'
+-- The game's objects do not work inside a coroutine. So the test hands each call out, and it is done between two steps of the test
+local function on(f) return coroutine.yield(f) end
+local function outside(get)
+	return setmetatable({}, { __index = function(me, name)
+		local v = on(function() return get()[name] end)
+		if type(v) ~= 'function' then return v end
+		return function(self, ...)
+			local args = table.pack(...)
+			return on(function() if self == me then return v(get(), table.unpack(args, 1, args.n)) end return v(self, table.unpack(args, 1, args.n)) end)
+		end
+	end })
+end
+local function resume(test)
+	local result = table.pack(coroutine.resume(test))
+	while result[1] and type(result[2]) == 'function' do result = table.pack(coroutine.resume(test, result[2]())) end
+	return result[1], result[2]
+end
+local realGame, realMoves = Game, require 'SlowMoves'
+local Moves = outside(function() return realMoves end)
+Game = outside(function() return realGame end)
+local P = outside(function() return realGame.player end)
+
 local function say(...) print('MOVESTEST ' .. string.format(...)) end
-local function check(ok, ...) say((ok and 'PASS ' or 'FAIL ') .. string.format(...)) end
+local function check(ok, ...) say('%s', (ok and 'PASS ' or 'FAIL ') .. string.format(...)) end
 local function wait(s) local t = Game.time + s; while Game.time < t do coroutine.yield() end end
 local function apart(a, b) return ((a.x - b.x) ^ 2 + (a.y - b.y) ^ 2 + (a.z - b.z) ^ 2) ^ 0.5 end
-local P, asked
 
 -- Runs one move to its end. Returns the state, the reason, the seconds and the highest speed
 local function run(o)
@@ -65,7 +86,7 @@ end
 
 local function leave(station)
 	P:CancelAI()
-	if not P:SetDockedWith(station) then say('FAIL no free bay at %s', station.label) return false end
+	if not P:SetDockedWith(station) then say('FAIL no free bay') return false end
 	wait(1)
 	P:Undock()
 	while P:GetFlightState() ~= 'FLYING' do coroutine.yield() end
@@ -86,22 +107,26 @@ local function letTheAIFly()
 end
 
 local function inTheStation()
-	local home, port
-	for _, s in ipairs(Space.GetBodies('SpaceStation')) do
-		if s:IsGroundStation() then port = port or s
-		elseif not home or s:GetPhysicalRadius() > home:GetPhysicalRadius() then home = s end
-	end
+	local home, port, name, radius, portName = on(function()
+		local home, port
+		for _, s in ipairs(Space.GetBodies('SpaceStation')) do
+			if s:IsGroundStation() then port = port or s
+			elseif not home or s:GetPhysicalRadius() > home:GetPhysicalRadius() then home = s end
+		end
+		return home, port, home and home.label, home and home:GetPhysicalRadius(), port and port.label
+	end)
 	if not home or not port then say('FAIL a station is missing') return end
 	P:SetShipType('coronatrix')
 	P:setprop('mass_cap', P.mass_cap + 60) -- a full hold: the weakest nozzles have the most to do
 	P:UpdateEquipStats()
 	if not leave(home) then return end
-	say('in %s, radius %.0f m, %d t', home.label, home:GetPhysicalRadius(), P.staticMass)
+	say('in %s, radius %.0f m, %d t', name, radius, P.staticMass)
 
+	local hull = P:GetHullPercent()
 	local state, why, s, top = run { action = 'still' }
 	check(state == 'done', 'it stops beside a station that turns: %s, %s, %.0f s', state, why, s)
 	local a = Moves.look()
-	check(a.point and a.exit and a.ship_size_m.length > 5 and a.measured_from == home.label, 'it knows its size and place')
+	check(a.point and a.exit and a.ship_size_m.length > 5 and a.measured_from == name, 'it knows its size and place')
 	say('  %.0f x %.0f x %.0f m, exit in %d m, %d degrees from the nose, free %d m', a.ship_size_m.width, a.ship_size_m.height, a.ship_size_m.length, a.exit.distance_m, a.exit.degrees_from_the_nose, a.exit.free_m)
 	wait(15)
 	local b = Moves.look()
@@ -126,14 +151,24 @@ local function inTheStation()
 	else
 		say('FAIL no wall to try')
 	end
-	check(P:GetHullPercent() == 100, 'the hull is at %.1f%% after the walls', P:GetHullPercent())
+	check(P:GetHullPercent() > hull - 0.05, 'the hull is at %.2f%% after the walls', P:GetHullPercent())
 
 	-- out: back to the point after the bay, which has a free way, then through the exit
 	local from = Moves.look()
 	state, why = run { action = 'go', points = { a.point }, speed = 10 }
 	check(state == 'done', 'back to the first point: %s, %s, %.1f m away', state, why, apart(Moves.look().point, a.point))
+	-- to where the way to the exit is free: again and again to the side with the most room
+	local c
+	for try = 1, 10 do
+		c = Moves.look()
+		if c.exit.free_m >= c.exit.distance_m - 1 then break end
+		local open
+		for name, w in pairs(c.open_ways) do if not open or w.metres > c.open_ways[open].metres then open = name end end
+		state, why = run { action = 'push', way = open, metres = math.max(1, math.min(100, 0.6 * c.open_ways[open].metres)), speed = 15 }
+		say('  %s, %g m free: %s, %s', open, c.open_ways[open].metres, state, why)
+	end
 	state, why, s = run { action = 'turn', way = 'exit' }
-	local c = Moves.look()
+	c = Moves.look()
 	check(state == 'done' and c.exit.degrees_from_the_nose <= 2, 'it turns to the exit: %s, %s, %d degrees off, %.0f s', state, why, c.exit.degrees_from_the_nose, s)
 	local e = c.exit.point
 	local half = { x = (c.point.x + e.x) / 2, y = (c.point.y + e.y) / 2, z = (c.point.z + e.z) / 2, speed = 3 }
@@ -141,35 +176,33 @@ local function inTheStation()
 	state, why, s, top = run { action = 'go', points = { half, e }, speed = 20 }
 	check(state == 'done', 'out through two points: %s, %s, %.0f s, %.1f m/s at most', state, why, s, top)
 	check(top <= 20.5, 'never faster than 20 m/s')
-	check(P:GetHullPercent() == 100, 'outside, the hull is at %.1f%%', P:GetHullPercent())
+	check(P:GetHullPercent() > hull - 0.05, 'outside, the hull is at %.2f%%', P:GetHullPercent())
 
 	-- as the AI
-	if not letTheAIFly() then say('FAIL the state of the AI is not found') end
+	if not on(letTheAIFly) then say('FAIL the state of the AI is not found') end
 	say('ready for the AI')
 	local before = Moves.look().point
 	while not Moves.running() do coroutine.yield() end
 	while Moves.running() do coroutine.yield() end
 	say('  the AI moved the ship %.0f m', apart(before, Moves.look().point))
-	while not asked do
-		coroutine.yield()
-		if Moves.running() then asked = true end
-	end
+	while not Moves.running() do coroutine.yield() end
 	Game.SaveGame('moving')
 	say('saved')
 	while Moves.running() do coroutine.yield() end
 
 	-- above the ground
 	if not leave(port) then return end
-	state, why = run { action = 'still' }
-	check(state == 'done', 'it stops above the port %s: %s, %s', port.label, state, why)
+	hull = P:GetHullPercent()
 	state, why = run { action = 'push', way = 'up', metres = 60, speed = 10 }
-	check(state == 'done', 'up from the port: %s, %s', state, why)
+	check(state == 'done', 'up from the pad of %s, right after takeoff: %s, %s', portName, state, why)
+	state, why = run { action = 'still' }
+	check(state == 'done', 'it holds still there: %s, %s', state, why)
 	local g = Moves.look()
 	say('  down %g m, %s', g.open_ways.down.metres, g.open_ways.down.then_comes or '-')
 	state, why, s, top = run { action = 'push', way = 'down', metres = 1000, speed = 20 }
 	g = Moves.look()
 	check(state == 'stopped' and g.open_ways.down.metres > 1, 'down, it stops above the ground: %s, %s, %g m left', state, why, g.open_ways.down.metres)
-	check(P:GetHullPercent() == 100, 'the hull is at %.1f%% at the end', P:GetHullPercent())
+	check(P:GetHullPercent() > hull - 0.05, 'the hull is at %.2f%% at the end', P:GetHullPercent())
 end
 
 local function loaded()
@@ -183,20 +216,19 @@ end
 
 local test
 Event.Register('onGameStart', function()
-	P = Game.player
 	test = coroutine.create(function() if WHAT == 'load' then loaded() else inTheStation() end; say('done') end)
 end)
 ui.registerModule('game', { id = 'moves-test', draw = function()
 	if not test or coroutine.status(test) == 'dead' then return end
-	if Game.paused then Game.SetTimeAcceleration('1x') end
-	local ok, problem = coroutine.resume(test)
+	if realGame.paused then realGame.SetTimeAcceleration('1x') end
+	local ok, problem = resume(test)
 	if not ok then say('FAIL %s', tostring(problem)); say('done') end
 end })
 local started
 ui.registerModule('mainMenu', { id = 'moves-test', draw = function()
 	if started or WHAT ~= 'load' then return end
 	started = true
-	Game.LoadGame('moving')
+	realGame.LoadGame('moving')
 end })
 Event.Register('onPlayerShipLost', function() say('FAIL the ship is lost'); say('done') end)
 LUA

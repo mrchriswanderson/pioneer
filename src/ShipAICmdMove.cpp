@@ -31,6 +31,7 @@ static constexpr double CARELESS_SPEED = 2.0;		 // m/s, when the ship does not l
 static constexpr double GAP = 2.0;					 // metres that stay free before something in the way
 static constexpr double THERE = 0.3;				 // metres: near enough to the point
 static constexpr double STALLED_SECONDS = 8.0;		 // without coming nearer
+static constexpr double PUSH_SECONDS = 1.0;		 // and after so many it pushes harder
 static constexpr double TURN_RATE = DEG2RAD(10.0);	 // each second
 static constexpr double TURN_LAG = DEG2RAD(5.0);	 // the ship may be so far behind the turn
 static constexpr double TURN_AHEAD = DEG2RAD(25.0);	 // so far ahead the ship looks for what nose and tail could hit
@@ -115,7 +116,8 @@ static double WayToGround(const Ship *ship, const Planet *planet, const vector3d
 }
 
 // Points on the hull, seen from ahead along a direction, all in the ship's own axes
-static std::vector<vector3d> HullPoints(const Ship *ship, const vector3d &d)
+// thick: the metres of ship behind each point, up to half a metre
+static std::vector<vector3d> HullPoints(const Ship *ship, const vector3d &d, std::vector<double> *thick = nullptr)
 {
 	const vector3d side = d.Cross(std::abs(d.y) < 0.9 ? vector3d(0.0, 1.0, 0.0) : vector3d(1.0, 0.0, 0.0)).Normalized();
 	const vector3d other = side.Cross(d);
@@ -140,7 +142,13 @@ static std::vector<vector3d> HullPoints(const Ship *ship, const vector3d &d)
 			own.triIdx = -1;
 			own.dist = float(front - back + 2.0);
 			ship->GetGeom()->GetGeomTree()->TraceRay(vector3f(across + d * (front + 1.0)), vector3f(-d), &own);
-			if (own.triIdx != -1) points.push_back(across + d * (front + 1.0 - own.dist));
+			if (own.triIdx == -1) continue;
+			points.push_back(across + d * (front + 1.0 - own.dist));
+			if (!thick) continue;
+			own.triIdx = -1;
+			own.dist = 0.5f;
+			ship->GetGeom()->GetGeomTree()->TraceRay(vector3f(points.back() - d * 0.02), vector3f(-d), &own);
+			thick->push_back(own.triIdx == -1 ? 0.5 : 0.8 * own.dist);
 		}
 	}
 	return points;
@@ -177,10 +185,12 @@ double SlowMove::FreeWay(const Ship *ship, const vector3d &dir, double reach, co
 	const vector3d d = (dir * orient).Normalized();
 
 	double free = reach;
-	for (const vector3d &point : HullPoints(ship, d)) {
-		// From half a metre inside the hull, or the ship does not see a wall that it touches
+	std::vector<double> thick;
+	const std::vector<vector3d> points = HullPoints(ship, d, &thick);
+	for (size_t i = 0; i < points.size(); i++) {
+		// From a little inside the hull, or the ship does not see a wall that it touches. But not from behind a thin wing: there may be the pad
 		const Body *found = nullptr;
-		const double way = Trace(ship, space, ship->GetPosition() + orient * (point - d * 0.5), dir, free + 0.5, found) - 0.5;
+		const double way = Trace(ship, space, ship->GetPosition() + orient * (points[i] - d * thick[i]), dir, free + thick[i], found) - thick[i];
 		if (!found || way >= free) continue;
 		free = std::max(0.0, way);
 		what = found;
@@ -378,7 +388,9 @@ bool AICmdMove::TimeStepUpdate()
 		if (left > THERE) {
 			// Gently faster, and never so fast that the ship cannot stop before the point or the wall: v * v = 2 * a * s
 			const double best = std::min({ m_amount, 0.9 * sqrt(2.0 * accel * left), 0.05 + 0.5 * left });
-			want = dir * std::min(best, std::max(0.0, along) + accel * timeStep);
+			// When something holds the ship, it pushes with all that the thrusters have, still only up to 2 m/s
+			const double push = m_stalled > PUSH_SECONDS ? CARELESS_SPEED : std::max(0.0, along) + accel * timeStep;
+			want = dir * std::min(best, push);
 			ended = false;
 			m_stalled = along < 0.05 ? m_stalled + timeStep : 0.0;
 			if (m_stalled > STALLED_SECONDS) return true;

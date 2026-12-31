@@ -1931,7 +1931,9 @@ local commands = {
 		if state == 'FLYING' then p.state = 'flying' else letGo(state) end
 		S.program = p
 		chatLine('note', label .. ' started')
-		return { started = programInfo(p), replaced = replaced, next = 'use pioneer_wait; pioneer_time makes a long trip shorter' }
+		local caught = state == 'FLYING' and require 'SlowMoves'.caught() -- cs79
+		return { started = programInfo(p), replaced = replaced, next = 'use pioneer_wait; pioneer_time makes a long trip shorter',
+			warning = caught and 'the ship is caught in ' .. caught.label .. '. The autopilot does not know how to get out of there and costs hull. Better: pioneer_move, look first' or nil }
 	end },
 
 	-- cs79: without the autopilot. 'look' needs no permission. This file has no room for another local name at its top (B-333)

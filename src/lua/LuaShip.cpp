@@ -1513,7 +1513,7 @@ static int l_ship_get_free_way(lua_State *l)
 /*
  * Method: GetStationExit
  *
- * The nearest point before the entrance of the orbital station that the ship is at, where docking ships wait
+ * A point before an entrance of the orbital station that the ship is at, where docking ships wait: the nearest one with a free way, or the nearest one
  *
  * Returns:
  *
@@ -1526,11 +1526,19 @@ static int l_ship_get_station_exit(lua_State *l)
 	if (s->GetFlightState() != Ship::FLYING || !SlowMove::FindPlace(s, place) || !place.IsOrbital()) return 0;
 	const SpaceStationType *type = static_cast<const SpaceStation *>(place.body)->GetStationType();
 	vector3d best(0.0);
+	bool bestFree = false;
 	for (unsigned int port = 0; port < type->NumDockingPorts(); port++) {
 		SpaceStationType::positionOrient_t at;
 		if (!type->GetShipApproachWaypoints(port, DockStage::APPROACH1, at)) continue;
 		const vector3d way = place.body->GetPosition() + place.body->GetOrient() * at.pos - s->GetPosition();
-		if (best.LengthSqr() <= 0.0 || way.LengthSqr() < best.LengthSqr()) best = way;
+		if (best.LengthSqr() > 0.0 && bestFree && way.LengthSqr() >= best.LengthSqr()) continue;
+		const Body *what = nullptr;
+		const double length = way.Length();
+		const bool free = length < 1.0 || SlowMove::FreeWay(s, way / length, length, what) >= length - 1.0;
+		if (best.LengthSqr() > 0.0 && free == bestFree && way.LengthSqr() >= best.LengthSqr()) continue;
+		if (bestFree && !free) continue;
+		best = way;
+		bestFree = free;
 	}
 	if (best.LengthSqr() <= 0.0) return 0;
 	LuaPush<vector3d>(l, best * s->GetOrient());
