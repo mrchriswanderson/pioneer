@@ -3,7 +3,7 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/measure-ships.sh
-# Version: 1.1.0
+# Version: 1.3.0
 # Changed: 2026-12-30 06:59:54 PM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
@@ -14,9 +14,12 @@
 #   station. It writes one line of JSON for each flight: time, fuel, damage, and the degrees turned (with cs74). Run it for a new ship, and
 #   before and after a change of thrusters, fuel or the autopilot. It also tells where a ship was when its hull was hit.
 #
-#   measure-ships.sh [--ships A,B] [--test NAME] [--km N] [--rounds N] [--limit N]
+#   measure-ships.sh [--ships A,B] [--test A,B] [--empty] [--gap N] [--trace N] [--km N] [--rounds N] [--limit N]
 #     --ships A,B    only these ships, such as coronatrix,ac33. All ships if left out
-#     --test NAME    only one of: trip (with its docking), land, takeoff, leave
+#     --test A,B     only these: trip (with its docking), land, takeoff, leave
+#     --empty        without cargo. The tank stays full
+#     --gap N        for trip and leave: N seconds between two ships, so that they don't ram each other at the station
+#     --trace N      notes every N seconds where each ship is
 #     --km N         where the trip begins, from 50 to 1000 km from the station (100)
 #     --rounds N     how often each test is flown (1). The direction is new each time
 #     --limit N      real seconds, after which the game is stopped (1200)
@@ -35,13 +38,20 @@ ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 SHIPS=
 TESTS="'trip', 'land', 'takeoff', 'leave'"
 KM=100
+EMPTY=false
+GAP=0
+TRACE=nil
 ROUNDS=1
 LIMIT=1200
 while [ $# -gt 0 ]; do
   case "$1" in
     -h|--help) usage; exit 0 ;;
     --ships)   SHIPS=${2:-}; [[ "$SHIPS" =~ ^[a-z0-9_]+(,[a-z0-9_]+)*$ ]] || wrong "--ships needs names, such as coronatrix,ac33"; shift ;;
-    --test)    case "${2:-}" in trip|land|takeoff|leave) TESTS="'$2'" ;; *) wrong "--test needs trip, land, takeoff or leave" ;; esac; shift ;;
+    --test)    [[ "${2:-}" =~ ^(trip|land|takeoff|leave)(,(trip|land|takeoff|leave))*$ ]] || wrong "--test needs trip, land, takeoff or leave, or some of them, such as land,leave"
+               TESTS="'${2//,/', '}'"; shift ;;
+    --empty)   EMPTY=true ;;
+    --gap)     GAP=${2:-}; [[ "$GAP" =~ ^[0-9]{1,3}$ ]] || wrong "--gap needs a number of seconds"; shift ;;
+    --trace)   TRACE=${2:-}; [[ "$TRACE" =~ ^[1-9][0-9]{0,3}$ ]] || wrong "--trace needs a number of seconds"; shift ;;
     --km)      KM=${2:-}; [[ "$KM" =~ ^[1-9][0-9]{1,3}$ ]] && [ "$KM" -ge 50 ] && [ "$KM" -le 1000 ] || wrong "--km needs a number from 50 to 1000"; shift ;;
     --rounds)  ROUNDS=${2:-}; [[ "$ROUNDS" =~ ^[1-9][0-9]?$ ]] || wrong "--rounds needs a number from 1 to 99"; shift ;;
     --limit)   LIMIT=${2:-}; [[ "$LIMIT" =~ ^[1-9][0-9]{1,4}$ ]] || wrong "--limit needs a number of seconds"; shift ;;
@@ -68,7 +78,7 @@ trap 'exit 130' INT TERM
 cp -Rc "$ROOT/data" "$WORK/data" 2>/dev/null || cp -R "$ROOT/data" "$WORK/data"
 mkdir -p "$WORK/data/modules/MeasureShips" "$WORK/home/Library/Application Support/Pioneer"
 cp "$ROOT/CustomCodeBuildScripts/measure/MeasureShips.lua" "$WORK/data/modules/MeasureShips/"
-echo "return { ships = { '${SHIPS//,/', '}' }, tests = { $TESTS }, km = $KM, rounds = $ROUNDS }" > "$WORK/data/modules/MeasureShips/Plan.lua"
+echo "return { ships = { '${SHIPS//,/', '}' }, tests = { $TESTS }, km = $KM, rounds = $ROUNDS, empty = $EMPTY, gap = $GAP, trace = $TRACE }" > "$WORK/data/modules/MeasureShips/Plan.lua"
 
 LOG="$WORK/log.txt"
 cd "$WORK"
@@ -84,7 +94,7 @@ while kill -0 "$game" 2>/dev/null && ! grep -q '\[SHIPS\] \(END\|ERROR\)' "$LOG"
   if [ "$now" -gt "$shown" ]; then shown=$now; grep '\[SHIPS\] PROGRESS' "$LOG" | tail -n 1 | sed 's/.*PROGRESS /... /' >&2; fi
 done
 sed -n 's/.*\[SHIPS\] PLACE /[measure-ships] /p' "$LOG" >&2
-sed -n 's/.*\[SHIPS\] HIT /hull lost: /p' "$LOG" >&2
+sed -n 's/.*\[SHIPS\] HIT /hull lost: /p; s/.*\[SHIPS\] TRACE /landing: /p' "$LOG" >&2
 sed -n 's/.*\[SHIPS\] RESULT //p' "$LOG"
 if grep -q '^BOX' "$LOG"; then echo "[measure-ships] The game reported errors, which may have changed the results:" >&2; grep '^BOX' "$LOG" | sort | uniq -c | head -n 5 >&2; fi
 if ! grep -q '\[SHIPS\] END' "$LOG"; then
@@ -97,4 +107,6 @@ fi
 # Change Log (oldest first; add new entries at the end)
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # 2026-12-30 - 1.0.0: First version (Chris: a test suite for ship designs).
+# 2026-12-31 - 1.3.0: Ships can come one after the other (--gap), because 28 at once rammed each other. Notes of a flight (--trace),
+#              an empty hold (--empty), several tests in one call, the closest ship at each hit, and a new try at a locked gate.
 #-------------------------------------------------------------------------------------/

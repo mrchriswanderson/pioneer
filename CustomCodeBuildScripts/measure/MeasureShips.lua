@@ -9,16 +9,17 @@
 local Commodities = require 'Commodities'
 local Event = require 'Event'
 local Game = require 'Game'
-local Plan = require 'modules.MeasureShips.Plan' -- written by measure-ships.sh: { ships, tests, km, rounds }
+local Plan = require 'modules.MeasureShips.Plan' -- written by measure-ships.sh: { ships, tests, km, rounds, empty, gap, trace }
 local ShipDef = require 'ShipDef'
 local Space = require 'Space'
 local Timer = require 'Timer'
 
 local STEP = 0.5          -- game seconds between two looks at a ship
-local LIMIT = { trip = 900, dock = 900, land = 7200, takeoff = 1800, leave = 900 } -- game seconds, after which a flight counts as not finished
+local LIMIT = { trip = 900, dock = 900, land = 4800, takeoff = 1800, leave = 900 } -- game seconds, after which a flight counts as not finished
 local AGAIN = 15          -- game seconds until a ship asks again for a free bay
 local WAIT = 1800         -- game seconds that a ship waits for a free bay, before it counts as too large for the place
 local AWAY = { takeoff = 100000, leave = 20000 } -- meters above the planet, or from the station, where the flight ends
+local TRACE = 120         -- game seconds between two notes about a landing
 local CLEAR = 60          -- meters that a ship moves out of its bay before the autopilot gets the order: inside, it gets stuck
 local ORBIT = 1.15        -- where a landing begins, in radii of the planet
 
@@ -55,7 +56,7 @@ local function begin(f, test)
 	f.goal = (test == 'land' or test == 'takeoff') and ground or orbital
 	f.start_km = f.ship:DistanceTo(f.goal) / 1000
 	if test == 'trip' then f.ship:AIFlyTo(f.goal)
-	elseif AWAY[test] then f.ship:Undock()
+	elseif AWAY[test] then f.launched = f.ship:Undock()
 	else f.ship:AIDockWith(f.goal) end
 end
 
@@ -81,10 +82,14 @@ local function spawn(id, test)
 	end
 	ship:SetFuelPercent(100)
 	local hold = ship:GetComponent('CargoManager')
-	local tons = math.floor(hold:GetFreeSpace())
+	local tons = Plan.empty and 0 or math.floor(hold:GetFreeSpace())
 	if tons > 0 and not hold:AddCommodity(Commodities.metal_ore, tons) then error(id .. ' does not take its cargo') end
 	local f = { id = id, ship = ship, mass = ship.staticMass + ship.fuelMassLeft }
 	flights[f] = true
+	if test == 'land' then
+		local planet = planetOf(ground):GetSystemBody()
+		out('TRACE', string.format('%s weighs %.0f t. Its thrusters push up with %.1f m/s2, and the planet pulls with %.1f', id, f.mass, ShipDef[id].linearThrust.UP / f.mass / 1000, planet.gravity))
+	end
 	begin(f, test)
 	return true
 end
@@ -106,6 +111,13 @@ local queue, queued = {}, 0 -- ships that wait for a bay to start from
 local function watchStart(f)
 	local ship = f.ship
 	f.now = ship.fuel
+	-- A station lets one ship at a time through a gate, and refuses the others without a message. The flight begins when it may go
+	if not f.launched then
+		if Game.time - f.from > WAIT then return finish(f, 'the station never let it go') end
+		f.launched = ship:Undock()
+		if f.launched then f.from, f.waited = Game.time, 0 end
+		return
+	end
 	if Game.time - f.from > LIMIT[f.test] then return finish(f, f.out and 'not finished' or 'stayed in the bay') end
 	if not f.out then
 		if ship.flightState ~= 'FLYING' then return end
@@ -128,17 +140,36 @@ end
 local function watchHull(f)
 	local hull = f.ship:GetHullPercent()
 	if hull < (f.seen or f.hull) - 0.001 then
-		out('HIT', string.format('%s %s: %.2f%% of the hull after %.1f s, %.0f m from %s, %.1f m/s, %s, autopilot %s', f.id, f.test, (f.seen or f.hull) - hull,
+		local near, meters -- the closest other ship: did they ram each other?
+		for o in pairs(flights) do
+			local d = o ~= f and o.ship:exists() and o.ship:DistanceTo(f.ship)
+			if d and d < (meters or 1000) then near, meters = o.id, d end
+		end
+		out('HIT', string.format('%s %s: %.2f%% of the hull after %.1f s, %.0f m from %s, %.1f m/s, %s, autopilot %s, near: %s', f.id, f.test, (f.seen or f.hull) - hull,
 			Game.time - f.from, f.ship:DistanceTo(f.goal), f.goal.label, f.ship:GetVelocityRelTo(f.goal):length(), f.ship.flightState,
-			(f.out or not AWAY[f.test]) and 'on' or 'not yet'))
+			(f.out or not AWAY[f.test]) and 'on' or 'not yet', near and string.format('%s at %.0f m', near, meters) or 'no ship'))
 	end
 	f.seen = hull
+end
+
+-- Where a slow landing is, to see what it waits for
+local function trace(f)
+	if (f.test ~= 'land' and not Plan.trace) or Game.time - (f.traced or 0) < (Plan.trace or TRACE) then return end
+	f.traced = Game.time
+	local planet, ship = planetOf(f.goal), f.ship
+	local up, speed = ship:GetPositionRelTo(planet):normalized(), ship:GetVelocityRelTo(planet)
+	local climb = speed:dot(up)
+	local push = ship:GetThrusterState()
+	out('TRACE', string.format('%s %.0f s: %.1f km high, %.0f km from the port, climbs %.1f m/s, sideways %.1f m/s, push %.2f %.2f %.2f, fuel %.2f, %s, wheels %.1f, time %s, %s %s', f.id, Game.time - f.from,
+		ship:GetAltitudeRelTo(planet) / 1000, ship:DistanceTo(f.goal) / 1000, climb, (speed - up * climb):length(), push.x, push.y, push.z, ship.fuel, ship.flightState, ship:GetWheelState(),
+		tostring(Game.GetTimeAcceleration()), f.done or ship:GetCurrentAICommand() or 'no autopilot', ship.GetAIStatus and ship:GetAIStatus() or ''))
 end
 
 local function watch(f)
 	local ship = f.ship
 	if not ship:exists() then return finish(f, 'lost') end
 	watchHull(f)
+	trace(f)
 	if ship:GetHullPercent() < f.hull - 0.5 and f.test == 'trip' then return finish(f, 'hit something') end
 	if AWAY[f.test] then return watchStart(f) end
 	if f.test ~= 'trip' and ship:GetDockedWith() == f.goal then return finish(f, 'ok') end
@@ -168,6 +199,7 @@ Event.Register('onAICompleted', function(ship, why)
 end)
 
 local finished, shown
+local AT_GATE, started = { trip = true, leave = true }, 0 -- the tests that end or begin at the gate of the station
 local function update()
 	if finished then return true end
 	-- a copy, because a flight that ends leaves the list
@@ -176,12 +208,16 @@ local function update()
 	for _, f in ipairs(now) do watch(f) end
 	if #now ~= shown then shown = #now; out('PROGRESS', string.format('%d ships fly, %d rounds to go', #now, #left)) end
 	-- A bay that got free takes the next ship that fits
-	for i = #queue, 1, -1 do
+	-- With a gap they start one after the other, so that they don't ram each other at the gate
+	local gap = AT_GATE[queue[#queue] and queue[#queue][2]] and Plan.gap or 0
+	if gap > 0 then
+		if Game.time - started >= gap and spawn(queue[#queue][1], queue[#queue][2]) then table.remove(queue); started, queued = Game.time, Game.time end
+	else for i = #queue, 1, -1 do
 		if spawn(queue[i][1], queue[i][2]) then table.remove(queue, i); queued = Game.time end
-	end
+	end end
 	if next(flights) then return end
 	if #queue > 0 then
-		if Game.time - queued < AGAIN then return end
+		if Game.time - queued < math.max(AGAIN, 2 * Plan.gap) then return end
 		for _, q in ipairs(queue) do out('RESULT', json { ship = q[1], test = q[2], result = 'no bay' }) end
 		queue = {}
 	end
@@ -190,7 +226,7 @@ local function update()
 	-- Near its goal the autopilot's own steering counts, so that part is flown at 1x. The way down from an orbit is long
 	Game.SetTimeAcceleration((round == 'land' or round == 'takeoff') and '10x' or '1x', true)
 	queued = Game.time
-	for _, id in ipairs(Plan.ships) do if not spawn(id, round) then table.insert(queue, 1, { id, round }) end end
+	for _, id in ipairs(Plan.ships) do if (Plan.gap > 0 and AT_GATE[round]) or not spawn(id, round) then table.insert(queue, 1, { id, round }) end end
 end
 
 Event.Register('onGameStart', function()
