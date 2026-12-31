@@ -13,7 +13,7 @@
 #   is not one, a broken or an empty file, or no saved game at all, the main menu must stay and say why.
 #   Started by CustomCodeBuildScripts/test-mac.sh.
 #
-#   Limit: 180 seconds
+#   Limit: 300 seconds
 #-------------------------------------------------------------------------------------/
 
 set -euo pipefail
@@ -50,13 +50,8 @@ ui.registerModule('mainMenu', { id = 'start-test', draw = function()
 end })
 LUA
 
-# Function fail - Say the reason, and stop all games that are open
-fail() {
-  echo "[start-options] Error: $*" >&2
-  # shellcheck disable=SC2046 # one word for each game
-  kill -KILL $(jobs -p) 2>/dev/null || true
-  exit 1
-}
+# Function fail - Say the reason, and end. No game is open then: run stops its own
+fail() { echo "[start-options] Error: $*" >&2; exit 1; }
 
 # Function run - Start a game, wait until the test script is done, and quit it. Arguments: the home folder, and the game's options
 run() {
@@ -90,9 +85,8 @@ echo 'this is not a saved game' > "$SAVES/broken"
 : > "$SAVES/empty"
 rm -f "$FIRST/$FOLDER/config.ini"
 
-# Each case has a home folder of its own, so they run at the same time
+# One after the other: several games at once would slow a game that the player has open
 CASES='load continue missing outside broken empty none'
-games=()
 for case in $CASES; do
   mkdir -p "$FIRST/$case/$FOLDER"
   cp -R "$FIRST/$FOLDER/data" "$SAVES" "$FIRST/$case/$FOLDER/"
@@ -103,10 +97,8 @@ for case in $CASES; do
     outside)  option='LoadSave=..' ;;
     none)     option='ContinueGame=1'; rm "$FIRST/$case/$FOLDER/savefiles/"* ;;
   esac
-  run "$FIRST/$case" -g "$option" &
-  games+=($!)
+  run "$FIRST/$case" -g "$option" || fail "$case failed, see above"
 done
-for game in "${games[@]}"; do wait "$game" || fail "a case failed, see above"; done
 
 # Function expect - Compare the lines of one case with what they should be. Arguments: the case, the file that must be loaded, how many games start, and the message
 expect() {
