@@ -13,7 +13,7 @@ metadata:
 | --- | --- |
 | **Change set** | cs75 |
 | **Work item** | B-312, step 4, [issue 266](https://github.com/mrchriswanderson/pioneer/issues/266) |
-| **Status** | On a branch, on top of [cs67](cs67-fit-in-flight.md). The yard and the pages were seen in a hidden game. Damage from hits, and the crew's repair, were not tried in the game yet |
+| **Status** | On a branch, on top of [cs67](cs67-fit-in-flight.md). Seen in a hidden game: the yard, the pages, and damage when the hull gets weaker. Real shots, and a repair by the crew, were not tried in the game yet |
 | **Touches** | `data/modules/Equipment/Stats.lua`, `data/pigui/modules/station-view/06-shipRepairs.lua`, `data/pigui/modules/info-view/05-crew.lua` |
 | **Files of ours** | `data/libs/PartHealth.lua`, `data/modules/CrewWork/PartDamage.lua`, `data/modules/CrewWork/PartMend.lua`, `data/modules/CrewWork/Rules.lua`, `data/modules/AIBridge/Parts.lua`, `data/modules/AIBridge/Crew.lua`, `data/lang/module-spareparts/en.json`, `copilot/src/server.ts` |
 | **Related** | [The design](../2026-12-30-spare-parts.md), sec. 7 |
@@ -51,7 +51,7 @@ All are proposed, and stand in `Rules.lua`.
 
 ## 4. Tests
 
-`tests/ship-parts.sh`: hits, the limits, the worth, the yard, the crew, bad luck, and the orders of the AI. `tests/parts-in-game.sh`, in the real game: a save and a load keep the condition, and a yard repairs a part. Its part `flight`, with a hyperdrive in space and damage from hits, has not run to its end yet.
+`tests/ship-parts.sh`: hits, the limits, the worth, the yard, the crew, bad luck, and the orders of the AI. `tests/parts-in-game.sh`, in the real game: a save and a load keep the condition, and a yard repairs a part. In space, a good engineer fits a hyperdrive, and parts are damaged when a script lowers the hull by 30%. The test sets that job to 97%, so the full hours are not flown.
 
 ## 5. History
 

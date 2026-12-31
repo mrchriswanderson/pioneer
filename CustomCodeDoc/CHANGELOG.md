@@ -69,7 +69,7 @@ metadata:
 ## 2026-12-30 -- Damaged parts, and their repair (cs75)
 
 **Work item:** B-312, step 4, [issue 266](https://github.com/mrchriswanderson/pioneer/issues/266)
-**Status:** `COMMITTED`, not tried in the game yet
+**Status:** `COMMITTED`, seen to work in a hidden game, but for a repair by the crew
 
 - Hits and crashes damage parts. They still work, and are worth less. A yard makes them as new, and people on board bring them to 75% with metal alloys.
 

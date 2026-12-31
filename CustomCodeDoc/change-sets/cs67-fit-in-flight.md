@@ -47,7 +47,7 @@ All limits and times are in one table, `Rules.lua`, because Chris looks at them 
 
 `tests/parts-in-game.sh` in the real game: the work starts, is saved, loaded and finished while docked.
 
-**Not tested yet:** work in flight in the real game, the hyperdrive rule there, and how the lines look on the crew page.
+The part `flight`: in space a new captain is refused a hyperdrive, and a good engineer fits it.
 
 ## 5. History
 

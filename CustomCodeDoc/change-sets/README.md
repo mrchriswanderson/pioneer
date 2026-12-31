@@ -27,7 +27,7 @@ can undo a change without any error.
 | cs73 | The hull repair takes time, and a common script for the crew's work | `AWAITING REVIEW` | [cs73-hull-repair-takes-time.md](cs73-hull-repair-takes-time.md) | B-059 |
 | cs71 | Crew live in passenger cabins when the seats are full | `AWAITING REVIEW` | [cs71-crew-in-cabins.md](cs71-crew-in-cabins.md) | B-322 |
 | cs70 | The AI hires, tests and dismisses crew | `AWAITING REVIEW` | [cs70-ai-hires-crew.md](cs70-ai-hires-crew.md) | B-059 |
-| cs75 | Damaged parts, and their repair | On a branch, partly tried in a hidden game | [cs75-repair-parts.md](cs75-repair-parts.md) | B-312 |
+| cs75 | Damaged parts, and their repair | On a branch, seen to work in a hidden game | [cs75-repair-parts.md](cs75-repair-parts.md) | B-312 |
 | cs67 | The crew fits a part without a yard | On a branch, seen to work in a hidden game | [cs67-fit-in-flight.md](cs67-fit-in-flight.md) | B-312 |
 | cs66 | Fit a part from the hold, and keep the old one | On a branch, seen to work in a hidden game | [cs66-fit-from-the-hold.md](cs66-fit-from-the-hold.md) | B-312 |
 | cs65 | Spare parts in the hold: buy, take out, sell | On a branch, seen to work in a hidden game | [cs65-parts-in-the-hold.md](cs65-parts-in-the-hold.md) | B-312 |
