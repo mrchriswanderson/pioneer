@@ -74,6 +74,9 @@ sideways speed of the turning station, about 5 m/s.
 
 **The same for all orders (B-368, [issue 365](https://github.com/mrchriswanderson/pioneer/issues/365)).** At first this was a part of "fly to" only. An order for a high orbit around Europa steers by itself at once, because Clarke's Station is lower than that orbit, so the ship turned
 inside the station and hit it. Now `FlyOutOfStation` is asked in one place, `Ship::AITimeStep`, before any order, for all ships. An order that must not wait for it says so with `LeavesStationFirst` (holding the position). And on the way into an orbit the autopilot looks out for a station that is near.
+
+**It ends when the ship is not on that way (B-376, [issue 382](https://github.com/mrchriswanderson/pioneer/issues/382)).** A large station has a second way out, behind the bay, and the slow move "go to the exit" can take it. For 120 seconds after the launch every order still flew the ship to where its bay points. From the other side that is straight back through the station, at full thrust, and a ship was lost. Now the ship also knows where its bay released it (`GetWayOutFrom`). When it is more than 20 m behind that point, flies back at more than 5 m/s (`OnTheWayOut`), or is out, the rule ends for this launch. A game that was saved by an older test copy within those 120 seconds loads without the rule.
+
 - **The player's own hands always win:** without an autopilot order nothing of this runs. Stopping the autopilot ends it too.
 - **Stations on the ground** are left as before.
 - **A launch by hand** is not covered (B-370, [issue 371](https://github.com/mrchriswanderson/pioneer/issues/371)): that ship is still on its pad, where the way straight on is blocked. With an order at that moment it scrapes along the bay, as before.

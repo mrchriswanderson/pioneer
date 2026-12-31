@@ -52,6 +52,15 @@ TEST_CASE("Autopilot arrival: leaving a moon")
 	}
 }
 
+TEST_CASE("Autopilot arrival: the way out of a station")
+{
+	CHECK(OnTheWayOut(0.0, 0.0));      // just out of its bay
+	CHECK(OnTheWayOut(-1.0, -0.5));    // drifting a little
+	CHECK(OnTheWayOut(900.0, 200.0));  // on the other side of the middle
+	CHECK_FALSE(OnTheWayOut(-1561.0, 0.0)); // out at the back of its bay, by a slow move (B-376)
+	CHECK_FALSE(OnTheWayOut(100.0, -20.0)); // on its way back
+}
+
 TEST_CASE("Autopilot arrival: time")
 {
 	const vector3d thebe(1000e3, 0, 0), none(0.0), goalFar(50000e3, 0, 0);
