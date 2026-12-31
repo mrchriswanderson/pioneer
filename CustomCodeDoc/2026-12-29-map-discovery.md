@@ -449,6 +449,8 @@ The "jump point" is read as the place where the clouds open.
 - **Each find lets you do something new,** and none is a weapon. Each fits what is planned already, so only the fourth is a new idea.
 - **You get one piece.** Whether others can build it too depends on what you do with it: publish, sell or keep it (B-137).
 
+**A maybe, still open:** the inertia field of the [technology tree](2026-12-29-technology-tree.md) (sec. 4.1) as a find on this trail. Chris wants to talk about it first, and it has no design yet.
+
 **Who is at the jump point? (Proposed)** The people of the slow stone. They are decided as the first species with ships (B-209, B-211), and strange life is found only beyond about 50 light years, so the trail must lead that far.
 
 - **Why there:** they need about 40 hours to answer anything ([species file](2026-12-29-species-file.md) sec. 2). A cloud of 20 days is a short moment for them, and 50 years are not long. To them, ships are weather.
@@ -583,6 +585,7 @@ Still open:
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | Sec. 5.2: the inertia field as a possible find, open (Chris). |
 | 2026-12-30 | Sec. 5.2: technology to find on the trail, and a people at a jump point (Chris's wishes; which ones is a proposal, and "race" is not confirmed). The example has five systems now. |
 | 2026-12-30 | Sec. 5.2 is rewritten: a trail of clouds with the grandfather's signature, through systems with something to find (Chris). His ship does not fly around, so the three explanations are gone. At the end he sits in a broken escape pod (Chris), which replaces the sleep of sec. 5.1. How he lived through 50 years is open. |
 | 2026-12-30 | New: sec. 5.2, the name of the grandfather's ship in a stray cloud (Chris's idea). How it can be is open. |
