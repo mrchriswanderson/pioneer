@@ -211,10 +211,19 @@ These are the answers of the game (`GetTurnTime`). They are the same as the calc
 | --- | --- |
 | **Flights** | All eight fly the trip, dock, take off and leave the station. Seven land. The full `dsminer` still refuses Mars, and lost 11% of its hull at take-off. No other ship lost any |
 | **Time and fuel** | A trip of 100 km takes as long as before, within 3%, because its turns are short. Docking took 82 to 204 s and 0.4 to 1.2% of the tank |
-| **Fights,** 540 before and 540 after, with a `coronatrix` against the usual pirates | We win 71% before and 69% after, which is chance. **Groups with a `bowfin` or a `pumpkinseed` got harder:** 73% before, 61% after. Two to four raiders without allies: 53% before, 39% after. That is probably more than chance, but not sure (z is 2.2 to 2.4). Alone, both are still easy to beat: 99% and 96%. The `ac33` never came up |
+| **Fights,** 540 before and 540 after, with a `coronatrix` against the usual pirates | We win 71% before and 69% after, which is chance. Raids of two to four looked harder at first, and were flown again, see below. The `ac33` never came up |
 | **Flames** | Looked at in pictures, with all nozzles open at once. The side flames are 1 to 6 m long, and none looks wrong. **The two main flames of the `ac33` are half as long as before,** 15 m instead of 30, as in its sister `venturestar` |
 
-**To decide before the merge:** are harder raids welcome, or should raiders come with a weaker pilot or one ship less?
+**Do raids get harder?** `bowfin` and `pumpkinseed` are common among raiders. Raids of two to four, without allies, share won:
+
+| Setting | First try, 120 fights each | Second try, 360 new fights each |
+| --- | --- | --- |
+| Nozzles of today | 53% | 57.5% |
+| Larger nozzles | 39% | 51.1% |
+| Larger nozzles, raiders from weaker ships (threat 15 to 33 instead of 40) | - | 64.4% |
+| The same, threat 15 to 27 | - | 55.8% |
+
+**Not shown.** In the second try the gap is 6 points, and chance alone makes one that large in about 1 of 12 such tests. If raids do get harder, then by little. The weaker raiders give no clear order either: the weakest were not the easiest. **So the raiders stay as they are.** If raids feel too hard in play, `threat` of the raider in `PirateTypes.lua` is the number to lower.
 
 ## 6. How the autopilot and the AI copilot know a ship (B-338)
 
@@ -255,6 +264,7 @@ These are the answers of the game (`GetTurnTime`). They are the same as the calc
 
 | When | What |
 | --- | --- |
+| 2026-12-31 | Sec. 5.2: raids flown again. The first result, that they get much harder, did not hold. |
 | 2026-12-31 | Sec. 5.2: the larger nozzles have flown and fought. |
 | 2026-12-31 | Sec. 5.1: the first flights of all ships, compared with the formulas. |
 | 2026-12-30 | Chris chose all redesigns and the card of abilities, for r4. |
