@@ -103,8 +103,8 @@ done
 # Function expect - Compare the lines of one case with what they should be. Arguments: the case, the file that must be loaded, how many games start, and the message
 expect() {
   local log="$FIRST/$1/game.txt" loads starts
-  echo "$1:"; grep -E "STARTTEST|^SaveGameManager::LoadGame|^Start option" "$log" | sed 's/^/  /'
-  loads=$(sed -n "s/^SaveGameManager::LoadGame('\(.*\)')$/\1/p" "$log")
+  echo "$1:"; grep -E "STARTTEST|SaveGameManager::LoadGame|Start option" "$log" | sed 's/^/  /'
+  loads=$(sed -n "s/^.*SaveGameManager::LoadGame('\(.*\)')$/\1/p" "$log")
   starts=$(grep -c 'STARTTEST a game starts' "$log" || true)
   [ "$loads" = "$2" ] || fail "$1: loaded '$loads' and not '$2'"
   [ "$starts" -eq "$3" ] || fail "$1: $starts games started and not $3"

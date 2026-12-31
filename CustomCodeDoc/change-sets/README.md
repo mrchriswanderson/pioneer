@@ -24,7 +24,7 @@ can undo a change without any error.
 | cs06 | The version on the screen | `COMMITTED` | [cs06-version-on-screen.md](cs06-version-on-screen.md) | B-074 |
 | cs07 | Missions with a story, and the agent that writes them | `LIVE-VERIFIED` | [cs07-story-missions.md](cs07-story-missions.md) | B-069 |
 | cs08 | Scanning ships, pilots with different skill, the chance of winning | `COMMITTED` | [cs08-scan-and-pilots.md](cs08-scan-and-pilots.md) | B-072, B-075, B-076 |
-| cs84 | Start the game with a saved game | `IN PROGRESS` | [cs84-start-options.md](cs84-start-options.md) | B-372 |
+| cs84 | Start the game with a saved game | `LIVE-VERIFIED` | [cs84-start-options.md](cs84-start-options.md) | B-372 |
 | cs79 | Slow moves without the autopilot | `LIVE-VERIFIED` | [cs79-slow-moves.md](cs79-slow-moves.md) | B-346 |
 | cs82 | Select and copy text in the AI copilot window, and the player's words in green | `LIVE-VERIFIED` | [cs82-copilot-copy.md](cs82-copilot-copy.md) | B-362 |
 | cs81 | The AI takes pictures of the game, and F12 for the player | `LIVE-VERIFIED` | [cs81-ai-pictures.md](cs81-ai-pictures.md) | B-246 |

@@ -23,7 +23,7 @@ metadata:
 ## 2026-12-31 -- Start the game with a saved game
 
 **Work item:** B-372, [issue 375](https://github.com/mrchriswanderson/pioneer/issues/375)
-**Status:** `IN PROGRESS`, the test in a hidden game has not run yet
+**Status:** `LIVE-VERIFIED` in hidden games
 
 - [cs84](change-sets/cs84-start-options.md): `-g "LoadSave=<name>"` loads a saved game at the start, and `-g ContinueGame=1` does what the button "Continue" does.
 - When there is nothing to load, the main menu stays and says why.
