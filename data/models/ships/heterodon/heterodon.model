@@ -1,0 +1,70 @@
+version 2
+# Made by CustomCodeBuildScripts/ships/export.mjs
+
+material "paint" {
+	shader "multi"
+	diffuse 0.780 0.770 0.720
+	specular 0.250 0.250 0.250
+	shininess 30
+}
+
+material "ochre" {
+	shader "multi"
+	diffuse 0.860 0.520 0.090
+	specular 0.250 0.250 0.250
+	shininess 30
+}
+
+material "steel" {
+	shader "multi"
+	diffuse 0.330 0.350 0.380
+	specular 0.450 0.450 0.450
+	shininess 50
+}
+
+material "dark" {
+	shader "multi"
+	diffuse 0.100 0.105 0.120
+	specular 0.300 0.300 0.300
+	shininess 40
+}
+
+material "glass" {
+	shader "multi"
+	diffuse 0.030 0.050 0.080
+	specular 1.000 1.000 1.000
+	shininess 120
+}
+
+material "lamp" {
+	shader "multi"
+	diffuse 1.000 0.950 0.800
+	specular 0.000 0.000 0.000
+	shininess 1
+	emissive 1.000 0.920 0.700
+}
+
+material "ember" {
+	shader "multi"
+	diffuse 0.900 0.350 0.080
+	specular 0.000 0.000 0.000
+	shininess 1
+	emissive 0.950 0.380 0.100
+}
+
+lod 300 {
+	mesh "heterodon_hi.dae"
+}
+
+lod 150 {
+	mesh "heterodon_mid.dae"
+}
+
+lod 50 {
+	mesh "heterodon_low.dae"
+}
+
+anim "gear_down" 0 96
+anim "scoop_door" 120 192
+
+collision "heterodon_coll.dae"
