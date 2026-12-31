@@ -334,7 +334,7 @@ can think and react in real time, and can take the controls at any moment. What 
 - [ ] **B-347** **Slow moves by program:** push, turn, hold still and fly to points X, Y, Z, so that the AI can write a quick program that gets a stuck ship out of a station (Chris, 2026-12-31) ([issue 327](https://github.com/mrchriswanderson/pioneer/issues/327)).
   The same moves as the AI copilot gets in r3.2, not a second version. The details are a proposal: [design](2026-12-29-ship-computer-and-sensors.md) sec. 5.10
 - [ ] **B-350** **A proximity sensor:** how far the hull is from a wall, for the player, the AI and programs (Chris, 2026-12-31: "knows when near or hitting something") ([issue 331](https://github.com/mrchriswanderson/pioneer/issues/331)).
-  A first version is planned for r3.2 and stays on every ship. (Proposed) A better one to buy in r4: [catalog](2026-12-29-sensor-parts.md) sec. 2.6
+  In r4 it is a "real part that you buy and install" (Chris). In r3.2 every ship measures without it. From r4 on measuring and the stop before a wall need the part (Proposed). The numbers are a proposal too: [catalog](2026-12-29-sensor-parts.md) sec. 2.6
 - [ ] **B-145** **A program library:** a folder on the player's Mac, outside the saved game, where the AI keeps every ship program it writes, with versions and notes on how each one did in fights.
   A lost ship is no lost work, a new game can start with the best programs, and one program can be shared as one small file. In the story it is the AI's own memory (Claude's idea, Chris said
   yes on 2026-12-29). How it works: [design](2026-12-29-ship-computer-and-sensors.md) sec. 5.4
@@ -898,6 +898,7 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 
 | When | What |
 | --- | --- |
+| 2026-12-31 | B-350: decided as a part to buy and install, in r4 (Chris). |
 | 2026-12-31 | New: B-350, a proximity sensor, for r4 (Chris asked for it; a part to buy is a proposal). B-347 gets flying to points. |
 | 2026-12-31 | New: B-347, slow moves by program, for r4 (Chris). |
 | 2026-12-30 | The story line is no longer in public documents (Chris). B-158, B-172, B-191 and others keep what the game needs. |

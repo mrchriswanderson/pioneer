@@ -23,7 +23,7 @@ metadata:
 ## 2026-12-31 -- A proximity sensor for r4 (documents only)
 
 **Work item:** B-350, [issue 331](https://github.com/mrchriswanderson/pioneer/issues/331)
-**Status:** `COMMITTED`, a proposal. Nothing is built
+**Status:** `COMMITTED`, a design. The part is decided for r4 (Chris), its numbers are a proposal. Nothing is built
 
 - The [catalog of sensor parts](2026-12-29-sensor-parts.md) sec. 2.6 has a sensor for the distance between the hull and a wall. The ship computer design sec. 5.10 says how programs read it, and how they fly to points.
 
