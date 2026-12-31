@@ -367,6 +367,14 @@ end
 
 local function status(a)
 	local P = Game.player
+	local function podStatus()
+		local pod = EscapePod.status()
+		if not pod then return nil end
+		pod.next = not S.allowed and 'the player has the controls: they can end a pause, and press the button in the window'
+			or pod.stage == 'aboard' and 'the way to the station goes on by itself, but not while the game is paused (pioneer_time 1x)'
+			or "the rescue goes on by itself, but not while the game is paused. pioneer_distress 'to_station' ends the pause and skips the wait"
+		return pod
+	end
 	local y, mo, d, h, mi = Game.GetDateTime()
 	local drive = P:GetInstalledHyperdrive()
 	local out = {
@@ -394,6 +402,7 @@ local function status(a)
 		program = programInfo(S.program),
 		standing_order = S.orders,
 		pirate_demands = demand(),
+		escape_pod = podStatus(), -- B-377
 		distress = distress(),
 		standing_here = not Practice.active and Standing.here() or nil,
 		may_spend_alone = spending(),
@@ -1575,6 +1584,16 @@ end
 
 -- cs33
 local function distressCall(a)
+	if a.action == 'to_station' then -- B-377: the button of the escape pod's window
+		if not EscapePod.active() then error('nobody is in the escape pod. Nothing was done.', 0) end
+		if not S.allowed then error("the player has the controls. Ask them to press 'Go to the station now', or 'Let the AI fly'. Nothing was done.", 0) end
+		if Game.InHyperspace() then error('the rescue ship is in hyperspace, on the way to a station. Nothing was done.', 0) end
+		local skipped, was = EscapePod.skip(), Game.paused
+		if was then Game.SetTimeAcceleration('1x') end
+		if skipped then chatLine('note', 'The AI chose: Go to the station now') end
+		return { asked = skipped or nil, already_on_the_way = not skipped or nil, pause_ended = was or nil, next = 'use pioneer_wait. It ends when you are at a station with a new ship' }
+	end
+	if (a.action == 'call' or a.action == 'accept') and EscapePod.active() then error("you are in the escape pod, and help is on its way. 'to_station' skips the wait. Nothing was done.", 0) end
 	if a.action == 'look' then return distress() or { note = 'the ship has fuel, so no call is needed' } end
 	if a.action == 'call_off' then DistressCall.callOff(); return { called_off = true } end
 	if a.action == 'call' then
@@ -1585,7 +1604,7 @@ local function distressCall(a)
 		end
 		return ask('Send a distress call. It is free, but pirates may hear it, danger ' .. DistressCall.risk(), DistressCall.call)
 	end
-	if a.action ~= 'accept' or not a.offer then error("'action' is look, call, accept with the number of an 'offer', or call_off. Nothing was done.", 0) end
+	if a.action ~= 'accept' or not a.offer then error("'action' is look, call, accept with the number of an 'offer', call_off, or to_station. Nothing was done.", 0) end
 	local n, chosen = a.offer, DistressCall.offer(a.offer)
 	return ask(DistressCall.describe(n), function()
 		if DistressCall.offer(n) ~= chosen then error('that answer is from an older call', 0) end
@@ -2490,3 +2509,4 @@ return {}
 
 -- Change log (oldest first)
 -- 2026-12-31 - cs81: the command 'screenshot'.
+-- 2026-12-31 - B-377: the escape pod in 'status', and 'to_station' in 'distress'.
