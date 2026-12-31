@@ -37,7 +37,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-368**. B-356 and B-358 to B-362 are taken by work that is not merged yet. B-334 to B-346, B-348, B-349, B-353 and B-354 are taken, some of them by work that is not merged yet. B-327 to B-329 are left out, because work that is not merged yet may use them. B-293, B-294 and B-300 to B-303 are left out, because work that is not merged yet may use them. B-287 is taken by work that is not merged yet, and so are B-245, B-255, B-232, B-234, B-235, B-283, B-284 and B-295 to B-298.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-370**. B-359, B-361, B-362 and B-369 are taken by work that is not merged yet. B-334 to B-346, B-348, B-349, B-353 and B-354 are taken, some of them by work that is not merged yet. B-327 to B-329 are left out, because work that is not merged yet may use them. B-293, B-294 and B-300 to B-303 are left out, because work that is not merged yet may use them. B-287 is taken by work that is not merged yet, and so are B-245, B-255, B-232, B-234, B-235, B-283, B-284 and B-295 to B-298.
   B-181, B-215 and B-222 to B-224 are taken by work that is not merged yet. B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -405,6 +405,8 @@ can think and react in real time, and can take the controls at any moment. What 
   ([draft](../wiki/spheres-and-distances.md), published with r4). (Proposed) A thin circle in the station's true size, and a button, off at first, for the spheres of stations, planets and moons: [issue 346](https://github.com/mrchriswanderson/pioneer/issues/346), [design](2026-12-29-sensor-parts.md) sec. 5.10
 - [ ] **B-357** **Red and green lights on in flight, with a switch** (Chris, 2026-12-31: "How do we document the design to have lights, and we need to test also"). Today a ship shows them only while its landing gear is out.
   (Proposed) Always on and steady, a switch for the player, the AI and programs, pirates fly dark, red on the left and green on the right in every model, and three tests. r4 is a proposal: [issue 350](https://github.com/mrchriswanderson/pioneer/issues/350), [design](2026-12-31-navigation-lights.md)
+- [ ] **B-367** **Landing feet with clamps instead of wheels, for the Coronatrix** (Chris, 2026-12-31: "we dock and do not move or fly", "any reason we have wheels?"; for r4: "Yes"). Height, collision shape and gear time stay, so landing and docking do not change. It is built on
+  `cs/83-coronatrix-feet` and is merged after r3.2 is published. The other 13 ship models with wheels have no release yet. The list and the work for each: [issue 364](https://github.com/mrchriswanderson/pioneer/issues/364). The Heterodon (B-336) has feet from the start
 - [ ] **B-241** **Your own ship on the system overview,** the view that lines up the planets (Chris, 2026-12-30: "it would be nice to see your ship"). (Proposed) A small icon beside the body where the ship is, and on a line to the target while it
   travels. r4 is a proposal: [issue 150](https://github.com/mrchriswanderson/pioneer/issues/150), [design](2026-12-29-sensor-parts.md) sec. 5.8
 - [ ] **B-256** **Show where the autopilot or the AI copilot is heading** (Chris, 2026-12-30: "I'm not sure where the Copilot or Autopilot is heading"): an icon at the destination, the time until arrival, and possibly a marker that the AI places itself (Chris).
@@ -413,6 +415,9 @@ can think and react in real time, and can take the controls at any moment. What 
 - [x] **B-295** **How fast the ship gets closer,** beside the distance to its destination (Chris, 2026-12-30: "can we also get the speed to close the distance, so 2 m/s"). For r3.2, built and tested in a hidden game ([cs63](change-sets/cs63-closing-speed.md)): [issue 246](https://github.com/mrchriswanderson/pioneer/issues/246)
 - [x] **B-319** **A clear color for the target on the flight screen,** and a line in the comms log that says what was targeted (Chris, 2026-12-30: "Also a message of target in the left side of the window as to what was targeted"). For r3.2, built and tested in a hidden game ([cs72](change-sets/cs72-clear-target.md)): [issue 285](https://github.com/mrchriswanderson/pioneer/issues/285)
 - [x] **B-285** **"Show in System Map"** in the right-click menu of the system overview: it opens the system map with that body selected and in the middle (Chris, 2026-12-30). (Proposed) For r3.2. Built and tested in a hidden game ([cs62](change-sets/cs62-show-in-system-map.md)): [issue 220](https://github.com/mrchriswanderson/pioneer/issues/220)
+- [x] **B-356** **The arrow keys turn the camera** in the outside views, on the system map and on the sector map, beside the number pad (Chris, 2026-12-31: "Love to have it based on the keyboard"). With Shift or Ctrl, up and down zoom (Chris). For r3.2 ([cs80](change-sets/cs80-arrow-keys.md)): [issue 348](https://github.com/mrchriswanderson/pioneer/issues/348)
+- [x] **B-358** **Bug:** the number pad does nothing on the system map, because the map never signs up for its keys. In the original game too. Fixed with B-356, for r3.2 ([cs80](change-sets/cs80-arrow-keys.md)): [issue 352](https://github.com/mrchriswanderson/pioneer/issues/352)
+- [ ] **B-360** **Bug:** the keys turn the sector map by a fixed step per picture, not per second, so it turns slower when the computer is busy. In the original game too. Found with the test of B-356 (2026-12-31). Not for r3.2; the release waits for Chris
 - [x] **B-242** **Wiki pages for players** (Chris, 2026-12-30: "Great. Please write up"). In this order: Orbit planner, Your first hour, System map, Autopilot and warp, Playing with your AI, Fighting and staying alive, Making money, Buying ships and parts. They describe r3.1. Autopilot and mining change again with r3.2
 - [x] **B-243** **Bug:** the info panel of the system map goes blank until the game is started again, when a hyperspace cloud is selected and its ship comes out. The open menu of a ship or cloud that goes away has the same fault, and by the code
   that closes the game. In the original game too. The fix is for r3.2 (Chris, 2026-12-30), and was seen to work in hidden games: [issue 154](https://github.com/mrchriswanderson/pioneer/issues/154), [cs54](change-sets/cs54-gone-cloud.md)
@@ -694,8 +699,6 @@ If we do it (Chris, 2026-12-26). Pioneer is a game for one player. Its wiki says
 
 Wanted, or only an idea. The label at the end says whose.
 
-- [ ] **B-367** **Landing feet with clamps instead of wheels** (Chris, 2026-12-31: "we dock and do not move or fly", "any reason we have wheels?"). 14 of the 22 ship models stand on wheels, but no ship ever rolls. (Proposed) Height, collision shape and gear time stay, so landing and
-  docking do not change. The Coronatrix comes first. The list of ships and the work for each: [issue 364](https://github.com/mrchriswanderson/pioneer/issues/364). The Heterodon (B-336) has feet from the start
 - [ ] **B-095** **Head tracking:** a switch on the settings screen, leaning, and a test with a real device (Chris, 2026-12-28). What works today, and the devices:
   [head-tracking.md](head-tracking.md)
 - [ ] **B-032** More about the ship: shields, cargo, equipment, jump range
@@ -928,6 +931,7 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 | 2026-12-31 | New: B-354, the autopilot in the structure of a turning station, proposed for r4. |
 | 2026-12-31 | New: B-353, the wall of a station that turns, for r3.2. |
 | 2026-12-31 | New: B-346, slow moves for the AI copilot, for r3.2 (Chris). |
+| 2026-12-31 | B-367: landing feet for the Coronatrix move to r4 (Chris). The other 13 ships stay without a release. |
 | 2026-12-31 | New: B-367, landing feet with clamps instead of wheels, without a release (Chris). |
 | 2026-12-31 | New: B-357, red and green lights on in flight, with a switch and tests (Chris). r4 is a proposal. |
 | 2026-12-31 | New: B-355, how large a station is on the system map, the distance under the ship, and the spheres, for r4 (Chris). |

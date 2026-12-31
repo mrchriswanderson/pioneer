@@ -12,7 +12,7 @@ metadata:
 **What this is.** Every change we carry in one of upstream's files. Check each upstream merge against it, because a merge
 can undo a change without any error.
 
-**The next number is cs80.** cs13 was not used here. cs28, cs31, cs43, cs44, cs46, cs48 to cs50, cs55, cs60, cs65 to cs71, cs73 and cs75 to cs78 are on branches of their own or kept for one. cs64 is a design only. Numbers are never used twice.
+**The next number is cs81.** cs13 was not used here. cs28, cs31, cs43, cs44, cs46, cs48 to cs50, cs55, cs60, cs65 to cs71, cs73 and cs75 to cs78 are on branches of their own or kept for one. cs64 is a design only. Numbers are never used twice.
 
 | # | Change set | Status | Document | Work item |
 | --- | --- | --- | --- | --- |
@@ -25,6 +25,7 @@ can undo a change without any error.
 | cs07 | Missions with a story, and the agent that writes them | `LIVE-VERIFIED` | [cs07-story-missions.md](cs07-story-missions.md) | B-069 |
 | cs08 | Scanning ships, pilots with different skill, the chance of winning | `COMMITTED` | [cs08-scan-and-pilots.md](cs08-scan-and-pilots.md) | B-072, B-075, B-076 |
 | cs79 | Slow moves without the autopilot | `LIVE-VERIFIED` | [cs79-slow-moves.md](cs79-slow-moves.md) | B-346 |
+| cs80 | The arrow keys turn the camera | `LIVE-VERIFIED` | [cs80-arrow-keys.md](cs80-arrow-keys.md) | B-356, B-358 |
 | cs74 | A flight recorder for the AI copilot | `LIVE-VERIFIED` | [cs74-flight-recorder.md](cs74-flight-recorder.md) | B-329 |
 | cs72 | A clear color for the target on the flight screen, and a line that says what was targeted | `LIVE-VERIFIED` | [cs72-clear-target.md](cs72-clear-target.md) | B-319 |
 | cs63 | How fast the ship gets closer to its destination | `LIVE-VERIFIED` | [cs63-closing-speed.md](cs63-closing-speed.md) | B-295 |
@@ -120,6 +121,7 @@ What an upstream merge could break, per change set.
   `Projectile::StaticUpdate`, `AICmdKamikaze`, which catches the pieces, or the groups of `GunManager`. Then run the test `mining`.
 - **cs37:** upstream may change how far the radar or the labels in space reach. `verify-fork.sh` then fails: take the new numbers into `Sensors.lua`.
 - **cs79:** upstream may add an autopilot command of its own to `CmdName` in `src/ShipAICmd.h`. The number is in saved games, so ours must then move behind it. It may change `Player::ManualDocking` in `src/Player.h`: without ours the open entrance of a station is a wall. It may give the walls of a station their own speed in `hitCallback` of `src/Space.cpp`: compare with cs79 sec. 4, and fly the autopilot out of a station. Then run the test `slow-moves`.
+- **cs80:** upstream may let an axis hold two keys per direction, or give the arrow keys another job. Then drop our four `...Second` axes. It may also sign up for the keys of the system map itself: then drop `SetKeysActive`. Then run the test `arrow-keys`.
 - **cs74:** upstream may change `Propulsion::GetActualLinThrust` or `GetAngThrusterState`, or give scripts the turning itself: then drop ours. It may change `VICINITY_MIN` in `src/ShipAICmd.cpp`: take the new number into `data/libs/ShipData.lua`. Then run the test `flight-recorder`.
 - **cs57:** upstream may add an autopilot command that flies to a place: give it `GetDestination`. It may also change `drawGroupIcons` or `displayOnScreenObjects` in `system-view-ui.lua`. Then run the test `destination`.
 - **cs56:** upstream may change the buttons in `time-window.lua`, or show the speed itself: then drop ours. It may also change the distances in `Game::UpdateTimeAccel`: take the new ones into `time-info.lua`. Then run the test `time-speed`.
@@ -159,6 +161,7 @@ What an upstream merge could break, per change set.
 | When | What |
 | --- | --- |
 | 2026-12-31 | cs79. |
+| 2026-12-31 | cs80. |
 | 2026-12-30 | cs74. |
 | 2026-12-30 | cs72. |
 | 2026-12-30 | cs63. |
