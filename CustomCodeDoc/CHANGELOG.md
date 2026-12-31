@@ -31,6 +31,14 @@ metadata:
 - A ship that turns along with a station is no longer kicked by its walls (B-353, [issue 342](https://github.com/mrchriswanderson/pioneer/issues/342)). The original has the same fault.
 - A new page of the captain's handbook: [getting a stuck ship free](../business-brain/work/getting-unstuck.md).
 
+## 2026-12-31 -- Navigation lights, a design (documents only)
+
+**Work item:** B-357, [issue 350](https://github.com/mrchriswanderson/pioneer/issues/350)
+**Status:** `COMMITTED`, a design. Nothing is built
+
+- [The design](2026-12-31-navigation-lights.md): red and green lights on in flight, a switch, pirates that fly dark, a rule for ship models, and three tests. All of it is a proposal for r4.
+- Found on the way: the lights of the Bowfin, the Mola Ramsayi and the escape pod are partly on the wrong side.
+
 ## 2026-12-31 -- The Inertia Field Dampener, a design (documents only)
 
 **Work item:** B-339, [issue 317](https://github.com/mrchriswanderson/pioneer/issues/317)
