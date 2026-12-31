@@ -115,7 +115,7 @@ Check it with `claude mcp list`. `pioneer` must be there. In a new session, `/mc
 2. Next time, press **Continue game** in the main menu.
 3. Open your AI app and write again: `Be my copilot in Pioneer. Keep listening for me in the game.` It can be another AI than before.
 
-The AI gets its notes, tells you where you are, and asks for **Let the AI fly**. That permission never comes back by itself.
+The AI gets its notes, tells you where you are, and asks for **Let the AI fly**. That permission never comes back by itself. The one exception is yours to allow: the box "After an automatic start, the AI may fly at once" in the game options, for a game that a script opens. It starts off.
 
 - **After a crash or a closed window** the same three steps work. While an AI is on board, the game saves about every five minutes, in two saved games of its own. Without an AI it saves every five minutes too, in six others, unless autosave is switched off.
 - **The memory belongs to the saved game.** When you load an older one, the AI knows what it knew then.

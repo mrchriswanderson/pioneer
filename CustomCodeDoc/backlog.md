@@ -37,7 +37,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-376**. B-372, B-373 and B-375 are taken by work that is not merged yet. B-359, B-361 and B-369 are taken by work that is not merged yet. B-334 to B-346, B-348, B-349, B-353 and B-354 are taken, some of them by work that is not merged yet. B-327 to B-329 are left out, because work that is not merged yet may use them. B-293, B-294 and B-300 to B-303 are left out, because work that is not merged yet may use them. B-287 is taken by work that is not merged yet, and so are B-245, B-255, B-232, B-234, B-235, B-283, B-284 and B-295 to B-298.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-377**. B-359 and B-369 are taken by work that is not merged yet. B-334 to B-346, B-348, B-349, B-353 and B-354 are taken, some of them by work that is not merged yet. B-327 to B-329 are left out, because work that is not merged yet may use them. B-293, B-294 and B-300 to B-303 are left out, because work that is not merged yet may use them. B-287 is taken by work that is not merged yet, and so are B-245, B-255, B-232, B-234, B-235, B-283, B-284 and B-295 to B-298.
   B-181, B-215 and B-222 to B-224 are taken by work that is not merged yet. B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -293,6 +293,8 @@ A small release right after r3 (Chris, 2026-12-29). The parts go into master one
 A small release between r3.1 and r4 (Chris, 2026-12-30: "Can we make a release r3.2 for this as I am mining now?").
 
 - [x] **B-374** **`pioneer_wait` tells only what has changed,** so that the AI's memory lasts longer. Its answers were half of all that the game told the AI. In the copilot only. Worked out with the answers of two real flights, which get 70 to 76% shorter: [issue 378](https://github.com/mrchriswanderson/pioneer/issues/378)
+- [x] **B-375** **Automatic runs** (Chris, 2026-12-31: "auto load and options for automated running the game"). The game runs at once after an automatic start, and the AI may fly then if the player allowed it in the settings. Built, and tested in hidden games ([cs85](change-sets/cs85-automatic-runs.md)). r3.2 or r4: [issue 380](https://github.com/mrchriswanderson/pioneer/issues/380)
+- [x] **B-372** **Start the game with a saved game:** load one by name, or continue the newest one (Chris, 2026-12-31: "Can we add options to open and Load a game file, or continue a Game?"). Built, and tested in hidden games ([cs84](change-sets/cs84-start-options.md)): [issue 375](https://github.com/mrchriswanderson/pioneer/issues/375)
 - [ ] **B-216** **Mined pieces look like rocks,** with a stone for each kind, and rubbish has a dim dot on the radar (Chris). Built, and seen in hidden games ([cs51](change-sets/cs51-mined-rocks.md)). Open: Chris
   looks at it in the test app
 - [ ] **B-217** **Real weights and physics for mined rocks.** Built, and flown in hidden games ([cs52](change-sets/cs52-real-rocks.md)). Open: Chris flies it in the second test app (Chris: "Let us adjust the weight for the rock to match the true size, and also we need to match the physics of the rock and the Velocity and inertia"):
@@ -328,6 +330,7 @@ can think and react in real time, and can take the controls at any moment. What 
 - [ ] **B-274** **Bug:** Saturn's moon Rhea is about 100 times too light. Correct our one number (Chris, 2026-12-30: r4): [issue 200](https://github.com/mrchriswanderson/pioneer/issues/200)
 - [ ] **B-304** **Abandon ship by choice:** the escape pod is always an option (Chris, 2026-12-30). (Proposed) A button with a clear question first; the ship and the cargo stay behind; the AI may only suggest it. r4 is a proposal: [issue 254](https://github.com/mrchriswanderson/pioneer/issues/254),
   and the [design](2026-12-30-damage-and-towing.md) sec. 7.2
+- [ ] **B-373** **Any size for the game window** (Chris, 2026-12-31: "the current width, but I want it to be taller"). (Proposed) For r4: an own width and height in the settings, "as tall as the screen allows", and a window that is resized with the mouse and remembers its size: [issue 376](https://github.com/mrchriswanderson/pioneer/issues/376)
 - [ ] **B-289** **The AI is a real first officer in a real world** (Chris, 2026-12-30: "for real and that they are inside a real world"). It knows, does and says only what somebody on board could. **Decided (Chris, 2026-12-31), for r4:** three check boxes in a section "AI Copilot control" of the settings,
   "The AI may save and load", "The AI may pause the game" and "The AI may go to sleep by itself". A fourth, "The AI may take pictures", is built first (B-246, Chris). Pausing starts on, the other two off. A box that is off really blocks the command. Later pausing is only for tests, with no release yet. The button Sleep always works (Chris). (Proposed) Loading asks each time,
   and the texts for the AI change in r4 too: [issue 240](https://github.com/mrchriswanderson/pioneer/issues/240), [draft](2026-12-30-first-officer-in-the-world.md)
@@ -676,6 +679,7 @@ Chris chose r7 for now for all of it. Today no faction knows a friend or an enem
 - [ ] **B-134** **A way to reverse age**, which can be bought. It costs a lot of money, more each time, and nothing else for now (Chris, 2026-12-29)
 - [ ] **B-213** **Choose the parts of your own ship** at a shipyard of that species, among finished combinations. An idea from Claude, **decided for r8 (Chris, 2026-12-29)**: [draft](2026-12-29-species-ships.md) sec. 9
 
+- [ ] **B-361** **The player sets how early the autopilot slows time down** ([issue 357](https://github.com/mrchriswanderson/pioneer/issues/357)), with four sliders and a reset button in the game's settings (Chris, 2026-12-31). No slider can switch the slowdown or the other limits off. The lowest values are proposed and must be flown
 - [ ] **B-332** **Look again at what can be replaced and repaired where, and how** (Chris, 2026-12-30: "Maybe we need to land to do some repairs", and "let us hold that to r8"). Until then the rules of
   the [spare parts design](2026-12-30-spare-parts.md) sec. 3 hold (B-312), and the hull can be repaired in flight (B-059).
   **Chris's idea:** it depends on levels. Somebody some levels ahead can do some things. "And also maybe there is luck and it could break the spare also. So they might have 3 spares and the 3rd one they get right."
@@ -798,6 +802,7 @@ above: what you build could count for its track (B-140). A station of your own (
 - [ ] **B-342** **Bug** ([issue 319](https://github.com/mrchriswanderson/pioneer/issues/319)): on the way to a station near a moon the autopilot brakes, turns around, speeds up and turns back once more. Safe, but it costs about 40 s and 0.3% of the tank. Not planned for r3.2
 - [x] **B-349** **Bug** ([issue 329](https://github.com/mrchriswanderson/pioneer/issues/329)): on autopilot a ship that left a large station in orbit turned around inside it and flew into the wall (Chris's flight in test copy 5). New with cs53, r3.1 does not have it. In r3.2
 - [x] **B-368** **Bug** ([issue 365](https://github.com/mrchriswanderson/pioneer/issues/365)): the way out of B-349 did not count for an order for a high orbit, so the ship hit Clarke's Station again (Chris's flight in test copy 8). Corrected for all orders in one place, for r3.2. In 162 departures of 23 kinds of ships for a high orbit nothing was hit
+- [x] **B-376** **Bug** ([issue 382](https://github.com/mrchriswanderson/pioneer/issues/382)): after a slow exit at the back of its bay, an order within 120 seconds of the launch flew the ship straight back through Clarke's Station, and it was lost (test copy 9). The way out of B-349 and B-368 now ends when the ship is not on it
 - [ ] **B-370** **Bug, for r4 (proposed)** ([issue 371](https://github.com/mrchriswanderson/pioneer/issues/371)): after a launch by hand from a large station, an order to the autopilot while the ship is still on its pad scrapes it along the bay. Older than B-368
 - [x] **B-341** **Bug** ([issue 318](https://github.com/mrchriswanderson/pioneer/issues/318)): time jumped between 100x and 10x beside a moon, and the ship sank towards it and burned its fuel (Chris's flight, 2026-12-30). In r3.2, cs53
 - [x] **B-340** **Bug** ([issue 313](https://github.com/mrchriswanderson/pioneer/issues/313)): the message said that time "slowed" from 1x to 10x, when it went faster. In r3.2, with the correction of B-251
@@ -931,6 +936,10 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 | When | What |
 | --- | --- |
 | 2026-12-31 | New: B-374, shorter answers of `pioneer_wait`, for r3.2. |
+| 2026-12-31 | New: B-375, automatic runs (Chris). |
+| 2026-12-31 | New: B-372, start with a saved game, for r3.2, and B-373, any size for the game window (Chris). r4 for B-373 is a proposal. |
+| 2026-12-31 | New: B-361, sliders for the autopilot's time limits, for r8 (Chris). |
+| 2026-12-31 | New: B-376, a ship flies back through a station after a slow exit, for r3.2. |
 | 2026-12-31 | New: B-364 to B-366, from the flight report of an AI copilot, proposed for r4. |
 | 2026-12-31 | New: B-363, the test script that starts all tests at once, proposed for r4. |
 | 2026-12-31 | New: B-354, the autopilot in the structure of a turning station, proposed for r4. |
