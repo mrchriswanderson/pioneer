@@ -17,7 +17,7 @@ metadata:
 | Question | Answer |
 | --- | --- |
 | **What can I buy?** | Five radars, two silent sensors, three mineral scanners, and five modules that upgrade a sensor. Two ping scanners come in r5 (sec. 2, 3 and 11) |
-| **How far is the wall?** | From r3.2 on, every ship measures it in six directions. In r4 you can buy a proximity sensor that sees farther and more (sec. 2.6, Chris) |
+| **How far is the wall?** | In r3.2 every ship measures it in six directions. From r4 on a proximity sensor does, a part to buy and install (sec. 2.6, Chris) |
 | **What does a ping do?** | One loud shout. The answer is blurred marks: something is there, and you find out what. It follows nothing (sec. 2.3) |
 | **How do I know what a loose rock is made of?** | With a mineral scanner, or by eye when it is close. The radar shows only that metal is a bit brighter (sec. 11) |
 | **Does the radar show how large a thing is?** | From r4 on, yes, as an estimate from its echo. Metal looks larger, a coated ship smaller (sec. 5.4) |
@@ -106,18 +106,20 @@ Later, as in the concept: lidar, telescope, jammer, and the sensors for worlds.
 ### 2.6 The proximity sensor: how far the hull is from a wall (B-350)
 
 Chris, 2026-12-31: "So the AI Agent can control, and also knows when near or hitting something." And: "A wall like this is part of the physics of space in the game, so the program knows when it hits that, so can a sensor know how far a point of the ship is from the other object edge?" **Yes.** A first version comes with r3.2.
-**Decided for r4 (Chris, 2026-12-31):** the proximity sensor is a "real part that you buy and install". Its numbers, and what stays on every ship, are **(Proposed)**.
+**Decided for r4 (Chris, 2026-12-31):** the proximity sensor is a "real part that you buy and install". Its numbers, and what a ship can do without it, are **(Proposed)**.
 
 | Part | Slot | Reaches | Looks in | Looks every | Error | Says | Price | Tech level |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| **Hull sensors**, on every ship | None | As far as r3.2 makes it | 6 directions | 0.25 s | 0.1 m | The free distance | Included | -- |
-| **Proximity sensor** | Utility, 1 | 200 m | 26 directions: sides, edges and corners | 0.1 s | 0.05 m | Also how fast the gap closes, and what is there: a station, a ship, a rock | 1,200 | 5 |
+| **Proximity sensor** | Utility, 1 | 200 m | 26 directions: sides, edges and corners | 0.1 s | 0.05 m | The free distance, how fast the gap closes, and what is there: a station, a ship, a rock | 1,200 | 5 |
 
-- **Nothing is taken away.** What every ship can do in r3.2 stays standard equipment in r4. The part you buy only adds to it.
+- **In r3.2 every ship measures without the part.** That version is simpler: six directions, and a stop before a wall.
+- **From r4 on you need the sensor (Proposed),** as with the mineral scanner. Without it there are no measured distances, and the ship does not stop by itself before a wall. Push, turn, hold still and flying to a point still work, but blind.
+- **The alternative (Claude):** the six directions and the stop stay on every ship, and the part only adds to them.
+- **Two models are possible:** a simple one with the six directions of r3.2, and this one as the better one.
 - **Why 200 m:** from 20 m/s, the limit planned for r3.2, the weakest ship with a pilot, the Pumpkinseed of the police, needs 64 m to stop. All others need less. (Calculated: its weakest direction gives 3.1 m/s2 with a full hold and a full tank.)
 - **It measures from the hull, not from the middle of the ship.** Several lines leave each side, because one line from the middle misses what a wide wing would touch. A thin pole between two lines can still be missed.
 - **It is quiet.** The waves are weak: by rule 3 of sec. 1 others hear them from about 2 km.
-- **The two Kanaras and the Varada have no utility slot.** They keep the hull sensors.
+- **The two Kanaras and the Varada have no utility slot.** So they could not carry the sensor, and would fly blind near walls from r4 on. **Open:** a way for these three, such as a place in the sensor slot or the computer.
 - **REAL:** cars park with short radar waves, which tell apart things [4 cm](https://www.ti.com/lit/pdf/spry331) from each other, by the maker's own numbers. Parking sensors that use sound would hear nothing in space. For docking, NASA flew a [flash lidar](https://ntrs.nasa.gov/api/citations/20110014651/downloads/20110014651.pdf) on the Shuttle.
 
 **What the game has** (read in the code, not tried):

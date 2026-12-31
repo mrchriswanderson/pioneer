@@ -840,17 +840,18 @@ Chris, 2026-12-31, about simple, slow moves for the AI: "Yes - but we need it no
 
 **New to read:** `ship.inside`, the station that the ship is inside of, or `nil`. It costs one more word on the port.
 
-**Where the walls are (B-350).** Chris, 2026-12-31: the AI "also knows when near or hitting something". `tracks` shows ships only, so the hull sensors get words of their own. They are on every ship, and a better one is a part to buy in r4 (Chris; [catalog](2026-12-29-sensor-parts.md) sec. 2.6). The words are a proposal:
+**Where the walls are (B-350).** Chris, 2026-12-31: the AI "also knows when near or hitting something". `tracks` shows ships only, so the proximity sensor gets words of its own. It is a part to buy and install in r4 (Chris; [catalog](2026-12-29-sensor-parts.md) sec. 2.6). The words are a proposal:
 
 | Word | What |
 | --- | --- |
-| **`clear.forward`**, and `back`, `up`, `down`, `left`, `right` | Free meters between the hull and the next thing on that side. `nil` when nothing is within reach |
-| **`clear.nearest`, `clear.closing`** | The smallest gap around the ship, and how fast it shrinks. Only with the proximity sensor |
+| **`clear.forward`**, and `back`, `up`, `down`, `left`, `right` | Free meters between the hull and the next thing on that side. `nil` when nothing is within reach. `clear` itself is `nil` without the sensor |
+| **`clear.nearest`, `clear.closing`** | The smallest gap around the ship, and how fast it shrinks |
 | **`ship.size`** | `length`, `width` and `height` of the ship, in meters |
 | **`ship.touched`** | What the hull last touched, and how many seconds ago. `nil` if nothing |
 
 - **On the port:** 6 words for the six sides, 0.06 s with the first computer. Only a program that uses them pays for them.
-- **The game stops the ship in front of a wall, not the program.** With 1.8 s of delay a program would be too late. The words are for choosing a way.
+- **With the sensor, the game stops the ship in front of a wall, not the program.** With 1.8 s of delay a program would be too late. The words are for choosing a way.
+- **Without it the moves still work, but blind (Proposed):** nothing stops the ship before it touches the wall. So a program checks `clear` first.
 
 **An example.** It ran outside the game, with a made-up station: it got out over 60 m, gave up at a wall after 30 m, and gave up after 20 pushes.
 
