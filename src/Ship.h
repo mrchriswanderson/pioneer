@@ -98,6 +98,7 @@ public:
 
 	virtual void OnDocked(SpaceStation *, int port);
 	virtual void OnUndocked(SpaceStation *, int port);
+	bool JustLeftBay() const; // FORK: cs53 -- the ship may still be inside the station
 	virtual void OnLanded(Body *);
 	virtual void OnTakeoff(Body *);
 
@@ -345,6 +346,7 @@ private:
 	bool m_testLanded;
 	bool m_forceWheelUpdate;
 	float m_launchLockTimeout;
+	double m_leftBayAt = -INFINITY; // FORK: cs53, game time at which the ship came out of its bay
 	float m_wheelState;
 	int m_wheelTransition;
 

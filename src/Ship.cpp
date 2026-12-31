@@ -3,6 +3,7 @@
 
 #include "Ship.h"
 
+#include "AutopilotArrival.h" // FORK: cs53
 #include "CargoBody.h"
 #include "EnumStrings.h"
 #include "Frame.h"
@@ -256,6 +257,7 @@ Ship::Ship(const Json &jsonObj, Space *space) :
 		m_wheelState = shipObj["wheel_state"];
 		m_forceWheelUpdate = true;
 		m_launchLockTimeout = shipObj["launch_lock_timeout"];
+		m_leftBayAt = shipObj.value("left_bay_at", -1e30); // FORK: cs53, older saves don't have it
 		m_testLanded = shipObj["test_landed"];
 		m_flightState = shipObj["flight_state"];
 
@@ -401,6 +403,7 @@ void Ship::SaveToJson(Json &jsonObj, Space *space)
 	shipObj["wheel_transition"] = m_wheelTransition;
 	shipObj["wheel_state"] = m_wheelState;
 	shipObj["launch_lock_timeout"] = m_launchLockTimeout;
+	if (JustLeftBay()) shipObj["left_bay_at"] = m_leftBayAt; // FORK: cs53
 	shipObj["test_landed"] = m_testLanded;
 	shipObj["flight_state"] = int(m_flightState);
 	shipObj["alert_state"] = int(m_alertState);
@@ -969,6 +972,7 @@ void Ship::SetFlightState(Ship::FlightState newState)
 		AbortHyperjump();
 
 	if (newState == FLYING) {
+		if (m_flightState == UNDOCKING) m_leftBayAt = Pi::game->GetTime(); // FORK: cs53
 		m_testLanded = false;
 		if (m_flightState == DOCKING || m_flightState == DOCKED)
 			onUndock.emit();
@@ -1627,6 +1631,12 @@ void Ship::OnDocked(SpaceStation *s, int port)
 void Ship::OnUndocked(SpaceStation *s, int port)
 {
 	LuaEvent::Queue("onShipUndocked", this, s, port);
+}
+
+// FORK: cs53
+bool Ship::JustLeftBay() const
+{
+	return Pi::game->GetTime() - m_leftBayAt < AutopilotArrival::SECONDS_TO_LEAVE;
 }
 
 void Ship::OnLanded(Body *b)
