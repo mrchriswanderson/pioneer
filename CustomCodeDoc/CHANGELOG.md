@@ -20,6 +20,13 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-31 -- A proximity sensor for r4 (documents only)
+
+**Work item:** B-350, [issue 331](https://github.com/mrchriswanderson/pioneer/issues/331)
+**Status:** `COMMITTED`, a proposal. Nothing is built
+
+- The [catalog of sensor parts](2026-12-29-sensor-parts.md) sec. 2.6 has a sensor for the distance between the hull and a wall. The ship computer design sec. 5.10 says how programs read it, and how they fly to points.
+
 ## 2026-12-31 -- Ship programs get slow moves in r4 (documents only)
 
 **Work item:** B-347, [issue 327](https://github.com/mrchriswanderson/pioneer/issues/327)
