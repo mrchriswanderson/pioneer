@@ -15,7 +15,7 @@ metadata:
 | **Work item** | B-217 |
 | **Release** | r3.2 (Chris, 2026-12-30) |
 | **Status** | `LIVE-VERIFIED` in hidden games, and a real AI mined with it (r3.2 test 2). The cleaning of sec. 5.1 not yet by a real AI |
-| **Files of ours** | `src/MinedPiece.h`, `src/MinedPiece.cpp`, `src/ShipAICmdMine.cpp`, `data/libs/Rocks.lua`, `data/lang/module-mining/en.json`, `data/modules/AIBridge/Mining.lua`, `data/modules/AIBridge/AIBridge.lua`, `copilot/src/server.ts`, the stones in `data/models/misc/mined_rocks/`, the tests `real-rocks`, `ai-rocks` and `rubbish` |
+| **Files of ours** | `src/MinedPiece.h`, `src/MinedPiece.cpp`, `src/ShipAICmdMine.cpp`, `src/GroundAhead.h`, `GetHeightAt` in `src/lua/LuaBody.cpp` and `data/meta/CoreObject/Body.meta.lua`, `data/libs/Rocks.lua`, `data/lang/module-mining/en.json`, `data/modules/AIBridge/Mining.lua`, `data/modules/AIBridge/AIBridge.lua`, `copilot/src/server.ts`, the stones in `data/models/misc/mined_rocks/`, the tests `real-rocks`, `ai-rocks` and `rubbish` |
 | **Touches, upstream's** | `src/CargoBody.h`, `src/CargoBody.cpp`, `src/ModelBody.h`, `src/ModelBody.cpp`, `src/Projectile.cpp`, `src/Beam.cpp`, `src/Ship.h`, `src/Ship.cpp`, `src/Ship-AI.cpp`, `src/ShipAICmd.h`, `src/ShipAICmd.cpp`, `src/enum_table.cpp`, `src/lua/LuaCargoBody.cpp`, `src/lua/LuaShip.cpp`, `src/Sfx.h`, `src/Sfx.cpp`, `data/modules/Mining.lua`, `data/libs/Ship.lua`, `data/modules/FuelScoop.lua`, `data/pigui/modules/radar.lua`, `data/pigui/themes/default.lua`, `data/pigui/views/game.lua` |
 | **Related** | [cs51](cs51-mined-rocks.md), the look; [cs32](cs32-ai-mining.md), the mining by the AI; [densities](../2026-12-29-sensor-parts.md) sec. 12.2 |
 

@@ -70,6 +70,25 @@ local function push()
 	return string.format('thrusters %.2f %.2f %.2f, push %.1f up %.1f sideways, pitch %.0f roll %.0f', t.x, t.y, t.z, a:dot(up), (a - up * a:dot(up)):length(), math.deg(pitch), math.deg(roll))
 end
 
+-- How high the ship is above the highest ground near it: up to 50 m to each side, and every 15 m on its way to the rock, up to 300 m
+local function around()
+	local pos = Game.player:GetPositionRelTo(moon)
+	local up = pos:normalized()
+	local function flat(v) return v - up * v:dot(up) end
+	local x = flat(math.abs(up.x) < 0.9 and Vector3(1, 0, 0) or Vector3(0, 1, 0)):normalized()
+	local y = up:cross(x)
+	local beside, way = math.huge, moon:GetHeightAt(pos)
+	for i = 0, 7 do
+		for _, far in ipairs { 25, 50 } do
+			beside = math.min(beside, moon:GetHeightAt(pos + (x * math.cos(i * math.pi / 4) + y * math.sin(i * math.pi / 4)) * far))
+		end
+	end
+	local to = aim:exists() and flat(aim:GetPositionRelTo(moon) - pos) or Vector3(0, 0, 0)
+	local long = to:length()
+	for far = 15, math.min(long, 300), 15 do way = math.min(way, moon:GetHeightAt(pos + to * (far / long))) end
+	return string.format('above the ground beside %.0f m, on the way %.0f m, rock %.0f m along the ground', beside, way, long)
+end
+
 -- A rock up to 1.9 km away, where the ground is much higher than below the ship. wanted: how high it is above the ground there
 local function uphill(least, most)
 	local best
@@ -195,7 +214,7 @@ ui.registerModule('game', { id = 'height-test', draw = function()
 	if Game.time > (next_say or 0) then
 		next_say = Game.time + 0.25
 		local v, up = P:GetVelocityRelTo(moon), P:GetPositionRelTo(moon):normalized()
-		print(string.format('HEIGHT %.2f s: %.0f m high, %.0f m/s sideways, %.0f m/s up, %s, rock %.0f m away, %.0f m high', Game.time - began, h, (v - up * v:dot(up)):length(), v:dot(up), push(), aim:exists() and aim:DistanceTo(P) or 0, aim:exists() and height(aim) or 0))
+		print(string.format('HEIGHT %.2f s: %.0f m high, %.0f m/s sideways, %.0f m/s up, %s, rock %.0f m away, %.0f m high, %s', Game.time - began, h, (v - up * v:dot(up)):length(), v:dot(up), push(), aim:exists() and aim:DistanceTo(P) or 0, aim:exists() and height(aim) or 0, around()))
 	end
 	local there = aim:exists()
 	if there and not done and Game.time < began + 60 then return end
