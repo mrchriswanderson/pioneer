@@ -20,10 +20,8 @@ local AGAIN_S = 10        -- the same words again within this time are no news
 -- AIBridge.lua sets this. It gets each new message
 M.hear = function(_message) end
 
--- What the ship targets is in the AI's status already
-local function onlyTarget(line)
-	return Destination.logColor(line) ~= nil or (line.sender or '') == '' and line.text:find('^You target ') ~= nil
-end
+-- What the ship targets is in the AI's status already, and so is the end of its own flight. What the autopilot does, it hears (cs87)
+local onlyTarget = Destination.knownToAI
 
 local function isText(line) return type(line) == 'table' and type(line.text) == 'string' and type(line.time) == 'number' end
 local function important(line) return type(line.priority) == 'number' and line.priority > 0 end
