@@ -12,7 +12,7 @@ metadata:
 | | |
 | --- | --- |
 | **Change set** | cs23 |
-| **Work item** | B-111 |
+| **Work item** | B-111, [issue 297](https://github.com/mrchriswanderson/pioneer/issues/297) |
 | **Status** | `COMMITTED` |
 | **Touches** | `src/ship/ShipTurning.h`, `src/ship/ShipTurning.cpp`, `src/ship/Propulsion.h`, `src/ship/Propulsion.cpp`, `src/Ship.cpp`, `src/Missile.h`, `src/Missile.cpp`, `src/ShipAICmd.cpp`, `src/ShipType.h`, `src/ShipType.cpp`, `src/test/TestShipTurning.cpp`, `data/ships/missile_guided.json`, `data/ships/missile_naval.json`, `data/ships/missile_smart.json`, `data/ships/missile_unguided.json`; `wiki/` |
 | **Builds on** | [cs16](cs16-ship-turning.md): size, weight, and the limits of the crew stay |
