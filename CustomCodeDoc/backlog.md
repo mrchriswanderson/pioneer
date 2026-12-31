@@ -749,7 +749,7 @@ above: what you build could count for its track (B-140). A station of your own (
 
 **Power** (Chris, 2026-12-29). **No release yet.**
 
-- [ ] **B-339** **An inertia field and an acceleration couch,** so that ships turn faster (Chris, 2026-12-30: both). The field takes the charge of a shield generator, and needs relic matter. With it come power generators, fuels to find, and heat (Chris). How it works is a proposal: the couch in r4, the rest in r5: [issue 317](https://github.com/mrchriswanderson/pioneer/issues/317), [design](2026-12-30-inertia-field.md)
+- [ ] **B-339** **Two inertia fields, 25% and 10%,** with which a ship turns as if it had only that much of its weight, for 20 seconds with each charge of a shield generator (Chris, 2026-12-30). No acceleration couch (Chris). With them come power generators, fuels to find, and heat. The rest is a proposal: the 25% in r4, the other parts in r5: [issue 317](https://github.com/mrchriswanderson/pioneer/issues/317), [design](2026-12-30-inertia-field.md)
 - [ ] **B-173** **A power limit for the whole ship:** each part needs power, and not everything can run at once. Not in r4 (Chris, 2026-12-29: "let us put in back log"). It would change every part and ship of the
   game. Today the shop shows a power draw of 0 for all ([catalog](2026-12-29-sensor-parts.md) sec. 1)
 
@@ -894,7 +894,7 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 
 | When | What |
 | --- | --- |
-| 2026-12-30 | New: B-339, an inertia field and an acceleration couch, with power generators and heat (Chris). |
+| 2026-12-30 | New: B-339, two inertia fields, with power generators and heat (Chris). An acceleration couch was dropped the same day. |
 | 2026-12-30 | The story line is no longer in public documents (Chris). B-158, B-172, B-191 and others keep what the game needs. |
 | 2026-12-30 | New, from the first flight of a real AI with the cleaning: B-283 and B-284, two bugs, for r3.2. |
 | 2026-12-30 | B-157, B-219: the design has a new section on drones as small ships (Chris asked). No release is changed. |

@@ -25,7 +25,7 @@ metadata:
 **Work item:** B-339
 **Status:** `COMMITTED`, a document only
 
-- [The inertia field](2026-12-30-inertia-field.md): heavy ships turn faster, powered by the charge of a shield generator and limited by heat. The fuels are elements to find. All of it is a proposal, except that Chris wants the field and the couch.
+- [The inertia field](2026-12-30-inertia-field.md): heavy ships turn faster, powered by the charge of a shield generator and limited by heat. The fuels are elements to find. All of it is a proposal, except the two strengths (25% and 10% of the weight) and the 20 seconds for each charge, which Chris decided.
 
 ## 2026-12-30 -- A flight recorder for the AI copilot
 
