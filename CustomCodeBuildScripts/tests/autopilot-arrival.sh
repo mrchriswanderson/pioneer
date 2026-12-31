@@ -90,10 +90,10 @@ Event.Register('onGameStart', function()
 		if now ~= last then last = now; say('%s at %.0f km, %.0f m/s, %s', now, d / 1000, v:length(), tostring((Game.GetSlowedFor()))) end
 		if now == '100x' and not away and P:DistanceTo(amalthea) > 3e6 then away = true; say('under way') end
 		if now == '10x' and not back and d < 2e7 and d > 2.2e5 then
-			-- fly slowly for a moment: the way is long again, so the old speed comes back
+			-- fly away from it for a moment: the way is long again, so the old speed comes back
 			back = P:GetVelocity()
-			P:SetVelocity(back + thebe:GetVelocityRelTo(P) * 0.95)
-			say('slowly')
+			P:SetVelocity(back + thebe:GetVelocityRelTo(P) * 1.6)
+			say('away again')
 		elseif type(back) == 'userdata' and now == '100x' then
 			P:SetVelocity(back)
 			back = true
@@ -156,12 +156,13 @@ has() { grep -Eq "$1" "$HOME/ai.txt" || fail "the AI did not hear: $1"; }
 GAME_ID=
 SEEN=0
 until_log 'under way'
-ask time '{"acceleration":"1000x"}'
+# more than the time left allows, so that the autopilot slows time down for Thebe
+ask time '{"acceleration":"10000x"}'
 sleep 0.3
 ask time '{"acceleration":"1000x","ignore_slowdown":"the test asks for it"}'
 ask time '{"acceleration":"100x"}'
 has '"ignored":"Thebe'
-until_log 'slowly'
+until_log 'away again'
 ask status '{}';       has 'slowed time from 100x to 10x'
 until_log 'fast again'
 sleep 1
@@ -196,5 +197,5 @@ echo "The autopilot brakes in time for a moon and slows time down, the AI hears 
 # Change Log (oldest first; add new entries at the end)
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # 2026-12-30 - 1.0.0: First version, for cs53.
-# 2026-12-31 - 1.0.1: 10x begins 4 minutes before the goal, no longer 5, so the check for it is nearer to Thebe.
+# 2026-12-31 - 1.0.1: 10x begins 4 minutes before the goal, no longer 5, so the check for it is nearer to Thebe. 1000x is allowed on the way now, so the AI asks for 10000x. Flying slowly is not enough any more for 100x so near the goal, so the ship flies away from it for a moment.
 #-------------------------------------------------------------------------------------/
