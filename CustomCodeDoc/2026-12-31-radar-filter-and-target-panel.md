@@ -1,0 +1,77 @@
+---
+name: 2026-12-31-radar-filter-and-target-panel
+description: Design for r4 (B-388, B-389) -- a filter for what the radar shows, and a panel at the left with the data of the object that was clicked. Read it before you change radar.lua, target-scanner.lua, or the left side of the flight screen.
+metadata:
+  status: draft -- Chris wants both; how they work is a proposal; nothing is built
+  owner: Chris
+  written: 2026-12-31
+---
+
+# A filter for the radar, and a panel for the object you click
+
+**What this is.** The design for B-388 and B-389 in the [backlog](backlog.md): [issue 404](https://github.com/mrchriswanderson/pioneer/issues/404) and [issue 405](https://github.com/mrchriswanderson/pioneer/issues/405). **What this is not:** code. It was read in the code at `ab3b58daf`, nothing was run.
+
+**What Chris asked** (2026-12-31): "Is there a way to unselect items in the radar like departed hyperclouds?" And: "Also when I click on an object it does not pull up the left plane for that object meta data."
+
+## 1. Why the radar fills up
+
+- **A hyperspace cloud stays for two days of game time**, also after its ship is long gone. So every ship that jumps leaves a dot.
+- **Clouds and cargo have the same color** (`radarCloud` and `radarCargo` in the theme), so they cannot be told apart.
+- **All departure clouds have the same name.** A click on several dots opens a list with equal lines.
+
+## 2. The filter (Proposed)
+
+- **A small filter button** beside the two buttons at the bottom left of the radar. It opens a list with a check mark for each kind: ships, stations, planets and moons, departure clouds, arrival clouds, cargo, rocks, rubbish, missiles.
+- **Everything is on at first**, as today. The button has another color while something is hidden, so that nobody forgets it.
+- **The choice is remembered**, also for the next game.
+- **Always shown, whatever is chosen:** our targets, missiles that fly at us, and a ship that has attacked us.
+- **Hidden dots cannot be clicked**, and the automatic zoom ignores them. The marks in space, through the window, stay.
+- **Clouds get a color of their own.** In the list each cloud also has its distance.
+- **The AI copilot sees as much as before.** It has its own list (`pioneer_radar`), which does not use the screen's filter. It is told what the captain has hidden, so that it does not talk about dots that are not there.
+
+## 3. A click today
+
+- **A click makes the object the target**, and a second click lets it go. No panel belongs to that.
+- **There is a panel, but at the right, and only sometimes:** for a ship with a target scanner on board, and for a hyperspace cloud with a cloud analyzer. Planets, stations, cargo and rocks have none, and nothing says what is missing.
+
+**Does the click arrive?**
+
+In the code it does, on the radar and in the window: nothing there drops it. Three things make it hard to notice or hit:
+
+- **A dot on the radar must be hit within 4 pixels.**
+- **Where dots lie on each other, a list opens** instead, and clouds all have the same name in it.
+- **A missile that is clicked on the radar** becomes the navigation target and not the combat target, unlike in the window. That is a small bug.
+
+## 4. The panel (Proposed)
+
+The panel shows the object that was chosen last, also when the autopilot or the AI copilot chose it. It closes with an X, and opens again with the next click.
+
+| Object | Always | More, with the right part on board |
+| --- | --- | --- |
+| **Every object** | Name, kind, distance, speed relative to us, how fast the distance closes | |
+| **Ship** | Its type | Target scanner: hyperdrive, mass, cargo, hull, shields. The advanced one: guns, shield generators, missiles ([issue 149](https://github.com/mrchriswanderson/pioneer/issues/149)) |
+| **Hyperspace cloud** | Arrival or departure | Cloud analyzer: ship type, mass, from or to which system, when |
+| **Station** | Kind, the planet it belongs to, our landing bay | |
+| **Planet, moon, star** | Kind, gravity, air pressure, temperature | |
+| **Cargo, rock** | What it is, and how many tons a rock has | |
+
+- **A line says what is missing**, such as "Needs a target scanner". So one sees what a better part would give.
+- **Two buttons:** fly there, and show it in the System Map.
+- **The place, from top to bottom at the left:** Comms, the floating notices ([B-387](2026-12-31-radio-and-notices.md)), this panel, the gauges. When Cargo or another side window is open, it covers them, as today.
+- **The panels at the right move into it**, so that data of a target is in one place.
+- **A bigger area to click** on the radar, and the missile bug is fixed.
+- **The AI copilot** gets the same data as values (B-386).
+
+## 5. How to build it
+
+1. **The filter** is one function in `data/pigui/modules/radar.lua`, used by the flat and the round radar, by the zoom and by the click. The choice is kept in the settings of the game, not in the saved game.
+2. **The panel** is a module at the left of the flight screen, like the short Comms. It takes over `data/pigui/modules/flight-ui/target-scanner.lua`, with the line about masks (cs14).
+3. **With the sensors:** the lines for ships are the ones of the details view on the system map (B-237, [sensor parts](2026-12-29-sensor-parts.md) sec. 5.5). One script makes them for both places. Until the sensors are built, distance and speed are exact, as everywhere today.
+
+**Done when:** in a hidden game, each kind can be hidden and shown again, a target stays, and the choice is there after a restart. And a click on each kind of object, on the radar and through the window, opens the panel with the right lines, with a target scanner and without one.
+
+## History
+
+| When | What |
+| --- | --- |
+| 2026-12-31 | First version (Chris). |
