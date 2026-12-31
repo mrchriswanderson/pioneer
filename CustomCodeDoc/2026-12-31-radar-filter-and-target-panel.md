@@ -9,9 +9,9 @@ metadata:
 
 # A filter for the radar, and a panel for the object you click
 
-**What this is.** The design for B-388 and B-389 in the [backlog](backlog.md): [issue 404](https://github.com/mrchriswanderson/pioneer/issues/404) and [issue 405](https://github.com/mrchriswanderson/pioneer/issues/405). **What this is not:** code. It was read in the code at `ab3b58daf`, nothing was run.
+**What this is.** The design for B-388 and B-389 in the [backlog](backlog.md): [issue 404](https://github.com/mrchriswanderson/pioneer/issues/404) and [issue 405](https://github.com/mrchriswanderson/pioneer/issues/405). **What this is not:** code. It was read in the code at `ab3b58daf`, and the map at `bcf2998e6`. Nothing was run.
 
-**What Chris asked** (2026-12-31): "Is there a way to unselect items in the radar like departed hyperclouds?" And: "Also when I click on an object it does not pull up the left plane for that object meta data."
+**What Chris asked** (2026-12-31): "Is there a way to unselect items in the radar like departed hyperclouds?" And: "Also when I click on an object it does not pull up the left plane for that object meta data." Then, with a picture of the system map and the panel of a ship: "When click on a dot on the map should see the panel for that dot."
 
 ## 1. Why the radar fills up
 
@@ -33,6 +33,19 @@ metadata:
 
 - **A click makes the object the target**, and a second click lets it go. No panel belongs to that.
 - **There is a panel, but at the right, and only sometimes:** for a ship with a target scanner on board, and for a hyperspace cloud with a cloud analyzer. Planets, stations, cargo and rocks have none, and nothing says what is missing.
+- **The system map has such a panel already.** Its button with the "i" opens it at the upper left. For a ship: type, and with a target scanner hyperdrive, mass and cargo. For a planet, moon or star: mass, radius, temperature, pressure, gravity, orbit and population. For a station: orbit and tech level.
+- **The rule is the same on the map and on the flight screen:** without a target scanner the map shows only the type of a ship. It does not say that a scanner would show more.
+
+**Dots on the map that give no data today:**
+
+| What | What happens |
+| --- | --- |
+| **Several things on one spot**, such as "Pontianak (20)" | A click takes only the main one. The others cannot be reached without zooming in |
+| **A hyperspace cloud**, without a cloud analyzer | Only its name, and an empty panel |
+| **L4, L5 and the triangles on an orbit** | They cannot be clicked |
+| **Everything, while the "i" button is off** | The click selects, but no panel opens |
+| **Cargo, rocks, missiles** | They are not on the map (B-239) |
+
 
 **Does the click arrive?**
 
@@ -44,18 +57,21 @@ In the code it does, on the radar and in the window: nothing there drops it. Thr
 
 ## 4. The panel (Proposed)
 
-The panel shows the object that was chosen last, also when the autopilot or the AI copilot chose it. It closes with an X, and opens again with the next click.
+**One panel for every dot:** on the radar, through the window and on the system map. It looks like the one on the map, stands at the same place, and has the same lines in the same order. It shows the object that was clicked last, also when the autopilot or the AI copilot chose it. It closes with an X, and opens again with the next click.
 
 | Object | Always | More, with the right part on board |
 | --- | --- | --- |
 | **Every object** | Name, kind, distance, speed relative to us, how fast the distance closes | |
 | **Ship** | Its type | Target scanner: hyperdrive, mass, cargo, hull, shields. The advanced one: guns, shield generators, missiles ([issue 149](https://github.com/mrchriswanderson/pioneer/issues/149)) |
 | **Hyperspace cloud** | Arrival or departure | Cloud analyzer: ship type, mass, from or to which system, when |
-| **Station** | Kind, the planet it belongs to, our landing bay | |
-| **Planet, moon, star** | Kind, gravity, air pressure, temperature | |
+| **Station** | Kind, the planet it belongs to, our landing bay, and the map's lines | |
+| **Planet, moon, star** | Kind, and the map's lines | |
 | **Cargo, rock** | What it is, and how many tons a rock has | |
 
-- **A line says what is missing**, such as "Needs a target scanner". So one sees what a better part would give.
+- **A line says what is missing**, such as "Needs a target scanner". So one sees what a better part would give. It says so on the map too.
+- **A click always opens it**, also on the map while the "i" button is off.
+- **Several things on one spot:** the click opens a list with name, kind and distance, and a choice in it opens the panel. On the map too.
+- **On the map a click still sets no target.** The panel gets a button for that.
 - **Two buttons:** fly there, and show it in the System Map.
 - **The place, from top to bottom at the left:** Comms, the floating notices ([B-387](2026-12-31-radio-and-notices.md)), this panel, the gauges. When Cargo or another side window is open, it covers them, as today.
 - **The panels at the right move into it**, so that data of a target is in one place.
@@ -65,8 +81,8 @@ The panel shows the object that was chosen last, also when the autopilot or the 
 ## 5. How to build it
 
 1. **The filter** is one function in `data/pigui/modules/radar.lua`, used by the flat and the round radar, by the zoom and by the click. The choice is kept in the settings of the game, not in the saved game.
-2. **The panel** is a module at the left of the flight screen, like the short Comms. It takes over `data/pigui/modules/flight-ui/target-scanner.lua`, with the line about masks (cs14).
-3. **With the sensors:** the lines for ships are the ones of the details view on the system map (B-237, [sensor parts](2026-12-29-sensor-parts.md) sec. 5.5). One script makes them for both places. Until the sensors are built, distance and speed are exact, as everywhere today.
+2. **The panel** is one script with the lines for each kind of object. It takes them over from `getObjectData` in `data/pigui/modules/system-view-ui.lua`, and the map and the flight screen both draw it. It takes over `data/pigui/modules/flight-ui/target-scanner.lua`, with the line about masks (cs14).
+3. **With the sensors:** the lines for ships are the ones of the details view on the system map (B-237, [sensor parts](2026-12-29-sensor-parts.md) sec. 5.5). They come from the same script. Until the sensors are built, distance and speed are exact, as everywhere today.
 
 **Done when:** in a hidden game, each kind can be hidden and shown again, a target stays, and the choice is there after a restart. And a click on each kind of object, on the radar and through the window, opens the panel with the right lines, with a target scanner and without one.
 
@@ -74,4 +90,5 @@ The panel shows the object that was chosen last, also when the autopilot or the 
 
 | When | What |
 | --- | --- |
+| 2026-12-31 | The same panel on the map, the radar and the flight screen (Chris). |
 | 2026-12-31 | First version (Chris). |
