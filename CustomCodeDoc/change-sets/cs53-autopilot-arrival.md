@@ -45,6 +45,20 @@ when it had to brake: at 455 m/s past its station. **Now** the autopilot's fligh
 
 **The crash of 2026-12-30 beside the port of Thebe is not repeated.** A copilot switched from 10x to 1x on the way down, and the ship hit the ground. This coasting fits, but it is not proven to be the cause.
 
+### Turning fuel (B-251)
+
+At 1x the direction the autopilot flies in trembles by up to 0.0006 from one step to the next. The ship followed that 60 times a second, often with strong thrust, so its turning thrusters burned most of the fuel: about 0.3% of the tank
+in 5 seconds of even braking, against 0.003% for the engines. **Now** the autopilot's flights come on target in about half a second (`AIM_SECONDS` in `src/AutopilotArrival.h`). At 100x and more nothing changes. Fights and missiles aim as before.
+
+Beside a turning orbital station the ship did the same around its long axis: `AIFaceUpdir` knew how fast the station turns, but not in which direction, and turned with and against it in turn. Now it turns along with the station.
+
+### Leaving a moon (B-341)
+
+The straight way to a goal can be clear of the moon that the ship leaves, and the thrust still leads into it: most of the thrust matches the speed of the goal, in another direction. From an orbit of Amalthea to Thebe a ship came down to the
+height of the highest mountains, and burned about 5% of its tank there. **Now** the autopilot looks ahead (`ThrustsInto`). When its thrust leads too near to the moon, it first flies along the ground and up a little, until the way is free.
+Only when the goal is elsewhere, not in an orbit around the same body.
+
+
 ## 3. Time slows down by itself (Chris, 2026-12-30)
 
 "We should have it slow down but it will restart the warp to the level it was."
@@ -76,6 +90,11 @@ The time left is counted in seconds of game time, for a ship that brakes evenly:
 - **The watch for unknown ships (B-092)** goes to 1x while an AI listens, and it remembers the speed that was asked for, not the slowed one. So both go back to the same speed.
 - **`SlowDownFor`** in `src/Game.cpp` is the one place that slows time for a thing: a limit and the thing. The programs of the ship computer (B-236, r4) can use it too.
 - **The player can force a speed** with Ctrl, as before. A flight by hand has the old limits only.
+
+- **No jumping up and down (B-341, [issue 318](https://github.com/mrchriswanderson/pioneer/issues/318)).** When time goes down, the game takes back the last step of thrust (`Ship::TimeAccelAdjust`, upstream, against overshooting). Beside Amalthea time jumped between 100x and 10x
+  in nearly every frame, so a ship at full thrust kept 66 m/s, sank and burned its fuel. Now time stays slow for at least 3 real seconds after each step down (`HOLD_SECONDS`).
+- **The name is that of the body that counts.** Upstream's older limit, by distance only, can be slower than the one for the goal. Then its body is named, with its distance and no seconds.
+- **The same step for the same body** is told at most once a minute, and a step up is not told until time runs as asked (B-340).
 
 ## 4. The AI knows, and may overrule it
 
@@ -123,6 +142,25 @@ The time left is counted in seconds of game time, for a ship that brakes evenly:
   | The same, held at 10x on the way down, then 1x | At 11, 7 and 4 km: docked each time | At 7 km: docked |
   | Hover over Amalthea, then dock at Thebe, 81 t | Docked | Docked |
   | High orbit, Thebe to Amalthea, 1,000x asked | Not flown | In orbit, 199 km up. Time stayed at 100x and 10x |
+
+- **Turning fuel** (2026-12-30), at 1x, hull at 100% in all:
+
+  | Flight | Before | With the slower aim |
+  | --- | --- | --- |
+  | Fly to Thebe, 67 t, two minutes of flying and braking: fuel at the end | 80.9% | 84.8%, at the same place within 0.3 km |
+  | Amalthea to the port of Thebe, 67 t: fuel after docking | 73.1% | 76.7% |
+  | Mars to Torvalds Platform near Earth, 11 t (B-300) | Twice stuck beside Earth until the tank was empty | Docked, 20.5% left. One flight |
+  | Docking at Torvalds Platform, 11 t: fuel for the last 2 km | 22.9% to 20.5% | 22.9% to 22.7% |
+  | High orbit of Thebe, and of Jupiter, ordered while flying away from Thebe | Not flown to the end | Both end in a round orbit |
+
+- **From an orbit of Amalthea to the port of Thebe** (2026-12-30, B-341), 67 t, 10,000x asked:
+
+  | | Fuel while leaving Amalthea | Docked |
+  | --- | --- | --- |
+  | Before | 90% to 60%, sank to 48 km, still there after 2,000 s | No |
+  | Time no longer jumps | 90.2% to 84.3%, down to the height of the highest mountains | Yes, 77.7% left, hull 100% |
+  | And it flies around the moon first | 90.2% to 89.6% | Yes, about 83% left, hull 100% |
+  | The same from another point of the orbit | 78.6% to 78.2% | Yes, about 72% left, hull 100% |
 
   10,000x past a planet near the path has not been flown. The second and third flight and those to Amalthea and from Mercury were flown before a ship that hardly moves counted, and before the faster docking.
 

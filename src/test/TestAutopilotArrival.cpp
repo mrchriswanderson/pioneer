@@ -23,6 +23,29 @@ TEST_CASE("Autopilot arrival: braking")
 	}
 }
 
+TEST_CASE("Autopilot arrival: leaving a moon")
+{
+	// 232 km from the middle of Amalthea, which the ship should not come nearer to than 167 km
+	const vector3d pos(232e3, 0, 0), still(0.0);
+	const double gm = 1.4e8;
+
+	SUBCASE("thrust along the ground or away from it is fine, thrust down is not")
+	{
+		CHECK_FALSE(ThrustsInto(pos, still, vector3d(0, 20, 0), gm, 167e3));
+		CHECK_FALSE(ThrustsInto(pos, still, vector3d(20, 0, 0), gm, 167e3));
+		CHECK(ThrustsInto(pos, still, vector3d(-20, 0, 0), gm, 167e3));
+		CHECK(ThrustsInto(pos, still, vector3d(-16.6, 11.2, 0), gm, 167e3)); // as in B-341
+	}
+	SUBCASE("a ship that is fast enough sideways passes the moon")
+	{
+		CHECK_FALSE(ThrustsInto(pos, vector3d(0, 3000, 0), vector3d(-16.6, 11.2, 0), gm, 167e3));
+	}
+	SUBCASE("without thrust it says nothing")
+	{
+		CHECK_FALSE(ThrustsInto(pos, still, still, gm, 167e3));
+	}
+}
+
 TEST_CASE("Autopilot arrival: time")
 {
 	const vector3d thebe(1000e3, 0, 0), none(0.0), goalFar(50000e3, 0, 0);

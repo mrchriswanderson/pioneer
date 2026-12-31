@@ -23,16 +23,38 @@ namespace AutopilotArrival {
 	static constexpr double LAST_SECONDS = SECONDS_FOR[1];
 	// Time speeds up again only when there is this much more, or it would jump up and down at a limit
 	static constexpr double MARGIN_UP = 1.25;
+	// After a step down, time stays slow for this many real seconds. Each step down takes back the last step of thrust (Ship::TimeAccelAdjust),
+	// so when time jumped up and down in every frame, a ship at full thrust hardly moved and sank towards a moon (B-341)
+	static constexpr double HOLD_SECONDS = 3.0;
 	// Something is in the way when the ship passes it within its radius and this part of the distance, because the ship can still turn
 	static constexpr double PATH_WIDTH = 0.25;
 	// This near its goal, in metres, the direction does not matter: the ship may be flying around a moon to the far side
 	static constexpr double NEAR_GOAL = 10000e3;
+
+	// The direction the autopilot flies in trembles by some 0.0005 at 1x. When the ship follows that in every step, its turning thrusters burn
+	// ten times as much as its engines (B-251). So it comes on target in about this many seconds. At 100x and more a step is longer than this, and nothing changes
+	static constexpr double AIM_SECONDS = 0.5;
 
 	// How hard the ship brakes on its way to the target. Both fall: the ship by the gravity where it is, and a moon or an
 	// orbital station by the gravity where that is. Only the difference helps or hurts.
 	inline double BrakingAccel(double thrustAccel, const vector3d &dirToTarget, const vector3d &shipFall, const vector3d &targetFall)
 	{
 		return thrustAccel - (shipFall - targetFall).Dot(dirToTarget);
+	}
+
+	// Does a ship that leaves a moon or planet come nearer than 'radius' to its middle, when it thrusts in this direction from now on? 'gm' is its gravity times distance squared
+	inline bool ThrustsInto(vector3d pos, vector3d vel, const vector3d &thrust, double gm, double radius)
+	{
+		const double accel = thrust.Length();
+		if (accel <= 0.0) return false;
+		const double step = sqrt(2.0 * pos.Length() / accel) / 25.0;
+		for (int i = 0; i < 75; i++) {
+			if (vel.Dot(pos) >= 0.0 && thrust.Dot(pos) >= 0.0) return false; // from here on it only gets farther away
+			vel += (thrust - pos * (gm / (pos.LengthSqr() * pos.Length()))) * step;
+			pos += vel * step;
+			if (pos.LengthSqr() < radius * radius) return true;
+		}
+		return false;
 	}
 
 	// The fewest seconds in which a ship can come to a stand after this distance: it speeds up, turns and brakes. When it is so fast

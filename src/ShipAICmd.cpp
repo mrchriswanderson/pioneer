@@ -822,6 +822,15 @@ static vector3d GetTargetFall(FrameId shipFrameId, FrameId targframeId, const ve
 	return vector3d(0.0); // the target is not in this frame
 }
 
+// FORK: cs53 -- is the target neither at the body of the ship's frame nor in an orbit around it?
+static bool Leaves(FrameId shipFrameId, FrameId targframeId)
+{
+	const FrameId around = Frame::GetFrame(shipFrameId)->GetNonRotFrame();
+	for (FrameId id = targframeId; id.valid(); id = Frame::GetFrame(id)->GetParent())
+		if (Frame::GetFrame(id)->GetNonRotFrame() == around) return false;
+	return true;
+}
+
 // generates from (0,0,0) to spos, in plane of target
 // formula uses similar triangles
 // shiptarg in ship's frame
@@ -1163,6 +1172,7 @@ bool AICmdFlyTo::TimeStepUpdate()
 
 	// generate base target pos (with vicinity adjustment) & vel
 	double timestep = Pi::game->GetTimeStep();
+	const double aimTime = m_waitForTurns ? 0.0 : AutopilotArrival::AIM_SECONDS; // FORK: cs53, fights and missiles aim at once
 	vector3d targpos, targvel;
 	if (m_target) {
 		targpos = m_target->GetPositionRelTo(m_dBody->GetFrame());
@@ -1296,7 +1306,7 @@ bool AICmdFlyTo::TimeStepUpdate()
 
 	double sidefactor = perpspeed / (tt * 0.5);
 	if (curspeed - m_endvel  > (tt + timestep) * maxdecel || maxdecel < sidefactor) {
-		m_prop->AIFaceDirection(relvel);
+		m_prop->AIFaceDirection(relvel, 0.0, aimTime);
 		m_prop->AIMatchVel(targvel + targfall * timestep); // FORK: cs53
 		m_state = -5;
 		return false;
@@ -1348,6 +1358,19 @@ bool AICmdFlyTo::TimeStepUpdate()
 		head = head * maxdecel + perpdir * sidefactor;
 	}
 
+	// FORK: cs53 -- the way to the goal can be clear, and the thrust still leads into the moon that the ship leaves, because it also has to match
+	// the speed of the goal. Then first go around: along the ground and up a little. Only for a goal elsewhere, not for one in an orbit around this body
+	if (!m_waitForTurns && !decel && body && body->IsType(ObjectType::TERRAINBODY) && Leaves(m_frameId, targframeId)) {
+		const vector3d pos = m_dBody->GetPosition(), up = pos.Normalized();
+		const double accel = m_prop->GetAccelFwd(), gravity = GetGravityAtPos(m_frameId, pos);
+		if (AutopilotArrival::ThrustsInto(pos, m_dBody->GetVelocity(), head.Normalized() * accel, gravity * pos.LengthSqr(), erad)) {
+			vector3d along = head - up * head.Dot(up);
+			if (along.Length() < 0.01 * head.Length()) along = up.Cross(fabs(up.y) < 0.9 ? vector3d(0, 1, 0) : vector3d(1, 0, 0));
+			head = along.Normalized() + up * (0.3 + gravity / accel);
+			vdiff = head.Normalized() * accel * timestep;
+		}
+	}
+
 	// face appropriate direction
 	if (m_state >= 3) {
 		if (Pi::game->GetTimeAccelRate() <= 100.0 && m_is_flyto) {
@@ -1364,7 +1387,7 @@ bool AICmdFlyTo::TimeStepUpdate()
 		m_prop->AIMatchAngVelObjSpace(vector3d(0.0));
 		return true;
 	} else
-		m_prop->AIFaceDirection(head);
+		m_prop->AIFaceDirection(head, 0.0, aimTime);
 	if (body && body->IsType(ObjectType::PLANET) && m_dBody->GetPosition().LengthSqr() < 2 * erad * erad)
 		m_prop->AIFaceUpdir(m_dBody->GetPosition()); // turn bottom thruster towards planet
 
@@ -1587,7 +1610,10 @@ bool AICmdDock::TimeStepUpdate()
 		af = m_prop->AIFaceDirection(m_dBody->GetPosition().Cross(m_dBody->GetOrient().VectorX()));
 	}
 	if (af < 0.01) {
-		af = m_prop->AIFaceUpdir(trot * m_dockupdir, av) - ang;
+		// FORK: cs53 -- turn gently along with an orbital station, to save fuel. At 100x and more as before
+		const bool calm = Pi::game->GetTimeStep() < AutopilotArrival::AIM_SECONDS;
+		const double spin = ((m_target->GetOrientRelTo(m_dBody->GetFrame()) * m_target->GetAngVelocity()) * m_dBody->GetOrient()).z;
+		af = m_prop->AIFaceUpdir(trot * m_dockupdir, calm ? spin : av, AutopilotArrival::AIM_SECONDS) - ang;
 	}
 
 	m_prop->AIChangeVelDir(vdiff * m_dBody->GetOrient());
@@ -1801,7 +1827,7 @@ bool AICmdFlyAround::TimeStepUpdate()
 	double ivel = calc_ivel(alt - m_alt, 0.0, m_prop->GetAccelMin());
 
 	vector3d finalvel = tanvel + ivel * obsdir;
-	m_prop->AIFaceDirection(fwddir);
+	m_prop->AIFaceDirection(fwddir, 0.0, AutopilotArrival::AIM_SECONDS); // FORK: cs53
 	m_prop->AIFaceUpdir(-obsdir);
 	m_prop->AIMatchVel(finalvel);
 

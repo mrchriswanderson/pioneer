@@ -95,7 +95,7 @@ function Game.GetTimeAcceleration() end
 function Game.GetRequestedTimeAcceleration() end
 ---@return string? name FORK: cs53, what the autopilot slows time down for
 ---@return number? distance in metres
----@return number? seconds until the ship is there
+---@return number? seconds until the ship is there, nil when only the distance counts
 function Game.GetSlowedFor() end
 ---@return string? name FORK: cs53, what time does not slow down for any more, until the ship has passed it
 ---@return number? distance in metres
