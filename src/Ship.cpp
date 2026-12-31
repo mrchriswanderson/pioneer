@@ -257,8 +257,11 @@ Ship::Ship(const Json &jsonObj, Space *space) :
 		m_wheelState = shipObj["wheel_state"];
 		m_forceWheelUpdate = true;
 		m_launchLockTimeout = shipObj["launch_lock_timeout"];
-		m_leftBayAt = shipObj.value("left_bay_at", -1e30); // FORK: cs53, older saves don't have it
-		if (shipObj.count("way_out")) m_wayOut = shipObj["way_out"]; // FORK: cs53
+		if (shipObj.count("way_out_from")) { // FORK: cs53, older saves don't have it
+			m_leftBayAt = shipObj["left_bay_at"];
+			m_wayOut = shipObj["way_out"];
+			m_wayOutFrom = shipObj["way_out_from"];
+		}
 		m_testLanded = shipObj["test_landed"];
 		m_flightState = shipObj["flight_state"];
 
@@ -404,8 +407,11 @@ void Ship::SaveToJson(Json &jsonObj, Space *space)
 	shipObj["wheel_transition"] = m_wheelTransition;
 	shipObj["wheel_state"] = m_wheelState;
 	shipObj["launch_lock_timeout"] = m_launchLockTimeout;
-	if (JustLeftBay()) shipObj["left_bay_at"] = m_leftBayAt; // FORK: cs53
-	if (JustLeftBay()) shipObj["way_out"] = m_wayOut; // FORK: cs53
+	if (JustLeftBay()) { // FORK: cs53
+		shipObj["left_bay_at"] = m_leftBayAt;
+		shipObj["way_out"] = m_wayOut;
+		shipObj["way_out_from"] = m_wayOutFrom;
+	}
 	shipObj["test_landed"] = m_testLanded;
 	shipObj["flight_state"] = int(m_flightState);
 	shipObj["alert_state"] = int(m_alertState);
@@ -975,8 +981,12 @@ void Ship::SetFlightState(Ship::FlightState newState)
 
 	if (newState == FLYING) {
 		if (m_flightState == UNDOCKING) { // FORK: cs53 -- a player who launches by hand is never UNDOCKING, and is still on the pad (B-370)
-			m_leftBayAt = Pi::game->GetTime(); // FORK: cs53
-			if (m_dockedWith) m_wayOut = -(m_dockedWith->GetOrient().Transpose() * GetOrient().VectorZ());
+			if (m_dockedWith) {
+				m_leftBayAt = Pi::game->GetTime(); // FORK: cs53
+				const matrix3x3d toStation = m_dockedWith->GetOrient().Transpose();
+				m_wayOut = -(toStation * GetOrient().VectorZ());
+				m_wayOutFrom = toStation * (GetPosition() - m_dockedWith->GetPosition());
+			}
 		}
 		m_testLanded = false;
 		if (m_flightState == DOCKING || m_flightState == DOCKED)
