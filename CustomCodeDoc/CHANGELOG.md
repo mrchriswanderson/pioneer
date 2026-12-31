@@ -20,6 +20,13 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-31 -- The AI copilot goes on after a lost ship
+
+**Work item:** B-377, [issue 384](https://github.com/mrchriswanderson/pioneer/issues/384)
+**Status:** `LIVE-VERIFIED` in hidden games, for r3.2. No real AI has used it yet
+
+- [cs29](change-sets/cs29-escape-pod.md) sec. 6: the AI sees in the ship's status that everybody is in the escape pod, and it can choose "Go to the station now". That ends a pause too. It needs "Let the AI fly".
+
 ## 2026-12-31 -- The mining ship no longer flies into the ground
 
 **Work item:** B-359, [issue 354](https://github.com/mrchriswanderson/pioneer/issues/354)
