@@ -56,7 +56,7 @@ fi
 for ship in ${SHIPS//,/ }; do [ -f "$ROOT/data/ships/$ship.json" ] || wrong "there is no ship '$ship' in data/ships"; done
 [ -x "$ROOT/build/pioneer" ] || wrong "there is no built game. Run build-mac.sh first"
 # The program itself, not a shell that holds this text
-if ps -axo command= | grep '^[^ ]*build/pioneer .*HiddenWindow=1' >/dev/null; then wrong "another test game is running"; fi
+if ps -axo command= | grep -E '^([^ ]*/)?pioneer .*HiddenWindow=1' >/dev/null; then wrong "another test game is running"; fi
 
 WORK=$(mktemp -d "${TMPDIR:-/tmp}/pioneer-ships.XXXXXX")
 game=
