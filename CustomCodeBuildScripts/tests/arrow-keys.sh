@@ -1,0 +1,240 @@
+#!/usr/bin/env bash
+#=====================================================================================\
+# Project: Pioneer
+#    Repo: pioneer
+#    File: CustomCodeBuildScripts/tests/arrow-keys.sh
+# Version: 1.0.0
+# Changed: 2026-12-31 07:56:00 AM PST
+#+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+# Notes:
+#   FORK: cs80 -- CustomCodeDoc/change-sets/cs80-arrow-keys.md
+#   Presses the arrow keys and the number pad in a hidden window: in the outside view, on the system map and on the
+#   sector map. Each arrow key must turn the picture as its key of the number pad does. In the cockpit view, and while
+#   the player types in a text field, the arrow keys must not turn it.
+#   A small library in the game presses the keys, through SDL, because a hidden window gets none from the keyboard.
+#   Started by CustomCodeBuildScripts/test-mac.sh.
+#
+#   Limit: 180 seconds
+#-------------------------------------------------------------------------------------/
+
+set -euo pipefail
+
+LOG="$HOME/arrow-keys.txt"
+USER_DIR="$HOME/Library/Application Support/Pioneer"
+MODULES="$USER_DIR/data/modules"
+ERRORS='^(Error|Fatal)|[.]lua:[0-9]+: '
+mkdir -p "$MODULES"
+
+# Reads the game's own log, and presses or lets go of the key in each new line "ARROWTEST key <1 or 0> <code>"
+cat > "$HOME/keys.c" <<'C'
+#include <SDL.h>
+#include <pthread.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <unistd.h>
+static void *keys(void *path)
+{
+	char line[1024];
+	FILE *log = fopen(path, "r");
+	if (!log) return NULL;
+	for (;;) {
+		long at = ftell(log);
+		int down, code;
+		if (!fgets(line, sizeof line, log) || !strchr(line, '\n')) {
+			clearerr(log);
+			fseek(log, at, SEEK_SET);
+			usleep(5000);
+			continue;
+		}
+		char *found = strstr(line, "ARROWTEST key ");
+		if (!found || sscanf(found, "ARROWTEST key %d %d", &down, &code) != 2) continue;
+		SDL_Event event;
+		memset(&event, 0, sizeof event);
+		event.type = down ? SDL_KEYDOWN : SDL_KEYUP;
+		event.key.state = down ? SDL_PRESSED : SDL_RELEASED;
+		event.key.keysym.sym = code;
+		event.key.keysym.scancode = SDL_GetScancodeFromKey(code);
+		SDL_PushEvent(&event);
+	}
+}
+__attribute__((constructor)) static void start(void)
+{
+	pthread_t thread;
+	char *path = getenv("ARROWTEST_LOG");
+	if (path) pthread_create(&thread, NULL, keys, path);
+}
+C
+# shellcheck disable=SC2046
+cc -dynamiclib -undefined dynamic_lookup $(pkg-config --cflags sdl2) -o "$HOME/keys.dylib" "$HOME/keys.c"
+
+cat > "$MODULES/ArrowKeysTest.lua" <<'LUA'
+local Engine, Event, Game = require 'Engine', require 'Event', require 'Game'
+local ui = require 'pigui'
+local Vector2, Vector3 = _G.Vector2, _G.Vector3
+local THING = Engine.GetEnumValue('ProjectableTypes', 'OBJECT')
+
+local function say(...) print('ARROWTEST ' .. string.format(...)) end
+
+local KEYS = {
+	{ 'left', 1073741904, 1073741916 }, { 'right', 1073741903, 1073741918 }, -- the arrow key and its key of the number pad
+	{ 'up', 1073741906, 1073741920 }, { 'down', 1073741905, 1073741914 },
+}
+
+local function shipForward()
+	local p = Engine.ShipSpaceToScreenSpace(Vector3(0, 0, -1))
+	return p.x, p.y
+end
+local function planet()
+	for _, group in ipairs(Game.systemView:GetProjectedGrouped(Vector2(1, 1), 1e64)) do
+		local object = group.mainObject
+		if object.type == THING and object.ref and object.ref.name == 'Jupiter' then
+			return group.screenCoordinates.x, group.screenCoordinates.y
+		end
+	end
+	say('FAIL Jupiter is not on the map')
+	return 0, 0
+end
+
+local typing = false
+local function outside() Game.SetView('WorldView') Game.SetWorldCamType('external') end
+local views = {
+	{ name = 'outside', open = outside, look = shipForward },
+	{ name = 'cockpit', still = true, open = function() Game.SetView('WorldView') Game.SetWorldCamType('internal') end, look = shipForward },
+	{ name = 'typing', still = true, open = function() outside() typing = true end, look = shipForward },
+	{ name = 'system-map', open = function()
+		typing = false
+		Game.SetView('SystemView')
+		Game.systemView:SetDisplayMode('Orrery')
+		Game.systemView:ResetViewpoint()
+	end, look = planet },
+	-- scripts cannot read how this map is turned, so the shell reads it in a saved game
+	{ name = 'sector-map', saves = true, open = function() Game.SetView('SectorView') Game.sectorView:GetMap():ResetView() end },
+}
+
+local v, k, pad, step, since, x, y = 1, 1, 1, 'open', nil, 0, 0
+local text, started = '', false
+Event.Register('onGameStart', function() started = true end)
+ui.registerModule('game', { id = 'arrow-keys-test', draw = function()
+	if typing then
+		ui.window('arrow-keys-test', {}, function()
+			ui.setKeyboardFocusHere()
+			text = ui.inputText('##arrow-keys-test', text, {})
+		end)
+	end
+	local view = views[v]
+	if not started or not view then return end
+	since = since or ui.getTime()
+	local waited = ui.getTime() - since
+	local code = KEYS[k][pad + 1]
+	if step == 'open' then
+		view.open()
+		step = 'press'
+	elseif step == 'press' and waited > 1 then
+		if view.look then x, y = view.look() end
+		say('key 1 %d', code)
+		step = 'release'
+	elseif step == 'release' and waited > 0.3 then
+		say('key 0 %d', code)
+		step = 'look'
+	elseif step == 'look' and waited > 1 then
+		local which = view.name .. ' ' .. KEYS[k][1] .. ' ' .. (pad == 1 and 'arrow' or 'pad')
+		if view.saves then
+			Game.SaveGame((which:gsub(' ', '-')))
+			say('saved %s', which)
+		else
+			local x2, y2 = view.look()
+			say('moved %s %.1f %.1f', which, x2 - x, y2 - y)
+		end
+		step, pad = 'open', pad + 1
+		if pad > 2 or view.still then pad, k = 1, k + 1 end
+		if k > #KEYS then k, v = 1, v + 1 end
+		if not views[v] then say('ready') end
+	else
+		return
+	end
+	since = ui.getTime()
+end })
+LUA
+
+cd "$ROOT"
+: > "$LOG"
+ARROWTEST_LOG="$LOG" DYLD_INSERT_LIBRARIES="$HOME/keys.dylib" "${PIONEER:-$ROOT/build/pioneer}" -sa=0,0,0,0,18 HiddenWindow=1 DisableSound=1 EnableAIBridge=0 HeadtrackingPort=0 EnableJoystick=0 VSync=0 >> "$LOG" 2>&1 &
+game=$!
+# The runner's time limit ends this loop when the game never gets there.
+until grep -q 'ARROWTEST ready' "$LOG"; do
+  # An error opens a message and waits for a click.
+  if grep -E "$ERRORS|ARROWTEST FAIL" "$LOG" || ! kill -0 "$game" 2>/dev/null; then
+    tail -n 30 "$LOG"
+    echo "[arrow-keys] Error: the game did not get to the end" >&2
+    kill -KILL "$game" 2>/dev/null || true
+    exit 1
+  fi
+  sleep 0.2
+done
+kill -TERM "$game"
+status=0
+wait "$game" || status=$?
+[ "$status" -eq 0 ] || { echo "[arrow-keys] Error: the game ended with exit status $status" >&2; exit 1; }
+
+grep -o 'ARROWTEST moved .*' "$LOG" > "$HOME/moved.txt"
+for key in left right up down; do
+  for pair in arrow pad; do
+    "$ROOT/build/savegamedump" "sector-map-$key-$pair" "$key-$pair.json" > "$HOME/dump.txt" 2>&1 || { cat "$HOME/dump.txt"; exit 1; }
+  done
+done
+cat > "$HOME/compare.py" <<'PY'
+import json, math, sys
+from pathlib import Path
+
+def find(node, key):
+    if isinstance(node, dict):
+        if key in node: return node[key]
+        node = list(node.values())
+    if isinstance(node, list):
+        for child in node:
+            found = find(child, key)
+            if found is not None: return found
+
+moved = {}
+for line in open(sys.argv[1]):
+    _, _, view, key, pair, x, y = line.split()
+    moved[view, key, pair] = float(x), float(y)
+turned = {}
+for key in 'left', 'right', 'up', 'down':
+    for pair in 'arrow', 'pad':
+        sector = find(json.loads((Path(sys.argv[2]) / f'{key}-{pair}.json').read_text()), 'sector_map')
+        turned[key, pair] = sector['rot_z'], sector['rot_x']
+# Up and down leave the first angle as it was, left and right the second one
+start = turned['up', 'pad'][0], turned['left', 'pad'][1]
+for (key, pair), where in turned.items():
+    moved['sector-map', key, pair] = where[0] - start[0], where[1] - start[1]
+
+bad = 0
+for (view, key, pair), arrow in moved.items():
+    if pair != 'arrow': continue
+    size = math.hypot(*arrow)
+    if view in ('cockpit', 'typing'):
+        good, pad = size < 0.5, 'nothing'
+    else:
+        pad = moved[view, key, 'pad']
+        other = math.hypot(*pad)
+        same = (arrow[0] * pad[0] + arrow[1] * pad[1]) / (size * other or 1)
+        good = other > 1 and same > 0.9 and 0.5 < size / other < 2
+    bad += not good
+    print('PASS' if good else 'FAIL', view, key, 'arrow', arrow, 'should be like', pad)
+for view in 'outside', 'system-map', 'sector-map':
+    for a, b in ('left', 'right'), ('up', 'down'):
+        p, q = moved[view, a, 'arrow'], moved[view, b, 'arrow']
+        if p[0] * q[0] + p[1] * q[1] >= 0: bad += 1; print('FAIL', view, a, 'and', b, 'turn the same way')
+sys.exit(len(moved) != 32 or bad > 0)
+PY
+python3 -I "$HOME/compare.py" "$HOME/moved.txt" "$USER_DIR/savefiles" || { echo "[arrow-keys] Error: see the FAIL lines" >&2; exit 1; }
+if grep -E "$ERRORS|ARROWTEST FAIL" "$LOG"; then exit 1; fi
+echo "The arrow keys turn the outside view, the system map and the sector map as the number pad does, and nothing in the cockpit or while typing."
+
+#=====================================================================================\
+# Change Log (oldest first; add new entries at the end)
+#+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+# 2026-12-31 - 1.0.0: First version, for cs80.
+#-------------------------------------------------------------------------------------/

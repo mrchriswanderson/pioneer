@@ -433,6 +433,8 @@ void SystemMapViewport::InputBindings::RegisterBindings()
 {
 	mapViewPitch = AddAxis("BindMapViewPitch");
 	mapViewYaw = AddAxis("BindMapViewYaw");
+	mapViewPitchSecond = AddAxis("BindMapViewPitchSecond"); // FORK: cs80
+	mapViewYawSecond = AddAxis("BindMapViewYawSecond");
 	mapViewZoom = AddAxis("BindMapViewZoom");
 }
 
@@ -1028,10 +1030,9 @@ void SystemMapViewport::HandleInput(float ft)
 		else
 			m_atlasZoomTo -= m_input.mapViewZoom->GetValue() * ATLAS_SCROLL_SENS;
 	}
-	if (m_input.mapViewYaw->IsActive())
-		m_rot_y_to += m_input.mapViewYaw->GetValue() * ft * 60;
-	if (m_input.mapViewPitch->IsActive())
-		m_rot_x_to += m_input.mapViewPitch->GetValue() * ft * 60;
+	// FORK: cs80 -- both pairs of keys together turn no faster than one
+	m_rot_y_to += Clamp(m_input.mapViewYaw->GetValue() + m_input.mapViewYawSecond->GetValue(), -1.f, 1.f) * ft * 60;
+	m_rot_x_to += Clamp(m_input.mapViewPitch->GetValue() + m_input.mapViewPitchSecond->GetValue(), -1.f, 1.f) * ft * 60;
 
 	m_rot_x_to = Clamp(m_rot_x_to, -80.0f, 80.0f);
 

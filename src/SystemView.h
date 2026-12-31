@@ -348,6 +348,8 @@ private:
 
 		Axis *mapViewPitch;
 		Axis *mapViewYaw;
+		Axis *mapViewYawSecond; // FORK: cs80
+		Axis *mapViewPitchSecond;
 		Axis *mapViewZoom;
 	} m_input;
 

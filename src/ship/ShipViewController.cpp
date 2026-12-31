@@ -30,6 +30,9 @@ REGISTER_INPUT_BINDING(ShipViewController)
 	input->AddAxisBinding("BindCameraRoll", group, Axis({}, { SDLK_KP_1 }, { SDLK_KP_3 }));
 	input->AddAxisBinding("BindCameraPitch", group, Axis({}, { SDLK_KP_2 }, { SDLK_KP_8 }));
 	input->AddAxisBinding("BindCameraYaw", group, Axis({}, { SDLK_KP_4 }, { SDLK_KP_6 }));
+	// FORK: cs80 -- the arrow keys turn the camera too. An axis holds one key per direction, so they are a second pair
+	input->AddAxisBinding("BindCameraPitchSecond", group, Axis({}, { SDLK_DOWN }, { SDLK_UP }));
+	input->AddAxisBinding("BindCameraYawSecond", group, Axis({}, { SDLK_LEFT }, { SDLK_RIGHT }));
 	input->AddAxisBinding("BindViewZoom", group, Axis({}, { SDLK_EQUALS }, { SDLK_MINUS }));
 
 	input->AddAxisBinding("BindLookYaw", group, Axis());
@@ -51,6 +54,8 @@ void ShipViewController::InputBinding::RegisterBindings()
 	cameraRoll = AddAxis("BindCameraRoll");
 	cameraPitch = AddAxis("BindCameraPitch");
 	cameraYaw = AddAxis("BindCameraYaw");
+	cameraPitchSecond = AddAxis("BindCameraPitchSecond"); // FORK: cs80
+	cameraYawSecond = AddAxis("BindCameraYawSecond");
 	cameraZoom = AddAxis("BindViewZoom");
 
 	lookYaw = AddAxis("BindLookYaw");
@@ -251,8 +256,9 @@ void ShipViewController::Update()
 		}
 	} else {
 		vector3d rotate = vector3d(
-			-InputBindings.cameraPitch->GetValue(),
-			InputBindings.cameraYaw->GetValue(),
+			// FORK: cs80 -- both pairs of keys together turn no faster than one
+			-Clamp(InputBindings.cameraPitch->GetValue() + InputBindings.cameraPitchSecond->GetValue(), -1.f, 1.f),
+			Clamp(InputBindings.cameraYaw->GetValue() + InputBindings.cameraYawSecond->GetValue(), -1.f, 1.f),
 			InputBindings.cameraRoll->GetValue());
 
 		rotate *= frameTime;
