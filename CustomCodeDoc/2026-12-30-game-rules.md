@@ -19,7 +19,7 @@ metadata:
 | Question | Answer (Proposed) |
 | --- | --- |
 | **Where is it?** | A new tab "Rules" in the New Game window, beside Summary, crew, ship, location and flight log |
-| **What is on it?** | Three lines with three choices each (sec. 2) |
+| **What is on it?** | Two lines with three choices each, and two check boxes for the AI (sec. 2) |
 | **Where is it kept?** | The first two in the saved game. The one about the AI on this computer (sec. 3) |
 | **Can I change it later?** | Yes, at any time, in Options. The AI cannot (sec. 4) |
 | **What does an old saved game get?** | Everything off, and one message that says where to switch it on (sec. 5) |
@@ -53,8 +53,9 @@ Read in the code at `5ac92c9a0`. **Nothing was run in the game.**
  Parts that fail     ( ) Off   (o) Hits and crashes   ( ) Everything
    A hit or a crash can break an engine or the recycler.
 
- AI and the game     (o) Off   ( ) Ask first   ( ) On, for testing
-   Your AI cannot save, load or quit. For all games on this computer.
+ AI and the game     [ ] The AI may save and load
+                     [?] The AI may pause the game
+   For all games on this computer.
 
  You can change all of this later: Options, Game options.
 ```
@@ -65,7 +66,7 @@ Read in the code at `5ac92c9a0`. **Nothing was run in the game.**
 | --- | --- | --- | --- |
 | **Life support** ([design](2026-12-30-life-support.md)) | Off, Simple, Full | **Full (Chris)** | r5, B-303 |
 | **Parts that fail** ([design](2026-12-30-damage-and-towing.md) sec. 8) | Off, Hits and crashes, Everything | **Hits and crashes (Chris)** | r7, B-290 |
-| **AI and the game** ([design](2026-12-30-first-officer-in-the-world.md) sec. 2) | Off, Ask first, On for testing | Off. **Still an open question to Chris** | B-289, no release yet |
+| **AI and the game** ([design](2026-12-30-first-officer-in-the-world.md) sec. 2) | Two check boxes: "The AI may save and load", and "The AI may pause the game" (Chris: pausing gets a box of its own) | Save and load: off (Proposed). Pause: **open, Chris is asked** | B-289, no release yet |
 
 - **A line appears only when its feature is in the game.** In r5 the page may have one or two lines. That is fine.
 - **Life support and failing parts meet at the recycler.** One rule each, so that nobody has to guess: **"Parts that fail" decides whether anything breaks,** and from what. "Full" life support adds the recycler and leaks to the things that can break. With failing parts off, the recycler never breaks, also in Full.
@@ -124,5 +125,6 @@ Read in the code at `5ac92c9a0`. **Nothing was run in the game.**
 
 | When | What |
 | --- | --- |
+| 2026-12-31 | The line for the AI becomes two check boxes, one of them for pausing (Chris). |
 | 2026-12-30 | Chris: failing parts start with *Hits and crashes*. The release and old saved games are marked as working assumptions. |
 | 2026-12-30 | First version, after Chris's answer about life support. |
