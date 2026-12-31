@@ -47,8 +47,19 @@ the `CustomCode*` folders, `wiki/` and `business-brain/`. **What this is not:** 
 | Read the draft of the file that describes a creature or plant: its body, which planet it can live on, life codes, and three examples. Partly decided | [2026-12-29-species-file.md](2026-12-29-species-file.md) |
 | Read the draft for ships of each species: what the game can do with ship models, rules from the body to the ship, no mixing without a shared history, hybrid parts, and the first three ships. Partly decided | [2026-12-29-species-ships.md](2026-12-29-species-ships.md) |
 | Read the draft for the AI agent as an implant in the captain: its memory, backups of the ship computer, the Portable Memory Unit (PMU), and what it can connect to. Partly decided | [2026-12-29-ai-box-and-backups.md](2026-12-29-ai-box-and-backups.md) |
+| Read the draft for ship computer programs that are made of modules, for the Computer panel, or for a mining program. Decided by Chris | [2026-12-30-program-modules.md](2026-12-30-program-modules.md) |
+| Read the draft for a unique id for every ship, person, part, rock and moon, before you store a record about one. Partly decided by Chris | [2026-12-30-ids-for-everything.md](2026-12-30-ids-for-everything.md) |
+| Read the draft for programs outside the game that read the ship's data | [2026-12-30-outside-programs.md](2026-12-30-outside-programs.md) |
+| Read the draft for an AI that is a real first officer in a real world: the rule for new tools and texts, the setting for saving and loading, and texts that break the role | [2026-12-30-first-officer-in-the-world.md](2026-12-30-first-officer-in-the-world.md) |
 | Read the draft for an AI that takes a picture of the game and shows you things on the screen: fairness, privacy, the Log Book, tests. Partly decided | [2026-12-30-ai-pictures-and-screen.md](2026-12-30-ai-pictures-and-screen.md) |
+| Read the draft for more than one window: a second screen in a browser, a split screen, panels on another monitor. Partly decided | [2026-12-30-more-than-one-window.md](2026-12-30-more-than-one-window.md) |
 | Read the draft for stray clouds, hyperspace clouds that lead to a random place, and for fuel, parts and technology that may not fit far from home. Partly decided | [2026-12-30-stray-clouds.md](2026-12-30-stray-clouds.md) |
+| Read the draft for engines that fail and a tow when the ship cannot move: which ships still fly, repair, the autopilot. Partly decided | [2026-12-30-damage-and-towing.md](2026-12-30-damage-and-towing.md) |
+| Read the draft for the crew: why to manage one, hiring by the AI, a job for each skill, repair times, tuned sensors, variables with reasons, cabins, and what happens after the escape pod. Partly decided | [2026-12-30-crew.md](2026-12-30-crew.md) |
+| Read the draft for a trading network: goods, parts, ships and missions at other stations with light delay, networks that differ by faction, and a trading computer. Partly decided | [2026-12-30-trading-network.md](2026-12-30-trading-network.md) |
+| Read the draft for life support: air, water and food for the people on board, one number, what can fail, the ways out. Partly decided | [2026-12-30-life-support.md](2026-12-30-life-support.md) |
+| Read the draft for the rules page of a new game: how hard life support and failing parts are, where the choices are kept, old saved games. Partly decided | [2026-12-30-game-rules.md](2026-12-30-game-rules.md) |
+| Read the draft for spare parts in the hold: the space they take, tech levels for fitting and repairing, and what the crew can do. Partly decided | [2026-12-30-spare-parts.md](2026-12-30-spare-parts.md) |
 | See what the 293 open issues of the original Pioneer mean for our game: problems we share, wishes worth taking, and the ten best. Nothing decided | [2026-12-30-pioneer-open-issues.md](2026-12-30-pioneer-open-issues.md) |
 | Switch on head tracking, or read what a later release could add | [head-tracking.md](head-tracking.md) |
 | Know how the game makes missions and stories today | [how-missions-work.md](how-missions-work.md) |
@@ -107,6 +118,12 @@ steps marked **(operator)** in [upstream-merge-and-review.md](upstream-merge-and
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | The draft for the crew joins the index. |
+| 2026-12-30 | The draft for a trading network and a trading computer joins the index. |
+| 2026-12-30 | The draft for the rules of a game joins the index. |
+| 2026-12-30 | The draft for life support joins the index. |
+| 2026-12-30 | The draft for failing engines and a tow joins the index. |
+| 2026-12-30 | The draft for more than one window joins the index. |
 | 2026-12-30 | The draft for stray clouds and living far from home joins the index. |
 | 2026-12-30 | The list of Pioneer's 293 open issues joins the index. |
 | 2026-12-30 | The draft for pictures and screen control by the AI joins the index. |

@@ -13,7 +13,7 @@ metadata:
 | --- | --- |
 | **Change set** | cs61 |
 | **Work item** | B-280, [issue 212](https://github.com/mrchriswanderson/pioneer/issues/212), and the bugs B-283, [issue 218](https://github.com/mrchriswanderson/pioneer/issues/218), and B-284, [issue 219](https://github.com/mrchriswanderson/pioneer/issues/219) |
-| **Status** | `COMMITTED`, seen to work in a hidden game, but not yet through the AI's connection. For r3.2, in the test copy after test 3 (Chris) |
+| **Status** | `LIVE-VERIFIED` in hidden games, also through the AI's connection. For r3.2, in test copy 4 (Chris) |
 | **Touches, upstream's** | `src/lua/LuaSpace.cpp` |
 | **Files of ours** | `data/modules/AIBridge/Sites.lua`, and additions to `Mining.lua` and `AIBridge.lua` there, `src/MinedPiece.h`, `src/MinedPiece.cpp`, `copilot/src/server.ts`, `business-brain/work/mining.md`, the test `loose-ore` |
 
@@ -63,4 +63,4 @@ Calculated, not flown, with the flights, for a hold of 32 t: about $41,000 an ho
 | Second, the ore | 16 t caught without a shot at the ground, and the hold was full. 24 t stayed remembered |
 | Third, best goods | Precious metals only |
 
-`ai-rocks` got a last part, where the mining of the AI collects remembered ore. **That part has not run yet.** Not covered: a real AI, docking at a real station, and the names of goods at the market.
+`ai-rocks` got a last part, where the mining of the AI collects remembered ore first, without a shot at the ground. It passes (2026-12-30). Not covered: a real AI, docking at a real station, and the names of goods at the market.
