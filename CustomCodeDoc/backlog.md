@@ -37,7 +37,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-358**. B-356 is taken by work that is not merged yet. B-334 to B-346, B-348, B-349, B-353 and B-354 are taken, some of them by work that is not merged yet. B-327 to B-329 are left out, because work that is not merged yet may use them. B-293, B-294 and B-300 to B-303 are left out, because work that is not merged yet may use them. B-287 is taken by work that is not merged yet, and so are B-245, B-255, B-232, B-234, B-235, B-283, B-284 and B-295 to B-298.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-362**. B-358 to B-360 are taken by work that is not merged yet. B-356 is taken by work that is not merged yet. B-334 to B-346, B-348, B-349, B-353 and B-354 are taken, some of them by work that is not merged yet. B-327 to B-329 are left out, because work that is not merged yet may use them. B-293, B-294 and B-300 to B-303 are left out, because work that is not merged yet may use them. B-287 is taken by work that is not merged yet, and so are B-245, B-255, B-232, B-234, B-235, B-283, B-284 and B-295 to B-298.
   B-181, B-215 and B-222 to B-224 are taken by work that is not merged yet. B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -662,6 +662,7 @@ Chris chose r7 for now for all of it. Today no faction knows a friend or an enem
 - [ ] **B-134** **A way to reverse age**, which can be bought. It costs a lot of money, more each time, and nothing else for now (Chris, 2026-12-29)
 - [ ] **B-213** **Choose the parts of your own ship** at a shipyard of that species, among finished combinations. An idea from Claude, **decided for r8 (Chris, 2026-12-29)**: [draft](2026-12-29-species-ships.md) sec. 9
 
+- [ ] **B-361** **The player sets how early the autopilot slows time down** ([issue 357](https://github.com/mrchriswanderson/pioneer/issues/357)), with four sliders and a reset button in the game's settings (Chris, 2026-12-31). No slider can switch the slowdown or the other limits off. The lowest values are proposed and must be flown
 - [ ] **B-332** **Look again at what can be replaced and repaired where, and how** (Chris, 2026-12-30: "Maybe we need to land to do some repairs", and "let us hold that to r8"). Until then the rules of
   the [spare parts design](2026-12-30-spare-parts.md) sec. 3 hold (B-312), and the hull can be repaired in flight (B-059).
   **Chris's idea:** it depends on levels. Somebody some levels ahead can do some things. "And also maybe there is luck and it could break the spare also. So they might have 3 spares and the 3rd one they get right."
@@ -912,6 +913,7 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 
 | When | What |
 | --- | --- |
+| 2026-12-31 | New: B-361, sliders for the autopilot's time limits, for r8 (Chris). |
 | 2026-12-31 | New: B-357, red and green lights on in flight, with a switch and tests (Chris). r4 is a proposal. |
 | 2026-12-31 | New: B-355, how large a station is on the system map, the distance under the ship, and the spheres, for r4 (Chris). |
 | 2026-12-31 | B-339 has its name, the Inertia Field Dampener, and it comes to the shops in r4 (Chris). |

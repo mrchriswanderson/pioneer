@@ -3,7 +3,7 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/tests/autopilot-arrival.sh
-# Version: 1.0.0
+# Version: 1.0.1
 # Changed: 2026-12-30 08:30:00 AM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
@@ -100,7 +100,7 @@ Event.Register('onGameStart', function()
 			say('fast again')
 		end
 		if back == true and now == '10x' then back = 'done'; say('slow again') end
-		if back == 'done' and d < 4e5 and now ~= '10x' and now ~= '1x' then ended = true; say('FAIL %s at %.0f km, %.0f m/s', now, d / 1000, v:length()) end
+		if back == 'done' and d < 3e5 and now ~= '10x' and now ~= '1x' then ended = true; say('FAIL %s at %.0f km, %.0f m/s', now, d / 1000, v:length()) end
 		if d < 2e5 and away ~= 'near' and away ~= 'port' then away = 'near'; say('arrives at %.0f m/s', v:length()) end
 		if away == 'near' and now == '1x' then away = 'port'; say('slow at the end, %.0f km', d / 1000); Game.SetTimeAcceleration('1000x') end
 		-- the port is on the ground. A ship that does not brake while it turns flies past it, or into the ground
@@ -196,4 +196,5 @@ echo "The autopilot brakes in time for a moon and slows time down, the AI hears 
 # Change Log (oldest first; add new entries at the end)
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # 2026-12-30 - 1.0.0: First version, for cs53.
+# 2026-12-31 - 1.0.1: 10x begins 4 minutes before the goal, no longer 5, so the check for it is nearer to Thebe.
 #-------------------------------------------------------------------------------------/

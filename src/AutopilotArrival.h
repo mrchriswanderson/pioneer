@@ -14,13 +14,14 @@
 
 namespace AutopilotArrival {
 
-	// Seconds of game time that must be left for 10x, 100x, 1000x and 10000x. At the limits of 100x and more, about 3 real seconds or 200 physics steps are left.
-	// THESE ARE THE NUMBERS TO CHANGE when the autopilot should slow time down earlier or later.
-	// Time goes at 1x for the last 2 minutes, so that the AI and the player can look and act (Chris).
-	static constexpr double SECONDS_AT_1X = 120.0;
-	static constexpr double SECONDS_FOR[4] = { SECONDS_AT_1X, 300.0, 3600.0, 36000.0 };
-	// The AI cannot overrule the slowdown for the goal itself when it is nearer than this: at 10000x the ship would fly through the station
-	static constexpr double LAST_SECONDS = SECONDS_FOR[1];
+	// Seconds of game time that must be left for 10x, 100x, 1000x and 10000x. At the limits of 100x and more, about 2 real seconds or 100 physics steps are left.
+	// THESE ARE THE NUMBERS TO CHANGE when the autopilot should slow time down earlier or later. Chris chose them on 2026-12-31.
+	// Time goes at 1x for the last minute, so that the AI and the player can look and act.
+	static constexpr double SECONDS_AT_1X = 60.0;
+	static constexpr double SECONDS_FOR[4] = { SECONDS_AT_1X, 240.0, 1800.0, 21600.0 };
+	// The AI cannot overrule the slowdown for the goal itself when it is nearer than this: at 10000x one step of the physics is 167 seconds, and
+	// the ship would fly through the station. So it is longer than the limit for 100x, and does not follow it
+	static constexpr double LAST_SECONDS = 300.0;
 	// Time speeds up again only when there is this much more, or it would jump up and down at a limit
 	static constexpr double MARGIN_UP = 1.25;
 	// After a step down, time stays slow for this many real seconds. Each step down takes back the last step of thrust (Ship::TimeAccelAdjust),
