@@ -761,6 +761,7 @@ above: what you build could count for its track (B-140). A station of your own (
 
 - [ ] **B-218** **Dust and rubbish around a mined place** (Proposed). A shot throws up a cloud of dust, which hangs above the ground for a while on a small asteroid. Rubbish that nobody takes gathers there: a danger
   for a fast ship, and in the way of a scanner. Small moons with so little gravity lose the fast pieces to space. Also: a spot that is mined for long gets poorer. Today a piece disappears after 24 hours, and a spot never runs out
+- [ ] **B-343** ([issue 324](https://github.com/mrchriswanderson/pioneer/issues/324)): a warning while there is still time, when the fuel left won't take the ship to its goal, or when it burns fuel without getting nearer. For r4
 - [ ] **B-342** **Bug** ([issue 319](https://github.com/mrchriswanderson/pioneer/issues/319)): on the way to a station near a moon the autopilot brakes, turns around, speeds up and turns back once more. Safe, but it costs about 40 s and 0.3% of the tank. Not planned for r3.2
 - [x] **B-341** **Bug** ([issue 318](https://github.com/mrchriswanderson/pioneer/issues/318)): time jumped between 100x and 10x beside a moon, and the ship sank towards it and burned its fuel (Chris's flight, 2026-12-30). In r3.2, cs53
 - [x] **B-340** **Bug** ([issue 313](https://github.com/mrchriswanderson/pioneer/issues/313)): the message said that time "slowed" from 1x to 10x, when it went faster. In r3.2, with the correction of B-251
