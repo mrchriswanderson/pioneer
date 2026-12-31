@@ -148,10 +148,10 @@ flowchart LR
 | **Ion drive** | Improved thrusters | Hardly any fuel, hard to see, very weak | r4, B-112, a proposal | REAL |
 | **Fusion torch** | Naval thrusters, heat store | Very strong, thirsty, and visible from far away | r4, B-112, a proposal | PLAUSIBLE |
 | **Cold jets** | Ion drive | Steering without a trace of heat, for sneaking | New | PLAUSIBLE |
-| **Inertia field** | Open | A ship turns as if it were lighter, in short bursts | New (Chris). A place only, the design is **open** | FICTION |
+| **Inertia Field Dampener** | Open | A ship turns as if it had only 25% of its weight, cargo included, in short bursts. A later upgrade brings it to 10% | r4, B-339. In shops of tech level 9 and more (Chris, 2026-12-31) | FICTION |
 
-**The inertia field** has a place here and no design yet (form Mac-1230-cb2d, 2026-12-30). Chris wants to design it first: its power, how it works together with shield generators, and how cargo counts.
-Whether it can also be a find is open too.
+**The Inertia Field Dampener** has its name, its 25%, its shops and its release from Chris (forms Mac-1230-27cf and Mac-1231-3076, 2026-12-31). How it shares a ship with shield generators, and what it costs in power and heat, is still a proposal:
+[issue 317](https://github.com/mrchriswanderson/pioneer/issues/317).
 
 ### 4.2 Sensors
 
@@ -216,7 +216,7 @@ Whether it can also be a find is open too.
 | --- | --- | --- | --- | --- |
 | **Cabins, life support** | -- | Carry people and animals | Game | REAL |
 | **Escape pod** | -- | Losing the ship is not the end | r3.1, B-121 | REAL |
-| **Acceleration couch** | Life support | The crew stands harder turns, so a small ship turns faster | New. In the tree (Chris, 2026-12-30) | PLAUSIBLE |
+| **Acceleration couch** | Life support | The crew stands harder turns, so a small ship turns faster | **Dropped for now** (Chris, 2026-12-30), to keep it simpler | PLAUSIBLE |
 | **Hibernation** | Escape pod, Mark 2 | Sleep for months, with a doctor or an AI on watch | r6, B-131 | PLAUSIBLE |
 | **Long sleep** | Hibernation, learning modules | Sleep for decades | r8, B-194 | PLAUSIBLE |
 | **Young again** | Long sleep, relic matter | Takes years off a body (sec. 4.8) | r8, B-134 | FICTION |
@@ -477,6 +477,7 @@ power the data. A faction's opinion of you is counted from r3 on, and has [no ef
 
 | When | What |
 | --- | --- |
+| 2026-12-31 | Sec. 4.1: the Inertia Field Dampener, 25%, in shops of tech level 9 and more, r4 (Chris). Sec. 4.7: the acceleration couch is dropped for now (Chris, 2026-12-30). |
 | 2026-12-30 | The acceleration couch and an inertia field are in the tree (Chris, form Mac-1230-cb2d). The field has a place only (sec. 4.1), its design is open. |
 | 2026-12-29 | Link to the [map that you discover](2026-12-29-map-discovery.md) (sec. 10.2). |
 | 2026-12-29 | Four ways to send messages between the stars (sec. 2) (Chris). |
