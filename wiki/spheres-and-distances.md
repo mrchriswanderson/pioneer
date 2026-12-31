@@ -17,9 +17,10 @@ From r4 on, the [system map](system-map.md) shows how large a station is, how fa
 
 | On the map | What it means |
 | --- | --- |
-| **A thin circle around a station** | How far the station reaches, in its true size |
+| **A thin gray circle around a station** | How far the station reaches, in its true size |
 | **A number under your ship**, such as **463 m** | The distance from the center of your ship to the center of the station |
-| **Large circles**, with the button for spheres | The spheres of stations, planets and moons. The one that you are in is lit up |
+| **A dashed gray circle around a station** | Its sphere, 20 km from its center. A button hides it |
+| **Dashed circles around planets and moons** | Their spheres. They are off at first, and you switch them on behind the gear. The one that you are in is a little brighter |
 
 ## Am I inside the station?
 
@@ -46,7 +47,7 @@ It appears within 20 km of a station in orbit. **It does not tell you how far th
 | **Planet or moon, the outer one** | As far as its own gravity wins, or farther | Its gravity pulls on your ship. You can fly an orbit |
 | **Planet or moon, the inner one** | To the top of the air, or a little above the highest mountains | The same gravity, and the sphere turns with the ground. If there is air, it brakes you |
 
-Your ship has no sphere of its own. A base on the ground has none either: it is in the inner sphere of its planet or moon.
+Ships have no sphere of their own, so they get no circle. A base on the ground has none either: it is in the inner sphere of its planet or moon.
 
 ## Whose gravity pulls on me?
 

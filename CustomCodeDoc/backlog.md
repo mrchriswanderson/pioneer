@@ -37,7 +37,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-378**. B-359 and B-369 are taken by work that is not merged yet. B-334 to B-346, B-348, B-349, B-353 and B-354 are taken, some of them by work that is not merged yet. B-327 to B-329 are left out, because work that is not merged yet may use them. B-293, B-294 and B-300 to B-303 are left out, because work that is not merged yet may use them. B-287 is taken by work that is not merged yet, and so are B-245, B-255, B-232, B-234, B-235, B-283, B-284 and B-295 to B-298.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-386**. B-380 to B-384 are taken by work that is not merged yet. B-359, B-369 and B-378 are taken by work that is not merged yet. B-334 to B-346, B-348, B-349, B-353 and B-354 are taken, some of them by work that is not merged yet. B-327 to B-329 are left out, because work that is not merged yet may use them. B-293, B-294 and B-300 to B-303 are left out, because work that is not merged yet may use them. B-287 is taken by work that is not merged yet, and so are B-245, B-255, B-232, B-234, B-235, B-283, B-284 and B-295 to B-298.
   B-181, B-215 and B-222 to B-224 are taken by work that is not merged yet. B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -406,8 +406,8 @@ can think and react in real time, and can take the controls at any moment. What 
 - [ ] **B-240** **The true size of a planet on the system map:** when you zoom in and the planet is larger than its icon, the icon goes away, and the whole planet can be clicked. Cut down by Chris on 2026-12-30: no larger icons when zoomed out, because
   they would hide ships and names. r4 is a proposal: [issue 148](https://github.com/mrchriswanderson/pioneer/issues/148), [design](2026-12-29-sensor-parts.md) sec. 5.7
 - [ ] **B-299** **A station on the ground of a small moon seems to float** on the system map (Chris, 2026-12-30, at Thebe Gas Refinery: "Maybe we put a line connected to the surface"). (Proposed) A short line to the ground, and the moon drawn as large as a ball looks. The release waits for Chris: [issue 250](https://github.com/mrchriswanderson/pioneer/issues/250)
-- [ ] **B-355** **How large a station is on the system map, the distance under the ship, and the spheres** (Chris, 2026-12-31: "the ship seems to be outside of the station"). For r4. Decided: only the number, such as "463 m", under the ship, few words, and a wiki page
-  ([draft](../wiki/spheres-and-distances.md), published with r4). (Proposed) A thin circle in the station's true size, and a button, off at first, for the spheres of stations, planets and moons: [issue 346](https://github.com/mrchriswanderson/pioneer/issues/346), [design](2026-12-29-sensor-parts.md) sec. 5.10
+- [ ] **B-355** **How large a station is on the system map, the distance under the ship, and the spheres** (Chris, 2026-12-31: "the ship seems to be outside of the station"). For r4. Decided: a thin gray circle around the station, its influence (20 km) in the same gray, icons as they are, no circles around ships, only the number, such as "463 m", under our ship, and a wiki page
+  ([draft](../wiki/spheres-and-distances.md), published with r4). (Proposed) A button for the influence, which starts on, and the spheres of planets and moons as a choice that starts off: [issue 346](https://github.com/mrchriswanderson/pioneer/issues/346), [design](2026-12-29-sensor-parts.md) sec. 5.10
 - [ ] **B-357** **Red and green lights on in flight, with a switch** (Chris, 2026-12-31: "How do we document the design to have lights, and we need to test also"). Today a ship shows them only while its landing gear is out.
   (Proposed) Always on and steady, a switch for the player, the AI and programs, pirates fly dark, red on the left and green on the right in every model, and three tests. r4 is a proposal: [issue 350](https://github.com/mrchriswanderson/pioneer/issues/350), [design](2026-12-31-navigation-lights.md)
 - [ ] **B-367** **Landing feet with clamps instead of wheels, for the Coronatrix** (Chris, 2026-12-31: "we dock and do not move or fly", "any reason we have wheels?"; for r4: "Yes"). Height, collision shape and gear time stay, so landing and docking do not change. It is built on
@@ -420,6 +420,7 @@ can think and react in real time, and can take the controls at any moment. What 
 - [x] **B-295** **How fast the ship gets closer,** beside the distance to its destination (Chris, 2026-12-30: "can we also get the speed to close the distance, so 2 m/s"). For r3.2, built and tested in a hidden game ([cs63](change-sets/cs63-closing-speed.md)): [issue 246](https://github.com/mrchriswanderson/pioneer/issues/246)
 - [x] **B-362** **Select and copy text in the AI copilot window,** and what the player writes in green (Chris, 2026-12-31: "I am talking about selecting text in that panel, and copying"). For r3.2, a proposal. Built and tested in a hidden game: [issue 360](https://github.com/mrchriswanderson/pioneer/issues/360), [cs82](change-sets/cs82-copilot-copy.md)
 - [x] **B-319** **A clear color for the target on the flight screen,** and a line in the comms log that says what was targeted (Chris, 2026-12-30: "Also a message of target in the left side of the window as to what was targeted"). For r3.2, built and tested in a hidden game ([cs72](change-sets/cs72-clear-target.md)): [issue 285](https://github.com/mrchriswanderson/pioneer/issues/285)
+- [ ] **B-385** **The autopilot says what it does in the messages at the left** (Chris, 2026-12-31: "display message like requested permission to land"). For r4. (Proposed) One line each, in the pilot's color, when it asks a station, brakes, begins to land or dock, waits after a refusal, and arrives. Nothing that the station says itself: [issue 398](https://github.com/mrchriswanderson/pioneer/issues/398), [design](change-sets/cs87-autopilot-says.md)
 - [x] **B-285** **"Show in System Map"** in the right-click menu of the system overview: it opens the system map with that body selected and in the middle (Chris, 2026-12-30). (Proposed) For r3.2. Built and tested in a hidden game ([cs62](change-sets/cs62-show-in-system-map.md)): [issue 220](https://github.com/mrchriswanderson/pioneer/issues/220)
 - [x] **B-356** **The arrow keys turn the camera** in the outside views, on the system map and on the sector map, beside the number pad (Chris, 2026-12-31: "Love to have it based on the keyboard"). With Shift or Ctrl, up and down zoom (Chris). For r3.2 ([cs80](change-sets/cs80-arrow-keys.md)): [issue 348](https://github.com/mrchriswanderson/pioneer/issues/348)
 - [x] **B-358** **Bug:** the number pad does nothing on the system map, because the map never signs up for its keys. In the original game too. Fixed with B-356, for r3.2 ([cs80](change-sets/cs80-arrow-keys.md)): [issue 352](https://github.com/mrchriswanderson/pioneer/issues/352)
@@ -702,6 +703,8 @@ If we do it (Chris, 2026-12-26). Pioneer is a game for one player. Its wiki says
 
 - [ ] **B-055** **Multiplayer**, most likely around r10. Time warp has to be worked out between the players, as LunaMultiplayer does for Kerbal Space Program (Chris)
 - [ ] **B-051** Fights between two players in real time. By far the most work of these three (Claude)
+- [ ] **B-379** **More realistic physics near stations** (Chris, 2026-12-31: "As we get into R10 and beyond"). **An idea for r10 or later, to be discussed with Chris.** A ship beside a station drifts away slowly or flies its own orbit, unless it holds its place
+  with its thrusters. Today nothing pulls on it within 20 km of the station. What else depends on that: [issue 388](https://github.com/mrchriswanderson/pioneer/issues/388)
 
 ## 5. No release yet
 
@@ -936,6 +939,9 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 
 | When | What |
 | --- | --- |
+| 2026-12-31 | New: B-385, the autopilot says what it does, for r4 (Chris). |
+| 2026-12-31 | New: B-379, more realistic physics near stations, an idea for r10 or later (Chris). |
+| 2026-12-31 | B-355: the gray circle around a station is decided, and ships get none (Chris). |
 | 2026-12-31 | New: B-374, shorter answers of `pioneer_wait`, for r3.2. |
 | 2026-12-31 | New: B-375, automatic runs (Chris). |
 | 2026-12-31 | New: B-372, start with a saved game, for r3.2, and B-373, any size for the game window (Chris). r4 for B-373 is a proposal. |
