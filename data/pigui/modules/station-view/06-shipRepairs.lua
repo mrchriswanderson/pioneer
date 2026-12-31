@@ -226,7 +226,7 @@ local function drawShipRepair()
 
 			ui.withFont(pionillium.body, function ()
 				if hullPercent > 99.9 then
-					ui.text(l.SHIP_IS_ALREADY_FULLY_REPAIRED)
+					ui.text(#PartHealth.damaged(Game.player) > 0 and lparts.YARD_HULL_FINE or l.SHIP_IS_ALREADY_FULLY_REPAIRED) -- FORK: cs75
 				else
 					ui.text(getRepairMessage(damageToRepair, repair_cost))
 					ui.pushItemWidth(widgetSizes.gaugeWidth)

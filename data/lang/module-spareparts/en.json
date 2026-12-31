@@ -207,6 +207,10 @@
     "description": "Button. {name} is a ship part that is installed now",
     "message": "Move {name} to the hold"
   },
+  "YARD_HULL_FINE": {
+    "description": "On the repair page of a station, when only parts are damaged",
+    "message": "Your hull is in perfect condition. Some parts are damaged."
+  },
   "YARD_MAKES_IT": {
     "description": "Why the crew cannot fit a cargo scoop",
     "message": "it was made for another ship, and only a yard can change that"
