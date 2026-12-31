@@ -822,6 +822,15 @@ static vector3d GetTargetFall(FrameId shipFrameId, FrameId targframeId, const ve
 	return vector3d(0.0); // the target is not in this frame
 }
 
+// FORK: cs53 -- is the target neither at the body of the ship's frame nor in an orbit around it?
+static bool Leaves(FrameId shipFrameId, FrameId targframeId)
+{
+	const FrameId around = Frame::GetFrame(shipFrameId)->GetNonRotFrame();
+	for (FrameId id = targframeId; id.valid(); id = Frame::GetFrame(id)->GetParent())
+		if (Frame::GetFrame(id)->GetNonRotFrame() == around) return false;
+	return true;
+}
+
 // generates from (0,0,0) to spos, in plane of target
 // formula uses similar triangles
 // shiptarg in ship's frame
@@ -1347,6 +1356,19 @@ bool AICmdFlyTo::TimeStepUpdate()
 	// check that head does not become zero length
 	if (maxdecel > 0.001 || abs(sidefactor) > 0.001) {
 		head = head * maxdecel + perpdir * sidefactor;
+	}
+
+	// FORK: cs53 -- the way to the goal can be clear, and the thrust still leads into the moon that the ship leaves, because it also has to match
+	// the speed of the goal. Then first go around: along the ground and up a little. Only for a goal elsewhere, not for one in an orbit around this body
+	if (!m_waitForTurns && !decel && body && body->IsType(ObjectType::TERRAINBODY) && Leaves(m_frameId, targframeId)) {
+		const vector3d pos = m_dBody->GetPosition(), up = pos.Normalized();
+		const double accel = m_prop->GetAccelFwd(), gravity = GetGravityAtPos(m_frameId, pos);
+		if (AutopilotArrival::ThrustsInto(pos, m_dBody->GetVelocity(), head.Normalized() * accel, gravity * pos.LengthSqr(), erad)) {
+			vector3d along = head - up * head.Dot(up);
+			if (along.Length() < 0.01 * head.Length()) along = up.Cross(fabs(up.y) < 0.9 ? vector3d(0, 1, 0) : vector3d(1, 0, 0));
+			head = along.Normalized() + up * (0.3 + gravity / accel);
+			vdiff = head.Normalized() * accel * timestep;
+		}
 	}
 
 	// face appropriate direction

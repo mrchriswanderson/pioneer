@@ -42,6 +42,21 @@ namespace AutopilotArrival {
 		return thrustAccel - (shipFall - targetFall).Dot(dirToTarget);
 	}
 
+	// Does a ship that leaves a moon or planet come nearer than 'radius' to its middle, when it thrusts in this direction from now on? 'gm' is its gravity times distance squared
+	inline bool ThrustsInto(vector3d pos, vector3d vel, const vector3d &thrust, double gm, double radius)
+	{
+		const double accel = thrust.Length();
+		if (accel <= 0.0) return false;
+		const double step = sqrt(2.0 * pos.Length() / accel) / 25.0;
+		for (int i = 0; i < 75; i++) {
+			if (vel.Dot(pos) >= 0.0 && thrust.Dot(pos) >= 0.0) return false; // from here on it only gets farther away
+			vel += (thrust - pos * (gm / (pos.LengthSqr() * pos.Length()))) * step;
+			pos += vel * step;
+			if (pos.LengthSqr() < radius * radius) return true;
+		}
+		return false;
+	}
+
 	// The fewest seconds in which a ship can come to a stand after this distance: it speeds up, turns and brakes. When it is so fast
 	// that it can only brake, this is an even braking. 'closing' is its speed towards there, below zero when it moves away.
 	// A ship that hardly moves counts too: at 10000x it gains some 2 km/s in one step of the physics.
