@@ -18,7 +18,12 @@ metadata:
 
 Chris, 2026-12-31: "We also need to have the autopilot display message like requested permission to land in the left area of the window." And later: "Make sure to add the Autopilot to display docking request in the Comms and let the AI Pilot know it has comms message."
 
-**Decided (Chris, 2026-12-31):** the docking request stands in the Comms list, and the AI copilot is told of it. The words and the other steps are a proposal.
+**Decided (Chris, 2026-12-31):**
+
+- The docking request stands in the Comms list, and the AI copilot is told of it.
+- It reads like real radio, with the ship and its pilot as the sender: "Maybe we treat comms like comms and we use the "VD-2135 autopilot: Asking for clearance to dock?"" The station's name in front is a proposal, so that it is clear who is called.
+
+The other steps and their words are a proposal.
 
 ## 1. The lines (Proposed)
 
@@ -26,11 +31,13 @@ One line for each step, once, in the color of the pilot: yellow for the autopilo
 
 | Step | Line | State |
 | --- | --- | --- |
-| **It asks a station,** directly before the answer | "Autopilot asks Kaliurip for permission to land", or "to dock" at a station in orbit | Written |
+| **It asks a station,** directly before the answer | "VD-2135 autopilot: Kaliurip, asking for clearance to land.", or "to dock" at a station in orbit. When the AI copilot flies: "VD-2135 AI copilot: ..." | Written |
 | **The last part of the approach begins** | "Autopilot begins to land at Kaliurip" | Written |
 | **It has arrived** at a planet, a moon or near a station | "Autopilot has reached Pontianak" | Written |
 | **It brakes** for the approach | "Autopilot brakes for Kaliurip" | Open: the ship also brakes for small corrections, so a test flight must show when it is the approach |
 | **It waits** after a refusal | "Autopilot waits near Kaliurip and asks again", once and not at each try | Comes with B-384 ([issue 397](https://github.com/mrchriswanderson/pioneer/issues/397)), which makes the ship wait |
+
+**Only what is said to a station is radio.** The other lines are notices of the ship itself, without a sender. With B-387 they float outside Comms ([design](../2026-12-31-radio-and-notices.md)).
 
 **What it does not say:**
 
@@ -41,7 +48,7 @@ One line for each step, once, in the color of the pilot: yellow for the autopilo
 ## 2. How it works
 
 - **C++ sends the event `onAutopilotStep`** (ship, step, body), only for the player's ship: "asks" and "begins" from `AICmdDock::TimeStepUpdate`, "reached" from `Ship::AITimeStep` when an order ends without an error. Events keep their order, so the question stands before the answer.
-- **`data/pigui/modules/flight-ui/autopilot-log.lua`** makes the line, and `Destination.logColor` gives it the color.
+- **`data/pigui/modules/flight-ui/autopilot-log.lua`** makes the line, and `Destination.logColor` gives it the color. `Destination.radioName` makes the sender from the ship's label and the pilot.
 - **The lines stay in the Comms list.** `Comms.Message` writes them into the same log as the station's answers. At the left they go away after two minutes, as all messages do. In the full list they stay, and they are saved with the game.
 - **The AI copilot hears them** by its radio (B-381, [PR 394](https://github.com/mrchriswanderson/pioneer/pull/394)), with the time and the place, also when it flies itself. They do not wake it from a wait: the station's answer and an arrival have their own ways.
 - **Plain target lines stay out of its radio,** because its status has the target already. So does "AI copilot has reached ...", because the AI hears of the end of its own flight in another way. Until now `Radio.lua` leaves out every line that `logColor` knows. `Destination.knownToAI` tells them apart, and `Radio.lua` has to ask that instead. That change follows when PR 394 is merged.
@@ -54,5 +61,6 @@ A hidden game has to land at a port and dock at a station in orbit, once with th
 
 | When | What |
 | --- | --- |
+| 2026-12-31 | The request reads like radio, with the ship and the pilot as the sender (Chris). |
 | 2026-12-31 | The request stays in the Comms list, and the AI copilot is told of it (Chris). |
 | 2026-12-31 | First version (Chris). |

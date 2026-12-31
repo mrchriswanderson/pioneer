@@ -62,6 +62,7 @@ the `CustomCode*` folders, `wiki/` and `business-brain/`. **What this is not:** 
 | Read the draft for spare parts in the hold: the space they take, tech levels for fitting and repairing, and what the crew can do. Partly decided | [2026-12-30-spare-parts.md](2026-12-30-spare-parts.md) |
 | Read the draft of the inertia field that lets ships turn faster, the power generators and fuels behind it, and heat. Partly decided | [2026-12-30-inertia-field.md](2026-12-30-inertia-field.md) |
 | Read the draft for the red and green lights of ships: on in flight, a switch, pirates that fly dark, the rule for ship models, and the tests. Not decided | [2026-12-31-navigation-lights.md](2026-12-31-navigation-lights.md) |
+| Read the draft for Comms and the notices of the ship: what is radio and what floats, and what the Log Book keeps. The split is decided | [2026-12-31-radio-and-notices.md](2026-12-31-radio-and-notices.md) |
 | See what the 293 open issues of the original Pioneer mean for our game: problems we share, wishes worth taking, and the ten best. Nothing decided | [2026-12-30-pioneer-open-issues.md](2026-12-30-pioneer-open-issues.md) |
 | Switch on head tracking, or read what a later release could add | [head-tracking.md](head-tracking.md) |
 | Know how the game makes missions and stories today | [how-missions-work.md](how-missions-work.md) |
