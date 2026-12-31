@@ -37,7 +37,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-377**. B-334 to B-346, B-348, B-349, B-353 and B-354 are taken, some of them by work that is not merged yet. B-327 to B-329 are left out, because work that is not merged yet may use them. B-293, B-294 and B-300 to B-303 are left out, because work that is not merged yet may use them. B-287 is taken by work that is not merged yet, and so are B-245, B-255, B-232, B-234, B-235, B-283, B-284 and B-295 to B-298.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-380**. B-359, B-369, B-377 and B-378 are taken by work that is not merged yet. B-334 to B-346, B-348, B-349, B-353 and B-354 are taken, some of them by work that is not merged yet. B-327 to B-329 are left out, because work that is not merged yet may use them. B-293, B-294 and B-300 to B-303 are left out, because work that is not merged yet may use them. B-287 is taken by work that is not merged yet, and so are B-245, B-255, B-232, B-234, B-235, B-283, B-284 and B-295 to B-298.
   B-181, B-215 and B-222 to B-224 are taken by work that is not merged yet. B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -408,8 +408,8 @@ can think and react in real time, and can take the controls at any moment. What 
 - [ ] **B-240** **The true size of a planet on the system map:** when you zoom in and the planet is larger than its icon, the icon goes away, and the whole planet can be clicked. Cut down by Chris on 2026-12-30: no larger icons when zoomed out, because
   they would hide ships and names. r4 is a proposal: [issue 148](https://github.com/mrchriswanderson/pioneer/issues/148), [design](2026-12-29-sensor-parts.md) sec. 5.7
 - [ ] **B-299** **A station on the ground of a small moon seems to float** on the system map (Chris, 2026-12-30, at Thebe Gas Refinery: "Maybe we put a line connected to the surface"). (Proposed) A short line to the ground, and the moon drawn as large as a ball looks. The release waits for Chris: [issue 250](https://github.com/mrchriswanderson/pioneer/issues/250)
-- [ ] **B-355** **How large a station is on the system map, the distance under the ship, and the spheres** (Chris, 2026-12-31: "the ship seems to be outside of the station"). For r4. Decided: only the number, such as "463 m", under the ship, few words, and a wiki page
-  ([draft](../wiki/spheres-and-distances.md), published with r4). (Proposed) A thin circle in the station's true size, and a button, off at first, for the spheres of stations, planets and moons: [issue 346](https://github.com/mrchriswanderson/pioneer/issues/346), [design](2026-12-29-sensor-parts.md) sec. 5.10
+- [ ] **B-355** **How large a station is on the system map, the distance under the ship, and the spheres** (Chris, 2026-12-31: "the ship seems to be outside of the station"). For r4. Decided: a thin gray circle around the station, its influence (20 km) in the same gray, icons as they are, no circles around ships, only the number, such as "463 m", under our ship, and a wiki page
+  ([draft](../wiki/spheres-and-distances.md), published with r4). (Proposed) A button for the influence, which starts on, and the spheres of planets and moons as a choice that starts off: [issue 346](https://github.com/mrchriswanderson/pioneer/issues/346), [design](2026-12-29-sensor-parts.md) sec. 5.10
 - [ ] **B-357** **Red and green lights on in flight, with a switch** (Chris, 2026-12-31: "How do we document the design to have lights, and we need to test also"). Today a ship shows them only while its landing gear is out.
   (Proposed) Always on and steady, a switch for the player, the AI and programs, pirates fly dark, red on the left and green on the right in every model, and three tests. r4 is a proposal: [issue 350](https://github.com/mrchriswanderson/pioneer/issues/350), [design](2026-12-31-navigation-lights.md)
 - [ ] **B-367** **Landing feet with clamps instead of wheels, for the Coronatrix** (Chris, 2026-12-31: "we dock and do not move or fly", "any reason we have wheels?"; for r4: "Yes"). Height, collision shape and gear time stay, so landing and docking do not change. It is built on
@@ -704,6 +704,8 @@ If we do it (Chris, 2026-12-26). Pioneer is a game for one player. Its wiki says
 
 - [ ] **B-055** **Multiplayer**, most likely around r10. Time warp has to be worked out between the players, as LunaMultiplayer does for Kerbal Space Program (Chris)
 - [ ] **B-051** Fights between two players in real time. By far the most work of these three (Claude)
+- [ ] **B-379** **More realistic physics near stations** (Chris, 2026-12-31: "As we get into R10 and beyond"). **An idea for r10 or later, to be discussed with Chris.** A ship beside a station drifts away slowly or flies its own orbit, unless it holds its place
+  with its thrusters. Today nothing pulls on it within 20 km of the station. What else depends on that: [issue 388](https://github.com/mrchriswanderson/pioneer/issues/388)
 
 ## 5. No release yet
 
@@ -939,6 +941,8 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 | --- | --- |
 | 2026-12-31 | New: B-369, a bug: no damage from a slope. r4 is a proposal. |
 | 2026-12-31 | New: B-359, a bug: while mining, the ship flew into the ground of Amalthea (Chris). For r3.2. |
+| 2026-12-31 | New: B-379, more realistic physics near stations, an idea for r10 or later (Chris). |
+| 2026-12-31 | B-355: the gray circle around a station is decided, and ships get none (Chris). |
 | 2026-12-31 | New: B-374, shorter answers of `pioneer_wait`, for r3.2. |
 | 2026-12-31 | New: B-375, automatic runs (Chris). |
 | 2026-12-31 | New: B-372, start with a saved game, for r3.2, and B-373, any size for the game window (Chris). r4 for B-373 is a proposal. |
