@@ -20,6 +20,14 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-31 -- The AI copilot reads less while it waits
+
+**Work item:** B-374, [issue 378](https://github.com/mrchriswanderson/pioneer/issues/378)
+**Status:** `COMMITTED`. No real AI has used it yet
+
+- `pioneer_wait` tells only what has changed since the AI last saw the status, or `nothing_changed`. `pioneer_status` still tells all of it.
+- Worked out with the 118 waits of two real AI sessions: 207,000 characters become 58,000. See `copilot/src/changes.ts` and its test.
+
 ## 2026-12-31 -- Automatic runs
 
 **Work item:** B-375, [issue 380](https://github.com/mrchriswanderson/pioneer/issues/380)
