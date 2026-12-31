@@ -16,6 +16,7 @@ namespace GroundAhead {
 
 	static constexpr double LOWEST = 120.0;		// metres above the ground
 	static constexpr double ENOUGH = 80.0;		// metres above a hill: from here on the ship flies on. It comes to LOWEST slower and slower, and would wait for ever
+	static constexpr double STAND_OFF = 30.0;	// metres in front of a hill that is too high
 	static constexpr double LOOK_SECONDS = 3.0; // the ship looks so much farther ahead than the way it needs to stop
 	static constexpr double LOOK_LEAST = 50.0;	// metres
 	static constexpr double LOOK_STEP = 15.0;	// metres between two looks. Amalthea has walls and ridges that are thinner than 60 m
@@ -48,7 +49,7 @@ namespace GroundAhead {
 				const double rise = LOWEST - height(pos + i * step * dir);
 				lift = std::max(lift, rise);
 				if (rise <= LOWEST - ENOUGH || drifting) continue;
-				const double most = sqrt(2.0 * brake * (i - 1) * step);
+				const double most = sqrt(2.0 * brake * std::max(0.0, i * step - STAND_OFF));
 				if (fastest < 0.0 || most < fastest) fastest = most;
 			}
 		}
@@ -57,6 +58,32 @@ namespace GroundAhead {
 		const double climb = lift > 0.0 ? std::min(0.5 * lift, sqrt(2.0 * brake * lift)) : -sqrt(-2.0 * brake * lift);
 		if (want.Dot(up) < climb) want += (climb - want.Dot(up)) * up;
 		return want;
+	}
+
+	// The part of a change of velocity that the thrusters can do now, in the right direction. AIChangeVelBy cuts each axis of the ship by itself: when
+	// a tilted ship wants to climb hard, that pushes it sideways too, and into the wall that it climbs. All in the axes of the ship.
+	// "first" is done before "second" gets what is left. "right" and "left" are the most that the thrusters can do towards + and - of each axis.
+	inline vector3d Possible(const vector3d &first, const vector3d &second, const vector3d &right, const vector3d &left)
+	{
+		vector3d sum(0.0);
+		for (const vector3d &part : { first, second }) {
+			double share = 1.0;
+			for (int i = 0; i < 3; i++) {
+				if (std::abs(part[i]) < 1e-9) continue;
+				const double room = part[i] > 0.0 ? right[i] - sum[i] : left[i] + sum[i];
+				share = std::min(share, std::max(0.0, room / std::abs(part[i])));
+			}
+			sum += share * part;
+		}
+		return sum;
+	}
+
+	// The same for a change that is split at the ground: a ship that is too fast sideways brakes first, otherwise it climbs first
+	inline vector3d Change(const vector3d &velocity, const vector3d &want, const vector3d &up, const vector3d &right, const vector3d &left)
+	{
+		const vector3d change = want - velocity;
+		const vector3d climb = change.Dot(up) * up, side = change - climb;
+		return side.Dot(velocity) < 0.0 ? Possible(side, climb, right, left) : Possible(climb, side, right, left);
 	}
 
 } // namespace GroundAhead

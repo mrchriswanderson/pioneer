@@ -290,6 +290,7 @@ bool AICmdCatch::TimeStepUpdate()
 	vector3d want = m_target->GetVelocityRelTo(ship->GetFrame()) + closing * dir;
 
 	// Near the ground the ship keeps its distance from it, and it leaves a piece that is too low
+	vector3d change = (want - ship->GetVelocity()) * ship->GetOrient(); // in the axes of the ship
 	const Frame *frame = Frame::GetFrame(ship->GetFrame());
 	if (Body *b = frame->GetBody(); b && b->IsType(ObjectType::PLANET)) {
 		const FrameId ground = Frame::GetFrame(b->GetFrame())->GetRotFrame();
@@ -304,7 +305,14 @@ bool AICmdCatch::TimeStepUpdate()
 		const vector3d moves = ship->GetVelocity() - toShipFrame * velocity; // the ground itself, seen from the frame of the ship
 		// upwards and sideways the ship has only its small thrusters
 		const auto height = [planet](const vector3d &pos) { return HeightAboveGround(planet, pos); };
-		want = toShipFrame * GroundAhead::KeepAbove(height, ship->GetPositionRelTo(ground), velocity, (want - moves) * toShipFrame, 0.4 * m_prop->GetAccelMin(), dist) + moves;
+		const vector3d wish = (want - moves) * toShipFrame;
+		const vector3d safe = GroundAhead::KeepAbove(height, ship->GetPositionRelTo(ground), velocity, wish, 0.4 * m_prop->GetAccelMin(), dist);
+		if (!safe.ExactlyEqual(wish)) {
+			const auto axes = [&](const vector3d &v) { return (toShipFrame * v) * ship->GetOrient(); };
+			const double step = Pi::game->GetTimeStep() / ship->GetMass();
+			change = GroundAhead::Change(axes(velocity), axes(safe), axes(ship->GetPositionRelTo(ground).NormalizedSafe()),
+				m_prop->GetThrust(vector3d(1.0)) * step, m_prop->GetThrust(vector3d(-1.0)) * step);
+		}
 	}
 
 	// The engines work while the ship turns, as in a fight. Otherwise a big ship turns so long that the rock is gone
@@ -312,7 +320,7 @@ bool AICmdCatch::TimeStepUpdate()
 	m_prop->ClearLinThrusterState();
 	m_prop->ClearAngThrusterState();
 	m_prop->AIFaceDirection(dir);
-	m_prop->AIChangeVelBy((want - ship->GetVelocity()) * ship->GetOrient());
+	m_prop->AIChangeVelBy(change);
 
 	if (m_shoot) {
 		GunManager *guns = ship->GetComponent<GunManager>();

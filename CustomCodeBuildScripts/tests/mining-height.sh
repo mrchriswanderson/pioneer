@@ -49,6 +49,7 @@ end
 
 local moon, p, aim, began, done, lowest, first, next_say
 local flight, reached = 0, 0
+local ready -- the first shot is done
 local low, low_done -- a rock that lies too low: once, at the first place that has one
 
 local function height(b) return b:GetAltitudeRelTo(moon) end
@@ -163,14 +164,13 @@ ui.registerModule('game', { id = 'height-test', draw = function()
 	local rate = h > 8e3 and '10x' or '1x'
 	if Game.GetTimeAcceleration() ~= rate then Game.SetTimeAcceleration(rate, rate == '1x') end
 	if WHAT ~= 'new' then return saved() end
-	if flight == 0 then
-		if done then say('the shot: %s, %.0f m high', done, h); flight = 0.5; stop() end
+	if not ready then
+		if done then say('the shot: %s, %.0f m high', done, h); ready = true; stop() end
 		return
 	end
 	if stopping then
 		if P:GetVelocityRelTo(moon):length() > 2 and Game.time < stopping + 60 then return end
 		stopping = nil
-		flight = math.floor(flight)
 		go()
 		return
 	end
@@ -183,7 +183,7 @@ ui.registerModule('game', { id = 'height-test', draw = function()
 	end
 	local there = aim:exists()
 	if there and not done and Game.time < began + 60 then return end
-	say('flight %d: %s after %.0f s, the lowest was %.0f m, hull %.1f%%%s', flight, there and (done and 'left' or 'too late') or 'reached', Game.time - began, lowest, P:GetHullPercent(),
+	say('%s %d: %s after %.0f s, the lowest was %.0f m, hull %.1f%%%s', low and 'too low, before flight' or 'flight', low and flight + 1 or flight, there and (done and 'left' or 'too late') or 'reached', Game.time - began, lowest, P:GetHullPercent(),
 		there and string.format(', the rock is %.0f m away and %.0f m above the ground, the ship is at %.0f m', aim:DistanceTo(P), height(aim), h) or '')
 	if lowest < SAFE then say('FAIL the ship was %.0f m above the ground', lowest) end
 	if low then
