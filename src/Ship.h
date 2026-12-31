@@ -100,7 +100,9 @@ public:
 	virtual void OnDocked(SpaceStation *, int port);
 	virtual void OnUndocked(SpaceStation *, int port);
 	bool JustLeftBay() const; // FORK: cs53 -- the ship may still be inside the station
-	const vector3d &GetWayOut() const { return m_wayOut; } // FORK: cs53, in the axes of the station. Zero when it is not known
+	const vector3d &GetWayOut() const { return m_wayOut; } // FORK: cs53, in the axes of the station
+	const vector3d &GetWayOutFrom() const { return m_wayOutFrom; } // FORK: cs53, where the bay released it, in the axes of the station
+	void EndWayOut() { m_leftBayAt = -INFINITY; } // FORK: cs53
 	virtual void OnLanded(Body *);
 	virtual void OnTakeoff(Body *);
 
@@ -354,6 +356,7 @@ private:
 	float m_launchLockTimeout;
 	double m_leftBayAt = -INFINITY; // FORK: cs53, game time at which the ship came out of its bay
 	vector3d m_wayOut = vector3d(0.0); // FORK: cs53, where its nose pointed then
+	vector3d m_wayOutFrom = vector3d(0.0); // FORK: cs53, and where it was
 	float m_wheelState;
 	int m_wheelTransition;
 
