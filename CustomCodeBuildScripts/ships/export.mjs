@@ -20,7 +20,7 @@ for (const s of [heterodon]) {
 	write(`${s.NAME}_glow.dds`, dds(half(picture(skin.glow))));
 	write(`${s.NAME}_ambient.dds`, dds(half(picture(skin.light))));
 	write(`${s.NAME}_norm.png`, png(w, w, skin.bumps, 3));
-	const small = rgba => { const h = w/2, out = Buffer.alloc(4*h*h); for (let y = 0; y < h; y++) for (let x = 0; x < h; x++) for (let c = 0; c < 4; c++) out[4*(y*h+x)+c] = c === 3 ? (rgba[4*(2*y*w+2*x)+3]+rgba[4*(2*y*w+2*x+1)+3]+rgba[4*((2*y+1)*w+2*x)+3]+rgba[4*((2*y+1)*w+2*x+1)+3])/4 : rgba[4*(2*y*w+2*x)+c]; return png(h, h, out, 4); };
+	const small = rgba => { const h = w/2, out = Buffer.alloc(4*h*h); for (let y = 0; y < h; y++) for (let x = 0; x < h; x++) for (let c = 0; c < 4; c++) out[4*(y*h+x)+c] = (rgba[4*(2*y*w+2*x)+c]+rgba[4*(2*y*w+2*x+1)+c]+rgba[4*((2*y+1)*w+2*x)+c]+rgba[4*((2*y+1)*w+2*x+1)+c])/4; return png(h, h, out, 4); };
 	write('pattern01.png', small(skin.tint)); write('pattern02.png', small(skin.tint2));
 
 	['hi', 'mid', 'low'].forEach((name, i) => {

@@ -4,6 +4,12 @@
 import { cross, dot, sub, unit } from './kit.mjs';
 import { scene, skylight } from './light.mjs';
 
+/**
+ * The buyer's three colors in a pattern. The game's table (src/scenegraph/ColorMap.cpp) has four parts: white, then the three colors.
+ * These are the middles of their parts. Between two neighbors the game blends, so an edge may run softly from one to the other.
+ */
+export const BUYER = [.375, .625, .875];
+
 const GAP = 2;                                                  // pixels between two patches
 
 /** Puts neighboring faces that look the same way into one patch, and lays the patch flat. */
@@ -45,7 +51,7 @@ function pack(all, size) {
 /**
  * Gives every face its place in the texture, and paints. levels: the parts of each detail level, the finest first.
  * look(place, normal, material, part, light) returns { color, shine, glow, tint, tint2 }, the last two for the two paint jobs, as
- * [which of the buyer's three colors: 0, .5 or 1, how much], and
+ * [which of the buyer's colors, how much]. BUYER holds the values for the first, and
  * height(place, normal, material, part) how far something stands out, in meters.
  */
 export function paint(levels, { look, height, shares = [1, .36, .2], size = 2048 }) {

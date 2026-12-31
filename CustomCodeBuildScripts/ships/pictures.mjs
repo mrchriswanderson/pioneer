@@ -29,7 +29,7 @@ export function draw(s, skin, parts, { dir, center = [0, 0, 0], w, h, meters, fa
 		let n = unit(join(t.normal)), color = M.color, shine = M.shine, glow = [0, 0, 0], shininess = M.shininess;
 		if (!glass) {
 			const [u, v] = join(t.uv); color = read(skin.color, u, v); shine = read(skin.shine, u, v)[0]; glow = read(skin.glow, u, v); shininess = 35;
-			if (own) { const q = read(skin[job], u, v, 4); color = color.map((c, k) => c*(1-q[3]+q[3]*own[q[0] > .75 ? 2 : q[0] > .25 ? 1 : 0][k])); }
+			if (own) { const q = read(skin[job], u, v, 4), table = [[1, 1, 1], ...own].flatMap(c => [c, c, c, c]), at = Math.max(0, Math.min(14.999, q[0]*16-.5)), i = Math.floor(at); color = color.map((c, k) => c*(1-q[3]+q[3]*(table[i][k]*(i+1-at)+table[i+1][k]*(at-i)))); }
 			// The bumps: right is where u grows, up is square to it
 			const e1 = t.at[1].map((c, k) => c-t.at[0][k]), e2 = t.at[2].map((c, k) => c-t.at[0][k]), [u1, v1, u2, v2] = [t.uv[1][0]-t.uv[0][0], t.uv[1][1]-t.uv[0][1], t.uv[2][0]-t.uv[0][0], t.uv[2][1]-t.uv[0][1]], q = u1*v2-u2*v1;
 			if (Math.abs(q) > 1e-14) { const T = unit(e1.map((c, k) => (c*v2-e2[k]*v1)/q)), B = cross(n, T), m = read(skin.bumps, u, v).map(c => 2*c-1); n = unit(n.map((c, k) => c*m[2]+T[k]*m[0]+B[k]*m[1])); }
