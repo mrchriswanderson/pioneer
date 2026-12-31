@@ -1243,6 +1243,9 @@ local function tellWarp()
 		if was and was.now == now and was.asked == asked and was.name == name then return end
 		S.warp = { now = now, asked = asked, name = name }
 		if was and was.now == now then return end -- another body, the same speed
+		if was and tonumber(now:match('%d+')) > tonumber(was.now:match('%d+')) then
+			return tell(string.format('Time goes faster again, from %s to %s, but not yet at %s: %s is %g km away, about %d s', was.now, now, asked, name, km(distance), round(seconds)))
+		end
 		tell(string.format('The autopilot slowed time from %s to %s: %s is %g km away, about %d s. Time goes back to %s by itself when the way is clear',
 			was and was.now or asked, now, name, km(distance), round(seconds), asked), (now == '1x' and 'the autopilot slowed time to 1x' or not was and 'the autopilot slowed time down'))
 	elseif was then
