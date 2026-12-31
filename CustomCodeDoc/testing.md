@@ -37,6 +37,7 @@ name it: `CustomCodeBuildScripts/test-mac.sh --no-build renderer`.
 | `rock-names` | In a cloud of rocks only the target, the 5 nearest and the 5 nearest valuable ones show their names |
 | `real-rocks` | Rocks of a mining cannon have the size and the speed that fit their tons, a shot gives several, and the ship fills its hold without damage. `ROCKS_CANNON=17` takes the big cannon | 420 s |
 | `rubbish` | Rubbish turns into dust or breaks, what was inside comes out with the right tons, also after loading, the chances are right, and the mining program leaves the place clean | 420 s |
+| `mining-height` | Above the uneven ground of Amalthea, the ship keeps its height while it goes after rocks, and leaves one that lies too low | 700 s |
 | `ai-rocks` | The AI sees the rocks with tons, size and speed, breaks one and catches one. Wrong requests are refused | 300 s |
 | `mined-rocks` | Mined pieces are rocks, one stone for each kind. Cargo from a hold is a box. Both stay the same after saving and loading | 240 s |
 | `find-my-ship` | The system map centers on the ship: docked, in orbit, in the flat atlas, when it showed another star, and with the button on the bar at the top of the screen | 90 s |
@@ -56,7 +57,7 @@ name it: `CustomCodeBuildScripts/test-mac.sh --no-build renderer`.
 | `beam-saves` | A game that is saved while a beam laser fires, with a shot, a missile, an explosion, a loose piece and hyperspace clouds, loads with all of them. One without the values that cs58 added loads too | 180 s |
 | `show-in-system-map` | The menu of the system overview shows a planet, a moon, a station and the star in the system map, each with its own icon in the middle, and leaves the target alone | 90 s |
 | `copilot-copy` | In the AI copilot window the player's words are green, an order of 4,000 letters reaches the AI whole, "Copy all" copies every message, and the newest one is in sight, but nothing scrolls while text is selected. The clipboard is a stand-in | 90 s |
-| `arrow-keys` | The arrow keys turn the outside view and both maps and move the flat overview, as the mouse does. With Shift or Ctrl they zoom. Nothing happens in the cockpit or while the player types | 300 s |
+| `arrow-keys` | The arrow keys turn the outside view and both maps and move the flat overview, as the mouse does. With Shift or Ctrl they zoom. Nothing happens in the cockpit or while the player types. Shift with right or left goes through the views, docked and in flight | 300 s |
 | `automatic-run` | After an automatic start the AI may fly only when the box for it is on in the settings. No option of the start switches it on, and a game loaded by hand needs the button again | 150 s |
 | `start-options` | The game starts with a saved game by name, or with the newest one, and only once. With a wrong name, a broken or empty file, or no saved game, the main menu stays and says why | 300 s |
 | `lua-names` | Our game scripts use no name that nothing defines. The game would close at that line | 60 s |
@@ -93,6 +94,7 @@ Tried on 2026-12-25 with stand-ins:
 
 | When | What |
 | --- | --- |
+| 2026-12-31 | `mining-height`. |
 | 2026-12-31 | `automatic-run`. |
 | 2026-12-31 | `start-options`. |
 | 2026-12-31 | `copilot-copy`. |
