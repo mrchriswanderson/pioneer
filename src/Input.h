@@ -174,6 +174,9 @@ public:
 
 	bool KeyState(SDL_Keycode k) { return IsKeyDown(k); }
 
+	// FORK: cs80 -- while this is true, the second pair of camera keys (the arrow keys) zooms and does not turn
+	bool IsZoomModifierHeld() { return IsKeyDown(SDLK_LSHIFT) || IsKeyDown(SDLK_RSHIFT) || IsKeyDown(SDLK_LCTRL) || IsKeyDown(SDLK_RCTRL); }
+
 	// returns true if key K is currently pressed
 	bool IsKeyDown(SDL_Keycode k) { return keyState[k] & 0x3; }
 
