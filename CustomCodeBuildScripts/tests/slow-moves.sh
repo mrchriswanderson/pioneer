@@ -127,7 +127,7 @@ local function inTheStation()
 	check(state == 'done', 'it stops beside a station that turns: %s, %s, %.0f s', state, why, s)
 	local a = Moves.look()
 	check(a.point and a.exit and a.ship_size_m.length > 5 and a.measured_from == name, 'it knows its size and place')
-	say('  %.0f x %.0f x %.0f m, exit in %d m, %d degrees from the nose, free %d m', a.ship_size_m.width, a.ship_size_m.height, a.ship_size_m.length, a.exit.distance_m, a.exit.degrees_from_the_nose, a.exit.free_m)
+	say('  %.0f x %.0f x %.0f m, exit in %d m, %d degrees from the nose, free %s m', a.ship_size_m.width, a.ship_size_m.height, a.ship_size_m.length, a.exit.distance_m, a.exit.degrees_from_the_nose, tostring(a.exit.straight_way_free_m))
 	wait(15)
 	local b = Moves.look()
 	check(apart(a.point, b.point) < 1 and apart(a.nose, b.nose) < 0.05, 'it stays there for 15 s: %.2f m, nose %.3f', apart(a.point, b.point), apart(a.nose, b.nose))
@@ -157,15 +157,15 @@ local function inTheStation()
 	local from = Moves.look()
 	state, why = run { action = 'go', points = { a.point }, speed = 10 }
 	check(state == 'done', 'back to the first point: %s, %s, %.1f m away', state, why, apart(Moves.look().point, a.point))
-	-- to where the way to the exit is free: again and again to the side with the most room
-	local c
-	for try = 1, 10 do
-		c = Moves.look()
-		if c.exit.free_m >= c.exit.distance_m - 1 then break end
-		local open
-		for name, w in pairs(c.open_ways) do if not open or w.metres > c.open_ways[open].metres then open = name end end
-		state, why = run { action = 'push', way = open, metres = math.max(1, math.min(100, 0.6 * c.open_ways[open].metres)), speed = 15 }
-		say('  %s, %g m free: %s, %s', open, c.open_ways[open].metres, state, why)
+	-- the ship finds the way out by itself. The first point of it, then the turn to the exit, and out
+	local c = Moves.look()
+	check(type(c.way_out) == 'table' and c.way_out.through_walls == 0, 'it finds a way out around the walls')
+	if type(c.way_out) ~= 'table' then return end
+	local way = {}
+	for i = 1, #c.way_out.points - 1 do way[i] = c.way_out.points[i] end
+	if #way > 0 then
+		state, why = run { action = 'go', points = way, speed = 10 }
+		check(state == 'done', 'to where the straight way is free, %d points: %s, %s', #way, state, why)
 	end
 	state, why, s = run { action = 'turn', way = 'exit' }
 	c = Moves.look()
@@ -174,6 +174,7 @@ local function inTheStation()
 	local half = { x = (c.point.x + e.x) / 2, y = (c.point.y + e.y) / 2, z = (c.point.z + e.z) / 2, speed = 3 }
 	if c.exit.distance_m > 200 then local f = 40 / c.exit.distance_m; half = { x = c.point.x + (e.x - c.point.x) * f, y = c.point.y + (e.y - c.point.y) * f, z = c.point.z + (e.z - c.point.z) * f, speed = 3 } end
 	state, why, s, top = run { action = 'go', points = { half, e }, speed = 20 }
+	check(Moves.look().exit.note, 'it knows that it is outside')
 	check(state == 'done', 'out through two points: %s, %s, %.0f s, %.1f m/s at most', state, why, s, top)
 	check(top <= 20.5, 'never faster than 20 m/s')
 	check(P:GetHullPercent() > hull - 0.05, 'outside, the hull is at %.2f%%', P:GetHullPercent())

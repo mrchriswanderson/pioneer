@@ -24,6 +24,8 @@
 #include "scenegraph/CollisionGeometry.h"
 #include "ship/Propulsion.h"
 
+#include <map>
+#include <set>
 #include <vector>
 
 static constexpr double MAX_ACCEL = 2.0;			 // m/s/s
@@ -173,6 +175,154 @@ static double Trace(const Ship *ship, CollisionSpace *space, vector3d start, con
 		start += dir * (hit.distance + 0.05);
 	}
 	return length;
+}
+
+// The free metres before a hull that is at this position, in the attitude of the ship
+static double FreeWayFrom(const Ship *ship, CollisionSpace *space, const vector3d &from, const vector3d &dir, double reach, const std::vector<vector3d> &points, const std::vector<double> &thick)
+{
+	const matrix3x3d &orient = ship->GetOrient();
+	double free = reach;
+	for (size_t i = 0; i < points.size() && free > 0.0; i++) {
+		const Body *found = nullptr;
+		const double way = Trace(ship, space, from + orient * points[i] - dir * thick[i], dir, free + thick[i], found) - thick[i];
+		if (found) free = std::min(free, std::max(0.0, way));
+	}
+	return free;
+}
+
+// The cheapest way through a grid along the ship's axes, until the entrance can be reached in a straight line. A wall counts as a long detour
+std::vector<SlowMove::WayPoint> SlowMove::FindWayOut(const Ship *ship, const Place &place)
+{
+	static constexpr int MOST_NODES = 6000;
+	static constexpr int FAR = 60;				 // cells in each direction
+	static constexpr double WALL = 100.0;		 // metres: so much longer a way around may be than one through a wall
+	static constexpr double NARROW = 20.0;		 // and so much longer than one close beside a wall
+	static constexpr double ROOM = 1.5;			 // metres on each side
+	std::vector<WayPoint> out;
+	CollisionSpace *space = Frame::GetFrame(ship->GetFrame())->GetCollisionSpace();
+	if (!place.IsOrbital() || !space || !ship->GetGeom()) return out;
+
+	std::vector<vector3d> exits;
+	const SpaceStationType *type = static_cast<const SpaceStation *>(place.body)->GetStationType();
+	for (unsigned int port = 0; port < type->NumDockingPorts(); port++) {
+		SpaceStationType::positionOrient_t at;
+		if (!type->GetShipApproachWaypoints(port, DockStage::APPROACH1, at)) continue;
+		const vector3d exit = place.body->GetPosition() + place.body->GetOrient() * at.pos;
+		bool known = false;
+		for (const vector3d &e : exits) known = known || (e - exit).Length() < 1.0;
+		if (!known) exits.push_back(exit);
+	}
+	if (exits.empty()) return out;
+
+	const matrix3x3d orient = ship->GetOrient();
+	const vector3d start = ship->GetPosition();
+	const Aabb &box = ship->GetAabb();
+	const vector3d size = box.max - box.min;
+	const double step = std::max(8.0, 0.5 * std::max({ size.x, size.y, size.z }));
+
+	struct Rays {
+		std::vector<vector3d> points;
+		std::vector<double> thick;
+	};
+	// roomy: for a hull that is wider than the ship, because the ship does not fly along the way to the centimetre
+	const auto raysAlong = [&](const vector3d &d, bool roomy) {
+		Rays rays;
+		rays.points = HullPoints(ship, d, &rays.thick);
+		if (!roomy) return rays;
+		const vector3d middle = 0.5 * (box.max + box.min);
+		for (vector3d &p : rays.points) {
+			const vector3d out = p - middle;
+			const vector3d across = out - d * out.Dot(d);
+			p += across.NormalizedSafe() * std::min(ROOM, across.Length());
+		}
+		return rays;
+	};
+	const auto isFree = [&](const vector3d &from, const vector3d &to, double gap) {
+		const double length = (to - from).Length();
+		if (length < 0.1) return true;
+		const vector3d dir = (to - from) / length;
+		const Rays rays = raysAlong(dir * orient, true);
+		return FreeWayFrom(ship, space, from, dir, length + gap, rays.points, rays.thick) >= length + gap - 0.01;
+	};
+
+	struct Cell {
+		int x, y, z;
+		double cost;
+		int before;
+		bool careless, done;
+	};
+	static const int SIDES[6][3] = { { 0, 0, -1 }, { 0, 0, 1 }, { -1, 0, 0 }, { 1, 0, 0 }, { 0, 1, 0 }, { 0, -1, 0 } };
+	Rays rays[6], roomy[6];
+	for (int i = 0; i < 6; i++) {
+		rays[i] = raysAlong(vector3d(SIDES[i][0], SIDES[i][1], SIDES[i][2]), false);
+		roomy[i] = raysAlong(vector3d(SIDES[i][0], SIDES[i][1], SIDES[i][2]), true);
+	}
+	const auto positionOf = [&](const Cell &c) { return start + orient * (vector3d(c.x, c.y, c.z) * step); };
+	const auto keyOf = [](int x, int y, int z) { return (x + FAR) * 1000000 + (y + FAR) * 1000 + z + FAR; };
+
+	std::vector<Cell> cells{ { 0, 0, 0, 0.0, -1, false, false } };
+	std::map<int, int> known{ { keyOf(0, 0, 0), 0 } };
+	std::set<std::pair<double, int>> open{ { 0.0, 0 } };
+	int last = -1;
+	vector3d exit;
+	for (int nodes = 0; nodes < MOST_NODES && !open.empty() && last < 0; nodes++) {
+		const int now = open.begin()->second;
+		open.erase(open.begin());
+		cells[now].done = true;
+		const vector3d here = positionOf(cells[now]);
+		double nearest = DBL_MAX;
+		for (const vector3d &e : exits) {
+			if ((e - here).Length() >= nearest || !isFree(here, e, 0.0)) continue;
+			nearest = (e - here).Length();
+			last = now;
+			exit = e;
+		}
+		if (last >= 0) break;
+		for (int i = 0; i < 6; i++) {
+			const Cell c = cells[now];
+			const int x = c.x + SIDES[i][0], y = c.y + SIDES[i][1], z = c.z + SIDES[i][2];
+			if (std::max({ std::abs(x), std::abs(y), std::abs(z) }) > FAR) continue;
+			const auto found = known.find(keyOf(x, y, z));
+			if (found != known.end() && cells[found->second].done) continue;
+			const vector3d dir = orient * vector3d(SIDES[i][0], SIDES[i][1], SIDES[i][2]);
+			const bool narrow = FreeWayFrom(ship, space, here, dir, step + GAP, roomy[i].points, roomy[i].thick) < step + GAP - 0.01;
+			const bool careless = narrow && FreeWayFrom(ship, space, here, dir, step + GAP, rays[i].points, rays[i].thick) < step + GAP - 0.01;
+			const double cost = c.cost + step + (careless ? WALL : narrow ? NARROW : 0.0);
+			if (found == known.end()) {
+				known[keyOf(x, y, z)] = int(cells.size());
+				open.insert({ cost, int(cells.size()) });
+				cells.push_back({ x, y, z, cost, now, careless, false });
+			} else if (cost < cells[found->second].cost) {
+				Cell &other = cells[found->second];
+				open.erase({ other.cost, found->second });
+				other.cost = cost;
+				other.before = now;
+				other.careless = careless;
+				open.insert({ cost, found->second });
+			}
+		}
+	}
+	if (last < 0) return out;
+
+	std::vector<int> way;
+	for (int i = last; i > 0; i = cells[i].before) way.insert(way.begin(), i);
+	const auto add = [&](const vector3d &p, bool careless) { out.push_back({ (p - place.Origin()) * place.Axes(), careless }); };
+	vector3d from = start;
+	for (size_t i = 0; i < way.size();) {
+		// Many small steps become one: through a wall as long as they go the same way, and else as far as the way is free
+		size_t end = i;
+		const bool careless = cells[way[i]].careless;
+		for (size_t k = i + 1; k < way.size() && cells[way[k]].careless == careless; k++) {
+			const vector3d to = positionOf(cells[way[k]]);
+			if (careless ? (to - from).Normalized().Dot((positionOf(cells[way[i]]) - from).Normalized()) > 0.9999 : isFree(from, to, GAP)) end = k;
+			else if (careless) break;
+		}
+		from = positionOf(cells[way[end]]);
+		add(from, careless);
+		i = end + 1;
+	}
+	add(exit, false);
+	return out;
 }
 
 double SlowMove::FreeWay(const Ship *ship, const vector3d &dir, double reach, const Body *&what)

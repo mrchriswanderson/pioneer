@@ -352,6 +352,13 @@ namespace SlowMove {
 	bool CanHold(const Ship *ship, const Place &place);
 	// Metres from the hull to the first thing in this direction (in the ship's frame), at most reach. what stays nullptr when nothing is there
 	double FreeWay(const Ship *ship, const vector3d &dir, double reach, const Body *&what);
+	// Points of the place, one after the other, to a point before an entrance of the station. The ship keeps its attitude on the way.
+	// careless: there is no free way to this point, so the ship has to squeeze through a wall
+	struct WayPoint {
+		vector3d point;
+		bool careless;
+	};
+	std::vector<WayPoint> FindWayOut(const Ship *ship, const Place &place);
 } // namespace SlowMove
 
 class AICmdMove : public AICommand {

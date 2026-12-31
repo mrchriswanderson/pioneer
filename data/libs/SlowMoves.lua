@@ -14,9 +14,10 @@
 --
 -- order = { action = 'push', way = 'forward', metres = 50, speed = 5 }
 --       | { action = 'go', points = { { x = 0, y = 0, z = 900, speed = 1 }, ... }, speed = 5 }
+--       | { action = 'go', way = 'exit' }   the points of way_out in look(), which leads out of the station
 --       | { action = 'turn', way = 'left', degrees = 90 } | { action = 'turn', way = 'exit' }
 --       | { action = 'still' }
--- careless = true: do not look at what is in the way. Then the ship goes at 2 m/s at most.
+-- careless = true, for the order or for one point: do not look at what is in the way. Then the ship goes at 2 m/s at most.
 --
 -- Points are in metres from the middle of the station, along its own axes. Beside a station that turns, the points turn with it, and so
 -- does the ship. Each move ends by itself, and before something in the way. Only at 1x.
@@ -33,6 +34,7 @@ local M = {
 
 local SPEED = 5            -- m/s, when the order names none
 local TOO_FAST = 50        -- m/s against the station or the ground: too fast for a slow move
+local LONG = 200           -- metres
 local LOOK = 2000          -- metres
 local HULL_LOSS = 3        -- percent of the hull, and the move stops
 local FREE_S = 2           -- seconds without a touch, and the ship counts as free: the next touch stops the move
@@ -100,7 +102,17 @@ function M.look()
 		local distance = way:length()
 		local free, what = P:GetFreeWay(way, math.max(1, distance))
 		out.exit = { point = plain(at.point + at.out(way), 1), distance_m = round(distance), degrees_from_the_nose = round(math.deg(math.acos(math.max(-1, math.min(1, -way.z / math.max(distance, 0.01)))))),
-			free_m = round(free), then_comes = what and what.label or nil }
+			straight_way_free_m = distance > 5 and round(free) or nil, then_comes = what and what.label or nil }
+		local points, walls, metres = {}, 0, 0
+		local from = at.point
+		for i, p in ipairs(P:GetWayOut() or {}) do
+			points[i] = plain(p.at, 1)
+			points[i].careless = p.careless or nil
+			walls, metres, from = walls + (p.careless and 1 or 0), metres + (p.at - from):length(), p.at
+		end
+		if distance > 5 then out.way_out = #points > 0 and { points = points, metres = round(metres), through_walls = walls, note = "for this attitude. 'go' with way 'exit' flies it" }
+			or 'none found from here. Push to where there is more room, and look again'
+		else out.exit.note = 'the ship is outside, at the exit point' end
 	end
 	return out
 end
@@ -129,6 +141,19 @@ local function wrong(o, at)
 		return
 	end
 	if o.action ~= 'go' then return 'unknown move' end
+	if o.way == 'exit' then
+		if o.points then return "either 'points' or way 'exit', not both" end
+		o.points = {}
+		local last = at.point
+		for i, p in ipairs(Game.player:GetWayOut() or {}) do
+			-- a long free way goes faster, or it takes minutes
+			o.points[i] = { x = p.at.x, y = p.at.y, z = p.at.z, careless = p.careless, speed = not o.speed and (p.at - last):length() > LONG and M.MAX_SPEED or nil }
+			last = p.at
+		end
+		o.way = nil
+		if #o.points == 0 then return 'no way out was found from here. Push to where there is more room' end
+		if #o.points > M.MAX_POINTS then for i = #o.points, M.MAX_POINTS + 1, -1 do o.points[i] = nil end end
+	elseif o.way then return "'go' takes 'points', or way 'exit'" end
 	if not at.point then return 'no station is near, so there are no points here. Use push' end
 	if type(o.points) ~= 'table' or #o.points < 1 or #o.points > M.MAX_POINTS then return "'points' must be a list of 1 to " .. M.MAX_POINTS .. ' points' end
 	local from = at.point
@@ -163,6 +188,8 @@ local function leg()
 	move.done, move.idle = nil, 0
 	local metres = move.metres or move.leg > 1 and (to.at - move.points[move.leg - 1].at):length() or (to.at - place().point):length()
 	move.until_s = Game.time + 60 + 4 * metres / to.speed
+	move.careless = move.all_careless or to.careless
+	move.touched = Game.time
 	return P:AIMove('GO', to.at, to.speed, move.careless, move.turning)
 end
 
@@ -174,7 +201,7 @@ function M.start(o)
 	local why = wrong(o, at)
 	if why then return nil, why end
 	local speed = math.min(o.speed or SPEED, o.careless and M.CARELESS_SPEED or M.MAX_SPEED)
-	move = { action = o.action, careless = o.careless == true, hull = P:GetHullPercent(), touched = Game.time, turning = at.turning, leg = 1, idle = 0, until_s = Game.time + 120 }
+	move = { action = o.action, careless = o.careless == true, all_careless = o.careless == true, hull = P:GetHullPercent(), touched = Game.time, turning = at.turning, leg = 1, idle = 0, until_s = Game.time + 120 }
 	Game.SetTimeAcceleration('1x')
 	-- The control state comes first: setting it clears a running program
 	P:SetFlightControlState('CONTROL_AUTOPILOT')
@@ -198,7 +225,8 @@ function M.start(o)
 	else
 		move.points = {}
 		for i, p in ipairs(o.points) do
-			move.points[i] = { at = Vector3(p.x, p.y, p.z), speed = math.min(p.speed or speed, o.careless and M.CARELESS_SPEED or M.MAX_SPEED) }
+			move.points[i] = { at = Vector3(p.x, p.y, p.z), careless = p.careless == true,
+				speed = math.min(p.speed or speed, (o.careless or p.careless) and M.CARELESS_SPEED or M.MAX_SPEED) }
 		end
 		ok = leg()
 	end

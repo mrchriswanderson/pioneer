@@ -28,9 +28,9 @@ On 2026-12-31 a ship stuck to the inside of an orbital station. The autopilot pu
 
 | Action | What |
 | --- | --- |
-| **`look`** | Changes nothing. The ship's size, its place, the free metres from the hull in six directions and what comes then, what it touches, and the exit of the station |
+| **`look`** | Changes nothing. The ship's size, its place, the free metres from the hull in six directions and what comes then, what it touches, the exit of the station, and a way out around its walls |
 | **`push`** | 0.5 to 5000 m forward, back, left, right, up or down, without turning |
-| **`go`** | To 1 to 20 points one after the other, each with its own speed. Without turning |
+| **`go`** | To 1 to 20 points one after the other, each with its own speed. Without turning. With way `exit`: along the way out that the ship finds by itself |
 | **`turn`** | 1 to 180 degrees left, right, up, down or rolling, or the nose to the exit |
 | **`still`** | Stops, and stays there |
 
@@ -47,7 +47,15 @@ On 2026-12-31 a ship stuck to the inside of an orbital station. The autopilot pu
 - **Turning:** at most 10 degrees a second. Points on all six sides of the hull are followed 25 degrees ahead, and the turn ends before one of them hits something.
 - **After a move** the ship holds still with the game's own speed control, relative to the station.
 - **It also stops** at a touch once the ship was free for 2 s, at 3% less hull, when it does not get any farther for 8 s, and when it takes too long. Time stays at 1x.
-- **`careless`** does not look ahead and goes at 2 m/s at most, for a ship that is stuck so tightly that every push is refused.
+- **`careless`** does not look ahead and goes at 2 m/s at most, for a ship that is stuck so tightly that every push is refused. One point of `go` can have it alone.
+
+### 3.1 The way out
+
+`SlowMove::FindWayOut` searches through a grid along the ship's axes, with cells of 8 m or half the ship, for the shortest way of the whole hull to a place from which a straight line leads to a point before the entrance. The ship keeps its attitude on the way.
+
+- A step close beside a wall counts as 20 m more, and one through a wall as 100 m more. So it goes through a wall only when all else is much longer, or when the ship is already in one. That part is flown with `careless`, at 2 m/s.
+- It gives up after 6,000 cells. Measured with a ship of 18 m in Clarke's Station: 16 to 87 ms.
+- **Why it exists:** a side with more room is not always the way out. A real AI pushed the ship forward through the wall, as an earlier handbook page said, and ended in a closed room inside the station.
 
 ## 4. The wall of a station that turns (B-353)
 
@@ -75,9 +83,11 @@ Two smaller changes for slow moves only: a ship that pushes itself away at less 
 | What | Result |
 | --- | --- |
 | Unit tests, `lua-names`, the copilot's tests, `verify-fork.sh` | Passed on 2026-12-31 |
-| `slow-moves`, a hidden game | Not run yet |
-| A saved game with a ship that is stuck in Clarke's Station, by a test script, in hidden games | Passed on 2026-12-31: free and 1.5 km outside after about 3 minutes, 0.2% of the hull lost |
-| The same ship, after the autopilot pushed it deeper in: dock, stop after 6 s, dock again, stop | One push of 25 m with `careless` brought it out in 28 s, 0.4% lost. With looking it only moved back and forth between two walls |
+| `slow-moves`, a hidden game | Passed on 2026-12-31: a ship of 81 t in and out of a station, above a port, and saved in the middle of a move |
+| A saved game with a ship that is stuck in Clarke's Station: `go` with way `exit`, in a hidden game | 2 km from the station's middle after about 2 minutes, with one order. 0.2% of the hull lost |
+| The same ship, after the autopilot pushed it deeper in: dock, stop after 6 s, dock again, stop | Outside after about 3 minutes, with one order and through one wall. 0.3% lost |
+| A fresh AI with only the copilot's tools, the same saved game | Outside after 2.5 minutes: `still`, `look`, `go` with way `exit`. An earlier version without the way out, and with a wrong handbook page, did not get out in 9 minutes |
+| A player's own AI in the running game, by hand | Free: back 4 m, up 45 m, turn to the exit, go |
 | The autopilot alone, dock, stop, dock again | As before the change: 3% lost, free after about 20 s |
 
 ## History

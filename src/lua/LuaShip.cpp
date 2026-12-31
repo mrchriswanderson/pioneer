@@ -1546,6 +1546,34 @@ static int l_ship_get_station_exit(lua_State *l)
 }
 
 /*
+ * Method: GetWayOut
+ *
+ * A way out of the orbital station that the ship is in, around its walls, in the attitude that the ship has now. It takes a moment to find
+ *
+ * Returns:
+ *
+ *   points - a list, or nil when none was found. Each has 'at', a point as in GetMovePlace, and 'careless', true when a wall is in the way
+ */
+static int l_ship_get_way_out(lua_State *l)
+{
+	Ship *s = LuaObject<Ship>::CheckFromLua(1);
+	SlowMove::Place place;
+	if (s->GetFlightState() != Ship::FLYING || !SlowMove::FindPlace(s, place)) return 0;
+	const std::vector<SlowMove::WayPoint> way = SlowMove::FindWayOut(s, place);
+	if (way.empty()) return 0;
+	lua_createtable(l, int(way.size()), 0);
+	for (size_t i = 0; i < way.size(); i++) {
+		lua_createtable(l, 0, 2);
+		LuaPush<vector3d>(l, way[i].point);
+		lua_setfield(l, -2, "at");
+		lua_pushboolean(l, way[i].careless);
+		lua_setfield(l, -2, "careless");
+		lua_rawseti(l, -2, int(i) + 1);
+	}
+	return 1;
+}
+
+/*
  * Method: AIFlyTo
  *
  * Fly to the vicinity of a given physics body
@@ -1771,6 +1799,7 @@ void LuaObject<Ship>::RegisterClass()
 		{ "GetHullSize", l_ship_get_hull_size }, // FORK: cs79
 		{ "GetFreeWay", l_ship_get_free_way }, // FORK: cs79
 		{ "GetStationExit", l_ship_get_station_exit }, // FORK: cs79
+		{ "GetWayOut", l_ship_get_way_out }, // FORK: cs79
 		{ "AIFlyTo", l_ship_ai_fly_to },
 		{ "AIDockWith", l_ship_ai_dock_with },
 		{ "AIEnterLowOrbit", l_ship_ai_enter_low_orbit },

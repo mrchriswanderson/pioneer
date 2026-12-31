@@ -1942,6 +1942,7 @@ local commands = {
 		if a.action == 'look' then
 			local seen, why = moves.look()
 			if not seen then error(why .. '. Nothing was done.', 0) end
+			if type(seen.way_out) == 'table' then array(seen.way_out.points) end
 			return seen
 		end
 		mayFly()
