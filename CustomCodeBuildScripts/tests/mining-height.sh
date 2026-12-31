@@ -49,6 +49,7 @@ end
 
 local moon, p, aim, began, done, lowest, first, next_say
 local flight, reached = 0, 0
+local low, low_done -- a rock that lies too low: once, at the first place that has one
 
 local function height(b) return b:GetAltitudeRelTo(moon) end
 
@@ -76,10 +77,17 @@ local function stop()
 end
 
 local function go()
-	flight, done, lowest, first, began = flight + 1, nil, nil, height(Game.player), Game.time
-	-- the last one lies too low, so the ship must not go there
-	local low = flight > FLIGHTS
-	if low then aim = uphill(1, 60) else aim = uphill(200, 1e5) end
+	done, lowest, first, began = nil, nil, height(Game.player), Game.time
+	aim = not low_done and uphill(1, 60) or nil
+	low = aim ~= nil
+	if low then
+		say('a rock that is too low: %.0f m above the ground', height(aim))
+		Game.player:SetFlightControlState('CONTROL_AUTOPILOT')
+		Game.player:AIBreak(aim)
+		return
+	end
+	flight = flight + 1
+	aim = uphill(200, 1e5)
 	if not aim then
 		say('flight %d: no such place here', flight)
 		say('FAIL')
@@ -168,19 +176,31 @@ ui.registerModule('game', { id = 'height-test', draw = function()
 	end
 	if not aim then return end
 	lowest = math.min(lowest or h, h)
+	if Game.time > (next_say or 0) then
+		next_say = Game.time + 1
+		local v, up = P:GetVelocityRelTo(moon), P:GetPositionRelTo(moon):normalized()
+		print(string.format('HEIGHT %.0f s: %.0f m high, %.0f m/s sideways, %.0f m/s up', Game.time - began, h, (v - up * v:dot(up)):length(), v:dot(up)))
+	end
 	local there = aim:exists()
 	if there and not done and Game.time < began + 60 then return end
 	say('flight %d: %s after %.0f s, the lowest was %.0f m, hull %.1f%%%s', flight, there and (done and 'left' or 'too late') or 'reached', Game.time - began, lowest, P:GetHullPercent(),
 		there and string.format(', the rock is %.0f m away and %.0f m above the ground, the ship is at %.0f m', aim:DistanceTo(P), height(aim), h) or '')
 	if lowest < SAFE then say('FAIL the ship was %.0f m above the ground', lowest) end
-	if flight > FLIGHTS then
+	if low then
 		if not there or Game.time > began + 5 then say('FAIL it went after a rock that is too low') end
+		low, low_done = false, true
+		if there then Space.TakeRock(aim) end
+		stop()
+		return
+	end
+	if there then Space.TakeRock(aim) else reached = reached + 1 end
+	if flight >= FLIGHTS then
+		if not low_done then say('no place here has a rock that is too low') end
 		if reached < FLIGHTS - 1 then say('FAIL only %d of %d rocks were reached', reached, FLIGHTS) end
 		aim = nil
 		say('done')
 		return
 	end
-	if not there then reached = reached + 1 else Space.TakeRock(aim) end
 	stop()
 end })
 local started

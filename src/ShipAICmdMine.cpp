@@ -9,6 +9,7 @@
 #include "CargoBody.h"
 #include "Frame.h"
 #include "Game.h"
+#include "GroundAhead.h"
 #include "JsonUtils.h"
 #include "Pi.h"
 #include "Planet.h"
@@ -177,51 +178,11 @@ bool AICmdShootGround::TimeStepUpdate()
 
 static constexpr double TOUCH_SPEED = 0.5 * CargoBody::CATCH_SPEED; // m/s towards the piece when the ship touches it
 static constexpr double SHOOT_FROM = 150.0;							// metres between the ship and a rock that it breaks
-static constexpr double LOWEST = 120.0;								// metres above the ground: no piece is worth more than the ship
+static constexpr double LOWEST = GroundAhead::LOWEST;				// metres above the ground: no piece is worth more than the ship
 static constexpr double RISE_SECONDS = 60.0;						// FORK: B-359: a fresh rock that is not above LOWEST by then stays where it is
-static constexpr double LOOK_SECONDS = 3.0;							// FORK: B-359: the ship looks so much farther ahead than the way it needs to stop
-static constexpr double LOOK_LEAST = 50.0;							// metres
-static constexpr int LOOK_STEPS = 16;
-
 static double HeightAboveGround(const Planet *planet, const vector3d &pos)
 {
 	return pos.Length() - planet->GetTerrainHeight(pos.NormalizedSafe());
-}
-
-// FORK: B-359, issue 354. The velocity that the ship may have near the ground, when it wants to have "want". All in the frame that turns with the
-// ground. It keeps LOWEST metres above the ground below it and ahead of it: it climbs when it is lower, sinks only as fast as it can brake, and
-// flies towards a hill only as fast as it can stop in front of it, until it has climbed enough. The collision with the ground does not
-// protect the ship: a ship that flies level into a slope goes in without harm, and stays inside.
-// "reach" is the way to the piece: a hill behind it must not keep the ship away from it
-static vector3d KeepAboveGround(const Planet *planet, const vector3d &pos, const vector3d &velocity, vector3d want, double brake, double reach)
-{
-	const vector3d up = pos.NormalizedSafe();
-	double lift = LOWEST - HeightAboveGround(planet, pos); // metres that the ship has to climb. Negative: so much room is below it
-
-	// once where it wants to go, and once where it still drifts
-	const vector3d wanted = want - want.Dot(up) * up, drift = velocity - velocity.Dot(up) * up;
-	double fastest = -1.0; // m/s towards what it wants. Negative: no hill is there
-	for (const bool drifting : { false, true }) {
-		const vector3d way = drifting ? drift : wanted;
-		const double speed = way.Length();
-		if (speed < 0.1) continue;
-		const vector3d dir = way / speed;
-		double look = std::max(LOOK_LEAST, speed * LOOK_SECONDS + speed * speed / (2.0 * brake));
-		if (!drifting) look = std::min(look, reach);
-		const double step = look / LOOK_STEPS;
-		for (int i = 1; i <= LOOK_STEPS; i++) {
-			const double rise = LOWEST - HeightAboveGround(planet, pos + i * step * dir);
-			lift = std::max(lift, rise);
-			if (rise <= 0.0 || drifting) continue;
-			const double most = sqrt(2.0 * brake * (i - 1) * step);
-			if (fastest < 0.0 || most < fastest) fastest = most;
-		}
-	}
-	if (fastest >= 0.0 && wanted.Length() > fastest) want -= wanted * (1.0 - fastest / wanted.Length());
-
-	const double climb = lift > 0.0 ? std::min(0.5 * lift, sqrt(2.0 * brake * lift)) : -sqrt(-2.0 * brake * lift);
-	if (want.Dot(up) < climb) want += (climb - want.Dot(up)) * up;
-	return want;
 }
 
 AICmdCatch::AICmdCatch(DynamicBody *dBody, Body *target, bool shoot) :
@@ -342,7 +303,8 @@ bool AICmdCatch::TimeStepUpdate()
 		const vector3d velocity = ship->GetVelocityRelTo(ground);
 		const vector3d moves = ship->GetVelocity() - toShipFrame * velocity; // the ground itself, seen from the frame of the ship
 		// upwards and sideways the ship has only its small thrusters
-		want = toShipFrame * KeepAboveGround(planet, ship->GetPositionRelTo(ground), velocity, (want - moves) * toShipFrame, 0.4 * m_prop->GetAccelMin(), dist) + moves;
+		const auto height = [planet](const vector3d &pos) { return HeightAboveGround(planet, pos); };
+		want = toShipFrame * GroundAhead::KeepAbove(height, ship->GetPositionRelTo(ground), velocity, (want - moves) * toShipFrame, 0.4 * m_prop->GetAccelMin(), dist) + moves;
 	}
 
 	// The engines work while the ship turns, as in a fight. Otherwise a big ship turns so long that the rock is gone

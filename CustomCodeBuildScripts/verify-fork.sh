@@ -283,6 +283,7 @@ check_guards() {
   g "cs52 the catch is gentle" 1 'new AICmdCatch(' src/Ship-AI.cpp
   g "cs52 small rubbish turns into dust" 1 'bool CargoBody::TurnsToDust' src/CargoBody.cpp
   g "cs52 the ship looks before it shoots at a rock" 1 'static bool LineIsFree' src/ShipAICmdMine.cpp
+  g "B-359 the mining ship looks at the ground ahead" 1 'GroundAhead::KeepAbove(height' src/ShipAICmdMine.cpp
   g "cs52 rubbish can hold something" 1 'local function inside' data/modules/Mining.lua
   g "cs52 rocks on the radar have a size" 1 'local function getSizeFor' data/pigui/modules/radar.lua
   g "cs52 rocks in space have a label with tons" 1 'Rocks.label(named)' data/pigui/views/game.lua
