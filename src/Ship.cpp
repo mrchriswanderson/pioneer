@@ -651,13 +651,35 @@ bool Ship::OnCollision(Body *b, Uint32 flags, double relVel)
 
 	// hitting cargo scoop surface shouldn't do damage
 	int cargoscoop_cap = Properties().Get("cargo_scoop_cap");
-	if (cargoscoop_cap > 0 && b->IsType(ObjectType::CARGOBODY) && !b->IsDead()) {
+	// FORK: cs52 -- CustomCodeDoc/change-sets/cs52-real-rocks.md. Only a gentle touch is a catch, and the ship takes over the momentum
+	if (b->IsType(ObjectType::CARGOBODY) && b->IsDead()) return false; // caught in this very step
+	const vector3d pull = b->IsType(ObjectType::CARGOBODY) ? static_cast<CargoBody *>(b)->GetVelocity() - GetVelocity() : vector3d(0.0);
+	bool gentle = pull.Length() <= CargoBody::CATCH_SPEED;
+	if (b->IsType(ObjectType::CARGOBODY)) {
+		CargoBody *piece = static_cast<CargoBody *>(b);
+		const double now = Pi::game->GetTime();
+		const bool bouncing = piece->lastHit >= 0.0 && now - piece->lastHit < CargoBody::BOUNCE_SECONDS;
+		if (!gentle) {
+			if (cargoscoop_cap > 0 && !bouncing && IsType(ObjectType::PLAYER))
+				LuaEvent::Queue("onPlayerCatchTooFast", b, pull.Length(), CargoBody::CATCH_SPEED);
+			piece->lastHit = now;
+		} else if (bouncing)
+			gentle = false;
+	}
+	const double massBefore = GetMass();
+	if (cargoscoop_cap > 0 && b->IsType(ObjectType::CARGOBODY) && gentle) {
 		bool scooped = LuaObject<Ship>::CallMethod<bool>(this, "OnScoopCargo",
 			static_cast<CargoBody *>(b)->GetCargoType(), static_cast<CargoBody *>(b)->GetCargoQuantity());
 
 		if (scooped) {
+			// FORK: cs52
+			const double caught = static_cast<CargoBody *>(b)->GetMass();
+			const vector3d push = pull * (massBefore * caught / (massBefore + caught));
+			SetVelocity(GetVelocity() + push * (1.0 / massBefore));
+			SetAngVelocity(GetAngVelocity() + GetAngularResponse((b->GetPosition() - GetPosition()).Cross(push)));
+			LuaEvent::Queue("onCargoDestroyed", b);
 			Pi::game->GetSpace()->KillBody(b);
-			return true;
+			return false; // no bounce
 		}
 	}
 

@@ -1326,7 +1326,7 @@ static int l_ship_ai_shoot_ground(lua_State *l)
 /*
  * Method: AICatch
  *
- * Fly into a cargo body, so that the cargo scoop takes it. Ends when it is gone.
+ * Fly gently into a cargo body, so that the cargo scoop takes it. Ends when it is gone, or too near to the ground.
  *
  * > ship:AICatch(cargobody)
  */
@@ -1335,7 +1335,24 @@ static int l_ship_ai_catch(lua_State *l)
 	Ship *s = LuaObject<Ship>::CheckFromLua(1);
 	if (s->GetFlightState() == Ship::HYPERSPACE)
 		return luaL_error(l, "Ship:AICatch() cannot be called on a ship in hyperspace");
-	s->AIKamikaze(LuaObject<CargoBody>::CheckFromLua(2));
+	s->AICatch(LuaObject<CargoBody>::CheckFromLua(2), false); // FORK: cs52
+	return 0;
+}
+
+// FORK: cs52 -- CustomCodeDoc/change-sets/cs52-real-rocks.md
+/*
+ * Method: AIBreak
+ *
+ * Stay near a mined rock and fire the mining cannon at it. Ends when it is gone, or too near to the ground.
+ *
+ * > ship:AIBreak(cargobody)
+ */
+static int l_ship_ai_break(lua_State *l)
+{
+	Ship *s = LuaObject<Ship>::CheckFromLua(1);
+	if (s->GetFlightState() == Ship::HYPERSPACE)
+		return luaL_error(l, "Ship:AIBreak() cannot be called on a ship in hyperspace");
+	s->AICatch(LuaObject<CargoBody>::CheckFromLua(2), true);
 	return 0;
 }
 
@@ -1557,6 +1574,7 @@ void LuaObject<Ship>::RegisterClass()
 		{ "AIKill", l_ship_ai_kill },
 		{ "AIKamikaze", l_ship_ai_kamikaze },
 		{ "AIShootGround", l_ship_ai_shoot_ground }, // FORK: cs32
+		{ "AIBreak", l_ship_ai_break }, // FORK: cs52
 		{ "AICatch", l_ship_ai_catch }, // FORK: cs32
 		{ "AIFlyTo", l_ship_ai_fly_to },
 		{ "AIDockWith", l_ship_ai_dock_with },
