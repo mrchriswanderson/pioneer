@@ -20,6 +20,14 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-31 -- A bill for hitting a station, and stations that take damage (documents only)
+
+**Work item:** B-351, [issue 335](https://github.com/mrchriswanderson/pioneer/issues/335), and B-352, [issue 336](https://github.com/mrchriswanderson/pioneer/issues/336)
+**Status:** `COMMITTED`, backlog entries. Nothing is built
+
+- The bill comes in r7 (Chris). Its details are a proposal.
+- Real damage to stations is planned for r9 (Chris). The kinds of damage are open.
+
 ## 2026-12-31 -- A proximity sensor for r4 (documents only)
 
 **Work item:** B-350, [issue 331](https://github.com/mrchriswanderson/pioneer/issues/331)
