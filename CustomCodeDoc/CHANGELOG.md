@@ -20,6 +20,13 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-31 -- Landing feet for the Coronatrix (cs83)
+
+**Work item:** B-367, [issue 364](https://github.com/mrchriswanderson/pioneer/issues/364)
+**Status:** `IN PROGRESS`, for r4. Not seen in the game yet
+
+- [cs83](change-sets/cs83-coronatrix-feet.md): three feet with clamps instead of wheels, made by a script. Height, collision shape and gear time are the same.
+
 ## 2026-12-31 -- Navigation lights, a design (documents only)
 
 **Work item:** B-357, [issue 350](https://github.com/mrchriswanderson/pioneer/issues/350)
