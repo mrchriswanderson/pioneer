@@ -2,7 +2,7 @@
 name: 2026-12-30-ship-ratings
 description: The fuel formulas for turning and for trips, a rating for every ship with details, which ships need a redesign since r3 and how, the test flights, and a design for how the autopilot and the AI copilot know what a ship can do. Read it before you design or change a ship, its thrusters or its fuel, or teach the autopilot about ships.
 metadata:
-  status: partly decided -- Chris chose the redesigns and r4 (2026-12-30). All 28 ships have flown the tests (sec. 5.1), the redesigns of r4 have not
+  status: partly decided -- Chris chose the redesigns and r4 (2026-12-30). All 28 ships have flown the tests (sec. 5.1), and the redesigns of r4 too (sec. 5.2)
   owner: Chris
   written: 2026-12-30
 ---
@@ -100,7 +100,7 @@ Small is below 150 t with a full load, medium below 2,000 t. **FAIL:** less than
 
 ## 4. Which ships to redesign
 
-**Decided by Chris on 2026-12-30 (form Mac-1230-97bb): all of them, in r4, `venturestar` with 2.5 times.** The change is on the branch `cs/78-side-nozzles`, not merged. The numbers are calculated: "nozzles" is how much larger the nozzle points that push up, down and sideways become in the model. Their flames get longer by as much.
+**Decided by Chris on 2026-12-30 (form Mac-1230-97bb): all of them, in r4, `venturestar` with 2.5 times.** The change is on the branch `cs/78-side-nozzles`, not merged. It has flown (sec. 5.2). The numbers are calculated, and the game gives the same turning times: "nozzles" is how much larger the nozzle points that push up, down and sideways become in the model. Their flames get longer by as much.
 
 | Ship | Why | Change | Turn | One turn, % | Grade |
 | --- | --- | --- | --- | --- | --- |
@@ -190,6 +190,32 @@ That table was written before the flights. In them, docking took 0.15 to 2.8% of
 
 **To do it again:** `measure-ships.sh --test land,takeoff`, then `--test trip --gap 60` and `--test leave --gap 45`. The gap keeps the ships apart.
 
+### 5.2 The larger nozzles for r4, 2026-12-31
+
+The eight ships of sec. 4 with `cs/78-side-nozzles`, on the same game. **Nothing speaks against them.**
+
+| Ship, full | Turn by 180 degrees, before | With larger nozzles |
+| --- | --- | --- |
+| `ac33` | 52.3 s | 13.0 s |
+| `venturestar` | 30.2 s | 14.9 s |
+| `bluenose` | 30.6 s | 15.0 s |
+| `dsminer` | 51.7 s | 30.0 s |
+| `bowfin` | 10.9 s | 7.0 s |
+| `pumpkinseed` | 12.1 s | 6.9 s |
+| `pumpkinseed_police` | 12.7 s | 7.1 s |
+| `molamola` | 12.8 s | 8.0 s |
+
+These are the answers of the game (`GetTurnTime`). They are the same as the calculated ones.
+
+| Checked | Result |
+| --- | --- |
+| **Flights** | All eight fly the trip, dock, take off and leave the station. Seven land. The full `dsminer` still refuses Mars, and lost 11% of its hull at take-off. No other ship lost any |
+| **Time and fuel** | A trip of 100 km takes as long as before, within 3%, because its turns are short. Docking took 82 to 204 s and 0.4 to 1.2% of the tank |
+| **Fights,** 540 before and 540 after, with a `coronatrix` against the usual pirates | We win 71% before and 69% after, which is chance. **Groups with a `bowfin` or a `pumpkinseed` got harder:** 73% before, 61% after. Two to four raiders without allies: 53% before, 39% after. That is probably more than chance, but not sure (z is 2.2 to 2.4). Alone, both are still easy to beat: 99% and 96%. The `ac33` never came up |
+| **Flames** | Looked at in pictures, with all nozzles open at once. The side flames are 1 to 6 m long, and none looks wrong. **The two main flames of the `ac33` are half as long as before,** 15 m instead of 30, as in its sister `venturestar` |
+
+**To decide before the merge:** are harder raids welcome, or should raiders come with a weaker pilot or one ship less?
+
 ## 6. How the autopilot and the AI copilot know a ship (B-338)
 
 **Decided by Chris on 2026-12-30:** the card of abilities comes in r4. How it works is **(Proposed)**.
@@ -229,6 +255,7 @@ That table was written before the flights. In them, docking took 0.15 to 2.8% of
 
 | When | What |
 | --- | --- |
+| 2026-12-31 | Sec. 5.2: the larger nozzles have flown and fought. |
 | 2026-12-31 | Sec. 5.1: the first flights of all ships, compared with the formulas. |
 | 2026-12-30 | Chris chose all redesigns and the card of abilities, for r4. |
 | 2026-12-30 | Sec. 5: which flights still hold the fault of the autopilot. |
