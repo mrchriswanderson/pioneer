@@ -20,6 +20,13 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-31 -- Ship programs get slow moves in r4 (documents only)
+
+**Work item:** B-347, [issue 327](https://github.com/mrchriswanderson/pioneer/issues/327)
+**Status:** `COMMITTED`, a design. Nothing is built
+
+- Programs of the ship computer may push, turn and hold the ship still, slowly (Chris). The [design](2026-12-29-ship-computer-and-sensors.md) sec. 5.10 has the orders, the rules and an example.
+
 ## 2026-12-30 -- A flight recorder for the AI copilot
 
 **Work item:** B-329, [issue 289](https://github.com/mrchriswanderson/pioneer/issues/289)
