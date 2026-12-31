@@ -29,6 +29,8 @@ It works within 20 km of a station in orbit, or low above the ground. It needs f
 
 **A side with no room is the wrong side,** also when it points to the exit. A push with `careless` in that direction can end in a closed room inside the station.
 
+**After a hard hit the ship may fly away fast.** `pioneer_fly` `stop` only switches the autopilot off. `still` brakes, from up to 1000 m/s. The other moves need less than 50 m/s against the station.
+
 **1 to 5 m/s is right between walls.** 20 m/s is the most.
 
 ## 3. Points

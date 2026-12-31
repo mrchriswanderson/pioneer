@@ -94,6 +94,10 @@ void Ship::AIMove(int kind, const SlowMove::Place &place, const vector3d &goal, 
 	AIClearInstructions();
 	SetFuelReserve(0.0); // a stuck ship may use its last fuel
 	m_curAICmd = new AICmdMove(this, AICmdMove::Kind(kind), place, goal, amount, careless);
+	// Until its first step, or scripts read what is left of the move before
+	const double left = kind == AICmdMove::GO ? (goal - place.PointOf(this)).Length() : kind == AICmdMove::TURN ? RAD2DEG(amount) : 0.0;
+	Properties().Set("move_left", left);
+	Properties().Set("move_blocked_by", std::string());
 }
 
 bool Ship::AIIsSlowMove() const { return m_curAICmd && m_curAICmd->GetType() == AICommand::CMD_MOVE; }

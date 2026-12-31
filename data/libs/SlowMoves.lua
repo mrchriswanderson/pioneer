@@ -28,6 +28,7 @@ local Game = require 'Game'
 local M = {
 	MAX_SPEED = 20,        -- m/s. SlowMove::MAX_SPEED in src/ShipAICmd.h is what really counts
 	CARELESS_SPEED = 2,    -- m/s
+	MAX_BRAKE = 1000,      -- m/s: from so fast 'still' brakes
 	MAX_METRES = 5000,     -- for one push, and between two points
 	MAX_POINTS = 20,
 }
@@ -65,6 +66,12 @@ local function place()
 		out = function(v) return x * v.x + y * v.y + z * v.z end }
 end
 
+local function notHere()
+	local state = Game.player and Game.player:GetFlightState()
+	if state and state ~= 'FLYING' then return 'the ship does not fly: it is ' .. state:lower() .. '. Slow moves work only in flight, so leave with the autopilot first' end
+	return "slow moves need a ship that flies within 20 km of a station, or low above the ground"
+end
+
 function M.running() return move ~= nil end
 
 -- The station in orbit that the ship is caught in, or nil: hardly any room on three sides or more
@@ -80,7 +87,7 @@ end
 -- For the AI: only looks, and changes nothing
 function M.look()
 	local P, at = Game.player, place()
-	if not at then return nil, 'slow moves need a ship that flies within 20 km of a station, or low above the ground' end
+	if not at then return nil, notHere() end
 	local open = {}
 	for name, way in pairs(WAYS) do
 		local metres, what = P:GetFreeWay(way, LOOK)
@@ -119,9 +126,12 @@ end
 
 -- Why this order cannot be done, or nil. Fills in what the order leaves out
 local function wrong(o, at)
-	if not at then return 'slow moves need a ship that flies within 20 km of a station, or low above the ground' end
+	if not at then return notHere() end
 	if Game.player.fuel <= 0 then return 'the tank is empty' end
-	if at.speed > TOO_FAST and o.action ~= 'still' or at.speed > 2 * TOO_FAST then return string.format('the ship moves at %d m/s against %s, too fast for a slow move', at.speed, at.body.label) end
+	local limit = o.action == 'still' and M.MAX_BRAKE or TOO_FAST
+	if at.speed > limit then
+		return string.format('the ship moves at %d m/s against %s, and the limit for this is %d m/s%s', at.speed, at.body.label, limit, o.action ~= 'still' and ". 'still' brakes it first" or '')
+	end
 	if not at.holds then return 'the thrusters are too weak to stay in place here' end
 	local function badSpeed(s) return s ~= nil and (not isNumber(s) or s < 0.1 or s > M.MAX_SPEED) end
 	if badSpeed(o.speed) then return 'the speed must be from 0.1 to ' .. M.MAX_SPEED .. ' m/s' end
@@ -201,7 +211,7 @@ function M.start(o)
 	local why = wrong(o, at)
 	if why then return nil, why end
 	local speed = math.min(o.speed or SPEED, o.careless and M.CARELESS_SPEED or M.MAX_SPEED)
-	move = { action = o.action, careless = o.careless == true, all_careless = o.careless == true, hull = P:GetHullPercent(), touched = Game.time, turning = at.turning, leg = 1, idle = 0, until_s = Game.time + 120 }
+	move = { action = o.action, careless = o.careless == true, all_careless = o.careless == true, hull = P:GetHullPercent(), touched = Game.time, turning = at.turning, leg = 1, idle = 0, until_s = Game.time + 120 + at.speed }
 	Game.SetTimeAcceleration('1x')
 	-- The control state comes first: setting it clears a running program
 	P:SetFlightControlState('CONTROL_AUTOPILOT')

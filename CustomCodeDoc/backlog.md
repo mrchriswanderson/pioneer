@@ -37,7 +37,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-356**. B-334 to B-346, B-348 and B-349 are taken, some of them by work that is not merged yet. B-327 to B-329 are left out, because work that is not merged yet may use them. B-293, B-294 and B-300 to B-303 are left out, because work that is not merged yet may use them. B-287 is taken by work that is not merged yet, and so are B-245, B-255, B-232, B-234, B-235, B-283, B-284 and B-295 to B-298.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-367**. B-355 to B-362 are taken by work that is not merged here yet. B-334 to B-346, B-348 and B-349 are taken, some of them by work that is not merged yet. B-327 to B-329 are left out, because work that is not merged yet may use them. B-293, B-294 and B-300 to B-303 are left out, because work that is not merged yet may use them. B-287 is taken by work that is not merged yet, and so are B-245, B-255, B-232, B-234, B-235, B-283, B-284 and B-295 to B-298.
   B-181, B-215 and B-222 to B-224 are taken by work that is not merged yet. B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -335,7 +335,10 @@ can think and react in real time, and can take the controls at any moment. What 
   be bought. A program that is too large does not load. Every new game starts with a slow one, with one short program (Chris, 2026-12-29)
 - [ ] **B-040** **Combat programs to load:** the AI or the player writes them in Lua, shut in a room of their own. In r4 they decide, such as attack, run, jam
   missiles or dock, and make slow moves (B-347). Full steering and guns come later (Chris, 2026-12-29). The draft design for B-040 to B-043, B-145 and B-150: [2026-12-29-ship-computer-and-sensors.md](2026-12-29-ship-computer-and-sensors.md)
-- [ ] **B-355** **Bug:** `test-mac.sh` starts all tests at once, and with 30 of them many fail from the load. One at a time should be the default. r4 is a proposal: [issue 349](https://github.com/mrchriswanderson/pioneer/issues/349)
+- [ ] **B-364** An order for the AI copilot to leave the dock and stop at the exit point outside. r4 is a proposal: [issue 359](https://github.com/mrchriswanderson/pioneer/issues/359)
+- [ ] **B-365** **Bug:** the altitude that the AI sees beside a station is the distance from its middle. r4 is a proposal: [issue 361](https://github.com/mrchriswanderson/pioneer/issues/361)
+- [ ] **B-366** **Bug:** a message of the player can reach the AI twice after a long wait. Seen once. r4 is a proposal: [issue 362](https://github.com/mrchriswanderson/pioneer/issues/362)
+- [ ] **B-363** **Bug:** `test-mac.sh` starts all tests at once, and with 30 of them many fail from the load. One at a time should be the default. r4 is a proposal: [issue 349](https://github.com/mrchriswanderson/pioneer/issues/349)
 - [ ] **B-354** **Bug:** the autopilot can't get a ship out of the structure of a station that turns. It grinds along the walls until the ship comes free by chance. r4 is a proposal: [issue 345](https://github.com/mrchriswanderson/pioneer/issues/345)
 - [ ] **B-347** **Slow moves by program:** push, turn, hold still and fly to points X, Y, Z, so that the AI can write a quick program that gets a stuck ship out of a station (Chris, 2026-12-31) ([issue 327](https://github.com/mrchriswanderson/pioneer/issues/327)).
   The same moves as the AI copilot gets in r3.2, not a second version. The details are a proposal: [design](2026-12-29-ship-computer-and-sensors.md) sec. 5.10
@@ -912,7 +915,8 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 
 | When | What |
 | --- | --- |
-| 2026-12-31 | New: B-355, the test script that starts all tests at once, proposed for r4. |
+| 2026-12-31 | New: B-364 to B-366, from the flight report of an AI copilot, proposed for r4. |
+| 2026-12-31 | New: B-363, the test script that starts all tests at once, proposed for r4. |
 | 2026-12-31 | New: B-354, the autopilot in the structure of a turning station, proposed for r4. |
 | 2026-12-31 | New: B-353, the wall of a station that turns, for r3.2. |
 | 2026-12-31 | New: B-346, slow moves for the AI copilot, for r3.2 (Chris). |

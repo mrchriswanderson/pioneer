@@ -215,7 +215,7 @@ function build(): McpServer {
     description: "Slow moves without the autopilot, near a station or low above the ground: to get a stuck ship free, to fly out of a station, or to go to a place there. " +
       "'look' (no permission needed): the ship's size and position, the free metres from its hull in six directions and what comes then, what it touches, the exit of the station, and 'way_out', points around the walls to it. " +
       "'push' moves the ship some metres along its own axes, without turning. 'go' flies to points one after the other, measured as in 'look', and keeps the attitude. The answer's 'straight_way_free_m' is only the straight line to the exit. With way 'exit' in place of points it finds the way out of the station and flies it. " +
-      "'turn' turns by some degrees, or with way 'exit' the nose to the exit. 'still' stops the ship and holds it there. " +
+      "'turn' turns by some degrees, or with way 'exit' the nose to the exit. 'still' stops the ship, from up to 1000 m/s, and holds it there. The other moves need less than 50 m/s against the station, so brake with 'still' first. Not from a dock: there only pioneer_fly can leave. " +
       "Everything is measured against the station, also when it turns. A move ends by itself, and 2 m before something in the way; a touch stops it too. It returns at once: use pioneer_wait for the end.",
     inputSchema: z.strictObject({
       action: z.enum(["look", "push", "go", "turn", "still"]),

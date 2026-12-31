@@ -37,7 +37,7 @@ On 2026-12-31 a ship stuck to the inside of an orbital station. The autopilot pu
 - **Speed:** 0.1 to 20 m/s, 5 if the order names none. The limit is in C++ (`SlowMove::MAX_SPEED`).
 - **Each move ends by itself:** `going`, then `done` or `stopped` with the reason. An order that cannot be done is refused, and nothing changes.
 - **Measured from the station.** Points are in metres from its middle, along its own axes. In a station that turns, points and ship turn with it. At a station on the ground the same. Elsewhere low above the ground there are no points, only `push`, `turn` and `still`.
-- **Refused:** far from any station or ground, at more than 50 m/s against it (100 for `still`), with an empty tank, and where the thrusters are too weak to stay.
+- **Refused:** far from any station or ground, at more than 50 m/s against it (1000 for `still`), in a dock, with an empty tank, and where the thrusters are too weak to stay.
 
 ## 3. How
 
