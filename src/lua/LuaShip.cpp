@@ -1185,6 +1185,28 @@ static int l_ship_get_turn_time(lua_State *l)
 	return 1;
 }
 
+/* Method: GetMotion
+ *
+ * FORK: cs74 -- CustomCodeDoc/change-sets/cs74-flight-recorder.md
+ * Returns how the ship turns and how its engines push now, all along its own axes: x to the right, y up, z to the back
+ *
+ * Returns:
+ *
+ *   turning - vector, radians per second around each axis
+ *   turnThrusters - vector, how hard the thrusters turn the ship, from -1 to 1
+ *   push - vector, the acceleration by the engines in m/s/s, without gravity
+ *
+ */
+static int l_ship_get_motion(lua_State *l)
+{
+	Ship *s = LuaObject<Ship>::CheckFromLua(1);
+	const Propulsion *prop = s->GetComponent<Propulsion>();
+	LuaPush<vector3d>(l, s->GetAngVelocity() * s->GetOrient());
+	LuaPush<vector3d>(l, prop->GetAngThrusterState());
+	LuaPush<vector3d>(l, prop->GetActualLinThrust() / s->GetMass());
+	return 3;
+}
+
 /* Method: GetOrbit
  *
  * Returns current orbital parameters in a table
@@ -1598,6 +1620,7 @@ void LuaObject<Ship>::RegisterClass()
 		{ "GetThrusterState", l_ship_get_thruster_state },
 		{ "GetThrusterAcceleration", l_ship_get_thruster_acceleration },
 		{ "GetTurnTime", l_ship_get_turn_time }, // FORK: cs16
+		{ "GetMotion", l_ship_get_motion }, // FORK: cs74
 		{ "SetShieldsPercent", l_ship_set_shields_percent }, // FORK: cs22
 		{ "GetOrbit", l_ship_get_orbit },
 

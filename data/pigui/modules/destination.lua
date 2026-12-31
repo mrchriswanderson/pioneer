@@ -38,26 +38,84 @@ end
 function Destination.targetColor(target)
 	local body, who = Destination.flight()
 	if body == target and who then return who.color end
-	return (ai_target == target and TimeInfo.who.ai or TimeInfo.who.player).color
+	return Destination.chosenBy(target).color
+end
+
+-- FORK: cs72 -- CustomCodeDoc/change-sets/cs72-clear-target.md
+-- The entry of TimeInfo.who that chose this navigation target
+function Destination.chosenBy(target) return ai_target == target and TimeInfo.who.ai or TimeInfo.who.player end
+
+-- No color is clear on black space and on a bright planet, so icons and names of a target get a black edge.
+-- Both take the same arguments as those of ui
+local edge = { Vector2(-1, -1), Vector2(1, -1), Vector2(-1, 1), Vector2(1, 1) }
+function Destination.addIcon(pos, icon, color, ...)
+	for _, shift in ipairs(edge) do ui.addIcon(pos + shift, icon, colors.black, ...) end
+	return ui.addIcon(pos, icon, color, ...)
+end
+function Destination.addStyledText(pos, horizontal, vertical, text, color, ...)
+	for _, shift in ipairs(edge) do ui.addStyledText(pos + shift, horizontal, vertical, text, colors.black, ...) end
+	return ui.addStyledText(pos, horizontal, vertical, text, color, ...)
+end
+
+-- The icons of the flight screen: the navigation target and the destination get 'target_color', and come last, so that
+-- they are drawn above the others
+function Destination.markGroups(groups)
+	local to, who = Destination.flight()
+	local others, targets = {}, {}
+	for _, group in ipairs(groups) do
+		local flies_there = false
+		for _, body in ipairs(to and group.bodies or {}) do flies_there = flies_there or body == to end
+		if flies_there then
+			group.mainBody, group.target_color = to, who.color -- its name, when several share the icon
+		elseif group.hasNavTarget then
+			group.target_color = Destination.targetColor(group.mainBody)
+		end
+		table.insert(group.target_color and targets or others, group)
+	end
+	for _, group in ipairs(targets) do table.insert(others, group) end
+	return others
+end
+
+-- The color of a line of target-log.lua in the comms log, or nil for any other line
+function Destination.logColor(item)
+	if item.sender and item.sender ~= '' then return end
+	for _, who in ipairs({ TimeInfo.who.ai, TimeInfo.who.autopilot }) do
+		local rest = item.text:sub(1, #who.name) == who.name and item.text:sub(#who.name + 1) or ''
+		if rest:find('^ targets ') or rest:find('^ has targeted ') then return who.color end
+	end
 end
 
 function Destination.distance(body)
 	return ui.Format.Distance(math.max(Game.player:GetAltitudeRelTo(body), 0))
 end
 
+-- FORK: cs63 -- CustomCodeDoc/change-sets/cs63-closing-speed.md
+-- How fast the distance to a body shrinks, in m/s, seen from the body. Below zero when it grows
+function Destination.closingSpeed(body)
+	local player = Game.player
+	return -player:GetPositionRelTo(body):normalized():dot(player:GetVelocityRelTo(body))
+end
+
+-- The distance, and in flight how fast it shrinks: "410 m, 2 m/s". A word says when it grows
+local function distanceAndSpeed(body)
+	local text = Destination.distance(body)
+	if Game.player.flightState ~= 'FLYING' then return text end
+	local closing = Destination.closingSpeed(body)
+	return string.format('%s, %s%s', text, closing <= -1 and 'moving away at ' or '', ui.Format.Speed(math.abs(closing)))
+end
+
 -- What stands at a body: one line, its color. Nil when the ship does not go there and it is no target
 function Destination.describe(body)
 	local to, who = Destination.flight()
-	if body == to then return string.format('%s to %s, %s', who.name, body.label, Destination.distance(body)), who.color end
+	if body == to then return string.format('%s to %s, %s', who.name, body.label, distanceAndSpeed(body)), who.color end
 	if body ~= Game.player:GetNavTarget() then return end
 	local whose = ai_target == body and "AI copilot's target" or 'Your target'
-	return string.format('%s: %s, %s', whose, body.label, Destination.distance(body)), Destination.targetColor(body)
+	return string.format('%s: %s, %s', whose, body.label, distanceAndSpeed(body)), Destination.targetColor(body)
 end
 
 local function drawText(pos, text, color)
 	local font = ui.fonts.pionillium.medium
-	ui.addStyledText(pos + Vector2(1, 1), ui.anchor.center, ui.anchor.top, text, colors.black, font)
-	ui.addStyledText(pos, ui.anchor.center, ui.anchor.top, text, color, font)
+	Destination.addStyledText(pos, ui.anchor.center, ui.anchor.top, text, color, font) -- FORK: cs72
 end
 Destination.drawText = drawText
 

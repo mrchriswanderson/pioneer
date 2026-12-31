@@ -20,6 +20,21 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-30 -- A flight recorder for the AI copilot
+
+**Work item:** B-329, [issue 289](https://github.com/mrchriswanderson/pioneer/issues/289)
+**Status:** `LIVE-VERIFIED` in hidden games, for r3.2
+
+- [cs74](change-sets/cs74-flight-recorder.md): the AI can ask at any time how the ship turns, where the nose points and what the engines do, and look back up to 60 seconds. Three warnings wake a waiting AI.
+- The radar list gives places and speeds as x, y, z too.
+
+## 2026-12-30 -- From the system overview to the system map
+
+**Work item:** B-285, [issue 220](https://github.com/mrchriswanderson/pioneer/issues/220)
+**Status:** `LIVE-VERIFIED` in hidden games, for r3.2
+
+- [cs62](change-sets/cs62-show-in-system-map.md): the right-click menu of the system overview has "Show in System Map". It opens that map with the body selected, in the middle, and near enough to see it.
+
 ## 2026-12-30 -- The autopilot no longer crashes into a moon
 
 **Work item:** B-232
@@ -158,7 +173,7 @@ metadata:
 ## 2026-12-30 -- Saved games with a beam in them open again
 
 **Work item:** B-262, [issue 181](https://github.com/mrchriswanderson/pioneer/issues/181)
-**Status:** `AWAITING REVIEW`, for r3.2
+**Status:** `LIVE-VERIFIED` in hidden games, for r3.2
 
 - [cs58](change-sets/cs58-beam-saves.md): a game that is saved while a beam laser fires can be opened again, also one saved by an older release. A new test, `beam-saves`.
 
@@ -192,7 +207,7 @@ metadata:
 ## 2026-12-30 -- The info panel of the system map survives an empty cloud
 
 **Work item:** B-243
-**Status:** `AWAITING REVIEW`, for r3.2, seen to work in hidden games
+**Status:** `LIVE-VERIFIED` in hidden games, for r3.2
 
 - [cs54](change-sets/cs54-gone-cloud.md): a hyperspace cloud does not stay selected on the system map when its ship has come out or the cloud is gone. Before, the info panel went blank until the game was started again. An open menu of a ship or cloud that is gone closes.
 

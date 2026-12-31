@@ -61,13 +61,14 @@ local function displayDirectionalMarkers()
 end
 
 -- show the larger indicator "in-space" around something and maybe the small indicator inside the reticule circle
-local function displayIndicator(onscreen, position, direction, icon, color, showIndicator, tooltip)
+local function displayIndicator(onscreen, position, direction, icon, color, showIndicator, tooltip, addIcon)
+	addIcon = addIcon or ui.addIcon -- FORK: cs72
 	local size = Vector2(32, 32) -- size of full icon
 	local indicatorSize = Vector2(16, 16) -- size of small indicator inside the reticule circle
 	local dir = Vector2(direction.x, direction.y) * reticuleCircleRadius * 0.90
 	local indicator = center + dir
 	if onscreen then
-		ui.addIcon(position, icon, color, size, ui.anchor.center, ui.anchor.center)
+		addIcon(position, icon, color, size, ui.anchor.center, ui.anchor.center)
 		if tooltip then
 			local mouse_position = ui.getMousePos()
 			if (mouse_position - position):length() < indicatorSize:length() then -- not size on purpose, most icons are much smaller
@@ -77,7 +78,7 @@ local function displayIndicator(onscreen, position, direction, icon, color, show
 	end
 	-- only show small indicator if the large icon is outside the reticule radius
 	if showIndicator and (center - position):length() > reticuleCircleRadius * 1.2 then
-		ui.addIcon(indicator, icon, color, indicatorSize, ui.anchor.center, ui.anchor.center)
+		addIcon(indicator, icon, color, indicatorSize, ui.anchor.center, ui.anchor.center)
 	end
 end
 
@@ -179,7 +180,7 @@ local function displayNavTargetIndicator(navTarget)
 
 
 	local targetIcon = isTargetObscured(navTarget) and icons.square_dashed or icons.square
-	displayIndicator(onscreen, position, direction, targetIcon, Destination.targetColor(navTarget), true) -- FORK: cs57
+	displayIndicator(onscreen, position, direction, targetIcon, Destination.targetColor(navTarget), true, nil, Destination.addIcon) -- FORK: cs57, cs72
 
 	local navVelocity = -navTarget:GetVelocityRelTo(player)
 	if navVelocity:length() > 1 then
@@ -259,7 +260,7 @@ gameView.registerModule("indicators", {
 		local destination, who = Destination.flight()
 		if destination and destination ~= navTarget then
 			local onscreen, position, direction = Engine.GetTargetIndicatorScreenPosition(destination)
-			displayIndicator(onscreen, position, direction, isTargetObscured(destination) and icons.square_dashed or icons.square, who.color, true)
+			displayIndicator(onscreen, position, direction, isTargetObscured(destination) and icons.square_dashed or icons.square, who.color, true, nil, Destination.addIcon)
 		end
 		if combatTarget then
 			displayCombatTargetIndicator(combatTarget)
