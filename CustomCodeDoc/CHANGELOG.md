@@ -30,6 +30,23 @@ metadata:
 - A ship that turns along with a station is no longer kicked by its walls (B-353, [issue 342](https://github.com/mrchriswanderson/pioneer/issues/342)). The original has the same fault.
 - A new page of the captain's handbook: [getting a stuck ship free](../business-brain/work/getting-unstuck.md).
 
+## 2026-12-31 -- Three check boxes for what the AI may do with the game (documents only)
+
+**Work item:** B-289, [issue 240](https://github.com/mrchriswanderson/pioneer/issues/240), and B-252, [issue 171](https://github.com/mrchriswanderson/pioneer/issues/171)
+**Status:** `COMMITTED`, documents only. Nothing is built
+
+- [2026-12-30-first-officer-in-the-world.md](2026-12-30-first-officer-in-the-world.md) sec. 2: pausing gets a check box of its own (Chris), beside saving and loading. "Ask first" stays only for loading (Proposed).
+- Chris: a third box for sleep, all in a section "AI Copilot control". They come in r4, pausing starts on, the other two off, and a box that is off really blocks. Sec. 2.4 lists the ways around it in today's code.
+- [2026-12-30-game-rules.md](2026-12-30-game-rules.md): the same three boxes on the rules page.
+
+## 2026-12-31 -- A bill for hitting a station, and stations that take damage (documents only)
+
+**Work item:** B-351, [issue 335](https://github.com/mrchriswanderson/pioneer/issues/335), and B-352, [issue 336](https://github.com/mrchriswanderson/pioneer/issues/336)
+**Status:** `COMMITTED`, backlog entries. Nothing is built
+
+- The bill comes in r7 (Chris). Its details are a proposal.
+- Real damage to stations is planned for r9 (Chris). The kinds of damage are open.
+
 ## 2026-12-31 -- A proximity sensor for r4 (documents only)
 
 **Work item:** B-350, [issue 331](https://github.com/mrchriswanderson/pioneer/issues/331)

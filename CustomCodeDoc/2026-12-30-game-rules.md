@@ -19,7 +19,7 @@ metadata:
 | Question | Answer (Proposed) |
 | --- | --- |
 | **Where is it?** | A new tab "Rules" in the New Game window, beside Summary, crew, ship, location and flight log |
-| **What is on it?** | Three lines with three choices each (sec. 2) |
+| **What is on it?** | Two lines with three choices each, and three check boxes for the AI (sec. 2) |
 | **Where is it kept?** | The first two in the saved game. The one about the AI on this computer (sec. 3) |
 | **Can I change it later?** | Yes, at any time, in Options. The AI cannot (sec. 4) |
 | **What does an old saved game get?** | Everything off, and one message that says where to switch it on (sec. 5) |
@@ -53,8 +53,10 @@ Read in the code at `5ac92c9a0`. **Nothing was run in the game.**
  Parts that fail     ( ) Off   (o) Hits and crashes   ( ) Everything
    A hit or a crash can break an engine or the recycler.
 
- AI and the game     (o) Off   ( ) Ask first   ( ) On, for testing
-   Your AI cannot save, load or quit. For all games on this computer.
+ AI Copilot control  [ ] The AI may save and load
+                     [x] The AI may pause the game
+                     [ ] The AI may go to sleep by itself
+   For all games on this computer.
 
  You can change all of this later: Options, Game options.
 ```
@@ -65,7 +67,7 @@ Read in the code at `5ac92c9a0`. **Nothing was run in the game.**
 | --- | --- | --- | --- |
 | **Life support** ([design](2026-12-30-life-support.md)) | Off, Simple, Full | **Full (Chris)** | r5, B-303 |
 | **Parts that fail** ([design](2026-12-30-damage-and-towing.md) sec. 8) | Off, Hits and crashes, Everything | **Hits and crashes (Chris)** | r7, B-290 |
-| **AI and the game** ([design](2026-12-30-first-officer-in-the-world.md) sec. 2) | Off, Ask first, On for testing | Off. **Still an open question to Chris** | B-289, no release yet |
+| **AI Copilot control** ([design](2026-12-30-first-officer-in-the-world.md) sec. 2) | Three check boxes (Chris): "The AI may save and load", "The AI may pause the game", and "The AI may go to sleep by itself" | Pause: on. Save and load, and sleep: off. **All decided (Chris)** | B-289, r4 (Chris). Until this page comes, the boxes are only in Options |
 
 - **A line appears only when its feature is in the game.** In r5 the page may have one or two lines. That is fine.
 - **Life support and failing parts meet at the recycler.** One rule each, so that nobody has to guess: **"Parts that fail" decides whether anything breaks,** and from what. "Full" life support adds the recycler and leaks to the things that can break. With failing parts off, the recycler never breaks, also in Full.
@@ -76,7 +78,7 @@ Read in the code at `5ac92c9a0`. **Nothing was run in the game.**
 | Rule | Kept in | Why |
 | --- | --- | --- |
 | **Life support, parts that fail** | The saved game | Two games can have different rules |
-| **AI and the game** | `config.ini`, on this computer, as B-289 already proposes | It is about your computer and your saves, not about the world. **If it were in the saved game, a save from somebody else could switch it on** |
+| **AI Copilot control** | `config.ini`, on this computer, as B-289 already proposes | It is about your computer and your saves, not about the world. **If it were in the saved game, a save from somebody else could switch it on** |
 
 **In the code:** one small module of ours, for example `data/modules/GameRules/`, with `GameRules.get('life_support')`. Every script asks it, and nobody keeps a copy. It also tells scripts when a rule changes.
 
@@ -105,7 +107,7 @@ Read in the code at `5ac92c9a0`. **Nothing was run in the game.**
 | Step | What | Release (Proposed) | Size |
 | --- | --- | --- | --- |
 | **1** | The module, the tab with life support, the line in Options, the message for old games | r5, together with B-303 step 1 | Small, scripts only (not tried) |
-| **2** | The line for the AI | With B-289. If that comes first, it brings the page | Small |
+| **2** | The line for the AI. The boxes are in Options since r4 (B-289) | r5, with step 1 | Small |
 | **3** | The line for failing parts | r7, with B-290 | Small |
 
 **Step 1 is done when,** in hidden games: a new game keeps its choice after saving and loading, two games keep different choices, a change in Options works at once, a game saved in r3.1 loads with life support off and shows the message once, and a broken save can still be repaired in the window.
@@ -124,5 +126,7 @@ Read in the code at `5ac92c9a0`. **Nothing was run in the game.**
 
 | When | What |
 | --- | --- |
+| 2026-12-31 | The three boxes for the AI come in r4, in Options under "AI Copilot control", and pausing starts on (Chris). This page shows them from r5 (Proposed). |
+| 2026-12-31 | The line for the AI becomes two check boxes, one of them for pausing (Chris). |
 | 2026-12-30 | Chris: failing parts start with *Hits and crashes*. The release and old saved games are marked as working assumptions. |
 | 2026-12-30 | First version, after Chris's answer about life support. |

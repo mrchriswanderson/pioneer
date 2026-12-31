@@ -60,7 +60,7 @@ On 2026-12-31 a ship stuck to the inside of an orbital station. The autopilot pu
 
 Two smaller changes for slow moves only: a ship that pushes itself away at less than 0.3 m/s is no longer set to 0 at each touch, or it sticks to the wall for good. And the thrusters work at once after a launch (`AITimeStep` in `src/Ship-AI.cpp`), or the ship sinks into the pad.
 
-**The autopilot still does not know how to get out of a structure that turns.** The AI copilot gets a warning when it orders a flight with a ship that is caught. A correction is a work item of its own.
+**The autopilot still does not know how to get out of a structure that turns.** The AI copilot gets a warning when it orders a flight with a ship that is caught. A correction is a work item of its own: B-354, [issue 345](https://github.com/mrchriswanderson/pioneer/issues/345).
 
 ## 5. Limits
 

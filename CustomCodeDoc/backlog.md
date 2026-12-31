@@ -37,7 +37,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-351**. B-334 to B-346, B-348 and B-349 are taken, some of them by work that is not merged yet. B-327 to B-329 are left out, because work that is not merged yet may use them. B-293, B-294 and B-300 to B-303 are left out, because work that is not merged yet may use them. B-287 is taken by work that is not merged yet, and so are B-245, B-255, B-232, B-234, B-235, B-283, B-284 and B-295 to B-298.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-355**. B-334 to B-346, B-348 and B-349 are taken, some of them by work that is not merged yet. B-327 to B-329 are left out, because work that is not merged yet may use them. B-293, B-294 and B-300 to B-303 are left out, because work that is not merged yet may use them. B-287 is taken by work that is not merged yet, and so are B-245, B-255, B-232, B-234, B-235, B-283, B-284 and B-295 to B-298.
   B-181, B-215 and B-222 to B-224 are taken by work that is not merged yet. B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -327,10 +327,15 @@ can think and react in real time, and can take the controls at any moment. What 
 - [ ] **B-274** **Bug:** Saturn's moon Rhea is about 100 times too light. Correct our one number (Chris, 2026-12-30: r4): [issue 200](https://github.com/mrchriswanderson/pioneer/issues/200)
 - [ ] **B-304** **Abandon ship by choice:** the escape pod is always an option (Chris, 2026-12-30). (Proposed) A button with a clear question first; the ship and the cargo stay behind; the AI may only suggest it. r4 is a proposal: [issue 254](https://github.com/mrchriswanderson/pioneer/issues/254),
   and the [design](2026-12-30-damage-and-towing.md) sec. 7.2
+- [ ] **B-289** **The AI is a real first officer in a real world** (Chris, 2026-12-30: "for real and that they are inside a real world"). It knows, does and says only what somebody on board could. **Decided (Chris, 2026-12-31), for r4:** three check boxes in a section "AI Copilot control" of the settings,
+  "The AI may save and load", "The AI may pause the game" and "The AI may go to sleep by itself". Pausing starts on, the other two off. A box that is off really blocks the command. Later pausing is only for tests, with no release yet. The button Sleep always works (Chris). (Proposed) Loading asks each time,
+  and the texts for the AI change in r4 too: [issue 240](https://github.com/mrchriswanderson/pioneer/issues/240), [draft](2026-12-30-first-officer-in-the-world.md)
+- [ ] **B-252** **The AI can save the game without pausing it** ([issue 171](https://github.com/mrchriswanderson/pioneer/issues/171); missed by the AI copilot in a flight, 2026-12-30). For r4, with the box "The AI may save and load" of B-289
 - [ ] **B-043** **A computer in the ship**, with a CPU, a memory and ports. How fast the ship reacts depends on a chain: sensor, port, CPU, port. Better parts can
   be bought. A program that is too large does not load. Every new game starts with a slow one, with one short program (Chris, 2026-12-29)
 - [ ] **B-040** **Combat programs to load:** the AI or the player writes them in Lua, shut in a room of their own. In r4 they decide, such as attack, run, jam
   missiles or dock, and make slow moves (B-347). Full steering and guns come later (Chris, 2026-12-29). The draft design for B-040 to B-043, B-145 and B-150: [2026-12-29-ship-computer-and-sensors.md](2026-12-29-ship-computer-and-sensors.md)
+- [ ] **B-354** **Bug:** the autopilot can't get a ship out of the structure of a station that turns. It grinds along the walls until the ship comes free by chance. r4 is a proposal: [issue 345](https://github.com/mrchriswanderson/pioneer/issues/345)
 - [ ] **B-347** **Slow moves by program:** push, turn, hold still and fly to points X, Y, Z, so that the AI can write a quick program that gets a stuck ship out of a station (Chris, 2026-12-31) ([issue 327](https://github.com/mrchriswanderson/pioneer/issues/327)).
   The same moves as the AI copilot gets in r3.2, not a second version. The details are a proposal: [design](2026-12-29-ship-computer-and-sensors.md) sec. 5.10
 - [ ] **B-350** **A proximity sensor:** how far the hull is from a wall, for the player, the AI and programs (Chris, 2026-12-31: "knows when near or hitting something") ([issue 331](https://github.com/mrchriswanderson/pioneer/issues/331)).
@@ -616,7 +621,8 @@ Chris chose r7 for now for all of it. Today no faction knows a friend or an enem
 
 - [ ] **B-195** **Relations between factions:** allies, rivals and enemies, for the powers near Sol first
 - [ ] **B-196** **Tension that you can see:** patrols, smugglers (with B-102), blocked trade, and jobs from both sides
-- [ ] **B-197** **Wars at the borders:** star systems change hands, stations get damaged, and what the player does can tip it. Scripts can play a war up to "occupied", and a border that moves needs a change in C++ (sec. 9 there)
+- [ ] **B-197** **Wars at the borders:** star systems change hands, stations get damaged, and what the player does can tip it. Scripts can play a war up to "occupied", and a border that moves needs a change in C++ (sec. 9 there).
+  A station is "damaged" here only as a state that a script keeps. Real damage from hits and shots waits for B-352 in r9
 - [ ] **B-198** **Peace pays too:** talks, relief and trade can end a war, so the game is not only about fighting
 - [ ] **B-199** **Every NPC belongs somewhere:** a faction, a home and later a species, and remembers friends and enemies. It joins the captains (B-143) and the living map (B-192)
 - [ ] **B-200** **Ships know the borders:** traders avoid enemy space, and the police check strangers
@@ -629,6 +635,9 @@ Chris chose r7 for now for all of it. Today no faction knows a friend or an enem
   - Other ships lose engines too, as a second step after the player's ship (Chris)
 - [ ] **B-291** **A tow when the ship cannot move** (Chris, 2026-12-30: "call a tow truck of some sort [...] That would be a cool part of the game"). **Decided (Chris):** r7, first a tow to a station through the distress call (B-160), then the player as the
   tow truck, then an emergency club with a monthly fee (with B-122). (Proposed) What to do when nobody hears the call: [draft](2026-12-30-damage-and-towing.md) sec. 7, [issue 245](https://github.com/mrchriswanderson/pioneer/issues/245)
+
+- [ ] **B-351** **A bill for hitting a station** (Chris, 2026-12-31: "Put the bill into the backlog for r7"). Today only the ship takes damage, and nobody asks for money. (Proposed) The price follows how hard the hit was, and is paid at the next landing there.
+  The station also trusts you less for a while. No charge when our autopilot is at fault: [issue 335](https://github.com/mrchriswanderson/pioneer/issues/335)
 
 **Ships for each species, in r7** (Chris, 2026-12-29). Design: [draft](2026-12-29-species-ships.md).
 
@@ -662,6 +671,9 @@ Chris chose r7 for now for all of it. Today no faction knows a friend or an enem
 - [ ] **B-050** A shared market, messages and rankings between separate games (Claude)
 - [ ] **B-047** **Different models as captains**, with their results recorded: missions, money, fights (Chris)
 - [ ] **B-048** **AI against AI**, with rankings (Chris)
+
+- [ ] **B-352** **Stations take real damage,** cannot be used for a while, or can even be destroyed (Chris, 2026-12-31: "maybe even ability to destroy a station, or make it unusable for a period of time"). **Open: Chris wants to talk about the kinds of damage first.**
+  Today a station has no hull value. Options for the talk: what can damage it, one number or part by part, how long it is out of use, and if it can be destroyed for good. Wars at the borders (B-197) and the bill (B-351) come before it: [issue 336](https://github.com/mrchriswanderson/pioneer/issues/336)
 
 ### 4.8 Release r10: multiplayer
 
@@ -776,9 +788,6 @@ above: what you build could count for its track (B-140). A station of your own (
 - [ ] **B-333** **Split `AIBridge.lua`** (found while r3.2 was put together, 2026-12-30). Lua allows 200 local names at the top of a file, and this one has 197 to 199. With more it does not load, and the AI copilot does not work. (Proposed) The first change of r4, after r3.2 is published, with a warning from 180 names in `verify-fork.sh`: [issue 299](https://github.com/mrchriswanderson/pioneer/issues/299)
 - [ ] **B-330** **A unique ID for every object** (Chris, 2026-12-30), stored in the saved game. `UNKNOWN` for what we do not know, with a UUID behind the scenes. Missiles too, because one that misses can drift on (Chris). For r4, with the database: [issue 293](https://github.com/mrchriswanderson/pioneer/issues/293), [draft](2026-12-30-ids-for-everything.md)
 - [ ] **B-331** **Programs outside the game read the ship's data** (Chris, 2026-12-30), such as gauges on a second screen. (Proposed) Only reading, off at the start, r5: [issue 292](https://github.com/mrchriswanderson/pioneer/issues/292), [draft](2026-12-30-outside-programs.md)
-- [ ] **B-289** **The AI is a real first officer in a real world** (Chris, 2026-12-30: "for real and that they are inside a real world"). It knows, does and says only what somebody on board could. Saving, loading, pausing, a new game and quitting go behind a setting: Off (Proposed as the start), Ask first,
-  On for testing. Going to rest stays. Many texts for the AI change. Release open: [issue 240](https://github.com/mrchriswanderson/pioneer/issues/240), [draft](2026-12-30-first-officer-in-the-world.md)
-- [ ] **B-252** **The AI can save the game without pausing it** ([issue 171](https://github.com/mrchriswanderson/pioneer/issues/171); missed by the AI copilot in a flight, 2026-12-30). (Proposed) A part of B-289
 - [ ] **B-253** **The AI can order the ship to stop and stay in one place** ([issue 172](https://github.com/mrchriswanderson/pioneer/issues/172); missed by the AI copilot in a flight, 2026-12-30)
 - [ ] **B-219** **Collector drones** (Chris: "we could have drones that can collect, but what size would a drone need to be to collect a ton of rocks?"). (Proposed) For a rock of 1 t: a drone of about 0.5 t, 1.5 to 2 m long, with
   folding arms. A rock that leaves at 150 m/s costs it over 100 kg of fuel, so it waits for slow ones or starts at once. The drone takes cargo room. It builds on the drones of r4.1 (B-162) and on drones that you program (B-157)
@@ -901,8 +910,11 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 
 | When | What |
 | --- | --- |
+| 2026-12-31 | New: B-354, the autopilot in the structure of a turning station, proposed for r4. |
 | 2026-12-31 | New: B-353, the wall of a station that turns, for r3.2. |
 | 2026-12-31 | New: B-346, slow moves for the AI copilot, for r3.2 (Chris). |
+| 2026-12-31 | B-289: three check boxes for the AI, saving and loading, pausing, and sleep. They come in r4 with B-252, pausing starts on and the other two off (Chris). |
+| 2026-12-31 | New: B-351, a bill for hitting a station, for r7, and B-352, stations that take real damage, for r9 (Chris). The kinds of damage are open. |
 | 2026-12-31 | B-350: decided as a part to buy and install, in r4 (Chris). |
 | 2026-12-31 | New: B-350, a proximity sensor, for r4 (Chris asked for it; a part to buy is a proposal). B-347 gets flying to points. |
 | 2026-12-31 | New: B-347, slow moves by program, for r4 (Chris). |
