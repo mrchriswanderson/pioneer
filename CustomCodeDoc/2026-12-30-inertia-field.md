@@ -177,38 +177,38 @@ The same seconds, fully loaded, if the turning weight were 75%, 50%, 25%, 10% or
 ### 5.2 Compared with the time before r3
 
 Seconds for a half turn, fully loaded. `Before r3` was measured in the game ([cs16](change-sets/cs16-ship-turning.md) sec. 5), when a ship turned like a ball, equally fast each way. The other columns are calculated for the slower way.
-Three police ships were not measured then, and the `heterodon` is new.
+Three police ships were not measured then, and the `heterodon` is new. `Side nozzles in r4` is their size in the model, compared with today ([cs78](https://github.com/mrchriswanderson/pioneer/blob/cs/78-side-nozzles/CustomCodeDoc/change-sets/cs78-side-nozzles.md)). All columns from `50%` on have these nozzles too.
 
-| Ship | Before r3 | r3 today | r4 nozzles | 50% | 25% | 10% | 5% | 5% and couch |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `dsminer` | 12.7 | 51.7 | 30.0 | 21.2 | 15.0 | 9.8 | 8.0 | 6.7 |
-| `lodos` | 8.3 | 19.2 | 19.2 | 13.5 | 10.0 | 8.6 | 8.6 | 5.0 |
-| `vatakara` | 5.0 | 18.1 | 18.1 | 12.8 | 9.5 | 8.1 | 8.1 | 4.7 |
-| `bluenose` | 3.2 | 30.6 | 15.0 | 10.6 | 7.8 | 6.3 | 6.3 | 3.7 |
-| `venturestar` | 4.3 | 30.2 | 14.9 | 10.5 | 7.8 | 6.5 | 6.5 | 3.8 |
-| `malabar` | 4.0 | 14.7 | 14.7 | 10.5 | 8.4 | 8.1 | 8.1 | 4.7 |
-| `ac33` | 3.7 | 52.3 | 13.0 | 9.2 | 7.1 | 6.6 | 6.6 | 3.8 |
-| `storeria` | 4.8 | 12.1 | 12.1 | 9.0 | 7.9 | 7.9 | 7.9 | 4.5 |
-| `nerodia` | 5.9 | 9.9 | 9.9 | 7.7 | 7.3 | 7.3 | 7.3 | 4.2 |
-| `deneb` | 3.2 | 9.6 | 9.6 | 7.4 | 6.8 | 6.8 | 6.8 | 3.9 |
-| `natrix` | 4.6 | 8.6 | 8.6 | 6.8 | 6.5 | 6.5 | 6.5 | 3.7 |
-| `wave` | 2.8 | 8.3 | 8.3 | 6.6 | 5.8 | 5.8 | 5.8 | 3.1 |
-| `molamola` | 3.2 | 12.8 | 8.0 | 6.5 | 5.7 | 5.4 | 5.4 | 2.8 |
-| `lunarshuttle` | 2.2 | 7.8 | 7.8 | 6.4 | 5.7 | 5.7 | 5.7 | 3.0 |
-| `pumpkinseed_police` | -- | 12.7 | 7.1 | 6.0 | 5.5 | 5.5 | 5.5 | 2.8 |
-| `bowfin` | 1.4 | 10.9 | 7.0 | 6.0 | 5.6 | 5.6 | 5.6 | 2.9 |
-| `pumpkinseed` | 2.6 | 12.1 | 6.9 | 5.9 | 5.5 | 5.5 | 5.5 | 2.8 |
-| `heterodon` | -- | -- | 6.8 | 5.9 | 5.9 | 5.9 | 5.9 | 3.1 |
-| `skipjack` | 2.2 | 6.5 | 6.5 | 6.4 | 6.4 | 6.4 | 6.4 | 3.6 |
-| `sinonatrix` | 3.0 | 6.3 | 6.3 | 5.9 | 5.9 | 5.9 | 5.9 | 3.1 |
-| `molaramsayi` | 4.1 | 6.0 | 6.0 | 6.0 | 6.0 | 6.0 | 6.0 | 3.2 |
-| `coronatrix` | 1.9 | 5.9 | 5.9 | 5.8 | 5.8 | 5.8 | 5.8 | 3.0 |
-| `coronatrix_police` | -- | 5.9 | 5.9 | 5.8 | 5.8 | 5.8 | 5.8 | 3.0 |
-| `sinonatrix_police` | -- | 5.9 | 5.9 | 5.9 | 5.9 | 5.9 | 5.9 | 3.1 |
-| `kanara_civ` | 1.8 | 5.9 | 5.9 | 5.4 | 5.4 | 5.4 | 5.4 | 2.7 |
-| `kanara` | 1.8 | 5.8 | 5.8 | 5.4 | 5.4 | 5.4 | 5.4 | 2.7 |
-| `varada` | 2.1 | 5.4 | 5.4 | 5.4 | 5.4 | 5.4 | 5.4 | 2.8 |
-| `xylophis` | 1.7 | 5.4 | 5.4 | 5.4 | 5.4 | 5.4 | 5.4 | 2.7 |
+| Ship | Side nozzles in r4 | Before r3 | r3 today | r4 nozzles | 50% | 25% | 10% | 5% | 5% and couch |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `dsminer` | 205% | 12.7 | 51.7 | 30.0 | 21.2 | 15.0 | 9.8 | 8.0 | 6.7 |
+| `lodos` | 100% | 8.3 | 19.2 | 19.2 | 13.5 | 10.0 | 8.6 | 8.6 | 5.0 |
+| `vatakara` | 100% | 5.0 | 18.1 | 18.1 | 12.8 | 9.5 | 8.1 | 8.1 | 4.7 |
+| `bluenose` | 215% | 3.2 | 30.6 | 15.0 | 10.6 | 7.8 | 6.3 | 6.3 | 3.7 |
+| `venturestar` | 250% | 4.3 | 30.2 | 14.9 | 10.5 | 7.8 | 6.5 | 6.5 | 3.8 |
+| `malabar` | 100% | 4.0 | 14.7 | 14.7 | 10.5 | 8.4 | 8.1 | 8.1 | 4.7 |
+| `ac33` | 240% | 3.7 | 52.3 | 13.0 | 9.2 | 7.1 | 6.6 | 6.6 | 3.8 |
+| `storeria` | 100% | 4.8 | 12.1 | 12.1 | 9.0 | 7.9 | 7.9 | 7.9 | 4.5 |
+| `nerodia` | 100% | 5.9 | 9.9 | 9.9 | 7.7 | 7.3 | 7.3 | 7.3 | 4.2 |
+| `deneb` | 100% | 3.2 | 9.6 | 9.6 | 7.4 | 6.8 | 6.8 | 6.8 | 3.9 |
+| `natrix` | 100% | 4.6 | 8.6 | 8.6 | 6.8 | 6.5 | 6.5 | 6.5 | 3.7 |
+| `wave` | 100% | 2.8 | 8.3 | 8.3 | 6.6 | 5.8 | 5.8 | 5.8 | 3.1 |
+| `molamola` | 180% | 3.2 | 12.8 | 8.0 | 6.5 | 5.7 | 5.4 | 5.4 | 2.8 |
+| `lunarshuttle` | 100% | 2.2 | 7.8 | 7.8 | 6.4 | 5.7 | 5.7 | 5.7 | 3.0 |
+| `pumpkinseed_police` | 220% | -- | 12.7 | 7.1 | 6.0 | 5.5 | 5.5 | 5.5 | 2.8 |
+| `bowfin` | 205% | 1.4 | 10.9 | 7.0 | 6.0 | 5.6 | 5.6 | 5.6 | 2.9 |
+| `pumpkinseed` | 220% | 2.6 | 12.1 | 6.9 | 5.9 | 5.5 | 5.5 | 5.5 | 2.8 |
+| `heterodon` | 100% | -- | -- | 6.8 | 5.9 | 5.9 | 5.9 | 5.9 | 3.1 |
+| `skipjack` | 100% | 2.2 | 6.5 | 6.5 | 6.4 | 6.4 | 6.4 | 6.4 | 3.6 |
+| `sinonatrix` | 100% | 3.0 | 6.3 | 6.3 | 5.9 | 5.9 | 5.9 | 5.9 | 3.1 |
+| `molaramsayi` | 100% | 4.1 | 6.0 | 6.0 | 6.0 | 6.0 | 6.0 | 6.0 | 3.2 |
+| `coronatrix` | 100% | 1.9 | 5.9 | 5.9 | 5.8 | 5.8 | 5.8 | 5.8 | 3.0 |
+| `coronatrix_police` | 100% | -- | 5.9 | 5.9 | 5.8 | 5.8 | 5.8 | 5.8 | 3.0 |
+| `sinonatrix_police` | 100% | -- | 5.9 | 5.9 | 5.9 | 5.9 | 5.9 | 5.9 | 3.1 |
+| `kanara_civ` | 100% | 1.8 | 5.9 | 5.9 | 5.4 | 5.4 | 5.4 | 5.4 | 2.7 |
+| `kanara` | 100% | 1.8 | 5.8 | 5.8 | 5.4 | 5.4 | 5.4 | 5.4 | 2.7 |
+| `varada` | 100% | 2.1 | 5.4 | 5.4 | 5.4 | 5.4 | 5.4 | 5.4 | 2.8 |
+| `xylophis` | 100% | 1.7 | 5.4 | 5.4 | 5.4 | 5.4 | 5.4 | 5.4 | 2.7 |
 
 ### 5.3 The ships as they are today
 
