@@ -93,9 +93,11 @@ function Destination.logColor(item)
 	return who and who.color
 end
 
--- FORK: cs87 -- a line that says only what was targeted, also by the player. The AI copilot is not told of these, but of what the autopilot does
-function Destination.isTargetLine(item)
-	return pilotOf(item, target_lines) ~= nil or (item.sender or '') == '' and item.text:find('^You target ') ~= nil
+-- FORK: cs87 -- the AI copilot is told of the lines in the comms log, but not of these: what was targeted, also by the player,
+-- and that its own flight has arrived. It has both from its status
+function Destination.knownToAI(item)
+	if pilotOf(item, target_lines) then return true end
+	return (item.sender or '') == '' and (item.text:find('^You target ') or item.text:find('^' .. TimeInfo.who.ai.name .. ' has reached ')) ~= nil
 end
 
 function Destination.distance(body)
