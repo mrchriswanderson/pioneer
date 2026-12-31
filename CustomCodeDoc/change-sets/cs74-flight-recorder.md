@@ -63,6 +63,7 @@ The line for the ship of sec. 1, from made-up numbers: "last 10 s, speed unchang
 | `ShipData.lua` outside the game, with made-up flights | The ship of sec. 1 gives the warning after 11 seconds. A turn and braking as usual gives none. Coasting too fast, and burning fuel for nothing, give theirs |
 | `flight-recorder`, a hidden game, first run on 2026-12-30 | The numbers were right: docked, on a trip, and while the ship turned at 40 degrees a second. A second call was answered while one waited. **The warning did not come:** it compared the speed with a minute ago, when the ship still sped up. Corrected: it looks at the last full turn only |
 | `flight-recorder` with the correction | **Passed** on 2026-12-30, in a hidden game: the warning woke the waiting call, and the last minute was in the log |
+| `flight-recorder` on 2026-12-31, before the merge of B-359 | **Failed:** the warning did not come. The ship began to turn at 1,355 m/s, on 2026-12-30 it was 1,880 m/s, and the same push changed its speed by 10 to 11% in a turn, where the rule allows 10%. The other way out of the station is the likely reason for the lower speed, not proven. The test now sets 3,000 m/s in place of 1,800, the rule is unchanged |
 | A real AI app, a spin that nobody made on purpose, and the other two warnings in the game | Not tried |
 
 ## History

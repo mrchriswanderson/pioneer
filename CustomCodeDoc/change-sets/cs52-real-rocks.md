@@ -156,6 +156,7 @@ Near the ground of Amalthea, 2026-12-31, the test `mining-height`:
 | 3 hidden runs with that, 24 flights | Never below 100 m, hull 100%. The first 2 passed. In the third only 4 of 8 rocks were reached: 3 had come lower than 120 m (83, 92 and 119 m) and were rightly given up, at 1 the ship stayed 60 to 100 m above the rock, most likely because it looked 50 m to the side and found a slope there |
 | 9 calculated flights to a rock right below the ship, 25 to 45 m from a wall | 2 took 42 s, now all take less than 30 s: only the way along the ground to the rock is looked at. The test now flies another rock for each one that came lower than 120 m, up to 6 |
 | 3 more hidden runs in a row, 24 flights, with the station correction and the new warp times | All passed: 24 of 24 rocks reached in 20 to 30 s, none replaced, never below 119 m, hull 100%. In 3 places a slope beside the rock came nearer than 120 m, and the ship went on to the rock |
+| A copy of a saved game with the ship inside the ground, and `mining`, `rubbish`, `loose-ore`, `real-rocks`, `ai-rocks` | The ship climbed out by itself and went on mining, never below 448 m in the 36 heights noted after that. The five tests passed. Hull 100% where they look at it |
 | Copies of two saved games with the ship inside the ground | It climbs out by itself, and the AI is warned |
 
 **Not seen yet:** the dust in a picture, and a shot that is held back for a ship or station in the line.
