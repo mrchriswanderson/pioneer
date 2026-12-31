@@ -2142,6 +2142,20 @@ local function setJobs(asks)
 	end
 end
 
+-- cs82: the messages can be selected and copied, and what the player writes is green
+local PLAYER_COLOR = ui.theme.styleColors.success_300
+
+local function chatTexts()
+	local texts, tints = {}, {}
+	for i, m in ipairs(S.chat) do
+		texts[i] = who[m.from] .. m.text
+		tints[i] = m.from == 'you' and PLAYER_COLOR or m.from == 'note' and colors.fontDim or colors.font
+	end
+	return texts, tints
+end
+
+local function drawChat() return ui.selectableText('##aicopilot-chat', chatTexts()) end
+
 function draw()
 	if not textStep then findTextStep() end
 	local percent = TEXT_STEPS[textStep] / 100
@@ -2274,16 +2288,19 @@ function draw()
 						if d.band == e.id and not S.offer and ui.button(string.interp(la.MAKE, { deal = d.title }), Vector2(0, 0)) then proposeDeal(d.band, d.deal, true) end
 					end
 				end
-				for _, m in ipairs(opinions and {} or S.chat) do
-					ui.textColored(m.from == 'note' and colors.fontDim or colors.font, who[m.from] .. m.text)
-				end
+				local selecting = not opinions and drawChat() -- cs82: a new line must not move the text away under the mouse
 				ui.popTextWrapPos()
-				if S.scroll and not opinions then ui.setScrollHereY(1.0); S.scroll = false end
+				if S.scroll and not opinions and not selecting then ui.setScrollHereY(1.0); S.scroll = false end
 			end)
 			local entered
-			S.input, entered = ui.inputText('##aicopilot', S.input, 'Tell your copilot...', { 'EnterReturnsTrue' })
+			ui.nextItemWidth(-(ui.calcButtonSize('Send').x + ui.calcButtonSize('Copy all').x + 2 * gap)) -- cs82
+			ui.withStyleColors({ Text = PLAYER_COLOR }, function()
+				S.input, entered = ui.inputText('##aicopilot', S.input, 'Tell your copilot...', { 'EnterReturnsTrue' })
+			end)
 			ui.sameLine()
 			if ui.button('Send', Vector2(0, 0)) or entered then send(S.input) end
+			ui.sameLine()
+			if ui.button('Copy all', Vector2(0, 0), nil, 'Copy all messages. To copy a part, select it with the mouse and press Cmd+C or Ctrl+C') then ui.setClipboardText(table.concat(chatTexts(), '\n')) end
 		end)
 	end)
 end

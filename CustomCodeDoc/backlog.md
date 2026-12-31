@@ -37,7 +37,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-368**. B-356, B-358 to B-366 are taken by work that is not merged yet. B-334 to B-346, B-348, B-349, B-353 and B-354 are taken, some of them by work that is not merged yet. B-327 to B-329 are left out, because work that is not merged yet may use them. B-293, B-294 and B-300 to B-303 are left out, because work that is not merged yet may use them. B-287 is taken by work that is not merged yet, and so are B-245, B-255, B-232, B-234, B-235, B-283, B-284 and B-295 to B-298.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-369**. B-356, B-358 to B-361, B-363 to B-366 and B-368 are taken by work that is not merged yet. B-334 to B-346, B-348, B-349, B-353 and B-354 are taken, some of them by work that is not merged yet. B-327 to B-329 are left out, because work that is not merged yet may use them. B-293, B-294 and B-300 to B-303 are left out, because work that is not merged yet may use them. B-287 is taken by work that is not merged yet, and so are B-245, B-255, B-232, B-234, B-235, B-283, B-284 and B-295 to B-298.
   B-181, B-215 and B-222 to B-224 are taken by work that is not merged yet. B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -406,6 +406,7 @@ can think and react in real time, and can take the controls at any moment. What 
   (Proposed) Three parts: a marker with name, distance and who is flying, on the maps and the flight screen; the time until arrival, with no number when it cannot be known well; and a marker of the AI for plans, which looks different. The
   releases wait for Chris: [issue 176](https://github.com/mrchriswanderson/pioneer/issues/176)
 - [x] **B-295** **How fast the ship gets closer,** beside the distance to its destination (Chris, 2026-12-30: "can we also get the speed to close the distance, so 2 m/s"). For r3.2, built and tested in a hidden game ([cs63](change-sets/cs63-closing-speed.md)): [issue 246](https://github.com/mrchriswanderson/pioneer/issues/246)
+- [ ] **B-362** **Select and copy text in the AI copilot window,** and what the player writes in green (Chris, 2026-12-31: "I am talking about selecting text in that panel, and copying"). r3.2 is a proposal: [issue 360](https://github.com/mrchriswanderson/pioneer/issues/360), [cs82](change-sets/cs82-copilot-copy.md)
 - [x] **B-319** **A clear color for the target on the flight screen,** and a line in the comms log that says what was targeted (Chris, 2026-12-30: "Also a message of target in the left side of the window as to what was targeted"). For r3.2, built and tested in a hidden game ([cs72](change-sets/cs72-clear-target.md)): [issue 285](https://github.com/mrchriswanderson/pioneer/issues/285)
 - [x] **B-285** **"Show in System Map"** in the right-click menu of the system overview: it opens the system map with that body selected and in the middle (Chris, 2026-12-30). (Proposed) For r3.2. Built and tested in a hidden game ([cs62](change-sets/cs62-show-in-system-map.md)): [issue 220](https://github.com/mrchriswanderson/pioneer/issues/220)
 - [x] **B-242** **Wiki pages for players** (Chris, 2026-12-30: "Great. Please write up"). In this order: Orbit planner, Your first hour, System map, Autopilot and warp, Playing with your AI, Fighting and staying alive, Making money, Buying ships and parts. They describe r3.1. Autopilot and mining change again with r3.2
@@ -914,6 +915,7 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 
 | When | What |
 | --- | --- |
+| 2026-12-31 | New: B-362, select and copy text in the AI copilot window, and green for the player (Chris). |
 | 2026-12-31 | New: B-367, landing feet with clamps instead of wheels, without a release (Chris). |
 | 2026-12-31 | New: B-357, red and green lights on in flight, with a switch and tests (Chris). r4 is a proposal. |
 | 2026-12-31 | New: B-355, how large a station is on the system map, the distance under the ship, and the spheres, for r4 (Chris). |
