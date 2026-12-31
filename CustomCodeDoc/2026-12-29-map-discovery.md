@@ -2,7 +2,7 @@
 name: map-discovery
 description: Draft design for a map that you discover (B-172) -- what is hidden and what is public, how planets are found, maps that people own, sell and fake, finds that help you travel, and what it costs in the engine and may break. Read it before you change what the galaxy map, the system map or the copilot shows about a star system.
 metadata:
-  status: draft -- decided by Chris (2026-12-29) are the seven answers in sec. 8, the finder's name on the map (sec. 4.2) and the wish for a living map with explorers and their logs (sec. 4.3 and 4.4), and (2026-12-30) the wish that the Hypercloud Analyzer is part of the story and of mapping (sec. 4.5), and that a stray cloud carries the name of the grandfather's ship (sec. 5.2); the rest is a proposal, and nothing is built or tested
+  status: draft -- decided by Chris (2026-12-29) are the seven answers in sec. 8, the finder's name on the map (sec. 4.2) and the wish for a living map with explorers and their logs (sec. 4.3 and 4.4), and (2026-12-30) the wish that the Hypercloud Analyzer is part of the story and of mapping (sec. 4.5), and the grandfather's trail, a row of stray clouds with the signature of his ship (sec. 5.2); the rest is a proposal, and nothing is built or tested
   owner: Chris
   written: 2026-12-29
 ---
@@ -334,7 +334,7 @@ way to find places and to follow a story (B-244). The details are **(Proposed)**
 
 | Story | The trail |
 | --- | --- |
-| **The grandfather** (sec. 5.1), asleep for decades | Not in ship's clouds. **But a stray cloud carries the name of his ship,** which cannot be (Chris, sec. 5.2). Somebody else may be looking for him too, and you follow that ship |
+| **The grandfather** (sec. 5.1), gone for decades | Not in ship's clouds. **But a row of stray clouds carries the signature of his ship,** and leads you from system to system (Chris, sec. 5.2). Somebody else may be looking for him too, and you follow that ship |
 | **A lost explorer** (sec. 4.4) | Clouds only when the journey is under way at your date. An old journey has its log |
 | **A living explorer or captain** (B-143, B-193) | You follow them to the end of the known part, or race them |
 | **A pirate who fled, a smuggler** | To the base that is on nobody's map (sec. 2) |
@@ -385,64 +385,88 @@ Chris wants maps and other items that you find. Each one opens a way, and none m
 - **It has notes by hand,** a few words at each place: "good soup", "do not trust the harbor master", "never again". Your AI can read them with you, and compare them with what is there today.
 - **One mark lies where no other map shows anything.** He never talked about it.
 
-**Decided** (Chris, 2026-12-29): he is asleep in hibernation somewhere, and nobody knows. The player has a part of a map that leads toward the place. How that could go **(Proposed)**:
+**Decided** (Chris, 2026-12-29): nobody knows where he is, and the player has a part of a map that leads toward the place. **Changed** (Chris, 2026-12-30): he is not asleep on a ship that drifts. He sits in the last
+system of a trail of clouds, in an escape pod that is broken and cannot jump into a cloud (sec. 5.2). How the search could go **(Proposed)**:
 
-- **At home they say that he disappeared.** The game does not tell more at the start. The player finds out step by step that he sleeps.
-- **The part does not show the place, only the direction:** the mark, and a torn edge. The other parts lie in places that he visited, or with people who knew him. Each one makes the area smaller.
+- **At home they say that he disappeared.** The game does not tell more at the start.
+- **The part does not show the place, only the direction:** the mark, and a torn edge. The other parts lie in places that he visited, or with people who knew him. Each one makes the area smaller, and the first cloud of his trail opens there.
 - **He went to look for something,** and it is the first step of the [relic stories](2026-12-29-relic-stories.md) (sec. 3.1 there). So the search for him and the search for the relics are one trip.
-- **Waking him comes late.** A simple chamber for your own ship comes in r6 (B-131), but waking him waits for the very long sleeps of r8 (B-194). His unit is an old one, and nobody knows whether it can be opened safely. Until then you can find traces, and perhaps the unit.
-- **He has slept for decades,** so he may be hardly older than you (B-130). And he knows the galaxy as it was.
+- **He knows the galaxy as it was** about 50 years ago, and he can tell you what he left off the map.
 
 **What makes a common idea our own:** he can be wrong. The map is one person's view, like every other map here, and the player finds out where he erred, or what he left out on purpose.
 
 **What it needs:** the list of what you know (sec. 6) with a second kind of entry, "somebody says so", and a text for each note. Small, a guess. **The mark:** a ship can only jump to a star that the
 game has. So there must be a real, dim star at that place, which the galaxy map leaves out until you find it. That is a change in C++. Or the mark sits at a star that everybody thinks is empty, which needs none.
 
-### 5.2 His ship's name in a stray cloud
+### 5.2 The grandfather's trail of clouds
 
 **From Chris** (2026-12-30): "some of the random [stray clouds] come for a story line. So we could use this for the grandfather's storyline. And when we look it has data about the name of your grandfather's ship, which should not be...."
-So it is wanted. The details are **(Proposed)**. [Stray clouds](2026-12-30-stray-clouds.md) (B-277) open at random and belong to nobody.
+And the same day, about how it goes on (form cloud-1230-ad63): his cloud "shows up as an interesting phenomenon that's really lucky for us to see, and we're able to track the cloud through a few of the systems. [...] We see his signature,
+then we can jump in, and then we see another jump that has a cloud, and then we see another jump that has a cloud. This brings us through a few of the solar system areas that have interesting things on the planet, part of the storyline."
 
-**The moment:** you read a cloud like any other, and one line is wrong.
+**Decided by this:**
+
+- **The cloud itself is the clue.** It is a rare and lucky sight, and it carries the signature of his ship.
+- **It is a trail.** You go in, and in the next system you find the next cloud with his signature, through a few systems.
+- **Each system has something interesting on a planet** that tells a part of the story.
+- **Nobody is flying his ship around now.** You follow where he went, and you do not chase a ship.
+
+The rest of this section is **(Proposed)**. The clouds are [stray clouds](2026-12-30-stray-clouds.md) (B-277): you go in without using fuel, and they stay open for days.
+
+**The moment:** you read a cloud like any other, and one line is different.
 
 > Stray cloud, open for another 11 days. Leads 140 light years away, to a red star.
-> **Passed through: 1 ship, 9 days ago.** *(the name of his ship)*
+> **Signature: 1 ship.** *(the name of his ship)*
 
-**Why it cannot be:** he disappeared about 50 years ago, and this cloud opened only days ago.
+**Why it should not be:** he disappeared about 50 years ago. A ship's cloud is gone after two days, and a stray cloud after 20 at most. **Why his signature is still there is open** (sec. 8, row 16). A proposal stands at the end of the trail, below.
 
 **How it is prepared,** so that the line hits:
 
 1. **You know the name from the first day.** It stands on the map that he left you (sec. 5.1), in his own hand, and nobody makes anything of it.
-2. **Every stray cloud has that line.** Nearly always it says "Passed through: nobody". So you have seen it before, and stop reading it.
+2. **Every stray cloud has that line.** Nearly always it says "Signature: none". So you have seen it before, and stop reading it.
 3. **The game says nothing.** No music, no mission, no mark. Your AI notices it, if you do not: "That name is on your grandfather's map." It gives the reading, and no explanation.
 
-**How it goes on:**
+**One step of the trail:**
 
-- **Behind the cloud lies a trace,** and not he himself: a second part of the map, or a page of his log. It makes the area smaller, as in sec. 5.1.
-- **Then the trail is quiet for a while.** Some systems later the name stands in another cloud. Three clouds are enough for the first part of the story.
-- **You are always some days late.** Until he can be woken (r8, B-194), the trail ends with a trace of the ship, or with the ship itself, closed and silent.
+1. **Read the cloud, and go in.** The way back stays open for some days.
+2. **Look around.** In the new system something on a planet or a moon stands out, and your ship sees it from orbit.
+3. **Land, and find out what he found.** Each place tells one part, and each has a word from him.
+4. **What you find there points to the next cloud,** in the same system: "I left on the dark side of the second moon." So you see the place before you travel on, and you need not search a whole system.
 
-**How can it be?** This is the heart of the story, and **Chris has not chosen**:
+**An example with four systems.** The finds are steps 1 to 4 of the [relic stories](2026-12-29-relic-stories.md) (sec. 3.1 there), because he went to look for them:
+
+| System | On the planet | What you learn about him |
+| --- | --- | --- |
+| **1** | An ice moon with a hole, drilled by hand. Grains in the old ice | He was here, and he was looking for something |
+| **2** | A camp in a canyon, with a half whose edge is too straight | He began to doubt that it is ash |
+| **3** | The wreck of a lost colony ship, and its log | He knew whose ship it was, and told nobody |
+| **4** | The last page of that log, and his own last note | Where he meant to go next |
+
+**The end of the trail** (Chris, 2026-12-30): "He will be solar system in a escape pod, that is not working as it is not jump into hyperclouds." So in the last system you find the grandfather himself, and he could not get away
+because his pod cannot go into a cloud. An ordinary pod can (B-276).
+
+**How did he live through 50 years in a pod?** Chris has not said. Claude's proposal is A:
 
 | | Explanation | Good | Bad |
 | --- | --- | --- | --- |
-| **A** | **He sleeps on board, and the ship flies on alone,** from one stray cloud to the next. The automatic pilot still follows his last order | Going through a cloud needs no fuel, so an old ship could do it for decades. It explains why nobody ever found him: he is never in one place. Whoever finds the ship finds him | The mark on his map is then not where he sleeps, but where he went in first |
-| **B** | **Somebody else flies his ship** | A person to chase, and to talk to | He sleeps somewhere else, so there are two searches |
-| **C** | **The clouds remember.** What went through one 50 years ago shows up in another | Strange, and it fits the [relics](2026-12-29-relic-stories.md) | A trail of echoes leads nowhere by itself, and the reading was no real ship |
+| **A** | **For him it was only days** (FICTION). The last cloud closed while he was inside, and let him out 50 years later. That broke the pod, and it opened all his old clouds again for a short time | It also explains why his signature is there now, and why it is such luck to see it. He need not sleep, so the story does not wait for r8 | Players will ask whether this can happen to them. The answer must be no: the crew always sees the time that is left |
+| **B** | **The pod has a hibernation unit,** and he slept | It keeps the first idea, and needs no strange cloud | Chris wrote "didn't fall asleep". Waking after decades was planned for r8 (B-194), and his signature stays unexplained |
 
-**Claude suggests A.** B can be what you believe at first: somebody stole his ship. C is what the scientists tell you.
+**Still to design:** what became of his ship, how you take him on board, and what he does afterwards. Whether a ship can pick up a pod with a person in it has not been looked up.
 
 **What it needs:**
 
 | Part | |
 | --- | --- |
-| **A story cloud** | The place in the script that opens clouds for stories ([stray clouds](2026-12-30-stray-clouds.md) sec. 3.1). The story takes the place of an ordinary cloud, so it still looks like chance |
-| **The analyzer reads stray clouds** | Planned there, sec. 7 part 6. "Passed through" is one more line. The game's clouds hold no name for this, so our script keeps it. The scanner shows no ship's name today, for any cloud |
-| **You cannot miss it** | The first such cloud waits until an analyzer is on board, and stays open for at least 10 days. If you fly by, the name comes back in a later one. Somebody in port may tell you why an analyzer is worth its price |
+| **Story clouds in a row** | The place in the script that opens clouds for stories ([stray clouds](2026-12-30-stray-clouds.md) sec. 3.1). The story takes the place of an ordinary cloud, so the first one still looks like chance |
+| **Two clouds in one system** | The way back and the next cloud. The rule there says never two at once, so the trail needs an exception |
+| **The analyzer reads stray clouds** | Planned there, sec. 7 part 6. "Signature" is one more line. The game's clouds hold no name for this, so our script keeps it. The scanner shows no ship's name today, for any cloud |
+| **Things on planets** | A place to land at, with something to see and to read. The game forgets loose objects when you leave a system, so the script must put them back. **To test:** how well a script can place a camp or a wreck on the ground |
+| **Lucky, but never lost** | The first cloud waits until an analyzer is on board, and stays open for at least 10 days. If you fly by, his signature comes back in a later cloud. The next cloud opens only when you have found the thing on the planet, so the trail does not get cold |
 | **Not too early** | Only after some systems, when you have read a few ordinary clouds |
-| **You can always come back** | The ways out of the stray clouds (sec. 4.4 there) hold here too |
+| **You can always go home** | The ways out of the stray clouds (sec. 4.4 there) hold here too. You may leave the trail and come back to it later |
 
-**Release:** with the stray clouds and the map, so r5 as a proposal. Scripts only, beside what the clouds need anyway. Effort: one change set, a guess.
+**Release:** with the stray clouds and the map, so r5 as a proposal. A first piece is one cloud, one system and one find. The full trail is larger than that: two or three change sets, a guess.
 
 ## 6. What it costs in the engine
 
@@ -494,14 +518,21 @@ Chris, 2026-12-29, form cloud-1229-25e8:
 | --- | --- | --- |
 | 4 | **How far does "around Sol" reach?** | About 50 light years, "and some rumors for maps out" |
 | 5 | **Which finds come first?** | The old map and the hidden fuel |
-| 6 | **What happened to the grandfather?** | He is asleep in hibernation somewhere, and nobody knows. "But we get a map part to where that could be" (sec. 5.1) |
+| 6 | **What happened to the grandfather?** | He is asleep in hibernation somewhere, and nobody knows. "But we get a map part to where that could be" (sec. 5.1). **Changed on 2026-12-30:** row 18 |
 | 7 | **Are there places between the stars,** like a drifting colony ship? | Yes, as an idea without a release (B-175) |
+
+Chris, 2026-12-30, form cloud-1230-ad63:
+
+| # | Question | Decision |
+| --- | --- | --- |
+| 17 | **How did the grandfather's ship pass through the cloud?** | None of the three answers offered. The cloud is a rare sight with his signature, and a trail of such clouds leads through a few systems with interesting things on their planets (sec. 5.2) |
+| 18 | **What is at the end of the trail?** (asked in the project chat) | The grandfather, in the last system, in a broken escape pod that cannot jump into a cloud (sec. 5.2). This replaces the sleep of row 6 |
 
 Still open:
 
 | # | Question | What Claude thinks |
 | --- | --- | --- |
-| 8 | **What is at the mark on the grandfather's map?** | The place where he sleeps, at a star that everybody thinks is empty (sec. 5.1). That needs no change in C++ |
+| 8 | **What is at the mark on the grandfather's map?** | The end of the trail of clouds, at a star that everybody thinks is empty (sec. 5.1 and 5.2). That needs no change in C++. He is there, in his pod (row 18) |
 | 9 | **What grows on the living map?** | First the known part, later the settled part too (sec. 4.3) |
 | 10 | **How do you get a map from a person?** | You talk. Friends give it, others want money, a favor or a map |
 | 11 | **When does the living map start?** | The first explorer in r5, captains and camps in r6, new stations in r8. r5 is already full, so something may have to move |
@@ -509,7 +540,8 @@ Still open:
 | 13 | **Whose name stands beside a star from a log?** | The explorer's, and below it yours as the one who found the log |
 | 14 | **Who is the first explorer?** | Somebody who knew the grandfather, so the two trails meet |
 | 15 | **When does the Hypercloud Analyzer fill the map?** | r5, with one short trail (sec. 4.5). Better analyzers and false trails later |
-| 16 | **How can the name of his ship stand in a new cloud?** | He sleeps on board, and the ship flies on alone from cloud to cloud (sec. 5.2) |
+| 16 | **Why is his signature still in a cloud after 50 years?** | The last cloud held him for 50 years, and when it let him out, his old clouds opened again (sec. 5.2, A). His ship is not flying around (Chris, 2026-12-30) |
+| 19 | **How did he live through 50 years in a pod?** | For him it was only days, by the same event (sec. 5.2, A). The other way is a hibernation unit in the pod |
 
 **A possible order:**
 
@@ -533,6 +565,7 @@ Still open:
 
 | When | What |
 | --- | --- |
+| 2026-12-30 | Sec. 5.2 is rewritten: a trail of clouds with the grandfather's signature, through systems with something to find (Chris). His ship does not fly around, so the three explanations are gone. At the end he sits in a broken escape pod (Chris), which replaces the sleep of sec. 5.1. How he lived through 50 years is open. |
 | 2026-12-30 | New: sec. 5.2, the name of the grandfather's ship in a stray cloud (Chris's idea). How it can be is open. |
 | 2026-12-30 | New: sec. 4.5, the Hypercloud Analyzer as a part of the story and of mapping (wanted by Chris, the design is a proposal). |
 | 2026-12-29 | Sec. 4.4: logs and maps are on a PMU, in r5 (Chris). |
