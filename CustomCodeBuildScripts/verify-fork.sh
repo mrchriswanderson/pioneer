@@ -3,8 +3,8 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/verify-fork.sh
-# Version: 1.42.0
-# Changed: 2026-12-31 09:42:52 AM PST
+# Version: 1.43.0
+# Changed: 2026-12-31 09:48:05 AM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   Is this fork still in order? Run it before every hand-off and during every upstream merge.
@@ -258,6 +258,13 @@ check_guards() {
   g "cs82 a long order fits into an input line" 1 'char buffer\[8192\]; // FORK: cs82' src/lua/LuaPiGui.cpp
   g "cs82 the scripts know the two functions" 2 'FORK: cs82' data/pigui/libs/forwarded.lua
   g "cs82 the copilot's messages can be selected" 1 "ui.selectableText('##aicopilot-chat'" data/modules/AIBridge/AIBridge.lua
+  g "cs81 a picture is taken before the frame goes to the window" 1 'Pictures::Frame(Pi::renderer)' src/Pi.cpp
+  g "cs81 F12 takes a picture" 1 'key->sym == SDLK_F12 && !CTRL' src/Pi.cpp
+  g "cs81 the renderer gives the frame" 1 'RendererOGL::ReadFrame' src/graphics/opengl/RendererGL.cpp
+  g "cs81 the AI may take pictures from the start" 1 'map."AiMayTakePictures". = "1"' src/GameConfig.cpp
+  g "cs81 scripts can ask if the map shows ships" 1 '"ShowsShips"' src/lua/LuaSystemView.cpp
+  g "cs81 the check boxes for the AI are in the settings" 1 'ipairs(AiLimits.boxes)' data/pigui/modules/settings-window.lua
+  g "cs81 the game itself refuses a picture" 1 "AiLimits.check('pictures')" data/modules/AIBridge/Pictures.lua
   g "cs80 the arrow keys turn the outside view" 2 'Axis({}, { SDLK_\(DOWN\|LEFT\) }' src/ship/ShipViewController.cpp
   g "cs80 the arrow keys turn both maps" 2 'AXIS_BINDING("BindMapView.*Second"' src/SectorMap.cpp
   g "cs80 the system map signs up for its keys" 2 'm_map->SetKeysActive(' src/SystemView.cpp
@@ -365,5 +372,6 @@ echo "Total: $FAILS FAIL, $WARNS WARN"
 # 2026-12-30 - 1.38.0: Guards for cs62.
 # 2026-12-30 - 1.37.0: Guards for cs53.
 # 2026-12-31 - 1.41.0: Guards for cs80.
-# 2026-12-31 - 1.42.0: Guards for cs82.
+# 2026-12-31 - 1.42.0: Guards for cs81.
+# 2026-12-31 - 1.43.0: Guards for cs82.
 #-------------------------------------------------------------------------------------/

@@ -31,6 +31,7 @@ local Mining = require 'modules.AIBridge.Mining' -- cs32
 local Parts = require 'modules.AIBridge.Parts' -- cs40
 local Ships = require 'modules.AIBridge.Ships' -- cs45
 local Sensors = require 'modules.AIBridge.Sensors' -- cs37
+local Pictures = require 'modules.AIBridge.Pictures' -- cs81
 local LogBook = require 'modules.LogBook.LogBook' -- cs19
 local Stars = require 'modules.AIBridge.Stars' -- cs10
 local Serializer = require 'Serializer'
@@ -2041,6 +2042,11 @@ local function take(id, req)
 		waits[#waits + 1] = { id = id, ends = now + math.max(0, math.min(s, 60)) }
 		return
 	end
+	if req.method == 'screenshot' then -- cs81: the answer comes in a later frame, when the picture is a file
+		local ok, problem = pcall(Pictures.ask, id, type(req.params) == 'table' and req.params or {})
+		if not ok then reply(id, nil, tostring(problem)) end
+		return
+	end
 	reply(id, handle(req))
 end
 
@@ -2061,6 +2067,11 @@ local function poll()
 		if req.method == 'hello' then hello(id) elseif story then StoryBridge.take(id, req) else take(id, req) end
 	end
 	checkWaits()
+	Pictures.update(function(id, result, problem) -- cs81
+		lastCall = Engine.nowTime
+		if result then chatLine('note', 'The AI took a picture of the game') end
+		reply(id, result, problem)
+	end)
 	StoryBridge.update()
 end
 
@@ -2389,6 +2400,8 @@ Event.Register('onGameEnd', function()
 	resetPurse(0)
 	jobs.asks = 'risky' -- cs34
 	S = nil
+	local picture = Pictures.stop() -- cs81
+	if picture then waits[#waits + 1] = { id = picture } end
 	for _, w in ipairs(waits) do refuse(w.id, 'The flight has ended: the player left the game, or loads another one.') end
 	waits = {}
 end)
@@ -2451,3 +2464,6 @@ ui.registerModule('game', { id = 'ai-bridge', showInHyperspace = true, draw = fu
 end })
 
 return {}
+
+-- Change log (oldest first)
+-- 2026-12-31 - cs81: the command 'screenshot'.
