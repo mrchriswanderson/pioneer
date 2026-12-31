@@ -23,7 +23,7 @@ metadata:
 ## 2026-12-31 -- Select and copy text in the AI copilot window (cs82)
 
 **Work item:** B-362, [issue 360](https://github.com/mrchriswanderson/pioneer/issues/360)
-**Status:** `COMMITTED`
+**Status:** `LIVE-VERIFIED` in a hidden test copy
 
 - [cs82](change-sets/cs82-copilot-copy.md): the mouse selects text in the messages, Cmd+C copies it, and "Copy all" copies everything. What the player writes is green. The input line takes about 8,000 letters.
 

@@ -2290,7 +2290,10 @@ function draw()
 				end
 				local selecting = not opinions and drawChat() -- cs82: a new line must not move the text away under the mouse
 				ui.popTextWrapPos()
-				if S.scroll and not opinions and not selecting then ui.setScrollHereY(1.0); S.scroll = false end
+				if S.scroll and not opinions and not selecting then
+					ui.dummy(Vector2(0, 0)) -- it scrolls to the middle of the last thing drawn, and that would be all of the messages
+					ui.setScrollHereY(1.0); S.scroll = false
+				end
 			end)
 			local entered
 			ui.nextItemWidth(-(ui.calcButtonSize('Send').x + ui.calcButtonSize('Copy all').x + 2 * gap)) -- cs82

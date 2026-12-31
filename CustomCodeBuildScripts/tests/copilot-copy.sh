@@ -4,12 +4,12 @@
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/tests/copilot-copy.sh
 # Version: 1.0.0
-# Changed: 2026-12-31 08:47:15 AM PST
+# Changed: 2026-12-31 09:41:35 AM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   FORK: cs82 -- CustomCodeDoc/change-sets/cs82-copilot-copy.md
 #   In a hidden game, the panel of the AI copilot draws what the player wrote in green, and the AI's words in another
-#   color. An order of 4,000 letters is sent with the button and reaches the AI whole. 'Copy all' copies every message.
+#   color. The newest message is in sight, but nothing scrolls while text is selected. An order of 4,000 letters is sent with the button and reaches the AI whole. 'Copy all' copies every message.
 #   The clipboard is a stand-in, so the one of the computer is never read or changed. The mouse, the keys and the lines
 #   are tested without a game: src/test/TestSelectableText.cpp.
 #   Started by CustomCodeBuildScripts/test-mac.sh.
@@ -47,6 +47,7 @@ local ORDER = 'order ' .. string.rep('x', 4000) .. ' end'
 
 local real = { button = ui.button, input = ui.inputText, text = ui.selectableText }
 local press, typed, texts, tints, copied
+local top, scroll, height, view, selecting -- of the messages
 ui.setClipboardText = function(text) copied = text end
 ui.button = function(name, ...)
 	local clicked = real.button(name, ...)
@@ -63,7 +64,11 @@ ui.inputText = function(id, text, ...)
 end
 ui.selectableText = function(id, t, c)
 	texts, tints = t, c
-	return real.text(id, t, c)
+	local start = ui.getCursorScreenPos().y
+	scroll, view = ui.getScrollY(), ui.getContentRegion().y
+	local real_selecting = real.text(id, t, c)
+	height = ui.getCursorScreenPos().y - start
+	return selecting or real_selecting
 end
 
 local started, step, since = false, 0, 0
@@ -85,6 +90,16 @@ ui.registerModule('game', { id = 'copy-test', draw = function()
 		press = 'Copy all'
 	elseif step == 3 then
 		if copied ~= table.concat(texts, '\n') or not copied:find('AI: aye', 1, true) then say('FAIL not everything was copied') end
+		-- 4,000 letters fill many lines, so the newest message is only seen when the panel has scrolled down to it
+		if scroll < height - view - 12 or scroll == 0 then say('FAIL the newest message is not in sight: %d of %d', scroll, height) end
+		selecting, top = true, scroll
+		say('selecting')
+	elseif step == 4 then -- until the AI has written again
+		if texts[#texts] ~= 'AI: more' then return end
+		if scroll ~= top then say('FAIL the panel scrolls while text is selected') end
+		selecting = false
+	elseif step == 5 then
+		if scroll <= top then say('FAIL the panel does not go to the newest message after the selection') end
 		say('ready')
 	else return end
 	step = step + 1
@@ -121,6 +136,8 @@ until_log sent
 ask wait '{"max_s":5}'
 grep -Eq '"text":"order x{200,} end"' <<< "$ANSWER" && [ "$(grep -o 'order x* end' <<< "$ANSWER" | head -n 1 | tr -cd x | wc -c)" -eq 4000 ] || fail "the AI did not get the whole order"
 ask say '{"text":"aye"}'
+until_log selecting
+ask say '{"text":"more"}'
 until_log ready
 grep COPYTEST "$LOG"
 ! grep -q 'COPYTEST FAIL' "$LOG" || fail "the panel is wrong"
