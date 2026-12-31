@@ -16,7 +16,9 @@ metadata:
 | **Status** | Three lines are written on the branch `cs/87-autopilot-says`. Merged only after r3.2 is published |
 | **Needs** | [cs57](cs57-destination.md) and [cs72](cs72-clear-target.md), whose lines and colors it continues |
 
-Chris, 2026-12-31: "We also need to have the autopilot display message like requested permission to land in the left area of the window."
+Chris, 2026-12-31: "We also need to have the autopilot display message like requested permission to land in the left area of the window." And later: "Make sure to add the Autopilot to display docking request in the Comms and let the AI Pilot know it has comms message."
+
+**Decided (Chris, 2026-12-31):** the docking request stands in the Comms list, and the AI copilot is told of it. The words and the other steps are a proposal.
 
 ## 1. The lines (Proposed)
 
@@ -40,14 +42,17 @@ One line for each step, once, in the color of the pilot: yellow for the autopilo
 
 - **C++ sends the event `onAutopilotStep`** (ship, step, body), only for the player's ship: "asks" and "begins" from `AICmdDock::TimeStepUpdate`, "reached" from `Ship::AITimeStep` when an order ends without an error. Events keep their order, so the question stands before the answer.
 - **`data/pigui/modules/flight-ui/autopilot-log.lua`** makes the line, and `Destination.logColor` gives it the color.
-- **The AI copilot's own radio (B-381)** leaves out all lines that `logColor` knows. So the AI does not hear itself, and learns the same from its status.
+- **The lines stay in the Comms list.** `Comms.Message` writes them into the same log as the station's answers. At the left they go away after two minutes, as all messages do. In the full list they stay, and they are saved with the game.
+- **The AI copilot hears them** by its radio (B-381, [PR 394](https://github.com/mrchriswanderson/pioneer/pull/394)), with the time and the place, also when it flies itself. They do not wake it from a wait: the station's answer and an arrival have their own ways.
+- **Plain target lines stay out of its radio,** because its status has the target already. So does "AI copilot has reached ...", because the AI hears of the end of its own flight in another way. Until now `Radio.lua` leaves out every line that `logColor` knows. `Destination.knownToAI` tells them apart, and `Radio.lua` has to ask that instead. That change follows when PR 394 is merged.
 
 ## 3. Tests
 
-A hidden game has to land at a port and dock at a station in orbit, once with the autopilot and once with the AI copilot, and fly to a moon. It checks each line, its color, that the question comes before the answer, and that no line comes twice.
+A hidden game has to land at a port and dock at a station in orbit, once with the autopilot and once with the AI copilot, and fly to a moon. It checks each line, its color, that the question comes before the answer, and that no line comes twice. It also checks that the question is still in the Comms list after the landing, that the AI's radio got the question and the answer in this order, and that it got no line about a target.
 
 ## History
 
 | When | What |
 | --- | --- |
+| 2026-12-31 | The request stays in the Comms list, and the AI copilot is told of it (Chris). |
 | 2026-12-31 | First version (Chris). |
