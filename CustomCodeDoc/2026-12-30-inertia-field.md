@@ -2,7 +2,7 @@
 name: 2026-12-30-inertia-field
 description: The design of the inertia field, a device that lets a ship turn as if it had 25% or 10% of its weight, and of power generators, their fuels and heat -- how a shield generator runs the field, what it does to shields and cargo weight and its limits. Read it before any work on turning technology or shield generators.
 metadata:
-  status: draft -- decided by Chris on 2026-12-30: two fields, 25% and 10%, 20 seconds for each charge, no couch. The rest is a proposal, and nothing is built
+  status: draft -- decided by Chris on 2026-12-30: two fields, 25% and 10%, 20 seconds for each charge, no couch. On 2026-12-31: the part is called inertia field dampener, is sold in shops and comes in r4, and a relic focus module makes it 10%. The rest is a proposal, and nothing is built
   owner: Chris
   written: 2026-12-30
 ---
@@ -15,6 +15,7 @@ metadata:
 > On the field (form Mac-1230-cb2d): "How do we power the deploy the 'inertia field' for a ship, it would be like the force fields, and maybe we can talk about how work together or maybe only some shield generator can do one at a time on cannot do 'inertia fields'. Also we would just calculate the ship as less weight, even with cargo?"
 > On power, the same day: "What we can talk about is different energy sources, as that make sense to find and find special elements. So power generator and heat created is key to talk about."
 > And at 8:02 PM: "I not a fin of the couch. We need to keep it simpler. So we have two type of Fields, one at 25% and one at 10%. For now the seconds by a charge for 20 seconds make sense, but as we work out more tech and power sources, we will review this for different devices."
+> **On 2026-12-31** (form Mac-1230-27cf), to shops on worlds with high technology, in r4: "A - We have a tech level right, what is that level for the plants we have access to visit right now? And for the 'field' can we call it the 'inertia field dampener' and we have the 25% as the base and 10% when we find the 'relic focus module' to enhance the effects."
 
 ## 1. In short
 
@@ -24,7 +25,7 @@ metadata:
 | **Does the ship weigh less?** | For turning, yes, with its cargo and fuel. For everything else no (sec. 4) |
 | **What powers it?** | The charge of a shield generator (sec. 2). A power generator fills that charge, and its fuel is something to find (sec. 3) |
 | **What limits it?** | Heat. Too much of it, and the field and the shields stop (sec. 3.2) |
-| **How strong is it?** | **Two kinds** (Chris): a field of 25% and a field of 10% of the weight. Cargo and fuel count too |
+| **How strong is it?** | **The inertia field dampener** brings the weight down to 25%. With a **relic focus module** in it, to 10% (Chris). Cargo and fuel count too |
 | **And the crew?** | Feels the same percentage of the force. So a turn of 4 g feels like 1 g at 25% (Chris's idea) |
 | **How long?** | 20 seconds of turning for each charge (Chris, to be reviewed with new power sources) |
 | **Shield and field at once?** | One generator does one or the other. A ship with two can use one for each |
@@ -36,12 +37,12 @@ metadata:
 
 **Shields have a store today:** a charge that hits use up, and that fills again in 250 seconds (`Ship::StaticUpdate` in `src/Ship.cpp`). The field uses that charge. Where the power to fill it comes from is not in the game yet: every part shows "Power draw", but the value is always 0 (B-173). That is sec. 3.
 
-| | Ordinary generator | **Field generator** |
+| | Ordinary shield generator | **Inertia field dampener** |
 | --- | --- | --- |
 | **Slot** | Shield, size 1 to 4 | The largest shield slot of the ship, in place of a shield generator. A second one adds time, not strength |
 | **Shield** | Yes | Yes, as strong as an ordinary one of its size |
 | **Inertia field** | Never | Yes, after a switch. One at a time |
-| **Where it comes from** | Shops | **25%:** shops on worlds with high technology. **10%:** no shop has it. It needs a **relic core**, a grain of relic matter that is split in two, one half at the bow and one at the stern |
+| **Where it comes from** | Shops | **The dampener, 25%:** shops of tech level 9 and more (sec. 8). **The relic focus module, 10%:** no shop has it, you find it. It goes into the dampener, and holds a relic core: a grain of relic matter that is split in two |
 
 **How it runs:**
 
@@ -172,9 +173,32 @@ The 10% field follows the laws of relic matter ([concept](2026-12-26-sensors-and
 
 **More limits:** no field in thick air, and none beside a station, because the bays do not allow it. It cannot be switched on when the ship already spins faster than its crew allows.
 
-## 8. How the player gets it: open
+## 8. How the player gets it
 
-Chris wants to talk about it first. **Proposed:** the 25% is sold in shops, and the 10% is not. **Nobody needs a field to play well:** larger nozzles and lighter loads help too.
+**Decided by Chris on 2026-12-31:** the dampener is sold in shops on worlds with high technology, and comes in r4. The relic focus module is found, not bought. **Nobody needs either to play well:** larger nozzles and lighter loads help too.
+
+**Tech level 9 (Proposed).** Each station has a level from 1 to 12, and sells parts up to its own level. For comparison: the small shield needs 5, the mask 8, the largest shield but one 9, the hyperspace cloud analyzer 10.
+
+| Level needed | Stations within 40 light years of Sol | Of the 27 in Sol |
+| --- | --- | --- |
+| 7 | 51% | 14 |
+| 8 | 36% | 12 |
+| **9** | **25%** | **7** |
+| 10 | 15% | 6 |
+| 11 | 8% | 4 |
+
+**Stations with level 9 and more, close to the start:**
+
+| System | Light years | Stations |
+| --- | --- | --- |
+| Sol | 0 | Torvalds Platform at Earth 12, Mexico City 10, Cydonia on Mars 9, Oasis City and Daniel's Haven on Titan 11, Port Makenzie on Titan 10, Poseidon Station on Triton 11 |
+| Proxima Centauri | 4.2 | One of 12, one of 11 |
+| Barnard's Star | 5.9 | One of 9 |
+| Sirius | 8.6 | One of 12 |
+| Epsilon Eridani | 10.0 | Two of 9, both on New Hope |
+| Ross 248 | 10.3 | One each of 11, 10 and 9 |
+
+Mars High, where many test flights begin, has 6. So the player has to travel a little. **How this was found:** calculated for all 827 stations within 40 light years with the game's own generator and the formula in `SpaceStation.GetTechLevel`, not looked up in a running game. Mars High came out as the 6 that the game had shown before. A station can be sold out, most often of parts near its own level.
 
 ## 9. The autopilot and the AI copilot
 
@@ -189,17 +213,17 @@ Chris wants to talk about it first. **Proposed:** the 25% is sold in shops, and 
 | --- | --- | --- |
 | The turning weight and the limits of the crew | One factor in `DynamicBody::GetAngularInertiaAxes`, which the turning and the autopilot's turning time use, and the same factor on the limits in `src/ship/ShipTurning.cpp` | Small |
 | The switch, the charge, and the shield's part that is gone | `Ship::StaticUpdate`, and the shield value that the parts add up to | Medium. Today all generators share one store, so each one's part has to be kept apart |
-| Field generators and cores as parts | `data/modules/Equipment/Internal.lua` | Small |
+| The dampener and the module as parts | `data/modules/Equipment/Internal.lua` | Small |
 | A button, the glow, and the display of the charge | Screens and shaders | Medium |
 | Power generators, their fuels, and the heat gauge | Parts, goods, `Ship::StaticUpdate`, one display | Large. Shields and the field only, see sec. 3.3 |
 
-**Order:** first the 25% field with the shield charge of today, which needs no power generators, and fights measured before and after (`measure-fights.sh`). Then power generators and heat, then the 10%.
+**Order:** first the dampener, 25%, with the shield charge of today, which needs no power generators, and fights measured before and after (`measure-fights.sh`). Then power generators and heat, then the 10%.
 
-**Release (Proposed):** the 25% field in r4. Power generators, heat and the 10% in r5, where the new goods are.
+**Release:** the dampener in r4 (Chris). (Proposed) Power generators, heat and the relic focus module in r5, where the new goods are.
 
 ## 11. Open, for Chris
 
-1. Is the 25% field sold in shops (sec. 8), and does it come in r4 (sec. 10)?
+1. Is tech level 9 right for the dampener (sec. 8)?
 2. Shield or field from the same generator, one at a time (sec. 2)?
 3. Power and heat: only for shields and the field at first (sec. 3.3)?
 
@@ -207,5 +231,6 @@ Chris wants to talk about it first. **Proposed:** the 25% is sold in shops, and 
 
 | When | What |
 | --- | --- |
+| 2026-12-31 | The names: inertia field dampener, and relic focus module. The dampener is sold in shops, in r4 (Chris). Sec. 8 has the tech levels of the stations around Sol. |
 | 2026-12-30 | Two fields, 25% and 10%, that protect the crew too. No couch (Chris). The formula by generator size and the tables of other percentages are gone. |
 | 2026-12-30 | First version, with power generators, fuels and heat (Chris). |
