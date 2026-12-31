@@ -1266,6 +1266,12 @@ local function updateProgram()
 	local p, P = S.program, Game.player
 	if not p then return end
 	if p.action == 'jump' then return updateJump(p) end
+	if p.action == 'move' then -- cs79
+		local state, reason = p.moves.update()
+		p.step = p.moves.progress()
+		if state ~= 'going' then finish(state == 'done' and 'reached' or 'stopped', reason) end
+		return
+	end
 	if p.action == 'catch' or p.action == 'break' then -- cs52
 		local state, reason = Mining.updateOne(p)
 		if state then
@@ -1325,6 +1331,11 @@ end
 local function stopProgram(reason)
 	if not S.program then return false end
 	if S.program.state == 'charging' then Game.player:AbortHyperjump() end
+	if S.program.action == 'move' then -- cs79
+		local moves = S.program.moves
+		finish('stopped', reason)
+		return moves.stop()
+	end
 	local mining = S.program.action == 'mine' or S.program.action == 'catch' or S.program.action == 'break' -- cs52
 	finish('stopped', reason)
 	local flight = Game.player:GetFlightState()
@@ -1921,6 +1932,29 @@ local commands = {
 		S.program = p
 		chatLine('note', label .. ' started')
 		return { started = programInfo(p), replaced = replaced, next = 'use pioneer_wait; pioneer_time makes a long trip shorter' }
+	end },
+
+	-- cs79: without the autopilot. 'look' needs no permission. This file has no room for another local name at its top (B-333)
+	move = { args = { action = 'string', way = 'string', metres = 'number', degrees = 'number', speed = 'number', points = 'table', careless = 'boolean' }, run = function(a)
+		local moves = require 'SlowMoves'
+		if a.action == 'look' then
+			local seen, why = moves.look()
+			if not seen then error(why .. '. Nothing was done.', 0) end
+			return seen
+		end
+		mayFly()
+		local why = moves.whyNot(a)
+		if why then error(why .. '. Nothing was done.', 0) end
+		local replaced = S.program and S.program.label
+		if S.program then stopProgram('replaced by a slow move') end
+		local ok, problem = moves.start(a)
+		if not ok then error(problem .. '. The ship holds still.', 0) end
+		local by = Game.player:GetMovePlace()
+		local label = 'Slow move: ' .. (a.action == 'go' and 'to ' .. (#a.points == 1 and 'a point' or #a.points .. ' points') or a.action == 'still' and 'hold still'
+			or a.action .. ' ' .. a.way .. (a.metres and a.action == 'push' and string.format(' %g m', a.metres) or a.degrees and a.way ~= 'exit' and string.format(' %g degrees', a.degrees) or ''))
+		S.program = { action = 'move', moves = moves, targetInfo = { handle = handleOf(by), name = by.label, kind = kindOf(by) }, label = label, state = 'flying', step = moves.progress() }
+		chatLine('note', label .. ' started')
+		return { started = programInfo(S.program), replaced = replaced, next = 'use pioneer_wait. The move ends by itself, and the ship holds still then' }
 	end },
 
 	-- cs74: only looks, so it needs no permission

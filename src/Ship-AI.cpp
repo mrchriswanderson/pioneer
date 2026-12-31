@@ -88,6 +88,16 @@ void Ship::AICatch(Body *target, bool shoot)
 	m_curAICmd = new AICmdCatch(this, target, shoot);
 }
 
+// FORK: cs79 -- CustomCodeDoc/change-sets/cs79-slow-moves.md
+void Ship::AIMove(int kind, const SlowMove::Place &place, const vector3d &goal, double amount, bool careless)
+{
+	AIClearInstructions();
+	SetFuelReserve(0.0); // a stuck ship may use its last fuel
+	m_curAICmd = new AICmdMove(this, AICmdMove::Kind(kind), place, goal, amount, careless);
+}
+
+bool Ship::AIIsSlowMove() const { return m_curAICmd && m_curAICmd->GetType() == AICommand::CMD_MOVE; }
+
 bool Ship::IsAIAttacking(const Ship *target) const
 {
 	return m_curAICmd &&

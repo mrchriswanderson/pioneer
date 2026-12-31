@@ -30,7 +30,8 @@ public:
 		CMD_HOLDPOSITION,
 		CMD_FORMATION,
 		CMD_SHOOTGROUND, // FORK: cs32
-		CMD_CATCH // FORK: cs52
+		CMD_CATCH, // FORK: cs52
+		CMD_MOVE // FORK: cs79
 	};
 
 	AICommand(DynamicBody *dBody, CmdName name) :
@@ -328,6 +329,63 @@ private:
 	const Body *m_oldAim = nullptr;
 
 	int m_targetIndex; // used during deserialisation
+};
+
+// FORK: cs79 -- CustomCodeDoc/change-sets/cs79-slow-moves.md, in src/ShipAICmdMove.cpp
+namespace SlowMove {
+	constexpr double MAX_SPEED = 20.0; // m/s
+
+	// What the ship measures its slow moves from: the station around or beside it, or the ground
+	struct Place {
+		const Body *body = nullptr;
+		bool turning = false;	// the ship turns along with the station
+		bool hasPoints = false; // points are measured from a station. From the middle of a planet they would be of no use
+
+		vector3d Origin() const;
+		matrix3x3d Axes() const; // from the axes of the place to those of the ship's frame
+		vector3d Spin() const;
+		bool IsOrbital() const;
+		vector3d PointOf(const Ship *ship) const;
+		vector3d VelocityOf(const Ship *ship) const; // in the ship's frame
+	};
+	bool FindPlace(const Ship *ship, Place &place);
+	bool CanHold(const Ship *ship, const Place &place);
+	// Metres from the hull to the first thing in this direction (in the ship's frame), at most reach. what stays nullptr when nothing is there
+	double FreeWay(const Ship *ship, const vector3d &dir, double reach, const Body *&what);
+} // namespace SlowMove
+
+class AICmdMove : public AICommand {
+public:
+	enum Kind { STILL, GO, TURN };
+	// GO: goal is a point of the place, and amount the speed. TURN: goal is an axis of the ship, and amount the angle
+	AICmdMove(DynamicBody *dBody, Kind kind, const SlowMove::Place &place, const vector3d &goal, double amount, bool careless);
+	AICmdMove(const Json &jsonObj);
+
+	virtual bool TimeStepUpdate();
+	virtual void SaveToJson(Json &jsonObj);
+	virtual void PostLoadFixup(Space *space);
+	virtual void OnDeleted(const Body *body);
+
+private:
+	bool HoldAttitude(const Ship *ship, double timeStep);
+	void LookAroundTurn(const Ship *ship);
+
+	Kind m_kind;
+	vector3d m_goal;
+	double m_amount; // a turn gets shorter when something is in the way
+	double m_asked;
+	bool m_careless;
+	SlowMove::Place m_place;
+	matrix3x3d m_attitude = matrix3x3d::Identity; // of the ship, in the axes of the place
+	bool m_settled = false;						// the ship does not tumble any more
+	double m_turned = 0.0;
+	// Not saved: found again after loading
+	double m_stalled = 0.0;
+	double m_looked = 0.0;
+	std::vector<vector3d> m_hull;
+	std::string m_blockedBy;
+
+	int m_placeIndex; // used during deserialisation
 };
 
 #endif /* _SHIPAICMD_H */
