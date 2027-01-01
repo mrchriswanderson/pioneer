@@ -29,6 +29,16 @@ metadata:
 - **No game is left running** when a test ends early or fails.
 - Each result shows as soon as it is known. A full run takes about one and a half hours.
 
+## 2027-01-01 -- r3.2 is published
+
+**Work item:** sec. 4.1.2 of the [backlog](backlog.md)
+**Status:** `LIVE-VERIFIED`, partly by scripts only
+
+- [r3.2](https://github.com/mrchriswanderson/pioneer/releases/tag/r3.2), from `4f426e2c8` on `master`: everything below that says "for r3.2". The game code is that of `5ae5f3145`, as in test copy 15. Only documents came after it.
+- The full run: [test-results.md](test-results.md). On the release build the unit test and the copilot's own 20 tests passed. The packed app was started from the download file in hidden windows: the main menu, a new game, and three games saved with r3.1 (docked, in flight on autopilot, and an older game with 18 parts). Ship, money, cargo, parts and place were the same as in r3.1.
+- The release page lists the known faults, what real AIs did in the test copies, and what is untested.
+- `master` says `r4-dev` now.
+
 ## 2026-12-31 -- Who the AI copilot is, a draft (documents only)
 
 **Work item:** B-289, [issue 240](https://github.com/mrchriswanderson/pioneer/issues/240)

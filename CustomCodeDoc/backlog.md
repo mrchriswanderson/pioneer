@@ -23,7 +23,7 @@ copilot that talks with the player and flies the ship.
 | [r2.1](https://github.com/mrchriswanderson/pioneer/releases/tag/r2.1) | r2 with three bugs fixed: B-096, B-106, B-107 | Published 2026-12-28 |
 | [r3](https://github.com/mrchriswanderson/pioneer/releases/tag/r3) | Fly and fight for real: ships that turn like real ships, pirates, friends and deception, new missions, a Log Book, mining, and an AI that changes ship parts | Published 2026-12-29. The rest of B-111 is in r4 |
 | [r3.1](https://github.com/mrchriswanderson/pioneer/releases/tag/r3.1) | A small release: an escape pod, everyone's age, a distress call, find my ship, and an AI that sees the radar and trades ships | Published 2026-12-30. Still open: B-167 and B-171, sec. 4.1.1 |
-| **r3.2** | A small release: realistic mining (Chris, 2026-12-30) | Being built, sec. 4.1.2 |
+| [r3.2](https://github.com/mrchriswanderson/pioneer/releases/tag/r3.2) | Realistic mining (Chris, 2026-12-30), an autopilot that arrives safely, and an AI that gets a stuck ship out of a station and sees pictures of the game | Published 2027-01-01. What is still open: sec. 4.1.2 |
 | **r4** | Screen, maps and flying: radio and notices, the radar, the maps, one panel for everything you click, the autopilot and ships (Chris, 2026-12-31) | Planned, sec. 4.2 |
 | **r4.1** | A better AI copilot (Chris, 2026-12-31) | Planned, sec. 4.2.1 |
 | **r4.2** | Trading, ship parts and crew (Chris, 2026-12-31) | Planned, sec. 4.2.2 |
@@ -1046,6 +1046,7 @@ Refining on board (B-153) and metal for your own station (B-155) are in r6.1. **
 
 | When | What |
 | --- | --- |
+| 2027-01-01 | r3.2 is published (Chris). r4 is next. |
 | 2027-01-01 | New: B-412, a wrong sentence about slowed time before a landing, for r4. |
 | 2027-01-01 | New: B-411, the number behind a name on the system map, proposed for r4. |
 | 2027-01-01 | New: B-410, a ship in a used docking bay stands far from its pad, for r3.2. |
