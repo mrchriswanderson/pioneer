@@ -48,6 +48,7 @@ local FlightLog = require 'modules.FlightLog.FlightLog'
 local Character = require 'Character'
 local Game = require 'Game'
 local Lang = require 'Lang'
+local Mission = require 'Mission'
 local SpaceStation = require 'SpaceStation'
 local ui = require 'pigui'
 local WHAT = require 'modules.DeedsTestWhat'
@@ -102,10 +103,10 @@ local steps = {
 			Game.SaveGame('deeds-one')
 		end,
 		[7] = function()
-			local m = accept()
-			if not m then return say('no second story mission here') end
-			m.due = Game.time - 3 * 86400
-			finish(m)
+			-- a second deed, which the older saved game does not have. The board of one station does not always have two stories
+			local m = Mission.New { type = 'Errand', client = Character.New(), title = 'Late', due = Game.time - 3 * 86400 }
+			m.outcome = 'late'
+			m:Remove()
 			check(newest().result == 'late' and newest().happy == 2, 'three days late: ' .. Deeds.words(newest()))
 		end,
 		[8] = function() Game.SaveGame('deeds-two'); say('deeds %d', #Deeds.find()); say('done') end,
@@ -120,6 +121,8 @@ local steps = {
 
 local frame, menu = 0, 0
 ui.registerModule('game', { id = 'deeds-test', draw = function()
+	local dock = Game.player:GetDockedWith()
+	if not dock or not SpaceStation.adverts[dock] or not next(SpaceStation.adverts[dock]) then return end -- a busy Mac draws before the board is filled
 	frame = frame + 1
 	local step = (steps[WHAT] or steps.load)[frame]
 	if step then step() end
@@ -166,7 +169,7 @@ play() {
 value() { sed -n "s/^.*DEEDTEST $2 //p" "$HOME/$1.txt" | head -n 1; }
 
 cd "$ROOT"
-play new new -sa=0,0,0,0,16
+play new new -sa=0,0,0,0,18
 play two deeds-two
 play one deeds-one
 [ "$(value new deeds)" = "$(value two deeds)" ] || fail "the newer saved game lost a deed"
