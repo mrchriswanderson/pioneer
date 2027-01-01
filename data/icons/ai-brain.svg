@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- FORK: cs55, CustomCodeDoc/change-sets/cs55-ai-button.md
+     The brain on the button of the AI copilot. Drawn for this fork, from nothing else. License: CC BY-SA 3.0, as the game's other art. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <g fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M28 13 C27 7 19 6 17 13 C10 13 7 20 11 25 C5 28 5 37 11 40 C9 47 15 53 21 51 C23 57 28 56 28 50 Z"/>
+    <path d="M36 13 C37 7 45 6 47 13 C54 13 57 20 53 25 C59 28 59 37 53 40 C55 47 49 53 43 51 C41 57 36 56 36 50 Z"/>
+    <path d="M17 24 C21 24 23 21 22 18"/>
+    <path d="M13 34 C19 32 23 35 23 40"/>
+    <path d="M47 24 C43 24 41 21 42 18"/>
+    <path d="M51 34 C45 32 41 35 41 40"/>
+  </g>
+</svg>

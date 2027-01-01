@@ -20,6 +20,14 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2027-01-01 -- A button for the AI copilot, for r4
+
+**Work item:** B-245, [issue 160](https://github.com/mrchriswanderson/pioneer/issues/160)
+**Status:** `LIVE-VERIFIED` in hidden games
+
+- A button with a brain at the bottom of every screen hides and shows the window of the AI copilot. The window comes back as it was, folded or not, and the choice is kept.
+- A dot on the button when the AI asks or has written something, or a pirate wants cargo, and the window cannot be seen. See [cs55](change-sets/cs55-ai-button.md).
+
 ## 2027-01-01 -- r4.1 is the first story release (documents only)
 
 **Work item:** B-414 to B-416, and all open items of r4.1 to r4.3, in the [backlog](backlog.md) sec. 4.2
