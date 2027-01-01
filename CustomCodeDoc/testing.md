@@ -119,6 +119,7 @@ A correction after the full run needs the tests of what it touches again, and th
 
 | When | What |
 | --- | --- |
+| 2027-01-01 | `slow-moves` turns beside a wall in three bays (B-413), and its limit is 900 seconds. |
 | 2027-01-01 | `mining-ship`. |
 | 2027-01-01 | `ship-view`. |
 | 2027-01-01 | `ai-button`. |
