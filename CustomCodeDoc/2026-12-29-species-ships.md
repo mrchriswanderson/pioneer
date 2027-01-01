@@ -9,6 +9,8 @@ metadata:
 
 # Ships for each species
 
+> **Since 2026-12-31 (Chris):** the storyline moved from r5 to r6. Where this document says r5 for the first models and the empty ship, read r6.
+
 **What this is.** One design for B-209 to B-214 in the [backlog](backlog.md). **What this is not:** code, a model, or a promise. Everything is Claude's proposal, unless it says Chris. Every number for a new ship is a first guess.
 
 > **What Chris said (2026-12-29):**

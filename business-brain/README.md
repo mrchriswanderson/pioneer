@@ -17,7 +17,7 @@ The language model comes from outside the game, and we do not control it. What w
 an unofficial project of this fork. The Pioneer developers have no part in it.
 
 **Who is who on board** (Chris, 2026-12-29): you, the player, are the **captain** and give the orders. Your AI is the **first officer**: it plans, flies and talks with you.
-From r4 on there is also the **ship computer**, the machine that runs programs. Other ships have captains of their own, and later some of those are AIs. Some file names and
+From r5 on there is also the **ship computer**, the machine that runs programs. Other ships have captains of their own, and later some of those are AIs. Some file names and
 the setting `PIONEER_CAPTAIN` still say "captain" for your AI, so that links and settings go on working.
 
 | You are... | Open |

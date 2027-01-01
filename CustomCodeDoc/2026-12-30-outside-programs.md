@@ -72,7 +72,7 @@ We take ideas and copy no code. JSON over the web server that we have is enough 
 
 ## 6. Open
 
-1. **The release.** Proposed: r4 for the programs of the ship computer, r5 for outside programs.
+1. **The release.** The programs of the ship computer are in r5 (Chris, 2026-12-31). Proposed: outside programs in r5 too.
 2. **Windows.** The AI bridge does not run there yet, so this would not either.
 3. **A web page as a second screen** (B-247) needs another way in, because the server refuses browsers for safety.
 

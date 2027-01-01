@@ -9,6 +9,8 @@ metadata:
 
 # The technology tree
 
+> **Since 2026-12-31 (Chris):** the storyline moved from r5 to r6. Where this document says r5 for research, read r6.
+
 **What this is.** A draft for B-132 of the [backlog](backlog.md): which technology exists, what can come, and how it moves through the galaxy. **What this is
 not:** code, or a promise. Everything marked **(Proposed)** is Claude's, and every number is a first guess to be tuned in play.
 
@@ -171,8 +173,8 @@ flowchart LR
 | Step | Needs | What it changes | State | Label |
 | --- | --- | --- | --- | --- |
 | **Autopilot, trade computer** | -- | Fly there, know the prices | Game | REAL |
-| **Ship computer, Mark 1** | Autopilot | Runs one short program | r4, B-043 | REAL |
-| **Marks 2 to 4** | Mark before it | Longer programs, more ships in view | r4, B-043 | REAL |
+| **Ship computer, Mark 1** | Autopilot | Runs one short program | r5, B-043 | REAL |
+| **Marks 2 to 4** | Mark before it | Longer programs, more ships in view | r5, B-043 | REAL |
 | **Coded radio** | Mark 2 | Orders and news between your own ships that others cannot read | New | REAL |
 | **Learning modules** | Mark 3 | Trained aim and evasion | B-044 | REAL |
 | **The first officer's memory to carry** | Mark 2 memory | The first officer survives the loss of the ship | r6, B-080 | PLAUSIBLE |

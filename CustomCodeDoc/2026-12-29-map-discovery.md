@@ -9,6 +9,8 @@ metadata:
 
 # A map that you discover
 
+> **Since 2026-12-31 (Chris):** the storyline moved from r5 to r6. Where this document says r5 for the map, the explorers and the trail of clouds, read r6.
+
 **What this is.** A proposal for B-172 in the [backlog](backlog.md): the map shows what somebody has found, not everything that exists. It belongs to research, sec. 10 of the
 [technology tree](2026-12-29-technology-tree.md). **What this is not:** code, or a promise. Everything is **(Proposed)** unless it names Chris or is marked as decided.
 
