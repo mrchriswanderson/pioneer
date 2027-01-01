@@ -70,6 +70,7 @@ the `CustomCode*` folders, `wiki/` and `business-brain/`. **What this is not:** 
 | Read the plan for an AI that makes missions and stories | [2026-12-26-mission-and-story-agent.md](2026-12-26-mission-and-story-agent.md) |
 | Compile the game on a Mac | [mac-build.md](mac-build.md) |
 | Run the tests, or add one | [testing.md](testing.md) |
+| See which tests a release has passed | [test-results.md](test-results.md) |
 | Know what Pioneer's other repositories are, whether we use them, and their licenses | [other-repositories.md](other-repositories.md) |
 | Read the draft plan for a name and a look of our own. Not decided | [2026-12-29-own-identity.md](2026-12-29-own-identity.md) |
 | Take a new upstream version, or see what upstream did | [upstream-merge-and-review.md](upstream-merge-and-review.md) |
