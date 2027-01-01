@@ -52,7 +52,7 @@ the part we look forward to most.
 
 ## 3. What works today, and what does not
 
-| | State on 2026-12-30 |
+| | State on 2027-01-01 |
 | --- | --- |
 | The game on a Mac with Apple Silicon | Published |
 | An AI that talks with you, flies, orbits and docks | Published as [r1](https://github.com/mrchriswanderson/pioneer/releases/tag/r1). It flew to Los Angeles and docked |
@@ -66,6 +66,7 @@ the part we look forward to most.
 | Missions made by an AI | First version, since r2 |
 | Ships that turn like real ships, pirates who can become friends or be fooled, a Log Book, mining by the AI | Published as [r3](https://github.com/mrchriswanderson/pioneer/releases/tag/r3) |
 | An escape pod, a distress call, and an AI that sees the radar and trades ships | Published as [r3.1](https://github.com/mrchriswanderson/pioneer/releases/tag/r3.1). No real AI has used these parts yet |
+| Mining with rocks that have real weight, an autopilot that slows time down and brakes in time, slow moves and pictures for the AI | Published as [r3.2](https://github.com/mrchriswanderson/pioneer/releases/tag/r3.2). Real AIs flew and mined in the test copies |
 | Living stories with people who come back | Planned for r6, may change |
 | Your own industry, and your own station | Planned for r6.1, may change |
 | Captains with ships of their own, an AI explorer, and powers with friends and enemies | Planned for r7, may change |
