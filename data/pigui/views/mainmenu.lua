@@ -202,3 +202,6 @@ local function showMainMenu()
 end -- showMainMenu
 
 ui.registerHandler('mainMenu', showMainMenu)
+
+-- Change log of our fork (oldest first)
+-- 2026-12-30 - cs76: the button "Ships and parts".

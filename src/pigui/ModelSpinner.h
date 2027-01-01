@@ -108,3 +108,6 @@ namespace PiGui {
 		float m_zoomTo;
 	};
 } // namespace PiGui
+
+// Change log of our fork (oldest first)
+// 2026-12-30 - cs76: thrust, animations, tags and a background for the view of ships and parts.

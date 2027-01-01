@@ -312,3 +312,6 @@ void RenderStateCache::ClearBuffers(bool colorBuffer, bool depthBuffer, Color cl
 	if (m_activeRenderState.scissorTest)
 		glEnable(GL_SCISSOR_TEST);
 }
+
+// Change log of our fork (oldest first)
+// 2026-12-30 - cs76: the clear color goes to OpenGL as 0 to 1.

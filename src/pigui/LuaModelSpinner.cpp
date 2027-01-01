@@ -78,3 +78,6 @@ void LuaObject<PiGui::ModelSpinner>::RegisterClass()
 
 	LUA_DEBUG_END(l, 0);
 }
+
+// Change log of our fork (oldest first)
+// 2026-12-30 - cs76: the new functions of the spinner for Lua.
