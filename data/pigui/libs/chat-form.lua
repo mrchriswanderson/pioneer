@@ -107,7 +107,8 @@ function ChatForm:render ()
 
 		self.navButton()
 
-		if ui.button(l.HANG_UP, self.style.buttonSize) or ui.escapeKeyReleased(true) then
+		-- FORK: cs91 -- a talk face to face ends with other words
+		if ui.button(self.goodbye or l.HANG_UP, self.style.buttonSize) or ui.escapeKeyReleased(true) then
 			self:Close()
 		end
 	end)

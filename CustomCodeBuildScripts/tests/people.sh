@@ -10,7 +10,8 @@
 #   FORK: cs90 -- CustomCodeDoc/change-sets/cs90-people.md
 #   People who remember the player: clients of story missions keep their face and home, greet by what
 #   happened last, and forget slowly. A mission that follows another one comes where its client lives,
-#   and begins as the first one ended. It runs people.lua with the game's own Lua and the real
+#   and begins as the first one ended. Also the list of people at a station, and the search for a
+#   person (cs91). It runs people.lua with the game's own Lua and the real
 #   mission files, and starts no game: the world around the scripts is a stand-in.
 #   Started by CustomCodeBuildScripts/test-mac.sh.
 #

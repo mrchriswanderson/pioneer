@@ -75,11 +75,15 @@ for i, name in ipairs { 'Home', 'There', 'Elsewhere' } do
 	s.DistanceTo = function(a, b) return math.abs(a.x - b.x) end
 	s.AddAdvert = function(self, ad) local ref = #log + math.random(1e9); self.board[ref] = ad; return ref end
 	s.RemoveAdvert = function(self, ref) local ad = self.board[ref]; self.board[ref] = nil; ad.onDelete(ref) end
+	s.seed = 'seed' .. i
+	s.GetCommodityPrice = function(_, c) return c.price * (i == 2 and c.name == 'tea' and 0.5 or 1) end
+	s.GetCommodityStock = function(_, c) return c.name ~= 'gone' and 10 or nil end
 	s.IsGroundStation = function() return i == 3 end
 	stations[i] = s
 end
 sol.path = path('Sol', 0)
 sol.DistanceTo = function() return 0 end
+sol.IsCommodityLegal = function() return true end
 
 local stub = {}
 stub.Engine = { rand = { Integer = function(_, a, b) return math.random(a, b) end, Number = function(_, a, b) return b and a + math.random() * (b - a) or math.random() * (a or 1) end }, nowTime = 0 }
@@ -87,25 +91,32 @@ stub.Event = { Register = function(name, f) events[name] = events[name] or {}; t
 stub.Game = { time = 1000 * DAY, system = sol }
 local player = { GetHullPercent = function() return 100 end, GetFlightState = function() return 'DOCKED' end, IsPlayer = function() return true end,
 	GetDockedWith = function() return Docked end,
-	GetComponent = function() return { GetInstalledOfType = function() return {} end, GetFreeSpace = function() return 100 end, AddCommodity = function() end, CountCommodity = function() return 100 end } end }
+	GetComponent = function() return { GetInstalledOfType = function() return {} end, GetFreeSpace = function() return 100 end, AddCommodity = function() end, RemoveCommodity = function() end, CountCommodity = function() return 100 end } end }
 stub.Game.player = player
 stub.Lang = { GetResource = function(name) return lang(name) end }
 stub.Serializer = { RegisterClass = function() end, Register = function(_, name, s, u) saved[name] = { s, u } end }
 stub.Character = { persistent = { player = { missions = {}, reputation = 0, killcount = 0 } } }
 local seed = 0
-stub.Character.New = function(t) t = t or {}; seed = seed + 1; t.seed = seed; return setmetatable(t, { class = 'Character' }) end
+stub.Character.New = function(t) t = t or {}; seed = seed + 1; t.seed = seed; t.name = t.name or t.firstname and t.firstname .. ' ' .. t.surname or 'Stranger ' .. seed; return setmetatable(t, { class = 'Character' }) end
 stub.PlayerState = { AddMoney = function(x) money = money + x end, AddCrime = function() end, GetMoney = function() return money end }
 stub.Format = { Money = function(x) return '$' .. x end, Date = function() return 'a day' end }
 stub.Timer = { CallEvery = function() end }
 stub.Comms = { Message = function(t, who) heard[#heard + 1] = who .. ': ' .. t end, ImportantMessage = function(t, who) heard[#heard + 1] = who .. ': ' .. t end }
 stub.Space = { GetBodies = function() return stations end }
-stub.FileSystem = { ReadDirectory = function()
+stub.FileSystem = { ReadDirectory = function(folder)
 	local out = {}
-	local list = io.popen('ls data/missions/errands')
+	local list = io.popen('ls ' .. (folder and folder:gsub('^data://', 'data/') or 'data/missions/errands'))
 	for name in list:lines() do out[#out + 1] = { name = name } end
 	list:close()
 	return out
 end }
+stub.Rand = { New = function(seed)
+	local x = 0
+	for i = 1, #seed do x = (x * 31 + seed:byte(i)) % 1000003 end
+	return { Integer = function(_, a, b) x = (x * 7919 + 17) % 1000003; return a + x % (b - a + 1) end }
+end }
+local function goods(name) return { name = name, price = 10, purchasable = true, GetName = function() return name end } end
+stub.CommodityType = { registry = { tea = goods 'tea', gone = goods 'gone' }, RegisterCommodity = function() return goods 'crates' end }
 stub.Json = { LoadJson = function(name) return json(read('data/' .. name)) end }
 stub.Passengers = { CountFreeBerths = function() return 1 end, EmbarkPassenger = function() end, DisembarkPassenger = function() end, CheckEmbarked = function() return 1 end }
 stub['modules.Standing.Standing'] = { band = function() end, value = function() return 0 end }
@@ -118,6 +129,7 @@ stub.utils = { round = function(x, n) return math.floor(x / n + 0.5) * n end,
 function logWarning(text) print('warning: ' .. text); failures = failures + 1 end
 
 local REAL = { ['modules.Deeds.Deeds'] = 'data/modules/Deeds/Deeds.lua', ['modules.People.People'] = 'data/modules/People/People.lua',
+	['modules.People.Search'] = 'data/modules/People/Search.lua', ['modules.People.Here'] = 'data/modules/People/Here.lua',
 	['modules.StoryMissions.Check'] = 'data/modules/StoryMissions/Check.lua', Mission = 'data/libs/Mission.lua' }
 local have = {}
 function require(name)
@@ -131,6 +143,7 @@ local Mission = require 'Mission'
 dofile 'data/modules/LogBook/LogBook.lua'
 local Deeds, People = require 'modules.Deeds.Deeds', require 'modules.People.People'
 dofile 'data/modules/StoryMissions/StoryMissions.lua'
+local Search, Here = require 'modules.People.Search', require 'modules.People.Here'
 local Game, missions = stub.Game, stub.Character.persistent.player.missions
 event('onGameStart')
 
@@ -253,6 +266,91 @@ check('she is glad that the player lives', People.greeting(amara):find('ship', 1
 stub['modules.AIBridge.Practice'].active = true
 dock(stations[1]); check('no greeting in practice', #heard, 0)
 stub['modules.AIBridge.Practice'].active = false
+
+-- People here, and the search for a person (cs91)
+local options
+local window = setmetatable({ Clear = function() options = {} end, SetMessage = function(_, t) said = t end, SetFace = function(f, c) f.face = c end,
+	AddOption = function(_, t, i) options[#options + 1] = { t, i } end }, { __index = function() return function() end end })
+local function who(s, note) for _, w in ipairs(Here.list(s)) do if w.note == note then return w end end end
+local function talk(w, option) w.talk(window, 0, option or 0); return said end
+
+newGame()
+local list = Here.list(stations[2])
+check('two or three strangers', #list == 2 or #list == 3, true)
+check('they stay for the week', Here.list(stations[2])[1].char, list[1].char)
+check('the first one knows a low price', talk(list[1]):find('tea', 1, true) ~= nil, true)
+check('nothing is cheap at home', talk(Here.list(stations[1])[1]):find('cheap', 1, true), nil)
+check('without a search there is nothing to ask', #options, 0)
+offer('Medicine for ward four'); ask(stations[1], 'Medicine for ward four', 3)
+to = goes(missions[1]); Game.time = Game.time + DAY; dock(to)
+check('a friend is in the list', Here.list(stations[1])[1].note:match('^friendly: ') ~= nil, true)
+check('she does not ask at once', who(stations[1], 'wants to ask you something'), nil)
+Game.time = Game.time + 4 * DAY
+local w = who(stations[1], 'wants to ask you something')
+check('then she does', w.char.name, 'Amara Osei')
+check('only at home', who(stations[2], 'wants to ask you something'), nil)
+talk(w); check('listening is a choice', #missions, 0)
+talk(w, 1)
+local m = Search.current()
+check('a search has begun', m ~= nil and #m.trail, 2)
+check('she says where to begin', said:find(m.trail[1].name, 1, true) ~= nil, true)
+local function at(p) for _, s in ipairs(stations) do if s.path == p then return s end end end
+local first, last = at(m.trail[1]), at(m.trail[2])
+check('the person is not shown too early', who(last, 'you were looking for them'), nil)
+local stranger = Here.list(last)[1]
+talk(stranger); talk(stranger, 1)
+check('a stranger sends the player on', said:find('I would ask at ' .. first.label, 1, true) ~= nil, true)
+w = who(first, 'may know something'); talk(w)
+check('a tip for the next place', said:find(last.label, 1, true) ~= nil, true)
+check('the way is set', m.location.name, last.label)
+check('the tip can be heard again', talk(who(first, 'told you what they know')), m.heard[1])
+
+-- Saved and loaded in the middle
+local middle = { People = copy(saved.People[1]()), Deeds = copy(saved.Deeds[1]()) }
+event('onGameEnd'); for name, data in pairs(middle) do saved[name][2](data) end; event('onGameStart')
+w = who(last, 'you were looking for them')
+check('found', w.char.name, 'Jonas Reuter')
+talk(w); check('three choices', #options, 3)
+talk(w, 3); check('one answer', said:find('A letter.', 1, true), 1)
+check('and no second choice', #options, 0)
+talk(w, 1); check('the choice stays', m.choice, 'write')
+check('he remembers it', People.value(People.known('Jonas Reuter')), 15)
+w = who(stations[1], 'waits for your news')
+talk(w); check('she hears of it', said:find('He wrote this himself?', 1, true), 1)
+talk(w); check('and the talk can go on', said:find('He wrote this himself?', 1, true), 1)
+check('the search is over', #missions, 0)
+local d = Deeds.find(nil, 1)[1]
+check('the record', d.kind .. d.choice .. d.happy, 'Searchwrite4')
+check('she likes the player more', People.value(People.known('Amara Osei')) > 15, true)
+Game.time = Game.time + 30 * DAY
+check('it comes once', who(stations[1], 'wants to ask you something'), nil)
+dock(last); check('he greets', heard[1]:find('She wrote back.', 1, true) ~= nil, true)
+dock(stations[1]); check('she greets', heard[1]:match('^Amara Osei: .* asks?') ~= nil or heard[1]:find('asked', 1, true) ~= nil, true)
+check('at most five', #Here.list(stations[1]) <= 5, true)
+
+-- One other station is enough, and none is not
+local function again()
+	newGame()
+	offer('Medicine for ward four'); ask(stations[1], 'Medicine for ward four', 3)
+	local there = goes(missions[1]); Game.time = Game.time + DAY; dock(there); Game.time = Game.time + 4 * DAY
+end
+again()
+local all = { stations[1], stations[2], stations[3] }
+stations[3] = nil
+talk(who(stations[1], 'wants to ask you something'), 1)
+check('one other station', #Search.current().trail, 1)
+check('the person is there', who(stations[2], 'you were looking for them') ~= nil, true)
+stations[3] = all[3]; again(); stations[2], stations[3] = nil, nil
+talk(who(stations[1], 'wants to ask you something'), 1)
+check('no other station', Search.current(), nil)
+stations[2], stations[3] = all[2], all[3]
+
+for _, f in ipairs(stub.FileSystem.ReadDirectory('data://missions/searches')) do
+	local def = json(read('data/missions/searches/' .. f.name))
+	check(f.name, table.concat(Search.problems(def), '; '), '')
+	def.tips[1].message, def.choices[1].trust, def.found = 'No.', 50, nil
+	check(f.name .. ', three mistakes', #Search.problems(def), 3)
+end
 
 -- The rules for the files
 local Check = require 'modules.StoryMissions.Check'

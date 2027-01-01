@@ -77,10 +77,12 @@ function M.words(p)
 	return l[M.level(p)] .. (why and ': ' .. why or '')
 end
 
--- What the person says first. It depends on the last deed
+-- What the person says first. It depends on the last deed, or on how the player met them
 function M.greeting(p)
 	local d = M.last(p)
+	if not d and p.says then return p.says end
 	local kind = not d and 'KNOWN' or d.result == 'ship_lost' and 'LOST' or not d.happy and 'KNOWN' or d.happy >= 4 and 'GLAD' or d.happy >= 2 and 'DISAPPOINTED' or 'ANGRY'
+	if d and d.kind == 'Search' then kind = 'SEARCH' end
 	local text = l['GREET_' .. kind .. '_' .. (p.char.seed % VARIANTS + 1)]
 	return string.interp(text, { why = d and Deeds.why(d) or '' })
 end
@@ -88,15 +90,28 @@ end
 -- ---------------------------------------------------------------------------------------------------------------------
 -- To tell
 
--- A story mission has ended. 'home' is where its advert hung, or where the client went as a passenger
-function M.remember(char, home, d)
+local function entry(char, home)
 	local p = S.people[keyOf(char.name)]
 	if not p then
 		p = { id = Deeds.newId(), char = char, since = Game.time, value = 0, at = Game.time }
 		S.people[keyOf(char.name)] = p
 	end
-	p.home, d.person = home, p.id
+	p.home = home
 	settle(p)
+	return p
+end
+
+-- Somebody whom the player found or got to know without working for them (cs91). 'says' is their greeting from now on
+function M.meet(char, home, trust, says)
+	local p = entry(char, home)
+	p.value, p.says, p.greeted = math.max(-100, math.min(100, p.value + trust)), says, Game.time
+	return p
+end
+
+-- A story mission has ended. 'home' is where its advert hung, or where the client went as a passenger
+function M.remember(char, home, d)
+	local p = entry(char, home)
+	d.person = p.id
 	p.value = math.max(-100, math.min(100, p.value + (d.happy and POINTS[d.happy] or 0)))
 	return p
 end

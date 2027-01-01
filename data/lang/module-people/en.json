@@ -1,4 +1,8 @@
 {
+  "ASK_FOR": {
+    "description": "A question of the player",
+    "message": "I am looking for {person}."
+  },
   "COLD": {
     "description": "What a person thinks of the player. The reason may follow after a colon",
     "message": "cold"
@@ -14,6 +18,10 @@
   "GLAD": {
     "description": "What a person thinks of the player. The reason may follow after a colon",
     "message": "glad"
+  },
+  "GOODBYE": {
+    "description": "Button that ends a talk with a person",
+    "message": "Goodbye."
   },
   "GREET_ANGRY_1": {
     "description": "A person whom the player worked for says hello. {why} is a part of a sentence, such as: you came 2 days early",
@@ -55,9 +63,169 @@
     "description": "A person whom the player worked for says hello. {why} is a part of a sentence, such as: you came 2 days early",
     "message": "They told me about your ship. Sit down for a moment. Nobody here blames you."
   },
+  "GREET_SEARCH_1": {
+    "description": "Somebody says hello for whom the player looked for a person",
+    "message": "There is the one who goes and asks. Sit down, I have a minute."
+  },
+  "GREET_SEARCH_2": {
+    "description": "Somebody says hello for whom the player looked for a person",
+    "message": "I still think of it, that you went and asked at every door. Good to see you."
+  },
+  "JOB_1": {
+    "description": "The job of a stranger at a station",
+    "message": "Dock worker"
+  },
+  "JOB_10": {
+    "description": "The job of a stranger at a station",
+    "message": "Night guard"
+  },
+  "JOB_2": {
+    "description": "The job of a stranger at a station",
+    "message": "Cook"
+  },
+  "JOB_3": {
+    "description": "The job of a stranger at a station",
+    "message": "Pilot without a ship"
+  },
+  "JOB_4": {
+    "description": "The job of a stranger at a station",
+    "message": "Welder"
+  },
+  "JOB_5": {
+    "description": "The job of a stranger at a station",
+    "message": "Student"
+  },
+  "JOB_6": {
+    "description": "The job of a stranger at a station",
+    "message": "Cleaner"
+  },
+  "JOB_7": {
+    "description": "The job of a stranger at a station",
+    "message": "Cargo clerk"
+  },
+  "JOB_8": {
+    "description": "The job of a stranger at a station",
+    "message": "Musician"
+  },
+  "JOB_9": {
+    "description": "The job of a stranger at a station",
+    "message": "Engineer on leave"
+  },
+  "NOTE_ASKS": {
+    "description": "Beside a person in the list of people at a station",
+    "message": "wants to ask you something"
+  },
+  "NOTE_FOUND": {
+    "description": "Beside a person in the list of people at a station",
+    "message": "you were looking for them"
+  },
+  "NOTE_KNOWS": {
+    "description": "Beside a person in the list of people at a station",
+    "message": "may know something"
+  },
+  "NOTE_STRANGER": {
+    "description": "Beside a person in the list of people at a station",
+    "message": "you have not met"
+  },
+  "NOTE_TOLD": {
+    "description": "Beside a person in the list of people at a station",
+    "message": "told you what they know"
+  },
+  "NOTE_WAITS": {
+    "description": "Beside a person in the list of people at a station",
+    "message": "waits for your news"
+  },
+  "PEOPLE_HERE": {
+    "description": "Heading of a list in the lobby of a station",
+    "message": "People here"
+  },
+  "SEARCH": {
+    "description": "A kind of mission: to find a person",
+    "message": "Search"
+  },
+  "SEARCH_ASKS": {
+    "description": "Somebody wants to ask for a favor",
+    "message": "Do you have a moment? There is something that I would not put on a board."
+  },
+  "SEARCH_FOUND": {
+    "description": "Where a search stands",
+    "message": "You found {person}. {client} waits for your news at {station}."
+  },
+  "SEARCH_LEAD": {
+    "description": "Where a search stands",
+    "message": "You are looking for {person}. Ask at {station}."
+  },
+  "SEARCH_LISTEN": {
+    "description": "An answer of the player",
+    "message": "I am listening."
+  },
+  "SEARCH_NEXT": {
+    "description": "Label in the details of a search",
+    "message": "Where to ask next"
+  },
+  "SEARCH_NO_PLACE": {
+    "description": "Somebody decides not to ask",
+    "message": "No, forget it. I would not know where you could begin."
+  },
+  "SEARCH_WHOM": {
+    "description": "Label in the details of a search",
+    "message": "Whom"
+  },
   "SHIP_LOST": {
     "description": "Why a person thinks so",
     "message": "your ship was lost on the way"
+  },
+  "STRANGER_PRICE": {
+    "description": "A stranger talks about a low price at this station",
+    "message": "If you buy anything here, look at this: {goods}. You will not often see it so cheap."
+  },
+  "STRANGER_SEARCH": {
+    "description": "A stranger answers a question about a person",
+    "message": "{person}? Never heard the name. But if they say {station}, then I would ask at {station}."
+  },
+  "TALK": {
+    "description": "Button beside a person",
+    "message": "Talk"
+  },
+  "TALK_1": {
+    "description": "Small talk of a stranger at a station",
+    "message": "I have been on a break since this morning. Nobody has noticed."
+  },
+  "TALK_10": {
+    "description": "Small talk of a stranger at a station",
+    "message": "Keep a little fuel for the way home. My grandfather said that, and he came home."
+  },
+  "TALK_2": {
+    "description": "Small talk of a stranger at a station",
+    "message": "Do you hear that? No? Good. Yesterday you would have."
+  },
+  "TALK_3": {
+    "description": "Small talk of a stranger at a station",
+    "message": "My first ship was smaller than this room. I miss it every day, but not its smell."
+  },
+  "TALK_4": {
+    "description": "Small talk of a stranger at a station",
+    "message": "They have changed the coffee. Everybody is very polite about it."
+  },
+  "TALK_5": {
+    "description": "Small talk of a stranger at a station",
+    "message": "If somebody offers you a shortcut, ask why they are still here."
+  },
+  "TALK_6": {
+    "description": "Small talk of a stranger at a station",
+    "message": "I am waiting for a parcel. It has seen more of space than I have."
+  },
+  "TALK_7": {
+    "description": "Small talk of a stranger at a station",
+    "message": "Everybody who leaves says that they will write. I have a box for the letters. It is a small box."
+  },
+  "TALK_8": {
+    "description": "Small talk of a stranger at a station",
+    "message": "You came in quite gently. We bet on it, and you cost me my dessert."
+  },
+  "TALK_9": {
+    "description": "Small talk of a stranger at a station",
+    "message": "My mother says that the stars look the same everywhere. She has never looked from here."
   },
   "UNSURE": {
     "description": "What a person thinks of the player. The reason may follow after a colon",
