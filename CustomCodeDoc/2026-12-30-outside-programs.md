@@ -9,7 +9,7 @@ metadata:
 
 # Programs outside the game
 
-**What this is.** How another program on the same computer can read what the ship does (B-331, [issue 292](https://github.com/mrchriswanderson/pioneer/issues/292)). Proposed for r5. **What this is not:** code, and not the programs of the ship computer. Those run inside the game, from r4.
+**What this is.** How another program on the same computer can read what the ship does (B-331, [issue 292](https://github.com/mrchriswanderson/pioneer/issues/292)). For r5 (Chris, 2026-12-31). **What this is not:** code, and not the programs of the ship computer. Those run inside the game, from r4.
 
 > **Chris, 2026-12-30:** "We might even want to think about this as a API that could be used by attached programs a long with the MCP code."
 
@@ -72,7 +72,7 @@ We take ideas and copy no code. JSON over the web server that we have is enough 
 
 ## 6. Open
 
-1. **The release.** The programs of the ship computer are in r5 (Chris, 2026-12-31). Proposed: outside programs in r5 too.
+1. **The release.** The programs of the ship computer are in r5 (Chris, 2026-12-31). Outside programs are in r5 too (Chris, 2026-12-31).
 2. **Windows.** The AI bridge does not run there yet, so this would not either.
 3. **A web page as a second screen** (B-247) needs another way in, because the server refuses browsers for safety.
 

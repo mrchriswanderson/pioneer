@@ -9,6 +9,8 @@ metadata:
 
 # Stray clouds, and living far from home
 
+> **Since 2026-12-31 (Chris):** the clouds and the pod's way home are in **r6**, ice and the workshop in **r6.1**. The [backlog](backlog.md) is right where a release below differs.
+
 **What this is.** Two designs: a hyperspace cloud that takes you to a random place (sec. 1 to 7, B-277), and what you live from when you are far away (sec. 8, B-278). Sec. 8 also stands without the clouds. Issues: [206](https://github.com/mrchriswanderson/pioneer/issues/206) and [207](https://github.com/mrchriswanderson/pioneer/issues/207).
 **What this is not:** code, or a promise. Everything is **(Proposed)** unless it names Chris. Every number is a first guess, except where a calculation is named.
 

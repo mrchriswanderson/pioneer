@@ -9,7 +9,7 @@ metadata:
 
 # Pirates, alliances and deception
 
-> **Since 2026-12-31 (Chris):** the storyline moved from r5 to r6. Where this document says r5 for bounty hunters, the Marauders, smugglers, Lurers and stories with bands, read r6. Ghost ships stay in r5, with cloaking.
+> **Since 2026-12-31 (Chris):** bounty hunters, the Marauders, smugglers, Lurers and stories with bands are in **r6**, ghost ships in r5 with cloaking, the AI captains in **r7**. The [backlog](backlog.md) is right where a release below differs.
 
 **What this is.** A design for types of pirates (B-078), making friends (B-079) and faking a scan (B-077) in the [backlog](backlog.md). **What this is
 not:** code. Chris chose the releases on 2026-12-26 (sec. 9). Every number here is **(Proposed)** by Claude, to be tuned in the practice fights (B-061).

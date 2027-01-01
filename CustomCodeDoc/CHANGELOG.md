@@ -20,6 +20,15 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-31 -- r4 in four releases, after a review of every open item (documents only)
+
+**Work item:** all open items of r4, in the [backlog](backlog.md) sec. 4.2 to 4.5
+**Status:** `COMMITTED`, a plan
+
+- **r4** is screen, maps and flying, **r4.1** the AI copilot, **r4.2** trading, parts and crew, **r4.3** the sensors that work without a ship computer (Chris, form cloud-1231-ea49).
+- **r6.1** is new: industry and the station of your own. The AI captains move from r6 to **r7**, with the factions.
+- The issues on GitHub have the same releases. Each design whose release changed has a note at its top.
+
 ## 2026-12-31 -- The ship computer moves to r5, and the storyline to r6 (documents only)
 
 **Work item:** B-040, B-043 and others, in the [backlog](backlog.md) sec. 4.2 to 4.4
