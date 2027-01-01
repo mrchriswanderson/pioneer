@@ -12,7 +12,7 @@ metadata:
 **What this is.** Every change we carry in one of upstream's files. Check each upstream merge against it, because a merge
 can undo a change without any error.
 
-**The next number is cs88.** cs86 is on a branch of its own. cs78 and cs83 are on branches of their own. cs13 was not used here. cs28, cs31, cs43, cs44, cs46, cs48 to cs50, cs55, cs60, cs65 to cs71, cs73 and cs75 to cs77 are on branches of their own or kept for one. cs64 is a design only. Numbers are never used twice.
+**The next number is cs90.** cs86 is on a branch of its own. cs78 and cs83 are on branches of their own. cs13 was not used here. cs28, cs31, cs43, cs44, cs46, cs48 to cs50, cs55, cs60, cs65 to cs71, cs73 and cs75 to cs77 are on branches of their own or kept for one. cs64 is a design only. Numbers are never used twice.
 
 | # | Change set | Status | Document | Work item |
 | --- | --- | --- | --- | --- |
@@ -24,6 +24,7 @@ can undo a change without any error.
 | cs06 | The version on the screen | `COMMITTED` | [cs06-version-on-screen.md](cs06-version-on-screen.md) | B-074 |
 | cs07 | Missions with a story, and the agent that writes them | `LIVE-VERIFIED` | [cs07-story-missions.md](cs07-story-missions.md) | B-069 |
 | cs08 | Scanning ships, pilots with different skill, the chance of winning | `COMMITTED` | [cs08-scan-and-pilots.md](cs08-scan-and-pilots.md) | B-072, B-075, B-076 |
+| cs89 | The game remembers what you did, and if the client was happy | On a branch, for r4.1 | [cs89-deeds.md](cs89-deeds.md) | B-415, B-414, their base |
 | cs86 | Shift with right or left goes through the views | `LIVE-VERIFIED` | [cs86-shift-views.md](cs86-shift-views.md) | B-378 |
 | cs87 | The autopilot says in the comms log what it does | On a branch, for r4 | [cs87-autopilot-says.md](cs87-autopilot-says.md) | B-385 |
 | cs85 | Automatic runs: the game runs at once, and the AI may fly if the player allowed it | `LIVE-VERIFIED` | [cs85-automatic-runs.md](cs85-automatic-runs.md) | B-375 |
@@ -126,6 +127,7 @@ What an upstream merge could break, per change set.
 - **cs32:** upstream may add an autopilot command of its own at the end of `CmdName` in `src/ShipAICmd.h`. The number is in saved games, so ours must then move behind it. It may also change
   `Projectile::StaticUpdate`, `AICmdKamikaze`, which catches the pieces, or the groups of `GunManager`. Then run the test `mining`.
 - **cs37:** upstream may change how far the radar or the labels in space reach. `verify-fork.sh` then fails: take the new numbers into `Sensors.lua`.
+- **cs89:** upstream may end its missions without `Mission:Remove`, or add a kind of mission: then give it a role in `data/modules/Deeds/Deeds.lua`. Then run the test `deeds`.
 - **cs86:** upstream may add, move or rename a button in `fx-window.lua`, or a view: then change `order` in `data/pigui/modules/view-keys.lua`. Then run the test `arrow-keys`.
 - **cs87:** upstream may change `AICmdDock::TimeStepUpdate`, or let the autopilot speak itself: then drop ours.
 - **cs85:** upstream may change how `GameConfig` takes the options of the command line. An option that begins with `AiMay` must still be ignored. Then run the test `automatic-run`.

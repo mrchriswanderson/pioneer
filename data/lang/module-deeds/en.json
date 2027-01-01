@@ -1,0 +1,66 @@
+{
+  "ANGRY": {
+    "description": "How a client felt about a mission that has ended. The reasons follow after a colon",
+    "message": "angry"
+  },
+  "CONTENT": {
+    "description": "How a client felt about a mission that has ended. The reasons follow after a colon",
+    "message": "content"
+  },
+  "DAYS": {
+    "description": "A length of time. {count} is 2 or more",
+    "message": "{count} days"
+  },
+  "DELIGHTED": {
+    "description": "How a client felt about a mission that has ended. The reasons follow after a colon",
+    "message": "delighted"
+  },
+  "DISAPPOINTED": {
+    "description": "How a client felt about a mission that has ended. The reasons follow after a colon",
+    "message": "disappointed"
+  },
+  "GLAD": {
+    "description": "How a client felt about a mission that has ended. The reasons follow after a colon",
+    "message": "glad"
+  },
+  "HOURS": {
+    "description": "A length of time. {count} is 2 or more",
+    "message": "{count} hours"
+  },
+  "ONE_HOUR": {
+    "description": "A length of time",
+    "message": "an hour"
+  },
+  "WHY_CARGO_LOST": {
+    "description": "Why a client felt so",
+    "message": "a part of the cargo was lost"
+  },
+  "WHY_DONE": {
+    "description": "Why a client felt so",
+    "message": "the work is done"
+  },
+  "WHY_EARLY": {
+    "description": "Why a client felt so. {time} is a length of time, such as 2 days",
+    "message": "you came {time} early"
+  },
+  "WHY_FAILED": {
+    "description": "Why a client felt so",
+    "message": "the work was not done"
+  },
+  "WHY_FIGHT": {
+    "description": "Why a client felt so",
+    "message": "there was a fight on the way"
+  },
+  "WHY_LATE": {
+    "description": "Why a client felt so. {time} is a length of time, such as 2 days",
+    "message": "you came {time} late"
+  },
+  "WHY_ON_TIME": {
+    "description": "Why a client felt so",
+    "message": "you came in time"
+  },
+  "WHY_PASSENGER_LOST": {
+    "description": "Why a client felt so",
+    "message": "the passenger was not on board"
+  }
+}

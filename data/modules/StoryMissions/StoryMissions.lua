@@ -328,7 +328,7 @@ local onChat = function(form, ref, option)
 			type = 'Errand', client = ad.client, title = ad.title, request = ad.request, late = ad.late, by = ad.by,
 			start = ad.start, stops = ad.stops, at = 1, location = ad.stops[1].path, destination = ad.stops[1].path, reward = ad.reward, due = ad.due,
 			danger = ad.danger, ambush = ad.danger and pickAmbush(ad.danger, ad.stops),
-			passenger = ad.passenger, talk = ad.talk, band = ad.band,
+			passenger = ad.passenger, talk = ad.talk, band = ad.band, story = ad.story,
 		}
 		if tonsOf(ad) then
 			mission.cargotype, mission.amount = crates, tonsOf(ad)
@@ -390,7 +390,7 @@ local function advertise(def, by, station)
 	if danger then reward = utils.round(reward * DANGER[danger].pay + DANGER[danger].extra, 5) end
 	place {
 		danger = danger, tons = def.cargo and CARGO[def.cargo].tons or danger and DANGER[danger].tons or nil, passenger = def.passenger or nil, talk = def.on_the_way,
-		band = def.pirates and Standing.band() or nil,
+		band = def.pirates and Standing.band() or nil, story = by == 'catalog' and def.id or nil,
 		title = def.title, advert = def.advert, request = def.request, late = def.late, by = by, urgent = def.urgency == 'high',
 		client = makeClient(def.client), station = station, start = station.path, stops = stops, reward = reward,
 		due = utils.round(Game.time + time, 900), timeout = Game.time + time / 2,
@@ -453,7 +453,9 @@ local function tell(m, text)
 	M.heard(m.client.name .. ': ' .. text)
 end
 
-local function close(m, i, change)
+-- 'outcome' is for Deeds.lua (cs89): how it ended, in one of its words
+local function close(m, i, change, outcome)
+	m.outcome = outcome
 	if m.amount then hold():RemoveCommodity(crates, m.amount) end
 	if m.passenger then Passengers.DisembarkPassenger(Game.player, m.client) end
 	if m.band then -- the law does not hear of it, but they do
@@ -473,15 +475,15 @@ local onPlayerDocked = function(_, station)
 		if m.stops[m.at].path == station.path then
 			if Game.time > m.due then
 				tell(m, m.late and fill(m.late, m) or l.TOO_LATE)
-				close(m, i, -REPUTATION)
+				close(m, i, -REPUTATION, 'late')
 				ended(m.title, m.by, 'the player came too late')
 			elseif m.passenger and Passengers.CheckEmbarked(Game.player, { m.client }) < 1 then
 				tell(m, l.LEFT_BEHIND)
-				close(m, i, -REPUTATION)
+				close(m, i, -REPUTATION, 'passenger_lost')
 				ended(m.title, m.by, 'the passenger was not on board')
 			elseif m.amount and m.at == #m.stops and hold():CountCommodity(crates) < m.amount then
 				tell(m, l.LOST_CARGO)
-				close(m, i, -REPUTATION)
+				close(m, i, -REPUTATION, 'cargo_lost')
 				ended(m.title, m.by, 'a part of the cargo was lost on the way')
 			else
 				m.last = m.stops[m.at].message
@@ -489,7 +491,7 @@ local onPlayerDocked = function(_, station)
 				if m.at == #m.stops then
 					PlayerState.AddMoney(m.reward)
 					Comms.Message(string.interp(l.PAID, { cash = Format.Money(m.reward, false) }), m.client.name)
-					close(m, i, REPUTATION)
+					close(m, i, REPUTATION, 'done')
 					ended(m.title, m.by, 'finished in time')
 				else
 					m.at = m.at + 1
@@ -590,6 +592,7 @@ Event.Register('onPlayerShipLost', function()
 		local m = S.missions[i]
 		if m.amount or m.passenger then
 			if m.passenger then Passengers.DisembarkPassenger(Game.player, m.client) end
+			m.outcome = 'ship_lost'
 			m:Remove()
 			table.remove(S.missions, i)
 			ended(m.title, m.by, "the player's ship was lost on the way")

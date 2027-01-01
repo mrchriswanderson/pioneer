@@ -7,6 +7,7 @@
 -- shows them and exports them. This file only listens, and gives the AI a short version to read.
 
 local Character = require 'Character'
+local Deeds = require 'modules.Deeds.Deeds' -- cs89
 local Event = require 'Event'
 local FlightLog = require 'modules.FlightLog.FlightLog'
 local FlightLogEntry = require 'modules.FlightLog.FlightLogEntries'
@@ -116,7 +117,7 @@ function Mission.New(template)
 	if place then parts[#parts + 1] = string.interp(l.TO, { place = place }) end
 	if m.reward and m.reward > 0 then parts[#parts + 1] = string.interp(l.REWARD, { cash = Format.Money(m.reward, false) }) end
 	if m.due and m.due > 0 then parts[#parts + 1] = string.interp(l.DUE, { date = Format.Date(m.due) }) end
-	m.accepted_at = Game.time
+	Deeds.taken(m)
 	add('Mission', table.concat(parts, '. '))
 	return m
 end
@@ -127,9 +128,12 @@ function Mission.Remove(m)
 	local now, sum = Character.persistent.player.reputation, paid.at == Game.time and paid.sum or 0
 	local change = now - (reputation or now)
 	reputation, paid.sum = now, 0
-	local how = (m.status == 'FAILED' or change < 0) and l.FAILED or (m.status == 'COMPLETED' or sum > 0 or change > 0) and l.DONE or l.ENDED
-	local parts = { about(m, how), sum > 0 and string.interp(l.PAID, { cash = Format.Money(sum, false) }) or l.NOT_PAID }
+	local how = (m.status == 'FAILED' or change < 0) and 'failed' or (m.status == 'COMPLETED' or sum > 0 or change > 0) and 'done' or 'ended'
+	local deed = Deeds.ended(m, how, sum) -- cs89
+	local parts = { about(m, l[how:upper()]), sum > 0 and string.interp(l.PAID, { cash = Format.Money(sum, false) }) or l.NOT_PAID }
 	if m.accepted_at then parts[#parts + 1] = string.interp(l.ACCEPTED_ON, { date = Format.Date(m.accepted_at) }) end
+	local felt = Deeds.words(deed)
+	if felt and m.client then parts[#parts + 1] = string.interp(l.FELT, { client = m.client.name, felt = felt }) end
 	add('Mission', table.concat(parts, '. '))
 end
 
