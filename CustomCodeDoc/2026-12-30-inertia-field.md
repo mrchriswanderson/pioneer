@@ -2,7 +2,7 @@
 name: 2026-12-30-inertia-field
 description: The design of the inertia field, a device that lets a ship turn as if it had 25% or 10% of its weight, and of power generators, their fuels and heat -- how a shield generator runs the field, what it does to shields and cargo weight and its limits. Read it before any work on turning technology or shield generators.
 metadata:
-  status: draft -- decided by Chris on 2026-12-30: two fields, 25% and 10%, 20 seconds for each charge, no couch. On 2026-12-31: the part is called Inertia Field Dampener, is sold in shops of tech level 9 and more, and comes in r4, and a later upgrade brings it to 10%. The rest is a proposal, and nothing is built
+  status: "draft -- decided by Chris on 2026-12-30: two fields, 25% and 10%, 20 seconds for each charge, no couch. On 2026-12-31: the part is called Inertia Field Dampener, is sold in shops of tech level 9 and more, and comes in r4, and a later upgrade brings it to 10%. The rest is a proposal, and nothing is built"
   owner: Chris
   written: 2026-12-30
 ---
