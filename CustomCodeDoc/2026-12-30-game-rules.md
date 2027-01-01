@@ -9,6 +9,8 @@ metadata:
 
 # The rules of your game
 
+> **Since 2026-12-31 (Chris):** the page is in **r6**, with life support. The three boxes for the AI copilot (B-289) are in **r4.1**. The [backlog](backlog.md) is right where a release below differs.
+
 **What this is.** One page in the New Game window for the choices that make a game easy or hard: B-310, [issue 264](https://github.com/mrchriswanderson/pioneer/issues/264).
 **What this is not:** code, or a promise. Everything is **(Proposed)** unless it names Chris.
 
@@ -67,7 +69,7 @@ Read in the code at `5ac92c9a0`. **Nothing was run in the game.**
 | --- | --- | --- | --- |
 | **Life support** ([design](2026-12-30-life-support.md)) | Off, Simple, Full | **Full (Chris)** | r5, B-303 |
 | **Parts that fail** ([design](2026-12-30-damage-and-towing.md) sec. 8) | Off, Hits and crashes, Everything | **Hits and crashes (Chris)** | r7, B-290 |
-| **AI Copilot control** ([design](2026-12-30-first-officer-in-the-world.md) sec. 2) | Three check boxes (Chris): "The AI may save and load", "The AI may pause the game", and "The AI may go to sleep by itself" | Pause: on. Save and load, and sleep: off. **All decided (Chris)** | B-289, r4 (Chris). Until this page comes, the boxes are only in Options |
+| **AI Copilot control** ([design](2026-12-30-first-officer-in-the-world.md) sec. 2) | Three check boxes (Chris): "The AI may save and load", "The AI may pause the game", and "The AI may go to sleep by itself". **A fourth since 2026-12-31 (Chris):** "The AI may take pictures", built in [cs81](change-sets/cs81-ai-pictures.md) | Pictures: on (Proposed). Pause: on. Save and load, and sleep: off. **All decided (Chris)** | B-289, r4 (Chris). Until this page comes, the boxes are only in Options |
 
 - **A line appears only when its feature is in the game.** In r5 the page may have one or two lines. That is fine.
 - **Life support and failing parts meet at the recycler.** One rule each, so that nobody has to guess: **"Parts that fail" decides whether anything breaks,** and from what. "Full" life support adds the recycler and leaks to the things that can break. With failing parts off, the recycler never breaks, also in Full.
@@ -126,6 +128,7 @@ Read in the code at `5ac92c9a0`. **Nothing was run in the game.**
 
 | When | What |
 | --- | --- |
+| 2026-12-31 | A fourth box for the AI: pictures (Chris). |
 | 2026-12-31 | The three boxes for the AI come in r4, in Options under "AI Copilot control", and pausing starts on (Chris). This page shows them from r5 (Proposed). |
 | 2026-12-31 | The line for the AI becomes two check boxes, one of them for pausing (Chris). |
 | 2026-12-30 | Chris: failing parts start with *Hits and crashes*. The release and old saved games are marked as working assumptions. |

@@ -6,7 +6,9 @@
 
 #include "aibridge/LuaAiBridge.h"
 
+#include "FileSystem.h"
 #include "Json.h"
+#include "Pictures.h"
 #include "SaveGameManager.h"
 #include "aibridge/AiBridge.h"
 #include "lua/Lua.h"
@@ -58,6 +60,39 @@ static int l_allow_saves(lua_State *l)
 	return 0;
 }
 
+// FORK: cs81 -- CustomCodeDoc/change-sets/cs81-ai-pictures.md
+// taken = AIBridge.TakePicture(max_width) -- the picture that is on the screen now, for the AI. False while one is being made
+static int l_take_picture(lua_State *l)
+{
+	lua_pushboolean(l, Pictures::TakeForAI(int(luaL_checkinteger(l, 1))));
+	return 1;
+}
+
+static int PushPicture(lua_State *l, const Pictures::Result &picture)
+{
+	lua_pushstring(l, picture.file.c_str());
+	lua_pushinteger(l, picture.width);
+	lua_pushinteger(l, picture.height);
+	return 3;
+}
+
+// file, width, height = AIBridge.NextPicture() -- nil until it is finished. The file is '' when it failed
+static int l_next_picture(lua_State *l)
+{
+	Pictures::Result picture;
+	return Pictures::NextForAI(picture) ? PushPicture(l, picture) : 0;
+}
+
+// file, width, height, folder = AIBridge.NextPlayerPicture() -- the same for one that the player took with F12
+static int l_next_player_picture(lua_State *l)
+{
+	Pictures::Result picture;
+	if (!Pictures::NextForPlayer(picture)) return 0;
+	PushPicture(l, picture);
+	lua_pushstring(l, FileSystem::JoinPath(FileSystem::userFiles.GetRoot(), Pictures::FOLDER).c_str());
+	return 4;
+}
+
 void LuaAiBridge::Register()
 {
 	lua_State *l = Lua::manager->GetLuaState();
@@ -69,6 +104,9 @@ void LuaAiBridge::Register()
 		{ "Reply", l_reply },
 		{ "IsWaiting", l_is_waiting },
 		{ "AllowSaves", l_allow_saves },
+		{ "TakePicture", l_take_picture }, // cs81
+		{ "NextPicture", l_next_picture },
+		{ "NextPlayerPicture", l_next_player_picture },
 		{ 0, 0 }
 	};
 
@@ -79,3 +117,6 @@ void LuaAiBridge::Register()
 
 	LUA_DEBUG_END(l, 0);
 }
+
+// Change log (oldest first)
+// 2026-12-31 - cs81: TakePicture, NextPicture and NextPlayerPicture.

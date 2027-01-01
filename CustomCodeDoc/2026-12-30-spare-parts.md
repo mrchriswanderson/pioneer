@@ -9,6 +9,8 @@ metadata:
 
 # Spare parts in the hold
 
+> **Since 2026-12-31 (Chris):** spare parts come in **r4.2**. The [backlog](backlog.md) is right where a release below differs.
+
 **What this is.** A design for B-312, [issue 266](https://github.com/mrchriswanderson/pioneer/issues/266). It continues [cs64](change-sets/cs64-keep-parts.md), where parts move to a new ship.
 **What this is not:** code, or a promise. Everything is **(Proposed)** unless it names Chris. Every number that is not from the game's files is a first guess.
 

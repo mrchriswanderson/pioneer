@@ -253,6 +253,8 @@ namespace Graphics {
 		};
 
 		virtual bool Screendump(ScreendumpState &sd) { return false; }
+		// FORK: cs81 -- what was drawn in this frame, read before SwapBuffers, so never anything but the game's own picture
+		virtual bool ReadFrame(ScreendumpState &sd) { return false; }
 
 		Stats &GetStats() { return m_stats; }
 
@@ -277,3 +279,6 @@ namespace Graphics {
 } // namespace Graphics
 
 #endif
+
+// Change log (oldest first)
+// 2026-12-31 - cs81: ReadFrame, for pictures of the game.

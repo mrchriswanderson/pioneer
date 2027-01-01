@@ -37,6 +37,7 @@ class Sensors;
 class ShipController;
 class Space;
 class GunManager;
+namespace SlowMove { struct Place; } // FORK: cs79
 
 struct CollisionContact;
 struct HeatGradientParameters_t;
@@ -99,6 +100,9 @@ public:
 	virtual void OnDocked(SpaceStation *, int port);
 	virtual void OnUndocked(SpaceStation *, int port);
 	bool JustLeftBay() const; // FORK: cs53 -- the ship may still be inside the station
+	const vector3d &GetWayOut() const { return m_wayOut; } // FORK: cs53, in the axes of the station
+	const vector3d &GetWayOutFrom() const { return m_wayOutFrom; } // FORK: cs53, where the bay released it, in the axes of the station
+	void EndWayOut() { m_leftBayAt = -INFINITY; } // FORK: cs53
 	virtual void OnLanded(Body *);
 	virtual void OnTakeoff(Body *);
 
@@ -212,6 +216,10 @@ public:
 	void AIDock(SpaceStation *target);		// Note: defined in Ship-AI.cpp
 	void AIFlyTo(Body *target);				// Note: defined in Ship-AI.cpp
 	void AIOrbit(Body *target, double alt); // Note: defined in Ship-AI.cpp
+	void AIMove(int kind, const SlowMove::Place &place, const vector3d &goal, double amount, bool careless); // FORK: cs79 -- CustomCodeDoc/change-sets/cs79-slow-moves.md
+	bool AIIsSlowMove() const; // FORK: cs79
+	virtual bool MovesAlongWith(const Body *station) const; // FORK: cs79 -- it flies relative to a station that turns
+	bool AIIsPushing() const; // FORK: cs79 -- a slow move to another place
 	void AIHoldPosition();					// Note: defined in Ship-AI.cpp
 
 	void AIBodyDeleted(const Body *const body){}; // Note: defined in Ship-AI.cpp // todo: signals
@@ -347,6 +355,8 @@ private:
 	bool m_forceWheelUpdate;
 	float m_launchLockTimeout;
 	double m_leftBayAt = -INFINITY; // FORK: cs53, game time at which the ship came out of its bay
+	vector3d m_wayOut = vector3d(0.0); // FORK: cs53, where its nose pointed then
+	vector3d m_wayOutFrom = vector3d(0.0); // FORK: cs53, and where it was
 	float m_wheelState;
 	int m_wheelTransition;
 
@@ -374,6 +384,9 @@ private:
 	std::string m_shipName;
 
 	double m_hydrogenScoopedAccumulator = 0;
+	// FORK: cs88 -- CustomCodeDoc/change-sets/cs88-pioneer-repairs.md
+	enum class FuelScoopUIPhase : uint8_t { INACTIVE = 0, MAIN_TANK, CARGO };
+	FuelScoopUIPhase m_fuelScoopUIPhase = FuelScoopUIPhase::INACTIVE;
 
 	double m_latestSpawnTime = 0.0;
 
@@ -403,3 +416,15 @@ public:
 };
 
 #endif /* _SHIP_H */
+
+//====================================================================================\
+// Change Log (oldest first; add new entries at the end)
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+// 2026-12-28 - cs22: Scripts can charge shields.
+// 2026-12-29 - cs29: The escape pod comes before the player's death.
+// 2026-12-29 - cs32: The command that shoots at the ground of an asteroid.
+// 2026-12-30 - cs52: The command that catches or breaks a rock.
+// 2026-12-31 - cs53: The ship knows where its bay points, for the way out of a station.
+// 2026-12-31 - cs79: The command of the slow moves.
+// 2027-01-01 - cs88: What the fuel scoop fills now.
+//------------------------------------------------------------------------------------/

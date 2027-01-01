@@ -9,6 +9,8 @@ metadata:
 
 # The AI as an implant, and backups for the ship
 
+> **Since 2026-12-31 (Chris):** the ship computer is in r5, so the first step here, r4.1, is now r5.1. The storyline, with the lost explorers and the simple PMU, moved from r5 to r6.
+
 **What this is.** One design for B-204 to B-208 in the [backlog](backlog.md), and for the memory of B-080 that they build on. **What this is not:** code, or a promise. **Everything is Claude's proposal, unless it says
 Chris.** Every number is a first guess.
 

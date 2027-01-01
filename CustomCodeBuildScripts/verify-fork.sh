@@ -3,15 +3,16 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/verify-fork.sh
-# Version: 1.40.0
-# Changed: 2026-12-30 10:50:00 AM PST
+# Version: 1.51.0
+# Changed: 2027-01-01 01:10:00 PM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   Is this fork still in order? Run it before every hand-off and during every upstream merge.
 #   Read-only and offline: it changes nothing and fetches nothing.
 #   It checks the remotes, the branch, that we carry the recorded upstream commit, that the
 #   license files are upstream's, that every upstream file we changed is in a change set, the
-#   guards, and that our own files are ASCII.
+#   guards, that our own files are ASCII, and that the header of every Markdown file can be read
+#   as YAML (needs ruby, which a Mac has).
 #
 #   Usage:
 #     CustomCodeBuildScripts/verify-fork.sh            # check everything
@@ -226,16 +227,24 @@ check_guards() {
   g "cs38 markers in SystemView.h" 4 'FORK: cs38' src/SystemView.h
   g "cs38 the system map has the button and the rings" 4 'FORK: cs38' data/pigui/modules/system-view-ui.lua
   g "cs38 the galaxy map has the button" 1 "^			FindMyShip.button()" data/pigui/views/map-sector-view.lua
-  g "cs53 the autopilot knows that a moon falls too" 1 'BrakingAccel(m_brakeShare \* maxdecel, reldir, shipfall, targfall)' src/ShipAICmd.cpp
+  g "cs53 the autopilot knows that a moon falls too" 1 'BrakingAccel(m_brakeShare \* share \* maxdecel, reldir, shipfall, targfall)' src/ShipAICmd.cpp
+  g "cs53 the fall of a station around its planet does not help to brake for long" 1 'AutopilotArrival::LastingFall(brakeTime' src/ShipAICmd.cpp
+  g "cs53 an exit opens again when its ship is gone, and after loading" 2 '^\tFreePorts();' src/SpaceStation.cpp
+  g "cs53 a ship that appears in a used bay stands on its pad" 1 'm_shipDocking[[]bay[]][.]ship != ship' src/SpaceStation.cpp
+  g "cs53 a ship from far away brakes before it flies around the planet" 1 'AutopilotArrival::CHASES_WITHIN \* targetAlt' src/ShipAICmd.cpp
   g "cs53 the autopilot brakes while it turns" 3 'EndAISequentialThrusters(); // FORK: cs53' src/ShipAICmd.cpp
   g "cs53 an orbit has a goal" 1 'return m_obstructor; } // FORK: cs53' src/ShipAICmd.h
-  g "cs53 the autopilot aims gently" 3 'AIFaceDirection(.*, 0.0, aimTime);' src/ShipAICmd.cpp
+  g "cs53 the autopilot aims gently" 2 'AIFaceDirection(.*, 0.0, aimTime);' src/ShipAICmd.cpp
   g "cs53 the ship flies around the moon it leaves" 1 'if (AutopilotArrival::ThrustsInto(pos' src/ShipAICmd.cpp
   g "cs53 the ship flies around a planet after a station" 1 'm_chasesAround = AutopilotArrival::ThrustsInto(pos' src/ShipAICmd.cpp
-  g "cs53 a ship flies straight out of a station" 1 '>JustLeftBay()) {' src/ShipAICmd.cpp
+  g "cs53 a ship comes down to a port on the ground" 1 '&& !goalOnBody &&' src/ShipAICmd.cpp
+  g "cs53 a ship flies straight out of a station" 1 'LeavesStationFirst() && FlyOutOfStation(this)' src/Ship-AI.cpp
+  g "cs53 the way out ends when the ship is not on it" 1 'AutopilotArrival::OnTheWayOut(along, speed)' src/ShipAICmd.cpp
+  g "cs53 an orbit looks out for the station beside the ship" 1 'if (besideStation ||' src/ShipAICmd.cpp
   g "cs53 a ship knows that it just left its bay" 1 'm_leftBayAt = Pi::game->GetTime(); // FORK: cs53' src/Ship.cpp
   g "cs53 time does not jump up and down" 1 'GetTime() < m_notFasterBefore' src/Game.cpp
-  g "cs53 markers in ShipAICmd.cpp" 19 'FORK: cs53' src/ShipAICmd.cpp
+  g "cs53 the autopilot keeps clear of the whole station" 1 'ParkingDistance() + 1000.0, body->GetPhysRadius());' src/ShipAICmd.cpp
+  g "cs53 markers in ShipAICmd.cpp" 21 'FORK: cs53' src/ShipAICmd.cpp
   g "cs53 the autopilot slows time down" 1 'SlowDownForAutopilot(newTimeAccel);' src/Game.cpp
   g "cs53 scripts can ask why, and overrule it" 2 '}, // FORK: cs53' src/lua/LuaGame.cpp
   g "cs47 the police forget a target that is gone" 2 "dropGoneTarget() -- FORK: cs47" data/modules/PolicePatrol/PolicePatrol.lua
@@ -253,6 +262,42 @@ check_guards() {
   g "cs57 the copilot says that it flies" 5 '-- cs57' data/modules/AIBridge/AIBridge.lua
   g "cs58 a beam in a saved game is loaded as a beam" 1 '!jsonObj\["projectile"\].count("life_span")' src/Body.cpp
   g "cs58 a beam saves how it moves" 2 '"base_vel"' src/Beam.cpp
+  g "cs79 the command of the slow moves is loaded from a saved game" 1 'case CMD_MOVE:' src/ShipAICmd.cpp
+  g "cs79 its number has a name" 1 '"CMD_MOVE"' src/enum_table.cpp
+  g "cs79 the entrance of a station is open for a slow move" 1 'AIIsSlowMove()' src/Player.h
+  g "cs79 the ship can start one" 1 'AIMove(int kind' src/Ship.h
+  g "cs79 and does" 1 'void Ship::AIMove(' src/Ship-AI.cpp
+  g "cs79 the wall of a station that turns moves too" 1 'MovesAlongWith(wall)' src/Space.cpp
+  g "cs79 the ship of the player says when it moves along" 1 'bool Player::MovesAlongWith' src/Player.cpp
+  g "cs79 scripts can start one, and measure" 7 '}, // FORK: cs79' src/lua/LuaShip.cpp
+  g "cs82 scripts can draw text that can be selected" 1 '"SelectableText", l_pigui_selectable_text' src/lua/LuaPiGui.cpp
+  g "cs82 a long order fits into an input line" 1 'char buffer\[8192\]; // FORK: cs82' src/lua/LuaPiGui.cpp
+  g "cs82 the scripts know the two functions" 2 'FORK: cs82' data/pigui/libs/forwarded.lua
+  g "cs82 the copilot's messages can be selected" 1 "ChatText.draw(S.chat)" data/modules/AIBridge/AIBridge.lua
+  g "cs81 a picture is taken before the frame goes to the window" 1 'Pictures::Frame(Pi::renderer)' src/Pi.cpp
+  g "cs81 F12 takes a picture" 1 'key->sym == SDLK_F12 && !CTRL' src/Pi.cpp
+  g "cs81 the renderer gives the frame" 1 'RendererOGL::ReadFrame' src/graphics/opengl/RendererGL.cpp
+  g "cs81 the AI may take pictures from the start" 1 'map."AiMayTakePictures". = "1"' src/GameConfig.cpp
+  g "cs81 scripts can ask if the map shows ships" 1 '"ShowsShips"' src/lua/LuaSystemView.cpp
+  g "cs81 the check boxes for the AI are in the settings" 1 'ipairs(AiLimits.boxes)' data/pigui/modules/settings-window.lua
+  g "cs81 the game itself refuses a picture" 1 "AiLimits.check('pictures')" data/modules/AIBridge/Pictures.lua
+  g "cs88 a spin is stopped while the ship turns" 2 '0.0 : -cav.[xy] / frameAccel' src/ship/Propulsion.cpp
+  g "cs88 gravity counts in the direction of the thrust" 1 'std::copysign(thrust\[axis\], reqdiffvel\[axis\]) + extForce\[axis\]' src/ship/Propulsion.cpp
+  g "cs88 the entrance of a station is no wall for a ship that leaves" 1 's->ManualDocking() || !mayDock' src/SpaceStation.cpp
+  g "cs88 the game hears when a button or key is let go over a window" 2 'FORK: cs88' src/core/GuiApplication.cpp
+  g "cs88 held keys are let go when a menu opens" 1 'void Manager::EnableBindings' src/Input.cpp
+  g "cs88 the fuel scoop fills the main tank" 1 'SetFuel(toTank >= space' src/Ship.cpp
+  g "cs88 and then the hold" 1 'function Ship:OnScoopFuel' data/libs/Ship.lua
+  g "cs86 F2 goes back to the last map" 1 'if onmap then current_map_view = current_view end' data/pigui/modules/fx-window.lua
+  g "cs85 no option of the start decides what the AI may do" 1 'key.compare(0, 5, "AiMay") == 0' src/GameConfig.cpp
+  g "cs85 the AI may not fly by itself from the start" 1 'map."AiMayFlyAtStart". = "0"' src/GameConfig.cpp
+  g "cs84 an option of the start is not kept in the settings" 1 "Engine.SettingsSetString('LoadSave', '')" data/pigui/modules/start-options.lua
+  g "cs84 the main menu still calls the modules" 1 "callModules('mainMenu')" data/pigui/views/mainmenu.lua
+  g "cs80 the arrow keys turn the outside view" 2 'Axis({}, { SDLK_\(DOWN\|LEFT\) }' src/ship/ShipViewController.cpp
+  g "cs80 the arrow keys turn both maps" 2 'AXIS_BINDING("BindMapView.*Second"' src/SectorMap.cpp
+  g "cs80 the system map signs up for its keys" 2 'm_map->SetKeysActive(' src/SystemView.cpp
+  g "cs80 the system map listens to them" 2 'yawSecond, -1.f, 1.f)\|pitchSecond, -1.f, 1.f)' src/SystemView.cpp
+  g "cs80 Shift or Ctrl zooms" 3 'IsZoomModifierHeld()' src/ship/ShipViewController.cpp src/SectorMap.cpp src/SystemView.cpp
   g "cs74 scripts can read how the ship turns and pushes" 1 '"GetMotion", l_ship_get_motion' src/lua/LuaShip.cpp
   g "cs74 the autopilot still flies to 15 km first, as ShipData.lua says" 1 'VICINITY_MIN = 15000.0;' src/ShipAICmd.cpp
   g "cs56 the speed stands beside the date" 1 'ui.textShadowed(speed)' data/pigui/modules/time-window.lua
@@ -270,11 +315,19 @@ check_guards() {
   g "cs52 the catch is gentle" 1 'new AICmdCatch(' src/Ship-AI.cpp
   g "cs52 small rubbish turns into dust" 1 'bool CargoBody::TurnsToDust' src/CargoBody.cpp
   g "cs52 the ship looks before it shoots at a rock" 1 'static bool LineIsFree' src/ShipAICmdMine.cpp
+  g "B-359 the mining ship looks at the ground ahead" 1 'GroundAhead::KeepAbove(height' src/ShipAICmdMine.cpp
   g "cs52 rubbish can hold something" 1 'local function inside' data/modules/Mining.lua
   g "cs52 rocks on the radar have a size" 1 'local function getSizeFor' data/pigui/modules/radar.lua
   g "cs52 rocks in space have a label with tons" 1 'Rocks.label(named)' data/pigui/views/game.lua
   g "cs61 scripts can place and take rocks" 2 'l_space_\(spawn\|take\)_rock }' src/lua/LuaSpace.cpp
   g "cs59 only the rocks that matter show their names" 1 'Rocks.names(bodies_grouped, combatTarget)' data/pigui/views/game.lua
+  g "cs55 the flight screen has the button" 1 "if AiButton.button() then ui.sameLine() end" data/pigui/modules/autopilot-window.lua
+  g "cs55 the system map has the button" 1 "^		AiButton.button()" data/pigui/modules/system-view-ui.lua
+  g "cs55 the galaxy map has the button" 1 "^			AiButton.button()" data/pigui/views/map-sector-view.lua
+  g "cs76 the main menu has the button" 1 "mainTextButton(ShipView.label" data/pigui/views/mainmenu.lua
+  g "cs76 the spinner runs engines and animations for Lua" 6 '"hasTag"\|"isTagInFront"\|"setThrusterColors"\|"setThrust"\|"hasAnimation"\|"setAnimation"' src/pigui/LuaModelSpinner.cpp
+  g "cs76 the clear color is 0 to 1" 1 'clearColor.r / 255.f' src/graphics/opengl/RenderStateCache.cpp
+  g "cs76 the spinner shows the thrust" 1 'm_model->SetThrust(m_linearThrust, m_angularThrust);' src/pigui/ModelSpinner.cpp
   g "cs38 the key has a name" 1 '"BIND_MAP_FIND_MY_SHIP"' data/lang/input-core/en.json
   g "cs39 the front page says that this is a changed version" 1 'This is an independent, changed version of' README.md
   g "cs41 star colors are our own" 1 'm_starColor = StarColor::FromTemperature(m_averageTemp);' src/galaxy/SystemBody.cpp
@@ -286,6 +339,25 @@ check_ascii() {
   local files
   files=$(LC_ALL=C grep -rlI --exclude-dir=node_modules $'[^\t -~]' CustomCode*/)
   if [ -z "$files" ]; then report PASS "our files are ASCII"; else report FAIL "not ASCII: $(printf '%s' "$files" | tr '\n' ' ')"; fi
+}
+
+# Function check_headers - Check that the header of each Markdown file is YAML, or GitHub shows an error above the page
+check_headers() {
+  local bad
+  if ! command -v ruby >/dev/null 2>&1; then report WARN "ruby is not installed; the headers of the Markdown files were not checked"; return 0; fi
+  bad=$(git ls-files -z --cached --others --exclude-standard -- '*.md' | ruby -ryaml -rdate -e '
+    STDIN.read.split("\0").each do |f|
+      next unless File.file?(f)
+      text = File.read(f, encoding: "UTF-8")
+      next unless text.start_with?("---\n")
+      begin
+        header = text[4..-1][/\A(.*?)^---\s*$/m, 1] or raise "the header has no end"
+        YAML.safe_load(header, permitted_classes: [Date, Time]).is_a?(Hash) or raise "the header has no names and values"
+      rescue StandardError, Psych::SyntaxError => e
+        puts "#{f}: #{e.message}"
+      end
+    end' 2>&1) || bad="${bad:-ruby failed}"
+  if [ -z "$bad" ]; then report PASS "the headers of the Markdown files are YAML"; else report FAIL "a header is not YAML (put a text with a colon in quotes): $bad"; fi
 }
 
 check_remotes
@@ -303,6 +375,7 @@ else
 fi
 check_guards
 check_ascii
+check_headers
 
 echo "Total: $FAILS FAIL, $WARNS WARN"
 [ "$FAILS" -eq 0 ]
@@ -354,4 +427,15 @@ echo "Total: $FAILS FAIL, $WARNS WARN"
 # 2026-12-30 - 1.37.0: Guards for cs74.
 # 2026-12-30 - 1.38.0: Guards for cs62.
 # 2026-12-30 - 1.37.0: Guards for cs53.
+# 2026-12-31 - 1.41.0: Guards for cs80.
+# 2026-12-31 - 1.42.0: Guards for cs81.
+# 2026-12-31 - 1.43.0: Guards for cs82.
+# 2026-12-31 - 1.44.0: Guards for cs79.
+# 2026-12-31 - 1.45.0: Guards for cs84.
+# 2026-12-31 - 1.46.0: Guards for cs85.
+# 2026-12-31 - 1.47.0: Guard for cs86.
+# 2026-12-31 - 1.48.0: The headers of the Markdown files must be YAML.
+# 2027-01-01 - 1.49.0: Guards for cs88.
+# 2027-01-01 - 1.50.0: Guards for cs55.
+# 2027-01-01 - 1.51.0: Guards for cs76.
 #-------------------------------------------------------------------------------------/

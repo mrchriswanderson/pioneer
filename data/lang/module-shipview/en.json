@@ -1,0 +1,98 @@
+{
+  "TITLE": {
+    "description": "Button in the main menu, opens a window that shows every ship and the parts that fit",
+    "message": "Ships and parts"
+  },
+  "TOOLTIP": {
+    "description": "Tooltip of the button",
+    "message": "Look at every ship, its engines and the parts that fit"
+  },
+  "TURN": {
+    "description": "Checkbox: the ship turns by itself",
+    "message": "Turn"
+  },
+  "LANDING_GEAR": {
+    "description": "Checkbox: the landing gear is down",
+    "message": "Landing gear"
+  },
+  "SCOOP_DOOR": {
+    "description": "Checkbox: the door of the cargo scoop is open. Only for a ship that has such a door",
+    "message": "Scoop door"
+  },
+  "ENGINES": {
+    "description": "Label before the list of thrusters to run",
+    "message": "Engines"
+  },
+  "ENGINES_OFF": {
+    "description": "No thruster burns",
+    "message": "Off"
+  },
+  "ENGINES_FORWARD": {
+    "description": "The main engines burn",
+    "message": "Forward"
+  },
+  "ENGINES_REVERSE": {
+    "description": "The braking engines burn",
+    "message": "Brake"
+  },
+  "ENGINES_UP": {
+    "description": "Thrusters that push the ship up",
+    "message": "Up"
+  },
+  "ENGINES_DOWN": {
+    "description": "Thrusters that push the ship down",
+    "message": "Down"
+  },
+  "ENGINES_LEFT": {
+    "description": "Thrusters that push the ship to the left",
+    "message": "Left"
+  },
+  "ENGINES_RIGHT": {
+    "description": "Thrusters that push the ship to the right",
+    "message": "Right"
+  },
+  "ENGINES_PITCH": {
+    "description": "Thrusters that turn the nose up or down",
+    "message": "Nose up or down"
+  },
+  "ENGINES_YAW": {
+    "description": "Thrusters that turn the nose left or right",
+    "message": "Nose left or right"
+  },
+  "ENGINES_ROLL": {
+    "description": "Thrusters that roll the ship",
+    "message": "Roll"
+  },
+  "ENGINES_IN_TURN": {
+    "description": "Each direction burns for two seconds, one after the other",
+    "message": "All, one after the other"
+  },
+  "HINT": {
+    "description": "Below the picture of the ship",
+    "message": "Drag to turn the ship, scroll to zoom. A ring marks the place of a slot: click it to see the parts."
+  },
+  "TOUR": {
+    "description": "Checkbox: go through all slots of all ships by itself",
+    "message": "Go through all slots"
+  },
+  "NOT_FOR_SALE": {
+    "description": "In place of the price of a ship that no shop sells",
+    "message": "Not for sale"
+  },
+  "NO_PLACE": {
+    "description": "Below the name of a slot on the outside of the ship, when the 3D model does not say where it is",
+    "message": "The model of this ship does not show where this slot is."
+  },
+  "NO_PARTS": {
+    "description": "When nothing on sale fits a slot",
+    "message": "No part on sale fits here yet."
+  },
+  "SLOT_TURRET": {
+    "description": "Name of a slot for a gun that turns",
+    "message": "Turret"
+  },
+  "SLOT_VEHICLE_BAY": {
+    "description": "Name of a slot that holds a small vehicle",
+    "message": "Vehicle bay"
+  }
+}

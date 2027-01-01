@@ -2,14 +2,18 @@
 name: 2026-12-30-ai-pictures-and-screen
 description: Draft design for an AI copilot that can take a picture of the game and look at it, and that can open a map or select a thing on the screen (B-246). What the picture holds, how it reaches the AI, what it costs, fairness, the Log Book, tests, privacy and the switches. Read it before you add a tool that sees or changes the player's screen.
 metadata:
-  status: draft -- decided by Chris (2026-12-30) are the wish, the three answers in sec. 11 and the three steps of the lock with its start on Ask first (sec. 8.1); the rest is a proposal; nothing is built or tested
+  status: draft -- decided by Chris (2026-12-30) are the wish, the three answers in sec. 11 and the three steps of the lock with its start on Ask first (sec. 8.1); the rest is a proposal; looking is built (cs81), showing and remembering are not
   owner: Chris
   written: 2026-12-30
 ---
 
 # The AI sees the screen, and can show you things on it
 
-**What this is.** A proposal for B-246 in the [backlog](backlog.md), [issue 162](https://github.com/mrchriswanderson/pioneer/issues/162). **What this is not:** code, or a promise. Nothing was run. The code was read at `9e3a81af5`.
+> **Since 2026-12-31 (Chris):** showing things on the screen is in **r6**. Looking is already in r3.2.
+
+**What this is.** A proposal for B-246 in the [backlog](backlog.md), [issue 162](https://github.com/mrchriswanderson/pioneer/issues/162). **What this is not:** code, or a promise. **Built since then:** the first part, looking, in [cs81](change-sets/cs81-ai-pictures.md), which counts where the two differ. The code was read at `9e3a81af5`.
+
+**Moved up (Chris, 2026-12-31):** "Let us move the screenshot option up, so we can make it easier to debug." And: "Also make this a setting in the game for AI to take screenshots."
 
 **What Chris said** (2026-12-30): "it would be good to help out by being able to take screenshots and/or control what's on the screen as part of their MCP capabilities." And: "This would also help with the back story and also maybe other testing things we want to do."
 
@@ -64,8 +68,8 @@ KSP AI Bridge, our model, has a tool for pictures too: [its features](ksp-ai-bri
 A new tool, `pioneer_screenshot`, with one optional setting, `size`: small, normal or full.
 
 1. The copilot asks the game over the local connection that it has today.
-2. The game takes the next finished picture, makes it smaller, and answers with it as text in base64. Nothing is written to the disk.
-3. The copilot gives it to the AI app as [image content](https://modelcontextprotocol.io/specification/2026-07-28/server/tools), which is a part of the MCP standard: `type: image`, the data, and `image/jpeg` or `image/png`.
+2. The game takes the next finished picture, makes it smaller, and answers with the name of a file. **Changed on 2026-12-31:** the first plan wrote nothing to the disk. A file can be sent to somebody who looks for a fault. The newest 40 stay.
+3. The copilot reads the file and gives it to the AI app as [image content](https://modelcontextprotocol.io/specification/2026-07-28/server/tools), which is a part of the MCP standard: `type: image`, the data, and `image/jpeg` or `image/png`.
 4. With it comes a short text: which screen it is, the time in the game, and that ships are known only by their handles from `pioneer_radar`.
 
 **In the code:** a small piece of C++ for the picture, one command in `AIBridge.lua`, one tool in `server.ts`. The game's limit of 256 KB is for questions to it, not for its answers.
@@ -162,18 +166,18 @@ The rule of the project: what the sensors do not know, the AI does not act on. A
 | **Your chat with the AI, your name and the ship's name in the game** | Are in it when they are on the screen. The AI knows the chat already |
 | **Names of files and saved games** | Kept out by refusing those screens |
 | **Where it goes** | To the AI app on your computer, and from there to the company that runs the model, as every answer of the copilot does today |
-| **Copies on your computer** | The game keeps none, except for the Log Book. **The AI app may:** Claude Code saves the original in its session folder |
+| **Copies on your computer** | The game keeps the newest 40 of the AI's pictures in its folder `screenshots`. **The AI app may:** Claude Code saves the original in its session folder |
 | **Giving a Log Book away** | The export stays text only, unless you choose the pictures too |
 
 `copilot/README.md` has to say this in the same change that brings the tool.
 
 ## 8. The switches (Proposed)
 
-Both are settings of the player in the window of the copilot, in `config.ini` and not in the saved game. Only the player can change them.
+The first is a setting of the game, the second one of the window of the copilot. Both are in `config.ini` and not in the saved game. Only the player can change them.
 
 | Switch | Choices | At the start |
 | --- | --- | --- |
-| **AI sees the screen** | On, Off | **On. Decided (Chris, 2026-12-30):** "Always" |
+| **The AI may take pictures** | A check box in the settings, in the section "AI Copilot control" (Chris, 2026-12-31). [Design of that section](2026-12-30-first-officer-in-the-world.md) sec. 2.2 | **On** (Proposed). It replaces "Always" of 2026-12-30 |
 | **AI changes the screen** | Locked, Ask first, Free (sec. 8.1) | **Ask first. Decided (Chris, 2026-12-30)** |
 
 - **Full autonomy does not change them.** It is about the ship and the money, and this is about your screen.
@@ -241,6 +245,7 @@ On 2026-12-30, form Mac-1230-fa69. The recommendation for question 1 was A.
 
 | When | What |
 | --- | --- |
+| 2026-12-31 | Looking is built (cs81) and moved up. Its switch is a check box in the settings (Chris). |
 | 2026-12-30 | New: a lock for the screen with three steps, sec. 8.1, after Chris asked for one. Chris decided the steps and the start on Ask first, the rest is a proposal. |
 | 2026-12-30 | Chris decided the three questions of sec. 11. |
 | 2026-12-30 | Written (Chris: "let's write this up"). |

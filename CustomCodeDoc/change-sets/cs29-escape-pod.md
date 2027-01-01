@@ -82,7 +82,16 @@ station, a fall on Mars, and combat practice. Each time it checks the ship, the 
 **Not tested:** a full station, a very heavy or airless world as the only choice, a loss in the moment of a jump, and a loss with a real AI. A scripted
 stand-in for the AI lost the ship while its autopilot program ran, stayed connected through the rescue, and flew the new ship out of the station.
 
-## 6. Later
+## 6. The AI copilot in the pod (B-377, 2026-12-31)
+
+In a test flight the ship was lost, the AI had paused the game, and nobody went on. Chris: "Need to have a way AI Copilot can take control." ([Issue 384](https://github.com/mrchriswanderson/pioneer/issues/384).)
+
+- **`pioneer_status` has a part `escape_pod`:** the text of the window, and what can be done next. An AI that connects later sees it too.
+- **`pioneer_distress` with `to_station`** does what the button **Go to the station now** does, and ends a pause. It needs "Let the AI fly".
+- **Loading a saved game is not in it.** It comes in r4 with the check box "The AI may save and load", which starts off (B-289, Chris).
+- The part `copilot` of `escape-pod.sh` plays it.
+
+## 7. Later
 
 - **B-122:** insurance for the ship.
 - **B-123:** a pirate or a friend picks up the pod. An idea for the story releases.

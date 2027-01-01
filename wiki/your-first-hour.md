@@ -11,7 +11,7 @@ metadata:
 
 # Your first hour
 
-> **This page is by our fork.** It is not a copy from the official wiki. It describes release r3.1, and replaces the old tutorials for a first evening. The steps come from the game's code and from our test flights. If a screen looks different for you, the screen is right.
+> **This page is by our fork.** It is not a copy from the official wiki. It describes release r3.2, and replaces the old tutorials for a first evening. The steps come from the game's code and from our test flights. If a screen looks different for you, the screen is right.
 
 You will take a small job on Mars, fly it with the autopilot, and get paid. You do not need to know how to fly by hand.
 
@@ -48,7 +48,7 @@ You see the **station screen**. If you leave it, **F4** brings it back while you
 4. Press **Set destination as navigation target**. The ship now knows the place.
 5. Agree to the job.
 
-**Choose well the first time.** Take a job to another port **on Mars**, or to **Mars High**, the station in orbit. They pay about $37 to $45. Leave out **Phobos and Deimos**, the moons: the autopilot has [a problem with some flights to moons](autopilot-and-warp.md#the-moon-problem).
+**Choose well the first time.** Take a job to another port **on Mars**, or to **Mars High**, the station in orbit. They pay about $37 to $45. **Phobos and Deimos**, the moons, are farther away. Keep them for later. With a release before r3.2, leave them out: its autopilot has [a problem with some flights to moons](autopilot-and-warp.md#the-moon-problem).
 
 If nothing fits, come back later. The board changes with time.
 
@@ -64,7 +64,7 @@ The autopilot leaves the port, takes off, pulls in the landing gear, flies, asks
 
 ## 5. Make the time go faster
 
-Flights take hours. The buttons at the bottom left make the time run up to 10,000 times faster, and **Page Up** and **Page Down** do the same.
+Flights take hours. The buttons at the bottom left make the time run up to 10,000 times faster, and **Page Up** and **Page Down** do the same. Before the arrival, the autopilot slows time down by itself. That is right, so let it.
 
 - The game slows down by itself near planets, stations and other ships. This is normal.
 - **Stay at 1x when somebody shoots at you.**

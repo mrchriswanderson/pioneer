@@ -20,6 +20,10 @@ TEST_CASE("Autopilot arrival: braking")
 	{
 		CHECK(BrakingAccel(18.75, outward, jupiter, vector3d(0.0)) == doctest::Approx(21.35));
 		CHECK(BrakingAccel(18.75, -outward, jupiter, vector3d(0.0)) == doctest::Approx(16.15));
+		// Thebe goes around Jupiter in 16 hours, a station near Earth in an hour and a half
+		CHECK(LastingFall(1800.0, 2.6, 222e6) > 0.98);
+		CHECK(LastingFall(60.0, 8.0, 7.0e6) > 0.99);
+		CHECK(LastingFall(10000.0, 8.0, 7.0e6) < 0.04);
 	}
 }
 
@@ -52,6 +56,15 @@ TEST_CASE("Autopilot arrival: leaving a moon")
 	}
 }
 
+TEST_CASE("Autopilot arrival: the way out of a station")
+{
+	CHECK(OnTheWayOut(0.0, 0.0));      // just out of its bay
+	CHECK(OnTheWayOut(-1.0, -0.5));    // drifting a little
+	CHECK(OnTheWayOut(900.0, 200.0));  // on the other side of the middle
+	CHECK_FALSE(OnTheWayOut(-1561.0, 0.0)); // out at the back of its bay, by a slow move (B-376)
+	CHECK_FALSE(OnTheWayOut(100.0, -20.0)); // on its way back
+}
+
 TEST_CASE("Autopilot arrival: time")
 {
 	const vector3d thebe(1000e3, 0, 0), none(0.0), goalFar(50000e3, 0, 0);
@@ -77,7 +90,8 @@ TEST_CASE("Autopilot arrival: time")
 	{
 		const vector3d station(200e3, 0, 0);
 		CHECK(SecondsToGoal(station, vector3d(0.5, 0, 0), 0.0, 12.0) == doctest::Approx(258.2).epsilon(0.001));
-		CHECK(FastestLevel(SecondsToGoal(station, vector3d(0.0), 0.0, 12.0), 4) == 1);
+		CHECK(FastestLevel(SecondsToGoal(station, vector3d(0.0), 0.0, 12.0), 4) == 2);
+		CHECK(FastestLevel(SecondsToGoal(station * 0.2, vector3d(0.0), 0.0, 12.0), 4) == 1);
 		CHECK(SecondsToGoal(goalFar, vector3d(-3000, 0, 0), 0.0, 12.0) > SecondsToGoal(goalFar, vector3d(0.0), 0.0, 12.0));
 		CHECK(SecondsToGoal(thebe, vector3d(6000, 0, 0), 0.0, 12.0) == doctest::Approx(333.3).epsilon(0.001)); // it can only brake
 		// a slow ship close to the station goes on at 10x, a fast one at 1x
@@ -97,17 +111,22 @@ TEST_CASE("Autopilot arrival: time")
 	SUBCASE("the level goes down in time, and up only with a margin")
 	{
 		CHECK(FastestLevel(INFINITY, 0) == 4);
-		CHECK(FastestLevel(350, 2) == 2);
-		CHECK(FastestLevel(350, 1) == 1);
-		CHECK(FastestLevel(400, 1) == 2);
-		CHECK(FastestLevel(290, 2) == 1);
-		CHECK(FastestLevel(3700, 3) == 3);
-		CHECK(FastestLevel(3500, 3) == 2);
-		CHECK(FastestLevel(36100, 4) == 4);
-		CHECK(FastestLevel(35900, 4) == 3);
-		CHECK(FastestLevel(121, 1) == 1);
-		CHECK(FastestLevel(119, 4) == 0);
-		CHECK(FastestLevel(140, 0) == 0);
-		CHECK(FastestLevel(151, 0) == 1);
+		CHECK(FastestLevel(130, 2) == 2);
+		CHECK(FastestLevel(140, 1) == 1);
+		CHECK(FastestLevel(151, 1) == 2);
+		CHECK(FastestLevel(119, 2) == 1);
+		CHECK(FastestLevel(610, 3) == 3);
+		CHECK(FastestLevel(590, 3) == 2);
+		CHECK(FastestLevel(3610, 4) == 4);
+		CHECK(FastestLevel(3590, 4) == 3);
+		CHECK(FastestLevel(31, 1) == 1);
+		CHECK(FastestLevel(29, 4) == 0);
+		CHECK(FastestLevel(36, 0) == 0);
+		CHECK(FastestLevel(38, 0) == 1);
+	}
+	SUBCASE("when the AI may still overrule the goal, one step of the physics at 10000x does not reach it")
+	{
+		CHECK(LAST_SECONDS >= SECONDS_FOR[1]);
+		CHECK(LAST_SECONDS - 10000.0 / 60.0 > SECONDS_FOR[0]);
 	}
 }

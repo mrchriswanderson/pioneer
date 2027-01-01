@@ -9,6 +9,8 @@ metadata:
 
 # Four tracks, and captains with careers
 
+> **Since 2026-12-31 (Chris):** the captains are in **r7**, with the factions, and the station of your own is in **r6.1**. The [backlog](backlog.md) is right where a release below differs.
+
 **What this is.** A draft for a universe that builds itself up while time passes, and for other captains who take part in it. **What this is not:** code, or a promise.
 Everything marked **(Proposed)** is Claude's, and every number is a first guess to be tuned in play.
 
@@ -213,7 +215,7 @@ A friendship grows by what you did together: help in a fight, a shared job, a pr
 
 | Layer | Decides | How often | If it is missing |
 | --- | --- | --- | --- |
-| **The ship computer** | How the ship flies and fights, with a program as in r4 (B-040) | Many times a second | The game's autopilot flies, as today |
+| **The ship computer** | How the ship flies and fights, with a program as in r5 (B-040) | Many times a second | The game's autopilot flies, as today |
 | **The rules** | The next job, results, points, money, age | When something is due | Never missing. They are a part of the game |
 | **The game AI** | Turning points: a new goal, a change of career, a friendship, a quarrel, and the words for all of it | Now and then | The rules choose, and the words come from a list |
 

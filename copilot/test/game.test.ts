@@ -1,12 +1,12 @@
 // The link to the game, tested against a stand-in for the game's web server.
 import assert from "node:assert/strict";
-import { mkdtemp, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, mkdtemp, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test, type TestContext } from "node:test";
-import { Game, GameError } from "../src/game.ts";
+import { Game, GameError, news } from "../src/game.ts";
 
 async function fakeGame(t: TestContext, answer: (request: any) => object, api = 1) {
   const requests: any[] = [];
@@ -41,6 +41,16 @@ test("a player's line is confirmed only after the AI has it", async (t) => {
   await game.call("status");
   assert.deepEqual(fake.requests.map((r) => r.seen), [0, 0, 7]);
   assert.deepEqual(fake.requests.map((r) => r.game), [undefined, "g1", "g1"]);
+});
+
+test("a radio message is told as one line of text, and confirmed like the player's words", async (t) => {
+  const fake = await fakeGame(t, () => ({ radio_messages: [{ id: 9, time: 1, important: false, text: "10:00 Port: Welcome" }] }));
+  const game = new Game(fake.file);
+  const reply = await game.call("status");
+  assert.deepEqual(news(reply), { radio_messages: ["10:00 Port: Welcome"] });
+  game.delivered(reply);
+  await game.call("status");
+  assert.equal(fake.requests[1].seen, 9);
 });
 
 test("a refusal carries the reason and the player's words", async (t) => {
@@ -104,4 +114,20 @@ test("another copy that opens or closes does not take the AI away", async (t) =>
   b!.close();
   assert.deepEqual((await game.call("status")).events, []);
   assert.deepEqual((await game.copies()).map((c) => c.number), [a!.port]); // the file of a crashed copy is no copy
+});
+
+test("a picture is read from the game's own folder, and nothing else is", async (t) => {
+  const fake = await fakeGame(t, () => ({}));
+  const user = await mkdtemp(join(tmpdir(), "copilot-"));
+  await mkdir(join(user, "ai-bridge"));
+  await mkdir(join(user, "screenshots"));
+  await copyFile(fake.file, join(user, "ai-bridge", "bridge.json"));
+  await writeFile(join(user, "screenshots", "ai-20261231-090000.jpg"), "picture");
+  await writeFile(join(user, "screenshots", "screenshot-20261231-090000.png"), "the player's own");
+  const game = new Game(join(user, "ai-bridge", "bridge.json"));
+  assert.equal(Buffer.from(await game.picture("ai-20261231-090000.jpg"), "base64").toString(), "picture");
+  for (const file of ["../ai-bridge/bridge.json", "screenshot-20261231-090000.png", "/etc/hosts", "", undefined]) {
+    await assert.rejects(game.picture(file), /no picture in it/);
+  }
+  await assert.rejects(game.picture("ai-20261231-090001.jpg"), /could not be read/);
 });

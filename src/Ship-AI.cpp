@@ -18,7 +18,7 @@ bool Ship::AITimeStep(float timeStep)
 {
 	PROFILE_SCOPED()
 	// allow the launch thruster thing to happen
-	if (m_launchLockTimeout > 0.0) return false;
+	if (m_launchLockTimeout > 0.0 && !AIIsSlowMove()) return false; // FORK: cs79 -- a slow move needs the thrusters at once, or the ship sinks into the pad
 
 	m_decelerating = false;
 	if (!m_curAICmd) {
@@ -31,7 +31,8 @@ bool Ship::AITimeStep(float timeStep)
 	}
 
 	m_propulsion->BeginAISequentialThrusters();
-	const bool aiComplete = m_curAICmd->TimeStepUpdate();
+	// FORK: cs53 -- the one place for all orders (B-368)
+	const bool aiComplete = !(m_curAICmd->LeavesStationFirst() && FlyOutOfStation(this)) && m_curAICmd->TimeStepUpdate();
 	m_propulsion->EndAISequentialThrusters();
 	if (aiComplete) {
 		AIClearInstructions();
@@ -87,6 +88,24 @@ void Ship::AICatch(Body *target, bool shoot)
 	AIClearInstructions();
 	m_curAICmd = new AICmdCatch(this, target, shoot);
 }
+
+// FORK: cs79 -- CustomCodeDoc/change-sets/cs79-slow-moves.md
+void Ship::AIMove(int kind, const SlowMove::Place &place, const vector3d &goal, double amount, bool careless)
+{
+	AIClearInstructions();
+	SetFuelReserve(0.0); // a stuck ship may use its last fuel
+	m_curAICmd = new AICmdMove(this, AICmdMove::Kind(kind), place, goal, amount, careless);
+	// Until its first step, or scripts read what is left of the move before
+	const double left = kind == AICmdMove::GO ? (goal - place.PointOf(this)).Length() : kind == AICmdMove::TURN ? RAD2DEG(amount) : 0.0;
+	Properties().Set("move_left", left);
+	Properties().Set("move_blocked_by", std::string());
+}
+
+bool Ship::AIIsSlowMove() const { return m_curAICmd && m_curAICmd->GetType() == AICommand::CMD_MOVE; }
+
+bool Ship::MovesAlongWith(const Body *station) const { return AIIsSlowMove() && station->IsType(ObjectType::SPACESTATION); }
+
+bool Ship::AIIsPushing() const { return AIIsSlowMove() && static_cast<const AICmdMove *>(m_curAICmd)->IsGoing(); }
 
 bool Ship::IsAIAttacking(const Ship *target) const
 {
