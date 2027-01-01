@@ -20,6 +20,10 @@ TEST_CASE("Autopilot arrival: braking")
 	{
 		CHECK(BrakingAccel(18.75, outward, jupiter, vector3d(0.0)) == doctest::Approx(21.35));
 		CHECK(BrakingAccel(18.75, -outward, jupiter, vector3d(0.0)) == doctest::Approx(16.15));
+		// Thebe goes around Jupiter in 16 hours, a station near Earth in an hour and a half
+		CHECK(LastingFall(1800.0, 2.6, 222e6) > 0.98);
+		CHECK(LastingFall(60.0, 8.0, 7.0e6) > 0.99);
+		CHECK(LastingFall(10000.0, 8.0, 7.0e6) < 0.04);
 	}
 }
 

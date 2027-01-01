@@ -63,6 +63,20 @@ Only when the goal is elsewhere, not in an orbit around the same body.
 From Mars the ship often reaches Earth far behind Torvalds Platform. It flies around Earth after the station. As soon as the straight way was clear, it turned towards the station and matched its speed, which so far around the planet points down into it. The ship
 sank, saved itself, and began again until the tank was empty. r3.1 does the same. **Now** it looks ahead here too, and keeps flying around the planet until the station is near enough (`m_chasesAround`).
 
+### A station that goes around its planet while the ship brakes (B-400)
+
+Two rules above went too far when the station is in an orbit near its planet and the ship comes from another planet. r3.1 does not have these two faults.
+
+- **Braking:** the autopilot counted the fall of the station as help, as for a moon. But a station near a planet goes around several times while the ship brakes, so its fall points to all sides and adds up to nothing. A loaded Kanara braked too late and flew past Torvalds Platform at 80 km/s. **Now** the fall counts
+  only as far as it lasts for the whole braking (`LastingFall`): all of it for a slow moon, almost nothing for such a station. A quarter of the braking stays in reserve for the station's own speed (`ORBIT_RESERVE`).
+- **Flying around:** the rule of B-300 began far away from the planet, when the ship still had the whole way to brake. It used up the fuel, and led low over the ground. **Now** it begins within three times the distance of the station from the middle of the planet (`CHASES_WITHIN`).
+
+From a saved game, to Metzger Orbiter behind Haas Settlement, with three weights of the ship: before, it sank to between 133 and 242 km. Now it stays above 9,400 km, as in r3.1, and docks with as much fuel.
+
+Tested too with a loaded Kanara to Torvalds Platform, the station at eight different places: 6 of 8 docked, r3.1 5 of the same 8. [Issue 444](https://github.com/mrchriswanderson/pioneer/issues/444).
+
+**Still open:** a heavy ship can miss a station that is behind its planet when it arrives, and needs a lot of fuel to catch it. r3.1 has that too (B-403, [issue 436](https://github.com/mrchriswanderson/pioneer/issues/436)).
+
 ### A port on the ground (B-391)
 
 The rule for a station that flies away (B-300, above) also worked for a port on the ground of the planet. The way there always leads down, so after every pass over the port the ship flew around once more. At Histone it went back and forth some 86 to 115 km above the port,

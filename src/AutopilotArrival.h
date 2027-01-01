@@ -14,6 +14,13 @@
 
 namespace AutopilotArrival {
 
+	// The autopilot flies around a planet after a station only when it is nearer to the planet than this many times the station's distance from it.
+	// A heavy ship that comes from far away began to fly around when it still had the whole way to brake, and then its fuel was not enough (B-400)
+	static constexpr double CHASES_WITHIN = 3.0;
+	// The part of the braking that is kept in reserve for a station that goes around its planet while the ship brakes: it comes towards the ship
+	// and flies away from it in turns, with several km/s
+	static constexpr double ORBIT_RESERVE = 0.25;
+
 	// Seconds of game time that must be left for 10x, 100x, 1000x and 10000x. At 10000x one step of the physics is 167 seconds, so some 22 steps are left at its limit, and 36 and 72 at the next two.
 	// THESE ARE THE NUMBERS TO CHANGE when the autopilot should slow time down earlier or later. Chris chose them on 2026-12-31.
 	// Time goes at 1x for the last 30 seconds, so that the AI and the player can look and act.
@@ -49,6 +56,14 @@ namespace AutopilotArrival {
 	inline double BrakingAccel(double thrustAccel, const vector3d &dirToTarget, const vector3d &shipFall, const vector3d &targetFall)
 	{
 		return thrustAccel - (shipFall - targetFall).Dot(dirToTarget);
+	}
+
+	// Which part of the target's fall counts for a braking that takes so many seconds? All of it when the target hardly moves around its planet in that time.
+	// A station near a planet goes around several times while a ship comes from another planet: its fall points to all sides and adds up to nothing.
+	// The ship counted on it, braked too late and flew past at 80 km/s (B-400). 'radius' is how far the target is from the middle of the planet
+	inline double LastingFall(double seconds, double fall, double radius)
+	{
+		return radius > 0.0 ? 1.0 / (1.0 + 0.25 * seconds * seconds * fall / radius) : 1.0;
 	}
 
 	// Does a ship that leaves a moon or planet come nearer than 'radius' to its middle, when it thrusts in this direction from now on,

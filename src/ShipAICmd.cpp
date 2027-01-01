@@ -1308,8 +1308,12 @@ bool AICmdFlyTo::TimeStepUpdate()
 	double maxdecel = m_state ? m_prop->GetAccelFwd() : m_prop->GetAccelRev();
 	// FORK: cs53 -- the gravity here helps or hurts only as far as the target does not fall with the ship
 	const vector3d shipfall = -m_dBody->GetPosition().Normalized() * GetGravityAtPos(m_dBody->GetFrame(), m_dBody->GetPosition());
-	const vector3d targfall = reldir * GetTargetFall(m_dBody->GetFrame(), targframeId, targpos).Dot(reldir); // only along the way: sideways it would lead nearer to the planet
-	maxdecel = AutopilotArrival::BrakingAccel(m_brakeShare * maxdecel, reldir, shipfall, targfall);
+	const vector3d orbitfall = GetTargetFall(m_dBody->GetFrame(), targframeId, targpos);
+	const double brakeTime = sqrt(2.0 * targdist / std::max(m_brakeShare * maxdecel, 1e-3));
+	const double lasting = AutopilotArrival::LastingFall(brakeTime, orbitfall.Length(), targpos.Length());
+	const double share = m_waitForTurns ? 1.0 : 1.0 - AutopilotArrival::ORBIT_RESERVE * (1.0 - lasting);
+	const vector3d targfall = reldir * orbitfall.Dot(reldir) * lasting; // only along the way: sideways it would lead nearer to the planet
+	maxdecel = AutopilotArrival::BrakingAccel(m_brakeShare * share * maxdecel, reldir, shipfall, targfall);
 	bool bZeroDecel = false;
 	if (maxdecel < 0) {
 		maxdecel = 0.0;
@@ -1342,7 +1346,8 @@ bool AICmdFlyTo::TimeStepUpdate()
 	// So keep flying around until the goal is near enough
 	// Not for a goal that belongs to the planet itself, such as a port on its ground: the way there always leads down, and the ship circled above it for ever (B-391)
 	const bool goalOnBody = targframe && targframe->GetBody() == body;
-	if (!m_waitForTurns && !m_tangent && body && body->IsType(ObjectType::TERRAINBODY) && targetAlt > erad && !goalOnBody && !Leaves(m_frameId, targframeId)) {
+	if (!m_waitForTurns && !m_tangent && body && body->IsType(ObjectType::TERRAINBODY) && targetAlt > erad && !goalOnBody && !Leaves(m_frameId, targframeId)
+		&& m_dBody->GetPosition().Length() < AutopilotArrival::CHASES_WITHIN * targetAlt) { // farther out it would use up its fuel (B-400)
 		const vector3d pos = m_dBody->GetPosition();
 		const double accel = m_prop->GetAccelFwd(), side = std::min(sidefactor, accel);
 		const vector3d thrust = perpdir * side + reldir * sqrt(accel * accel - side * side) * (curspeed > tt * maxdecel ? -1.0 : 1.0);
