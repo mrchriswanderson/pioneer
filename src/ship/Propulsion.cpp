@@ -509,8 +509,7 @@ double Propulsion::AIFaceUpdir(const vector3d &updir, double av, double calmTime
 
 	if (m_aiSequentialThrusters) {
 		if (m_aiPitchActive || m_aiYawActive) {
-			m_aiRollActive = false;
-			m_angThrusters.z = 0.0;
+			m_aiRollActive = false; // FORK: cs88 -- and the roll thrusters keep what AIFaceDirection asked for
 			return ang;
 		}
 		m_aiRollActive = ang > AI_MAJOR_TURN_ANGLE;
@@ -569,8 +568,8 @@ double Propulsion::AIFaceDirection(const vector3d &dir, double av, double calmTi
 	}
 
 	if (m_aiSequentialThrusters) {
-		// We're doing pitch and yaw, so zero out the rollLevel unless the player is explicitly setting it
-		const double rollLevel = (m_dBody->IsType(ObjectType::PLAYER) ? diff.z : 0.0);
+		// FORK: cs88 -- CustomCodeDoc/change-sets/cs88-pioneer-repairs.md. Finish a major turn on one axis before starting the other, but always damp
+		// the spin on the other axes. Without it, a ship that was struck rolled on without end
 		double pitchAng = 0.0;
 		double yawAng = 0.0;
 		if (head.z > -0.99999999) {
@@ -583,12 +582,12 @@ double Propulsion::AIFaceDirection(const vector3d &dir, double av, double calmTi
 		m_aiYawActive = majorYawTurn;
 		m_aiRollActive = false;
 
-		if (majorPitchTurn)
-			SetAngThrusterState(vector3d(diff.x, 0.0, rollLevel));
-		else if (majorYawTurn)
-			SetAngThrusterState(vector3d(0.0, diff.y, rollLevel));
-		else
-			SetAngThrusterState(diff);
+		vector3d thrust = diff;
+		if (majorPitchTurn) // pitch first, and stop a yaw spin
+			thrust.y = is_zero_exact(frameAccel.y) ? 0.0 : -cav.y / frameAccel.y;
+		else if (majorYawTurn) // then yaw, and stop a pitch spin
+			thrust.x = is_zero_exact(frameAccel.x) ? 0.0 : -cav.x / frameAccel.x;
+		SetAngThrusterState(thrust);
 
 		return ang;
 	}
