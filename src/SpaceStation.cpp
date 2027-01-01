@@ -316,6 +316,12 @@ int SpaceStation::GetFreeDockingPort(const Ship *s) const
 void SpaceStation::SetDocked(Ship *ship, const int bay)
 {
 	assert(m_shipDocking.size() > Uint32(bay));
+	// FORK: cs53 -- CustomCodeDoc/change-sets/cs53-autopilot-arrival.md, "A ship that appears in a used bay" (B-410). It has not flown in,
+	// so it stands in the middle of its pad, and not where the last ship left off
+	if (m_shipDocking[bay].ship != ship) {
+		m_shipDocking[bay].fromPos = vector3d(0.0);
+		m_shipDocking[bay].fromRot = Quaterniond(1.0, 0.0, 0.0, 0.0);
+	}
 	m_shipDocking[bay].ship = ship;
 
 	// have to do this crap again in case it was called directly (Ship::SetDockWith())

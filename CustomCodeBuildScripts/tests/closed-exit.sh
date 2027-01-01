@@ -3,13 +3,14 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/tests/closed-exit.sh
-# Version: 1.0.0
-# Changed: 2027-01-01 01:45:00 AM PST
+# Version: 1.1.0
+# Changed: 2027-01-01 03:15:00 AM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   FORK: cs53 -- CustomCodeDoc/change-sets/cs53-autopilot-arrival.md, "A closed exit"
 #   A station closes an exit while a ship takes off there. When that ship is destroyed on its way out, the exit must open again (B-409).
 #   Also after loading: a saved game whose exits are all closed for good lets the ships out, and a ship that still takes off keeps its exit.
+#   And a ship that appears in a bay that another one has left stands on its pad (B-410).
 #   Started by CustomCodeBuildScripts/test-mac.sh.
 #
 #   Limit: 120 seconds
@@ -61,9 +62,9 @@ local function after(what, limit, test, go)
 		if Game.time - start > limit then say('FAIL not within %d s: %s', limit, what); say('done') return true end
 	end)
 end
-local function leaves(s, name)
+local function leaves(s, name, go)
 	after(name .. ' takes off', 10, function() return s:GetFlightState() == 'UNDOCKING' or s:Undock() end, function()
-		after(name .. ' is out', 300, function() return s:GetFlightState() == 'FLYING' end, function() say('done') end)
+		after(name .. ' is out', 300, function() return s:GetFlightState() == 'FLYING' end, go or function() say('done') end)
 	end)
 end
 -- The second ship must wait while the first one takes off
@@ -77,13 +78,26 @@ local function play()
 	Timer:CallAt(Game.time + 1, function()
 		local first, second = Space.SpawnShipDocked('varada', home), Space.SpawnShipDocked('coronatrix', home)
 		if not first or not second then say('FAIL no bay'); say('done') return end
+		local place = first:DistanceTo(home)
 		Game.SaveGame('exit-quiet')
 		if not first:Undock() then say('FAIL the first ship does not start'); say('done') return end
 		Timer:CallAt(Game.time + 2, function()
 			waits(first, second)
 			Game.SaveGame('exit-busy')
 			first:Explode()
-			leaves(second, 'after the loss of the first ship, the second one')
+			leaves(second, 'after the loss of the first ship, the second one', function()
+				-- each of them appears in the bay that the one before has left (B-410)
+				local n = 0
+				local function again()
+					n = n + 1
+					local s = Space.SpawnShipDocked('varada', home)
+					if not s then say('FAIL no bay'); say('done') return end
+					local off = math.abs(s:DistanceTo(home) - place)
+					say('%sship %d in a used bay stands %.1f m nearer or farther than the first one', off < 2 and '' or 'FAIL ', n, off)
+					leaves(s, 'it', n < 3 and function() s:Explode(); again() end or nil)
+				end
+				again()
+			end)
 		end)
 	end)
 end
@@ -162,10 +176,11 @@ for what in ${EXIT_PARTS:-play busy closed}; do
   fi
   case $what in play) play play -sa=0,0,0,0,16 ;; *) play "$what" -g ;; esac
 done
-echo "An exit of a station opens again when the ship that took off there is lost."
+echo "An exit of a station opens again when the ship that took off there is lost, and a ship in a used bay stands on its pad."
 
 #=====================================================================================\
 # Change Log (oldest first; add new entries at the end)
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # 2027-01-01 - 1.0.0: First version, for cs53 (B-409).
+# 2027-01-01 - 1.1.0: The place of a ship in a used bay (B-410).
 #-------------------------------------------------------------------------------------/
