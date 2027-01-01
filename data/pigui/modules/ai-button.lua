@@ -23,6 +23,7 @@ local picture = pigui:LoadTextureFromSVG(pigui.DataDirPath({ 'icons', 'ai-brain.
 local mark_colors = { danger = colors.alertRed, question = colors.alertYellow, message = colors.hyperspaceInfo }
 
 local AiButton = {
+	contentShown = false, -- AIBridge.lua sets it: was the inside of the window drawn the last time?
 	-- AIBridge.lua sets these two.
 	-- Is there a copilot window in this game?
 	available = function() return false end,
@@ -80,3 +81,7 @@ ui.registerModule('game', { id = 'ai-button', draw = function()
 end })
 
 return AiButton
+
+-- Change log (oldest first)
+-- 2026-12-30 - cs55: first version.
+-- 2027-01-01 - cs55: contentShown.

@@ -190,6 +190,15 @@ static int l_systemview_view_selected_object(lua_State *l)
 	return 0;
 }
 
+// FORK: cs62 -- CustomCodeDoc/change-sets/cs62-show-in-system-map.md
+// Zoom so that a thing at this distance (in m) from the viewed object is on the screen
+static int l_systemview_zoom_to_distance(lua_State *l)
+{
+	SystemView *sv = LuaObject<SystemView>::CheckFromLua(1);
+	sv->GetMap()->ZoomToDistance(luaL_checknumber(l, 2));
+	return 0;
+}
+
 // FORK: cs38 -- CustomCodeDoc/change-sets/cs38-find-my-ship.md
 static int l_systemview_find_player_ship(lua_State *l)
 {
@@ -203,6 +212,14 @@ static int l_systemview_reset_viewpoint(lua_State *l)
 	SystemView *sv = LuaObject<SystemView>::CheckFromLua(1);
 	sv->GetMap()->ResetViewpoint();
 	return 0;
+}
+
+// FORK: cs81 -- are ships drawn on the map? The AI gets no picture of it then, because the map shows more than its sensors know
+static int l_systemview_shows_ships(lua_State *l)
+{
+	SystemView *sv = LuaObject<SystemView>::CheckFromLua(1);
+	lua_pushboolean(l, sv->GetMap()->GetShipDrawing() != ShipDrawing::OFF);
+	return 1;
 }
 
 static int l_systemview_set_visibility(lua_State *l)
@@ -401,7 +418,9 @@ void LuaObject<SystemView>::RegisterClass()
 		{ "ViewSelectedObject", l_systemview_view_selected_object },
 		{ "ResetViewpoint", l_systemview_reset_viewpoint },
 		{ "FindPlayerShip", l_systemview_find_player_ship }, // FORK: cs38
+		{ "ZoomToDistance", l_systemview_zoom_to_distance }, // FORK: cs62
 		{ "SetVisibility", l_systemview_set_visibility },
+		{ "ShowsShips", l_systemview_shows_ships }, // FORK: cs81
 		{ "SetColor", l_systemview_set_color },
 		{ "SetRotateMode", l_systemview_set_rotate_mode },
 		{ "SetZoomMode", l_systemview_set_zoom_mode },
@@ -422,3 +441,6 @@ void LuaObject<SystemView>::RegisterClass()
 
 	LuaObjectBase::CreateClass(s_type, nullptr, l_methods, 0, 0);
 }
+
+// Change log (oldest first)
+// 2026-12-31 - cs81: ShowsShips, so that the AI gets no picture of ships that the sensors do not know.

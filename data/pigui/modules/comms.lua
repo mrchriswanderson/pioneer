@@ -11,6 +11,7 @@ local lui = Lang.GetResource("ui-core");
 local ui = require 'pigui'
 
 local gameView = require 'pigui.views.game'
+local Destination = require 'pigui.modules.destination' -- FORK: cs72
 
 local colors = ui.theme.colors
 local icons = ui.theme.icons
@@ -23,6 +24,7 @@ local function showItem(item)
 	elseif item.priority == 2 then
 		color = colors.alertRed
 	end
+	color = Destination.logColor(item) or color -- FORK: cs72 -- CustomCodeDoc/change-sets/cs72-clear-target.md
 	if item.sender and item.sender ~= "" then
 		ui.textColored(color, item.sender .. ": " .. item.text)
 	else

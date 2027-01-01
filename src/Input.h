@@ -166,13 +166,16 @@ public:
 
 	// Call EnableBindings() to temporarily disable handling input bindings while
 	// you're recording a new input binding or are in a modal window.
-	void EnableBindings(bool enabled) { m_enableBindings = enabled; }
+	void EnableBindings(bool enabled); // FORK: cs88
 
 	// Save the given action or axis bindings back to the config
 	void SaveActionBinding(InputBindings::Action *action, const std::string &id);
 	void SaveAxisBinding(InputBindings::Axis *axis, const std::string &id);
 
 	bool KeyState(SDL_Keycode k) { return IsKeyDown(k); }
+
+	// FORK: cs80 -- while this is true, the second pair of camera keys (the arrow keys) zooms and does not turn
+	bool IsZoomModifierHeld() { return IsKeyDown(SDLK_LSHIFT) || IsKeyDown(SDLK_RSHIFT) || IsKeyDown(SDLK_LCTRL) || IsKeyDown(SDLK_RCTRL); }
 
 	// returns true if key K is currently pressed
 	bool IsKeyDown(SDL_Keycode k) { return keyState[k] & 0x3; }
@@ -266,3 +269,9 @@ private:
 };
 
 #endif
+
+//====================================================================================\
+// Change Log (oldest first; add new entries at the end)
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+// 2027-01-01 - cs88: Keys that are held while a menu opens count as let go.
+//------------------------------------------------------------------------------------/

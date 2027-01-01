@@ -20,13 +20,364 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
-## 2026-12-30 -- A button for the AI copilot, for r4
+## 2027-01-01 -- A button for the AI copilot, for r4
 
 **Work item:** B-245, [issue 160](https://github.com/mrchriswanderson/pioneer/issues/160)
 **Status:** `LIVE-VERIFIED` in hidden games
 
 - A button with a brain at the bottom of every screen hides and shows the window of the AI copilot. The window comes back as it was, folded or not, and the choice is kept.
 - A dot on the button when the AI asks or has written something, or a pirate wants cargo, and the window cannot be seen. See [cs55](change-sets/cs55-ai-button.md).
+
+## 2027-01-01 -- Five repairs from Pioneer
+
+**Work item:** B-275, [issue 201](https://github.com/mrchriswanderson/pioneer/issues/201), and B-271, [issue 187](https://github.com/mrchriswanderson/pioneer/issues/187)
+**Status:** `LIVE-VERIFIED` in hidden games, for r4
+
+- [cs88](change-sets/cs88-pioneer-repairs.md): a ship on autopilot stops rolling and does not hang above its pad, the entrance of a station is no wall for a ship that leaves, the guns stay silent while the ship only turns, and the fuel scoop fills the main tank to 100%.
+- The code is by Sam Hopkins, from proposals to the original Pioneer, and adapted to ours.
+
+## 2027-01-01 -- The tests run one after the other
+
+**Work item:** B-363, [issue 349](https://github.com/mrchriswanderson/pioneer/issues/349)
+**Status:** `COMMITTED`
+
+- **One test at a time.** `test-mac.sh` started all tests at once, some 30 hidden games. That slowed down the game that Chris was playing, and tests failed only because of the load. `--jobs N` runs up to N at the same time.
+- **No game is left running** when a test ends early or fails.
+- Each result shows as soon as it is known. A full run takes about one and a half hours.
+
+## 2027-01-01 -- r3.2 is published
+
+**Work item:** sec. 4.1.2 of the [backlog](backlog.md)
+**Status:** `LIVE-VERIFIED`, partly by scripts only
+
+- [r3.2](https://github.com/mrchriswanderson/pioneer/releases/tag/r3.2), from `4f426e2c8` on `master`: everything below that says "for r3.2". The game code is that of `5ae5f3145`, as in test copy 15. Only documents came after it.
+- The full run: [test-results.md](test-results.md). On the release build the unit test and the copilot's own 20 tests passed. The packed app was started from the download file in hidden windows: the main menu, a new game, and three games saved with r3.1 (docked, in flight on autopilot, and an older game with 18 parts). Ship, money, cargo, parts and place were the same as in r3.1.
+- The release page lists the known faults, what real AIs did in the test copies, and what is untested.
+- `master` says `r4-dev` now.
+
+## 2026-12-31 -- Who the AI copilot is, a draft (documents only)
+
+**Work item:** B-289, [issue 240](https://github.com/mrchriswanderson/pioneer/issues/240)
+**Status:** `COMMITTED`, documents only. Nothing is built
+
+- [2026-12-30-first-officer-in-the-world.md](2026-12-30-first-officer-in-the-world.md) sec. 4: first officer, robot or test pilot, what each one is told, what the game can enforce, and a test plan (Proposed).
+
+## 2026-12-31 -- r4 in four releases, after a review of every open item (documents only)
+
+**Work item:** all open items of r4, in the [backlog](backlog.md) sec. 4.2 to 4.5
+**Status:** `COMMITTED`, a plan
+
+- **r4** is screen, maps and flying, **r4.1** the AI copilot, **r4.2** trading, parts and crew, **r4.3** the sensors that work without a ship computer (Chris, form cloud-1231-ea49).
+- **r6.1** is new: industry and the station of your own. The AI captains move from r6 to **r7**, with the factions.
+- The issues on GitHub have the same releases. Each design whose release changed has a note at its top.
+
+## 2026-12-31 -- The ship computer moves to r5, and the storyline to r6 (documents only)
+
+**Work item:** B-040, B-043 and others, in the [backlog](backlog.md) sec. 4.2 to 4.4
+**Status:** `COMMITTED`, a plan
+
+- **r4** is the game's interface and play. **r5** is the ship computer, its programs and its database. **r5.1**, until now called r4.1, has the drones and arrays. **r6** has the living stories beside the AI captains (Chris).
+- What is neither computer nor story stays in r5 as open, with a proposal for each group. Which sensor work needs the computer is in the [catalog](2026-12-29-sensor-parts.md) sec. 7.1.
+
+## 2026-12-31 -- The AI copilot hears the radio
+
+**Work item:** B-381, [issue 393](https://github.com/mrchriswanderson/pioneer/issues/393)
+**Status:** `LIVE-VERIFIED` in hidden games, for r3.2. No real AI has used it yet
+
+- [cs03](change-sets/cs03-ai-bridge.md): the messages of stations and other ships, at the left of the flight screen, reach the AI too, each one once. An important one ends its wait.
+- The AI can also read the list, with date, time and where the ship was. The place is saved with the game.
+- When the autopilot gives up, for example because a port refuses the docking, the AI also hears what the ship does now. A docking clearance that runs out ends its wait too.
+- The AI sees whether the landing gear is up or down. The rule "data, not pictures" is in the design and in the AI's handbook, and B-386 lists what is still missing.
+- `wiki/basic-flight.md`: a docking clearance expires after 10 minutes of game time, not 5.
+
+## 2026-12-31 -- The AI copilot goes on after a lost ship
+
+**Work item:** B-377, [issue 384](https://github.com/mrchriswanderson/pioneer/issues/384)
+**Status:** `LIVE-VERIFIED` in hidden games, for r3.2. No real AI has used it yet
+
+- [cs29](change-sets/cs29-escape-pod.md) sec. 6: the AI sees in the ship's status that everybody is in the escape pod, and it can choose "Go to the station now". That ends a pause too. It needs "Let the AI fly".
+
+## 2026-12-31 -- The mining ship no longer flies into the ground
+
+**Work item:** B-359, [issue 354](https://github.com/mrchriswanderson/pioneer/issues/354)
+**Status:** `LIVE-VERIFIED` in hidden games, for r3.2
+
+- [cs52](change-sets/cs52-real-rocks.md) sec. 5: the ship looks at the ground ahead while it goes after rocks, climbs when it is too low, and leaves rocks that lie too low. A new test, `mining-height`.
+- [cs74](change-sets/cs74-flight-recorder.md): the AI is warned when the ship is on the ground or inside it.
+
+## 2026-12-31 -- The AI copilot reads less while it waits
+
+**Work item:** B-374, [issue 378](https://github.com/mrchriswanderson/pioneer/issues/378)
+**Status:** `COMMITTED`. No real AI has used it yet
+
+- `pioneer_wait` tells only what has changed since the AI last saw the status, or `nothing_changed`. `pioneer_status` still tells all of it.
+- Worked out with the 118 waits of two real AI sessions: 207,000 characters become 58,000. See `copilot/src/changes.ts` and its test.
+
+## 2026-12-31 -- Automatic runs
+
+**Work item:** B-375, [issue 380](https://github.com/mrchriswanderson/pioneer/issues/380)
+**Status:** `LIVE-VERIFIED` in hidden games
+
+- [cs85](change-sets/cs85-automatic-runs.md): with `RunAfterLoad=1` a game that is loaded at the start runs at once.
+- New check box under "AI Copilot control": "After an automatic start, the AI may fly at once". It is off, and only the player can switch it on.
+
+## 2026-12-31 -- Start the game with a saved game
+
+**Work item:** B-372, [issue 375](https://github.com/mrchriswanderson/pioneer/issues/375)
+**Status:** `LIVE-VERIFIED` in hidden games
+
+- [cs84](change-sets/cs84-start-options.md): `-g "LoadSave=<name>"` loads a saved game at the start, and `-g ContinueGame=1` does what the button "Continue" does.
+- When there is nothing to load, the main menu stays and says why.
+- For the backlog: B-373, any size for the game window, for r4.
+
+## 2026-12-31 -- The AI copilot moves the ship slowly, without the autopilot
+
+**Work item:** B-346, [issue 334](https://github.com/mrchriswanderson/pioneer/issues/334)
+**Status:** `LIVE-VERIFIED`, for r3.2
+
+- [cs79](change-sets/cs79-slow-moves.md): the AI can push, turn and hold the ship still, and fly from point to point, to get a stuck ship free and out of a station.
+- `go` with way `exit`: the ship finds the way out of the station around its walls, and flies it.
+- It knows the ship's size and place, how many metres are free from the hull in six directions, and what the ship touches. The ship brakes early enough to stop 2 m before a wall.
+- A ship that turns along with a station is no longer kicked by its walls (B-353, [issue 342](https://github.com/mrchriswanderson/pioneer/issues/342)). The original has the same fault.
+- A new page of the captain's handbook: [getting a stuck ship free](../business-brain/work/getting-unstuck.md).
+
+## 2026-12-31 -- Select and copy text in the AI copilot window (cs82)
+
+**Work item:** B-362, [issue 360](https://github.com/mrchriswanderson/pioneer/issues/360)
+**Status:** `LIVE-VERIFIED` in a hidden test copy
+
+- [cs82](change-sets/cs82-copilot-copy.md): the mouse selects text in the messages, Cmd+C copies it, and "Copy all" copies everything. What the player writes is green. The input line takes about 8,000 letters.
+
+## 2026-12-31 -- The AI takes pictures of the game, and F12 for you
+
+**Work item:** B-246, [issue 162](https://github.com/mrchriswanderson/pioneer/issues/162)
+**Status:** `LIVE-VERIFIED` in a hidden game
+
+- [cs81](change-sets/cs81-ai-pictures.md): the AI copilot sees what the game shows, with `pioneer_screenshot`. It gets only what the game draws, and no system map with ships on it.
+- F12 saves a picture, and a message names the file. It is in the folder `screenshots`.
+- New in the game options: the section "AI Copilot control", with the check box "The AI may take pictures". It starts on.
+
+## 2026-12-31 -- Navigation lights, a design (documents only)
+
+**Work item:** B-357, [issue 350](https://github.com/mrchriswanderson/pioneer/issues/350)
+**Status:** `COMMITTED`, a design. Nothing is built
+
+- [The design](2026-12-31-navigation-lights.md): red and green lights on in flight, a switch, pirates that fly dark, a rule for ship models, and three tests. All of it is a proposal for r4.
+- Found on the way: the lights of the Bowfin, the Mola Ramsayi and the escape pod are partly on the wrong side.
+
+## 2026-12-31 -- The Inertia Field Dampener, a design (documents only)
+
+**Work item:** B-339, [issue 317](https://github.com/mrchriswanderson/pioneer/issues/317)
+**Status:** `COMMITTED`, a design. Nothing is built
+
+- [The design](2026-12-30-inertia-field.md): ships turn as if they had 25% of their weight, for 20 seconds with each charge of a shield generator. Sold in shops of tech level 9 and more, in r4 (Chris). A later upgrade brings it to 10%. Power generators, their fuels and heat are a proposal.
+
+## 2026-12-31 -- Three check boxes for what the AI may do with the game (documents only)
+
+**Work item:** B-289, [issue 240](https://github.com/mrchriswanderson/pioneer/issues/240), and B-252, [issue 171](https://github.com/mrchriswanderson/pioneer/issues/171)
+**Status:** `COMMITTED`, documents only. Nothing is built
+
+- [2026-12-30-first-officer-in-the-world.md](2026-12-30-first-officer-in-the-world.md) sec. 2: pausing gets a check box of its own (Chris), beside saving and loading. "Ask first" stays only for loading (Proposed).
+- Chris: a third box for sleep, all in a section "AI Copilot control". They come in r4, pausing starts on, the other two off, and a box that is off really blocks. Sec. 2.4 lists the ways around it in today's code.
+- [2026-12-30-game-rules.md](2026-12-30-game-rules.md): the same three boxes on the rules page.
+
+## 2026-12-31 -- A bill for hitting a station, and stations that take damage (documents only)
+
+**Work item:** B-351, [issue 335](https://github.com/mrchriswanderson/pioneer/issues/335), and B-352, [issue 336](https://github.com/mrchriswanderson/pioneer/issues/336)
+**Status:** `COMMITTED`, backlog entries. Nothing is built
+
+- The bill comes in r7 (Chris). Its details are a proposal.
+- Real damage to stations is planned for r9 (Chris). The kinds of damage are open.
+
+## 2026-12-31 -- A proximity sensor for r4 (documents only)
+
+**Work item:** B-350, [issue 331](https://github.com/mrchriswanderson/pioneer/issues/331)
+**Status:** `COMMITTED`, a design. The part is decided for r4 (Chris), its numbers are a proposal. Nothing is built
+
+- The [catalog of sensor parts](2026-12-29-sensor-parts.md) sec. 2.6 has a sensor for the distance between the hull and a wall. The ship computer design sec. 5.10 says how programs read it, and how they fly to points.
+
+## 2026-12-31 -- Ship programs get slow moves in r4 (documents only)
+
+**Work item:** B-347, [issue 327](https://github.com/mrchriswanderson/pioneer/issues/327)
+**Status:** `COMMITTED`, a design. Nothing is built
+
+- Programs of the ship computer may push, turn and hold the ship still, slowly (Chris). The [design](2026-12-29-ship-computer-and-sensors.md) sec. 5.10 has the orders, the rules and an example.
+
+## 2026-12-30 -- A flight recorder for the AI copilot
+
+**Work item:** B-329, [issue 289](https://github.com/mrchriswanderson/pioneer/issues/289)
+**Status:** `LIVE-VERIFIED` in hidden games, for r3.2
+
+- [cs74](change-sets/cs74-flight-recorder.md): the AI can ask at any time how the ship turns, where the nose points and what the engines do, and look back up to 60 seconds. Three warnings wake a waiting AI.
+- The radar list gives places and speeds as x, y, z too.
+
+## 2026-12-30 -- From the system overview to the system map
+
+**Work item:** B-285, [issue 220](https://github.com/mrchriswanderson/pioneer/issues/220)
+**Status:** `LIVE-VERIFIED` in hidden games, for r3.2
+
+- [cs62](change-sets/cs62-show-in-system-map.md): the right-click menu of the system overview has "Show in System Map". It opens that map with the body selected, in the middle, and near enough to see it.
+
+## 2026-12-30 -- The autopilot no longer crashes into a moon
+
+**Work item:** B-232
+**Status:** `LIVE-VERIFIED` in hidden games, for r3.2
+
+- **The bug:** on the way outward from Jupiter to a moon, the autopilot counted on Jupiter's gravity for braking, and arrived several km/s too fast. Chris's ship was lost that way. r3.1 has the same code.
+- **Time slows down by itself** while the autopilot flies, before the ship reaches something, and the chosen speed comes back afterwards (Chris). The AI and the player hear why, and the AI may
+  overrule it for one body. See [cs53](change-sets/cs53-autopilot-arrival.md).
+- **Each bug now gets an issue on GitHub** (Chris): [README](README.md) sec. 3.
+- **Time no longer jumps up and down beside a moon** (B-341), and the ship first flies around the moon that it leaves. Before, it sank towards Amalthea at full thrust.
+- **The ship no longer gets stuck near a planet** (B-300), when the station it flies to is far around it. r3.1 has the same fault.
+- **The ship brakes in time for a station near a planet** (B-400), and no longer sinks low over the planet on the way there. In the test copies of r3.2 it could fly past at 80 km/s, or come down to 133 km. r3.1 does not have this fault.
+- **Known fault, for r4** (B-403): a ship that is too weak to hold itself near a planet, such as a full DSMiner at Earth, can be lost when the autopilot flies it to a station in a low orbit there. Fly the last part by hand, or go to another station. Other heavy ships can need a lot of fuel to catch such a station. r3.1 has both.
+- **The autopilot keeps clear of the largest stations** (B-402). When it docked at one that reaches out almost 7 km, it could fly into it at 200 m/s and more. r3.1 has this fault too.
+- **A ship no longer stays docked for good** (B-409) when another one was destroyed during its takeoff at the same exit. A saved game with such a closed exit frees itself when it loads. r3.1 has this fault too.
+- **The new ship after an escape pod stands on its pad** (B-410). When the lost ship had left the same bay by autopilot, the new one stood up to 1 km beside the pad, and its takeoff took up to ten times as long. The same for traders that start in a station.
+- **A ship comes down to a port on the ground** (B-391). In the test copies of r3.2 it could go back and forth high above the port and never land, because of the correction for B-300. r3.1 does not have this fault.
+- **Turning at 1x burns far less fuel** (B-251), also beside a turning orbital station.
+- **The messages about time** name the right body, do not repeat all the time (B-340, B-341), and say that time stays slow when the body is the goal.
+- **At 1x the autopilot no longer coasts while it turns** (B-298), so a heavy ship brakes in time beside its station. The crash of 2026-12-30 beside the port of Thebe is not repeated, so its cause is not proven.
+- **New limits (Chris, 2026-12-31):** 10,000x until 1 hour before the arrival, 1,000x until 10 minutes, 100x until 2 minutes, 10x until 30 seconds, then 1x.
+- **Out of a station:** a ship flies straight on until it is out (B-349). This counts for every order, also for an orbit (B-368), and ends when the ship has left on the other side with a slow move (B-376). In the test copies of r3.2 it turned around inside a large station and flew into the wall. r3.1 does not have this fault.
+- **On the way into an orbit** time no longer goes back to 1,000x too early (B-296). The way down to a mining site keeps more braking in reserve.
+
+## 2026-12-30 -- The ore that you leave waits for you, and mining takes turns
+
+**Work item:** B-280, B-283, B-284
+**Status:** `LIVE-VERIFIED` in hidden games, also through the AI's connection, for r3.2
+
+- [cs61](change-sets/cs61-loose-ore.md): ore that a miner leaves waits at the asteroid. On the next visit the mining program collects it first. When you keep only the best goods, the visits take turns: a hold of ore, then a hold of the best goods. The counts of the mining are right, and the AI can write the names of goods in both ways.
+
+## 2026-12-30 -- Names only for the rocks that matter
+
+**Work item:** B-281
+**Status:** `LIVE-VERIFIED` in a hidden game, for r3.2 (Proposed)
+
+- [cs59](change-sets/cs59-rock-names.md): the target, the 5 nearest rocks and the 5 nearest valuable ones show their names on the flight screen. The others are dots, with the name under the mouse.
+
+## 2026-12-30 -- Drones as small ships without a crew, a draft
+
+**Work item:** B-157, B-219
+**Status:** `COMMITTED`, documents only
+
+- [The ship computer design](2026-12-29-ship-computer-and-sensors.md) sec. 12: what a drone shares with missiles and with ships, what is missing, the bay, and three kinds. All of it is a proposal.
+
+## 2026-12-30 -- Unique ids, and programs outside the game, two drafts
+
+**Work item:** B-330, [issue 293](https://github.com/mrchriswanderson/pioneer/issues/293), and B-331, [issue 292](https://github.com/mrchriswanderson/pioneer/issues/292)
+**Status:** `COMMITTED`, documents only
+
+- [2026-12-30-ids-for-everything.md](2026-12-30-ids-for-everything.md): a UUID for every object, `UNKNOWN` for what we do not know, and mapped rocks (Chris). How they are made and kept is a proposal.
+- [2026-12-30-outside-programs.md](2026-12-30-outside-programs.md): reading the ship's data from other programs on the same computer. Nothing is built.
+
+## 2026-12-30 -- The crew: hiring, jobs, and reasons, a draft
+
+**Work item:** B-059, [issue 269](https://github.com/mrchriswanderson/pioneer/issues/269), and B-320 to B-322, [issue 270](https://github.com/mrchriswanderson/pioneer/issues/270), [issue 271](https://github.com/mrchriswanderson/pioneer/issues/271) and [issue 272](https://github.com/mrchriswanderson/pioneer/issues/272)
+**Status:** `COMMITTED`, documents only
+
+- [2026-12-30-crew.md](2026-12-30-crew.md): hiring today and by the AI, a job for each skill, repair times, tuned sensors, five variables with reasons, cabins for crew, and the crew after the escape pod. Nothing is built.
+- [2026-12-30-damage-and-towing.md](2026-12-30-damage-and-towing.md) sec. 4: everyone can repair, along a time line (Chris). The fixed 2 hours are gone.
+- Chris's answers (form Mac-1230-3fd2): hiring by the AI and crew in cabins in r4, tired people work worse in r7 (B-326, [issue 278](https://github.com/mrchriswanderson/pioneer/issues/278)).
+- Two bugs of the original Pioneer, found by reading: B-324, [issue 273](https://github.com/mrchriswanderson/pioneer/issues/273), and B-325, [issue 274](https://github.com/mrchriswanderson/pioneer/issues/274).
+
+## 2026-12-30 -- Keep your parts when you trade in your ship, a design
+
+**Work item:** B-309 and B-312, [issue 260](https://github.com/mrchriswanderson/pioneer/issues/260)
+**Status:** `COMMITTED`, documents only
+
+- [cs64](change-sets/cs64-keep-parts.md): the yard moves the parts that you choose, for a fee. Checked against the code: the mining cannon does not fit a Mola Mola, and a part cannot be stored in the hold. Nothing is built.
+- [2026-12-30-spare-parts.md](2026-12-30-spare-parts.md): parts as spares in the hold, fitted at a yard or by the crew, B-312, [issue 266](https://github.com/mrchriswanderson/pioneer/issues/266). Nothing is built.
+- Four findings of the first AI in the shipyard are in the backlog: B-305 to B-308.
+
+## 2026-12-30 -- A trading network and a trading computer, a draft
+
+**Work item:** B-311, B-313 to B-317, [issue 265](https://github.com/mrchriswanderson/pioneer/issues/265)
+**Status:** `COMMITTED`, documents only
+
+- [2026-12-30-trading-network.md](2026-12-30-trading-network.md): what the player and the AI see today, goods, parts, ships and missions at other stations with light delay, networks that differ by faction, old copies by mail ship, trust and lies, and a small first step. Nothing is built.
+- Chris's answers (form Mac-1230-a81c): the first step in r4, reading at connected stations, a trading computer with a range, no adapters among humans. New: B-318, the ship computer trades by itself, r7.
+
+## 2026-12-30 -- The rules of a game, a draft
+
+**Work item:** B-310, [issue 264](https://github.com/mrchriswanderson/pioneer/issues/264)
+**Status:** `COMMITTED`, documents only
+
+- [2026-12-30-game-rules.md](2026-12-30-game-rules.md): a page in the New Game window for life support, failing parts and the AI's system commands. Nothing is built.
+- Chris's answers about life support (B-303) are in its design: r5, the pod at 0 days, *Full* at the start.
+
+## 2026-12-30 -- Life support for the people on board, a draft
+
+**Work item:** B-303, [issue 261](https://github.com/mrchriswanderson/pioneer/issues/261)
+**Status:** `COMMITTED`, documents only
+
+- [2026-12-30-life-support.md](2026-12-30-life-support.md): what the game has today, what a person needs per day by NASA's numbers, one number for the player, what can fail, and the ways out. For discussion. Nothing is built.
+
+## 2026-12-30 -- Engines that fail, and a tow, a draft
+
+**Work item:** B-290, [issue 244](https://github.com/mrchriswanderson/pioneer/issues/244), and B-291, [issue 245](https://github.com/mrchriswanderson/pioneer/issues/245)
+**Status:** `COMMITTED`, documents only
+
+- [2026-12-30-damage-and-towing.md](2026-12-30-damage-and-towing.md): what damage does today, which ships still fly with an engine lost, repair, the autopilot, and a tow. Numbers were calculated outside the game. Nothing is built.
+- Chris chose the order of the tows, r7, and other ships as a second step. New in the draft: when nobody hears a call. New bug: B-292, [issue 252](https://github.com/mrchriswanderson/pioneer/issues/252).
+- The escape pod is always an option (Chris). New in the draft: abandon ship by choice, B-304, [issue 254](https://github.com/mrchriswanderson/pioneer/issues/254).
+
+## 2026-12-30 -- More than one window, and a lock for the screen, two drafts
+
+**Work item:** B-247, [issue 164](https://github.com/mrchriswanderson/pioneer/issues/164), B-248, [issue 167](https://github.com/mrchriswanderson/pioneer/issues/167), and B-246
+**Status:** `COMMITTED`, documents only
+
+- [2026-12-30-more-than-one-window.md](2026-12-30-more-than-one-window.md): a second screen in a web browser, and pull-out panels. Nothing is built.
+- [2026-12-30-ai-pictures-and-screen.md](2026-12-30-ai-pictures-and-screen.md) sec. 8.1: a lock with three steps for an AI that changes the screen. Nothing is built.
+
+## 2026-12-30 -- The AI as a real first officer, a draft
+
+**Work item:** B-289, [issue 240](https://github.com/mrchriswanderson/pioneer/issues/240)
+**Status:** `COMMITTED`, documents only
+
+- [2026-12-30-first-officer-in-the-world.md](2026-12-30-first-officer-in-the-world.md): the rule for tools and texts, a setting for saving and loading, and the texts that break the role today. Nothing is built.
+
+## 2026-12-30 -- Programs with modules, and a Computer panel, a draft
+
+**Work item:** B-286 and B-202, [issue 226](https://github.com/mrchriswanderson/pioneer/issues/226), and B-288, [issue 237](https://github.com/mrchriswanderson/pioneer/issues/237)
+**Status:** `COMMITTED`, documents only
+
+- [2026-12-30-program-modules.md](2026-12-30-program-modules.md): a program of the ship computer gets parts that start each other and are chosen in a panel. A mining program with ten modules ran outside the game. Nothing is built.
+- [Design](2026-12-29-ship-computer-and-sensors.md) sec. 5.6: the database is a simple store with a type and a key, for r4. Look-ups were measured outside the game. Nothing is built.
+- The same design, sec. 5.9 and 9.1: a program sees what is on board and how the autopilot flies, and we test by playing with programs that the AI writes. Nothing is built.
+
+## 2026-12-30 -- Rocks with real weight, and a gentle catch
+
+**Work item:** B-217
+**Status:** `LIVE-VERIFIED` in hidden games, for r3.2
+
+- [cs52](change-sets/cs52-real-rocks.md): most rocks weigh 2 to 5 t, and size, speed and crashes follow from that. A shot gives 1 to 3 rocks, or 3 to 6 with the big cannon. Big ones must be broken.
+  The ship catches what touches it below 20 m/s. The radar has a color for each kind, and shows size, tons and distance.
+- The AI can catch or break one rock, and choose what the mining keeps.
+- Rubbish turns into dust when it is shot, and the mining program cleans up after itself (B-254). Rarely, something of value is inside. Seen to work in hidden games.
+- The screen shows r3.2, and a test copy its number: `TEST_NUMBER` for `package-mac-app.sh`.
+
+## 2026-12-30 -- Mined pieces look like rocks
+
+**Work item:** B-216
+**Status:** `LIVE-VERIFIED` in hidden games, for r3.2
+
+- [cs51](change-sets/cs51-mined-rocks.md): five shapes, and a stone of its own for each of the five kinds. Rubbish has a dim gray dot on the radar.
+- The [backlog](backlog.md) has the new release r3.2, realistic mining (Chris), and ideas for dust, collector drones and parts for the cannon.
+
+## 2026-12-30 -- Saved games with a beam in them open again
+
+**Work item:** B-262, [issue 181](https://github.com/mrchriswanderson/pioneer/issues/181)
+**Status:** `LIVE-VERIFIED` in hidden games, for r3.2
+
+- [cs58](change-sets/cs58-beam-saves.md): a game that is saved while a beam laser fires can be opened again, also one saved by an older release. A new test, `beam-saves`.
+
+## 2026-12-30 -- How fast time runs, at a glance
+
+**Work item:** B-249, [issue 168](https://github.com/mrchriswanderson/pioneer/issues/168)
+**Status:** `LIVE-VERIFIED` in hidden games. r3.2 is a proposal
+
+- [cs56](change-sets/cs56-time-speed.md): the speed stands beside the date. The button of the current speed is much lighter, and pulses softly when time is not at 1x. A game option switches the pulse off. When time runs slower than what was asked for, both show. The color of the button and a line above say who set the speed, and why.
 
 ## 2026-12-30 -- The AI sees the screen, a draft
 
@@ -37,7 +388,7 @@ metadata:
 
 ## 2026-12-30 -- Warp by program, more on the system map, and scan detectors, for r4
 
-**Work item:** B-236 to B-241
+**Work item:** B-236 to B-241, and B-279
 **Status:** `COMMITTED`, documents only
 
 - [Design](2026-12-29-ship-computer-and-sensors.md) sec. 5.7: a program slows time down by rules of its own, on top of the autopilot (B-232). The timing is calculated. Nothing is built.
@@ -45,7 +396,15 @@ metadata:
 - Sec. 5.6 there: the map can show rocks and other loose things too. Nothing is built.
 - Sec. 5.7 there: on the system map, a planet's icon goes away when its true size is larger. Nothing is built.
 - Sec. 5.8 there: your own ship on the system overview. Nothing is built.
+- Sec. 5.9 there: a filter that shows only hostile ships on the system map. Nothing is built.
 - Sec. 6.5 there: detectors that tell who scans us, and from where. Other ships have them too. Nothing is built.
+
+## 2026-12-30 -- The info panel of the system map survives an empty cloud
+
+**Work item:** B-243
+**Status:** `LIVE-VERIFIED` in hidden games, for r3.2
+
+- [cs54](change-sets/cs54-gone-cloud.md): a hyperspace cloud does not stay selected on the system map when its ship has come out or the cloud is gone. Before, the info panel went blank until the game was started again. An open menu of a ship or cloud that is gone closes.
 
 ## 2026-12-30 -- r3.1 is published
 

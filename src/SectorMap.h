@@ -82,6 +82,8 @@ public:
 		Axis *mapViewMoveLeft;
 		Axis *mapViewMoveUp;
 		Axis *mapViewYaw;
+		Axis *mapViewYawSecond; // FORK: cs80
+		Axis *mapViewPitchSecond;
 		Axis *mapViewPitch;
 		Axis *mapViewZoom;
 

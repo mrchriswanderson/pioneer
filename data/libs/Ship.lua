@@ -12,6 +12,7 @@ local ShipDef = require 'ShipDef'
 local Timer = require 'Timer'
 local Lang = require 'Lang'
 local CargoManager = require 'CargoManager'
+local Commodities = require 'Commodities' -- FORK: cs88
 local CommodityType = require 'CommodityType'
 local Character = require 'Character'
 local Comms = require 'Comms'
@@ -389,6 +390,25 @@ function Ship:Jettison(cargoType, quantity, lifetime)
 end
 
 --
+-- Method: OnScoopFuel
+--
+-- FORK: cs88 -- CustomCodeDoc/change-sets/cs88-pioneer-repairs.md
+--
+-- Called from C++ with whole tonnes of scooped hydrogen that did not fit in
+-- the thruster tank. Stores them in the cargo hold. Returns unused tonnes.
+--
+---@param amount number
+---@return number unused
+function Ship:OnScoopFuel(amount)
+	---@type CargoManager
+	local cargoMgr = self:GetComponent('CargoManager')
+	local toCargo = math.min(amount, cargoMgr:GetFreeSpace())
+	cargoMgr:AddCommodity(Commodities.hydrogen, toCargo)
+	Event.Queue('onShipScoopFuel', self, 'collected', toCargo)
+	return amount - toCargo
+end
+
+--
 -- Method: OnScoopCargo
 --
 -- Function triggered from C++ to handle scooping a cargo body.
@@ -411,13 +431,13 @@ function Ship:OnScoopCargo(cargoType, quantity)
 	local lastScoop = self:hasprop('last_scoop_time') and self.last_scoop_time or 0
 	if Game.time - lastScoop < 0.5 then
 		return false
-	else
-		self:setprop('last_scoop_time', Game.time)
 	end
 
 	local success = cargoMgr:AddCommodity(cargoType, quantity)
+	-- FORK: cs52 -- CustomCodeDoc/change-sets/cs52-real-rocks.md. Only a full hold needs the limit: a shot has several rocks, and two can come at once
+	if not success then self:setprop('last_scoop_time', Game.time) end
 
-	Event.Queue('onShipScoopCargo', self, success, cargoType)
+	Event.Queue('onShipScoopCargo', self, success, cargoType, (cargoType.mass or 1) * quantity) -- FORK: cs52: the tons
 
 	return success
 end
@@ -675,3 +695,10 @@ Event.Register("onGameEnd", onGameEnd)
 Serializer:Register("ShipClass", serialize, unserialize)
 
 return Ship
+
+--====================================================================================\
+-- Change Log (oldest first; add new entries at the end)
+--++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+-- 2026-12-30 - cs52: The ship catches rocks by the ton.
+-- 2027-01-01 - cs88: The fuel scoop puts hydrogen into the hold.
+--------------------------------------------------------------------------------------/

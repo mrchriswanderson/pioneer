@@ -17,6 +17,10 @@ class Ship;
 class Space;
 class SpaceStation;
 
+// FORK: cs53 -- a ship that has just come out of its bay flies straight on until it is out of the station, whatever its order is.
+// Returns true while it does that
+bool FlyOutOfStation(Ship *ship);
+
 class AICommand {
 public:
 	// This enum is solely to make the serialization work
@@ -29,7 +33,9 @@ public:
 		CMD_KAMIKAZE,
 		CMD_HOLDPOSITION,
 		CMD_FORMATION,
-		CMD_SHOOTGROUND // FORK: cs32
+		CMD_SHOOTGROUND, // FORK: cs32
+		CMD_CATCH, // FORK: cs52
+		CMD_MOVE // FORK: cs79
 	};
 
 	AICommand(DynamicBody *dBody, CmdName name) :
@@ -42,6 +48,8 @@ public:
 
 	virtual bool TimeStepUpdate() = 0;
 	bool ProcessChild(); // returns false if child is active
+	virtual const Body *GetGoal() const { return nullptr; } // FORK: cs53, the body that the ship flies to
+	virtual bool LeavesStationFirst() const { return true; } // FORK: cs53, see FlyOutOfStation
 	virtual void GetStatusText(char *str)
 	{
 		if (m_child)
@@ -63,6 +71,9 @@ public:
 	}
 
 	CmdName GetType() const { return m_cmdName; }
+	// FORK: cs57 -- CustomCodeDoc/change-sets/cs57-destination.md
+	// Where it flies to, for the screen. nullptr when it goes to no place, such as in a fight
+	virtual Body *GetDestination() const { return nullptr; }
 
 protected:
 	DynamicBody *m_dBody;
@@ -79,7 +90,9 @@ class AICmdDock : public AICommand {
 public:
 	virtual bool TimeStepUpdate();
 	AICmdDock(DynamicBody *dBody, SpaceStation *target);
+	Body *GetDestination() const override; // FORK: cs57
 
+	virtual const Body *GetGoal() const; // FORK: cs53
 	virtual void GetStatusText(char *str);
 	virtual void SaveToJson(Json &jsonObj);
 	AICmdDock(const Json &jsonObj);
@@ -122,7 +135,11 @@ public:
 	virtual bool TimeStepUpdate();
 	AICmdFlyTo(DynamicBody *dBody, FrameId targframeId, const vector3d &posoff, double endvel, bool tangent);
 	AICmdFlyTo(DynamicBody *dBody, Body *target);
+	Body *GetDestination() const override; // FORK: cs57
 
+	virtual const Body *GetGoal() const { return m_target; } // FORK: cs53
+	void KeepReserve(double share) { m_brakeShare = 1.0 - share; } // FORK: cs53, this share of the braking is not planned with
+	void WaitForTurns() { m_waitForTurns = true; } // FORK: cs53, at 1x the engines wait while the ship turns
 	virtual void GetStatusText(char *str);
 	virtual void SaveToJson(Json &jsonObj);
 	AICmdFlyTo(const Json &jsonObj);
@@ -143,6 +160,9 @@ private:
 	vector3d m_reldir; // target direction relative to ship at last frame change
 	FrameId m_frameId; // last frame of ship
 	bool m_suicideRecovery;
+	bool m_waitForTurns = false; // FORK: cs53. Not saved, as below
+	bool m_chasesAround = false; // FORK: cs53, flies around the planet after a goal in orbit, although the way is clear. Not saved: it is found again
+	double m_brakeShare = 1.0; // FORK: cs53. Not saved: only the mining sets it, and it makes a new flight after loading
 };
 
 class AICmdFlyAround : public AICommand {
@@ -151,6 +171,7 @@ public:
 	AICmdFlyAround(DynamicBody *dBody, Body *obstructor, double relalt, int mode = 2);
 	AICmdFlyAround(DynamicBody *dBody, Body *obstructor, double alt, double vel, int mode = 1);
 
+	virtual const Body *GetGoal() const { return m_obstructor; } // FORK: cs53, the path to an orbit misses the body, but time must stay slow for it
 	virtual void GetStatusText(char *str);
 	virtual void SaveToJson(Json &jsonObj);
 	AICmdFlyAround(const Json &jsonObj);
@@ -160,6 +181,7 @@ public:
 		AICommand::OnDeleted(body);
 		// check against obstructor?
 	}
+	Body *GetDestination() const override { return m_obstructor; } // FORK: cs57
 	void SetTargPos(const vector3d &targpos)
 	{
 		m_targpos = targpos;
@@ -240,6 +262,7 @@ private:
 
 class AICmdHoldPosition : public AICommand {
 public:
+	bool LeavesStationFirst() const override { return false; } // FORK: cs53, the order is to stay
 	virtual bool TimeStepUpdate();
 	AICmdHoldPosition(DynamicBody *dBody);
 	AICmdHoldPosition(const Json &jsonObj);
@@ -249,6 +272,7 @@ class AICmdFormation : public AICommand {
 public:
 	virtual bool TimeStepUpdate();
 	AICmdFormation(DynamicBody *dBody, DynamicBody *target, const vector3d &posoff);
+	Body *GetDestination() const override { return m_target; } // FORK: cs57
 
 	void GetStatusText(char *str);
 	virtual void SaveToJson(Json &jsonObj);
@@ -286,6 +310,97 @@ private:
 	const Body *m_oldAim = nullptr;
 
 	int m_targetIndex; // used during deserialisation
+};
+
+// FORK: cs52 -- CustomCodeDoc/change-sets/cs52-real-rocks.md, in src/ShipAICmdMine.cpp
+// Takes loose cargo gently with the scoop. With shoot: stays away from it and fires the mining cannon until it breaks
+class AICmdCatch : public AICommand {
+public:
+	virtual bool TimeStepUpdate();
+	AICmdCatch(DynamicBody *dBody, Body *target, bool shoot);
+	AICmdCatch(const Json &jsonObj);
+	~AICmdCatch();
+
+	virtual void SaveToJson(Json &jsonObj);
+	virtual void PostLoadFixup(Space *space);
+	virtual void OnDeleted(const Body *body);
+
+private:
+	void HoldFire();
+
+	Body *m_target = nullptr;
+	bool m_shoot = false;
+	bool m_firing = false; // not saved
+	uint32_t m_group = 0;
+	const Body *m_oldAim = nullptr;
+
+	int m_targetIndex; // used during deserialisation
+};
+
+// FORK: cs79 -- CustomCodeDoc/change-sets/cs79-slow-moves.md, in src/ShipAICmdMove.cpp
+namespace SlowMove {
+	constexpr double MAX_SPEED = 20.0; // m/s
+
+	// What the ship measures its slow moves from: the station around or beside it, or the ground
+	struct Place {
+		const Body *body = nullptr;
+		bool turning = false;	// the ship turns along with the station
+		bool hasPoints = false; // points are measured from a station. From the middle of a planet they would be of no use
+
+		vector3d Origin() const;
+		matrix3x3d Axes() const; // from the axes of the place to those of the ship's frame
+		vector3d Spin() const;
+		bool IsOrbital() const;
+		vector3d PointOf(const Ship *ship) const;
+		vector3d VelocityOf(const Ship *ship) const; // in the ship's frame
+	};
+	bool FindPlace(const Ship *ship, Place &place);
+	bool CanHold(const Ship *ship, const Place &place);
+	// Metres from the hull to the first thing in this direction (in the ship's frame), at most reach. what stays nullptr when nothing is there
+	double FreeWay(const Ship *ship, const vector3d &dir, double reach, const Body *&what);
+	// Points of the place, one after the other, to a point before an entrance of the station. The ship keeps its attitude on the way.
+	// careless: there is no free way to this point, so the ship has to squeeze through a wall
+	struct WayPoint {
+		vector3d point;
+		bool careless;
+	};
+	std::vector<WayPoint> FindWayOut(const Ship *ship, const Place &place);
+} // namespace SlowMove
+
+class AICmdMove : public AICommand {
+public:
+	enum Kind { STILL, GO, TURN };
+	// GO: goal is a point of the place, and amount the speed. TURN: goal is an axis of the ship, and amount the angle
+	AICmdMove(DynamicBody *dBody, Kind kind, const SlowMove::Place &place, const vector3d &goal, double amount, bool careless);
+	AICmdMove(const Json &jsonObj);
+
+	virtual bool TimeStepUpdate();
+	virtual void SaveToJson(Json &jsonObj);
+	virtual void PostLoadFixup(Space *space);
+	virtual void OnDeleted(const Body *body);
+	bool IsGoing() const { return m_kind == GO; }
+	bool LeavesStationFirst() const override { return false; } // it moves beside and inside the station on purpose
+
+private:
+	bool HoldAttitude(const Ship *ship, double timeStep);
+	void LookAroundTurn(const Ship *ship);
+
+	Kind m_kind;
+	vector3d m_goal;
+	double m_amount; // a turn gets shorter when something is in the way
+	double m_asked;
+	bool m_careless;
+	SlowMove::Place m_place;
+	matrix3x3d m_attitude = matrix3x3d::Identity; // of the ship, in the axes of the place
+	bool m_settled = false;						// the ship does not tumble any more
+	double m_turned = 0.0;
+	// Not saved: found again after loading
+	double m_stalled = 0.0;
+	double m_looked = 0.0;
+	std::vector<vector3d> m_hull;
+	std::string m_blockedBy;
+
+	int m_placeIndex; // used during deserialisation
 };
 
 #endif /* _SHIPAICMD_H */

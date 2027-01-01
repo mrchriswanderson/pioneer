@@ -23,6 +23,8 @@ local systemEconView = require 'pigui.modules.system-econ-view'.New()
 local FindMyShip = require 'pigui.modules.find-my-ship' -- FORK: cs38 -- CustomCodeDoc/change-sets/cs38-find-my-ship.md
 local AiButton = require 'pigui.modules.ai-button' -- FORK: cs55 -- CustomCodeDoc/change-sets/cs55-ai-button.md
 
+local Destination = require 'pigui.modules.destination' -- FORK: cs57 -- CustomCodeDoc/change-sets/cs57-destination.md
+
 local player = nil
 local colors = ui.theme.colors
 local icons = ui.theme.icons
@@ -466,7 +468,7 @@ local function getObjectData(obj)
 			---@cast body HyperspaceCloud
 			local hypercloud_level = (player["hypercloud_analyzer_cap"] or 0)
 			local ship = body:GetShip()
-			local shipdef = ShipDef[ship.shipId]
+			local shipdef = ship and ShipDef[ship.shipId] -- FORK: cs54 -- an empty cloud has no ship
 			-- TODO: different levels of hypercloud analyser should provide
 			-- increasingly detailed amounts of information.
 			if hypercloud_level > 0 and ship then
@@ -857,7 +859,12 @@ local function drawGroupIcons(coords, icon, color, iconSize, group, isSelected)
 		stackedSize = stackedSize + stackStep
 	end
 	if group.hasNavTarget then
-		ui.addIcon(coords, icons.square, svColor.NAV_TARGET, stackedSize, ui.anchor.center, ui.anchor.center)
+		ui.addIcon(coords, icons.square, Destination.targetColor(player:GetNavTarget()), stackedSize, ui.anchor.center, ui.anchor.center)
+		stackedSize = stackedSize + stackStep
+	end
+	-- FORK: cs57 -- the ship can fly to something else than the navigation target
+	if group.destinationColor then
+		ui.addIcon(coords, icons.square, group.destinationColor, stackedSize, ui.anchor.center, ui.anchor.center)
 		stackedSize = stackedSize + stackStep
 	end
 	if group.hasCombatTarget then
@@ -982,9 +989,29 @@ local function displaySurfPorts(center, radius, ports, mouseover)
 	end
 end
 
+-- FORK: cs62 -- CustomCodeDoc/change-sets/cs62-show-in-system-map.md
+-- From the atlas to the system map, with this body in the middle, and near enough that it is not hidden in the icon of its planet
+local function showInSystemMap(body)
+	systemView:SetDisplayMode('Orrery')
+	selectedObject = body
+	systemView:SetSelectedObject(Projectable.OBJECT, Projectable.SYSTEMBODY, body)
+	local parent = body.parent
+	if parent then
+		systemView:ZoomToDistance(math.max(body.apoapsis, parent.radius * 2)) -- what it orbits stays in view
+	else
+		systemView:ResetViewpoint() -- the star: the whole system
+	end
+	systemView:ViewSelectedObject()
+end
+
 local popup_object
 function makePopup()
 	ui.popup("system-view-ui-popup", function()
+		-- FORK: cs54 -- a ship or a cloud can go away while its menu is open
+		if not popup_object.ref:exists() then
+			ui.closeCurrentPopup()
+			return
+		end
 		local isOrrery = systemView:GetDisplayMode() == "Orrery"
 		local combatTarget = player:GetCombatTarget()
 		local navTarget = Game.player:GetNavTarget()
@@ -999,6 +1026,7 @@ function makePopup()
 			systemView:SetSelectedObject(popup_object.type, popup_object.base, popup_object.ref)
 			systemView:ViewSelectedObject()
 		end
+		if not isOrrery and isSystemBody and ui.selectable(luc.SHOW_IN_SYSTEM_MAP, false, {}) then showInSystemMap(popup_object.ref) end -- FORK: cs62
 		if (isShip or isCloud or isSystemBody and popup_object.ref.physicsBody) and ui.selectable(lc.SET_AS_TARGET, false, {}) then
 			if isSystemBody then
 				player:SetNavTarget(popup_object.ref.physicsBody)
@@ -1043,6 +1071,8 @@ local function displayOnScreenObjects()
 	local hoveredObject = nil
 	local was_hovered = false
 	local atlas_label_objects = {}
+	local destination, who = Destination.flight() -- FORK: cs57
+	local destination_lines = {}
 
 	for _,group in ipairs(objects_grouped) do
 		local mainObject = group.mainObject
@@ -1062,6 +1092,16 @@ local function displayOnScreenObjects()
 			-- if we hover over a body with ports, we expand its hover radius to make it easier to hover ports
 			if mainObject.ref == expanded_hover_body or should_show_ports then hoverSize = group.screenSize + bodyIconSize.x end
 		end
+
+		-- FORK: cs57 -- what stands at the destination, and at the navigation target
+		local navTarget = player:GetNavTarget()
+		local here = {}
+		if destination and Destination.isIn(destination, mainObject, group.objects, not isOrrery) then
+			table.insert(here, destination)
+			if destination ~= navTarget then group.destinationColor = who.color end
+		end
+		if navTarget and navTarget ~= destination and Destination.isIn(navTarget, mainObject, group.objects, not isOrrery) then table.insert(here, navTarget) end
+		if here[1] then table.insert(destination_lines, { mainCoords, isOrrery and indicatorSize.y / 2 or group.screenSize, here }) end
 
 		drawGroupIcons(mainCoords, getBodyIcon(mainObject, true, isOrrery), getColor(mainObject), bodyIconSize, group, isSelected)
 
@@ -1134,6 +1174,9 @@ local function displayOnScreenObjects()
 	for _, v in ipairs(atlas_label_objects) do
 		drawAtlasBodyLabel(table.unpack(v))
 	end
+
+	-- FORK: cs57 -- above everything else on the map
+	for _, v in ipairs(destination_lines) do Destination.drawOnMap(table.unpack(v)) end
 
 	-- click once: select or deselect a body
 	-- double click: zoom to body or reset viewpoint

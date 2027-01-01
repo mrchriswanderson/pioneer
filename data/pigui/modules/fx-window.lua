@@ -38,6 +38,7 @@ end
 local current_map_view = "SectorView"
 local function buttons_map(current_view)
 	local onmap = current_view == "SectorView" or current_view == "SystemView"
+	if onmap then current_map_view = current_view end -- FORK: cs86 -- F2 goes back to the last map, also when the keys of view-keys.lua opened it
 
 	ui.sameLine()
 	local active = current_view == "SectorView"

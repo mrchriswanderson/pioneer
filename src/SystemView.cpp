@@ -147,6 +147,19 @@ void SystemView::RefreshShips(void)
 	}
 }
 
+// FORK: cs54
+// Is this an object in space, but not a ship, that no longer exists? The pointer may be invalid, so it is only compared.
+bool SystemView::IsBodyGone(const Projectable &p, bool orEmptyCloud) const
+{
+	if (p.type == Projectable::NONE || p.base != Projectable::BODY)
+		return false;
+	for (Body *body : m_game->GetSpace()->GetBodies()) {
+		if (body == p.ref.body)
+			return orEmptyCloud && body->GetType() == ObjectType::HYPERSPACECLOUD && !static_cast<HyperspaceCloud *>(body)->GetShip();
+	}
+	return true;
+}
+
 void SystemView::RefreshClouds(void)
 {
 	m_clouds.clear();
@@ -253,6 +266,13 @@ void SystemView::Update()
 		}
 	}
 
+	// FORK: cs54 -- CustomCodeDoc/change-sets/cs54-gone-cloud.md
+	// The same for hyperspace clouds, also while the map does not show them: an empty one leaves the map, and later it is deleted.
+	if (IsBodyGone(*m_map->GetViewedObject(), false))
+		m_map->ResetViewpoint();
+	if (IsBodyGone(*m_map->GetSelectedObject(), true))
+		m_map->ClearSelectedObject();
+
 	if (m_map->GetCloudDrawing() != CLOUD_OFF) {
 		RefreshClouds();
 	}
@@ -326,8 +346,15 @@ void SystemView::Draw3D()
 	background->SetDrawFlags(cachedFlags);
 }
 
+// FORK: cs80 -- the original never signs up for the keys of the map, so not even the number pad turned it (B-358)
+void SystemView::OnSwitchTo()
+{
+	m_map->SetKeysActive(true);
+}
+
 void SystemView::OnSwitchFrom()
 {
+	m_map->SetKeysActive(false); // FORK: cs80
 	// because ships from the previous system may remain after last update
 	// m_projected.clear();
 }
@@ -413,6 +440,8 @@ void SystemMapViewport::InputBindings::RegisterBindings()
 {
 	mapViewPitch = AddAxis("BindMapViewPitch");
 	mapViewYaw = AddAxis("BindMapViewYaw");
+	mapViewPitchSecond = AddAxis("BindMapViewPitchSecond"); // FORK: cs80
+	mapViewYawSecond = AddAxis("BindMapViewYawSecond");
 	mapViewZoom = AddAxis("BindMapViewZoom");
 }
 
@@ -967,6 +996,15 @@ void SystemMapViewport::DrawAtlasView()
 	RenderAtlasBody(m_atlasLayout, vector3f{ -m_atlasPosDefault.x, m_atlasPosDefault.y, 0.0f }, cameraTrans);
 }
 
+// FORK: cs80
+void SystemMapViewport::SetKeysActive(bool active)
+{
+	if (active)
+		m_input.manager->AddInputFrame(&m_input);
+	else
+		m_input.manager->RemoveInputFrame(&m_input);
+}
+
 void SystemMapViewport::HandleInput(float ft)
 {
 	Input::Manager *inputMgr = m_app->GetInput();
@@ -1008,10 +1046,23 @@ void SystemMapViewport::HandleInput(float ft)
 		else
 			m_atlasZoomTo -= m_input.mapViewZoom->GetValue() * ATLAS_SCROLL_SENS;
 	}
-	if (m_input.mapViewYaw->IsActive())
-		m_rot_y_to += m_input.mapViewYaw->GetValue() * ft * 60;
-	if (m_input.mapViewPitch->IsActive())
-		m_rot_x_to += m_input.mapViewPitch->GetValue() * ft * 60;
+	// FORK: cs80 -- the arrow keys do what the held middle mouse button does: they turn this map and move the flat overview.
+	// With Shift or Ctrl, up and down zoom instead
+	const bool zoomKeys = inputMgr->IsZoomModifierHeld();
+	const float yawSecond = zoomKeys ? 0.f : m_input.mapViewYawSecond->GetValue();
+	const float pitchSecond = zoomKeys ? 0.f : m_input.mapViewPitchSecond->GetValue();
+	const float zoomSecond = zoomKeys ? m_input.mapViewPitchSecond->GetValue() * ft : 0.f;
+	if (m_displayMode == SystemView::Mode::Orrery) {
+		m_zoomTo *= pow(ZOOM_IN_SPEED * 0.006 + 1, -zoomSecond * 60);
+		// both pairs of keys together turn no faster than one
+		m_rot_y_to += Clamp(m_input.mapViewYaw->GetValue() + yawSecond, -1.f, 1.f) * ft * 60;
+		m_rot_x_to += Clamp(m_input.mapViewPitch->GetValue() + pitchSecond, -1.f, 1.f) * ft * 60;
+	} else {
+		m_atlasZoomTo += zoomSecond * m_atlasZoomTo;
+		// half the height of the view in a second
+		m_atlasPosTo.x += yawSecond * ft * 0.5f * m_atlasViewH * m_atlasZoom;
+		m_atlasPosTo.y += pitchSecond * ft * 0.5f * m_atlasViewH * m_atlasZoom;
+	}
 
 	m_rot_x_to = Clamp(m_rot_x_to, -80.0f, 80.0f);
 

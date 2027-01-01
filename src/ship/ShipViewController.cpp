@@ -30,6 +30,9 @@ REGISTER_INPUT_BINDING(ShipViewController)
 	input->AddAxisBinding("BindCameraRoll", group, Axis({}, { SDLK_KP_1 }, { SDLK_KP_3 }));
 	input->AddAxisBinding("BindCameraPitch", group, Axis({}, { SDLK_KP_2 }, { SDLK_KP_8 }));
 	input->AddAxisBinding("BindCameraYaw", group, Axis({}, { SDLK_KP_4 }, { SDLK_KP_6 }));
+	// FORK: cs80 -- the arrow keys turn the camera too. An axis holds one key per direction, so they are a second pair
+	input->AddAxisBinding("BindCameraPitchSecond", group, Axis({}, { SDLK_DOWN }, { SDLK_UP }));
+	input->AddAxisBinding("BindCameraYawSecond", group, Axis({}, { SDLK_LEFT }, { SDLK_RIGHT }));
 	input->AddAxisBinding("BindViewZoom", group, Axis({}, { SDLK_EQUALS }, { SDLK_MINUS }));
 
 	input->AddAxisBinding("BindLookYaw", group, Axis());
@@ -51,6 +54,8 @@ void ShipViewController::InputBinding::RegisterBindings()
 	cameraRoll = AddAxis("BindCameraRoll");
 	cameraPitch = AddAxis("BindCameraPitch");
 	cameraYaw = AddAxis("BindCameraYaw");
+	cameraPitchSecond = AddAxis("BindCameraPitchSecond"); // FORK: cs80
+	cameraYawSecond = AddAxis("BindCameraYawSecond");
 	cameraZoom = AddAxis("BindViewZoom");
 
 	lookYaw = AddAxis("BindLookYaw");
@@ -250,9 +255,16 @@ void ShipViewController::Update()
 			headtracker_input_priority = false;
 		}
 	} else {
+		// FORK: cs80 -- with Shift or Ctrl, up and down of the arrow keys zoom
+		const bool zoomKeys = Pi::input->IsZoomModifierHeld();
+		const float pitchSecond = InputBindings.cameraPitchSecond->GetValue();
+		if (zoomKeys && pitchSecond != 0.f)
+			cam->ZoomEvent(pitchSecond * ZOOM_SPEED * frameTime);
+
 		vector3d rotate = vector3d(
-			-InputBindings.cameraPitch->GetValue(),
-			InputBindings.cameraYaw->GetValue(),
+			// FORK: cs80 -- both pairs of keys together turn no faster than one
+			-Clamp(InputBindings.cameraPitch->GetValue() + (zoomKeys ? 0.f : pitchSecond), -1.f, 1.f),
+			Clamp(InputBindings.cameraYaw->GetValue() + (zoomKeys ? 0.f : InputBindings.cameraYawSecond->GetValue()), -1.f, 1.f),
 			InputBindings.cameraRoll->GetValue());
 
 		rotate *= frameTime;

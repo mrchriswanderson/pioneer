@@ -9,6 +9,8 @@ metadata:
 
 # The ship computer and its programs
 
+> **Since 2026-12-31 (Chris):** the ship computer is in r5, not r4.
+
 > **Replaced on 2026-12-29 by [the ship computer and its sensors](2026-12-29-ship-computer-and-sensors.md).** Chris chose Lua in place of the rules in sec. 3, and a chain of parts in place of
 > the CPU speed in sec. 5. This text stays as the record of the earlier idea.
 

@@ -185,6 +185,7 @@ public:
 	~SystemView() override;
 	void Update() override;
 	void Draw3D() override;
+	void OnSwitchTo() override; // FORK: cs80
 	void OnSwitchFrom() override;
 
 	Mode GetDisplayMode() { return m_displayMode; }
@@ -212,6 +213,7 @@ private:
 	// FORK: cs38
 	void ShowPlayerShip();
 	const SystemBody *FindBodyNearPlayer(double &distance) const;
+	bool IsBodyGone(const Projectable &p, bool orEmptyCloud) const; // FORK: cs54
 
 	void CalculateShipPositionAtTime(const Ship *s, const Orbit &o, double t, vector3d &pos);
 	void CalculateFramePositionAtTime(FrameId frameId, double t, vector3d &pos);
@@ -264,6 +266,7 @@ public:
 
 	void Update(float deltaTime);
 	void HandleInput(float deltaTime);
+	void SetKeysActive(bool active); // FORK: cs80 -- the keys of the map work only while this is on
 	void Draw3D();
 
 	Projectable *GetSelectedObject() { return &m_selectedObject; }
@@ -347,6 +350,8 @@ private:
 
 		Axis *mapViewPitch;
 		Axis *mapViewYaw;
+		Axis *mapViewYawSecond; // FORK: cs80
+		Axis *mapViewPitchSecond;
 		Axis *mapViewZoom;
 	} m_input;
 

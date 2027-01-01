@@ -60,4 +60,5 @@ Seen in pictures from a hidden game of 1280 x 720: the button on all six screens
 
 | When | What |
 | --- | --- |
+| 2027-01-01 | Brought up to date with r4. It needs no new local name at the top of `AIBridge.lua`, which is almost full (B-333). |
 | 2026-12-30 | First version (Chris). |
