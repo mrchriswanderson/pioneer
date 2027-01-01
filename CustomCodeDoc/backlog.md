@@ -399,7 +399,8 @@ and the sensors from r4.3 to r4.4. r4 itself, r5 and r6 stay as they are. An ent
 - [ ] **B-339** **The Inertia Field Dampener,** with which a ship turns as if it had only 25% of its weight, for 20 seconds with each charge of a shield generator, and 10% with a later upgrade (Chris, 2026-12-30 and 2026-12-31). The Inertia Field Dampener is sold in shops of tech level 9 and more, and comes in **r4** (Chris). No acceleration couch (Chris). Proposed: later the upgrade, power generators, fuels to find, and heat: [issue 317](https://github.com/mrchriswanderson/pioneer/issues/317), [design](2026-12-30-inertia-field.md)
 - [ ] **B-177** **Bug:** traders never drop cargo when they are attacked, although the game means them to. `data/modules/TradeShips/Events.lua:261` does not tell `Ship:Jettison` how much to drop and how long it lasts, so
   nothing happens. Read in the code, not run. It is a small fix of its own, and the lost cargo of B-174 (r5) needs it
-- [ ] **B-336** **A small ship made for mining, the Heterodon,** with a cannon mount and a real scoop mouth (Chris, 2026-12-30). Shape and name are decided. It has textures and has flown, on the branch `cs/77-mining-ship`: [issue 305](https://github.com/mrchriswanderson/pioneer/issues/305)
+- [x] **B-336** **A small ship made for mining, the Heterodon,** with a cannon mount and a real scoop mouth (Chris, 2026-12-30). Shape and name are decided. Price and numbers are Claude's proposal and can be changed at any time.
+  Done as [cs77](change-sets/cs77-mining-ship.md), 2027-01-01: [issue 305](https://github.com/mrchriswanderson/pioneer/issues/305), [PR 466](https://github.com/mrchriswanderson/pioneer/pull/466). The door of the scoop mouth opens only in the ship view, until scoops work with a place on the hull (B-335)
 
 **Dropped as doubles (Chris, 2026-12-31).** Nothing is lost: **B-371** was the same work as B-333 ([issue 374](https://github.com/mrchriswanderson/pioneer/issues/374)), and **B-252** is the save box of B-289 ([issue 171](https://github.com/mrchriswanderson/pioneer/issues/171)).
 
@@ -1072,6 +1073,7 @@ Refining on board (B-153) and metal for your own station (B-155) are in r6.1. **
 | 2027-01-01 | **r4.1 is the first story release now** (Chris, form cloud-0101-2a64), because it makes playing more fun soonest. The AI copilot moves from r4.1 to r4.2, trading, parts and crew from r4.2 to r4.3, and the sensors from r4.3 to r4.4. Older rows keep the release of their day. |
 | 2027-01-01 | New, for r4.1: B-415, people who remember you, and B-416, people to find on stations. B-414, job roles, is in r4.1 too (Chris). |
 | 2027-01-01 | New, no release yet: B-414, job roles to sign up for, such as driver, miner and fighter (Chris). |
+| 2027-01-01 | Done for r4: B-336, the mining ship Heterodon. |
 | 2027-01-01 | Done for r4: B-367, landing feet for the Coronatrix. The other 13 ships stay in sec. 5. |
 | 2027-01-01 | Done for r4: B-334, ships and parts in the main menu. New: B-335, parts that are visible on the hull (Chris). |
 | 2027-01-01 | Done for r4: B-245, the brain button for the AI copilot window. |

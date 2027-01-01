@@ -18,7 +18,7 @@ run does not say that the game looks right.
 CustomCodeBuildScripts/test-mac.sh
 ```
 
-Expected at the end: `Total: 0 FAIL, 45 PASS`, with one PASS for each script in `CustomCodeBuildScripts/tests/`. For one test, name it:
+Expected at the end: `Total: 0 FAIL, 46 PASS`, with one PASS for each script in `CustomCodeBuildScripts/tests/`. For one test, name it:
 `CustomCodeBuildScripts/test-mac.sh --no-build renderer`.
 
 **The tests run one after the other**, so that somebody can play meanwhile. All of them take about one and a half hours, and each result shows as soon as it is known.
@@ -36,6 +36,7 @@ Expected at the end: `Total: 0 FAIL, 45 PASS`, with one PASS for each script in 
 | `distress-call` | A ship without fuel gets help and pays: from a station, without a station, with too little money, after loading. A pirate may come. The call ends when the ship is lost. Not in combat practice | 300 s |
 | `age` | Everybody has an age, also from a saved game without ages, and keeps it. The screens, the hiring advert and the AI show it. A trip through hyperspace counts | 150 s |
 | `mining` | The starter ship with a mining cannon mines a ton on an asteroid without damage, and stops above the ground. A planet and an asteroid with a station are refused | 180 s |
+| `mining-ship` | The Heterodon has its name, price, hold and seats, takes the 17 MW mining cannon only on its mount, and mines 10 t on an asteroid without damage | 300 s |
 | `loose-ore` | Ore that a miner leaves is remembered, also in a saved game, and the visits take turns: a hold of ore without a shot, then the best goods | 600 s |
 | `rock-names` | In a cloud of rocks only the target, the 5 nearest and the 5 nearest valuable ones show their names | 300 s |
 | `real-rocks` | Rocks of a mining cannon have the size and the speed that fit their tons, a shot gives several, and the ship fills its hold without damage. `ROCKS_CANNON=17` takes the big cannon | 420 s |
@@ -120,6 +121,7 @@ A correction after the full run needs the tests of what it touches again, and th
 
 | When | What |
 | --- | --- |
+| 2027-01-01 | `mining-ship`. |
 | 2027-01-01 | `ship-view`. |
 | 2027-01-01 | `ai-button`. |
 | 2027-01-01 | `pioneer-repairs`. |

@@ -20,6 +20,13 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2027-01-01 -- The Heterodon, a small ship made for mining, for r4
+
+**Work item:** B-336, [issue 305](https://github.com/mrchriswanderson/pioneer/issues/305)
+**Status:** `LIVE-VERIFIED` in hidden games
+
+- [cs77](change-sets/cs77-mining-ship.md): a new ship of our own, with a mount for the 17 MW mining cannon, a scoop mouth under the nose, 60 t of hold and two seats, for $118,500. It is sold where other ships are. Shape and textures are made by a script.
+
 ## 2027-01-01 -- Landing feet for the Coronatrix, for r4
 
 **Work item:** B-367, [issue 364](https://github.com/mrchriswanderson/pioneer/issues/364)

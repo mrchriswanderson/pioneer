@@ -3,8 +3,8 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/verify-fork.sh
-# Version: 1.51.0
-# Changed: 2027-01-01 01:10:00 PM PST
+# Version: 1.52.0
+# Changed: 2027-01-01 01:35:00 PM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   Is this fork still in order? Run it before every hand-off and during every upstream merge.
@@ -118,7 +118,7 @@ check_changes() {
     else
       report PASS "$file is in a change set"
     fi
-  done < <(git -c core.quotePath=false diff --name-only --no-renames "$UPSTREAM_NOW" -- . ':(exclude)CustomCode*' ':(exclude)wiki' ':(exclude)business-brain' ':(exclude)data/models/misc/mined_rocks')
+  done < <(git -c core.quotePath=false diff --name-only --no-renames "$UPSTREAM_NOW" -- . ':(exclude)CustomCode*' ':(exclude)wiki' ':(exclude)business-brain' ':(exclude)data/models/misc/mined_rocks' ':(exclude)data/models/ships/heterodon')
   report INFO "upstream files we changed: $count"
 }
 
@@ -328,6 +328,8 @@ check_guards() {
   g "cs76 the spinner runs engines and animations for Lua" 6 '"hasTag"\|"isTagInFront"\|"setThrusterColors"\|"setThrust"\|"hasAnimation"\|"setAnimation"' src/pigui/LuaModelSpinner.cpp
   g "cs76 the clear color is 0 to 1" 1 'clearColor.r / 255.f' src/graphics/opengl/RenderStateCache.cpp
   g "cs76 the spinner shows the thrust" 1 'm_model->SetThrust(m_linearThrust, m_angularThrust);' src/pigui/ModelSpinner.cpp
+  g "cs77 the mining ship has its names" 3 '"HETERODON' data/lang/ships/en.json
+  g "cs77 the mining ship is for sale" 1 '"price": [1-9]' data/ships/heterodon.json
   g "cs38 the key has a name" 1 '"BIND_MAP_FIND_MY_SHIP"' data/lang/input-core/en.json
   g "cs39 the front page says that this is a changed version" 1 'This is an independent, changed version of' README.md
   g "cs41 star colors are our own" 1 'm_starColor = StarColor::FromTemperature(m_averageTemp);' src/galaxy/SystemBody.cpp
@@ -438,4 +440,5 @@ echo "Total: $FAILS FAIL, $WARNS WARN"
 # 2027-01-01 - 1.49.0: Guards for cs88.
 # 2027-01-01 - 1.50.0: Guards for cs55.
 # 2027-01-01 - 1.51.0: Guards for cs76.
+# 2027-01-01 - 1.52.0: Guards for cs77. Its folder of generated files is not checked file by file.
 #-------------------------------------------------------------------------------------/
