@@ -29,11 +29,11 @@ While the autopilot flies, time slows down for the next planet, moon or station 
 
 | Time left | Fastest |
 | --- | --- |
-| More than 6 hours | 10,000x |
-| 30 minutes to 6 hours | 1,000x |
-| 4 to 30 minutes | 100x |
-| 1 to 4 minutes | 10x |
-| The last minute | 1x |
+| More than 1 hour | 10,000x |
+| 10 minutes to 1 hour | 1,000x |
+| 2 to 10 minutes | 100x |
+| 30 seconds to 2 minutes | 10x |
+| The last 30 seconds | 1x |
 
 - **The speed that you asked for comes back by itself** when the way is clear. Do not ask for it again.
 - An event tells you what is in the way and how far it is.

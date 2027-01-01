@@ -1,8 +1,8 @@
 ---
 name: programming-the-ship-computer
-description: "A guide for players who have never programmed: what a program of the ship computer is, a first tiny one, Lua in five minutes, modules, the database, the Computer panel, and the limits. Planned for r4."
+description: "A guide for players who have never programmed: what a program of the ship computer is, a first tiny one, Lua in five minutes, modules, the database, the Computer panel, and the limits. Planned for r5."
 metadata:
-  status: draft -- planned for r4, not built
+  status: draft -- planned for r5, not built
   title: "Programming the ship computer"
   source: "https://github.com/mrchriswanderson/pioneer"
   written: 2026-12-30
@@ -11,9 +11,9 @@ metadata:
 
 # Programming the ship computer
 
-> **Planned for r4, may change.** This page is by our fork. **No release has this yet**, so you cannot try it in the game. The names, the numbers and the screen can still change. It follows our two design documents of 2026-12-30: [ship computer](https://github.com/mrchriswanderson/pioneer/blob/master/CustomCodeDoc/2026-12-29-ship-computer-and-sensors.md) and [programs with modules](https://github.com/mrchriswanderson/pioneer/blob/master/CustomCodeDoc/2026-12-30-program-modules.md).
+> **Planned for r5, may change.** This page is by our fork. **No release has this yet**, so you cannot try it in the game. The names, the numbers and the screen can still change. It follows our two design documents of 2026-12-30: [ship computer](https://github.com/mrchriswanderson/pioneer/blob/master/CustomCodeDoc/2026-12-29-ship-computer-and-sensors.md) and [programs with modules](https://github.com/mrchriswanderson/pioneer/blob/master/CustomCodeDoc/2026-12-30-program-modules.md).
 
-From r4 on, your ship gets a computer that runs programs. A program watches the ship and reacts in about a second or two, also while you look away and your AI is still thinking.
+From r5 on, your ship gets a computer that runs programs. A program watches the ship and reacts in about a second or two, also while you look away and your AI is still thinking.
 
 **You do not have to program.** Your AI can write programs for you, and the ship comes with one. This guide is for players who want to understand them, change them, or write their own. You need no experience.
 

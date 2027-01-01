@@ -9,6 +9,8 @@ metadata:
 
 # New kinds of story missions
 
+> **Since 2026-12-31 (Chris):** the storyline moved from r5 to r6. Where this document says r5 for choices, returning clients and smuggling, read r6.
+
 **What this is.** The design for B-098, on one page. How errands work today is in [cs07](change-sets/cs07-story-missions.md) and [cs11](change-sets/cs11-danger-on-the-way.md).
 
 > **The rule stays: the agent writes the story, and the game decides the facts.**

@@ -9,6 +9,8 @@ metadata:
 
 # The species file: the body first
 
+> **Since 2026-12-31 (Chris):** the storyline moved from r5 to r6. Where this document says r5 for creatures, plants and samples, read r6.
+
 **What this is.** A design for the first part of B-159 in the [backlog](backlog.md): creatures and plants in r5. **What this is not:** code, or the file of an intelligent people. That part comes later (sec. 8).
 Everything is Claude's proposal, unless it says Chris. Every number is a first guess, to be tuned in play.
 

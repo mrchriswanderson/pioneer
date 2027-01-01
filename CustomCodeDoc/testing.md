@@ -55,6 +55,8 @@ slow games can reach their limits. So for now a full run goes one test after the
 | `leave-station` | The autopilot takes a ship out of the largest kind of station in orbit, through its middle, with 13 kinds of orders, and the hull stays at 100% | 600 s |
 | `leave-by-back` | A ship leaves the largest kind of station in orbit at the back of its bay, first with a slow move, and gets an order at once: dock, orbit, fly to, and a second slow move. The hull stays at 100% | 900 s |
 | `leave-and-load` | A game that is saved while a ship leaves the largest kind of station in orbit, in the bay, inside, and behind the bay, loads, and the ship still gets out or docks with 100% hull | 400 s |
+| `land-from-above` | A ship high above a port comes down and docks with 100% hull: strong gravity for its size without air, hardly any gravity, thin air, about 1 g with air, and a station in orbit. From sideways flight and from an orbit | 1500 s |
+| `dock-large-station` | 60 ships of five kinds come from all sides to the two largest stations in orbit and dock by autopilot, one at a time. None strikes the station from outside, and at least 58 dock | 900 s |
 | `gone-cloud` | A hyperspace cloud that is selected on the system map becomes empty, or goes away: the game goes on, and nothing stays selected. The cloud of a ship that left shows its details for two days | 120 s |
 | `time-speed` | The speed stands beside the date, its button is light and pulses, both speeds show when time runs slower than asked, and the color and a line say who set it: docked, paused, on the system map and in flight | 90 s |
 | `destination` | The flight screen, the system map and the atlas show where the ship goes and who flies: the autopilot to a moon, a port, a station and an orbit, the AI copilot, another target picked in flight, and no target. The speed beside the distance is how fast the distance really changes | 120 s |
@@ -116,6 +118,8 @@ A correction after the full run needs the tests of what it touches again, and th
 | When | What |
 | --- | --- |
 | 2026-12-31 | The full run before a release, and its results in test-results.md. |
+| 2026-12-31 | `dock-large-station`. |
+| 2026-12-31 | `land-from-above`. |
 | 2026-12-31 | `ai-radio`. |
 | 2026-12-31 | `mining-height`. |
 | 2026-12-31 | `automatic-run`. |

@@ -1,8 +1,8 @@
 ---
 name: ship-computer-reference
-description: "All words for programs of the ship computer on one page: readings, orders, modules, the database, what Lua offers, the limits and the parts. Planned for r4."
+description: "All words for programs of the ship computer on one page: readings, orders, modules, the database, what Lua offers, the limits and the parts. Planned for r5."
 metadata:
-  status: draft -- planned for r4, not built
+  status: draft -- planned for r5, not built
   title: "Ship computer reference"
   source: "https://github.com/mrchriswanderson/pioneer"
   written: 2026-12-30
@@ -11,7 +11,7 @@ metadata:
 
 # Ship computer reference
 
-> **Planned for r4, may change.** This page is by our fork, and **no release has this yet**. New to programming? Begin with [Programming the ship computer](programming-the-ship-computer.md).
+> **Planned for r5, may change.** This page is by our fork, and **no release has this yet**. New to programming? Begin with [Programming the ship computer](programming-the-ship-computer.md).
 
 A value that the sensors do not know is **`nil`**. Always ask first.
 
