@@ -34,7 +34,8 @@ end
 
 -- Opens the window to talk to one of the list, and returns it
 local function talk(who)
-	form = ChatForm.New(who.talk, nil, function() window:close(); M.refresh() end, function() end, 0, StationView,
+	form = ChatForm.New(function(f, option) return who.talk(f, nil, option) end, nil, -- an advert has its number in the middle
+		function() window:close(); M.refresh() end, function() end, 0, StationView,
 		{ buttonSize = Vector2(sizes.button.x, sizes.button.y) })
 	form.goodbye = l.GOODBYE
 	window:open()

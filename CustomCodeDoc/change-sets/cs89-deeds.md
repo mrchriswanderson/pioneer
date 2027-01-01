@@ -72,9 +72,9 @@ Everybody begins at 4, glad.
 | Test | Result |
 | --- | --- |
 | `deeds`, with the game's own Lua and stand-ins | 37 checks, no failure |
-| `deeds-saved`, in a hidden game | **Written, not run yet** |
+| `deeds-saved`, in a hidden game | Passes on a Mac, 2027-01-01. A story mission and a late one were kept, and the older saved game had only the first |
 
-**Not tested:** anything in a running game, and the original missions played from start to end.
+**Not tested:** the original missions played from start to end.
 
 ## History
 

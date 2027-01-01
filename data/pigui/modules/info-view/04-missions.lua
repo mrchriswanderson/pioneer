@@ -160,7 +160,7 @@ local function makeMissionRows()
 			mission.client.name,
 			locationName .. dist_display,
 			-- FORK: cs91 -- a search has no deadline
-			not mission.due and "-" or ui.Format.Date(mission.due) .."\n".. l.D_DAYS_LEFT .." ".. ui.Format.Duration(mission.due - Game.time, 2),
+			not (mission.due and mission.due > 0) and "-" or ui.Format.Date(mission.due) .."\n".. l.D_DAYS_LEFT .." ".. ui.Format.Duration(mission.due - Game.time, 2),
 			ui.Format.Money(mission.reward),
 		}
 
