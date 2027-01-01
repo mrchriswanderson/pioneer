@@ -94,7 +94,7 @@ The average of the last 20 clients, from 1 to 5, after the first five. Under 3 a
 | Test | Result |
 | --- | --- |
 | `people`, with the real scripts and stand-ins for the world | 131 checks, no failure, also with 40 different dice |
-| In a running game | **Not done yet** |
+| `people-here`, in a hidden game, with pictures to look at | **Written, not run yet** |
 
 **Not tested:** anything in a running game, how long a ride takes, and if the pay is right beside parcels. The AI copilot sees accepted rides, but cannot take one before `AIBridge.lua` is split (B-333).
 

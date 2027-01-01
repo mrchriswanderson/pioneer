@@ -18,7 +18,7 @@ run does not say that the game looks right.
 CustomCodeBuildScripts/test-mac.sh
 ```
 
-Expected at the end: `Total: 0 FAIL, 46 PASS`, with one PASS for each script in `CustomCodeBuildScripts/tests/`. For one test, name it:
+Expected at the end: `Total: 0 FAIL, 47 PASS`, with one PASS for each script in `CustomCodeBuildScripts/tests/`. For one test, name it:
 `CustomCodeBuildScripts/test-mac.sh --no-build renderer`.
 
 **The tests run one after the other**, so that somebody can play meanwhile. All of them take about one and a half hours, and each result shows as soon as it is known.
@@ -71,6 +71,7 @@ Expected at the end: `Total: 0 FAIL, 46 PASS`, with one PASS for each script in 
 | `deeds` | The record of what the player did: how each mission ended, if the client was happy and why, what is forgotten, and older saved games. It starts no game: the clock, the places and the money are stand-ins | 60 s |
 | `deeds-saved` | The same in the game: story missions end early and late, the Log Book says how the client felt, and an older saved game brings back the older deeds | 200 s |
 | `people` | People who remember the player: their greeting, home and opinion, a mission that follows another one, the list "People here", the search for a person, and the work of a driver with its points, ranks and rating. It starts no game: the world around the scripts is a stand-in | 60 s |
+| `people-here` | The same in the game: the lobby, the work office, a passenger, a search, the missions and the personal page are opened, with pictures, then saved and loaded | 200 s |
 | `lua-names` | Our game scripts use no name that nothing defines. The game would close at that line | 60 s |
 
 - **A test that hangs is stopped at its limit and fails.** So is everything it started.
