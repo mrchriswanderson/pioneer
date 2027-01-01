@@ -326,7 +326,7 @@ check_guards() {
   g "cs41 star colors are our own" 1 'm_starColor = StarColor::FromTemperature(m_averageTemp);' src/galaxy/SystemBody.cpp
   g "cs91 the lobby shows who is here" 3 'FORK: cs91' data/pigui/modules/station-view/01-lobby.lua
   g "cs91 a talk face to face has its own goodbye" 1 'self.goodbye or l.HANG_UP' data/pigui/libs/chat-form.lua
-  g "cs91 a mission may have no deadline" 1 'not mission.due and' data/pigui/modules/info-view/04-missions.lua
+  g "cs91 a mission may have no deadline" 1 'not (mission.due and mission.due > 0) and' data/pigui/modules/info-view/04-missions.lua
   g "cs03 its folder is compiled" 1 '^	src/aibridge$' CMakeLists.txt
 }
 
