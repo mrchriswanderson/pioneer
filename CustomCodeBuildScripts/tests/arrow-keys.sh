@@ -3,8 +3,8 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/tests/arrow-keys.sh
-# Version: 1.1.0
-# Changed: 2026-12-31 07:56:00 AM PST
+# Version: 1.1.1
+# Changed: 2027-01-01 02:15:00 AM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   FORK: cs80 -- CustomCodeDoc/change-sets/cs80-arrow-keys.md
@@ -212,7 +212,8 @@ ui.registerModule('game', { id = 'arrow-keys-test', draw = function()
 	elseif step == 'tilt' and waited > 0.8 then
 		say('key 1 %d', tilt)
 		step = 'tilted'
-	elseif step == 'tilted' and waited > 0.5 then
+	-- the sector map turns so fast that half a second leads to its other limit, and then it does not move any more
+	elseif step == 'tilted' and waited > (view.name == 'sector-map' and 0.2 or 0.5) then
 		say('key 0 %d', tilt)
 		step = 'press'
 	elseif step == 'press' and waited > 0.8 then
@@ -338,4 +339,5 @@ echo "The arrow keys turn and move the views as the mouse does, zoom with Shift 
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # 2026-12-31 - 1.0.0: First version, for cs80.
 # 2026-12-31 - 1.1.0: Also the views (cs86), and ONLY_VIEWS.
+# 2027-01-01 - 1.1.1: The sector map no longer starts at its limit, where it cannot turn.
 #-------------------------------------------------------------------------------------/

@@ -3,8 +3,8 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/tests/leave-by-back.sh
-# Version: 1.0.0
-# Changed: 2026-12-31 05:45:00 AM PST
+# Version: 1.0.1
+# Changed: 2027-01-01 02:05:00 AM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   FORK: cs53 -- CustomCodeDoc/change-sets/cs53-autopilot-arrival.md, "Out of a station"
@@ -105,7 +105,8 @@ Event.Register('onGameStart', function()
 			if at == 'stopped' then say('FAIL the slow exit stopped: %s', tostring(why)); say('done') return true end
 			if at ~= 'going' then stage = 'out' end
 		elseif stage == 'back' and Game.time - released > 3 and P:GetVelocityRelTo(home):length() > 20 then
-			P:CancelAI(); P:SetVelocity(P:GetVelocity() * -1)
+			-- by hand, or the ship may still hold itself still after the slow move and brake. Then it never came out, and the test hung (B-380)
+			P:SetFlightControlState('CONTROL_MANUAL'); P:CancelAI(); P:SetVelocity(P:GetVelocity() * -1)
 			stage = 'flying back'
 		elseif stage == 'flying back' and d > 2000 then
 			P:SetVelocity(P:GetVelocity() * 0)
@@ -174,4 +175,5 @@ echo "The autopilot flies a ship undamaged that has left a station at the back o
 # Change Log (oldest first; add new entries at the end)
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # 2026-12-31 - 1.0.0: First version, for cs53 (B-376).
+# 2027-01-01 - 1.0.1: The ship no longer holds itself still when the test turns its speed around (B-380).
 #-------------------------------------------------------------------------------------/
