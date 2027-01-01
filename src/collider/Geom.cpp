@@ -13,8 +13,6 @@
 
 #pragma GCC optimize("O3")
 
-static const unsigned int MAX_CONTACTS = 8;
-
 Geom::Geom(const GeomTree *geomtree, const matrix4x4d &m, const vector3d &pos, void *data) :
 	m_pos(pos),
 	m_geomtree(geomtree),
@@ -68,10 +66,9 @@ void Geom::CollideSphere(Sphere &sphere, void (*callback)(CollisionContact *)) c
  * This geom has moved, causing a possible collision with geom b.
  * Collide meshes to see.
  */
-std::vector<CollisionContact> Geom::Collide(Geom *b) const
+std::vector<CollisionContact> Geom::Collide(Geom *b, size_t max_contacts) const // FORK: cs79, the number
 {
 	PROFILE_SCOPED()
-	size_t max_contacts = MAX_CONTACTS;
 	matrix4x4d transTo;
 
 	std::vector<CollisionContact> contacts;

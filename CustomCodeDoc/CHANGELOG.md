@@ -20,6 +20,13 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2027-01-01 -- A slow turn beside a wall does not touch it
+
+**Work item:** B-413, [issue 459](https://github.com/mrchriswanderson/pioneer/issues/459)
+**Status:** `LIVE-VERIFIED`, by scripts only
+
+- When the AI copilot turned the ship close beside a wall in a station, without the autopilot, the ship could touch it. Now it stops its turn before that. In hidden games: 8 of 128 turns ended by a touch before, none of 192 now.
+
 ## 2027-01-01 -- Five repairs from Pioneer
 
 **Work item:** B-275, [issue 201](https://github.com/mrchriswanderson/pioneer/issues/201), and B-271, [issue 187](https://github.com/mrchriswanderson/pioneer/issues/187)
