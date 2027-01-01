@@ -12,7 +12,7 @@ metadata:
 **What this is.** Every change we carry in one of upstream's files. Check each upstream merge against it, because a merge
 can undo a change without any error.
 
-**The next number is cs92.** cs86 is on a branch of its own. cs78 and cs83 are on branches of their own. cs13 was not used here. cs28, cs31, cs43, cs44, cs46, cs48 to cs50, cs55, cs60, cs65 to cs71, cs73 and cs75 to cs77 are on branches of their own or kept for one. cs64 is a design only. Numbers are never used twice.
+**The next number is cs93.** cs86 is on a branch of its own. cs78 and cs83 are on branches of their own. cs13 was not used here. cs28, cs31, cs43, cs44, cs46, cs48 to cs50, cs55, cs60, cs65 to cs71, cs73 and cs75 to cs77 are on branches of their own or kept for one. cs64 is a design only. Numbers are never used twice.
 
 | # | Change set | Status | Document | Work item |
 | --- | --- | --- | --- | --- |
@@ -24,6 +24,7 @@ can undo a change without any error.
 | cs06 | The version on the screen | `COMMITTED` | [cs06-version-on-screen.md](cs06-version-on-screen.md) | B-074 |
 | cs07 | Missions with a story, and the agent that writes them | `LIVE-VERIFIED` | [cs07-story-missions.md](cs07-story-missions.md) | B-069 |
 | cs08 | Scanning ships, pilots with different skill, the chance of winning | `COMMITTED` | [cs08-scan-and-pilots.md](cs08-scan-and-pilots.md) | B-072, B-075, B-076 |
+| cs92 | The work of a driver: short rides, experience points, ranks and a rating | On a branch, for r4.1 | [cs92-driver.md](cs92-driver.md) | B-414 |
 | cs91 | The list "People here" in the lobby, and the search for a person | On a branch, for r4.1 | [cs91-people-here.md](cs91-people-here.md) | B-416 |
 | cs90 | People you worked for remember you, and a mission can follow another one | On a branch, for r4.1 | [cs90-people.md](cs90-people.md) | B-415 |
 | cs89 | The game remembers what you did, and if the client was happy | On a branch, for r4.1 | [cs89-deeds.md](cs89-deeds.md) | B-415, B-414, their base |
@@ -129,6 +130,7 @@ What an upstream merge could break, per change set.
 - **cs32:** upstream may add an autopilot command of its own at the end of `CmdName` in `src/ShipAICmd.h`. The number is in saved games, so ours must then move behind it. It may also change
   `Projectile::StaticUpdate`, `AICmdKamikaze`, which catches the pieces, or the groups of `GunManager`. Then run the test `mining`.
 - **cs37:** upstream may change how far the radar or the labels in space reach. `verify-fork.sh` then fails: take the new numbers into `Sensors.lua`.
+- **cs92:** upstream may change the page with the personal information (`02-personal-info.lua`, two places marked cs92), or add short taxi rides of its own: then compare them with `data/modules/Roles/Rides.lua`.
 - **cs91:** upstream may change the lobby (`01-lobby.lua`), the window of the adverts (`chat-form.lua`) or the list of missions. Ours are five lines in them, marked cs91.
 - **cs90:** nothing of upstream's is touched. If upstream gives its own characters a memory, compare it with `data/modules/People/People.lua`.
 - **cs89:** upstream may end its missions without `Mission:Remove`, or add a kind of mission: then give it a role in `data/modules/Deeds/Deeds.lua`. Then run the test `deeds`.

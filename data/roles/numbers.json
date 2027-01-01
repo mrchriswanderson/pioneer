@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "ranks": [0, 100, 400, 1200, 3000, 7000],
+  "effort": { "short": 10, "long": 20, "dangerous": 30, "hard": 50 },
+  "happy": [0, 0.5, 0.5, 1, 1.5],
+  "same_trip": { "free_each_day": 2, "then": 0.5 },
+  "rating": { "clients": 20, "new_below": 5, "low": 3, "high": 4 },
+  "driver": {
+    "guests": { "low": 1, "usual": 2, "high": 3 },
+    "new_guests_after_hours": 6,
+    "guest_waits_hours": 12,
+    "places": [3, 6, 8],
+    "far_away_m": 30000000000,
+    "pay": { "base": 60, "distance": 2, "hurry": 1.25, "each_more": 0.4, "late": 0.5 },
+    "time": { "base_hours": 8, "travel": 2, "hurry": 0.6 },
+    "no_wish": [0.5, 0.25, 0.25],
+    "group_of_100": 25,
+    "group_most": 4,
+    "regular_of_100": 30,
+    "regulars_most": 8,
+    "radio": { "from_rank": 1, "every_hours": 24, "waits_hours": 48 }
+  }
+}

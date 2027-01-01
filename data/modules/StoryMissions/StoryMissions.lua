@@ -335,7 +335,7 @@ local onChat = function(form, ref, option)
 			type = 'Errand', client = ad.client, title = ad.title, request = ad.request, late = ad.late, by = ad.by,
 			start = ad.start, stops = ad.stops, at = 1, location = ad.stops[1].path, destination = ad.stops[1].path, reward = ad.reward, due = ad.due,
 			danger = ad.danger, ambush = ad.danger and pickAmbush(ad.danger, ad.stops),
-			passenger = ad.passenger, talk = ad.talk, band = ad.band, story = ad.story,
+			passenger = ad.passenger, talk = ad.talk, band = ad.band, story = ad.story, urgent = ad.urgent,
 		}
 		if tonsOf(ad) then
 			mission.cargotype, mission.amount = crates, tonsOf(ad)

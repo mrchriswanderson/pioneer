@@ -428,7 +428,9 @@ The second part of r4, and the first story release (Chris, 2027-01-01, form clou
   Built on a branch, not tried in a game yet ([cs91](change-sets/cs91-people-here.md)): the list, strangers, and one search, for a pilot who turned back
 - [ ] **B-414** **Sign up for job roles, such as driver, hauler, miner, fighter, scout or rescuer** (Chris, 2027-01-01: "Maybe one thing we can create is like a Uber driver role, for transport of people. Maybe we sign up for different roles, like miner, driver, fighter, etc."). **r4.1 (Chris, 2027-01-01).**
   - **Decided (Chris):** the driver comes first, with short rides inside one star system and a rating by the passengers. Today every taxi job goes to another star. You can have several roles at once, each with its own rating.
-    Roles get ranks from experience points. There is also a trader: buy low, sell high
+    Roles get ranks from experience points. Points and ranks are never lost, a rank brings new work but no stronger ship, and each role has rank names of its own (form Mac-0101-4c5c).
+    There is also a trader, who gets points for good deals: buy low, sell high
+  - The driver is built on a branch, not tried in a game yet ([cs92](change-sets/cs92-driver.md)). The numbers are a proposal
   - (Proposed) The rest of this list. You sign up at a station for free. While you are "on duty", offers come to you by radio or when you dock. You say yes or no
   - Each role has a rating from the people you worked for: on time, no fight, no damage. A good rating brings better work. Old mistakes disappear after 20 jobs
   - **One system with the four tracks** (B-140): a role says how well you do a kind of work, a track says what it builds up. The points of a track are the sum of its roles

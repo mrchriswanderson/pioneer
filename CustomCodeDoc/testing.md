@@ -70,7 +70,7 @@ Expected at the end: `Total: 0 FAIL, 46 PASS`, with one PASS for each script in 
 | `pioneer-repairs` | The five repairs from Pioneer (cs88): ships stop rolling, leave through the entrance of a station unhurt, keep their guns silent while they only turn, scoop the main tank full, and do not hang above a pad | 2400 s |
 | `deeds` | The record of what the player did: how each mission ended, if the client was happy and why, what is forgotten, and older saved games. It starts no game: the clock, the places and the money are stand-ins | 60 s |
 | `deeds-saved` | The same in the game: story missions end early and late, the Log Book says how the client felt, and an older saved game brings back the older deeds | 200 s |
-| `people` | People who remember the player: their greeting, home and opinion, a mission that follows another one, the list "People here", and the search for a person. It starts no game: the world around the scripts is a stand-in | 60 s |
+| `people` | People who remember the player: their greeting, home and opinion, a mission that follows another one, the list "People here", the search for a person, and the work of a driver with its points, ranks and rating. It starts no game: the world around the scripts is a stand-in | 60 s |
 | `lua-names` | Our game scripts use no name that nothing defines. The game would close at that line | 60 s |
 
 - **A test that hangs is stopped at its limit and fails.** So is everything it started.

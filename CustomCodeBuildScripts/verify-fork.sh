@@ -327,6 +327,7 @@ check_guards() {
   g "cs91 the lobby shows who is here" 3 'FORK: cs91' data/pigui/modules/station-view/01-lobby.lua
   g "cs91 a talk face to face has its own goodbye" 1 'self.goodbye or l.HANG_UP' data/pigui/libs/chat-form.lua
   g "cs91 a mission may have no deadline" 1 'not mission.due and' data/pigui/modules/info-view/04-missions.lua
+  g "cs92 the personal page shows the work of the player" 2 'FORK: cs92' data/pigui/modules/info-view/02-personal-info.lua
   g "cs03 its folder is compiled" 1 '^	src/aibridge$' CMakeLists.txt
 }
 
@@ -432,5 +433,5 @@ echo "Total: $FAILS FAIL, $WARNS WARN"
 # 2026-12-31 - 1.47.0: Guard for cs86.
 # 2026-12-31 - 1.48.0: The headers of the Markdown files must be YAML.
 # 2027-01-01 - 1.49.0: Guards for cs88.
-# 2027-01-01 - 1.50.0: Looks for the changes of cs91.
+# 2027-01-01 - 1.50.0: Looks for the changes of cs91 and cs92.
 #-------------------------------------------------------------------------------------/

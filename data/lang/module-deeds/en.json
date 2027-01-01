@@ -31,6 +31,18 @@
     "description": "A length of time",
     "message": "an hour"
   },
+  "WHY_BROKE_DIRECT": {
+    "description": "Why a client felt so",
+    "message": "you did not go there directly"
+  },
+  "WHY_BROKE_GENTLE": {
+    "description": "Why a client felt so",
+    "message": "you did not fly gently"
+  },
+  "WHY_BROKE_QUIET": {
+    "description": "Why a client felt so",
+    "message": "the flight was not quiet"
+  },
   "WHY_CARGO_LOST": {
     "description": "Why a client felt so",
     "message": "a part of the cargo was lost"
@@ -62,5 +74,9 @@
   "WHY_PASSENGER_LOST": {
     "description": "Why a client felt so",
     "message": "the passenger was not on board"
+  },
+  "WHY_WISH_KEPT": {
+    "description": "Why a client felt so",
+    "message": "you did as they asked"
   }
 }

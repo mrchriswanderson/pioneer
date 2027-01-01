@@ -12,6 +12,7 @@ local Game = require 'Game'
 local Lang = require 'Lang'
 local People = require 'modules.People.People'
 local Rand = require 'Rand'
+local Rides = require 'modules.Roles.Rides' -- cs92
 local Search = require 'modules.People.Search'
 
 local l = Lang.GetResource('module-people')
@@ -19,7 +20,8 @@ local l = Lang.GetResource('module-people')
 local M = {}
 
 local WEEK = 7 * 86400
-local MOST = 5              -- at most so many in the list
+local MOST = 8              -- at most so many in the list
+local FULL = 5              -- with so many, no stranger comes
 local STRANGERS = { 2, 3 }  -- so many at a station, when there is room
 local JOBS, TALKS = 10, 10  -- how many texts there are
 local CHEAP = 0.9           -- a price below this part of the usual one is worth a word
@@ -76,6 +78,7 @@ function M.list(station)
 		if #out < MOST and not used[who.char.name] then out[#out + 1] = who; used[who.char.name] = true end
 	end
 	for _, who in ipairs(Search.here(station)) do add(who) end
+	for _, who in ipairs(Rides.here(station)) do add(who) end
 	local friends = People.at(station.path)
 	table.sort(friends, function(a, b)
 		local x, y = math.abs(People.value(a)), math.abs(People.value(b))
@@ -83,7 +86,7 @@ function M.list(station)
 		return a.char.name < b.char.name
 	end)
 	for _, p in ipairs(friends) do add(known(p)) end
-	for _, who in ipairs(strangers(station)) do add(who) end
+	for _, who in ipairs(strangers(station)) do if #out < FULL then add(who) end end
 	return out
 end
 

@@ -34,7 +34,7 @@ Nothing else shows yet. The AI cannot read the record before `AIBridge.lua` is s
 | Field | Holds |
 | --- | --- |
 | `id` | A UUID of version 4. Its bits come from the game's own random numbers, until scripts can have those of the operating system (B-330) |
-| `at`, `place`, `from` | When and where it ended, the station or else the star system, and the star system where it was accepted |
+| `at`, `place`, `from` | When and where it ended, the station or else the star system, and the same for where it was accepted |
 | `kind`, `title`, `story` | The type of the mission, its title, and the id of its file when it is a story mission |
 | `role` | The kind of work: driver, hauler, fighter, scout, rescuer, or none |
 | `client` | Name and job |

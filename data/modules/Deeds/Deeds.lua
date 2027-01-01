@@ -23,7 +23,7 @@ local KEEP = 500    -- deeds without a story that are kept. Those of a story sta
 local EARLY = 0.5   -- with this share of the time left, the player came clearly early
 
 -- The kind of work, by the type of the mission. What is missing here belongs to none
-local ROLE = { Taxi = 'driver', Delivery = 'hauler', CargoRun = 'hauler', Combat = 'fighter', Scout = 'scout', searchrescue = 'rescuer' }
+local ROLE = { Taxi = 'driver', Ride = 'driver', Delivery = 'hauler', CargoRun = 'hauler', Combat = 'fighter', Scout = 'scout', searchrescue = 'rescuer' }
 
 -- How happy a client is, from 1 to 5. ship_lost and ended are missing: nobody judges these
 local START = 4
@@ -73,10 +73,16 @@ local function judge(d, m)
 	elseif d.result == 'done' then
 		why[1] = 'done'
 	end
+	-- A script that knows better what pleased the client says it in m.mood: the change, and the reason (cs92). Then early is no merit
+	if m.mood and why[1] == 'early' then why[1] = 'on_time' end
 	local happy = START
 	for _, reason in ipairs(why) do happy = happy + (CHANGE[reason] or 0) end
+	if m.mood then
+		happy = happy + m.mood[1]
+		if m.mood[2] then why[1] = m.mood[2] end
+	end
 	-- A passenger does not like a fight, and forgives it when it ends well
-	if d.attacked and d.role == 'driver' then
+	if d.attacked and d.role == 'driver' and why[1] ~= 'broke_quiet' then
 		if d.result ~= 'done' then happy = happy - 1 end
 		why[#why + 1] = 'fight'
 	end
@@ -103,9 +109,14 @@ end
 -- ---------------------------------------------------------------------------------------------------------------------
 -- For LogBook.lua, which hears of every mission
 
+-- f(deed, mission) is called after each mission (cs92)
+local listeners = {}
+function M.listen(f) listeners[#listeners + 1] = f end
+
 function M.taken(m)
 	local path = m.location or m.destination
-	m.accepted_at, m.accepted_in = Game.time, Game.system and Game.system.path or nil
+	local station = Game.player and Game.player:GetDockedWith()
+	m.accepted_at, m.accepted_in = Game.time, station and station.path or Game.system and Game.system.path or nil
 	if type(path) == 'userdata' and Game.system then
 		m.accepted_ly = path:IsSameSystem(Game.system.path) and 0 or Game.system:DistanceTo(path)
 	end
@@ -128,6 +139,7 @@ function M.ended(m, seen, pay)
 	count(d, 1)
 	forget()
 	m.deed = d
+	for _, f in ipairs(listeners) do f(d, m) end
 	return d
 end
 
