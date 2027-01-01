@@ -89,6 +89,7 @@ stub.Serializer = setmetatable({ Register = function(_, name, _, load) if name =
 -- Our other scripts have nothing to say here
 stub['modules.AIBridge.Practice'] = { active = false, carried = function() end, status = function() end, update = function() end, draw = function() end }
 stub['modules.AIBridge.Memory'] = { start = function() end, update = function() end, touch = function() end, read = function() end, stop = function() end }
+stub['pigui.modules.ai-button'] = { isPanelHidden = function() return false end }
 stub['modules.StoryMissions.Bridge'] = { update = function() end, draw = function() end }
 for _, name in ipairs { 'TollTakers.TollTakers', 'PirateTypes.PirateTypes' } do stub['modules.' .. name] = { demand = function() end } end
 
