@@ -42,7 +42,6 @@ C
 cc -dynamiclib -undefined dynamic_lookup -o "$HOME/boxes.dylib" "$HOME/boxes.c"
 
 cat > "$MODULES/PeopleTest.lua" <<'LUA'
-local AIBridge = require 'AIBridge'
 local Character = require 'Character'
 local Deeds = require 'modules.Deeds.Deeds'
 local Engine = require 'Engine'
@@ -63,7 +62,8 @@ local function say(...) print('PEOPLETEST ' .. string.format(...)) end
 local function check(ok, what) say('%s %s', ok and 'ok' or 'WRONG', what) end
 local function missions() return Character.persistent.player.missions end
 local function who(pattern) for _, w in ipairs(Here.list(Game.player:GetDockedWith())) do if w.note:find(pattern) then return w end end end
-local function picture(name) check(AIBridge.TakePicture(1920), 'picture of ' .. name) end
+local hold = 2 -- seconds until the next step. The game makes one picture in 10 seconds
+local function picture(name) say('picture of %s', name); hold = 11 end
 local function healthy(view) for _, tab in ipairs(view.tabs) do check(not tab.err, tab.id .. ' has no error ' .. tostring(tab.err and tab.err.msg or tab.err or '')) end end
 
 -- The ship is at the place of the mission at once: only the scripts of the rides hear it
@@ -135,9 +135,9 @@ local steps = {
 
 local at, last, menu = 0, nil, 0
 ui.registerModule('game', { id = 'people-test', draw = function()
-	AIBridge.NextPicture()
 	last = last or Engine.nowTime
-	if Engine.nowTime - last < 1.2 then return end -- a picture has its second in its name
+	if Engine.nowTime - last < hold then return end
+	hold = 2
 	last, at = Engine.nowTime, at + 1
 	local step = (steps[WHAT] or steps.load)[at]
 	if step then step() end
@@ -156,19 +156,30 @@ fail() {
   exit 1
 }
 
+# Function picture - Take a picture as the AI copilot does: a script from the folder of the player may not, and F12 is not heard
+# while somebody talks
+picture() {
+  local info="$USER_FOLDER/ai-bridge/bridge.json"
+  sed -n 's/.*"token": *"\([^"]*\)".*/X-Pioneer-Token: \1/p' "$info" > "$HOME/token"
+  curl -s -m 20 -H "@$HOME/token" -H 'Content-Type: application/json' -d '{"client":"test","method":"screenshot","params":{}}' \
+    "http://127.0.0.1:$(sed -n 's/.*"port": *\([0-9]*\).*/\1/p' "$info")/rpc" | grep -q '"ok":true' || fail "no picture"
+}
+
 # Function play - Start the game, play one part until it is done, and quit
 # Arguments: the name of the part, what the test script does ("new" or a saved game to load), and how the game starts
 play() {
   echo "return '$2'" > "$MODULES/PeopleTestWhat.lua"
   LOG="$HOME/$1.txt"
-  DYLD_INSERT_LIBRARIES="$HOME/boxes.dylib" "$GAME" "${3:--game}" HiddenWindow=1 DisableSound=1 HeadtrackingPort=0 EnableJoystick=0 EnableAIBridge=0 VSync=0 > "$LOG" 2>&1 &
+  DYLD_INSERT_LIBRARIES="$HOME/boxes.dylib" "$GAME" "${3:--game}" HiddenWindow=1 DisableSound=1 HeadtrackingPort=0 EnableJoystick=0 VSync=0 > "$LOG" 2>&1 &
   game=$!
-  local tries=0
+  local tries=0 pictures=0 asked
   until grep -q 'PEOPLETEST done' "$LOG"; do
     kill -0 "$game" 2>/dev/null || fail "$1: the game stopped by itself"
     if grep -E "$ERRORS" "$LOG"; then fail "$1: the game reported an error"; fi
+    asked=$(grep -c 'PEOPLETEST picture' "$LOG" || true)
+    if [ "$asked" -gt "$pictures" ]; then pictures=$asked; picture; fi
     tries=$((tries + 1))
-    [ "$tries" -lt 300 ] || fail "$1: nothing came of it in a minute"
+    [ "$tries" -lt 700 ] || fail "$1: nothing came of it in 140 seconds"
     sleep 0.2
   done
   kill -TERM "$game"
@@ -184,7 +195,7 @@ play() {
 value() { sed -n "s/^.*PEOPLETEST $2 //p" "$HOME/$1.txt" | head -n 1; }
 
 cd "$ROOT"
-play new new -sa=0,0,0,0,16
+play new new -sa=0,0,0,0,18
 rm -rf "$ROOT/build/test-logs/people-here"
 mkdir -p "$ROOT/build/test-logs/people-here"
 find "$USER_FOLDER/screenshots" -name 'ai-*.jpg' -exec cp {} "$ROOT/build/test-logs/people-here/" \;

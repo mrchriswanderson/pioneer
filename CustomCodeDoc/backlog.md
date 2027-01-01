@@ -425,12 +425,12 @@ The second part of r4, and the first story release (Chris, 2027-01-01, form clou
 - [ ] **B-415** **People remember you.** Somebody you worked for knows you when you meet again, and what you did for them (Chris, 2027-01-01). **Decided (Chris):** an older saved game brings back what people knew then, and you see what they think in words with the reason, such as "glad: you came two days early". (Proposed) They judge a job by simple things, such as whether you were on time.
   Built on a branch for clients of story missions, not tried in a game yet ([cs90](change-sets/cs90-people.md)), on top of the record of what you did ([cs89](change-sets/cs89-deeds.md))
 - [ ] **B-416** **People to find on stations** (Chris, 2027-01-01). Today jobs hang on the Bulletin Board like adverts. Here you look for a person, and go from station to station until you find them. **Decided (Chris):** a list "People here" in the station's lobby, and you choose whom to talk to. (Proposed) A search never ends in a dead end: somebody always has a tip.
-  Built on a branch, not tried in a game yet ([cs91](change-sets/cs91-people-here.md)): the list, strangers, and one search, for a pilot who turned back
+  Built on a branch and opened in a hidden game ([cs91](change-sets/cs91-people-here.md)): the list, strangers, and one search, for a pilot who turned back
 - [ ] **B-414** **Sign up for job roles, such as driver, hauler, miner, fighter, scout or rescuer** (Chris, 2027-01-01: "Maybe one thing we can create is like a Uber driver role, for transport of people. Maybe we sign up for different roles, like miner, driver, fighter, etc."). **r4.1 (Chris, 2027-01-01).**
   - **Decided (Chris):** the driver comes first, with short rides inside one star system and a rating by the passengers. Today every taxi job goes to another star. You can have several roles at once, each with its own rating.
     Roles get ranks from experience points. Points and ranks are never lost, a rank brings new work but no stronger ship, and each role has rank names of its own (form Mac-0101-4c5c).
     There is also a trader, who gets points for good deals: buy low, sell high
-  - The driver is built on a branch, not tried in a game yet ([cs92](change-sets/cs92-driver.md)). The numbers are a proposal
+  - The driver is built on a branch and was tried in a hidden game, not by a person yet ([cs92](change-sets/cs92-driver.md)). The numbers are a proposal
   - (Proposed) The rest of this list. You sign up at a station for free. While you are "on duty", offers come to you by radio or when you dock. You say yes or no
   - Each role has a rating from the people you worked for: on time, no fight, no damage. A good rating brings better work. Old mistakes disappear after 20 jobs
   - **One system with the four tracks** (B-140): a role says how well you do a kind of work, a track says what it builds up. The points of a track are the sum of its roles

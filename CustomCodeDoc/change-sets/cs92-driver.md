@@ -94,9 +94,10 @@ The average of the last 20 clients, from 1 to 5, after the first five. Under 3 a
 | Test | Result |
 | --- | --- |
 | `people`, with the real scripts and stand-ins for the world | 131 checks, no failure, also with 40 different dice |
-| `people-here`, in a hidden game, with pictures to look at | **Written, not run yet** |
+| `people-here`, in a hidden game, with pictures to look at | Passes on a Mac, 2027-01-01. The work office, a passenger, a ride with its points, the personal page, saving and loading. The ship was put at the end of the ride, it did not fly there |
+| Two rides with the autopilot from Cydonia on Mars, as fast as the game allows | 3,019 km took 26 minutes in the game and 4 minutes of play. 5,114 km took 30 and 3 |
 
-**Not tested:** anything in a running game, how long a ride takes, and if the pay is right beside parcels. The AI copilot sees accepted rides, but cannot take one before `AIBridge.lua` is split (B-333).
+**Not tested:** a ride to another planet, calls by radio, groups and regular passengers in a game, and if the pay is right beside parcels. The AI copilot sees accepted rides, but cannot take one before `AIBridge.lua` is split (B-333).
 
 ## History
 

@@ -111,8 +111,11 @@ end
 
 local function wishWords(wish) return wish and l['WISH_' .. wish:upper()] or l.WISH_NONE end
 
+-- To the quarter of an hour, in the words of the passenger and in the mission
+local function dueOf(g) return utils.round(Game.time + g.time, 900) end
+
 local function take(g)
-	local due = utils.round(Game.time + g.time, 900)
+	local due = dueOf(g)
 	local group = { g.char }
 	for i = 1, g.more do group[i + 1] = Character.New() end
 	for _, c in ipairs(group) do Passengers.EmbarkPassenger(Game.player, c) end
@@ -133,7 +136,7 @@ local function guestTalk(g)
 		end
 		if taken then return form:SetMessage(string.interp(l.GETS_IN, { station = nameOf(g.to) })) end
 		local text = { g.again and l.AGAIN or l['SAYS_' .. g.says], string.interp(l.RIDE_TO, { station = nameOf(g.to), pay = Format.Money(g.pay, false),
-			deadline = Format.Date(Game.time + g.time) }) }
+			deadline = Format.Date(dueOf(g)) }) }
 		if g.more > 0 then text[#text + 1] = string.interp(l.MORE_PEOPLE, { count = g.more + 1 }) end
 		text[#text + 1] = wishWords(g.wish)
 		form:SetMessage(table.concat(text, '\n\n'))

@@ -12,7 +12,7 @@
     "places": [3, 6, 8],
     "far_away_m": 30000000000,
     "pay": { "base": 60, "distance": 2, "hurry": 1.25, "each_more": 0.4, "late": 0.5 },
-    "time": { "base_hours": 8, "travel": 2, "hurry": 0.6 },
+    "time": { "base_hours": 3, "travel": 2, "hurry": 0.5 },
     "no_wish": [0.5, 0.25, 0.25],
     "group_of_100": 25,
     "group_most": 4,
