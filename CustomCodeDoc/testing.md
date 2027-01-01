@@ -54,6 +54,7 @@ name it: `CustomCodeBuildScripts/test-mac.sh --no-build renderer`.
 | `leave-and-load` | A game that is saved while a ship leaves the largest kind of station in orbit, in the bay, inside, and behind the bay, loads, and the ship still gets out or docks with 100% hull | 400 s |
 | `land-from-above` | A ship high above a port comes down and docks with 100% hull: strong gravity for its size without air, hardly any gravity, thin air, about 1 g with air, and a station in orbit. From sideways flight and from an orbit | 1500 s |
 | `dock-large-station` | 60 ships of five kinds come from all sides to the two largest stations in orbit and dock by autopilot, one at a time. None strikes the station from outside, and at least 58 dock | 900 s |
+| `closed-exit` | A ship is destroyed during its takeoff, and the next one still gets out. A saved game whose exits are all closed frees itself. While a ship really takes off, the next one waits, also after loading | 120 s |
 | `gone-cloud` | A hyperspace cloud that is selected on the system map becomes empty, or goes away: the game goes on, and nothing stays selected. The cloud of a ship that left shows its details for two days | 120 s |
 | `time-speed` | The speed stands beside the date, its button is light and pulses, both speeds show when time runs slower than asked, and the color and a line say who set it: docked, paused, on the system map and in flight | 90 s |
 | `destination` | The flight screen, the system map and the atlas show where the ship goes and who flies: the autopilot to a moon, a port, a station and an orbit, the AI copilot, another target picked in flight, and no target. The speed beside the distance is how fast the distance really changes | 120 s |
@@ -97,6 +98,7 @@ Tried on 2026-12-25 with stand-ins:
 
 | When | What |
 | --- | --- |
+| 2027-01-01 | `closed-exit`. |
 | 2026-12-31 | `dock-large-station`. |
 | 2026-12-31 | `land-from-above`. |
 | 2026-12-31 | `ai-radio`. |

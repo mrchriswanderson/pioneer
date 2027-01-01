@@ -168,6 +168,7 @@ void SpaceStation::PostLoadFixup(Space *space)
 		const float bboxRad = vector2f(float(bbox.max.x), float(bbox.max.z)).Length();
 		sd.maxOffset = calculate_max_offset_squared(pPort->maxShipSize, bboxRad);
 	}
+	FreePorts(); // FORK: cs53 -- an exit that was closed for good in a saved game (B-409)
 }
 
 void SpaceStation::InitStation()
@@ -248,7 +249,29 @@ void SpaceStation::NotifyRemoved(const Body *const removedBody)
 	for (Uint32 i = 0; i < m_shipDocking.size(); i++) {
 		if (m_shipDocking[i].ship == removedBody) {
 			m_shipDocking[i].ship = 0;
+			// FORK: cs53 -- CustomCodeDoc/change-sets/cs53-autopilot-arrival.md, "A closed exit" (B-409). Lost in its takeoff
+			if (SpaceStationType::IsUndockStage(m_shipDocking[i].stage)) {
+				m_shipDocking[i].stage = DockStage::NONE;
+				m_doorAnimationStep = -0.3; // close door
+			}
 		}
+	}
+	FreePorts();
+}
+
+// FORK: cs53 -- a takeoff closes the exit for the other ships. Nobody opened it again when the ship was lost on its way out, and every
+// ship behind that exit stayed docked, also after loading. So an exit stays closed only while a ship really takes off there.
+void SpaceStation::FreePorts()
+{
+	for (auto &port : m_ports) {
+		if (!port.inUse) continue;
+		bool leaving = false;
+		for (const auto &id : port.bayIDs) {
+			if (id.first < 0 || size_t(id.first) >= m_shipDocking.size()) continue;
+			const shipDocking_t &sd = m_shipDocking[id.first];
+			if (sd.ship && SpaceStationType::IsUndockStage(sd.stage)) leaving = true;
+		}
+		port.inUse = leaving;
 	}
 }
 

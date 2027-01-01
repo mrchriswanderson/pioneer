@@ -14,7 +14,7 @@ metadata:
 | **Change set** | cs53 |
 | **Work item** | B-232, [issue 146](https://github.com/mrchriswanderson/pioneer/issues/146). Also B-298, [issue 241](https://github.com/mrchriswanderson/pioneer/issues/241), and B-296, [issue 242](https://github.com/mrchriswanderson/pioneer/issues/242) |
 | **Status** | `LIVE-VERIFIED` in hidden games: sec. 5 |
-| **Touches** | `src/ShipAICmd.cpp`, `src/ShipAICmd.h`, `src/ShipAICmdMine.cpp`, `src/Game.cpp`, `src/Game.h`, `src/lua/LuaGame.cpp`, `data/meta/CoreObject/Game.meta.lua` |
+| **Touches** | `src/ShipAICmd.cpp`, `src/ShipAICmd.h`, `src/ShipAICmdMine.cpp`, `src/SpaceStation.cpp`, `src/SpaceStation.h`, `src/Game.cpp`, `src/Game.h`, `src/lua/LuaGame.cpp`, `data/meta/CoreObject/Game.meta.lua` |
 | **Files of ours** | `src/AutopilotArrival.h`, `src/test/TestAutopilotArrival.cpp`, `CustomCodeBuildScripts/tests/autopilot-arrival.sh`, and small additions to `data/modules/AIBridge/AIBridge.lua` and `copilot/src/server.ts` |
 | **Related** | [Ships turn like real ships](cs16-ship-turning.md), [the escape pod](cs29-escape-pod.md) |
 
@@ -87,6 +87,11 @@ station in orbit. r3.1 does not have this fault. [Issue 410](https://github.com/
 
 The autopilot kept clear of a station by its parking distance and 1 km more. That is 4 km for every station, and the largest kind reaches out 6.8 km. When the entrance of the bay was on the far side and the straight way passed between 4 and 6.8 km from the middle, the autopilot took it for free. A ship
 struck Metzger Orbiter and was lost. **Now** it keeps clear by at least the size of the station (`MaxEffectRad`). 140 ships of ten kinds docked at the seven stations of Altair, at 10x: 5 struck a large station hard before, none after. r3.1 has the fault too. Tested by `dock-large-station`. [Issue 435](https://github.com/mrchriswanderson/pioneer/issues/435).
+
+### A closed exit (B-409)
+
+A station closes an exit while a ship takes off there. When that ship was destroyed on its way out, nobody opened the exit again, and every ship behind it stayed docked for good, also after loading. **Now** an exit stays closed only while a ship really takes off there (`SpaceStation::FreePorts`). The station looks when a ship is gone,
+and when a game loads, so a saved game that has the fault frees itself. This is no fault of the autopilot: it was found with its takeoffs. r3.1 has it too. Tested by `closed-exit`. [Issue 447](https://github.com/mrchriswanderson/pioneer/issues/447).
 
 ### Out of a station (B-349)
 
