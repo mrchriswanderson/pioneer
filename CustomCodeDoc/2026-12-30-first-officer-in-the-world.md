@@ -1,6 +1,6 @@
 ---
 name: 2026-12-30-first-officer-in-the-world
-description: The design rule that the AI copilot is a real first officer in a real world, the three settings for saving and loading, pausing and sleep, the texts that break the role today, and the choice of who the AI is: first officer, robot or test pilot. Read it before you add a tool for the AI, or write a text that the AI reads or says.
+description: "The design rule that the AI copilot is a real first officer in a real world, the three settings for saving and loading, pausing and sleep, the texts that break the role today, and the choice of who the AI is: first officer, robot or test pilot. Read it before you add a tool for the AI, or write a text that the AI reads or says."
 metadata:
   status: draft -- the rule, the three check boxes in r4 and their section in the settings, how each box starts, that a box that is off really blocks, and that Sleep is the captain's are Chris's; the other details are a proposal, and nothing is built
   owner: Chris

@@ -18,7 +18,7 @@ All of them run in bash 3.2 and newer, so also on a Mac. None of them commits, m
 | [test-mac.sh](test-mac.sh) | Builds the game on a Mac and runs every test in [tests/](tests/), each with a time limit | After a change, and before every hand-off: [testing.md](../CustomCodeDoc/testing.md) |
 | [measure-fights.sh](measure-fights.sh) | Flies test fights in a hidden game and prints who wins. Its other part is in `measure/` | After a change of turning, weapons, pilots or pirates: [cs22](../CustomCodeDoc/change-sets/cs22-fight-tuning.md) |
 | [mined-rocks/](mined-rocks/) | Makes the rocks of mining as models, and draws pictures of them. Needs Node | After a change of the rocks: [cs51](../CustomCodeDoc/change-sets/cs51-mined-rocks.md) |
-| [verify-fork.sh](verify-fork.sh) | Checks the remotes, the branch, the license files, our changes to upstream's files, and the guards. Offline | Before every hand-off, and during a merge |
+| [verify-fork.sh](verify-fork.sh) | Checks the remotes, the branch, the license files, our changes to upstream's files, the guards, and the headers of the Markdown files. Offline | Before every hand-off, and during a merge |
 | [check-upstream.sh](check-upstream.sh) | Shows what is new upstream. With a version, it checks and previews that merge. Needs GitHub and git 2.38 | When we watch upstream, and before a merge |
 | [fork-settings.sh](fork-settings.sh) | The upstream address and the upstream commit we carry | Edited at every merge |
 
