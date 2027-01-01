@@ -41,7 +41,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-411**. B-335, B-337, B-342, B-348 and B-349 are taken by work or issues that have no entry here yet. B-327 to B-329 are left out, because work that is not merged yet may use them. B-293, B-294 and B-300 to B-303 are left out, because work that is not merged yet may use them. B-287 is taken by work that is not merged yet, and so are B-255, B-232, B-234, B-235, B-283, B-284 and B-295 to B-298.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-412**. B-335, B-337, B-342, B-348 and B-349 are taken by work or issues that have no entry here yet. B-327 to B-329 are left out, because work that is not merged yet may use them. B-293, B-294 and B-300 to B-303 are left out, because work that is not merged yet may use them. B-287 is taken by work that is not merged yet, and so are B-255, B-232, B-234, B-235, B-283, B-284 and B-295 to B-298.
   B-181, B-215 and B-222 to B-224 are taken by work that is not merged yet. B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -344,6 +344,7 @@ ship computer. The ship computer itself is in r5 (Chris, 2026-12-31: "we can foc
 - [ ] **B-237** **Details of a ship on the system map**, which should become "a go to place to do things" (Chris): a click on the info panel shows more, "like distance speed, mass" (Chris, 2026-12-30). Today it shows the type, and with a target scanner hyperdrive, mass and cargo. (Proposed) Also closing
   speed, course, time to reach it, hull and shields, how old and how sure each value is, and buttons to target it or fly there. Only what our sensors or its beacon provide. **r4 (Chris, 2026-12-31)**: [design](2026-12-29-sensor-parts.md) sec. 5.5
 - [ ] **B-399** **Bug:** the screen does not show the guns, shield generators and missiles that the advanced target scanner finds. Only the AI sees them. One more line in the panel of B-389: [issue 149](https://github.com/mrchriswanderson/pioneer/issues/149)
+- [ ] **B-411** **The number behind a name on the system map says what it counts** (Chris, 2027-01-01, asked why "Marchand Colony (4)" became "(18)"). It counts ships and hyperspace clouds at that spot too. (Proposed, not decided) "Marchand Colony (4, 14 ships)". Proposed for r4: [issue 452](https://github.com/mrchriswanderson/pioneer/issues/452)
 - [ ] **B-407** **Bug:** the system map moved wildly while the AI copilot flew to Metzger Orbiter (Chris, 2026-12-31: "it was all over the place"; test copy 12). Very likely cause: one click on a time button of the map stops its clock, and then it works out a wrong past for a ship whose engines run. For r4: [issue 439](https://github.com/mrchriswanderson/pioneer/issues/439)
 - [ ] **B-406** **A button that saves what just happened** (Chris, 2026-12-31: "Not a key, but a button on the screen"). In every view. One folder with the last 60 seconds of the flight and of the view, a picture, a saved game and the log. For r4. (Proposed) In the bar at the top: [issue 440](https://github.com/mrchriswanderson/pioneer/issues/440)
 - [ ] **B-397** **A black box for the ship** (Chris, 2026-12-31: "Do we have a black box that records hits?"). Every contact and hit, also without damage: when, where, what, how fast, from which side, the damage and who was flying. In the Log Book (B-387), for the AI copilot, in the saved game, and still there after an escape by pod. For r4. (Proposed) The game reports most contacts already, but not how hard they were: [issue 422](https://github.com/mrchriswanderson/pioneer/issues/422)
@@ -1044,6 +1045,7 @@ Refining on board (B-153) and metal for your own station (B-155) are in r6.1. **
 
 | When | What |
 | --- | --- |
+| 2027-01-01 | New: B-411, the number behind a name on the system map, proposed for r4. |
 | 2027-01-01 | New: B-410, a ship in a used docking bay stands far from its pad, for r3.2. |
 | 2027-01-01 | New: B-409, a ship stays docked behind a closed exit, for r3.2. |
 | 2027-01-01 | B-380: the test was at fault, not the game. Corrected. |
