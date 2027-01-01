@@ -18,7 +18,7 @@ run does not say that the game looks right.
 CustomCodeBuildScripts/test-mac.sh
 ```
 
-Expected at the end: `Total: 0 FAIL, 43 PASS`, with one PASS for each script in `CustomCodeBuildScripts/tests/`. For one test, name it:
+Expected at the end: `Total: 0 FAIL, 45 PASS`, with one PASS for each script in `CustomCodeBuildScripts/tests/`. For one test, name it:
 `CustomCodeBuildScripts/test-mac.sh --no-build renderer`.
 
 **The tests run one after the other**, so that somebody can play meanwhile. All of them take about one and a half hours, and each result shows as soon as it is known.
@@ -68,6 +68,8 @@ Expected at the end: `Total: 0 FAIL, 43 PASS`, with one PASS for each script in 
 | `automatic-run` | After an automatic start the AI may fly only when the box for it is on in the settings. No option of the start switches it on, and a game loaded by hand needs the button again | 150 s |
 | `start-options` | The game starts with a saved game by name, or with the newest one, and only once. With a wrong name, a broken or empty file, or no saved game, the main menu stays and says why | 300 s |
 | `pioneer-repairs` | The five repairs from Pioneer (cs88): ships stop rolling, leave through the entrance of a station unhurt, keep their guns silent while they only turn, scoop the main tank full, and do not hang above a pad | 2400 s |
+| `deeds` | The record of what the player did: how each mission ended, if the client was happy and why, what is forgotten, and older saved games. It starts no game: the clock, the places and the money are stand-ins | 60 s |
+| `deeds-saved` | The same in the game: story missions end early and late, the Log Book says how the client felt, and an older saved game brings back the older deeds | 200 s |
 | `lua-names` | Our game scripts use no name that nothing defines. The game would close at that line | 60 s |
 
 - **A test that hangs is stopped at its limit and fails.** So is everything it started.

@@ -420,15 +420,17 @@ and the sensors from r4.3 to r4.4. r4 itself, r5 and r6 stay as they are. An ent
 
 #### 4.2.1 Release r4.1: people who remember you, people to find, and job roles
 
-The second part of r4, and the first story release (Chris, 2027-01-01, form cloud-0101-2a64). **How each part works is still a proposal and waits for Chris.** The larger stories stay in r6 (sec. 4.4).
+The second part of r4, and the first story release (Chris, 2027-01-01, form cloud-0101-2a64). Chris decided the main points on 2027-01-01 (form Mac-0101-1bd9). What is marked (Proposed) is not decided. The larger stories stay in r6 (sec. 4.4).
 
-- [ ] **B-415** **People remember you.** Somebody you worked for knows you when you meet again, and what you did for them (Chris, 2027-01-01). (Proposed) They judge a job by simple things, such as whether you were on time, and the game can tell you why they like you or not
-- [ ] **B-416** **People to find on stations** (Chris, 2027-01-01). Today jobs hang on the Bulletin Board like adverts. Here you look for a person, and go from station to station until you find them. (Proposed) A search never ends in a dead end: somebody always has a tip
-- [ ] **B-414** **Sign up for job roles, such as driver, hauler, miner, fighter, scout or rescuer** (Chris, 2027-01-01: "Maybe one thing we can create is like a Uber driver role, for transport of people. Maybe we sign up for different roles, like miner, driver, fighter, etc."). **r4.1 (Chris, 2027-01-01).** Proposals from Claude:
-  - You sign up at a station for free, and can have several roles at once. While you are "on duty", offers come to you by radio or when you dock. You say yes or no
+- [ ] **B-415** **People remember you.** Somebody you worked for knows you when you meet again, and what you did for them (Chris, 2027-01-01). **Decided (Chris):** an older saved game brings back what people knew then, and you see what they think in words with the reason, such as "glad: you came two days early". (Proposed) They judge a job by simple things, such as whether you were on time.
+  Its base, the record of what you did, is built on a branch ([cs89](change-sets/cs89-deeds.md))
+- [ ] **B-416** **People to find on stations** (Chris, 2027-01-01). Today jobs hang on the Bulletin Board like adverts. Here you look for a person, and go from station to station until you find them. **Decided (Chris):** a list "People here" in the station's lobby, and you choose whom to talk to. (Proposed) A search never ends in a dead end: somebody always has a tip
+- [ ] **B-414** **Sign up for job roles, such as driver, hauler, miner, fighter, scout or rescuer** (Chris, 2027-01-01: "Maybe one thing we can create is like a Uber driver role, for transport of people. Maybe we sign up for different roles, like miner, driver, fighter, etc."). **r4.1 (Chris, 2027-01-01).**
+  - **Decided (Chris):** the driver comes first, with short rides inside one star system and a rating by the passengers. Today every taxi job goes to another star. You can have several roles at once, each with its own rating.
+    Roles get ranks from experience points. There is also a trader: buy low, sell high
+  - (Proposed) The rest of this list. You sign up at a station for free. While you are "on duty", offers come to you by radio or when you dock. You say yes or no
   - Each role has a rating from the people you worked for: on time, no fight, no damage. A good rating brings better work. Old mistakes disappear after 20 jobs
-  - **The driver comes first,** with short rides inside one star system. Today every taxi job goes to another star
-  - **One system with the four tracks** (B-140): a role says how well you do a kind of work, a track says what it builds up. A finished job counts for both, and a role has no ranks of its own
+  - **One system with the four tracks** (B-140): a role says how well you do a kind of work, a track says what it builds up. The points of a track are the sum of its roles
   - It is not the role of the AI (B-289). On the screen we say "work" or "job"
   - Related: regular customers (B-154), orders for ore (B-152)
 
@@ -1066,6 +1068,7 @@ Refining on board (B-153) and metal for your own station (B-155) are in r6.1. **
 
 | When | What |
 | --- | --- |
+| 2027-01-01 | For r4.1: Chris's decisions on B-414 to B-416 (form Mac-0101-1bd9), ranks for the roles, and the role of a trader (Chris). The record of what you did is built on a branch (cs89). |
 | 2027-01-01 | **r4.1 is the first story release now** (Chris, form cloud-0101-2a64), because it makes playing more fun soonest. The AI copilot moves from r4.1 to r4.2, trading, parts and crew from r4.2 to r4.3, and the sensors from r4.3 to r4.4. Older rows keep the release of their day. |
 | 2027-01-01 | New, for r4.1: B-415, people who remember you, and B-416, people to find on stations. B-414, job roles, is in r4.1 too (Chris). |
 | 2027-01-01 | New, no release yet: B-414, job roles to sign up for, such as driver, miner and fighter (Chris). |

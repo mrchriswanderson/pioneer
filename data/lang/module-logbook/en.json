@@ -67,6 +67,10 @@
     "description": "Added to a mission that has ended",
     "message": "Accepted on {date}"
   },
+  "FELT": {
+    "description": "Added to a mission that has ended. {felt} is how the client felt and why, such as: glad: you came in time",
+    "message": "{client} was {felt}"
+  },
   "FIGHT": {
     "description": "A fight has ended. {result} is one of the RESULT texts",
     "message": "Fight with {enemies}: {result}. Hull lost: {hull}%"
