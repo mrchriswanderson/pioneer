@@ -38,6 +38,7 @@ static constexpr double TURN_RATE = DEG2RAD(10.0);	 // each second
 static constexpr double TURN_LAG = DEG2RAD(5.0);	 // the ship may be so far behind the turn
 static constexpr double TURN_AHEAD = DEG2RAD(25.0);	 // so far ahead the ship looks for what nose and tail could hit
 static constexpr double TURN_PART = DEG2RAD(5.0);	 // in parts of this size
+static constexpr double HULL_PART = DEG2RAD(1.0);	 // and the whole hull is tested in parts of this size
 static constexpr double ANGLE_ERROR = DEG2RAD(0.5);	 // near enough
 static constexpr double TUMBLING = DEG2RAD(2.0);	 // each second. Faster than this the ship stops its turning first
 static constexpr double GROUND_STATION = 5000.0;	 // metres: a port that is nearer gives the points on the ground
@@ -429,6 +430,20 @@ void AICmdMove::OnDeleted(const Body *body)
 	AICommand::OnDeleted(body);
 }
 
+// What of the station would the hull touch in this attitude? The same test as for a real collision, so it also finds an edge that comes in between
+// two points of the hull (B-413). Returns the flags of each surface
+static std::vector<int> TouchedSurfaces(const Ship *ship, const Body *place, const matrix3x3d &attitude)
+{
+	std::vector<int> flags;
+	if (!place->IsType(ObjectType::SPACESTATION)) return flags;
+	Geom *station = static_cast<const SpaceStation *>(place)->GetGeom();
+	if (!station || !station->IsEnabled()) return flags;
+	const Geom hull(ship->GetGeom()->GetGeomTree(), matrix4x4d(attitude, vector3d(0.0)), ship->GetPosition(), nullptr);
+	// More contacts than for a real collision, or the pad below the ship could use them up before a wall is found
+	for (const CollisionContact &contact : hull.Collide(station, 64)) flags.push_back(contact.geomFlag);
+	return flags;
+}
+
 // Nose and tail swing out in a turn. Looks at the next part of it, and shortens the turn when something is there. An asteroid's ground is not seen
 void AICmdMove::LookAroundTurn(const Ship *ship)
 {
@@ -443,11 +458,34 @@ void AICmdMove::LookAroundTurn(const Ship *ship)
 			d[side / 2] = side % 2 ? 1.0 : -1.0;
 			for (const vector3d &point : HullPoints(ship, d)) m_hull.push_back(point);
 		}
+		// The open entrance is no wall. A ship that has just left its pad still touches it, and the pad does not count either then.
+		// A ship that touches a wall already is caught, and has to turn anyway: then only the points count
+		m_noWall = SceneGraph::CollisionGeometry::ENTRANCE;
+		m_clear = true;
+		for (const int flags : TouchedSurfaces(ship, m_place.body, ship->GetOrient())) {
+			if (flags & SceneGraph::CollisionGeometry::DOCKING)
+				m_noWall |= SceneGraph::CollisionGeometry::DOCKING;
+			else if (!(flags & m_noWall))
+				m_clear = false;
+		}
 	}
-	while (m_looked < m_amount && m_looked < m_turned + TURN_AHEAD) {
+	// One part in each step of time, or the picture would stand still for a moment. The ship turns only as far as it has looked
+	if (m_looked < m_amount && m_looked < m_turned + TURN_AHEAD) {
 		const double next = std::min(m_amount, m_looked + TURN_PART);
 		const matrix3x3d axes = m_place.Axes() * m_attitude;
 		const matrix3x3d from = axes * matrix3x3d::Rotate(m_looked, m_goal), to = axes * matrix3x3d::Rotate(next, m_goal);
+		const auto stop = [&](const Body *what) {
+			m_amount = std::max(m_turned, m_looked - TURN_PART); // keep some distance
+			m_looked = std::max(m_looked, m_amount);
+			m_blockedBy = what->GetLabel();
+		};
+		for (double angle = m_looked + HULL_PART; m_clear && angle < next + HULL_PART; angle += HULL_PART) {
+			for (const int flags : TouchedSurfaces(ship, m_place.body, axes * matrix3x3d::Rotate(std::min(angle, next), m_goal))) {
+				if (flags & m_noWall) continue;
+				stop(m_place.body);
+				return;
+			}
+		}
 		for (const vector3d &point : m_hull) {
 			const vector3d start = ship->GetPosition() + from * point, way = ship->GetPosition() + to * point - start;
 			const double length = way.Length();
@@ -455,9 +493,7 @@ void AICmdMove::LookAroundTurn(const Ship *ship)
 			if (length < 0.01) continue;
 			Trace(ship, space, start, way / length, length, what);
 			if (!what) continue;
-			m_amount = std::max(m_turned, m_looked - TURN_PART); // keep some distance
-			m_looked = std::max(m_looked, m_amount);
-			m_blockedBy = what->GetLabel();
+			stop(what);
 			return;
 		}
 		m_looked = next;
@@ -561,4 +597,5 @@ bool AICmdMove::TimeStepUpdate()
 // Change Log (oldest first; add new entries at the end)
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 // 2026-12-31 - 1.0.0: First version, for cs79.
+// 2027-01-01 - 1.0.1: A turn beside a wall looks with the whole hull, not only with points on it (B-413).
 //------------------------------------------------------------------------------------/

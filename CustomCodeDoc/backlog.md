@@ -455,9 +455,9 @@ The third part of r4 (Chris, 2026-12-31). **It was r4.1 until 2027-01-01,** when
 - [ ] **B-366** **Bug:** a message of the player can reach the AI twice after a long wait. Seen once. **r4.2 (Chris, 2026-12-31; moved on 2027-01-01)**: [issue 362](https://github.com/mrchriswanderson/pioneer/issues/362)
 - [ ] **B-364** An order for the AI copilot to leave the dock and stop at the exit point outside. **r4.2 (Chris, 2026-12-31; moved on 2027-01-01)**: [issue 359](https://github.com/mrchriswanderson/pioneer/issues/359)
 - [ ] **B-365** **Bug:** the altitude that the AI sees beside a station is the distance from its middle. **r4.2 (Chris, 2026-12-31; moved on 2027-01-01)**: [issue 361](https://github.com/mrchriswanderson/pioneer/issues/361)
-- [ ] **B-417** **Bug:** the scan of the AI copilot counts a police escort as an enemy, and after the first hit only the ships that have hit us, so the chance to win is wrong. Seen in the AI's first real fight, in r3.2 (2027-01-01). Proposed for r4.2: [issue 467](https://github.com/mrchriswanderson/pioneer/issues/467)
-- [ ] **B-418** **The AI copilot can fire missiles.** It sees them and can buy them, and no order fires one (found 2027-01-01). Proposed for r4.2: [issue 468](https://github.com/mrchriswanderson/pioneer/issues/468)
-- [ ] **B-420** **A warning when several dangerous jobs lead to the same star,** because each brings its own pirates, for the player and the AI copilot (found 2027-01-01). Proposed for r4.2: [issue 470](https://github.com/mrchriswanderson/pioneer/issues/470)
+- [ ] **B-417** **Bug:** the scan of the AI copilot counts a police escort as an enemy, and after the first hit only the ships that have hit us, so the chance to win is wrong. Seen in the AI's first real fight, in r3.2 (2027-01-01). **r4.2 (Chris, 2027-01-01):** [issue 467](https://github.com/mrchriswanderson/pioneer/issues/467)
+- [ ] **B-418** **The AI copilot can fire missiles.** It sees them and can buy them, and no order fires one (found 2027-01-01). **r4.2 (Chris, 2027-01-01):** [issue 468](https://github.com/mrchriswanderson/pioneer/issues/468)
+- [ ] **B-420** **A warning when several dangerous jobs lead to the same star,** because each brings its own pirates, for the player and the AI copilot (found 2027-01-01). **r4.2 (Chris, 2027-01-01):** [issue 470](https://github.com/mrchriswanderson/pioneer/issues/470)
 
 #### 4.2.3 Release r4.3: trading, parts and crew
 
@@ -956,7 +956,7 @@ above: what you build could count for its track (B-140). A station of your own (
 - [ ] **B-408** **Bug** ([issue 445](https://github.com/mrchriswanderson/pioneer/issues/445)): on autopilot a ship with less than 25% fuel creeps the last way to its station, because the order keeps that fuel back. r3.1 has it too. For r4
 - [ ] **B-412** **Bug** ([issue 454](https://github.com/mrchriswanderson/pioneer/issues/454)): on the way down to a port on the ground, the message about slowed time says that 10000x comes back when the way is clear, although the ship lands there. Only the text is wrong. For r4
 - [ ] **B-367** (the rest) **Landing feet for the other 13 ship models with wheels** (Chris, 2026-12-31). The list and the work for each: [issue 364](https://github.com/mrchriswanderson/pioneer/issues/364)
-- [ ] **B-413** **Bug** ([issue 459](https://github.com/mrchriswanderson/pioneer/issues/459)): a slow turn close beside a wall, without the autopilot, can touch it. The hull loses 0.001%. The test `slow-moves` fails when the ship gets such a bay. r3.2 has it too. For r4
+- [x] **B-413** **Bug** ([issue 459](https://github.com/mrchriswanderson/pioneer/issues/459)): a slow turn close beside a wall, without the autopilot, could touch it, and the test `slow-moves` failed when the ship got such a bay. r3.2 has it too. Corrected for r4 with cs79: the whole hull is tested, and the pad below the ship no longer hides a wall
 - [ ] **B-419** **Bug** ([issue 469](https://github.com/mrchriswanderson/pioneer/issues/469)): pirates on cargo runs arrive with almost empty shields, 1 to 2% for seven of eight, so these fights are too easy. Other modules probably too. r3.2 has it. With full shields the runs get harder, so their strength needs a look too. Proposed for r4
 - [ ] **B-405** **Bug** ([issue 437](https://github.com/mrchriswanderson/pioneer/issues/437)): on autopilot a ship often touches the edge of its bay while it docks, mostly with 0 to 3% loss of hull. For r4
 - [x] **B-391** **Bug** ([issue 410](https://github.com/mrchriswanderson/pioneer/issues/410)): a ship on autopilot went back and forth high above Histone, a port on the ground, and never came down (test copy 10). The correction for B-300 also worked for ports on the ground. In r3.2, cs53
@@ -1074,7 +1074,7 @@ Refining on board (B-153) and metal for your own station (B-155) are in r6.1. **
 
 | When | What |
 | --- | --- |
-| 2027-01-01 | New, from the first real fight of an AI copilot: B-417, a wrong chance to win, B-418, missiles, and B-420, a warning about several dangerous jobs, for r4.2. B-419, pirates with empty shields, for r4. All proposed. |
+| 2027-01-01 | New, from the first real fight of an AI copilot: B-417, a wrong chance to win, B-418, missiles, and B-420, a warning about several dangerous jobs, for r4.2. B-419, pirates with empty shields, proposed for r4. The three for r4.2 are decided (Chris). |
 | 2027-01-01 | **r4.1 is the first story release now** (Chris, form cloud-0101-2a64), because it makes playing more fun soonest. The AI copilot moves from r4.1 to r4.2, trading, parts and crew from r4.2 to r4.3, and the sensors from r4.3 to r4.4. Older rows keep the release of their day. |
 | 2027-01-01 | New, for r4.1: B-415, people who remember you, and B-416, people to find on stations. B-414, job roles, is in r4.1 too (Chris). |
 | 2027-01-01 | New, no release yet: B-414, job roles to sign up for, such as driver, miner and fighter (Chris). |

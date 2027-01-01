@@ -14,7 +14,7 @@ metadata:
 | **Change set** | cs79 |
 | **Work item** | B-346, [issue 334](https://github.com/mrchriswanderson/pioneer/issues/334), and B-353, [issue 342](https://github.com/mrchriswanderson/pioneer/issues/342). For r3.2 |
 | **Status** | `LIVE-VERIFIED` |
-| **Touches** | `src/ShipAICmd.h`, `src/ShipAICmd.cpp`, `src/enum_table.cpp`, `src/Ship.h`, `src/Ship-AI.cpp`, `src/Player.h`, `src/Player.cpp`, `src/Space.cpp`, `src/lua/LuaShip.cpp` |
+| **Touches** | `src/ShipAICmd.h`, `src/ShipAICmd.cpp`, `src/enum_table.cpp`, `src/Ship.h`, `src/Ship-AI.cpp`, `src/Player.h`, `src/Player.cpp`, `src/Space.cpp`, `src/lua/LuaShip.cpp`, `src/collider/Geom.h`, `src/collider/Geom.cpp` |
 | **Our own files** | New: `src/ShipAICmdMove.cpp`, `data/libs/SlowMoves.lua`, `CustomCodeBuildScripts/tests/slow-moves.sh`. Changed: `AIBridge.lua`, `copilot/src/server.ts` |
 | **Related** | B-347 (programs of the ship computer) and B-350 (a proximity sensor), both r4. [cs53](cs53-autopilot-arrival.md) corrects the autopilot itself |
 
@@ -44,7 +44,7 @@ On 2026-12-31 a ship stuck to the inside of an orbital station. The autopilot pu
 - **`AICmdMove`** is a command of the autopilot's kind, so it runs in each physics step, stands in saved games, and **Take controls** ends it. It uses only the real thrusters.
 - **The way ahead** (`SlowMove::FreeWay`): 49 lines from the real surface of the hull, and the height of the ground. The open entrance of a station does not count as a wall. Measuring is apart from the moves, so that r4 can tie it to a sensor (B-350).
 - **Braking:** the speed never goes above what the ship can still stop from, `v * v = 2 * a * s`, less 2 m. `a` is 40% of what the ship's **weakest** direction gives at its present weight, less gravity and the pull of a turning station, and at most 2 m/s per second. The way is measured again in each step.
-- **Turning:** at most 10 degrees a second. Points on all six sides of the hull are followed 25 degrees ahead, and the turn ends before one of them hits something.
+- **Turning:** at most 10 degrees a second. Points on all six sides of the hull are followed 25 degrees ahead, and the turn ends before one of them hits something. Since r4 the whole hull is also tested against the station in each degree, as in a real collision, because an edge of a wall could come in between two points (B-413, [issue 459](https://github.com/mrchriswanderson/pioneer/issues/459)). A ship that has just left its pad still touches it, so the pad does not count then, and it must not hide a wall: a real collision stops looking after 8 contacts, this test after 64. A ship that touches a wall already is caught, and has to turn anyway: then only the points count.
 - **After a move** the ship holds still with the game's own speed control, relative to the station.
 - **It also stops** at a touch once the ship was free for 2 s, at 3% less hull, when it does not get any farther for 8 s, and when it takes too long. Time stays at 1x.
 - **`careless`** does not look ahead and goes at 2 m/s at most, for a ship that is stuck so tightly that every push is refused. One point of `go` can have it alone.

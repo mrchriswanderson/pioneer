@@ -35,7 +35,8 @@ public:
 	inline bool IsEnabled() const { return m_active; }
 	inline const GeomTree *GetGeomTree() const { return m_geomtree; }
 
-	std::vector<CollisionContact> Collide(Geom *b) const;
+	// FORK: cs79 -- CustomCodeDoc/change-sets/cs79-slow-moves.md. How many contacts at most
+	std::vector<CollisionContact> Collide(Geom *b, size_t max_contacts = 8) const;
 	void CollideSphere(Sphere &sphere, void (*callback)(CollisionContact *)) const;
 	inline void *GetUserData() const { return m_data; }
 	inline void SetMailboxIndex(int idx) { m_mailboxIndex = idx; }
