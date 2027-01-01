@@ -439,12 +439,16 @@ bool Propulsion::AIChangeVelBy(const vector3d &diffvel, const vector3d &powerLim
 vector3d Propulsion::AIChangeVelDir(const vector3d &reqdiffvel)
 {
 	// get max thrust in desired direction after external force compensation
-	vector3d maxthrust = GetThrust(reqdiffvel);
-	maxthrust += m_dBody->GetExternalForce() * m_dBody->GetOrient();
-	vector3d maxFA = maxthrust * (Pi::game->GetTimeStep() / m_dBody->GetMass());
-	maxFA.x = fabs(maxFA.x);
-	maxFA.y = fabs(maxFA.y);
-	maxFA.z = fabs(maxFA.z);
+	// FORK: cs88 -- CustomCodeDoc/change-sets/cs88-pioneer-repairs.md. GetThrust has no sign, so gravity must be added in the direction of the
+	// thrust. Before, a ship on its way down with thrusters as strong as gravity seemed to have no thrust left, and hung above its pad
+	const double frameTime = Pi::game->GetTimeStep() / m_dBody->GetMass();
+	const vector3d thrust = GetThrust(reqdiffvel);
+	const vector3d extForce = m_dBody->GetExternalForce() * m_dBody->GetOrient();
+	vector3d maxFA(0.0);
+	for (int axis = 0; axis < 3; axis++) {
+		if (is_zero_exact(reqdiffvel[axis])) continue;
+		maxFA[axis] = fabs((std::copysign(thrust[axis], reqdiffvel[axis]) + extForce[axis]) * frameTime);
+	}
 
 	// crunch diffvel by relative thruster power to get acceleration in right direction
 	vector3d diffvel = reqdiffvel;
