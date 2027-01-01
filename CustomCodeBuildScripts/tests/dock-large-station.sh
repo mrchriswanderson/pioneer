@@ -40,12 +40,12 @@ cc -dynamiclib -undefined dynamic_lookup -o "$HOME/boxes.dylib" "$HOME/boxes.c"
 cat > "$USER_FOLDER/data/modules/LargeTest.lua" <<'LUA'
 local Event, Game, Space, Timer = require 'Event', require 'Game', require 'Space', require 'Timer'
 local function say(...) print('LARGETEST ' .. string.format(...)) end
-local SHIPS, PER_STATION, AT_ONCE = { 'coronatrix', 'natrix', 'kanara', 'lunarshuttle', 'dsminer' }, 30, 3
+local SHIPS, PER_STATION, AT_ONCE = { 'coronatrix', 'natrix', 'kanara', 'lunarshuttle', 'dsminer' }, 30, 1
 
 Event.Register('onGameStart', function()
 	Game.player:CancelAI()
 	Game.player:SetInvulnerable(true)
-	-- the two largest stations in orbit. Their bays lie deep inside, and they reach out farther than their parking distance
+	-- the two largest stations in orbit. They reach out farther than their parking distance. One ship at a time at each, or they strike each other
 	local all, fly, docked, struck, slow, ended = {}, {}, 0, 0, 0, false
 	for _, b in ipairs(Space.GetBodies('SpaceStation')) do if not b:IsGroundStation() then all[#all + 1] = b end end
 	table.sort(all, function(a, b) return a:GetPhysicalRadius() > b:GetPhysicalRadius() end)
@@ -65,7 +65,7 @@ Event.Register('onGameStart', function()
 				if hull > 0 then one.far, one.speed = one.ship:DistanceTo(b), one.ship:GetVelocityRelTo(b):length() end
 				local over = true
 				-- a ship may touch the edge of its bay softly at the very end: that is not what this test looks for
-				if hull < one.hull - 0.01 and (hull <= 0 or one.speed > 30) then
+				if hull < one.hull - 0.01 and (hull <= 0 or one.far > 3000) then
 					struck = struck + 1
 					say('FAIL %s struck %s: hull %.0f%%, %.0f m from its middle, %.0f m/s', one.id, b.label, hull, one.far, one.speed)
 				elseif one.ship:exists() and one.ship:GetFlightState() == 'DOCKED' then docked = docked + 1

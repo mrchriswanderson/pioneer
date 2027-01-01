@@ -9,6 +9,8 @@ metadata:
 
 # The AI sees the screen, and can show you things on it
 
+> **Since 2026-12-31 (Chris):** showing things on the screen is in **r6**. Looking is already in r3.2.
+
 **What this is.** A proposal for B-246 in the [backlog](backlog.md), [issue 162](https://github.com/mrchriswanderson/pioneer/issues/162). **What this is not:** code, or a promise. **Built since then:** the first part, looking, in [cs81](change-sets/cs81-ai-pictures.md), which counts where the two differ. The code was read at `9e3a81af5`.
 
 **Moved up (Chris, 2026-12-31):** "Let us move the screenshot option up, so we can make it easier to debug." And: "Also make this a setting in the game for AI to take screenshots."

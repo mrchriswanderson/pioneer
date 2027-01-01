@@ -9,6 +9,8 @@ metadata:
 
 # Programs with modules, and the Computer panel
 
+> **Moved on 2026-12-31 (Chris):** the ship computer and all its programs come in **r5**, not r4. The questions in sec. 7 keep the release of their day.
+
 **What this is.** How one program gets several parts that can be chosen and can start each other (B-286, [issue 226](https://github.com/mrchriswanderson/pioneer/issues/226)). It adds to the [ship computer design](2026-12-29-ship-computer-and-sensors.md), "the design" here.
 **What this is not:** built. Everything is **(Proposed)** by Claude, except the words of Chris.
 
@@ -352,9 +354,9 @@ later a scanner for the ground are all worth something. **This waits for Chris**
 
 | Release | What |
 | --- | --- |
-| **r4, first** | Modules with `run`, `done` and `switch`, the storage, the panel, `pioneer_computer` for modules, and mining with `fill` and its parts |
-| **r4, then** | The database (B-202), and `approach`, `leave`, `sell` and `trip`, so the whole mining trip (Chris). "Save this place" in the panel and for the AI, then the mining program that notes its ground |
-| **r4, last** | The scout, when the ground has rich and poor spots (question 4) |
+| **r5, first** | Modules with `run`, `done` and `switch`, the storage, the panel, `pioneer_computer` for modules, and mining with `fill` and its parts |
+| **r5, then** | The database (B-202), and `approach`, `leave`, `sell` and `trip`, so the whole mining trip (Chris). "Save this place" in the panel and for the AI, then the mining program that notes its ground |
+| **r5, last** | The scout, when the ground has rich and poor spots (question 4) |
 | **Later** | One module used by several programs, and modules that the player buys, finds or trades |
 
 **How big it is:** the modules in the closed room are small, because the trial already works. The panel is medium. Orders outside combat practice, with everything they have to be checked for, are the largest part, and the design needs them anyway (step 2 in its sec. 9).
@@ -376,6 +378,7 @@ Questions 1 to 3 on 2026-12-30. Question 4 is open:
 
 | When | What |
 | --- | --- |
+| 2026-12-31 | The ship computer moves from r4 to r5 (Chris). |
 | 2026-12-30 | Sec. 4: how the panel knows which parts a module needs. |
 | 2026-12-30 | New: a scout, sec. 5.1, and question 4 about rich and poor ground. |
 | 2026-12-30 | Corrected: the memory numbers in sec. 3. The first ones counted tables of the room itself. |
