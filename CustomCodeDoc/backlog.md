@@ -982,6 +982,7 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 | 2026-12-31 | B-389 corrected: for ships the flight screen has the panel already (Chris). |
 | 2026-12-31 | New: B-397, a black box for the ship, for r4 (Chris). |
 | 2026-12-31 | New: B-392, the path of a ship on the system map only when you click it, for r4 (Chris). |
+| 2026-12-31 | Handbook: [pirates, when your ship is weak](../business-brain/work/pirates-with-a-weak-ship.md), one rule for every AI captain. What the game should do better is B-398. |
 | 2026-12-31 | New: B-398, running from a pirate, for r4. B-395 also covers the danger of a job. |
 | 2026-12-31 | New: B-394, messages that the AI copilot does not hear, and B-395, the whole trip before a job, both for r4. |
 | 2026-12-31 | New: B-393, the AI copilot and the scanner for mapping jobs, for r4. |
