@@ -455,9 +455,9 @@ The third part of r4 (Chris, 2026-12-31). **It was r4.1 until 2027-01-01,** when
 - [ ] **B-366** **Bug:** a message of the player can reach the AI twice after a long wait. Seen once. **r4.2 (Chris, 2026-12-31; moved on 2027-01-01)**: [issue 362](https://github.com/mrchriswanderson/pioneer/issues/362)
 - [ ] **B-364** An order for the AI copilot to leave the dock and stop at the exit point outside. **r4.2 (Chris, 2026-12-31; moved on 2027-01-01)**: [issue 359](https://github.com/mrchriswanderson/pioneer/issues/359)
 - [ ] **B-365** **Bug:** the altitude that the AI sees beside a station is the distance from its middle. **r4.2 (Chris, 2026-12-31; moved on 2027-01-01)**: [issue 361](https://github.com/mrchriswanderson/pioneer/issues/361)
-- [ ] **B-417** **Bug:** the scan of the AI copilot counts a police escort as an enemy, and after the first hit only the ships that have hit us, so the chance to win is wrong. Seen in the AI's first real fight, in r3.2 (2027-01-01). Proposed for r4.2: [issue 467](https://github.com/mrchriswanderson/pioneer/issues/467)
-- [ ] **B-418** **The AI copilot can fire missiles.** It sees them and can buy them, and no order fires one (found 2027-01-01). Proposed for r4.2: [issue 468](https://github.com/mrchriswanderson/pioneer/issues/468)
-- [ ] **B-420** **A warning when several dangerous jobs lead to the same star,** because each brings its own pirates, for the player and the AI copilot (found 2027-01-01). Proposed for r4.2: [issue 470](https://github.com/mrchriswanderson/pioneer/issues/470)
+- [ ] **B-417** **Bug:** the scan of the AI copilot counts a police escort as an enemy, and after the first hit only the ships that have hit us, so the chance to win is wrong. Seen in the AI's first real fight, in r3.2 (2027-01-01). **r4.2 (Chris, 2027-01-01):** [issue 467](https://github.com/mrchriswanderson/pioneer/issues/467)
+- [ ] **B-418** **The AI copilot can fire missiles.** It sees them and can buy them, and no order fires one (found 2027-01-01). **r4.2 (Chris, 2027-01-01):** [issue 468](https://github.com/mrchriswanderson/pioneer/issues/468)
+- [ ] **B-420** **A warning when several dangerous jobs lead to the same star,** because each brings its own pirates, for the player and the AI copilot (found 2027-01-01). **r4.2 (Chris, 2027-01-01):** [issue 470](https://github.com/mrchriswanderson/pioneer/issues/470)
 
 #### 4.2.3 Release r4.3: trading, parts and crew
 
@@ -1074,7 +1074,7 @@ Refining on board (B-153) and metal for your own station (B-155) are in r6.1. **
 
 | When | What |
 | --- | --- |
-| 2027-01-01 | New, from the first real fight of an AI copilot: B-417, a wrong chance to win, B-418, missiles, and B-420, a warning about several dangerous jobs, for r4.2. B-419, pirates with empty shields, for r4. All proposed. |
+| 2027-01-01 | New, from the first real fight of an AI copilot: B-417, a wrong chance to win, B-418, missiles, and B-420, a warning about several dangerous jobs, for r4.2. B-419, pirates with empty shields, proposed for r4. The three for r4.2 are decided (Chris). |
 | 2027-01-01 | **r4.1 is the first story release now** (Chris, form cloud-0101-2a64), because it makes playing more fun soonest. The AI copilot moves from r4.1 to r4.2, trading, parts and crew from r4.2 to r4.3, and the sensors from r4.3 to r4.4. Older rows keep the release of their day. |
 | 2027-01-01 | New, for r4.1: B-415, people who remember you, and B-416, people to find on stations. B-414, job roles, is in r4.1 too (Chris). |
 | 2027-01-01 | New, no release yet: B-414, job roles to sign up for, such as driver, miner and fighter (Chris). |
