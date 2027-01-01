@@ -23,7 +23,7 @@ metadata:
 ## 2027-01-01 -- Landing feet for the Coronatrix, for r4
 
 **Work item:** B-367, [issue 364](https://github.com/mrchriswanderson/pioneer/issues/364)
-**Status:** `IN PROGRESS`. Checked outside the game
+**Status:** `LIVE-VERIFIED` in hidden games
 
 - [cs83](change-sets/cs83-coronatrix-feet.md): three feet with clamps instead of wheels, made by a script, also for the police Coronatrix. Height, collision shape and gear time are the same.
 

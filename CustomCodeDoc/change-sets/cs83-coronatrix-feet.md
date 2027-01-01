@@ -13,7 +13,7 @@ metadata:
 | --- | --- |
 | **Change set** | cs83 |
 | **Work item** | B-367, [issue 364](https://github.com/mrchriswanderson/pioneer/issues/364). For r4 (Chris, 2026-12-31). The other 13 ships with wheels have no release yet |
-| **Status** | Built, checked outside the game. **Not seen in the game yet** |
+| **Status** | `LIVE-VERIFIED` in hidden games, for r4 |
 | **Needs** | Nothing. `ships/kit.mjs` is the same file as in cs77 (the Heterodon) |
 | **Touches** | `data/models/ships/coronatrix/coronatrix_hi.dae`, `data/models/ships/coronatrix/coronatrix_mid.dae`, `data/models/ships/coronatrix/coronatrix_low.dae`. New: `data/models/ships/coronatrix/README.md` |
 
@@ -49,7 +49,13 @@ Done on 2026-12-31, outside the game:
 - **Lowest point with the gear down:** 2 mm lower than before in the finest level, 9 mm in the others, whose wheels were less round.
 - **Fewer triangles:** 31,332 instead of 34,892 in the finest level.
 
-**Still to do in the game:** a landing on a pad and on open ground, a docking at a station, and a look at the feet in all three detail levels.
+Done on 2027-01-01, in hidden games:
+
+- **Open ground:** the Coronatrix took off from a pad on the Moon, came down 500 m away with its gear out, and stood there with its hull at 100%. The feet reach the ground.
+- **Flights by autopilot:** both ships docked at a station in orbit, landed on a pad on Mars from orbit, and left both again. No hull was lost, except up to 1% at the takeoff from Mars, where three test ships started at the same moment and touched.
+- **"Ships and parts"** shows the feet and moves the gear.
+
+**Not looked at in the game:** the feet in the two coarser detail levels, and the police ship from outside.
 
 ## 4. License
 
@@ -61,3 +67,4 @@ this fork, under the same license. The change is written down in the README besi
 | When | What |
 | --- | --- |
 | 2026-12-31 | First version (Chris). |
+| 2027-01-01 | Landed and docked in hidden games. |
