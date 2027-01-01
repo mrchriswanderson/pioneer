@@ -20,6 +20,13 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2027-01-01 -- Landing feet for the Coronatrix, for r4
+
+**Work item:** B-367, [issue 364](https://github.com/mrchriswanderson/pioneer/issues/364)
+**Status:** `LIVE-VERIFIED` in hidden games
+
+- [cs83](change-sets/cs83-coronatrix-feet.md): three feet with clamps instead of wheels, made by a script, also for the police Coronatrix. Height, collision shape and gear time are the same.
+
 ## 2027-01-01 -- Ships and parts in the main menu, for r4
 
 **Work item:** B-334, [issue 301](https://github.com/mrchriswanderson/pioneer/issues/301), and B-335, [issue 302](https://github.com/mrchriswanderson/pioneer/issues/302)

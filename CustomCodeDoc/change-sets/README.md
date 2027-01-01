@@ -12,7 +12,7 @@ metadata:
 **What this is.** Every change we carry in one of upstream's files. Check each upstream merge against it, because a merge
 can undo a change without any error.
 
-**The next number is cs88.** cs86 is on a branch of its own. cs78 and cs83 are on branches of their own. cs13 was not used here. cs28, cs31, cs43, cs44, cs46, cs48 to cs50, cs60, cs65 to cs71, cs73 and cs75 and cs77 are on branches of their own or kept for one. cs64 is a design only. Numbers are never used twice.
+**The next number is cs88.** cs86 is on a branch of its own. cs78 is on a branch of its own. cs13 was not used here. cs28, cs31, cs43, cs44, cs46, cs48 to cs50, cs60, cs65 to cs71, cs73 and cs75 and cs77 are on branches of their own or kept for one. cs64 is a design only. Numbers are never used twice.
 
 | # | Change set | Status | Document | Work item |
 | --- | --- | --- | --- | --- |
@@ -29,6 +29,7 @@ can undo a change without any error.
 | cs85 | Automatic runs: the game runs at once, and the AI may fly if the player allowed it | `LIVE-VERIFIED` | [cs85-automatic-runs.md](cs85-automatic-runs.md) | B-375 |
 | cs84 | Start the game with a saved game | `LIVE-VERIFIED` | [cs84-start-options.md](cs84-start-options.md) | B-372 |
 | cs79 | Slow moves without the autopilot | `LIVE-VERIFIED` | [cs79-slow-moves.md](cs79-slow-moves.md) | B-346 |
+| cs83 | The Coronatrix stands on landing feet, not on wheels | `LIVE-VERIFIED` | [cs83-coronatrix-feet.md](cs83-coronatrix-feet.md) | B-367 |
 | cs82 | Select and copy text in the AI copilot window, and the player's words in green | `LIVE-VERIFIED` | [cs82-copilot-copy.md](cs82-copilot-copy.md) | B-362 |
 | cs81 | The AI takes pictures of the game, and F12 for the player | `LIVE-VERIFIED` | [cs81-ai-pictures.md](cs81-ai-pictures.md) | B-246 |
 | cs80 | The arrow keys turn the camera | `LIVE-VERIFIED` | [cs80-arrow-keys.md](cs80-arrow-keys.md) | B-356, B-358 |
@@ -133,6 +134,7 @@ What an upstream merge could break, per change set.
 - **cs85:** upstream may change how `GameConfig` takes the options of the command line. An option that begins with `AiMay` must still be ignored. Then run the test `automatic-run`.
 - **cs84:** upstream may add such an option itself: then drop ours. It may change `Game.LoadGame`, `Game.ListSaves`, or how the main menu calls its modules. Then run the test `start-options`.
 - **cs79:** upstream may add an autopilot command of its own to `CmdName` in `src/ShipAICmd.h`. The number is in saved games, so ours must then move behind it. It may change `Player::ManualDocking` in `src/Player.h`: without ours the open entrance of a station is a wall. It may give the walls of a station their own speed in `hitCallback` of `src/Space.cpp`: compare with cs79 sec. 4, and fly the autopilot out of a station. Then run the test `slow-moves`.
+- **cs83:** upstream may change a mesh of the Coronatrix. Take theirs, set the new commit in `fork-settings.sh`, and run `ships/feet.mjs` again: cs83 sec. 2.
 - **cs82:** a new version of Dear ImGui may break lines in `InputTextMultiline` in another way, or allow a width of 0 for the scrollbar. Then the selection no longer lies on the text: `unit` fails. Upstream may also change the buffer in `l_pigui_input_text`.
 - **cs81:** upstream may change `Screendump`, how `GuiApplication` ends a frame, or the keys in `Pi::HandleKeyDown`. A picture must still be read before `SwapBuffers`. A new layer of the system map that shows what the sensors do not know belongs into `ShowsShips`. Then run the test `ai-pictures`.
 - **cs80:** upstream may let an axis hold two keys per direction, or give the arrow keys another job. Then drop our four `...Second` axes. It may also sign up for the keys of the system map itself: then drop `SetKeysActive`. Then run the test `arrow-keys`.
@@ -176,6 +178,7 @@ What an upstream merge could break, per change set.
 
 | When | What |
 | --- | --- |
+| 2027-01-01 | cs83. |
 | 2027-01-01 | cs76. |
 | 2027-01-01 | cs55. |
 | 2026-12-31 | cs86. |
