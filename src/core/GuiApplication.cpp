@@ -263,3 +263,9 @@ void GuiApplication::ShutdownPiGui()
 	m_pigui->Uninit();
 	m_pigui.Reset();
 }
+
+//====================================================================================\
+// Change Log (oldest first; add new entries at the end)
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+// 2027-01-01 - cs88: The game hears when a button or key is let go over a window.
+//------------------------------------------------------------------------------------/

@@ -444,3 +444,9 @@ DECLARE_STRING(TOGGLE_RADAR_VIEW)
 DECLARE_STRING(TOGGLE_EQUIPMENT_VIEW)
 DECLARE_STRING(GRID_DISPLAY_MODE_TOGGLE)
 DECLARE_STRING(GAME_SAVE_INVALID_NAME)
+
+//====================================================================================\
+// Change Log (oldest first; add new entries at the end)
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+// 2027-01-01 - cs88: Three messages of the fuel scoop.
+//------------------------------------------------------------------------------------/

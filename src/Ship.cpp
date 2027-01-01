@@ -2112,3 +2112,16 @@ void Ship::SetRelations(Body *other, Uint8 percent)
 	m_relationsMap[other] = percent;
 	if (m_sensors.get()) m_sensors->UpdateIFF(other);
 }
+
+//====================================================================================\
+// Change Log (oldest first; add new entries at the end)
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+// 2026-12-28 - cs16: Ships turn by their real size and weight, within what a crew can stand.
+// 2026-12-28 - cs23: Ships turn by the place and size of their thrusters.
+// 2026-12-28 - cs22: Scripts can charge shields.
+// 2026-12-28 - cs24: Scripts hear about a ship that burns up or is crushed.
+// 2026-12-29 - cs29: The escape pod comes before the player's death.
+// 2026-12-30 - cs52: Only a gentle touch is a catch.
+// 2026-12-31 - cs53: The ship knows where its bay points, for the way out of a station.
+// 2027-01-01 - cs88: The fuel scoop fills the main tank first, and then the hold.
+//------------------------------------------------------------------------------------/

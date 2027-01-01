@@ -912,3 +912,9 @@ float Manager::GetMoveSpeedShiftModifier()
 	if (KeyState(SDLK_RSHIFT)) return 10.f;
 	return 1;
 }
+
+//====================================================================================\
+// Change Log (oldest first; add new entries at the end)
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+// 2027-01-01 - cs88: Keys that are held while a menu opens count as let go.
+//------------------------------------------------------------------------------------/

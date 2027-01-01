@@ -328,7 +328,8 @@ ship computer. The ship computer itself is in r5 (Chris, 2026-12-31: "we can foc
 **First**
 
 - [ ] **B-275** **The first work of r4: five small repairs from Pioneer** (Chris, 2026-12-30). The autopilot rolls without end, it hangs above the landing pad, an invisible wall when leaving a station, the guns fire while you only turn (B-271),
-  and the tank does not fill to 100% by scooping. Each one is tested in our game first. The list with pull requests, authors and licenses: [issue 201](https://github.com/mrchriswanderson/pioneer/issues/201)
+  and the tank does not fill to 100% by scooping. Each one is tested in our game first. The list with pull requests, authors and licenses: [issue 201](https://github.com/mrchriswanderson/pioneer/issues/201).
+  Written as [cs88](change-sets/cs88-pioneer-repairs.md), 2027-01-01, not flown yet
 - [ ] **B-271** **Bug:** (the fourth repair of B-275, and it keeps its own entry, Chris, 2026-12-31) turning the ship can fire the lasers, after a mouse button was let go over a window: [issue 187](https://github.com/mrchriswanderson/pioneer/issues/187)
 - [ ] **B-333** **Split `AIBridge.lua`** (found while r3.2 was put together, 2026-12-30). Lua allows 200 local names at the top of a file, and this one has 197 to 199. With more it does not load, and the AI copilot does not work. Right after B-275, because almost every other change needs room in this file (it includes B-371), with a warning from 180 names in `verify-fork.sh`: [issue 299](https://github.com/mrchriswanderson/pioneer/issues/299)
 - [ ] **B-363** **Bug:** `test-mac.sh` starts all tests at once, and with 30 of them many fail from the load. One at a time should be the default. **r4 (Chris, 2026-12-31)**: [issue 349](https://github.com/mrchriswanderson/pioneer/issues/349)

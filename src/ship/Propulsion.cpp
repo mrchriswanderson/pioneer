@@ -623,3 +623,12 @@ vector3d Propulsion::AIGetLeadDir(const Body *target, const vector3d &targaccel,
 	}
 	return leadpos.Normalized();
 }
+
+//====================================================================================\
+// Change Log (oldest first; add new entries at the end)
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+// 2026-12-28 - cs16: Ships turn by their real size and weight, within what a crew can stand.
+// 2026-12-28 - cs23: Ships turn by the place and size of their thrusters, and turning costs fuel.
+// 2026-12-30 - cs53: The autopilot aims gently, and turns along with a station.
+// 2027-01-01 - cs88: A spin is stopped while the ship turns, and gravity counts in the right direction on the way down.
+//------------------------------------------------------------------------------------/

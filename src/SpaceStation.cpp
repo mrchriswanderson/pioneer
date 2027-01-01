@@ -984,3 +984,10 @@ bool SpaceStation::CalcInteriorLighting(const Body *b, Color4ub &sLight, double&
 
 	return false;
 }
+
+//====================================================================================\
+// Change Log (oldest first; add new entries at the end)
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+// 2027-01-01 - cs53: A closed exit opens again, and a ship that appears in a used bay stands on its pad.
+// 2027-01-01 - cs88: The entrance is no wall for a ship on its way out.
+//------------------------------------------------------------------------------------/

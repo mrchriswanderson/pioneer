@@ -695,3 +695,10 @@ Event.Register("onGameEnd", onGameEnd)
 Serializer:Register("ShipClass", serialize, unserialize)
 
 return Ship
+
+--====================================================================================\
+-- Change Log (oldest first; add new entries at the end)
+--++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+-- 2026-12-30 - cs52: The ship catches rocks by the ton.
+-- 2027-01-01 - cs88: The fuel scoop puts hydrogen into the hold.
+--------------------------------------------------------------------------------------/
