@@ -9,7 +9,7 @@ metadata:
 
 # Sensor parts, cloaks, and what the radar screen shows
 
-> **Since 2026-12-31 (Chris):** the sensors that work without the ship computer are in **r4.3**, and what the maps show without them is in **r4**. Guessing what a thing is (B-227), scan detectors (B-238), the two fast radars, the ping scanner and cloaking are in **r5**, drones and arrays in **r5.1**, research and creatures in **r6**, new goods in **r6.1**. The [backlog](backlog.md) is right where a release below differs.
+> **Since 2026-12-31 (Chris):** the sensors that work without the ship computer are in **r4.4**, which was r4.3 until 2027-01-01, and what the maps show without them is in **r4**. Guessing what a thing is (B-227), scan detectors (B-238), the two fast radars, the ping scanner and cloaking are in **r5**, drones and arrays in **r5.1**, research and creatures in **r6**, new goods in **r6.1**. The [backlog](backlog.md) is right where a release below differs.
 
 **What this is.** The parts list for the sensors of r4 (B-168), with the ping scanner (B-169) and cloaking (B-170) of r5, all in the [backlog](backlog.md). It belongs to the [ship computer design](2026-12-29-ship-computer-and-sensors.md), "the design" here. The physics is in the
 [sensor concept](2026-12-26-sensors-and-ship-computer.md), "the concept". **What this is not:** code. Everything marked **(Proposed)** is Claude's, and every number is a first guess for the test flights.
@@ -727,23 +727,23 @@ The steps are those of the design, sec. 9:
 
 ### 7.1 Which sensor work needs the ship computer (2026-12-31)
 
-Chris moved the ship computer to r5: "we can focus on the game interface and play". **Decided (Chris, 2026-12-31, form cloud-1231-ea49):** the sensors that work without it stay in r4, as its last part, **r4.3**. B-227 and B-238 go to r5. The split inside B-168 and B-041 is a proposal:
+Chris moved the ship computer to r5: "we can focus on the game interface and play". **Decided (Chris, 2026-12-31, form cloud-1231-ea49):** the sensors that work without it stay in r4, as its last part. That was **r4.3**, and is **r4.4** since 2027-01-01, when the story release went first (Chris). B-227 and B-238 go to r5. The split inside B-168 and B-041 is a proposal:
 
 | Work | Without the computer? | Release |
 | --- | --- | --- |
-| **B-168**, parts, modules, and a radar screen that shows only what they pick up | **Yes.** Exception: a radar that looks more often helps mostly programs, and aiming only after step 4 | r4.3: the limits, the amplifier, transponders. r5: the fast and the combat radar (Proposed) |
-| **B-041**, sensors as limits | **Half.** Range and accuracy count for the screen and the AI. The delay counts for programs | r4.3: range. r5: the delay (Proposed) |
-| **B-042**, the same limits for pirates | **Yes** | r4.3, with B-168. Otherwise only the player is limited |
-| **B-225**, mineral scanner | **Yes** | r4.3 |
-| **B-226**, the size of a thing | **Yes** | r4.3 |
+| **B-168**, parts, modules, and a radar screen that shows only what they pick up | **Yes.** Exception: a radar that looks more often helps mostly programs, and aiming only after step 4 | r4.4: the limits, the amplifier, transponders. r5: the fast and the combat radar (Proposed) |
+| **B-041**, sensors as limits | **Half.** Range and accuracy count for the screen and the AI. The delay counts for programs | r4.4: range. r5: the delay (Proposed) |
+| **B-042**, the same limits for pirates | **Yes** | r4.4, with B-168. Otherwise only the player is limited |
+| **B-225**, mineral scanner | **Yes** | r4.4 |
+| **B-226**, the size of a thing | **Yes** | r4.4 |
 | **B-227**, readings, and a guess what it is | **Mostly.** The radar itself can compare the readings with the library. Programs for the radar need the computer | r5. It is large, and its programs and records come there. Only the size (B-226) is needed before |
-| **B-228**, six kinds of rock | **Yes** for the kinds and the ice. Their readings belong to B-227 | r4.3: the kinds, seen by the mineral scanner. r5: the readings, with B-227 |
+| **B-228**, six kinds of rock | **Yes** for the kinds and the ice. Their readings belong to B-227 | r4.4: the kinds, seen by the mineral scanner. r5: the readings, with B-227 |
 | **B-238**, scan detectors | **Levels 1 and 2, yes.** Level 3 needs the database (B-202) | r5, with the infrared tracker and the other silent sensors. Little in r4 depends on it |
-| **B-350**, proximity sensor | **Yes,** for the player and the AI copilot. Only the words for programs wait | r4.3 |
-| **B-279**, only the hostile ships on the map | **Yes,** but after B-168 | r4.3 |
+| **B-350**, proximity sensor | **Yes,** for the player and the AI copilot. Only the words for programs wait | r4.4 |
+| **B-279**, only the hostile ships on the map | **Yes,** but after B-168 | r4.4 |
 
 **The code that exists** ([PR 106](https://github.com/mrchriswanderson/pioneer/pull/106) and [PR 115](https://github.com/mrchriswanderson/pioneer/pull/115)) was built on top of the computer's branch ([PR 53](https://github.com/mrchriswanderson/pioneer/pull/53)). Its own scripts,
-`Tracks.lua` and `Chase.lua`, do not use the computer. So the part for r4.3 can move to a branch of its own, without the few lines that the computer and the practice fights need. This was read in the code, not tried.
+`Tracks.lua` and `Chase.lua`, do not use the computer. So the part for r4.4 can move to a branch of its own, without the few lines that the computer and the practice fights need. This was read in the code, not tried.
 
 ## 8. What Chris decided
 
@@ -1299,6 +1299,7 @@ Chris, 2026-12-30: "Have a bunch of different elements and other things and add 
 
 | When | What |
 | --- | --- |
+| 2027-01-01 | The release of the sensors without the ship computer is r4.4 now, and was r4.3 (Chris). Older rows keep the release of their day. |
 | 2026-12-31 | Decided (Chris): the sensors that work without the ship computer come in r4.3, B-227 and B-238 in r5. |
 | 2026-12-31 | New, sec. 7.1: which sensor work needs the ship computer, which is in r5 now (Chris). The recommendation is a proposal. |
 | 2026-12-31 | New, sec. 5.11: the path of a ship only when you click it (Chris). How it works is a proposal. |
