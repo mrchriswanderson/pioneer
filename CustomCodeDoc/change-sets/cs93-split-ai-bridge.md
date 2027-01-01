@@ -14,7 +14,7 @@ metadata:
 | **Change set** | cs93 |
 | **Work items** | B-333, [issue 299](https://github.com/mrchriswanderson/pioneer/issues/299). For r4 |
 | **Status** | `IN PROGRESS`: checked without the game, not yet in the game |
-| **Touches** | Only files of ours: `data/modules/AIBridge/AIBridge.lua` and the 16 new files of sec. 2 beside it, `CustomCodeBuildScripts/tests/lua-names.c`, `CustomCodeBuildScripts/tests/lua-names.sh`, `CustomCodeBuildScripts/tests/ship-parts.lua`, `CustomCodeBuildScripts/verify-fork.sh` |
+| **Touches** | Only files of ours: `data/modules/AIBridge/AIBridge.lua`; new beside it: `data/modules/AIBridge/Bands.lua`, `data/modules/AIBridge/Connection.lua`, `data/modules/AIBridge/Deals.lua`, `data/modules/AIBridge/Distress.lua`, `data/modules/AIBridge/Fight.lua`, `data/modules/AIBridge/Json.lua`, `data/modules/AIBridge/Look.lua`, `data/modules/AIBridge/Permission.lua`, `data/modules/AIBridge/Program.lua`, `data/modules/AIBridge/Sleep.lua`, `data/modules/AIBridge/State.lua`, `data/modules/AIBridge/Station.lua`, `data/modules/AIBridge/Status.lua`, `data/modules/AIBridge/Trip.lua`, `data/modules/AIBridge/Watch.lua`, `data/modules/AIBridge/Window.lua`; `CustomCodeBuildScripts/tests/lua-names.c`, `CustomCodeBuildScripts/tests/lua-names.sh`, `CustomCodeBuildScripts/tests/ship-parts.lua`, `CustomCodeBuildScripts/verify-fork.sh` |
 | **Related** | [cs03](cs03-ai-bridge.md) |
 
 ## 1. Why
