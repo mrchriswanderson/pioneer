@@ -117,6 +117,7 @@ local function newState()
 		offer = nil,      -- the deal that waits for the player's Yes or No
 		before = nil,     -- the AI's last flight, from the saved game (cs19)
 		told = nil,       -- the AI that has had the memory
+		unread = nil,     -- the AI has written, and the window did not show it yet (cs55)
 		sleepy = nil,     -- the player wants to stop: since when the AI has been asked to write its memory
 	}
 end
@@ -2033,6 +2034,7 @@ local commands = {
 		local text = a.text:sub(1, 600)
 		if #a.text > 600 then text = text:gsub('[\192-\255][\128-\191]*$', '') end -- no half letter at the end
 		chatLine('ai', text)
+		S.unread = true -- cs55
 		return { shown = true }
 	end },
 }
@@ -2210,6 +2212,19 @@ local function changeText(by)
 	Engine.SaveSettings()
 end
 
+-- cs55: the button with the brain hides and shows this window. It has a mark when something in the window waits for the player and cannot be
+-- seen, because the window is hidden or folded. In a block of its own, because this file has no room for more local names (B-333)
+do
+	local AiButton = require 'pigui.modules.ai-button'
+	AiButton.available = function() return S ~= nil and Game.player ~= nil and AIBridge.Port() ~= nil end
+	AiButton.news = function()
+		if AiButton.contentShown then return nil end
+		if TollTakers.demand() or PirateTypes.demand() then return 'danger', 'A pirate wants cargo' end
+		if S.offer then return 'question', 'Your AI has a question' end
+		if S.unread then return 'message', 'Your AI has written to you' end
+	end
+end
+
 -- cs34, cs36: the player's choice in the box 'AI asks about'
 local function setJobs(asks)
 	local before = jobs.asks
@@ -2230,6 +2245,9 @@ local function setJobs(asks)
 end
 
 function draw()
+	local AiButton = require 'pigui.modules.ai-button' -- cs55
+	AiButton.contentShown = false
+	if AiButton.isPanelHidden() then return end
 	if not textStep then findTextStep() end
 	local percent = TEXT_STEPS[textStep] / 100
 	local size = Vector2(math.min(ui.screenWidth * 0.24 * percent, ui.screenWidth - 24), math.min(ui.screenHeight * 0.36 * math.max(percent, 1), ui.screenHeight - 24))
@@ -2238,6 +2256,7 @@ function draw()
 	resized = nil
 	local font = ui.fonts.pionillium.details
 	ui.window('AI copilot', { 'NoFocusOnAppearing', 'NoScrollbar' }, function()
+		AiButton.contentShown, S.unread = true, nil -- cs55: not when the window is folded
 		ui.withFont(font.name, math.floor(font.size * percent + 0.5), function()
 			-- cs35: '-' and '+' in the top right corner, and the state of the AI beside them. A long one goes on in the next line
 			local left = ui.getCursorPos()
@@ -2545,3 +2564,4 @@ return {}
 -- 2026-12-31 - cs81: the command 'screenshot'.
 -- 2026-12-31 - B-377: the escape pod in 'status', and 'to_station' in 'distress'.
 -- 2026-12-31 - B-381: the radio messages.
+-- 2027-01-01 - cs55: the button that hides and shows the window.

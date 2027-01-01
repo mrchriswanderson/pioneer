@@ -87,6 +87,18 @@
     "description": "ship name - indefinite form",
     "message": "a DS Miner"
   },
+  "HETERODON": {
+    "description": "ship name - base form",
+    "message": "Heterodon"
+  },
+  "HETERODON_DEF": {
+    "description": "ship name - definite form",
+    "message": "the Heterodon"
+  },
+  "HETERODON_INDEF": {
+    "description": "ship name - indefinite form",
+    "message": "a Heterodon"
+  },
   "KANARA": {
     "description": "ship name - base form, Kanara civilian",
     "message": "Kanara"

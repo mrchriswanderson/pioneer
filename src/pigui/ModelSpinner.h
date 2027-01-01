@@ -47,6 +47,27 @@ namespace PiGui {
 		// Get the screen-space position of the given tag in the model.
 		vector2d GetTagPos(const char *tagName);
 
+		// FORK: cs76 -- CustomCodeDoc/change-sets/cs76-ship-view.md
+		// Whether the model has the given tag. GetTagPos answers (0, 0) without it.
+		bool HasTag(const char *tagName);
+
+		// Whether the tag is on the half of the model that faces the viewer. The hull can still cover it.
+		bool IsTagInFront(const char *tagName);
+
+		// Give the thrusters of the model the colors of this ship type. SetModel removes them again.
+		void SetThrusterColors(const char *shipId);
+
+		// Which thrusters burn, each axis from -1 to 1, as Model::SetThrust. Kept when the model changes.
+		void SetThrust(vector3d linear, vector3d angular);
+
+		// The color behind the model, transparent at first. Flames only add light, so they need an opaque one.
+		void SetBackground(const Color &color) { m_background = color; }
+
+		bool HasAnimation(const char *name);
+
+		// Move an animation of the model, such as "gear_down", to a point from 0 to 1.
+		void SetAnimation(const char *name, double progress);
+
 		void SetSpinning(bool en) { m_spinning = en; }
 		bool GetSpinning() const { return m_spinning; }
 
@@ -68,6 +89,11 @@ namespace PiGui {
 		// Do we need to resize the render target next frame?
 		bool m_needsResize;
 
+		// FORK: cs76
+		vector3f m_linearThrust;
+		vector3f m_angularThrust;
+		Color m_background = Color(0, 0, 0, 0);
+
 		// Shoulde we spinne?
 		bool m_spinning;
 
@@ -82,3 +108,6 @@ namespace PiGui {
 		float m_zoomTo;
 	};
 } // namespace PiGui
+
+// Change log of our fork (oldest first)
+// 2026-12-30 - cs76: thrust, animations, tags and a background for the view of ships and parts.

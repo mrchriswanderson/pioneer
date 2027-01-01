@@ -26,6 +26,43 @@ metadata:
 **Status:** `LIVE-VERIFIED`, by scripts only
 
 - When the AI copilot turned the ship close beside a wall in a station, without the autopilot, the ship could touch it. Now it stops its turn before that. In hidden games: 8 of 128 turns ended by a touch before, none of 192 now.
+## 2027-01-01 -- The Heterodon, a small ship made for mining, for r4
+
+**Work item:** B-336, [issue 305](https://github.com/mrchriswanderson/pioneer/issues/305)
+**Status:** `LIVE-VERIFIED` in hidden games
+
+- [cs77](change-sets/cs77-mining-ship.md): a new ship of our own, with a mount for the 17 MW mining cannon, a scoop mouth under the nose, 60 t of hold and two seats, for $118,500. It is sold where other ships are. Shape and textures are made by a script.
+
+## 2027-01-01 -- Landing feet for the Coronatrix, for r4
+
+**Work item:** B-367, [issue 364](https://github.com/mrchriswanderson/pioneer/issues/364)
+**Status:** `LIVE-VERIFIED` in hidden games
+
+- [cs83](change-sets/cs83-coronatrix-feet.md): three feet with clamps instead of wheels, made by a script, also for the police Coronatrix. Height, collision shape and gear time are the same.
+
+## 2027-01-01 -- Ships and parts in the main menu, for r4
+
+**Work item:** B-334, [issue 301](https://github.com/mrchriswanderson/pioneer/issues/301), and B-335, [issue 302](https://github.com/mrchriswanderson/pioneer/issues/302)
+**Status:** `LIVE-VERIFIED` in hidden games
+
+- [cs76](change-sets/cs76-ship-view.md): a view of every ship with its engines, landing gear, paint, numbers and the parts that fit each slot. Sec. 5 there has the plan for parts that are visible on the hull.
+
+## 2027-01-01 -- A button for the AI copilot, for r4
+
+**Work item:** B-245, [issue 160](https://github.com/mrchriswanderson/pioneer/issues/160)
+**Status:** `LIVE-VERIFIED` in hidden games
+
+- A button with a brain at the bottom of every screen hides and shows the window of the AI copilot. The window comes back as it was, folded or not, and the choice is kept.
+- A dot on the button when the AI asks or has written something, or a pirate wants cargo, and the window cannot be seen. See [cs55](change-sets/cs55-ai-button.md).
+
+## 2027-01-01 -- r4.1 is the first story release (documents only)
+
+**Work item:** B-414 to B-416, and all open items of r4.1 to r4.3, in the [backlog](backlog.md) sec. 4.2
+**Status:** `COMMITTED`, a plan
+
+- **r4.1** is now people who remember you (B-415), people to find on stations (B-416) and job roles (B-414). It goes first because it makes playing more fun soonest (Chris, form cloud-0101-2a64).
+- **r4.2** is the AI copilot, until now r4.1. **r4.3** is trading, parts and crew, until now r4.2. **r4.4** is the sensors without a ship computer, until now r4.3. r4, r5 and r6 stay.
+- The milestones on GitHub have the same releases. Each design whose release changed says so at its top.
 
 ## 2027-01-01 -- Five repairs from Pioneer
 
