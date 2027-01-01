@@ -55,7 +55,7 @@ So the first weeks are for small, safe, punctual jobs. Some charities on the boa
 2. **Can we make the deadline?** Add time for refueling. When in doubt, no.
 3. **What is left after fuel and the likely repairs?** Not the reward alone.
 4. **How dangerous?** Ask the client. A cargo run with valuable goods brings pirates. An advert with "Danger on the way" pays more for a reason:
-   name the danger and your chance to win before you recommend it ([law-and-danger.md](law-and-danger.md)).
+   name the danger and your chance to win before you recommend it ([law-and-danger.md](law-and-danger.md)). With a weak ship, leave it: [pirates-with-a-weak-ship.md](pirates-with-a-weak-ship.md).
    When the player lets you take any mission, name them in your report instead.
 5. **What is there afterward?** A port with more jobs is worth more than a lonely one.
 

@@ -763,7 +763,9 @@ double MaxEffectRad(const Body *body, Propulsion *prop)
 	if (!body) return 0.0;
 	if (!body->IsType(ObjectType::TERRAINBODY)) {
 		if (!body->IsType(ObjectType::SPACESTATION)) return body->GetPhysRadius() + 1000.0;
-		return static_cast<const SpaceStation *>(body)->GetStationType()->ParkingDistance() + 1000.0;
+		// FORK: cs53 -- all stations have the same parking distance, 3 km, and the largest reach out almost 7 km. The autopilot then saw a free way to the
+		// far side and flew into the station (B-402)
+		return std::max(static_cast<const SpaceStation *>(body)->GetStationType()->ParkingDistance() + 1000.0, body->GetPhysRadius());
 	}
 	return std::max(body->GetPhysRadius(), sqrt(G * body->GetMass() / prop->GetAccelUp()));
 }

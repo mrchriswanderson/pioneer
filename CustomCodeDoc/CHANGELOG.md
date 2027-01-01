@@ -20,6 +20,30 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-31 -- Who the AI copilot is, a draft (documents only)
+
+**Work item:** B-289, [issue 240](https://github.com/mrchriswanderson/pioneer/issues/240)
+**Status:** `COMMITTED`, documents only. Nothing is built
+
+- [2026-12-30-first-officer-in-the-world.md](2026-12-30-first-officer-in-the-world.md) sec. 4: first officer, robot or test pilot, what each one is told, what the game can enforce, and a test plan (Proposed).
+
+## 2026-12-31 -- r4 in four releases, after a review of every open item (documents only)
+
+**Work item:** all open items of r4, in the [backlog](backlog.md) sec. 4.2 to 4.5
+**Status:** `COMMITTED`, a plan
+
+- **r4** is screen, maps and flying, **r4.1** the AI copilot, **r4.2** trading, parts and crew, **r4.3** the sensors that work without a ship computer (Chris, form cloud-1231-ea49).
+- **r6.1** is new: industry and the station of your own. The AI captains move from r6 to **r7**, with the factions.
+- The issues on GitHub have the same releases. Each design whose release changed has a note at its top.
+
+## 2026-12-31 -- The ship computer moves to r5, and the storyline to r6 (documents only)
+
+**Work item:** B-040, B-043 and others, in the [backlog](backlog.md) sec. 4.2 to 4.4
+**Status:** `COMMITTED`, a plan
+
+- **r4** is the game's interface and play. **r5** is the ship computer, its programs and its database. **r5.1**, until now called r4.1, has the drones and arrays. **r6** has the living stories beside the AI captains (Chris).
+- What is neither computer nor story stays in r5 as open, with a proposal for each group. Which sensor work needs the computer is in the [catalog](2026-12-29-sensor-parts.md) sec. 7.1.
+
 ## 2026-12-31 -- The AI copilot hears the radio
 
 **Work item:** B-381, [issue 393](https://github.com/mrchriswanderson/pioneer/issues/393)
@@ -170,6 +194,7 @@ metadata:
 - **Each bug now gets an issue on GitHub** (Chris): [README](README.md) sec. 3.
 - **Time no longer jumps up and down beside a moon** (B-341), and the ship first flies around the moon that it leaves. Before, it sank towards Amalthea at full thrust.
 - **The ship no longer gets stuck near a planet** (B-300), when the station it flies to is far around it. r3.1 has the same fault.
+- **The autopilot keeps clear of the largest stations** (B-402). When it docked at one that reaches out almost 7 km, it could fly into it at 200 m/s and more. r3.1 has this fault too.
 - **A ship comes down to a port on the ground** (B-391). In the test copies of r3.2 it could go back and forth high above the port and never land, because of the correction for B-300. r3.1 does not have this fault.
 - **Turning at 1x burns far less fuel** (B-251), also beside a turning orbital station.
 - **The messages about time** name the right body, do not repeat all the time (B-340, B-341), and say that time stays slow when the body is the goal.

@@ -3,15 +3,16 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/verify-fork.sh
-# Version: 1.47.0
-# Changed: 2026-12-31 10:15:00 AM PST
+# Version: 1.48.0
+# Changed: 2026-12-31 05:01:52 PM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   Is this fork still in order? Run it before every hand-off and during every upstream merge.
 #   Read-only and offline: it changes nothing and fetches nothing.
 #   It checks the remotes, the branch, that we carry the recorded upstream commit, that the
 #   license files are upstream's, that every upstream file we changed is in a change set, the
-#   guards, and that our own files are ASCII.
+#   guards, that our own files are ASCII, and that the header of every Markdown file can be read
+#   as YAML (needs ruby, which a Mac has).
 #
 #   Usage:
 #     CustomCodeBuildScripts/verify-fork.sh            # check everything
@@ -238,7 +239,8 @@ check_guards() {
   g "cs53 an orbit looks out for the station beside the ship" 1 'if (besideStation ||' src/ShipAICmd.cpp
   g "cs53 a ship knows that it just left its bay" 1 'm_leftBayAt = Pi::game->GetTime(); // FORK: cs53' src/Ship.cpp
   g "cs53 time does not jump up and down" 1 'GetTime() < m_notFasterBefore' src/Game.cpp
-  g "cs53 markers in ShipAICmd.cpp" 20 'FORK: cs53' src/ShipAICmd.cpp
+  g "cs53 the autopilot keeps clear of the whole station" 1 'ParkingDistance() + 1000.0, body->GetPhysRadius());' src/ShipAICmd.cpp
+  g "cs53 markers in ShipAICmd.cpp" 21 'FORK: cs53' src/ShipAICmd.cpp
   g "cs53 the autopilot slows time down" 1 'SlowDownForAutopilot(newTimeAccel);' src/Game.cpp
   g "cs53 scripts can ask why, and overrule it" 2 '}, // FORK: cs53' src/lua/LuaGame.cpp
   g "cs47 the police forget a target that is gone" 2 "dropGoneTarget() -- FORK: cs47" data/modules/PolicePatrol/PolicePatrol.lua
@@ -321,6 +323,25 @@ check_ascii() {
   if [ -z "$files" ]; then report PASS "our files are ASCII"; else report FAIL "not ASCII: $(printf '%s' "$files" | tr '\n' ' ')"; fi
 }
 
+# Function check_headers - Check that the header of each Markdown file is YAML, or GitHub shows an error above the page
+check_headers() {
+  local bad
+  if ! command -v ruby >/dev/null 2>&1; then report WARN "ruby is not installed; the headers of the Markdown files were not checked"; return 0; fi
+  bad=$(git ls-files -z --cached --others --exclude-standard -- '*.md' | ruby -ryaml -rdate -e '
+    STDIN.read.split("\0").each do |f|
+      next unless File.file?(f)
+      text = File.read(f, encoding: "UTF-8")
+      next unless text.start_with?("---\n")
+      begin
+        header = text[4..-1][/\A(.*?)^---\s*$/m, 1] or raise "the header has no end"
+        YAML.safe_load(header, permitted_classes: [Date, Time]).is_a?(Hash) or raise "the header has no names and values"
+      rescue StandardError, Psych::SyntaxError => e
+        puts "#{f}: #{e.message}"
+      end
+    end' 2>&1) || bad="${bad:-ruby failed}"
+  if [ -z "$bad" ]; then report PASS "the headers of the Markdown files are YAML"; else report FAIL "a header is not YAML (put a text with a colon in quotes): $bad"; fi
+}
+
 check_remotes
 check_branch
 if ! git cat-file -e "$UPSTREAM_NOW^{commit}" 2>/dev/null; then
@@ -336,6 +357,7 @@ else
 fi
 check_guards
 check_ascii
+check_headers
 
 echo "Total: $FAILS FAIL, $WARNS WARN"
 [ "$FAILS" -eq 0 ]
@@ -394,4 +416,5 @@ echo "Total: $FAILS FAIL, $WARNS WARN"
 # 2026-12-31 - 1.45.0: Guards for cs84.
 # 2026-12-31 - 1.46.0: Guards for cs85.
 # 2026-12-31 - 1.47.0: Guard for cs86.
+# 2026-12-31 - 1.48.0: The headers of the Markdown files must be YAML.
 #-------------------------------------------------------------------------------------/
