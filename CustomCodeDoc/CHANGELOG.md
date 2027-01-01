@@ -28,6 +28,15 @@ metadata:
 - [cs88](change-sets/cs88-pioneer-repairs.md): a ship on autopilot stops rolling and does not hang above its pad, the entrance of a station is no wall for a ship that leaves, the guns stay silent while the ship only turns, and the fuel scoop fills the main tank to 100%.
 - The code is by Sam Hopkins, from proposals to the original Pioneer, and adapted to ours.
 
+## 2027-01-01 -- The tests run one after the other
+
+**Work item:** B-363, [issue 349](https://github.com/mrchriswanderson/pioneer/issues/349)
+**Status:** `COMMITTED`
+
+- **One test at a time.** `test-mac.sh` started all tests at once, some 30 hidden games. That slowed down the game that Chris was playing, and tests failed only because of the load. `--jobs N` runs up to N at the same time.
+- **No game is left running** when a test ends early or fails.
+- Each result shows as soon as it is known. A full run takes about one and a half hours.
+
 ## 2027-01-01 -- r3.2 is published
 
 **Work item:** sec. 4.1.2 of the [backlog](backlog.md)
