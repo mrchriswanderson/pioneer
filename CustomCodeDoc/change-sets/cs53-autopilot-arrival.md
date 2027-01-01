@@ -97,16 +97,16 @@ The time left is counted in seconds of game time, for a ship that brakes evenly:
 
 | Time may run at | When at least this is left |
 | --- | --- |
-| 10,000x | 6 hours |
-| 1,000x | 30 minutes |
-| 100x | 4 minutes |
-| 10x | 1 minute |
+| 10,000x | 1 hour |
+| 1,000x | 10 minutes |
+| 100x | 2 minutes |
+| 10x | 30 seconds |
 
-These are the numbers of 2026-12-31 (Chris). Before, they were 10 hours, 1 hour, 5 minutes and 2 minutes. An even braking from 10,000x takes about 2 minutes on the clock in place of 3 and a half: 20 s at 1,000x, 16 s at 100x, 18 s at 10x, and 1 minute at 1x.
+These are the second numbers of 2026-12-31 (Chris), to try out. Before, they were 10 hours, 1 hour, 5 minutes and 2 minutes, and for some hours 6 hours, 30 minutes, 4 minutes and 1 minute. An even braking from 10,000x takes about 47 seconds on the clock in place of 2 minutes: 3 s at 1,000x, 5 s at 100x, 9 s at 10x, and 30 s at 1x.
 
 - **The goal of the autopilot always counts,** also when the ship flies a little sideways or around a moon, and also on the way into an orbit (B-296: there time went back to 1,000x too early). Other bodies count when they are near the ship's path.
 - **A ship that hardly moves counts too.** At 10,000x it gains about 2 km/s in one step of the physics, so beside a station it would be there at once. The time left is therefore the fewest seconds in
-  which the ship can speed up and stop again. Below 1 minute only the present speed counts, so a slow ship goes on docking at 10x. A body also counts when it is between the ship and its goal, even before the ship flies that way. This is one way to get the crash into station rings
+  which the ship can speed up and stop again. Below 30 seconds only the present speed counts, so a slow ship goes on docking at 10x. A body also counts when it is between the ship and its goal, even before the ship flies that way. This is one way to get the crash into station rings
   at 10,000x that the original project has as issue 6169. That crash was not repeated here.
 - **What it does not do:** the autopilot does not steer around a station that is not its goal. Slow time gives the AI and the player the chance to act, no more. And with Ctrl, or when the AI overrules it
   for that body, nothing slows time for it.
