@@ -136,9 +136,9 @@ void GuiApplication::PollEvents()
 		// Input system takes priority over mouse events when capturing the mouse
 		if (PiGui::WantCaptureMouse() && !m_input->IsCapturingMouse()) {
 			// don't process mouse event any further, imgui already handled it
+			// FORK: cs88 -- CustomCodeDoc/change-sets/cs88-pioneer-repairs.md. The game also hears when a button is let go over a window
 			switch (event.type) {
 			case SDL_MOUSEBUTTONDOWN:
-			case SDL_MOUSEBUTTONUP:
 			case SDL_MOUSEWHEEL:
 			case SDL_MOUSEMOTION:
 				continue;
@@ -148,8 +148,7 @@ void GuiApplication::PollEvents()
 		if (PiGui::WantCaptureKeyboard()) {
 			// don't process keyboard event any further, imgui already handled it
 			switch (event.type) {
-			case SDL_KEYDOWN:
-			case SDL_KEYUP:
+			case SDL_KEYDOWN: // FORK: cs88, as above: not SDL_KEYUP
 			case SDL_TEXTINPUT:
 				continue;
 			default: break;
