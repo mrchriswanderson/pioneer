@@ -28,7 +28,7 @@ local path = { IsSameSystem = function() return true end }
 local stub = {}
 stub.Engine = { rand = { Integer = function(_, a, b) return math.random(a, b) end, Number = function() return math.random() end } }
 stub.Event = { Register = function(name, f) events[name] = events[name] or {}; table.insert(events[name], f) end, Queue = function() end }
-stub.Game = { time = 1000 * DAY, player = { GetHullPercent = function() return 100 end }, system = { path = path, name = 'Sol', DistanceTo = function() return 4.2 end } }
+stub.Game = { time = 1000 * DAY, player = { GetHullPercent = function() return 100 end, GetDockedWith = function() return Docked end }, system = { path = path, name = 'Sol', DistanceTo = function() return 4.2 end } }
 stub.Lang = { GetResource = function(name) return lang(name) end }
 stub.Serializer = { RegisterClass = function() end, Register = function(_, name, s, u) saved[name] = { s, u } end }
 stub.Character = { persistent = { player = { missions = {}, reputation = 0 } } }
@@ -116,6 +116,12 @@ local b = Mission.New { type = 'Delivery', due = Game.time + DAY }
 a:Remove(); event('onPlayerShipLost'); b:Remove()
 for i, x in ipairs(Deeds.find(nil, 2)) do check('ship lost ' .. i, x.result .. tostring(x.happy), 'ship_lostnil') end
 Game.time = Game.time + 1
+
+-- The place is the station where the ship stands, else the star system
+check('in space', Deeds.find(nil, 1)[1].place, path)
+Docked = { path = { name = 'a station' } }
+check('at a station', play('Delivery', 1, { pay = 1 }).place, Docked.path)
+Docked = nil
 
 -- Combat practice leaves no trace
 local before = #Deeds.find()

@@ -37,7 +37,7 @@ local S, loaded = fresh(), nil
 local shipLostAt
 
 -- A lasting id, as a UUID of version 4. The bits come from the game's own random numbers until scripts can have better ones (B-330)
-local function newId()
+function M.newId()
 	local h = {}
 	for i = 1, 8 do h[i] = Engine.rand:Integer(0, 0xffff) end
 	h[4], h[5] = h[4] % 0x1000 + 0x4000, h[5] % 0x4000 + 0x8000
@@ -113,8 +113,9 @@ end
 
 function M.ended(m, seen, pay)
 	local client = m.client
+	local station = Game.player and Game.player:GetDockedWith()
 	local d = {
-		id = newId(), at = Game.time, place = Game.system and Game.system.path or nil,
+		id = M.newId(), at = Game.time, place = station and station.path or Game.system and Game.system.path or nil,
 		kind = m.type, story = m.story, title = m.title, role = M.roleOf(m),
 		client = client and { name = client.name, job = client.title } or nil,
 		result = resultOf(m, seen), choice = m.choice, pay = pay,
@@ -126,6 +127,7 @@ function M.ended(m, seen, pay)
 	S.deeds[#S.deeds + 1] = d
 	count(d, 1)
 	forget()
+	m.deed = d
 	return d
 end
 
@@ -163,13 +165,17 @@ local function long(seconds)
 	return hours == 1 and l.ONE_HOUR or string.interp(l.HOURS, { count = hours })
 end
 
--- In words with the reason, such as "glad: you came in time", or nil when nobody judged it
+-- The reason at place i, by default the first, such as "you came in time", or nil
+function M.why(d, i)
+	local reason = d.why[i or 1]
+	return reason and string.interp(l['WHY_' .. reason:upper()], { time = d.left and long(d.left) or '?' })
+end
+
+-- In words with the reasons, such as "glad: you came in time", or nil when nobody judged it
 function M.words(d)
 	if not d.happy then return nil end
 	local why = {}
-	for i, reason in ipairs(d.why) do
-		why[i] = string.interp(l['WHY_' .. reason:upper()], { time = d.left and long(d.left) or '?' })
-	end
+	for i in ipairs(d.why) do why[i] = M.why(d, i) end
 	return l[WORDS[d.happy]] .. (#why > 0 and ': ' .. table.concat(why, ', ') or '')
 end
 
