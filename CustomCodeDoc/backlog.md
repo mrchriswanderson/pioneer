@@ -819,6 +819,10 @@ above: what you build could count for its track (B-140). A station of your own (
 - [x] **B-368** **Bug** ([issue 365](https://github.com/mrchriswanderson/pioneer/issues/365)): the way out of B-349 did not count for an order for a high orbit, so the ship hit Clarke's Station again (Chris's flight in test copy 8). Corrected for all orders in one place, for r3.2. In 162 departures of 23 kinds of ships for a high orbit nothing was hit
 - [x] **B-377** **Bug** ([issue 384](https://github.com/mrchriswanderson/pioneer/issues/384)): after a lost ship the AI copilot could not go on (Chris: "Need to have a way AI Copilot can take control"). It sees the escape pod now, and can go to the station at once. Tested in hidden games, `escape-pod` ([cs29](change-sets/cs29-escape-pod.md) sec. 6). For r3.2
 - [x] **B-376** **Bug** ([issue 382](https://github.com/mrchriswanderson/pioneer/issues/382)): after a slow exit at the back of its bay, an order within 120 seconds of the launch flew the ship straight back through Clarke's Station, and it was lost (test copy 9). The way out of B-349 and B-368 now ends when the ship is not on it
+- [x] **B-402** **Bug** ([issue 435](https://github.com/mrchriswanderson/pioneer/issues/435)): on autopilot a ship could strike the largest stations in orbit while it docked, and was lost at Metzger Orbiter (test copy 10). The autopilot kept 4 km from the middle of every station, and the largest reach out 6.8 km. r3.1 has it too. In r3.2, cs53
+- [ ] **B-403** **Bug** ([issue 436](https://github.com/mrchriswanderson/pioneer/issues/436)): on autopilot a ship can miss a station that is behind its planet when it arrives, and lose height and fuel. Aim for where the station will be. r3.1 has it too. For r4
+- [ ] **B-404** **A softer start when the ship leaves a station** ([issue 438](https://github.com/mrchriswanderson/pioneer/issues/438); Chris: "it seemed to jerk out of the station like it hit something"). For r4
+- [ ] **B-405** **Bug** ([issue 437](https://github.com/mrchriswanderson/pioneer/issues/437)): on autopilot a ship often touches the edge of its bay while it docks, mostly with 0 to 3% loss of hull. For r4
 - [x] **B-391** **Bug** ([issue 410](https://github.com/mrchriswanderson/pioneer/issues/410)): a ship on autopilot went back and forth high above Histone, a port on the ground, and never came down (test copy 10). The correction for B-300 also worked for ports on the ground. In r3.2, cs53
 - [ ] **B-370** **Bug, for r4 (proposed)** ([issue 371](https://github.com/mrchriswanderson/pioneer/issues/371)): after a launch by hand from a large station, an order to the autopilot while the ship is still on its pad scrapes it along the bay. Older than B-368
 - [x] **B-341** **Bug** ([issue 318](https://github.com/mrchriswanderson/pioneer/issues/318)): time jumped between 100x and 10x beside a moon, and the ship sank towards it and burned its fuel (Chris's flight, 2026-12-30). In r3.2, cs53
@@ -952,6 +956,7 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 
 | When | What |
 | --- | --- |
+| 2026-12-31 | New: B-402, a ship strikes the largest stations, for r3.2. B-403 to B-405 for r4. |
 | 2026-12-31 | New: B-392, the path of a ship on the system map only when you click it, for r4 (Chris). |
 | 2026-12-31 | New: B-393, the AI copilot and the scanner for mapping jobs, for r4. |
 | 2026-12-31 | New: B-386, what the captain sees on the screens, as data for the AI copilot, for r4 (Chris). |

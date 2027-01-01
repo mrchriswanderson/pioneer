@@ -69,6 +69,11 @@ The rule for a station that flies away (B-300, above) also worked for a port on 
 for 20 minutes and more, and used almost 5% of its fuel in 15 minutes. Giving the order again did not help. **Now** the rule leaves out every goal that belongs to the planet itself (`goalOnBody`). Tested by `land-from-above`: ports with strong gravity for their size, hardly any gravity, thin air and about 1 g, and a
 station in orbit. r3.1 does not have this fault. [Issue 410](https://github.com/mrchriswanderson/pioneer/issues/410).
 
+### The size of a station (B-402)
+
+The autopilot kept clear of a station by its parking distance and 1 km more. That is 4 km for every station, and the largest kind reaches out 6.8 km. When the entrance of the bay was on the far side and the straight way passed between 4 and 6.8 km from the middle, the autopilot took it for free. A ship
+struck Metzger Orbiter and was lost. **Now** it keeps clear by at least the size of the station (`MaxEffectRad`). 140 ships of ten kinds docked at the seven stations of Altair, at 10x: 5 struck a large station hard before, none after. r3.1 has the fault too. Tested by `dock-large-station`. [Issue 435](https://github.com/mrchriswanderson/pioneer/issues/435).
+
 ### Out of a station (B-349)
 
 The bays of the largest stations in orbit lead out through the middle of the station. The autopilot takes a station for a solid ball: inside it, it wants to fly away from the middle, which is back towards the bay. In r3.1 the engines
