@@ -27,7 +27,7 @@ Chris, 2027-01-01: "Maybe one thing we can create is like a Uber driver role, fo
 - Points and ranks are never lost. Only the rating can fall.
 - A higher rank gives new work, people and places, but never a stronger ship, and no extra pay.
 - Each role has rank names of its own.
-- The first rank after about 7 to 10 short rides, the second after about 30 to 40. Chris wants to look at the points again.
+- The first rank after about 7 to 10 short rides, the second after about 30 to 40. The points stay as they are, with the last rank after about 20 hours of play (form cloud-0101-902c).
 
 **The rest is Claude's choice,** also all numbers.
 
