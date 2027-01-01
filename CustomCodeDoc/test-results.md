@@ -103,7 +103,7 @@ Flown for the corrections of 2026-12-31 and 2027-01-01. Where nothing else is sa
 | The escape pod, after a takeoff by autopilot, at Ashworth Orbital | The new ship stands on its pad and is out after 11 seconds. Before, 28 seconds (B-410) |
 | The saved cases of B-300, and Amalthea to Thebe | All docked |
 
-**The first landing of an AI captain on the ground** (B-391), in test copy 12, from the record of that flight: Kwong Drilling Station 21, a port on the moon Masuda, with 100% hull. The lowest reserve for braking was 19%, at a height of 45 km and 1,235 m/s. The ship came to a full stop at 15 km and again 577 m above the ground. The last measurement was 33 m/s at 110 m, still braking with 16.7 m/s².
+**The first landing of an AI captain on the ground** (B-391), in test copy 12, from the record of that flight: Kwong Drilling Station 21, a port on the moon Masuda, with 100% hull. The lowest reserve for braking was 19%, at a height of 45 km and 1,235 m/s. The ship came to a full stop at 15 km and again 577 m above the ground. The last measurement was 33 m/s at 110 m, still braking with 16.7 m/s2.
 
 ### Known faults in r3.2
 
