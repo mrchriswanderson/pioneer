@@ -95,6 +95,10 @@ for _, name in ipairs { 'TollTakers.TollTakers', 'PirateTypes.PirateTypes' } do 
 
 local real = { utils = 'data/libs/utils.lua', HullConfig = 'data/libs/HullConfig.lua', EquipSet = 'data/libs/EquipSet.lua', EquipType = 'data/libs/EquipType.lua', Equipment = 'data/libs/Equipment.lua',
 	['.Types'] = 'data/modules/Equipment/Types.lua', ['modules.AIBridge.Parts'] = 'data/modules/AIBridge/Parts.lua', ['modules.AIBridge.Ships'] = 'data/modules/AIBridge/Ships.lua', Passengers = 'data/libs/Passengers.lua' }
+-- cs93: the files of the copilot itself
+for _, name in ipairs { 'Json', 'State', 'Look', 'Permission', 'Distress', 'Status', 'Station', 'Trip', 'Deals', 'Program', 'Watch', 'Fight', 'Bands', 'Sleep', 'Connection', 'Window' } do
+	real['modules.AIBridge.' .. name] = 'data/modules/AIBridge/' .. name .. '.lua'
+end
 local loaded = {}
 package.core = stub
 function logWarning(text) print('warning: ' .. text) end

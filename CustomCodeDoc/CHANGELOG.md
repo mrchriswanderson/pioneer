@@ -20,6 +20,13 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2027-01-01 -- The AI copilot's script in smaller files, for r4
+
+**Work item:** B-333, [issue 299](https://github.com/mrchriswanderson/pioneer/issues/299)
+**Status:** `IN PROGRESS`
+
+- [cs93](change-sets/cs93-split-ai-bridge.md): `AIBridge.lua` was close to Lua's limit of 200 local names, and is now 17 files. Nothing changes in the game. A check warns before a script is full again.
+
 ## 2027-01-01 -- The Heterodon, a small ship made for mining, for r4
 
 **Work item:** B-336, [issue 305](https://github.com/mrchriswanderson/pioneer/issues/305)
