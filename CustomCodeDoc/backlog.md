@@ -41,7 +41,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-413**. B-335, B-337, B-342, B-348 and B-349 are taken by work or issues that have no entry here yet. B-327 to B-329 are left out, because work that is not merged yet may use them. B-293, B-294 and B-300 to B-303 are left out, because work that is not merged yet may use them. B-287 is taken by work that is not merged yet, and so are B-255, B-232, B-234, B-235, B-283, B-284 and B-295 to B-298.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-414**. B-335, B-337, B-342, B-348 and B-349 are taken by work or issues that have no entry here yet. B-327 to B-329 are left out, because work that is not merged yet may use them. B-293, B-294 and B-300 to B-303 are left out, because work that is not merged yet may use them. B-287 is taken by work that is not merged yet, and so are B-255, B-232, B-234, B-235, B-283, B-284 and B-295 to B-298.
   B-181, B-215 and B-222 to B-224 are taken by work that is not merged yet. B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -930,6 +930,7 @@ above: what you build could count for its track (B-140). A station of your own (
 - [ ] **B-404** **A softer start when the ship leaves a station** ([issue 438](https://github.com/mrchriswanderson/pioneer/issues/438); Chris: "it seemed to jerk out of the station like it hit something"). For r4
 - [ ] **B-408** **Bug** ([issue 445](https://github.com/mrchriswanderson/pioneer/issues/445)): on autopilot a ship with less than 25% fuel creeps the last way to its station, because the order keeps that fuel back. r3.1 has it too. For r4
 - [ ] **B-412** **Bug** ([issue 454](https://github.com/mrchriswanderson/pioneer/issues/454)): on the way down to a port on the ground, the message about slowed time says that 10000x comes back when the way is clear, although the ship lands there. Only the text is wrong. For r4
+- [ ] **B-413** **Bug** ([issue 459](https://github.com/mrchriswanderson/pioneer/issues/459)): a slow turn close beside a wall, without the autopilot, can touch it. The hull loses 0.001%. The test `slow-moves` fails when the ship gets such a bay. r3.2 has it too. For r4
 - [ ] **B-405** **Bug** ([issue 437](https://github.com/mrchriswanderson/pioneer/issues/437)): on autopilot a ship often touches the edge of its bay while it docks, mostly with 0 to 3% loss of hull. For r4
 - [x] **B-391** **Bug** ([issue 410](https://github.com/mrchriswanderson/pioneer/issues/410)): a ship on autopilot went back and forth high above Histone, a port on the ground, and never came down (test copy 10). The correction for B-300 also worked for ports on the ground. In r3.2, cs53
 - [x] **B-341** **Bug** ([issue 318](https://github.com/mrchriswanderson/pioneer/issues/318)): time jumped between 100x and 10x beside a moon, and the ship sank towards it and burned its fuel (Chris's flight, 2026-12-30). In r3.2, cs53
@@ -1047,6 +1048,7 @@ Refining on board (B-153) and metal for your own station (B-155) are in r6.1. **
 | When | What |
 | --- | --- |
 | 2027-01-01 | r3.2 is published (Chris). r4 is next. |
+| 2027-01-01 | New: B-413, a slow turn that touches a wall, for r4. |
 | 2027-01-01 | New: B-412, a wrong sentence about slowed time before a landing, for r4. |
 | 2027-01-01 | New: B-411, the number behind a name on the system map, proposed for r4. |
 | 2027-01-01 | New: B-410, a ship in a used docking bay stands far from its pad, for r3.2. |

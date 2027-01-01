@@ -89,6 +89,8 @@ Expected at the end: `Total: 0 FAIL, 42 PASS`, with one PASS for each script in 
 
 The end of its output is shown, and all of it is in `build/test-logs/<test>.log`.
 
+**Known:** `slow-moves` fails with "it turns left beside the wall: stopped, the ship touched" when the ship gets a narrow bay. That is a fault of the game, [issue 459](https://github.com/mrchriswanderson/pioneer/issues/459).
+
 ## 4. The runner itself
 
 Tried on 2026-12-25 with stand-ins:
