@@ -400,7 +400,7 @@ and the sensors from r4.3 to r4.4. r4 itself, r5 and r6 stay as they are. An ent
 - [ ] **B-177** **Bug:** traders never drop cargo when they are attacked, although the game means them to. `data/modules/TradeShips/Events.lua:261` does not tell `Ship:Jettison` how much to drop and how long it lasts, so
   nothing happens. Read in the code, not run. It is a small fix of its own, and the lost cargo of B-174 (r5) needs it
 - [x] **B-336** **A small ship made for mining, the Heterodon,** with a cannon mount and a real scoop mouth (Chris, 2026-12-30). Shape and name are decided. Price and numbers are Claude's proposal and can be changed at any time.
-  Done as [cs77](change-sets/cs77-mining-ship.md), 2027-01-01: [issue 305](https://github.com/mrchriswanderson/pioneer/issues/305). The door of the scoop mouth opens only in the ship view, until scoops work with a place on the hull (B-335)
+  Done as [cs77](change-sets/cs77-mining-ship.md), 2027-01-01: [issue 305](https://github.com/mrchriswanderson/pioneer/issues/305), [PR 466](https://github.com/mrchriswanderson/pioneer/pull/466). The door of the scoop mouth opens only in the ship view, until scoops work with a place on the hull (B-335)
 
 **Dropped as doubles (Chris, 2026-12-31).** Nothing is lost: **B-371** was the same work as B-333 ([issue 374](https://github.com/mrchriswanderson/pioneer/issues/374)), and **B-252** is the save box of B-289 ([issue 171](https://github.com/mrchriswanderson/pioneer/issues/171)).
 
