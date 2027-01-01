@@ -3,13 +3,13 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/tests/slow-moves.sh
-# Version: 1.0.0
-# Changed: 2026-12-31 05:50:00 AM PST
+# Version: 1.1.0
+# Changed: 2027-01-01 07:12:00 AM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   FORK: cs79 -- CustomCodeDoc/change-sets/cs79-slow-moves.md
 #   A heavy ship flies out of the largest kind of station in orbit without the autopilot, in a hidden window: it holds still, pushes against a
-#   wall and must stop before it, turns beside it, turns to the exit, and goes out from point to point. Then the same orders over the game's
+#   wall and must stop before it, turns beside it, in several bays, turns to the exit, and goes out from point to point. Then the same orders over the game's
 #   local web server, as the AI copilot sends them, and wrong ones, which must change nothing. Then above the ground, at a port.
 #   A game that is saved in the middle of a move must load. The hull must stay at 100% all the time.
 #   Started by CustomCodeBuildScripts/test-mac.sh.
@@ -121,6 +121,27 @@ local function inTheStation()
 	P:UpdateEquipStats()
 	if not leave(home) then return end
 	say('in %s, radius %.0f m, %d t', name, radius, P.staticMass)
+
+	-- Each bay has other walls, and in some of them a turn touched one (B-413)
+	local free, stopped = 0, 0
+	for bay = 1, 3 do
+		run { action = 'still' }
+		local way, metres
+		for name, w in pairs(Moves.look().open_ways) do
+			if w.metres > 6 and w.metres < 1000 and (not metres or w.metres < metres) then way, metres = name, w.metres end
+		end
+		if not way then say('FAIL no wall to try in bay %d', bay) return end
+		run { action = 'push', way = way, metres = 1500, speed = 20 }
+		for _, turn in ipairs { 'left', 'up', 'right', 'down' } do
+			local state, why = run { action = 'turn', way = turn, degrees = 90 }
+			if state == 'done' then free = free + 1 else stopped = stopped + 1 end
+			check(state == 'done' or why:find('nose or the tail'), 'bay %d, %s beside the wall: %s, %s', bay, turn, state, why)
+		end
+		-- another ship takes this bay, so the next takeoff is from another one
+		on(function() require('Space').SpawnShipDocked('coronatrix', home) end)
+		if not leave(home) then return end
+	end
+	say('  %d turns to the end, %d ended before a wall', free, stopped)
 
 	local hull = P:GetHullPercent()
 	local state, why, s, top = run { action = 'still' }
@@ -318,4 +339,5 @@ echo "The ship moves slowly without the autopilot, stops before a wall, and leav
 # Change Log (oldest first; add new entries at the end)
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # 2026-12-31 - 1.0.0: First version, for cs79.
+# 2027-01-01 - 1.1.0: Turns beside a wall in three bays, not only in the one that the ship gets (B-413).
 #-------------------------------------------------------------------------------------/

@@ -429,6 +429,19 @@ void AICmdMove::OnDeleted(const Body *body)
 	AICommand::OnDeleted(body);
 }
 
+// Would the hull touch the station in this attitude? The same test as for a real collision, so it also finds an edge that comes in between two points
+// of the hull (B-413). The open entrance does not count
+static bool TouchesStation(const Ship *ship, const Body *place, const matrix3x3d &attitude)
+{
+	if (!place->IsType(ObjectType::SPACESTATION)) return false;
+	Geom *station = static_cast<const SpaceStation *>(place)->GetGeom();
+	if (!station || !station->IsEnabled()) return false;
+	const Geom hull(ship->GetGeom()->GetGeomTree(), matrix4x4d(attitude, vector3d(0.0)), ship->GetPosition(), nullptr);
+	for (const CollisionContact &contact : hull.Collide(station))
+		if (!(contact.geomFlag & SceneGraph::CollisionGeometry::ENTRANCE)) return true;
+	return false;
+}
+
 // Nose and tail swing out in a turn. Looks at the next part of it, and shortens the turn when something is there. An asteroid's ground is not seen
 void AICmdMove::LookAroundTurn(const Ship *ship)
 {
@@ -443,11 +456,23 @@ void AICmdMove::LookAroundTurn(const Ship *ship)
 			d[side / 2] = side % 2 ? 1.0 : -1.0;
 			for (const vector3d &point : HullPoints(ship, d)) m_hull.push_back(point);
 		}
+		// A ship that touches the station already is caught, and has to turn anyway. Then only the points count
+		m_clear = !TouchesStation(ship, m_place.body, ship->GetOrient());
 	}
 	while (m_looked < m_amount && m_looked < m_turned + TURN_AHEAD) {
 		const double next = std::min(m_amount, m_looked + TURN_PART);
 		const matrix3x3d axes = m_place.Axes() * m_attitude;
 		const matrix3x3d from = axes * matrix3x3d::Rotate(m_looked, m_goal), to = axes * matrix3x3d::Rotate(next, m_goal);
+		const auto stop = [&](const Body *what) {
+			m_amount = std::max(m_turned, m_looked - TURN_PART); // keep some distance
+			m_looked = std::max(m_looked, m_amount);
+			m_blockedBy = what->GetLabel();
+		};
+		// Twice in each part, because the nose of a long ship moves by some metres in one
+		if (m_clear && (TouchesStation(ship, m_place.body, axes * matrix3x3d::Rotate(0.5 * (m_looked + next), m_goal)) || TouchesStation(ship, m_place.body, to))) {
+			stop(m_place.body);
+			return;
+		}
 		for (const vector3d &point : m_hull) {
 			const vector3d start = ship->GetPosition() + from * point, way = ship->GetPosition() + to * point - start;
 			const double length = way.Length();
@@ -455,9 +480,7 @@ void AICmdMove::LookAroundTurn(const Ship *ship)
 			if (length < 0.01) continue;
 			Trace(ship, space, start, way / length, length, what);
 			if (!what) continue;
-			m_amount = std::max(m_turned, m_looked - TURN_PART); // keep some distance
-			m_looked = std::max(m_looked, m_amount);
-			m_blockedBy = what->GetLabel();
+			stop(what);
 			return;
 		}
 		m_looked = next;
@@ -561,4 +584,5 @@ bool AICmdMove::TimeStepUpdate()
 // Change Log (oldest first; add new entries at the end)
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 // 2026-12-31 - 1.0.0: First version, for cs79.
+// 2027-01-01 - 1.0.1: A turn beside a wall looks with the whole hull, not only with points on it (B-413).
 //------------------------------------------------------------------------------------/
