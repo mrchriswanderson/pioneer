@@ -11,7 +11,7 @@ metadata:
 
 # Making money
 
-> **This page is by our fork.** It is not a copy from the official wiki. It describes release r3.1. The amounts come from the game's code. What you see at a station can differ.
+> **This page is by our fork.** It is not a copy from the official wiki. It describes release r3.2. The amounts come from the game's code. What you see at a station can differ.
 
 **In short:** begin with small deliveries. Then use your cargo space for cargo runs and trade. Mine when you can pay for the parts. Fight for money last.
 
@@ -26,7 +26,7 @@ metadata:
 | **Taxi** | Passenger cabins, hyperdrive | A few hundred for 10 light years, more for groups and urgent people | Low to high |
 | **[Errands](errands.md)** | Mostly nothing | Like deliveries. **Danger on the way** pays 1.5 to 3 times as much | The advert says it |
 | **Trading** | Money and free space | Depends on the prices | Pirates like a full hold |
-| **[Mining](mining-asteroids.md)** | Cannon and scoop, $6,600 together | $600 for 16 t measured, about $2,400 with average luck | Low, until you carry a full hold |
+| **[Mining](mining-asteroids.md)** | Cannon and scoop, $6,600 together | About $1,200 for 16 t with average luck, much more if you keep only the best | Low, until you carry a full hold |
 | **Mapping** | A scanner, from $2,950 | From $350 nearby, from $800 at other stars | Low |
 | **Combat, assassination** | Guns, radar, reputation and kills | Thousands | High. Assassination is murder |
 
@@ -79,4 +79,4 @@ A finished job brings half a point to 2.5 points. A failed one costs as much. **
 4. How dangerous is it? **Ask the client,** they tell you.
 5. Is there more work where it ends?
 
-*The amounts for jobs are calculated from the formulas in r3.1. Only the mining trip was measured.*
+*The amounts for jobs are calculated from the formulas in r3.1. They are the same in r3.2. The sum for mining is calculated too.*
