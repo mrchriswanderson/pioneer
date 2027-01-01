@@ -42,7 +42,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-421**. B-337, B-342, B-348 and B-349 are taken by work or issues that have no entry here yet. B-327 to B-329 are left out, because work that is not merged yet may use them. B-293, B-294 and B-300 to B-303 are left out, because work that is not merged yet may use them. B-287 is taken by work that is not merged yet, and so are B-255, B-232, B-234, B-235, B-283, B-284 and B-295 to B-298.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-422**. B-337, B-342, B-348 and B-349 are taken by work or issues that have no entry here yet. B-327 to B-329 are left out, because work that is not merged yet may use them. B-293, B-294 and B-300 to B-303 are left out, because work that is not merged yet may use them. B-287 is taken by work that is not merged yet, and so are B-255, B-232, B-234, B-235, B-283, B-284 and B-295 to B-298.
   B-181, B-215 and B-222 to B-224 are taken by work that is not merged yet. B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -851,6 +851,7 @@ If we do it (Chris, 2026-12-26). Pioneer is a game for one player. Its wiki says
 
 Wanted, or only an idea. The label at the end says whose.
 
+- [ ] **B-421** **Raiders who find the ship too strong say so on the radio.** Today they leave without a word, so an errand with danger "high" seems empty to a strong ship (Claude, 2027-01-01). A proposal, and the release is for Chris to choose: [issue 473](https://github.com/mrchriswanderson/pioneer/issues/473)
 - [ ] **B-146** **Exact orbits:** the player or the AI asks for a height and an angle, such as 400 km over the poles. Today scripts can choose only low, medium or high.
   The autopilot's own code takes any height, but no angle. In the backlog by Chris's yes (2026-12-29); **no release (Chris, 2026-12-31: later).** A mapping scan (B-393) may need the height earlier. Satellites (B-147) need it
 - [ ] **B-112** **Different types of engines** (Chris asked on 2026-12-28: "Do we want to have different engine type? Let us talk about it and maybe that
@@ -1074,6 +1075,7 @@ Refining on board (B-153) and metal for your own station (B-155) are in r6.1. **
 
 | When | What |
 | --- | --- |
+| 2027-01-01 | New, no release yet: B-421, raiders who find the ship too strong say so on the radio (Claude). |
 | 2027-01-01 | New, from the first real fight of an AI copilot: B-417, a wrong chance to win, B-418, missiles, and B-420, a warning about several dangerous jobs, for r4.2. B-419, pirates with empty shields, proposed for r4. The three for r4.2 are decided (Chris). |
 | 2027-01-01 | **r4.1 is the first story release now** (Chris, form cloud-0101-2a64), because it makes playing more fun soonest. The AI copilot moves from r4.1 to r4.2, trading, parts and crew from r4.2 to r4.3, and the sensors from r4.3 to r4.4. Older rows keep the release of their day. |
 | 2027-01-01 | New, for r4.1: B-415, people who remember you, and B-416, people to find on stations. B-414, job roles, is in r4.1 too (Chris). |
