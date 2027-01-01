@@ -442,7 +442,6 @@ bool SpaceStation::OnCollision(Body *b, Uint32 flags, double relVel)
 	if (!(flags & (SceneGraph::CollisionGeometry::DOCKING | SceneGraph::CollisionGeometry::ENTRANCE))) return true;
 
 	Ship *s = static_cast<Ship *>(b);
-	if(s->ManualDocking() && (flags & SceneGraph::CollisionGeometry::ENTRANCE)) return false;
 
 	bool touchOrbitalPad = (flags & SceneGraph::CollisionGeometry::DOCKING) && !IsGroundStation();
 
@@ -453,6 +452,11 @@ bool SpaceStation::OnCollision(Body *b, Uint32 flags, double relVel)
 			break;
 		}
 	}
+
+	// FORK: cs88 -- CustomCodeDoc/change-sets/cs88-pioneer-repairs.md. The entrance is a trigger for docking, not a wall. Only a ship that may dock here
+	// meets it, and a ship on its way out does not. While another ship takes off, it stays shut for a ship that waits to dock, as before
+	const bool mayDock = bay != -1 && m_shipDocking[bay].stage != DockStage::NONE && !SpaceStationType::IsUndockStage(m_shipDocking[bay].stage);
+	if ((flags & SceneGraph::CollisionGeometry::ENTRANCE) && (s->ManualDocking() || !mayDock)) return false;
 
 	bool bayUnavailable = bay == -1 || IsPortLocked(bay) || m_shipDocking[bay].stage == DockStage::NONE;
 	if (bayUnavailable) {
@@ -980,3 +984,10 @@ bool SpaceStation::CalcInteriorLighting(const Body *b, Color4ub &sLight, double&
 
 	return false;
 }
+
+//====================================================================================\
+// Change Log (oldest first; add new entries at the end)
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+// 2027-01-01 - cs53: A closed exit opens again, and a ship that appears in a used bay stands on its pad.
+// 2027-01-01 - cs88: The entrance is no wall for a ship on its way out.
+//------------------------------------------------------------------------------------/
