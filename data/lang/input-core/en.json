@@ -35,6 +35,10 @@
     "description": "Descriptive name for the Camera Pitch axis.",
     "message": "Camera Pitch"
   },
+  "BIND_CAMERA_PITCH_SECOND": {
+    "description": "A second pair of keys for the axis: Camera Pitch",
+    "message": "Camera Pitch (second keys)"
+  },
   "BIND_CAMERA_ROLL": {
     "description": "Descriptive name for the Camera Roll axis",
     "message": "Camera Roll"
@@ -42,6 +46,10 @@
   "BIND_CAMERA_YAW": {
     "description": "Descriptive name for the Camera Yaw axis.",
     "message": "Camera Yaw"
+  },
+  "BIND_CAMERA_YAW_SECOND": {
+    "description": "A second pair of keys for the axis: Camera Yaw",
+    "message": "Camera Yaw (second keys)"
   },
   "BIND_CONTROL_LANDING_GEAR": {
     "description": "Axis description",
@@ -115,9 +123,17 @@
     "description": "Axis binding",
     "message": "Map Pitch"
   },
+  "BIND_MAP_VIEW_PITCH_SECOND": {
+    "description": "A second pair of keys for the axis: Map Pitch",
+    "message": "Map Pitch (second keys)"
+  },
   "BIND_MAP_VIEW_YAW": {
     "description": "Axis binding",
     "message": "Map Yaw"
+  },
+  "BIND_MAP_VIEW_YAW_SECOND": {
+    "description": "A second pair of keys for the axis: Map Yaw",
+    "message": "Map Yaw (second keys)"
   },
   "BIND_MAP_VIEW_ZOOM": {
     "description": "Axis binding",
@@ -130,6 +146,14 @@
   "BIND_MAP_WARP_TO_SELECTED_SYSTEM": {
     "description": "Descriptive name for the MapWarpToSelectedSystem action.",
     "message": "Warp to Selected System"
+  },
+  "BIND_NEXT_VIEW": {
+    "description": "Descriptive name for the action that opens the next view in the row of buttons at the top of the screen.",
+    "message": "Next View"
+  },
+  "BIND_PREVIOUS_VIEW": {
+    "description": "Descriptive name for the action that opens the previous view in the row of buttons at the top of the screen.",
+    "message": "Previous View"
   },
   "BIND_PRIMARY_FIRE": {
     "description": "Descriptive name for the PrimaryFire action.",

@@ -9,6 +9,8 @@ metadata:
 
 # Life support: air, water and food on board
 
+> **Since 2026-12-31 (Chris):** life support is in **r6**, with the stray clouds. Abandoning the ship by choice (B-304) is in r4. Ice (B-185) is in **r6.1**. The [backlog](backlog.md) is right where a release below differs.
+
 **What this is.** A first design to talk about: B-303, [issue 261](https://github.com/mrchriswanderson/pioneer/issues/261).
 **What this is not:** code, or a promise. Everything is **(Proposed)** unless it names Chris.
 

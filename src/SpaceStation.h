@@ -102,6 +102,7 @@ private:
 	void DoLawAndOrder(const double timeStep);
 	bool IsPortLocked(const int bay) const;
 	void LockPort(const int bay, const bool lockIt);
+	void FreePorts(); // FORK: cs53 -- opens each exit that no ship uses any more (B-409)
 	double GetDockAnimStageDuration(const int bay, const DockStage stage) const;
 	double GetUndockAnimStageDuration(const int bay, const DockStage stage) const;
 

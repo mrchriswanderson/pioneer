@@ -45,8 +45,9 @@ reviews code and design. **What this is not:** our own documents. Those are in `
 
 | Page | Last edit | Wiki's mark | Starts with |
 | --- | --- | --- | --- |
+| [What is new in r3.2](whats-new-in-r3.2.md) | 2026 | our own page | What a player meets in release r3.2 of this fork: real rocks, an autopilot that brakes in time, and time that slows down by itself. Start here. |
 | [What is new in r3.1](whats-new-in-r3.1.md) | 2026 | our own page | What a player meets in release r3.1 of this fork: an escape pod, a distress call, and more. |
-| [What is new in r3](whats-new-in-r3.md) | 2026 | our own page | What a player meets in release r3 of this fork, with a link to the page about each part. Start here. |
+| [What is new in r3](whats-new-in-r3.md) | 2026 | our own page | What a player meets in release r3 of this fork, with a link to the page about each part. |
 | [Groups and reputation](groups-and-reputation.md) | 2026 | our own page | What each band of pirates and each faction thinks of the player, what changes it, and what it does. New in r3 of this fork. |
 | [Pirates](pirates.md) | 2026 | our own page | The kinds of pirates in this fork, what each of them wants, and what to do when one comes. Read it before you carry valuable cargo. |
 | [Deals with pirates](deals-with-pirates.md) | 2026 | our own page | The three deals that a player can make with a band of pirates, what each side promises, and what breaks a deal. New in r3 of this fork. |
@@ -62,13 +63,14 @@ reviews code and design. **What this is not:** our own documents. Those are in `
 | [Manual](manual.md) | 2024 |  | Pioneer is a space adventure game set in the Milky-way galaxy at the turn of the 31st century. The game is... |
 | [Your first hour](your-first-hour.md) | 2026 | our own page | From the main menu to the first money: a job, take-off, autopilot, docking, pay. |
 | [System map](system-map.md) | 2026 | our own page | Every button of the system map, its two clocks, finding your ship, L4 and L5, and the hyperspace clouds. |
+| [Spheres and distances](spheres-and-distances.md) | 2026 | our own page | **Planned for r4.** The circle around a station, the number under your ship, and whose gravity pulls on you. |
 | [Autopilot and warp](autopilot-and-warp.md) | 2026 | our own page | How to give orders to the autopilot, where it is not safe, and when to slow down. |
-| [Time acceleration](time-acceleration.md) | 2026 | our own page | From r3.2: the time buttons, the colors, the gray box, and what each message means. |
-| [How the autopilot flies and brakes](how-the-autopilot-flies.md) | 2026 | our own page | From r3.2: when it starts to brake, why a heavy ship needs more room, and what to do when an approach is too fast. |
+| [Time acceleration](time-acceleration.md) | 2026 | our own page | The time buttons, the colors, the gray box, and what each message means. |
+| [How the autopilot flies and brakes](how-the-autopilot-flies.md) | 2026 | our own page | When it starts to brake, why a heavy ship needs more room, and what to do when an approach is too fast. |
 | [Orbit planner](orbit-planner.md) | 2026 | our own page | What the Orbit planner on the system map is for, what each of its rows does, and one example. |
 | [Playing with your AI](playing-with-your-ai.md) | 2026 | our own page | What to say to the AI copilot, what it can and cannot do, and what it asks first. |
-| [Programming the ship computer](programming-the-ship-computer.md) | 2026 | our own page | **Planned for r4.** A guide for players who have never programmed: a first program, Lua in five minutes, modules, the database and the Computer panel. |
-| [Ship computer reference](ship-computer-reference.md) | 2026 | our own page | **Planned for r4.** Every word that a program can use, on one page. |
+| [Programming the ship computer](programming-the-ship-computer.md) | 2026 | our own page | **Planned for r5.** A guide for players who have never programmed: a first program, Lua in five minutes, modules, the database and the Computer panel. |
+| [Ship computer reference](ship-computer-reference.md) | 2026 | our own page | **Planned for r5.** Every word that a program can use, on one page. |
 | [Fighting and staying alive](fighting-and-staying-alive.md) | 2026 | our own page | Run or fight, shields, guns, missiles, the law, and what happens when the ship is lost. |
 | [Making money](making-money.md) | 2026 | our own page | Deliveries, cargo runs, trading, taxi, mining and fighting compared. |
 | [Buying ships and parts](buying-ships-and-parts.md) | 2026 | our own page | What to upgrade first, and which ship comes next. |
@@ -394,6 +396,8 @@ The wiki sends these names to another page.
 
 | When | What |
 | --- | --- |
+| 2026-12-31 | The pages of our own describe r3.2, with a new page about what is new in it. |
+| 2026-12-31 | A draft for r4, Spheres and distances (Chris). It goes on the GitHub wiki with r4, not before. |
 | 2026-12-30 | A page of our own about r3.1. |
 | 2026-12-29 | Eight pages of our own about r3, for players (Chris). They are on the GitHub wiki since r3 was published, the same day. |
 | 2026-12-25 | First copy (Chris: "I want to pull the wiki into Markdown files"). |

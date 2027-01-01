@@ -168,6 +168,7 @@ void SpaceStation::PostLoadFixup(Space *space)
 		const float bboxRad = vector2f(float(bbox.max.x), float(bbox.max.z)).Length();
 		sd.maxOffset = calculate_max_offset_squared(pPort->maxShipSize, bboxRad);
 	}
+	FreePorts(); // FORK: cs53 -- an exit that was closed for good in a saved game (B-409)
 }
 
 void SpaceStation::InitStation()
@@ -248,7 +249,29 @@ void SpaceStation::NotifyRemoved(const Body *const removedBody)
 	for (Uint32 i = 0; i < m_shipDocking.size(); i++) {
 		if (m_shipDocking[i].ship == removedBody) {
 			m_shipDocking[i].ship = 0;
+			// FORK: cs53 -- CustomCodeDoc/change-sets/cs53-autopilot-arrival.md, "A closed exit" (B-409). Lost in its takeoff
+			if (SpaceStationType::IsUndockStage(m_shipDocking[i].stage)) {
+				m_shipDocking[i].stage = DockStage::NONE;
+				m_doorAnimationStep = -0.3; // close door
+			}
 		}
+	}
+	FreePorts();
+}
+
+// FORK: cs53 -- a takeoff closes the exit for the other ships. Nobody opened it again when the ship was lost on its way out, and every
+// ship behind that exit stayed docked, also after loading. So an exit stays closed only while a ship really takes off there.
+void SpaceStation::FreePorts()
+{
+	for (auto &port : m_ports) {
+		if (!port.inUse) continue;
+		bool leaving = false;
+		for (const auto &id : port.bayIDs) {
+			if (id.first < 0 || size_t(id.first) >= m_shipDocking.size()) continue;
+			const shipDocking_t &sd = m_shipDocking[id.first];
+			if (sd.ship && SpaceStationType::IsUndockStage(sd.stage)) leaving = true;
+		}
+		port.inUse = leaving;
 	}
 }
 
@@ -293,6 +316,12 @@ int SpaceStation::GetFreeDockingPort(const Ship *s) const
 void SpaceStation::SetDocked(Ship *ship, const int bay)
 {
 	assert(m_shipDocking.size() > Uint32(bay));
+	// FORK: cs53 -- CustomCodeDoc/change-sets/cs53-autopilot-arrival.md, "A ship that appears in a used bay" (B-410). It has not flown in,
+	// so it stands in the middle of its pad, and not where the last ship left off
+	if (m_shipDocking[bay].ship != ship) {
+		m_shipDocking[bay].fromPos = vector3d(0.0);
+		m_shipDocking[bay].fromRot = Quaterniond(1.0, 0.0, 0.0, 0.0);
+	}
 	m_shipDocking[bay].ship = ship;
 
 	// have to do this crap again in case it was called directly (Ship::SetDockWith())
@@ -413,7 +442,6 @@ bool SpaceStation::OnCollision(Body *b, Uint32 flags, double relVel)
 	if (!(flags & (SceneGraph::CollisionGeometry::DOCKING | SceneGraph::CollisionGeometry::ENTRANCE))) return true;
 
 	Ship *s = static_cast<Ship *>(b);
-	if(s->ManualDocking() && (flags & SceneGraph::CollisionGeometry::ENTRANCE)) return false;
 
 	bool touchOrbitalPad = (flags & SceneGraph::CollisionGeometry::DOCKING) && !IsGroundStation();
 
@@ -424,6 +452,11 @@ bool SpaceStation::OnCollision(Body *b, Uint32 flags, double relVel)
 			break;
 		}
 	}
+
+	// FORK: cs88 -- CustomCodeDoc/change-sets/cs88-pioneer-repairs.md. The entrance is a trigger for docking, not a wall. Only a ship that may dock here
+	// meets it, and a ship on its way out does not. While another ship takes off, it stays shut for a ship that waits to dock, as before
+	const bool mayDock = bay != -1 && m_shipDocking[bay].stage != DockStage::NONE && !SpaceStationType::IsUndockStage(m_shipDocking[bay].stage);
+	if ((flags & SceneGraph::CollisionGeometry::ENTRANCE) && (s->ManualDocking() || !mayDock)) return false;
 
 	bool bayUnavailable = bay == -1 || IsPortLocked(bay) || m_shipDocking[bay].stage == DockStage::NONE;
 	if (bayUnavailable) {
@@ -951,3 +984,10 @@ bool SpaceStation::CalcInteriorLighting(const Body *b, Color4ub &sLight, double&
 
 	return false;
 }
+
+//====================================================================================\
+// Change Log (oldest first; add new entries at the end)
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+// 2027-01-01 - cs53: A closed exit opens again, and a ship that appears in a used bay stands on its pad.
+// 2027-01-01 - cs88: The entrance is no wall for a ship on its way out.
+//------------------------------------------------------------------------------------/

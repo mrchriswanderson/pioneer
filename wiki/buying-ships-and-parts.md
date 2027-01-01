@@ -11,7 +11,7 @@ metadata:
 
 # Buying ships and parts
 
-> **This page is by our fork.** It is not a copy from the official wiki. It describes release r3.1. Prices are the basic ones. The shop shows the real one.
+> **This page is by our fork.** It is not a copy from the official wiki. It describes release r3.2. Prices are the basic ones. The shop shows the real one.
 
 **In short:** buy parts for the job that you want to do. Buy a new ship only when space is what stops you, and **keep about $3,000 back**, because a new ship comes without an autopilot and a radar.
 
@@ -78,4 +78,4 @@ From about $245,000 (Natrix, Bluenose, Deneb) ships need **a crew of two or more
 
 With an AI, ask `Which ship here would suit us better?` It compares them and names what is missing. Scripts have tested this, but no real AI yet.
 
-*Prices and places were read in the files of r3.1. The sum for the Coronatrix is calculated, not seen in the shop.*
+*Prices and places were read in the files of r3.1, and are the same in r3.2. The sum for the Coronatrix is calculated, not seen in the shop.*

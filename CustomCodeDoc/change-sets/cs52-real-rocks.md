@@ -15,7 +15,7 @@ metadata:
 | **Work item** | B-217 |
 | **Release** | r3.2 (Chris, 2026-12-30) |
 | **Status** | `LIVE-VERIFIED` in hidden games, and a real AI mined with it (r3.2 test 2). The cleaning of sec. 5.1 not yet by a real AI |
-| **Files of ours** | `src/MinedPiece.h`, `src/MinedPiece.cpp`, `src/ShipAICmdMine.cpp`, `data/libs/Rocks.lua`, `data/lang/module-mining/en.json`, `data/modules/AIBridge/Mining.lua`, `data/modules/AIBridge/AIBridge.lua`, `copilot/src/server.ts`, the stones in `data/models/misc/mined_rocks/`, the tests `real-rocks`, `ai-rocks` and `rubbish` |
+| **Files of ours** | `src/MinedPiece.h`, `src/MinedPiece.cpp`, `src/ShipAICmdMine.cpp`, `src/GroundAhead.h`, `GetHeightAt` in `src/lua/LuaBody.cpp` and `data/meta/CoreObject/Body.meta.lua`, `data/libs/Rocks.lua`, `data/lang/module-mining/en.json`, `data/modules/AIBridge/Mining.lua`, `data/modules/AIBridge/AIBridge.lua`, `copilot/src/server.ts`, the stones in `data/models/misc/mined_rocks/`, the tests `real-rocks`, `ai-rocks` and `rubbish` |
 | **Touches, upstream's** | `src/CargoBody.h`, `src/CargoBody.cpp`, `src/ModelBody.h`, `src/ModelBody.cpp`, `src/Projectile.cpp`, `src/Beam.cpp`, `src/Ship.h`, `src/Ship.cpp`, `src/Ship-AI.cpp`, `src/ShipAICmd.h`, `src/ShipAICmd.cpp`, `src/enum_table.cpp`, `src/lua/LuaCargoBody.cpp`, `src/lua/LuaShip.cpp`, `src/Sfx.h`, `src/Sfx.cpp`, `data/modules/Mining.lua`, `data/libs/Ship.lua`, `data/modules/FuelScoop.lua`, `data/pigui/modules/radar.lua`, `data/pigui/themes/default.lua`, `data/pigui/views/game.lua` |
 | **Related** | [cs51](cs51-mined-rocks.md), the look; [cs32](cs32-ai-mining.md), the mining by the AI; [densities](../2026-12-29-sensor-parts.md) sec. 12.2 |
 
@@ -62,6 +62,9 @@ A shot at a rock of more than 1 t breaks it into 2 to 4 smaller ones, which fly 
 
 ## 5. The mining, and the AI
 
+- **The ship keeps 120 m above the ground, below it and ahead of it** (B-359, [issue 354](https://github.com/mrchriswanderson/pioneer/issues/354), 2026-12-31). While it catches or breaks a piece, it looks along the way it wants to fly and the way it
+  drifts, every 15 m (`src/GroundAhead.h`), and takes the highest ground. It climbs when it is too low, and slows down in front of a hill until it has climbed enough. A piece that is lower than 120 m and does not rise above that within a minute is left. Before, it only stopped sinking at 120 m: over the cliffs of
+  Amalthea, more than 2 km high, it flew sideways into the ground and stayed there. **The game did no damage then,** because it takes "straight up" as the direction of every slope, and does no damage below 30 m/s. That is still so: [issue 369](https://github.com/mrchriswanderson/pioneer/issues/369).
 - `ship:AICatch(piece)` flies gently into a piece, with about 10 m/s at the touch. New: `ship:AIBreak(rock)` stays 150 m away and shoots. Both decide nothing, so that programs of the ship computer can use them in r4. A script can end
   a catch at any time and distance with `ship:CancelAI()`.
 - **The engines work while the ship turns** (`EndAISequentialThrusters`, as in fights). Before that a big ship turned so long that the next rock drifted away.
@@ -140,6 +143,22 @@ In hidden games, 2026-12-30:
 | The chances, drawn 200,000 times | 1.07% of small rubbish, 9.9% of big rubbish |
 | The answers after a stop and a break, and the speed in the status (B-250): `ai-rocks` | Right |
 
+Near the ground of Amalthea, 2026-12-31, the test `mining-height`:
+
+| Tried | Result |
+| --- | --- |
+| r3.2 test copy 8, without the correction | In 2 of 2 runs the ship was at 0 m after one or two rocks, with its hull at 100% |
+| With the first form of the correction, looking every 60 to 115 m at high speed | One run never came below 113 m, but 2 of 4 catches took more than 60 s, because the ship kept away from hills behind the rock. In another run the ship was at 0 m for a moment: it flew through a thin ridge |
+| Looking every 15 m, and only as far as the rock | 8 of 8 rocks in 19 to 27 s each, never below 187 m |
+| 594 calculated flights against ridges of 15 to 300 m, in the unit tests (`src/test/TestGroundAhead.cpp`) | The first form flew into ridges of up to 60 m. Now all pass |
+| Two more hidden runs with that form | The first passed: 7 of 8 rocks, never below 108 m. In the second the ship was at 0 m on its seventh flight, at a wall more than 600 m high, with its hull at 100% |
+| 400 calculated flights over landscapes of cliffs, with the thrusters of a starter ship | With that form 51 went into a wall. Each axis of the ship was cut to its thrust by itself, so a tilted ship that climbed hard also pushed itself sideways. Now the change keeps its direction, and a ship that is too fast sideways brakes first: none goes in |
+| 3 hidden runs with that, 24 flights | Never below 100 m, hull 100%. The first 2 passed. In the third only 4 of 8 rocks were reached: 3 had come lower than 120 m (83, 92 and 119 m) and were rightly given up, at 1 the ship stayed 60 to 100 m above the rock, most likely because it looked 50 m to the side and found a slope there |
+| 9 calculated flights to a rock right below the ship, 25 to 45 m from a wall | 2 took 42 s, now all take less than 30 s: only the way along the ground to the rock is looked at. The test now flies another rock for each one that came lower than 120 m, up to 6 |
+| 3 more hidden runs in a row, 24 flights, with the station correction and the new warp times | All passed: 24 of 24 rocks reached in 20 to 30 s, none replaced, never below 119 m, hull 100%. In 3 places a slope beside the rock came nearer than 120 m, and the ship went on to the rock |
+| A copy of a saved game with the ship inside the ground, and `mining`, `rubbish`, `loose-ore`, `real-rocks`, `ai-rocks` | The ship climbed out by itself and went on mining, never below 448 m in the 36 heights noted after that. The five tests passed. Hull 100% where they look at it |
+| Copies of two saved games with the ship inside the ground | It climbs out by itself, and the AI is warned |
+
 **Not seen yet:** the dust in a picture, and a shot that is held back for a ship or station in the line.
 
 **Not tested:** the tooltip with the mouse; `keep` and `max_tons` in a whole mining trip; a rock too heavy for the hold with a real AI; an asteroid with strong gravity; a rock that hits a ship of somebody else; a saved game of this version in an older one.
@@ -148,4 +167,5 @@ In hidden games, 2026-12-30:
 
 | When | What |
 | --- | --- |
+| 2026-12-31 | The ship keeps its height above the ground ahead of it (B-359). |
 | 2026-12-30 | First version. |

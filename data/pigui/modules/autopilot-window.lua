@@ -12,6 +12,7 @@ local lui = Lang.GetResource("ui-core");
 local ui = require 'pigui'
 local Vector2 = _G.Vector2
 local lc = Lang.GetResource("core");
+local AiButton = require 'pigui.modules.ai-button' -- FORK: cs55 -- CustomCodeDoc/change-sets/cs55-ai-button.md
 local colors = ui.theme.colors
 
 local player = nil
@@ -260,6 +261,7 @@ local function displayAutoPilotWindow()
 		function()
 			if current_view == "WorldView" then
 				ui.addCursorPos(Vector2(0, shift))
+				if AiButton.button() then ui.sameLine() end -- FORK: cs55, first, so that it never moves
 				if button_hyperspace() then ui.sameLine() end
 				if button_undock() then ui.sameLine() end
 				speed_limiter.show()

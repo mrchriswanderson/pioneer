@@ -133,8 +133,10 @@ public:
 	bool AIChangeVelBy(const vector3d &diffvel, const vector3d &powerLimit = vector3d(1.0)); // acts in object space
 	vector3d AIChangeVelDir(const vector3d &diffvel);										 // object space, maintain direction
 	void AIMatchAngVelObjSpace(const vector3d &angvel, const vector3d &powerLimit = vector3d(1.0), bool ignoreZeroValues = false);
-	double AIFaceUpdir(const vector3d &updir, double av = 0);
-	double AIFaceDirection(const vector3d &dir, double av = 0);
+	// FORK: cs53 -- calmTime as below. Then av has a sign: how fast the wanted direction turns around the ship's z axis
+	double AIFaceUpdir(const vector3d &updir, double av = 0, double calmTime = 0);
+	// FORK: cs53 -- calmTime: come on target in about this many seconds, to save fuel. 0: in one step, as before
+	double AIFaceDirection(const vector3d &dir, double av = 0, double calmTime = 0);
 	vector3d AIGetLeadDir(const Body *target, const vector3d &targaccel, double projspeed);
 
 	void BeginAISequentialThrusters();

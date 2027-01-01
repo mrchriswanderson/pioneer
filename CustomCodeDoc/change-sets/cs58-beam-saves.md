@@ -13,7 +13,7 @@ metadata:
 | --- | --- |
 | **Change set** | cs58 |
 | **Work item** | B-262, [issue 181](https://github.com/mrchriswanderson/pioneer/issues/181) |
-| **Status** | `AWAITING REVIEW`, for r3.2. Seen to work in hidden games (2026-12-30) |
+| **Status** | `LIVE-VERIFIED` in hidden games (2026-12-30). For r3.2 |
 | **Touches** | `src/Beam.cpp`, `src/Body.cpp` |
 | **Related** | [cs09](cs09-beam-crash.md), which changes `src/Beam.cpp` too |
 

@@ -14,8 +14,8 @@ local TimeInfo = {
 	-- The ship computer (r4) gets an entry of its own
 	who = {
 		player = { color = ui.theme.styleColors.primary_100 },
-		ai = { name = 'AI copilot', color = Color '56B4E9' },
-		autopilot = { name = 'Autopilot', color = Color 'F0E442' },
+		ai = { name = 'AI copilot', color = ui.theme.colors.pilotAI },
+		autopilot = { name = 'Autopilot', color = ui.theme.colors.pilotAutopilot },
 		game = { name = 'Game', color = Color 'FF9A3C' },
 	}
 }
@@ -92,8 +92,8 @@ function TimeInfo.get()
 	if rank[now] < rank[asked] then
 		-- cs53: the autopilot tells what it slows down for. Without cs53 the game has no such function
 		if Game.GetSlowedFor then
-			local name, _, seconds = Game.GetSlowedFor()
-			if name then return TimeInfo.who.autopilot, string.format('Autopilot: %s, %s is %s away', now, name, duration(seconds)) end
+			local name, distance, seconds = Game.GetSlowedFor()
+			if name then return TimeInfo.who.autopilot, string.format('Autopilot: %s, %s is %s away', now, name, seconds and duration(seconds) or ui.Format.Distance(distance)) end
 		end
 		local time = ui.getTime()
 		if reason_for ~= now or time - reason_at > LOOK_S then reason, reason_for, reason_at = gameReason(now), now, time end

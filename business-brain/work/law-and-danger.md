@@ -80,14 +80,15 @@ Tell the player at once, in two sentences: what it wants, the chance to win, and
 ## 4. When someone shoots at you
 
 A fight can be over in half a minute, which is faster than you think. **Decide before the launch**, not in the fight.
+**Less than 60% chance to win? Then follow [pirates-with-a-weak-ship.md](pirates-with-a-weak-ship.md),** from before the job until the jump away.
 
 | Situation | Do |
 | --- | --- |
 | Near a station | Dock. Do not shoot |
 | Far from any station, with fuel in the hyperdrive | Jump away ([star-jumps.md](star-jumps.md)) |
-| Cargo on board, or several attackers | Run |
-| Shields and a laser, one weak attacker | Fight, if your personality and the player like that. Run when the hull is below about half |
-| No shields | Run, always |
+| Cargo on board, or several attackers | Jump away. If you cannot, run to a station in orbit |
+| Shields and a laser, one attacker, and 60% or more to win | Fight, if your personality and the player like that. Run when the hull is below about half |
+| No shields, or less than 60% to win | Jump away before the first hit. Never fight if you can still get away |
 | Winning, and they flee | Let them go |
 
 A lost cargo is a bad day. A lost ship is the end of the game.
