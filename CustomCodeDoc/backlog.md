@@ -41,7 +41,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-410**. B-335, B-337, B-342, B-348, B-349 and B-380 are taken by work or issues that have no entry here yet. B-327 to B-329 are left out, because work that is not merged yet may use them. B-293, B-294 and B-300 to B-303 are left out, because work that is not merged yet may use them. B-287 is taken by work that is not merged yet, and so are B-255, B-232, B-234, B-235, B-283, B-284 and B-295 to B-298.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-411**. B-335, B-337, B-342, B-348, B-349 and B-380 are taken by work or issues that have no entry here yet. B-327 to B-329 are left out, because work that is not merged yet may use them. B-293, B-294 and B-300 to B-303 are left out, because work that is not merged yet may use them. B-287 is taken by work that is not merged yet, and so are B-255, B-232, B-234, B-235, B-283, B-284 and B-295 to B-298.
   B-181, B-215 and B-222 to B-224 are taken by work that is not merged yet. B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -921,6 +921,7 @@ above: what you build could count for its track (B-140). A station of your own (
 - [x] **B-377** **Bug** ([issue 384](https://github.com/mrchriswanderson/pioneer/issues/384)): after a lost ship the AI copilot could not go on (Chris: "Need to have a way AI Copilot can take control"). It sees the escape pod now, and can go to the station at once. Tested in hidden games, `escape-pod` ([cs29](change-sets/cs29-escape-pod.md) sec. 6). For r3.2
 - [x] **B-376** **Bug** ([issue 382](https://github.com/mrchriswanderson/pioneer/issues/382)): after a slow exit at the back of its bay, an order within 120 seconds of the launch flew the ship straight back through Clarke's Station, and it was lost (test copy 9). The way out of B-349 and B-368 now ends when the ship is not on it
 - [x] **B-400** **Bug** ([issue 444](https://github.com/mrchriswanderson/pioneer/issues/444)): on autopilot a ship braked too late for a station near a planet, or sank to 133 km over Haas Settlement (test copies of r3.2). Two corrections of r3.2 went too far there. In r3.2, cs53
+- [x] **B-410** **Bug** ([issue 449](https://github.com/mrchriswanderson/pioneer/issues/449)): a ship that appears in a docking bay, such as the new ship after an escape pod, stood far from its pad when another ship had left the bay before, and took long to get out. Corrected for r3.2 with cs53
 - [x] **B-409** **Bug** ([issue 447](https://github.com/mrchriswanderson/pioneer/issues/447)): when a ship was destroyed during its takeoff, its exit stayed closed, and every ship behind it stayed docked for good, also after loading. r3.1 has it too. Corrected for r3.2 with cs53: the exit opens again, also in an old saved game
 - [x] **B-402** **Bug** ([issue 435](https://github.com/mrchriswanderson/pioneer/issues/435)): on autopilot a ship could strike the largest stations in orbit while it docked, and was lost at Metzger Orbiter (test copy 10). The autopilot kept 4 km from the middle of every station, and the largest reach out 6.8 km. r3.1 has it too. In r3.2, cs53
 - [ ] **B-403** **Bug** ([issue 436](https://github.com/mrchriswanderson/pioneer/issues/436)): on autopilot a ship can miss a station that is behind its planet when it arrives, and lose height and fuel. Aim for where the station will be. A full DSMiner, too weak to hold itself near Earth, can be lost there. r3.1 has it too. For r4
@@ -1042,6 +1043,7 @@ Refining on board (B-153) and metal for your own station (B-155) are in r6.1. **
 
 | When | What |
 | --- | --- |
+| 2027-01-01 | New: B-410, a ship in a used docking bay stands far from its pad, for r3.2. |
 | 2027-01-01 | New: B-409, a ship stays docked behind a closed exit, for r3.2. |
 | 2026-12-31 | New: B-400, braking too late for a station near a planet, for r3.2. B-408, creeping with little fuel, for r4. |
 | 2026-12-31 | B-407: the very likely cause is found, the map's own clock was stopped. |

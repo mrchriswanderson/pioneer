@@ -3,8 +3,8 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/tests/arrow-keys.sh
-# Version: 1.1.1
-# Changed: 2027-01-01 02:15:00 AM PST
+# Version: 1.1.2
+# Changed: 2027-01-01 02:55:00 AM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   FORK: cs80 -- CustomCodeDoc/change-sets/cs80-arrow-keys.md
@@ -317,8 +317,9 @@ for (view, key, pair), arrow in moved.items():
         other = math.hypot(*pad)
         same = (arrow[0] * pad[0] + arrow[1] * pad[1]) / (size * other or 1)
         if view != 'outside': same = -same # the arrow keys go with the mouse, and the number pad of the original does not
-        # The sector map turns by a step per picture, not per second, so there only the direction counts
-        check(min(size, other) > 1 and same > 0.9 and (view == 'sector-map' or 0.5 < size / other < 2),
+        # The sector map turns by a step of half a degree per picture, not per second, so there only the direction counts.
+        # On a busy Mac that can be two pictures. At the map's limit it is less than a hundredth
+        check(min(size, other) > (0.2 if view == 'sector-map' else 1) and same > 0.9 and (view == 'sector-map' or 0.5 < size / other < 2),
               view, key, arrow, 'should be like' if view == 'outside' else 'should be the opposite of', pad)
 for view in 'outside', 'system-map', 'sector-map':
     for a, b in ('left', 'right'), ('up', 'down'):
@@ -340,4 +341,5 @@ echo "The arrow keys turn and move the views as the mouse does, zoom with Shift 
 # 2026-12-31 - 1.0.0: First version, for cs80.
 # 2026-12-31 - 1.1.0: Also the views (cs86), and ONLY_VIEWS.
 # 2027-01-01 - 1.1.1: The sector map no longer starts at its limit, where it cannot turn.
+# 2027-01-01 - 1.1.2: On the sector map, two pictures of a busy Mac are enough.
 #-------------------------------------------------------------------------------------/

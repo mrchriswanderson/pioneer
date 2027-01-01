@@ -198,6 +198,7 @@ metadata:
 - **Known fault, for r4** (B-403): a ship that is too weak to hold itself near a planet, such as a full DSMiner at Earth, can be lost when the autopilot flies it to a station in a low orbit there. Fly the last part by hand, or go to another station. Other heavy ships can need a lot of fuel to catch such a station. r3.1 has both.
 - **The autopilot keeps clear of the largest stations** (B-402). When it docked at one that reaches out almost 7 km, it could fly into it at 200 m/s and more. r3.1 has this fault too.
 - **A ship no longer stays docked for good** (B-409) when another one was destroyed during its takeoff at the same exit. A saved game with such a closed exit frees itself when it loads. r3.1 has this fault too.
+- **The new ship after an escape pod stands on its pad** (B-410). When the lost ship had left the same bay by autopilot, the new one stood up to 1 km beside the pad, and its takeoff took up to ten times as long. The same for traders that start in a station.
 - **A ship comes down to a port on the ground** (B-391). In the test copies of r3.2 it could go back and forth high above the port and never land, because of the correction for B-300. r3.1 does not have this fault.
 - **Turning at 1x burns far less fuel** (B-251), also beside a turning orbital station.
 - **The messages about time** name the right body, do not repeat all the time (B-340, B-341), and say that time stays slow when the body is the goal.
