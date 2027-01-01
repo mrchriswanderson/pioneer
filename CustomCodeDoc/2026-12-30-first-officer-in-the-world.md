@@ -177,11 +177,11 @@ Counted at `322ad7bcd`, by searching for the words:
 
 **A check keeps it so (Proposed):** a test lists every text for the AI with "the game", "saved" or "the player", and a new one needs a reason in a short list of exceptions.
 
-## 4. Who the AI is: three roles (Proposed)
+## 4. Who the AI is: three roles
 
 > **Chris, 2026-12-31:** "I like the 'B-289 The AI is a real first officer in a real world' as a selection to keep the LLM in place to act like one. We also need to frame the testing AI Agent, so maybe a toggle of some type. As the AI need access to information to be a real person, this might be hard. So need to test and think how this works best. Maybe a AI Is a simple robot? Need more thinking and design for this."
 
-**Everything in this section is a proposal,** and nothing of it is built or tried.
+**Decided (Chris, 2026-12-31):** there is a choice of role. Chris likes the three roles First officer, Ship's robot and Test pilot ("Sounds good"). **All details in this section are proposals,** and nothing of it is built or tried.
 
 ### 4.1 The short answer
 
@@ -190,7 +190,7 @@ One setting, **Who your AI is**, with three choices:
 | Role | Who it is | How it talks (invented examples) |
 | --- | --- | --- |
 | **First officer** (at the start) | The AI in your implant, with a character such as Quill | "I don't trust the autopilot near the ground, Captain. Let's wait in orbit." |
-| **Robot** | The same AI in your implant, without a character or a past | "Landing failed twice. Cause unknown. Advice: stay in orbit." |
+| **Ship's robot** | The same AI in your implant, without a character or a past | "Landing failed twice. Cause unknown. Advice: stay in orbit." |
 | **Test pilot** | An AI that helps to build the game, and knows that it is one | "r3.2 test 10: the landing at Histone does not end. Expected: docked. Seen: two turns back to 15 km. Report 4 is written." |
 
 **Three things make it easier than it looks:**
@@ -218,7 +218,7 @@ On 2026-12-31 a real AI flew jobs for hours. In the game's window it spoke of th
 
 ### 4.3 What each role gets through the connection
 
-| Kind of information | Examples | First officer, Robot | Test pilot |
+| Kind of information | Examples | First officer, Ship's robot | Test pilot |
 | --- | --- | --- | --- |
 | **The world** | Radar, maps, prices, radio, Log Book, pirates, the crew | Yes | Yes |
 | **The ship's own numbers** | The flight recorder, fuel, turning rate, closing speed | Yes, all of them | Yes |
@@ -279,7 +279,7 @@ So a flight in the story still helps the developers, and the talk stays clean.
 
 | Change | What the AI remembers |
 | --- | --- |
-| **First officer to Robot, or back** | Everything. It is the same AI with another voice |
+| **First officer to Ship's robot, or back** | Everything. It is the same AI with another voice |
 | **To Test pilot** | It can read the notes of the story. Its own notes go to a second page, and it writes reports, not the Log Book |
 | **From Test pilot back** | The game gives it only the notes of the story. **But the chat still knows the rest.** So the game advises: "Start a new chat with your AI, or it will remember the tests" |
 
@@ -326,11 +326,10 @@ One flight for each pair shows large differences only. Where two roles are close
 
 ### 4.10 Questions for Chris
 
-1. **Three roles, and the first officer at the start?**
-   A. Yes (recommended: one setting, and the tests may still change what it starts with)
-   B. Two roles: first officer and test pilot, without the robot
-   C. Three roles, and the robot at the start
-2. **What is the robot?**
+1. **Which role is on at the start?**
+   A. First officer (recommended: it is what you wished for, and the tests may still change it)
+   B. Ship's robot, which is easier to get right
+2. **What is the ship's robot?**
    A. Your implant, without a character (recommended: it fits what you decided, and costs only a text)
    B. A robot on board with a body and hands. That is a larger idea of its own, for a later release
 3. **May the six characters get a past that fits an implant?**
@@ -355,6 +354,7 @@ One flight for each pair shows large differences only. Where two roles are close
 
 | When | What |
 | --- | --- |
+| 2026-12-31 | Chris: there is a choice of role, and the three roles sound good. The details of sec. 4 stay proposals. |
 | 2026-12-31 | New: sec. 4, who the AI is, with three roles, after Chris asked for a frame for the testing AI. All of it is a proposal. |
 | 2026-12-31 | A fourth check box, "The AI may take pictures" (Chris). It is built first (cs81). |
 | 2026-12-31 | A third check box, for sleep, and the section "AI Copilot control" in the settings. Saving and loading, and sleep, start off (Chris). It replaces the rule that the AI alone needs both boxes for sleep. |
