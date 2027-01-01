@@ -18,11 +18,11 @@ run does not say that the game looks right.
 CustomCodeBuildScripts/test-mac.sh
 ```
 
-Expected at the end: `Total: 0 FAIL, 39 PASS`, with one PASS for each script in `CustomCodeBuildScripts/tests/`. For one test, name it:
+Expected at the end: `Total: 0 FAIL, 42 PASS`, with one PASS for each script in `CustomCodeBuildScripts/tests/`. For one test, name it:
 `CustomCodeBuildScripts/test-mac.sh --no-build renderer`.
 
-**The command starts all tests at the same time**, which is some 30 games at once. That is too much for a Mac that somebody plays on, and
-slow games can reach their limits. So for now a full run goes one test after the other: see section 5.
+**The tests run one after the other**, so that somebody can play meanwhile. All of them take about one and a half hours, and each result shows as soon as it is known.
+`--jobs 4` runs up to four at the same time. Use it only on a Mac that nobody is using: slow games can reach their limits, and then a test fails only because of the load.
 
 | Test | Checks | Limit |
 | --- | --- | --- |
@@ -82,12 +82,14 @@ slow games can reach their limits. So for now a full run goes one test after the
   2. end with status 0 only when it passed;
   3. use `$ROOT` for the repository, and `$HOME`, an empty folder of its own, for files;
   4. start the game with `HiddenWindow=1`, as `tests/game.sh` does;
-  5. not need another test: they can run at the same time, and in any order;
+  5. not need another test: with `--jobs` they run at the same time, and they can run in any order;
   6. have a line in the table above. A test without a line is not in the catalog.
 
 ## 3. When a test fails
 
 The end of its output is shown, and all of it is in `build/test-logs/<test>.log`.
+
+**Known:** `slow-moves` fails with "it turns left beside the wall: stopped, the ship touched" when the ship gets a narrow bay. That is a fault of the game, [issue 459](https://github.com/mrchriswanderson/pioneer/issues/459).
 
 ## 4. The runner itself
 
@@ -95,17 +97,14 @@ Tried on 2026-12-25 with stand-ins:
 
 - **The runner:** a test that passes, one that fails, and one that hangs with a second program in the background. The hanging one was
   stopped at its limit, and nothing was left running.
+- **The runner again, on 2027-01-01:** the same one after the other, and with `--jobs 3`. A test that failed while its second program still ran: that was stopped too. So was everything after Ctrl-C.
 - **`tests/game.sh`:** a game that stops while loading, crashes later, ends with an error status, or reports an unknown OpenGL
   error or a shader error. Each one failed, and a good one passed.
 
 ## 5. The full run before a release
 
 1. Take the commit that becomes the release, and build it. Nothing is merged between this run and the release.
-2. Run every test of the table, one after the other:
-
-   ```bash
-   for t in CustomCodeBuildScripts/tests/*.sh; do CustomCodeBuildScripts/test-mac.sh --no-build "$(basename "$t" .sh)"; done
-   ```
+2. Run every test of the table: `CustomCodeBuildScripts/test-mac.sh --no-build`
 
 3. **What has to pass: all of them.** A test that fails or reaches its limit holds the release until its cause is known. When the cause is the
    test or the Mac, correct that and repeat the test. A second run that passes without a known cause does not count as an answer.
@@ -118,6 +117,7 @@ A correction after the full run needs the tests of what it touches again, and th
 
 | When | What |
 | --- | --- |
+| 2027-01-01 | The tests run one after the other, unless you ask for `--jobs` (B-363). |
 | 2027-01-01 | `closed-exit`. |
 | 2026-12-31 | The full run before a release, and its results in test-results.md. |
 | 2026-12-31 | `dock-large-station`. |

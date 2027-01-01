@@ -20,6 +20,15 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2027-01-01 -- The tests run one after the other
+
+**Work item:** B-363, [issue 349](https://github.com/mrchriswanderson/pioneer/issues/349)
+**Status:** `COMMITTED`
+
+- **One test at a time.** `test-mac.sh` started all tests at once, some 30 hidden games. That slowed down the game that Chris was playing, and tests failed only because of the load. `--jobs N` runs up to N at the same time.
+- **No game is left running** when a test ends early or fails.
+- Each result shows as soon as it is known. A full run takes about one and a half hours.
+
 ## 2027-01-01 -- r3.2 is published
 
 **Work item:** sec. 4.1.2 of the [backlog](backlog.md)
