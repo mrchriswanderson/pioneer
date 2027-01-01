@@ -38,7 +38,7 @@ arrives far from the stations.
 - **Pirates look at a full hold** where the law is weak, and there is nobody to help. An unarmed ship with a full hold was destroyed in a test, on its way to the station.
 - **The best escape is another jump.** The drive is ready in about ten seconds, and a station can be hours away. So with fuel left in the hyperdrive, the standing
   order `jump` is the right one for an unarmed ship. It goes to the nearest safe star with a station.
-- Keep that much fuel back when you plan.
+- Keep that much fuel back when you plan. When to jump: [pirates-with-a-weak-ship.md](pirates-with-a-weak-ship.md).
 
 ## 5. Is the mission worth it?
 

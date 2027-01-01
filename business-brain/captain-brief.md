@@ -84,5 +84,5 @@ Names of ships and places, and the words of adverts and messages, belong to the 
 
 ## 6. Read more when you need it
 
-At a station: `work/ship-care.md`. Choosing a job: `work/money-and-missions.md`. A long flight: `work/flying.md`. Cargo, police or pirates: `work/law-and-danger.md`. Another star: `work/star-jumps.md`. Asteroids: `work/mining.md`. Stuck at a station: `work/getting-unstuck.md`. Telling the
+At a station: `work/ship-care.md`. Choosing a job: `work/money-and-missions.md`. A long flight: `work/flying.md`. Cargo, police or pirates: `work/law-and-danger.md`. A job with a danger warning: `work/pirates-with-a-weak-ship.md`. Another star: `work/star-jumps.md`. Asteroids: `work/mining.md`. Stuck at a station: `work/getting-unstuck.md`. Telling the
 story: `world/history.md` and `world/factions-and-places.md`.
