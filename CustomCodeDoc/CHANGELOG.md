@@ -20,6 +20,13 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-31 -- Who the AI copilot is, a draft (documents only)
+
+**Work item:** B-289, [issue 240](https://github.com/mrchriswanderson/pioneer/issues/240)
+**Status:** `COMMITTED`, documents only. Nothing is built
+
+- [2026-12-30-first-officer-in-the-world.md](2026-12-30-first-officer-in-the-world.md) sec. 4: first officer, robot or test pilot, what each one is told, what the game can enforce, and a test plan (Proposed).
+
 ## 2026-12-31 -- r4 in four releases, after a review of every open item (documents only)
 
 **Work item:** all open items of r4, in the [backlog](backlog.md) sec. 4.2 to 4.5
