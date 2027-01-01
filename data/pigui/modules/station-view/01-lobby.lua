@@ -19,6 +19,7 @@ local PiGuiFace = require 'pigui.libs.face'
 local PiImage = require 'pigui.libs.image'
 local textTable = require 'pigui.libs.text-table'
 local ModalWindow = require 'pigui.libs.modal-win'
+local PeopleHere = require 'pigui.libs.people-here' -- FORK: cs91
 
 local pionillium = ui.fonts.pionillium
 local orbiteer = ui.fonts.orbiteer
@@ -289,6 +290,7 @@ local function drawPlayerInfo()
 						{ station_orbit_info, "" },
 						{ local_gravity_pressure, ""},
 					})
+					PeopleHere.draw() -- FORK: cs91
 				end)
 
 				ui.sameLine()
@@ -320,6 +322,7 @@ StationView:registerView({
 	refresh = function()
 		local station = Game.player:GetDockedWith()
 		shipDef = ShipDef[Game.player.shipId]
+		PeopleHere.refresh() -- FORK: cs91
 
 		if (station) then
 			if (stationSeed ~= station.seed) then

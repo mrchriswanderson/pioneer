@@ -3,8 +3,8 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/verify-fork.sh
-# Version: 1.49.0
-# Changed: 2027-01-01 05:52:05 AM PST
+# Version: 1.50.0
+# Changed: 2027-01-01 12:45:11 PM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   Is this fork still in order? Run it before every hand-off and during every upstream merge.
@@ -324,6 +324,9 @@ check_guards() {
   g "cs38 the key has a name" 1 '"BIND_MAP_FIND_MY_SHIP"' data/lang/input-core/en.json
   g "cs39 the front page says that this is a changed version" 1 'This is an independent, changed version of' README.md
   g "cs41 star colors are our own" 1 'm_starColor = StarColor::FromTemperature(m_averageTemp);' src/galaxy/SystemBody.cpp
+  g "cs91 the lobby shows who is here" 3 'FORK: cs91' data/pigui/modules/station-view/01-lobby.lua
+  g "cs91 a talk face to face has its own goodbye" 1 'self.goodbye or l.HANG_UP' data/pigui/libs/chat-form.lua
+  g "cs91 a mission may have no deadline" 1 'not (mission.due and mission.due > 0) and' data/pigui/modules/info-view/04-missions.lua
   g "cs03 its folder is compiled" 1 '^	src/aibridge$' CMakeLists.txt
 }
 
@@ -429,4 +432,5 @@ echo "Total: $FAILS FAIL, $WARNS WARN"
 # 2026-12-31 - 1.47.0: Guard for cs86.
 # 2026-12-31 - 1.48.0: The headers of the Markdown files must be YAML.
 # 2027-01-01 - 1.49.0: Guards for cs88.
+# 2027-01-01 - 1.50.0: Looks for the changes of cs91.
 #-------------------------------------------------------------------------------------/

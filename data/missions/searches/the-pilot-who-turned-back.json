@@ -1,0 +1,49 @@
+{
+  "format": 1,
+  "id": "core/the-pilot-who-turned-back",
+  "author": "Pioneer AI fork",
+  "license": "GPL-3.0",
+  "after": "core/fever-medicine",
+  "title": "The pilot who turned back",
+  "client": { "name": "Amara Osei", "job": "Doctor", "gender": "female" },
+  "person": { "name": "Jonas Reuter", "job": "Radio repairer", "gender": "male" },
+  "request": "This is on no board, and I can't pay for it. Before you there was another pilot, {person}. He turned back with my medicine when a strange ship followed him. I was angry, and I told him so. He never came home from that trip. His sister asks me every week. Somebody saw his ship at {next}. Will you ask there?",
+  "tips": [
+    {
+      "who": { "name": "Ilse Kovar", "job": "Dock foreman", "gender": "female" },
+      "message": "{person}? He sold his ship here. Cheap, and he did not count the money. He said that he would never again carry something that somebody needs. Then he took the shuttle to {next}, with one bag."
+    },
+    {
+      "who": { "name": "Samir Haddad", "job": "Bar owner", "gender": "male" },
+      "message": "He had the room over my bar, and he paid for it by mending radios. A good man, and he slept badly. One evening somebody at the next table spoke of ward four, and in the morning the room was empty. Try {next}. They have many old radios there."
+    }
+  ],
+  "found": "So. Doctor Osei sent you. I know about ward four, I read every word of it. I had their medicine in my hold, and I turned around because of a light on the radar. Somebody else had to bring it. That was you, wasn't it? I do not want to go back. What will you tell her?",
+  "choices": [
+    {
+      "id": "tell",
+      "say": "I will tell her where you are.",
+      "answer": "I thought so. Well. Then it is over, at least. Tell my sister that I have a clean shirt.",
+      "report": "He is alive! And he mends radios? His sister is on the next shuttle already. He will shout at her, and then he will make tea.",
+      "later": "You told them. My sister came. I shouted, and then I made tea. I am still not sure if I should thank you.",
+      "trust": -4
+    },
+    {
+      "id": "lie",
+      "say": "I will say that I did not find you.",
+      "answer": "You would do that for me? Then I owe you something. I am not proud of it.",
+      "report": "No trace at all? You looked, and that is more than anybody else did. I will tell his sister. I don't know how yet.",
+      "later": "The pilot who did not find me. Your radio hums, did you know that? Bring it in some day. No charge.",
+      "trust": 10
+    },
+    {
+      "id": "write",
+      "say": "Write to her yourself. I will carry the letter.",
+      "answer": "A letter. I have begun one eleven times. Wait here. No, do not wait, or I will not do it. Here. Take it, and go.",
+      "report": "He wrote this himself? Eleven lines, and one of them is for me. He asks how the patients are. I shall answer him tonight.",
+      "later": "She wrote back. All eleven are well, she says. I have read it so often that the paper is coming apart. Sit down, please.",
+      "trust": 15
+    }
+  ],
+  "thanks": "Thank you. Nobody else would have asked at three stations for a man who is on no list."
+}
