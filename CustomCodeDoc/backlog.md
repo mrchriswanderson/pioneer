@@ -37,7 +37,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-398**. B-396 is taken by work that is not merged yet. B-390 and B-391 are taken by work that is not merged yet. B-380 and B-382 are taken by work that is not merged yet. B-359 and B-369 are taken by work that is not merged yet. B-334 to B-346, B-348, B-349, B-353 and B-354 are taken, some of them by work that is not merged yet. B-327 to B-329 are left out, because work that is not merged yet may use them. B-293, B-294 and B-300 to B-303 are left out, because work that is not merged yet may use them. B-287 is taken by work that is not merged yet, and so are B-245, B-255, B-232, B-234, B-235, B-283, B-284 and B-295 to B-298.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-399**. B-396 is taken by work that is not merged yet. B-390 and B-391 are taken by work that is not merged yet. B-380 and B-382 are taken by work that is not merged yet. B-359 and B-369 are taken by work that is not merged yet. B-334 to B-346, B-348, B-349, B-353 and B-354 are taken, some of them by work that is not merged yet. B-327 to B-329 are left out, because work that is not merged yet may use them. B-293, B-294 and B-300 to B-303 are left out, because work that is not merged yet may use them. B-287 is taken by work that is not merged yet, and so are B-245, B-255, B-232, B-234, B-235, B-283, B-284 and B-295 to B-298.
   B-181, B-215 and B-222 to B-224 are taken by work that is not merged yet. B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -334,6 +334,7 @@ that you click, a better AI copilot, trading and ship parts. **The sensor parts 
 - [ ] **B-289** **The AI is a real first officer in a real world** (Chris, 2026-12-30: "for real and that they are inside a real world"). It knows, does and says only what somebody on board could. **Decided (Chris, 2026-12-31), for r4:** three check boxes in a section "AI Copilot control" of the settings,
   "The AI may save and load", "The AI may pause the game" and "The AI may go to sleep by itself". A fourth, "The AI may take pictures", is built first (B-246, Chris). Pausing starts on, the other two off. A box that is off really blocks the command. Later pausing is only for tests, with no release yet. The button Sleep always works (Chris). (Proposed) Loading asks each time,
   and the texts for the AI change in r4 too: [issue 240](https://github.com/mrchriswanderson/pioneer/issues/240), [draft](2026-12-30-first-officer-in-the-world.md)
+- [ ] **B-398** **Running from a pirate:** the AI copilot is warned in time when a pirate comes back, `escape` chooses a better way out, and the ship dodges. It lost a ship on a $340 job. For r4: [issue 425](https://github.com/mrchriswanderson/pioneer/issues/425)
 - [ ] **B-395** **The AI copilot knows the whole trip before it accepts a job:** how far the port is from the point of arrival, the days, orbit or ground, and the fuel for a way back. It flew to Altair, where every orbital station is 28 days away. For r4: [issue 417](https://github.com/mrchriswanderson/pioneer/issues/417)
 - [ ] **B-394** **The window says when nobody reads what the captain writes,** and wakes the AI copilot, if an app allows that. For r4: [issue 416](https://github.com/mrchriswanderson/pioneer/issues/416)
 - [ ] **B-393** **The AI copilot can start and watch a mapping scan** (it had to leave a $9,005 job, because only the captain can switch on the scanner). Orbital scans first; surface scans need an autopilot of their own (B-060). For r4: [issue 413](https://github.com/mrchriswanderson/pioneer/issues/413)
@@ -981,6 +982,7 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 | 2026-12-31 | B-389 corrected: for ships the flight screen has the panel already (Chris). |
 | 2026-12-31 | New: B-397, a black box for the ship, for r4 (Chris). |
 | 2026-12-31 | New: B-392, the path of a ship on the system map only when you click it, for r4 (Chris). |
+| 2026-12-31 | New: B-398, running from a pirate, for r4. B-395 also covers the danger of a job. |
 | 2026-12-31 | New: B-394, messages that the AI copilot does not hear, and B-395, the whole trip before a job, both for r4. |
 | 2026-12-31 | New: B-393, the AI copilot and the scanner for mapping jobs, for r4. |
 | 2026-12-31 | New: B-386, what the captain sees on the screens, as data for the AI copilot, for r4 (Chris). |
