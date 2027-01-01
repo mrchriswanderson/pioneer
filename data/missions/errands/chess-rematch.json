@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "id": "core/chess-rematch",
+  "author": "Pioneer AI fork",
+  "license": "GPL-3.0",
+  "genre": "comedy",
+  "after": "core/last-chess-move",
+  "title": "The pawn of the fourth year",
+  "client": {
+    "name": "Viktor Lindqvist",
+    "job": "Retired pilot",
+    "gender": "male"
+  },
+  "advert": "A game of chess goes on, after nineteen years. One stop, {pay}.",
+  "request": "There you are, the pilot with my envelope! He turned his king over, did he tell you? And then he wrote to me about a pawn. In the fourth year! So we are even, and we begin again. Take this new board to him at {stop1}, before {deadline}. I play white. He does not know that yet.",
+  "if_unhappy": "You had my envelope. It came too late, and by then he had told everybody that I gave up. I never give up. So, once more: take this new board to him at {stop1}, before {deadline}. If it is late again, I shall have to make friends with the network.",
+  "urgency": "low",
+  "stops": [
+    {
+      "place": "station:before",
+      "message": "He sets up the pieces, and sees that his are black. He laughs so loudly that two people look in from the corridor. \"He has learned nothing,\" he says. \"Good. Tell him: knight.\""
+    }
+  ],
+  "late": "He has found somebody else to play with. A child of nine. He loses every day, he writes, and he has never been so happy."
+}

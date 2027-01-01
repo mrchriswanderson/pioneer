@@ -1,0 +1,66 @@
+{
+  "COLD": {
+    "description": "What a person thinks of the player. The reason may follow after a colon",
+    "message": "cold"
+  },
+  "DEVOTED": {
+    "description": "What a person thinks of the player. The reason may follow after a colon",
+    "message": "devoted"
+  },
+  "FRIENDLY": {
+    "description": "What a person thinks of the player. The reason may follow after a colon",
+    "message": "friendly"
+  },
+  "GLAD": {
+    "description": "What a person thinks of the player. The reason may follow after a colon",
+    "message": "glad"
+  },
+  "GREET_ANGRY_1": {
+    "description": "A person whom the player worked for says hello. {why} is a part of a sentence, such as: you came 2 days early",
+    "message": "You. I have not forgotten how it ended last time: {why}."
+  },
+  "GREET_ANGRY_2": {
+    "description": "A person whom the player worked for says hello. {why} is a part of a sentence, such as: you came 2 days early",
+    "message": "I did not think that you would show yourself here. Last time {why}."
+  },
+  "GREET_DISAPPOINTED_1": {
+    "description": "A person whom the player worked for says hello. {why} is a part of a sentence, such as: you came 2 days early",
+    "message": "Oh, it is you. Last time {why}. Well. Everybody has a bad day."
+  },
+  "GREET_DISAPPOINTED_2": {
+    "description": "A person whom the player worked for says hello. {why} is a part of a sentence, such as: you came 2 days early",
+    "message": "We know each other. Last time {why}. I hope that it goes better this time."
+  },
+  "GREET_GLAD_1": {
+    "description": "A person whom the player worked for says hello. {why} is a part of a sentence, such as: you came 2 days early",
+    "message": "There you are again! Last time {why}. I have told everybody here about it."
+  },
+  "GREET_GLAD_2": {
+    "description": "A person whom the player worked for says hello. {why} is a part of a sentence, such as: you came 2 days early",
+    "message": "Good to see you here. Last time {why}. I do not forget that."
+  },
+  "GREET_KNOWN_1": {
+    "description": "A person whom the player worked for says hello. {why} is a part of a sentence, such as: you came 2 days early",
+    "message": "We have met before, I think. Good to see you."
+  },
+  "GREET_KNOWN_2": {
+    "description": "A person whom the player worked for says hello. {why} is a part of a sentence, such as: you came 2 days early",
+    "message": "I know your face. Welcome back."
+  },
+  "GREET_LOST_1": {
+    "description": "A person whom the player worked for says hello. {why} is a part of a sentence, such as: you came 2 days early",
+    "message": "You are alive! I heard about your ship. Never mind what I gave you to do."
+  },
+  "GREET_LOST_2": {
+    "description": "A person whom the player worked for says hello. {why} is a part of a sentence, such as: you came 2 days early",
+    "message": "They told me about your ship. Sit down for a moment. Nobody here blames you."
+  },
+  "SHIP_LOST": {
+    "description": "Why a person thinks so",
+    "message": "your ship was lost on the way"
+  },
+  "UNSURE": {
+    "description": "What a person thinks of the player. The reason may follow after a colon",
+    "message": "unsure"
+  }
+}

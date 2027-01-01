@@ -19,6 +19,8 @@ local Lang = require 'Lang'
 local Mission = require 'Mission'
 local MissionUtils = require 'modules.MissionUtils'
 local Passengers = require 'Passengers'
+local Deeds = require 'modules.Deeds.Deeds' -- FORK: cs89
+local People = require 'modules.People.People' -- FORK: cs90
 local CombatPilots = require 'modules.CombatPilots.CombatPilots'
 local PirateTypes = require 'modules.PirateTypes.PirateTypes'
 local PlayerState = require 'PlayerState'
@@ -42,6 +44,7 @@ local MIN_M, MAX_M = 1000, 20 * AU   -- between two stops, as for local parcels 
 local NEAREST = 5                    -- 'station:other' takes one of this many nearest stations
 local REPUTATION = 0.5
 local KEEP_ENDINGS = 12
+local NEXT_CHAPTER = 3 * 86400       -- so long after a mission the one that follows it can hang on a board (cs90)
 
 -- FORK: cs11 -- dangerous errands. The words come from the file or the AI, all of this from the game.
 -- 'of': how many of 100 dangerous errands are like this. 'pirate': how often one really waits. 'threat': the game's own number for a ship.
@@ -158,7 +161,7 @@ local function otherStars()
 end
 
 -- Picks the stations for an errand whose advert hangs at 'start'. Returns the list, or nil and the reason.
-local function findStops(def, start)
+local function findStops(def, start, before)
 	local out, used, from, away = {}, { [start] = true }, start, nil
 	for i, stop in ipairs(def.stops) do
 		local to
@@ -174,7 +177,10 @@ local function findStops(def, start)
 			from, away = start, nil
 			goto continue
 		end
-		if stop.place == 'station:start' then
+		if stop.place == 'station:before' then -- where the mission ended that this one follows (cs90)
+			for _, s in ipairs(stations()) do if before and s.path == before.place then to = s end end
+			if not to or to == start then return nil, 'the place of the mission before is not here' end
+		elseif stop.place == 'station:start' then
 			to = start
 		elseif stop.place:find('^body:') then
 			for _, s in ipairs(stations()) do if handleOf(s) == stop.place then to = s end end
@@ -307,9 +313,10 @@ local onChat = function(form, ref, option)
 	if option == -1 or not ad then return form:Close() end
 	form:SetTitle(ad.title)
 	form:SetFace(ad.client)
+	local known = not ad.after and People.known(ad.client.name)
 	form:AddNavButton(ad.stops[1].path)
 	if option == 0 then
-		form:SetMessage(requestOf(ad))
+		form:SetMessage((known and People.greeting(known) .. '\n\n' or '') .. requestOf(ad))
 	elseif option == 1 then
 		form:SetMessage(string.interp(l.DEADLINE_ANSWER, { deadline = Format.Date(ad.due) }))
 	elseif option == 2 then
@@ -363,6 +370,8 @@ local function place(ad)
 end
 
 local function makeClient(c)
+	local known = People.known(c.name) -- cs90: the same person, with the same face
+	if known then return known.char end
 	local female
 	if c.gender then female = c.gender == 'female' end
 	local first, rest = c.name:match('^(%S+)%s*(.*)$')
@@ -380,18 +389,20 @@ local function strangers()
 end
 
 -- Puts an errand on a board. Returns true, or nil, the reason, and whether another board may still work.
-local function advertise(def, by, station)
+-- 'before' is the deed of the mission that this one follows (cs90)
+local function advertise(def, by, station, before)
 	local unknown = def.pirates and strangers()
 	if unknown then return nil, unknown end
-	local stops, why, elsewhere = findStops(def, station)
+	local stops, why, elsewhere = findStops(def, station, before)
 	if not stops then return nil, why, elsewhere end
 	local reward, time = payAndTime(def, stops)
 	local danger = def.dangerous and pickDanger() or nil
+	local request = before and (before.result == 'ship_lost' and def.if_lost or (before.happy or 4) < 4 and def.if_unhappy) or def.request
 	if danger then reward = utils.round(reward * DANGER[danger].pay + DANGER[danger].extra, 5) end
 	place {
 		danger = danger, tons = def.cargo and CARGO[def.cargo].tons or danger and DANGER[danger].tons or nil, passenger = def.passenger or nil, talk = def.on_the_way,
 		band = def.pirates and Standing.band() or nil, story = by == 'catalog' and def.id or nil,
-		title = def.title, advert = def.advert, request = def.request, late = def.late, by = by, urgent = def.urgency == 'high',
+		title = def.title, advert = def.advert, request = request, late = def.late, by = by, after = def.after, urgent = def.urgency == 'high',
 		client = makeClient(def.client), station = station, start = station.path, stops = stops, reward = reward,
 		due = utils.round(Game.time + time, 900), timeout = Game.time + time / 2,
 	}
@@ -410,10 +421,21 @@ local function stockNews()
 	if #S.stock <= 2 then M.news(string.format('%d missions are left in the stock', #S.stock), 'the stock is low') end
 end
 
+-- Missions that follow another one hang where their client lives, once the time has come (cs90)
+local function chapters(station)
+	for _, def in ipairs(catalog) do
+		if def.after and onBoard(station) < M.MAX_ON_BOARD and not titleTaken(def.title) and not Deeds.find({ story = def.id }, 1)[1] then
+			local before = Deeds.find({ story = def.after }, 1)[1]
+			local p = before and before.result ~= 'ended' and Game.time - before.at > NEXT_CHAPTER and People.known(def.client.name)
+			if p and p.home == station.path then advertise(def, 'catalog', station, before) end
+		end
+	end
+end
+
 local function fromCatalog(station, most)
 	local fresh, wanted = {}, {}
 	for _, def in ipairs(catalog) do
-		if not S.seen[def.id] and not titleTaken(def.title) then
+		if not def.after and not S.seen[def.id] and not titleTaken(def.title) then
 			table.insert(S.genre == def.genre and wanted or fresh, def)
 		end
 	end
@@ -431,6 +453,7 @@ local onCreateBB = function(station)
 	if S.genre == 'off' then return end
 	local before = #S.stock
 	fromStock(station)
+	chapters(station)
 	fromCatalog(station, Engine.rand:Integer(1, 2))
 	if #S.stock < before then stockNews() end
 end
@@ -442,6 +465,7 @@ local onUpdateBB = function(station)
 	if S.genre == 'off' then return end
 	local before = #S.stock
 	fromStock(station)
+	chapters(station)
 	if #S.stock < before then stockNews() end
 end
 
@@ -451,6 +475,13 @@ end
 local function tell(m, text)
 	Comms.ImportantMessage(text, m.client.name)
 	M.heard(m.client.name .. ': ' .. text)
+end
+
+-- The client remembers it (cs90). Somebody who was brought to a place stays there
+local function remember(m)
+	if not m.deed then return end -- combat practice has none
+	local moved = m.passenger and m.outcome == 'done'
+	People.remember(m.client, moved and m.stops[#m.stops].path or m.start, m.deed)
 end
 
 -- 'outcome' is for Deeds.lua (cs89): how it ended, in one of its words
@@ -466,6 +497,7 @@ local function close(m, i, change, outcome)
 		Event.Queue('onReputationChanged', old, Character.persistent.player.killcount, old + change, Character.persistent.player.killcount)
 	end
 	m:Remove()
+	remember(m)
 	table.remove(S.missions, i)
 end
 
@@ -594,6 +626,7 @@ Event.Register('onPlayerShipLost', function()
 			if m.passenger then Passengers.DisembarkPassenger(Game.player, m.client) end
 			m.outcome = 'ship_lost'
 			m:Remove()
+			remember(m)
 			table.remove(S.missions, i)
 			ended(m.title, m.by, "the player's ship was lost on the way")
 		end
