@@ -49,6 +49,15 @@ metadata:
 - A button with a brain at the bottom of every screen hides and shows the window of the AI copilot. The window comes back as it was, folded or not, and the choice is kept.
 - A dot on the button when the AI asks or has written something, or a pirate wants cargo, and the window cannot be seen. See [cs55](change-sets/cs55-ai-button.md).
 
+## 2027-01-01 -- r4.1 is the first story release (documents only)
+
+**Work item:** B-414 to B-416, and all open items of r4.1 to r4.3, in the [backlog](backlog.md) sec. 4.2
+**Status:** `COMMITTED`, a plan
+
+- **r4.1** is now people who remember you (B-415), people to find on stations (B-416) and job roles (B-414). It goes first because it makes playing more fun soonest (Chris, form cloud-0101-2a64).
+- **r4.2** is the AI copilot, until now r4.1. **r4.3** is trading, parts and crew, until now r4.2. **r4.4** is the sensors without a ship computer, until now r4.3. r4, r5 and r6 stay.
+- The milestones on GitHub have the same releases. Each design whose release changed says so at its top.
+
 ## 2027-01-01 -- Five repairs from Pioneer
 
 **Work item:** B-275, [issue 201](https://github.com/mrchriswanderson/pioneer/issues/201), and B-271, [issue 187](https://github.com/mrchriswanderson/pioneer/issues/187)
