@@ -13,7 +13,7 @@
 #     door    a ship that the autopilot flies out through the entrance of a station is not hurt
 #     guns    the guns are silent while the ship only turns, after a button or key was let go over a window
 #     scoop   the fuel scoop fills the main tank to 100%, and then the hold
-#     land    two ships dock at a port with about 1 g and at one on Mars, and do not hang above it
+#     land    ships whose thrusters are as strong as gravity dock on Earth, and do not hang above the port
 #   REPAIR_PARTS="door guns" runs only these. REPAIR_ROOT=<folder> takes the built game of another folder, to see a fault before its repair.
 #   Started by CustomCodeBuildScripts/test-mac.sh.
 #
@@ -66,22 +66,24 @@ static void *input(void *path)
 		}
 		char *found = strstr(line, "REPAIRTEST input ");
 		if (!found || sscanf(found, "REPAIRTEST input %15s %d %d %d", what, &a, &b, &c) != 4) continue;
+		Uint32 window = 1;
+		while (window < 100 && !SDL_GetWindowFromID(window)) window++;
 		SDL_Event event;
 		memset(&event, 0, sizeof event);
 		if (!strcmp(what, "move")) {
 			event.type = SDL_MOUSEMOTION;
-			event.motion.windowID = 1;
+			event.motion.windowID = window;
 			event.motion.x = a;
 			event.motion.y = b;
 		} else if (!strcmp(what, "button")) {
 			event.type = a ? SDL_MOUSEBUTTONDOWN : SDL_MOUSEBUTTONUP;
-			event.button.windowID = 1;
+			event.button.windowID = window;
 			event.button.state = a ? SDL_PRESSED : SDL_RELEASED;
 			event.button.button = b;
 			event.button.clicks = 1;
 		} else {
 			event.type = a ? SDL_KEYDOWN : SDL_KEYUP;
-			event.key.windowID = 1;
+			event.key.windowID = window;
 			event.key.state = a ? SDL_PRESSED : SDL_RELEASED;
 			event.key.keysym.sym = b;
 			event.key.keysym.scancode = SDL_GetScancodeFromKey(b);
@@ -108,7 +110,7 @@ local WHAT = require 'modules.RepairTestWhat'
 local ended
 local function say(...) print('REPAIRTEST ' .. string.format(...)) end
 local function done() if not ended then ended = true; say('done') end end
-local function fail(...) say('FAIL ' .. string.format(...)) end
+local function fail(...) say('FAIL %s', string.format(...)) end
 local function find(name) for _, b in ipairs(Space.GetBodies()) do if b.label == name then return b end end end
 local function bodies(kind)
 	local all = {}
@@ -160,7 +162,7 @@ function parts.spin()
 				if roll > 0.1 then x.last = age end
 				if age > 60 then
 					x.over = true
-					if x.last and x.last > 40 then fail('%s: it still rolls after %.0f s, %.2f radians per second', x.name, age, roll)
+					if x.last and x.last > 5 then fail('%s: the roll ended only after %.1f s', x.name, x.last)
 					else say('%s: the roll ended after %.1f s', x.name, x.last or 0) end
 				else waiting = true end
 			end
@@ -173,6 +175,7 @@ function parts.door()
 	local P, home, goal = Game.player, stations()
 	P:SetShipType('coronatrix')
 	local n, stage, since = 0, 'next', 0
+	Event.Register('onShipCollided', function(s, other) if s == P then say('  hit: %s, %.0f m from the middle', other and other.label or 'nothing with a name', P:DistanceTo(home)) end end)
 	Timer:CallEvery(0.05, function()
 		if stage == 'next' then
 			n = n + 1
@@ -183,11 +186,11 @@ function parts.door()
 			P:AIFlyTo(goal)
 			Game.SetTimeAcceleration('1x')
 			stage = 'bay'
-		elseif stage == 'bay' and P:GetFlightState() == 'FLYING' and P:GetVelocityRelTo(home):length() > 20 then
-			-- back to the entrance, with the order still on
+		elseif stage == 'bay' and P:GetFlightState() == 'FLYING' and P:DistanceTo(home) > 400 then
+			-- Back to the entrance, with the order still on. Not earlier: between the bays it can hit their real walls
 			P:SetVelocity(P:GetVelocity():normalized() * -100)
 			stage, since = 'back', Game.time
-			say('way %d: turned around %.0f m from the middle, hull %.1f%%', n, P:DistanceTo(home), P:GetHullPercent())
+			say('way %d: turned around %.0f m from the middle, hull %.1f%%, %s', n, P:DistanceTo(home), P:GetHullPercent(), Game.GetTimeAcceleration())
 		elseif stage == 'back' then
 			local d, hull = P:DistanceTo(home), P:GetHullPercent()
 			if hull < 99.9 then fail('way %d: the hull is at %.1f%%, %.0f m from the middle', n, hull, d)
@@ -288,8 +291,9 @@ function parts.scoop()
 end
 
 function parts.land()
-	local flights = { { 'London', 'Earth', 'coronatrix' }, { 'London', 'Earth', 'sinonatrix' }, { 'Cydonia', 'Mars', 'sinonatrix' } }
-	local P, n, stage, start, told, flight, port, planet = Game.player, 0, 'next', 0, 0, nil, nil, nil
+	-- The thrusters of these ships push them down with about 1 g at most. On Earth that is as much as gravity: the case of the fault
+	local flights = { { 'London', 'Earth', 'xylophis' }, { 'London', 'Earth', 'bluenose' }, { 'Cydonia', 'Mars', 'bluenose' } }
+	local P, n, stage, start, told, last, flight, port, planet = Game.player, 0, 'next', 0, 0, 0, nil, nil, nil
 	inFlight(function()
 		Timer:CallEvery(0.5, function()
 			if stage == 'next' then
@@ -312,10 +316,15 @@ function parts.land()
 			local to, up, height = port:GetPositionRelTo(P), P:GetPositionRelTo(planet):normalized(), P:GetAltitudeRelTo(planet)
 			local side = to - up * to:dot(up)
 			if stage == 'there' then
-				local far = side:length()
+				local far = to:dot(up) < -4e6 and 10e6 or side:length() -- on the other side of the planet, too
 				local off = (far > 20e3 and 110e3 or 12e3) - height
 				Game.SetTimeAcceleration(far < 300e3 and '10x' or '100x', true)
-				P:SetVelocity(side:normalized() * math.min(far < 300e3 and 3000 or 5000, far / 20) + up * math.max(-2000, math.min(2000, off / 10)))
+				-- A slow computer calls this only once in many seconds of the game, so the speeds follow from the time since the last call
+				local dt = math.max(0.5, math.min(100, Game.time - last))
+				last = Game.time
+				local speed = math.min(far < 300e3 and 3000 or 20000, far / math.max(20, 2 * dt))
+				P:SetVelocity(side:normalized() * speed + up * (math.max(-3000, math.min(3000, off / math.max(10, 2 * dt))) - speed * speed * dt / (2 * up:dot(P:GetPositionRelTo(planet)))))
+				if Game.time - told > 120 then told = Game.time; say('  on the way: %.0f km to go, %.1f km high, %s, tank %.0f%%', far / 1000, height / 1000, P:GetFlightState(), P.fuel) end
 				if far > 2e3 or math.abs(off) > 2e3 then return end
 				P:SetVelocity(up * 0)
 				P:SetInvulnerable(false)
@@ -328,7 +337,10 @@ function parts.land()
 			Game.SetTimeAcceleration('10x')
 			if Game.time - told > 60 then told = Game.time; say('  %.0f s: %.2f km high, %s, %s', Game.time - start, height / 1000, P:GetFlightState(), Game.GetTimeAcceleration()) end
 			if P:GetHullPercent() < 99.9 then fail('%s at %s: the hull is at %.1f%%', flight[3], port.label, P:GetHullPercent()); done() return true end
-			if P:GetFlightState() == 'DOCKED' then say('%s at %s: docked after %.0f s', flight[3], port.label, Game.time - start); stage = 'next'
+			if P:GetFlightState() == 'DOCKED' then
+				-- Without the repair these ships hang some hundred meters up, sink slowly, and need about 300 s
+				(Game.time - start > 200 and fail or say)('%s at %s: docked after %.0f s', flight[3], port.label, Game.time - start)
+				stage = 'next'
 			elseif Game.time - start > 900 then
 				fail('%s at %s: not docked after 15 minutes, %.2f km above the ground', flight[3], port.label, height / 1000)
 				P:CancelAI()
