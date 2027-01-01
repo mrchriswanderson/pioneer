@@ -9,7 +9,7 @@
 # Notes:
 #   FORK: cs74 -- CustomCodeDoc/change-sets/cs74-flight-recorder.md
 #   Asks a hidden game how the ship moves, as the AI copilot does, over the game's local web server: docked, on a
-#   flight of the autopilot, and while the test turns the ship on and on at 1800 m/s. Then a call that waits must be
+#   flight of the autopilot, and while the test turns the ship on and on at 3000 m/s. Then a call that waits must be
 #   woken by the warning, and another call must be answered while it waits. At the end the hull is damaged, and the
 #   last minute must be in the game's log. It does not wait for an arrival.
 #   Started by CustomCodeBuildScripts/test-mac.sh.
@@ -66,7 +66,7 @@ ui.registerModule('game', { id = 'recorder-test', draw = function()
 	elseif phase == 'trip' and now - since > 14 then
 		phase, since = 'spin', now
 		local way = station:GetPositionRelTo(P):normalized()
-		P:SetVelocity(P:GetVelocityRelTo(P.frameBody) + station:GetVelocityRelTo(P) + way * 1800) -- 1800 m/s towards the station, which moves too
+		P:SetVelocity(P:GetVelocityRelTo(P.frameBody) + station:GetVelocityRelTo(P) + way * 3000) -- 3000 m/s towards the station, which moves too. With 1800 the push of 16 m/s2 changed the speed by more than the 10% that the warning allows, depending on the way out of the station
 		say('spin')
 	elseif phase == 'spin' then
 		P:SetAngVelocity(Vector3(0, 0.7, 0))

@@ -289,6 +289,15 @@ Body *Player::GetNavTarget() const
 	return static_cast<PlayerShipController *>(m_controller)->GetNavTarget();
 }
 
+// FORK: cs79 -- CustomCodeDoc/change-sets/cs79-slow-moves.md. In a slow move, and when it holds still after one
+bool Player::MovesAlongWith(const Body *station) const
+{
+	if (Ship::MovesAlongWith(station)) return true;
+	const auto *con = static_cast<const PlayerShipController *>(m_controller);
+	return !AIIsActive() && station->IsType(ObjectType::SPACESTATION) && con->GetFlightControlState() == CONTROL_FIXSPEED &&
+		con->GetFollowTarget() == station && con->GetFollowMode() == PlayerShipController::FOLLOW_ORI;
+}
+
 Body *Player::GetFollowTarget() const
 {
 	return static_cast<PlayerShipController *>(m_controller)->GetFollowTarget();

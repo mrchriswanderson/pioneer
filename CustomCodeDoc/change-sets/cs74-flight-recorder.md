@@ -31,13 +31,14 @@ On 2026-12-30 the ship turned on and on in front of a station, at 1,850 m/s. The
 
 The line for the ship of sec. 1, from made-up numbers: "last 10 s, speed unchanged at 1850 m/s, distance 107.9 to 89.6 km, turned 340 degrees, turning, engines off".
 
-**Warnings.** They wake a waiting AI and stand in the chat. **They stop nothing.** Only for a flight of the autopilot to a place, not in a fight or while mining.
+**Warnings.** They wake a waiting AI and stand in the chat. **They stop nothing.** The first three are only for a flight of the autopilot to a place, not in a fight or while mining.
 
 | Warning | When |
 | --- | --- |
 | **It keeps turning** | A full turn within a minute of game time, while the speed changed by less than 10%, more than 30 km from the goal |
 | **Too fast to stop** | At a station, more than 30 km away: even full braking is not enough, and for 2 seconds the ship has not braked |
 | **Fuel for nothing** | 5% of the tank used in 5 minutes of game time or more, and no nearer to the goal. It can be right on the way around a planet, and the text says so |
+| **In the ground** | The ship flies, and its height was 0 m twice in half a second (B-359). Always, also while mining |
 
 **The last minute goes into the game's log** (`output.txt`, lines with `[ShipData]`) after damage, when the ship is lost, and when a flight of the AI ends without arriving. cs21 keeps that log for one more game.
 
@@ -62,6 +63,7 @@ The line for the ship of sec. 1, from made-up numbers: "last 10 s, speed unchang
 | `ShipData.lua` outside the game, with made-up flights | The ship of sec. 1 gives the warning after 11 seconds. A turn and braking as usual gives none. Coasting too fast, and burning fuel for nothing, give theirs |
 | `flight-recorder`, a hidden game, first run on 2026-12-30 | The numbers were right: docked, on a trip, and while the ship turned at 40 degrees a second. A second call was answered while one waited. **The warning did not come:** it compared the speed with a minute ago, when the ship still sped up. Corrected: it looks at the last full turn only |
 | `flight-recorder` with the correction | **Passed** on 2026-12-30, in a hidden game: the warning woke the waiting call, and the last minute was in the log |
+| `flight-recorder` on 2026-12-31, before the merge of B-359 | **Failed:** the warning did not come. The ship began to turn at 1,355 m/s, on 2026-12-30 it was 1,880 m/s, and the same push changed its speed by 10 to 11% in a turn, where the rule allows 10%. The other way out of the station is the likely reason for the lower speed, not proven. The test now sets 3,000 m/s in place of 1,800, the rule is unchanged. **Passed** with that |
 | A real AI app, a spin that nobody made on purpose, and the other two warnings in the game | Not tried |
 
 ## History

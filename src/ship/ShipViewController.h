@@ -70,6 +70,8 @@ public:
 
 		Axis *cameraYaw;
 		Axis *cameraPitch;
+		Axis *cameraYawSecond; // FORK: cs80
+		Axis *cameraPitchSecond;
 		Axis *cameraRoll;
 		Axis *cameraZoom;
 

@@ -24,7 +24,7 @@ metadata:
 
 &nbsp;
 
-- CTRL-Print Screen: Save screenshot
+- F12 or CTRL-Print Screen: Save screenshot. On a MacBook press fn and F12, unless your function keys work without fn. A message shows where the file is
 
 &nbsp;
 

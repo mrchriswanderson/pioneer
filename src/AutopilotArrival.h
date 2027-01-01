@@ -14,13 +14,21 @@
 
 namespace AutopilotArrival {
 
-	// Seconds of game time that must be left for 10x, 100x, 1000x and 10000x. At the limits of 100x and more, about 3 real seconds or 200 physics steps are left.
-	// THESE ARE THE NUMBERS TO CHANGE when the autopilot should slow time down earlier or later.
-	// Time goes at 1x for the last 2 minutes, so that the AI and the player can look and act (Chris).
-	static constexpr double SECONDS_AT_1X = 120.0;
-	static constexpr double SECONDS_FOR[4] = { SECONDS_AT_1X, 300.0, 3600.0, 36000.0 };
-	// The AI cannot overrule the slowdown for the goal itself when it is nearer than this: at 10000x the ship would fly through the station
-	static constexpr double LAST_SECONDS = SECONDS_FOR[1];
+	// The autopilot flies around a planet after a station only when it is nearer to the planet than this many times the station's distance from it.
+	// A heavy ship that comes from far away began to fly around when it still had the whole way to brake, and then its fuel was not enough (B-400)
+	static constexpr double CHASES_WITHIN = 3.0;
+	// The part of the braking that is kept in reserve for a station that goes around its planet while the ship brakes: it comes towards the ship
+	// and flies away from it in turns, with several km/s
+	static constexpr double ORBIT_RESERVE = 0.25;
+
+	// Seconds of game time that must be left for 10x, 100x, 1000x and 10000x. At 10000x one step of the physics is 167 seconds, so some 22 steps are left at its limit, and 36 and 72 at the next two.
+	// THESE ARE THE NUMBERS TO CHANGE when the autopilot should slow time down earlier or later. Chris chose them on 2026-12-31.
+	// Time goes at 1x for the last 30 seconds, so that the AI and the player can look and act.
+	static constexpr double SECONDS_AT_1X = 30.0;
+	static constexpr double SECONDS_FOR[4] = { SECONDS_AT_1X, 120.0, 600.0, 3600.0 };
+	// The AI cannot overrule the slowdown for the goal itself when it is nearer than this: at 10000x one step of the physics is 167 seconds, and
+	// the ship would fly through the station. So it is longer than the limit for 100x, and does not follow it
+	static constexpr double LAST_SECONDS = 300.0;
 	// Time speeds up again only when there is this much more, or it would jump up and down at a limit
 	static constexpr double MARGIN_UP = 1.25;
 	// After a step down, time stays slow for this many real seconds. Each step down takes back the last step of thrust (Ship::TimeAccelAdjust),
@@ -35,11 +43,27 @@ namespace AutopilotArrival {
 	// ten times as much as its engines (B-251). So it comes on target in about this many seconds. At 100x and more a step is longer than this, and nothing changes
 	static constexpr double AIM_SECONDS = 0.5;
 
+	// A ship that comes out of its bay is still inside the station, and some bays lead out through its middle. For so many seconds,
+	// or until it is out, it flies straight on, because on every other way there may be a wall
+	static constexpr double SECONDS_TO_LEAVE = 120.0;
+
+	// Is a ship still on its way out? Metres and m/s along the way that its bay points, from where the bay released it.
+	// A little back is allowed, because the bay releases it with a small speed of its own
+	inline bool OnTheWayOut(double along, double speed) { return along > -20.0 && speed > -5.0; }
+
 	// How hard the ship brakes on its way to the target. Both fall: the ship by the gravity where it is, and a moon or an
 	// orbital station by the gravity where that is. Only the difference helps or hurts.
 	inline double BrakingAccel(double thrustAccel, const vector3d &dirToTarget, const vector3d &shipFall, const vector3d &targetFall)
 	{
 		return thrustAccel - (shipFall - targetFall).Dot(dirToTarget);
+	}
+
+	// Which part of the target's fall counts for a braking that takes so many seconds? All of it when the target hardly moves around its planet in that time.
+	// A station near a planet goes around several times while a ship comes from another planet: its fall points to all sides and adds up to nothing.
+	// The ship counted on it, braked too late and flew past at 80 km/s (B-400). 'radius' is how far the target is from the middle of the planet
+	inline double LastingFall(double seconds, double fall, double radius)
+	{
+		return radius > 0.0 ? 1.0 / (1.0 + 0.25 * seconds * seconds * fall / radius) : 1.0;
 	}
 
 	// Does a ship that leaves a moon or planet come nearer than 'radius' to its middle, when it thrusts in this direction from now on,

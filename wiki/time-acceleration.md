@@ -115,10 +115,10 @@ While the autopilot flies, the game looks at how long the ship needs to the next
 
 | Time left, in the game | Fastest |
 | --- | --- |
-| More than 10 hours | 10,000x |
-| 1 to 10 hours | 1,000x |
-| 5 minutes to 1 hour | 100x |
-| 30 seconds to 5 minutes | 10x |
+| More than 1 hour | 10,000x |
+| 10 minutes to 1 hour | 1,000x |
+| 2 to 10 minutes | 100x |
+| 30 seconds to 2 minutes | 10x |
 | The last 30 seconds | 1x |
 
 - **Time speeds up again by itself**, a little later than these numbers say, so that it does not jump up and down.

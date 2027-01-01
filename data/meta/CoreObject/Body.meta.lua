@@ -121,6 +121,11 @@ function Body:GetPositionRelTo(other) end
 ---@return number altitude
 function Body:GetAltitudeRelTo(other, terrainRelative) end
 
+--- FORK: B-359. Get the height of a place above the ground of this planet, moon or star.
+---@param position Vector3 relative to this body, as GetPositionRelTo gives it
+---@return number height in m
+function Body:GetHeightAt(position) end
+
 ---@return number
 function Body:GetPhysicalRadius() end
 

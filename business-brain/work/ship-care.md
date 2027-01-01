@@ -102,6 +102,9 @@ Losing the ship does not end the game. An escape pod saves everybody on board, a
 reputation, the Log Book and your memory stay. The ship, its equipment and its cargo are gone, and so are the missions whose cargo or people were on board. Hired crew leave, because
 the simple ship holds one person. In combat practice there is no pod.
 
+**In the pod you can go on yourself.** `escape_pod` in `pioneer_status` shows what is happening. `pioneer_distress` with `to_station` takes everybody to the station at once and ends a pause.
+It needs "Let the AI fly", and that permission stays after the loss. A saved game can only be loaded by the player.
+
 There is no insurance for the ship yet, so this is what protects it:
 
 1. **A saved game.** The game keeps the last nine automatic ones, from each docking, landing and launch from a station. Before something risky,

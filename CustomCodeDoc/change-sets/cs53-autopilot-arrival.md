@@ -14,7 +14,7 @@ metadata:
 | **Change set** | cs53 |
 | **Work item** | B-232, [issue 146](https://github.com/mrchriswanderson/pioneer/issues/146). Also B-298, [issue 241](https://github.com/mrchriswanderson/pioneer/issues/241), and B-296, [issue 242](https://github.com/mrchriswanderson/pioneer/issues/242) |
 | **Status** | `LIVE-VERIFIED` in hidden games: sec. 5 |
-| **Touches** | `src/ShipAICmd.cpp`, `src/ShipAICmd.h`, `src/ShipAICmdMine.cpp`, `src/Game.cpp`, `src/Game.h`, `src/lua/LuaGame.cpp`, `data/meta/CoreObject/Game.meta.lua` |
+| **Touches** | `src/ShipAICmd.cpp`, `src/ShipAICmd.h`, `src/ShipAICmdMine.cpp`, `src/SpaceStation.cpp`, `src/SpaceStation.h`, `src/Game.cpp`, `src/Game.h`, `src/lua/LuaGame.cpp`, `data/meta/CoreObject/Game.meta.lua` |
 | **Files of ours** | `src/AutopilotArrival.h`, `src/test/TestAutopilotArrival.cpp`, `CustomCodeBuildScripts/tests/autopilot-arrival.sh`, and small additions to `data/modules/AIBridge/AIBridge.lua` and `copilot/src/server.ts` |
 | **Related** | [Ships turn like real ships](cs16-ship-turning.md), [the escape pod](cs29-escape-pod.md) |
 
@@ -63,6 +63,60 @@ Only when the goal is elsewhere, not in an orbit around the same body.
 From Mars the ship often reaches Earth far behind Torvalds Platform. It flies around Earth after the station. As soon as the straight way was clear, it turned towards the station and matched its speed, which so far around the planet points down into it. The ship
 sank, saved itself, and began again until the tank was empty. r3.1 does the same. **Now** it looks ahead here too, and keeps flying around the planet until the station is near enough (`m_chasesAround`).
 
+### A station that goes around its planet while the ship brakes (B-400)
+
+Two rules above went too far when the station is in an orbit near its planet and the ship comes from another planet. r3.1 does not have these two faults.
+
+- **Braking:** the autopilot counted the fall of the station as help, as for a moon. But a station near a planet goes around several times while the ship brakes, so its fall points to all sides and adds up to nothing. A loaded Kanara braked too late and flew past Torvalds Platform at 80 km/s. **Now** the fall counts
+  only as far as it lasts for the whole braking (`LastingFall`): all of it for a slow moon, almost nothing for such a station. A quarter of the braking stays in reserve for the station's own speed (`ORBIT_RESERVE`).
+- **Flying around:** the rule of B-300 began far away from the planet, when the ship still had the whole way to brake. It used up the fuel, and led low over the ground. **Now** it begins within three times the distance of the station from the middle of the planet (`CHASES_WITHIN`).
+
+From a saved game, to Metzger Orbiter behind Haas Settlement, with three weights of the ship: before, it sank to between 133 and 242 km. Now it stays above 9,400 km, as in r3.1, and docks with as much fuel.
+
+Tested too with a loaded Kanara to Torvalds Platform, the station at eight different places: 6 of 8 docked, r3.1 5 of the same 8. [Issue 444](https://github.com/mrchriswanderson/pioneer/issues/444).
+
+**Still open:** a heavy ship can miss a station that is behind its planet when it arrives, and needs a lot of fuel to catch it. r3.1 has that too (B-403, [issue 436](https://github.com/mrchriswanderson/pioneer/issues/436)).
+
+### A port on the ground (B-391)
+
+The rule for a station that flies away (B-300, above) also worked for a port on the ground of the planet. The way there always leads down, so after every pass over the port the ship flew around once more. At Histone it went back and forth some 86 to 115 km above the port,
+for 20 minutes and more, and used almost 5% of its fuel in 15 minutes. Giving the order again did not help. **Now** the rule leaves out every goal that belongs to the planet itself (`goalOnBody`). Tested by `land-from-above`: ports with strong gravity for their size, hardly any gravity, thin air and about 1 g, and a
+station in orbit. r3.1 does not have this fault. [Issue 410](https://github.com/mrchriswanderson/pioneer/issues/410).
+
+### The size of a station (B-402)
+
+The autopilot kept clear of a station by its parking distance and 1 km more. That is 4 km for every station, and the largest kind reaches out 6.8 km. When the entrance of the bay was on the far side and the straight way passed between 4 and 6.8 km from the middle, the autopilot took it for free. A ship
+struck Metzger Orbiter and was lost. **Now** it keeps clear by at least the size of the station (`MaxEffectRad`). 140 ships of ten kinds docked at the seven stations of Altair, at 10x: 5 struck a large station hard before, none after. r3.1 has the fault too. Tested by `dock-large-station`. [Issue 435](https://github.com/mrchriswanderson/pioneer/issues/435).
+
+### A closed exit (B-409)
+
+A station closes an exit while a ship takes off there. When that ship was destroyed on its way out, nobody opened the exit again, and every ship behind it stayed docked for good, also after loading. **Now** an exit stays closed only while a ship really takes off there (`SpaceStation::FreePorts`). The station looks when a ship is gone,
+and when a game loads, so a saved game that has the fault frees itself. This is no fault of the autopilot: it was found with its takeoffs. r3.1 has it too. Tested by `closed-exit`. [Issue 447](https://github.com/mrchriswanderson/pioneer/issues/447).
+
+### A ship that appears in a used bay (B-410)
+
+A ship does not always fly into its bay. After the escape pod the player's new ship appears there, and so do traders and ships of missions. The station placed such a ship where the last one in that bay had ended its takeoff, and not on the pad: up to 1 km beside it in the largest stations, and mostly farther with each ship.
+Its takeoff led the whole way back. **Now** it starts in the middle of its pad (`SpaceStation::SetDocked`). Six ships in one bay of Johnston Depot: before, the last one stood 1 km off and needed 109 seconds to get out. Now all need 11 to 13 seconds. Tested by `closed-exit`. [issue 449](https://github.com/mrchriswanderson/pioneer/issues/449).
+
+### Out of a station (B-349)
+
+The bays of the largest stations in orbit lead out through the middle of the station. The autopilot takes a station for a solid ball: inside it, it wants to fly away from the middle, which is back towards the bay. In r3.1 the engines
+waited while the ship turned (B-298), so the ship had passed the middle before it was done, and flew out on the other side. With cs53 it braked while it turned, stopped inside, and flew into the wall: Chris's ship lost half its hull
+at Clarke's Station. **Now** a ship that has just come out of its bay (`JustLeftBay`, 120 seconds) flies straight on with the main engine until it is out of the station.
+
+**Straight on is where the bay points,** in the axes of the station (`GetWayOut`), and not where the ship drifts. At first it was the direction of its speed. When the order comes a few seconds after the bay, the ship has only the
+sideways speed of the turning station, about 5 m/s.
+
+**The same for all orders (B-368, [issue 365](https://github.com/mrchriswanderson/pioneer/issues/365)).** At first this was a part of "fly to" only. An order for a high orbit around Europa steers by itself at once, because Clarke's Station is lower than that orbit, so the ship turned
+inside the station and hit it. Now `FlyOutOfStation` is asked in one place, `Ship::AITimeStep`, before any order, for all ships. An order that must not wait for it says so with `LeavesStationFirst` (holding the position). And on the way into an orbit the autopilot looks out for a station that is near.
+
+**It ends when the ship is not on that way (B-376, [issue 382](https://github.com/mrchriswanderson/pioneer/issues/382)).** A large station has a second way out, behind the bay, and the slow move "go to the exit" can take it. For 120 seconds after the launch every order still flew the ship to where its bay points. From the other side that is straight back through the station, at full thrust, and a ship was lost. Now the ship also knows where its bay released it (`GetWayOutFrom`). When it is more than 20 m behind that point, flies back at more than 5 m/s (`OnTheWayOut`), or is out, the rule ends for this launch. A game that was saved by an older test copy within those 120 seconds loads without the rule.
+
+- **The player's own hands always win:** without an autopilot order nothing of this runs. Stopping the autopilot ends it too.
+- **Stations on the ground** are left as before.
+- **A launch by hand** is not covered (B-370, [issue 371](https://github.com/mrchriswanderson/pioneer/issues/371)): that ship is still on its pad, where the way straight on is blocked. With an order at that moment it scrapes along the bay, as before.
+- **What it does not do:** it does not look out for other ships at the exit (B-345). A formation or a fight with a ship on the other side of the station does not fly around the station.
+
 ## 3. Time slows down by itself (Chris, 2026-12-30)
 
 "We should have it slow down but it will restart the warp to the level it was."
@@ -72,19 +126,21 @@ The time left is counted in seconds of game time, for a ship that brakes evenly:
 
 | Time may run at | When at least this is left |
 | --- | --- |
-| 10,000x | 10 hours |
-| 1,000x | 1 hour |
-| 100x | 5 minutes |
-| 10x | 2 minutes |
+| 10,000x | 1 hour |
+| 1,000x | 10 minutes |
+| 100x | 2 minutes |
+| 10x | 30 seconds |
+
+These are the second numbers of 2026-12-31 (Chris), to try out. Before, they were 10 hours, 1 hour, 5 minutes and 2 minutes, and for some hours 6 hours, 30 minutes, 4 minutes and 1 minute. An even braking from 10,000x takes about 47 seconds on the clock in place of 2 minutes: 3 s at 1,000x, 5 s at 100x, 9 s at 10x, and 30 s at 1x.
 
 - **The goal of the autopilot always counts,** also when the ship flies a little sideways or around a moon, and also on the way into an orbit (B-296: there time went back to 1,000x too early). Other bodies count when they are near the ship's path.
 - **A ship that hardly moves counts too.** At 10,000x it gains about 2 km/s in one step of the physics, so beside a station it would be there at once. The time left is therefore the fewest seconds in
-  which the ship can speed up and stop again. Below 2 minutes only the present speed counts, so a slow ship goes on docking at 10x. A body also counts when it is between the ship and its goal, even before the ship flies that way. This is one way to get the crash into station rings
+  which the ship can speed up and stop again. Below 30 seconds only the present speed counts, so a slow ship goes on docking at 10x. A body also counts when it is between the ship and its goal, even before the ship flies that way. This is one way to get the crash into station rings
   at 10,000x that the original project has as issue 6169. That crash was not repeated here.
 - **What it does not do:** the autopilot does not steer around a station that is not its goal. Slow time gives the AI and the player the chance to act, no more. And with Ctrl, or when the AI overrules it
   for that body, nothing slows time for it.
 - **The numbers are in one place,** `SECONDS_FOR` in `src/AutopilotArrival.h`. Chris agreed to the steps on 2026-12-30, after the first, longer limits kept time at 1x for too long. After a flight he changed the last one from 30 seconds to 2 minutes,
-  so that the AI and the player have more time to look and act.
+  so that the AI and the player have more time to look and act. On 2026-12-31 he chose the present ones. A setting for the player is planned for r8 (B-361).
 - **The chosen speed comes back** when the way is clear, with a margin of 25%, so that time does not jump up and down.
 - **Another speed that is chosen during the flight** is the one that comes back.
 - **After shots or a missile** time stays at 1x until the player or the AI asks for more (Proposed).
@@ -106,6 +162,7 @@ The time left is counted in seconds of game time, for a ship that brakes evenly:
 - The AI and the player are told what is in the way, how far it is, the old and the new speed, and which speed comes back. The first step down, the step to 1x and the way back end the AI's wait.
 - The AI may overrule a slowdown (Chris: "I am also good to have the AI Overwrite the warp change for that event/object"): `pioneer_time` with `ignore_slowdown` and a short reason. It counts for
   that one body, until the ship has passed it. **The goal itself cannot be overruled in the last 5 minutes,** and the AI is told so (Proposed): at 10,000x the ship would fly through the station.
+  This limit (`LAST_SECONDS`) stays at 5 minutes, because one step of the physics at 10,000x is 167 seconds.
   The reason is in the chat window and the game's log. The AI is warned when the ship is on course to hit the body, but it is not stopped.
 
 ## 5. Tests

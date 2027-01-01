@@ -4,11 +4,12 @@
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/test-mac.sh
 # Version: 1.1.0
-# Changed: 2026-12-30 09:45:00 AM PST
+# Changed: 2027-01-01 05:41:29 AM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   Builds the game on a Mac and runs all our tests, one after the other, so that somebody can
-#   play meanwhile. A test that does not finish in its time limit is stopped and fails.
+#   play meanwhile. A test that does not finish in its time limit is stopped and fails. Nothing
+#   that a test has started runs on after it.
 #
 #   Each file in CustomCodeBuildScripts/tests/ is one test. To add one, put a script there:
 #   sec. 2 of the document below. A C++ test is a file in src/test/; nothing else is needed.
@@ -20,7 +21,7 @@
 #     CustomCodeBuildScripts/test-mac.sh              # build, then run every test
 #     CustomCodeBuildScripts/test-mac.sh unit game    # build, then run only these
 #     CustomCodeBuildScripts/test-mac.sh --no-build   # run with what is in build/ now
-#     CustomCodeBuildScripts/test-mac.sh --together   # all at the same time: some ten games at once
+#     CustomCodeBuildScripts/test-mac.sh --jobs 4     # up to four at the same time. Only on a Mac that nobody is using
 #     CustomCodeBuildScripts/test-mac.sh --brief      # show only FAIL
 #     CustomCodeBuildScripts/test-mac.sh --list       # show the tests and their time limits
 #     CustomCodeBuildScripts/test-mac.sh --help
@@ -53,7 +54,7 @@ limit_of() { sed -n 's/^# *Limit: \([0-9][0-9]*\) seconds.*/\1/p' "$TESTS/$1.sh"
 
 BUILD=true
 BRIEF=false
-TOGETHER=false
+JOBS=1
 LIST=false
 NAMES=()
 while [ $# -gt 0 ]; do
@@ -62,7 +63,8 @@ while [ $# -gt 0 ]; do
     -V|--version) version; exit 0 ;;
     --no-build)   BUILD=false ;;
     --brief)      BRIEF=true ;;
-    --together)   TOGETHER=true ;;
+    --jobs)       case "${2:-}" in ''|0*|*[!0-9]*) wrong_usage "--jobs needs a number from 1" ;; esac
+                  JOBS=$2; shift ;;
     --list)       LIST=true ;;
     -*)           wrong_usage "unknown option '$1'" ;;
     *)            [ -f "$TESTS/$1.sh" ] || wrong_usage "there is no test '$1'"
@@ -112,14 +114,16 @@ run_test() {
     if [ $((SECONDS - start)) -ge "$limit" ]; then
       kill -KILL -- "-$pid" 2>/dev/null
       wait "$pid" 2>/dev/null
-      echo "timeout $limit" > "$WORK/$name.result"
+      echo "timeout $limit" > "$WORK/$name.result"; : > "$WORK/$name.done"
       return
     fi
     sleep 0.2
   done
   wait "$pid"
   status=$?
-  echo "$status $((SECONDS - start))" > "$WORK/$name.result"
+  # A test that fails in the middle does not stop its game itself
+  kill -KILL -- "-$pid" 2>/dev/null
+  echo "$status $((SECONDS - start))" > "$WORK/$name.result"; : > "$WORK/$name.done"
 }
 
 # Function clean_up - Stop the tests that still run, and delete their home folders
@@ -131,31 +135,39 @@ clean_up() {
   rm -rf "$WORK"
 }
 
+# Function finish_tests - Show the result of each test that has ended, and take it out of RUNNING
+finish_tests() {
+  local name status seconds still=()
+  for name in "${RUNNING[@]}"; do
+    if [ ! -f "$WORK/$name.done" ]; then still+=("$name"); continue; fi
+    read -r status seconds < "$WORK/$name.result" || status=unknown
+    case "$status" in
+      0)       [ "$BRIEF" = true ] || echo "PASS  $name (${seconds}s)"; continue ;;
+      timeout) echo "FAIL  $name: stopped after its limit of ${seconds}s" ;;
+      *)       echo "FAIL  $name: exit status $status" ;;
+    esac
+    FAILS=$((FAILS + 1))
+    tail -n 15 "$LOGS/$name.log" | sed 's/^/      /'
+    echo "      See $LOGS/$name.log"
+  done
+  RUNNING=(${still[@]+"${still[@]}"})
+}
+
+FAILS=0
 mkdir -p "$LOGS"
 WORK=$(mktemp -d "${TMPDIR:-/tmp}/pioneer-tests.XXXXXX") || exit 1
 trap clean_up EXIT
 trap 'exit 130' INT TERM
 
 if [ "$BUILD" = true ]; then build; fi
+RUNNING=()
 for name in "${NAMES[@]}"; do
-  run_test "$name" 2>/dev/null &
+  while [ "${#RUNNING[@]}" -ge "$JOBS" ]; do sleep 0.2; finish_tests; done
   # Always in the background, so that Ctrl-C ends the wait and stops the test
-  [ "$TOGETHER" = true ] || wait
+  run_test "$name" 2>/dev/null &
+  RUNNING+=("$name")
 done
-wait
-
-FAILS=0
-for name in "${NAMES[@]}"; do
-  read -r status seconds < "$WORK/$name.result" || status=unknown
-  case "$status" in
-    0)       [ "$BRIEF" = true ] || echo "PASS  $name (${seconds}s)"; continue ;;
-    timeout) echo "FAIL  $name: stopped after its limit of ${seconds}s" ;;
-    *)       echo "FAIL  $name: exit status $status" ;;
-  esac
-  FAILS=$((FAILS + 1))
-  tail -n 15 "$LOGS/$name.log" | sed 's/^/      /'
-  echo "      See $LOGS/$name.log"
-done
+while [ "${#RUNNING[@]}" -gt 0 ]; do sleep 0.2; finish_tests; done
 
 echo "Total: $FAILS FAIL, $((${#NAMES[@]} - FAILS)) PASS"
 [ "$FAILS" -eq 0 ]
@@ -164,5 +176,6 @@ echo "Total: $FAILS FAIL, $((${#NAMES[@]} - FAILS)) PASS"
 # Change Log (oldest first; add new entries at the end)
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # 2026-12-25 - 1.0.0: First version (Chris: "we should have a test suite to run").
-# 2026-12-30 - 1.1.0: One test after the other. All at once only with --together: it slowed down the game that Chris played.
+# 2027-01-01 - 1.1.0: One test after the other, more only with --jobs: some 30 games at once slowed down the game that Chris played, and tests
+#                     failed from the load. Stops what a failed test leaves running. Shows each result at once (B-363).
 #-------------------------------------------------------------------------------------/

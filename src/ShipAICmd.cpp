@@ -48,6 +48,7 @@ AICommand *AICommand::LoadFromJson(const Json &jsonObj)
 		case CMD_FORMATION: return new AICmdFormation(aiCommandObj);
 		case CMD_SHOOTGROUND: return new AICmdShootGround(aiCommandObj); // FORK: cs32
 		case CMD_CATCH: return new AICmdCatch(aiCommandObj); // FORK: cs52
+		case CMD_MOVE: return new AICmdMove(aiCommandObj); // FORK: cs79
 		}
 	} catch (Json::type_error &) {
 		throw SavedGameCorruptException();
@@ -762,7 +763,9 @@ double MaxEffectRad(const Body *body, Propulsion *prop)
 	if (!body) return 0.0;
 	if (!body->IsType(ObjectType::TERRAINBODY)) {
 		if (!body->IsType(ObjectType::SPACESTATION)) return body->GetPhysRadius() + 1000.0;
-		return static_cast<const SpaceStation *>(body)->GetStationType()->ParkingDistance() + 1000.0;
+		// FORK: cs53 -- all stations have the same parking distance, 3 km, and the largest reach out almost 7 km. The autopilot then saw a free way to the
+		// far side and flew into the station (B-402)
+		return std::max(static_cast<const SpaceStation *>(body)->GetStationType()->ParkingDistance() + 1000.0, body->GetPhysRadius());
 	}
 	return std::max(body->GetPhysRadius(), sqrt(G * body->GetMass() / prop->GetAccelUp()));
 }
@@ -913,6 +916,34 @@ int CheckCollision(DynamicBody *dBody, const vector3d &pathdir, double pathdist,
 
 
 	return 0;
+}
+
+// FORK: cs53 -- CustomCodeDoc/change-sets/cs53-autopilot-arrival.md, "Out of a station"
+bool FlyOutOfStation(Ship *ship)
+{
+	if (ship->GetFlightState() != Ship::FLYING || !ship->JustLeftBay()) return false;
+	Body *body = Frame::GetFrame(ship->GetFrame())->GetBody();
+	if (!body || !body->IsType(ObjectType::SPACESTATION) || !static_cast<SpaceStation *>(body)->GetStationType()->IsOrbitalStation()) return false;
+	// Some bays have a second way out behind them. A ship that a slow move or its pilot took out there must not fly straight on: that is back
+	// through the station (B-376). So this ends for good when the ship is out, behind its bay, or on its way back
+	const matrix3x3d toStation = body->GetOrient().Transpose();
+	const vector3d &way = ship->GetWayOut();
+	const double along = (toStation * (ship->GetPosition() - body->GetPosition()) - ship->GetWayOutFrom()).Dot(way);
+	const double speed = (toStation * ship->GetVelocity()).Dot(way);
+	if (!AutopilotArrival::OnTheWayOut(along, speed) || ship->GetPosition().Length() >= MaxFeatureRad(body)) {
+		ship->EndWayOut();
+		return false;
+	}
+
+	Propulsion *prop = ship->GetComponent<Propulsion>();
+	prop->EndAISequentialThrusters();
+	ship->SetWheelState(false);
+	// the way that the bay points, which turns with the station. Not where the ship drifts: a bay far from the middle moves sideways at 5 m/s and more
+	const vector3d ahead = body->GetOrient() * way;
+	// only the main engine: the side nozzles would push the ship off its way
+	const double ang = prop->AIFaceDirection(ahead, 0.0, AutopilotArrival::AIM_SECONDS);
+	prop->SetLinThrusterState(vector3d(0.0, 0.0, ang < 0.05 ? -1.0 : 0.0));
+	return true;
 }
 
 // ok, need thing to step down through bodies and find closest approach
@@ -1277,8 +1308,12 @@ bool AICmdFlyTo::TimeStepUpdate()
 	double maxdecel = m_state ? m_prop->GetAccelFwd() : m_prop->GetAccelRev();
 	// FORK: cs53 -- the gravity here helps or hurts only as far as the target does not fall with the ship
 	const vector3d shipfall = -m_dBody->GetPosition().Normalized() * GetGravityAtPos(m_dBody->GetFrame(), m_dBody->GetPosition());
-	const vector3d targfall = reldir * GetTargetFall(m_dBody->GetFrame(), targframeId, targpos).Dot(reldir); // only along the way: sideways it would lead nearer to the planet
-	maxdecel = AutopilotArrival::BrakingAccel(m_brakeShare * maxdecel, reldir, shipfall, targfall);
+	const vector3d orbitfall = GetTargetFall(m_dBody->GetFrame(), targframeId, targpos);
+	const double brakeTime = sqrt(2.0 * targdist / std::max(m_brakeShare * maxdecel, 1e-3));
+	const double lasting = AutopilotArrival::LastingFall(brakeTime, orbitfall.Length(), targpos.Length());
+	const double share = m_waitForTurns ? 1.0 : 1.0 - AutopilotArrival::ORBIT_RESERVE * (1.0 - lasting);
+	const vector3d targfall = reldir * orbitfall.Dot(reldir) * lasting; // only along the way: sideways it would lead nearer to the planet
+	maxdecel = AutopilotArrival::BrakingAccel(m_brakeShare * share * maxdecel, reldir, shipfall, targfall);
 	bool bZeroDecel = false;
 	if (maxdecel < 0) {
 		maxdecel = 0.0;
@@ -1309,7 +1344,10 @@ bool AICmdFlyTo::TimeStepUpdate()
 	// FORK: cs53 -- the way to a goal in orbit can be clear, but far around the planet the goal moves in another direction than the ship. Matching that
 	// takes long and leads down into the planet. The ship then flew around, turned to the goal too early, sank, and began again until its tank was empty.
 	// So keep flying around until the goal is near enough
-	if (!m_waitForTurns && !m_tangent && body && body->IsType(ObjectType::TERRAINBODY) && targetAlt > erad && !Leaves(m_frameId, targframeId)) {
+	// Not for a goal that belongs to the planet itself, such as a port on its ground: the way there always leads down, and the ship circled above it for ever (B-391)
+	const bool goalOnBody = targframe && targframe->GetBody() == body;
+	if (!m_waitForTurns && !m_tangent && body && body->IsType(ObjectType::TERRAINBODY) && targetAlt > erad && !goalOnBody && !Leaves(m_frameId, targframeId)
+		&& m_dBody->GetPosition().Length() < AutopilotArrival::CHASES_WITHIN * targetAlt) { // farther out it would use up its fuel (B-400)
 		const vector3d pos = m_dBody->GetPosition();
 		const double accel = m_prop->GetAccelFwd(), side = std::min(sidefactor, accel);
 		const vector3d thrust = perpdir * side + reldir * sqrt(accel * accel - side * side) * (curspeed > tt * maxdecel ? -1.0 : 1.0);
@@ -1813,8 +1851,12 @@ bool AICmdFlyAround::TimeStepUpdate()
 	double targetDist = relpos.Length();
 	vector3d shipToTargDir = relpos / targetDist;
 
+	// FORK: cs53 -- beside a station, AICmdFlyTo does it, which looks out for the station. The code below does not (B-368)
+	const Body *near = Frame::GetFrame(m_dBody->GetFrame())->GetBody();
+	const bool besideStation = near && near != m_obstructor && near->IsType(ObjectType::SPACESTATION);
+
 	// if too far away or overshoot -> fly to tangent
-	if (obsdist > 1.1 * m_alt || m_dBody->GetVelocity().Dot(shipToTargDir) < 0) {
+	if (besideStation || obsdist > 1.1 * m_alt || m_dBody->GetVelocity().Dot(shipToTargDir) < 0) {
 		double v;
 		FrameId obsframeId = Frame::GetFrame(m_obstructor->GetFrame())->GetNonRotFrame();
 		vector3d tangent = GenerateTangent(m_dBody, obsframeId, targpos, m_alt);

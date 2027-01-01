@@ -115,7 +115,7 @@ Check it with `claude mcp list`. `pioneer` must be there. In a new session, `/mc
 2. Next time, press **Continue game** in the main menu.
 3. Open your AI app and write again: `Be my copilot in Pioneer. Keep listening for me in the game.` It can be another AI than before.
 
-The AI gets its notes, tells you where you are, and asks for **Let the AI fly**. That permission never comes back by itself.
+The AI gets its notes, tells you where you are, and asks for **Let the AI fly**. That permission never comes back by itself. The one exception is yours to allow: the box "After an automatic start, the AI may fly at once" in the game options, for a game that a script opens. It starts off.
 
 - **After a crash or a closed window** the same three steps work. While an AI is on board, the game saves about every five minutes, in two saved games of its own. Without an AI it saves every five minutes too, in six others, unless autosave is switched off.
 - **The memory belongs to the saved game.** When you load an older one, the AI knows what it knew then.
@@ -157,6 +157,15 @@ away. This needs a radar in your ship and a connected AI. When you have the cont
 The AI sees what your radar screen shows, up to 1,000,000 km. Ask for instance: `What is that ship at 5,000 km?` It can scan a ship only within 100 km. Without a radar it sees
 ships up to 1,000 km, like the labels that you see in space.
 
+### Pictures of the game
+
+The AI can look at the screen: `What is that on my screen?` It gets a picture of what the game shows in its own window, and never anything outside it. The chat says when it takes one.
+
+- **To switch it off:** Options, Game options, AI Copilot control, "The AI may take pictures".
+- **It gets no picture of the system map while ships are shown on it,** because the map shows more than your sensors know, and none while the settings or the saved games are open.
+- **You take one with F12.** On a MacBook, press fn and F12, unless your function keys work without fn. A message names the file.
+- **The files** are in the folder `screenshots` beside the saved games. Of the AI's pictures the game keeps the newest 40.
+
 ### When a pirate asks first
 
 Some pirates name a part of your cargo and give you two minutes. The AI copilot window shows what they want and the time left. The AI hears it too, and tells you
@@ -188,6 +197,11 @@ ask `Can we make a deal with the pirates here?` Each deal shows its terms first,
 
 With a **mining cannon** and a **cargo scoop** on board, tell your copilot: `Mine an asteroid until the hold is full.` The ship flies there, shoots pieces out of the ground and
 catches them. Only asteroids break, and not near a station, where weapons are a crime. **Take controls** ends it at any time.
+
+### Stuck at a station
+
+If the ship is stuck in a station, or the autopilot does not find the way out, tell your copilot: `Get us out of here slowly.` It looks how far the walls are from the hull, pushes the
+ship away, turns it to the exit and flies out from point to point, at 20 m/s at most. The ship stops by itself before a wall. `Hold still` keeps it in one place. **Take controls** ends it at any time.
 
 ### A mask
 
@@ -254,7 +268,7 @@ Then open **another chat** and write: `Be the storyteller for my Pioneer game. F
 - Only the listed commands exist. The AI cannot run scripts in the game, and it cannot press the window's buttons. So, unless you choose full autonomy, it never spends more at a stop than you have set. It cannot change **AI asks about**. The game keeps both, not the AI.
 - One copilot and one storyteller at a time. Another one is refused until the first has gone. Each has a token of its own, and the game refuses
   the storyteller's commands from the copilot, and the copilot's from the storyteller.
-- The AI app sees your ship, the star system and what you write in the window. This server sends nothing anywhere else.
+- The AI app sees your ship, the star system, what you write in the window, and pictures of the game's window unless you switch them off. It may keep copies of the pictures. This server sends nothing anywhere else.
 - `EnableAIBridge=0` in the game's `config.ini` switches the whole thing off.
 
 ## 7. How it works

@@ -346,6 +346,17 @@ static int l_body_get_position_rel_to(lua_State *l)
  * > -- Get relative above terrain altitude to other body
  * > body:GetAltitudeRelTo(otherBody, true)
  */
+// FORK: B-359. Height of a place above the ground of this planet. The place as GetPositionRelTo(planet) gives it
+static int l_body_get_height_at(lua_State *l)
+{
+	const Body *b = LuaObject<Body>::CheckFromLua(1);
+	const vector3d pos = LuaPull<vector3d>(l, 2);
+	if (!b->IsType(ObjectType::TERRAINBODY))
+		return luaL_error(l, "GetHeightAt needs a planet, a moon or a star");
+	LuaPush(l, pos.Length() - static_cast<const TerrainBody *>(b)->GetTerrainHeight(pos.NormalizedSafe()));
+	return 1;
+}
+
 static int l_body_get_altitude_rel_to(lua_State *l)
 {
 	Body *b = LuaObject<Body>::CheckFromLua(1);
@@ -826,6 +837,7 @@ void LuaObject<Body>::RegisterClass()
 		{ "GetVelocityRelTo", l_body_get_velocity_rel_to },
 		{ "GetPositionRelTo", l_body_get_position_rel_to },
 		{ "GetAltitudeRelTo", l_body_get_altitude_rel_to },
+		{ "GetHeightAt", l_body_get_height_at }, // FORK: B-359
 		{ "GetPhysicalRadius", l_body_get_phys_radius },
 		{ "GetAtmosphericState", l_body_get_atmospheric_state },
 		{ "GetLabel", l_body_get_label },
