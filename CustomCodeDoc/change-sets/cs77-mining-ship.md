@@ -45,7 +45,15 @@ To change the price or other numbers, edit `data/ships/heterodon.json`. Ships th
 
 ## 3. Tests
 
-@TESTS77@
+In hidden games on 2027-01-01, on a Mac:
+
+- **Mining:** the test `mining-ship` puts the 17 MW cannon on its mount, mines 10 t of ore on Adrastea and stops above the ground with its hull at 100%. The cannon fits no other slot of the ship.
+- **Open ground:** it landed beside a port on the Moon, with its hull at 100%.
+- **Flights by autopilot, with a full load of 162 t:** a trip of 100 km in 142 s, docking at a station in orbit, a landing on a pad on Mars from orbit, and both takeoffs. At the takeoff from Mars, three test ships started at the same moment and touched, which cost it 0.1% of the hull.
+- **Too much pressure:** it is made for 3 atm, as the Coronatrix. On Titan, with 3.6 atm, both lose hull all the time.
+- **"Ships and parts"** draws it with all slots, flames, gear and the door of the mouth.
+
+**Not tested:** buying one in a shipyard by hand, a fight, a trader who flies it, and the sound.
 
 ## History
 
