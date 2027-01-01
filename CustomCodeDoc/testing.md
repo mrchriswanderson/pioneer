@@ -18,7 +18,7 @@ run does not say that the game looks right.
 CustomCodeBuildScripts/test-mac.sh
 ```
 
-Expected at the end: `Total: 0 FAIL, 44 PASS`, with one PASS for each script in `CustomCodeBuildScripts/tests/`. For one test, name it:
+Expected at the end: `Total: 0 FAIL, 45 PASS`, with one PASS for each script in `CustomCodeBuildScripts/tests/`. For one test, name it:
 `CustomCodeBuildScripts/test-mac.sh --no-build renderer`.
 
 **The tests run one after the other**, so that somebody can play meanwhile. All of them take about one and a half hours, and each result shows as soon as it is known.
@@ -62,6 +62,7 @@ Expected at the end: `Total: 0 FAIL, 44 PASS`, with one PASS for each script in 
 | `gone-cloud` | A hyperspace cloud that is selected on the system map becomes empty, or goes away: the game goes on, and nothing stays selected. The cloud of a ship that left shows its details for two days | 120 s |
 | `time-speed` | The speed stands beside the date, its button is light and pulses, both speeds show when time runs slower than asked, and the color and a line say who set it: docked, paused, on the system map and in flight | 90 s |
 | `destination` | The flight screen, the system map and the atlas show where the ship goes and who flies: the autopilot to a moon, a port, a station and an orbit, the AI copilot, another target picked in flight, and no target. The speed beside the distance is how fast the distance really changes | 120 s |
+| `ship-view` | "Ships and parts" in the main menu draws every ship with each slot chosen, all engines, the landing gear and the tour, and every weapon slot has a place on the hull | 90 s |
 | `beam-saves` | A game that is saved while a beam laser fires, with a shot, a missile, an explosion, a loose piece and hyperspace clouds, loads with all of them. One without the values that cs58 added loads too | 180 s |
 | `show-in-system-map` | The menu of the system overview shows a planet, a moon, a station and the star in the system map, each with its own icon in the middle, and leaves the target alone | 90 s |
 | `copilot-copy` | In the AI copilot window the player's words are green, an order of 4,000 letters reaches the AI whole, "Copy all" copies every message, and the newest one is in sight, but nothing scrolls while text is selected. The clipboard is a stand-in | 90 s |
@@ -119,6 +120,7 @@ A correction after the full run needs the tests of what it touches again, and th
 
 | When | What |
 | --- | --- |
+| 2027-01-01 | `ship-view`. |
 | 2027-01-01 | `ai-button`. |
 | 2027-01-01 | `pioneer-repairs`. |
 | 2027-01-01 | The tests run one after the other, unless you ask for `--jobs` (B-363). |

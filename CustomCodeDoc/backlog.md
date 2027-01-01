@@ -42,7 +42,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-417**. B-335, B-337, B-342, B-348 and B-349 are taken by work or issues that have no entry here yet. B-327 to B-329 are left out, because work that is not merged yet may use them. B-293, B-294 and B-300 to B-303 are left out, because work that is not merged yet may use them. B-287 is taken by work that is not merged yet, and so are B-255, B-232, B-234, B-235, B-283, B-284 and B-295 to B-298.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-417**. B-337, B-342, B-348 and B-349 are taken by work or issues that have no entry here yet. B-327 to B-329 are left out, because work that is not merged yet may use them. B-293, B-294 and B-300 to B-303 are left out, because work that is not merged yet may use them. B-287 is taken by work that is not merged yet, and so are B-255, B-232, B-234, B-235, B-283, B-284 and B-295 to B-298.
   B-181, B-215 and B-222 to B-224 are taken by work that is not merged yet. B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -355,7 +355,7 @@ and the sensors from r4.3 to r4.4. r4 itself, r5 and r6 stay as they are. An ent
 - [ ] **B-397** **A black box for the ship** (Chris, 2026-12-31: "Do we have a black box that records hits?"). Every contact and hit, also without damage: when, where, what, how fast, from which side, the damage and who was flying. In the Log Book (B-387), for the AI copilot, in the saved game, and still there after an escape by pod. For r4. (Proposed) The game reports most contacts already, but not how hard they were: [issue 422](https://github.com/mrchriswanderson/pioneer/issues/422)
 - [x] **B-245** **A brain button that hides and shows the AI copilot window,** on every screen (Chris, 2026-12-30). Done as [cs55](change-sets/cs55-ai-button.md), 2027-01-01 ([PR 161](https://github.com/mrchriswanderson/pioneer/pull/161)): [issue 160](https://github.com/mrchriswanderson/pioneer/issues/160)
 - [ ] **B-373** **Any size for the game window** (Chris, 2026-12-31: "the current width, but I want it to be taller"). (Proposed) For r4: an own width and height in the settings, "as tall as the screen allows", and a window that is resized with the mouse and remembers its size: [issue 376](https://github.com/mrchriswanderson/pioneer/issues/376)
-- [ ] **B-334** **Ships and parts in the main menu:** every ship, its engines and the parts that fit (Chris, 2026-12-30). Built and tested in a hidden game, waits for r3.2 ([PR 307](https://github.com/mrchriswanderson/pioneer/pull/307)). The tests of the lights (B-357) use it: [issue 301](https://github.com/mrchriswanderson/pioneer/issues/301)
+- [x] **B-334** **Ships and parts in the main menu:** every ship, its engines and the parts that fit (Chris, 2026-12-30). Done as [cs76](change-sets/cs76-ship-view.md), 2027-01-01 ([PR 307](https://github.com/mrchriswanderson/pioneer/pull/307)). The tests of the lights (B-357) use it: [issue 301](https://github.com/mrchriswanderson/pioneer/issues/301)
 
 **Maps**
 
@@ -637,6 +637,8 @@ They fly in r7 (B-211, B-214), and you choose parts in r8 (B-213). The details a
 
 - [ ] **B-209** **Ships of their own for each species.** The body in the species file (B-159) decides the look: size, air, heat, gravity, pace. First three ships of one slow, silicon people (sec. 3 and 7 there) (Chris's wish).
   **In r6:** outlines and models first, then one old, empty ship as a find, more than 50 light years out.
+- [ ] **B-335** **Fitted parts are visible on the hull,** the mining cannon first, then the other cannons and the missiles (Chris, 2026-12-30: "like cannons and other items", as his wish was understood). Utility parts, scoops and turrets need a
+  place in the ship models first. (Proposed) No release yet: [issue 302](https://github.com/mrchriswanderson/pioneer/issues/302), [cs76](change-sets/cs76-ship-view.md) sec. 5
 - [ ] **B-210** **A generator that makes ships from parts,** before a release and not in the running game: model, nozzles, points for guns and cameras, collision shape, and mass, thrust and cargo that follow from the parts. A test
   checks that each ship fits its docking bay, turns and is fair. By what was read, no C++ (sec. 2 and 6) (Claude)
 
@@ -1069,6 +1071,7 @@ Refining on board (B-153) and metal for your own station (B-155) are in r6.1. **
 | 2027-01-01 | **r4.1 is the first story release now** (Chris, form cloud-0101-2a64), because it makes playing more fun soonest. The AI copilot moves from r4.1 to r4.2, trading, parts and crew from r4.2 to r4.3, and the sensors from r4.3 to r4.4. Older rows keep the release of their day. |
 | 2027-01-01 | New, for r4.1: B-415, people who remember you, and B-416, people to find on stations. B-414, job roles, is in r4.1 too (Chris). |
 | 2027-01-01 | New, no release yet: B-414, job roles to sign up for, such as driver, miner and fighter (Chris). |
+| 2027-01-01 | Done for r4: B-334, ships and parts in the main menu. New: B-335, parts that are visible on the hull (Chris). |
 | 2027-01-01 | Done for r4: B-245, the brain button for the AI copilot window. |
 | 2027-01-01 | r3.2 is published (Chris). r4 is next. |
 | 2027-01-01 | Done for r4: B-275, five repairs from Pioneer, with B-271. |

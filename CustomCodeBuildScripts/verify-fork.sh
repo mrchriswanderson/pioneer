@@ -3,8 +3,8 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/verify-fork.sh
-# Version: 1.50.0
-# Changed: 2027-01-01 12:55:00 PM PST
+# Version: 1.51.0
+# Changed: 2027-01-01 01:10:00 PM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   Is this fork still in order? Run it before every hand-off and during every upstream merge.
@@ -324,6 +324,10 @@ check_guards() {
   g "cs55 the flight screen has the button" 1 "if AiButton.button() then ui.sameLine() end" data/pigui/modules/autopilot-window.lua
   g "cs55 the system map has the button" 1 "^		AiButton.button()" data/pigui/modules/system-view-ui.lua
   g "cs55 the galaxy map has the button" 1 "^			AiButton.button()" data/pigui/views/map-sector-view.lua
+  g "cs76 the main menu has the button" 1 "mainTextButton(ShipView.label" data/pigui/views/mainmenu.lua
+  g "cs76 the spinner runs engines and animations for Lua" 6 '"hasTag"\|"isTagInFront"\|"setThrusterColors"\|"setThrust"\|"hasAnimation"\|"setAnimation"' src/pigui/LuaModelSpinner.cpp
+  g "cs76 the clear color is 0 to 1" 1 'clearColor.r / 255.f' src/graphics/opengl/RenderStateCache.cpp
+  g "cs76 the spinner shows the thrust" 1 'm_model->SetThrust(m_linearThrust, m_angularThrust);' src/pigui/ModelSpinner.cpp
   g "cs38 the key has a name" 1 '"BIND_MAP_FIND_MY_SHIP"' data/lang/input-core/en.json
   g "cs39 the front page says that this is a changed version" 1 'This is an independent, changed version of' README.md
   g "cs41 star colors are our own" 1 'm_starColor = StarColor::FromTemperature(m_averageTemp);' src/galaxy/SystemBody.cpp
@@ -433,4 +437,5 @@ echo "Total: $FAILS FAIL, $WARNS WARN"
 # 2026-12-31 - 1.48.0: The headers of the Markdown files must be YAML.
 # 2027-01-01 - 1.49.0: Guards for cs88.
 # 2027-01-01 - 1.50.0: Guards for cs55.
+# 2027-01-01 - 1.51.0: Guards for cs76.
 #-------------------------------------------------------------------------------------/

@@ -20,6 +20,13 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2027-01-01 -- Ships and parts in the main menu, for r4
+
+**Work item:** B-334, [issue 301](https://github.com/mrchriswanderson/pioneer/issues/301), and B-335, [issue 302](https://github.com/mrchriswanderson/pioneer/issues/302)
+**Status:** `LIVE-VERIFIED` in hidden games
+
+- [cs76](change-sets/cs76-ship-view.md): a view of every ship with its engines, landing gear, paint, numbers and the parts that fit each slot. Sec. 5 there has the plan for parts that are visible on the hull.
+
 ## 2027-01-01 -- A button for the AI copilot, for r4
 
 **Work item:** B-245, [issue 160](https://github.com/mrchriswanderson/pioneer/issues/160)

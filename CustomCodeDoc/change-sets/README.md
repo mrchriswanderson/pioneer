@@ -12,7 +12,7 @@ metadata:
 **What this is.** Every change we carry in one of upstream's files. Check each upstream merge against it, because a merge
 can undo a change without any error.
 
-**The next number is cs88.** cs86 is on a branch of its own. cs78 and cs83 are on branches of their own. cs13 was not used here. cs28, cs31, cs43, cs44, cs46, cs48 to cs50, cs60, cs65 to cs71, cs73 and cs75 to cs77 are on branches of their own or kept for one. cs64 is a design only. Numbers are never used twice.
+**The next number is cs88.** cs86 is on a branch of its own. cs78 and cs83 are on branches of their own. cs13 was not used here. cs28, cs31, cs43, cs44, cs46, cs48 to cs50, cs60, cs65 to cs71, cs73 and cs75 and cs77 are on branches of their own or kept for one. cs64 is a design only. Numbers are never used twice.
 
 | # | Change set | Status | Document | Work item |
 | --- | --- | --- | --- | --- |
@@ -32,6 +32,7 @@ can undo a change without any error.
 | cs82 | Select and copy text in the AI copilot window, and the player's words in green | `LIVE-VERIFIED` | [cs82-copilot-copy.md](cs82-copilot-copy.md) | B-362 |
 | cs81 | The AI takes pictures of the game, and F12 for the player | `LIVE-VERIFIED` | [cs81-ai-pictures.md](cs81-ai-pictures.md) | B-246 |
 | cs80 | The arrow keys turn the camera | `LIVE-VERIFIED` | [cs80-arrow-keys.md](cs80-arrow-keys.md) | B-356, B-358 |
+| cs76 | Ships and parts in the main menu | `LIVE-VERIFIED` | [cs76-ship-view.md](cs76-ship-view.md) | B-334 |
 | cs74 | A flight recorder for the AI copilot | `LIVE-VERIFIED` | [cs74-flight-recorder.md](cs74-flight-recorder.md) | B-329 |
 | cs72 | A clear color for the target on the flight screen, and a line that says what was targeted | `LIVE-VERIFIED` | [cs72-clear-target.md](cs72-clear-target.md) | B-319 |
 | cs63 | How fast the ship gets closer to its destination | `LIVE-VERIFIED` | [cs63-closing-speed.md](cs63-closing-speed.md) | B-295 |
@@ -135,6 +136,7 @@ What an upstream merge could break, per change set.
 - **cs82:** a new version of Dear ImGui may break lines in `InputTextMultiline` in another way, or allow a width of 0 for the scrollbar. Then the selection no longer lies on the text: `unit` fails. Upstream may also change the buffer in `l_pigui_input_text`.
 - **cs81:** upstream may change `Screendump`, how `GuiApplication` ends a frame, or the keys in `Pi::HandleKeyDown`. A picture must still be read before `SwapBuffers`. A new layer of the system map that shows what the sensors do not know belongs into `ShowsShips`. Then run the test `ai-pictures`.
 - **cs80:** upstream may let an axis hold two keys per direction, or give the arrow keys another job. Then drop our four `...Second` axes. It may also sign up for the keys of the system map itself: then drop `SetKeysActive`. Then run the test `arrow-keys`.
+- **cs76:** upstream may add a button to the main menu, or give `ModelSpinner` thrust, animations or attached parts itself: then use theirs in `ship-view.lua` and drop ours. Then run the test `ship-view`.
 - **cs74:** upstream may change `Propulsion::GetActualLinThrust` or `GetAngThrusterState`, or give scripts the turning itself: then drop ours. It may change `VICINITY_MIN` in `src/ShipAICmd.cpp`: take the new number into `data/libs/ShipData.lua`. Then run the test `flight-recorder`.
 - **cs57:** upstream may add an autopilot command that flies to a place: give it `GetDestination`. It may also change `drawGroupIcons` or `displayOnScreenObjects` in `system-view-ui.lua`. Then run the test `destination`.
 - **cs56:** upstream may change the buttons in `time-window.lua`, or show the speed itself: then drop ours. It may also change the distances in `Game::UpdateTimeAccel`: take the new ones into `time-info.lua`. Then run the test `time-speed`.
@@ -174,6 +176,7 @@ What an upstream merge could break, per change set.
 
 | When | What |
 | --- | --- |
+| 2027-01-01 | cs76. |
 | 2027-01-01 | cs55. |
 | 2026-12-31 | cs86. |
 | 2026-12-31 | cs85. |
