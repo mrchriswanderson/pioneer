@@ -3,8 +3,8 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/verify-fork.sh
-# Version: 1.48.0
-# Changed: 2026-12-31 05:01:52 PM PST
+# Version: 1.49.0
+# Changed: 2027-01-01 05:52:05 AM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   Is this fork still in order? Run it before every hand-off and during every upstream merge.
@@ -281,6 +281,13 @@ check_guards() {
   g "cs81 scripts can ask if the map shows ships" 1 '"ShowsShips"' src/lua/LuaSystemView.cpp
   g "cs81 the check boxes for the AI are in the settings" 1 'ipairs(AiLimits.boxes)' data/pigui/modules/settings-window.lua
   g "cs81 the game itself refuses a picture" 1 "AiLimits.check('pictures')" data/modules/AIBridge/Pictures.lua
+  g "cs88 a spin is stopped while the ship turns" 2 '0.0 : -cav.[xy] / frameAccel' src/ship/Propulsion.cpp
+  g "cs88 gravity counts in the direction of the thrust" 1 'std::copysign(thrust\[axis\], reqdiffvel\[axis\]) + extForce\[axis\]' src/ship/Propulsion.cpp
+  g "cs88 the entrance of a station is no wall for a ship that leaves" 1 's->ManualDocking() || !mayDock' src/SpaceStation.cpp
+  g "cs88 the game hears when a button or key is let go over a window" 2 'FORK: cs88' src/core/GuiApplication.cpp
+  g "cs88 held keys are let go when a menu opens" 1 'void Manager::EnableBindings' src/Input.cpp
+  g "cs88 the fuel scoop fills the main tank" 1 'SetFuel(toTank >= space' src/Ship.cpp
+  g "cs88 and then the hold" 1 'function Ship:OnScoopFuel' data/libs/Ship.lua
   g "cs86 F2 goes back to the last map" 1 'if onmap then current_map_view = current_view end' data/pigui/modules/fx-window.lua
   g "cs85 no option of the start decides what the AI may do" 1 'key.compare(0, 5, "AiMay") == 0' src/GameConfig.cpp
   g "cs85 the AI may not fly by itself from the start" 1 'map."AiMayFlyAtStart". = "0"' src/GameConfig.cpp
@@ -421,4 +428,5 @@ echo "Total: $FAILS FAIL, $WARNS WARN"
 # 2026-12-31 - 1.46.0: Guards for cs85.
 # 2026-12-31 - 1.47.0: Guard for cs86.
 # 2026-12-31 - 1.48.0: The headers of the Markdown files must be YAML.
+# 2027-01-01 - 1.49.0: Guards for cs88.
 #-------------------------------------------------------------------------------------/

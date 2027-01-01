@@ -365,6 +365,16 @@ void ClearInputFrameState(InputFrame *frame)
 	}
 }
 
+// FORK: cs88 -- CustomCodeDoc/change-sets/cs88-pioneer-repairs.md. A key that is held while a menu opens counts as let go
+void Manager::EnableBindings(bool enabled)
+{
+	if (m_enableBindings && !enabled) {
+		for (auto *frame : m_inputFrames)
+			ClearInputFrameState(frame);
+	}
+	m_enableBindings = enabled;
+}
+
 bool Manager::HasInputFrame(InputFrame *frame)
 {
 	return std::count(m_inputFrames.begin(), m_inputFrames.end(), frame) > 0;
@@ -902,3 +912,9 @@ float Manager::GetMoveSpeedShiftModifier()
 	if (KeyState(SDLK_RSHIFT)) return 10.f;
 	return 1;
 }
+
+//====================================================================================\
+// Change Log (oldest first; add new entries at the end)
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+// 2027-01-01 - cs88: Keys that are held while a menu opens count as let go.
+//------------------------------------------------------------------------------------/

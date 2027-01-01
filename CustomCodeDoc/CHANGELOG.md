@@ -20,6 +20,14 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2027-01-01 -- Five repairs from Pioneer
+
+**Work item:** B-275, [issue 201](https://github.com/mrchriswanderson/pioneer/issues/201), and B-271, [issue 187](https://github.com/mrchriswanderson/pioneer/issues/187)
+**Status:** `LIVE-VERIFIED` in hidden games, for r4
+
+- [cs88](change-sets/cs88-pioneer-repairs.md): a ship on autopilot stops rolling and does not hang above its pad, the entrance of a station is no wall for a ship that leaves, the guns stay silent while the ship only turns, and the fuel scoop fills the main tank to 100%.
+- The code is by Sam Hopkins, from proposals to the original Pioneer, and adapted to ours.
+
 ## 2027-01-01 -- The tests run one after the other
 
 **Work item:** B-363, [issue 349](https://github.com/mrchriswanderson/pioneer/issues/349)
