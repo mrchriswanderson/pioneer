@@ -227,7 +227,9 @@ check_guards() {
   g "cs38 markers in SystemView.h" 4 'FORK: cs38' src/SystemView.h
   g "cs38 the system map has the button and the rings" 4 'FORK: cs38' data/pigui/modules/system-view-ui.lua
   g "cs38 the galaxy map has the button" 1 "^			FindMyShip.button()" data/pigui/views/map-sector-view.lua
-  g "cs53 the autopilot knows that a moon falls too" 1 'BrakingAccel(m_brakeShare \* maxdecel, reldir, shipfall, targfall)' src/ShipAICmd.cpp
+  g "cs53 the autopilot knows that a moon falls too" 1 'BrakingAccel(m_brakeShare \* share \* maxdecel, reldir, shipfall, targfall)' src/ShipAICmd.cpp
+  g "cs53 the fall of a station around its planet does not help to brake for long" 1 'AutopilotArrival::LastingFall(brakeTime' src/ShipAICmd.cpp
+  g "cs53 a ship from far away brakes before it flies around the planet" 1 'AutopilotArrival::CHASES_WITHIN \* targetAlt' src/ShipAICmd.cpp
   g "cs53 the autopilot brakes while it turns" 3 'EndAISequentialThrusters(); // FORK: cs53' src/ShipAICmd.cpp
   g "cs53 an orbit has a goal" 1 'return m_obstructor; } // FORK: cs53' src/ShipAICmd.h
   g "cs53 the autopilot aims gently" 2 'AIFaceDirection(.*, 0.0, aimTime);' src/ShipAICmd.cpp

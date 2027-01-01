@@ -41,7 +41,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-408**. B-400 is kept for the correction of the braking. B-335, B-337, B-342, B-348, B-349 and B-380 are taken by work or issues that have no entry here yet. B-327 to B-329 are left out, because work that is not merged yet may use them. B-293, B-294 and B-300 to B-303 are left out, because work that is not merged yet may use them. B-287 is taken by work that is not merged yet, and so are B-255, B-232, B-234, B-235, B-283, B-284 and B-295 to B-298.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-409**. B-335, B-337, B-342, B-348, B-349 and B-380 are taken by work or issues that have no entry here yet. B-327 to B-329 are left out, because work that is not merged yet may use them. B-293, B-294 and B-300 to B-303 are left out, because work that is not merged yet may use them. B-287 is taken by work that is not merged yet, and so are B-255, B-232, B-234, B-235, B-283, B-284 and B-295 to B-298.
   B-181, B-215 and B-222 to B-224 are taken by work that is not merged yet. B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -920,9 +920,11 @@ above: what you build could count for its track (B-140). A station of your own (
 - [x] **B-368** **Bug** ([issue 365](https://github.com/mrchriswanderson/pioneer/issues/365)): the way out of B-349 did not count for an order for a high orbit, so the ship hit Clarke's Station again (Chris's flight in test copy 8). Corrected for all orders in one place, for r3.2. In 162 departures of 23 kinds of ships for a high orbit nothing was hit
 - [x] **B-377** **Bug** ([issue 384](https://github.com/mrchriswanderson/pioneer/issues/384)): after a lost ship the AI copilot could not go on (Chris: "Need to have a way AI Copilot can take control"). It sees the escape pod now, and can go to the station at once. Tested in hidden games, `escape-pod` ([cs29](change-sets/cs29-escape-pod.md) sec. 6). For r3.2
 - [x] **B-376** **Bug** ([issue 382](https://github.com/mrchriswanderson/pioneer/issues/382)): after a slow exit at the back of its bay, an order within 120 seconds of the launch flew the ship straight back through Clarke's Station, and it was lost (test copy 9). The way out of B-349 and B-368 now ends when the ship is not on it
+- [x] **B-400** **Bug** ([issue 444](https://github.com/mrchriswanderson/pioneer/issues/444)): on autopilot a ship braked too late for a station near a planet, or sank to 133 km over Haas Settlement (test copies of r3.2). Two corrections of r3.2 went too far there. In r3.2, cs53
 - [x] **B-402** **Bug** ([issue 435](https://github.com/mrchriswanderson/pioneer/issues/435)): on autopilot a ship could strike the largest stations in orbit while it docked, and was lost at Metzger Orbiter (test copy 10). The autopilot kept 4 km from the middle of every station, and the largest reach out 6.8 km. r3.1 has it too. In r3.2, cs53
-- [ ] **B-403** **Bug** ([issue 436](https://github.com/mrchriswanderson/pioneer/issues/436)): on autopilot a ship can miss a station that is behind its planet when it arrives, and lose height and fuel. Aim for where the station will be. r3.1 has it too. For r4
+- [ ] **B-403** **Bug** ([issue 436](https://github.com/mrchriswanderson/pioneer/issues/436)): on autopilot a ship can miss a station that is behind its planet when it arrives, and lose height and fuel. Aim for where the station will be. A full DSMiner, too weak to hold itself near Earth, can be lost there. r3.1 has it too. For r4
 - [ ] **B-404** **A softer start when the ship leaves a station** ([issue 438](https://github.com/mrchriswanderson/pioneer/issues/438); Chris: "it seemed to jerk out of the station like it hit something"). For r4
+- [ ] **B-408** **Bug** ([issue 445](https://github.com/mrchriswanderson/pioneer/issues/445)): on autopilot a ship with less than 25% fuel creeps the last way to its station, because the order keeps that fuel back. r3.1 has it too. For r4
 - [ ] **B-405** **Bug** ([issue 437](https://github.com/mrchriswanderson/pioneer/issues/437)): on autopilot a ship often touches the edge of its bay while it docks, mostly with 0 to 3% loss of hull. For r4
 - [x] **B-391** **Bug** ([issue 410](https://github.com/mrchriswanderson/pioneer/issues/410)): a ship on autopilot went back and forth high above Histone, a port on the ground, and never came down (test copy 10). The correction for B-300 also worked for ports on the ground. In r3.2, cs53
 - [x] **B-341** **Bug** ([issue 318](https://github.com/mrchriswanderson/pioneer/issues/318)): time jumped between 100x and 10x beside a moon, and the ship sank towards it and burned its fuel (Chris's flight, 2026-12-30). In r3.2, cs53
@@ -1039,6 +1041,7 @@ Refining on board (B-153) and metal for your own station (B-155) are in r6.1. **
 
 | When | What |
 | --- | --- |
+| 2026-12-31 | New: B-400, braking too late for a station near a planet, for r3.2. B-408, creeping with little fuel, for r4. |
 | 2026-12-31 | B-407: the very likely cause is found, the map's own clock was stopped. |
 | 2026-12-31 | New: B-402, a ship strikes the largest stations, for r3.2. B-403 to B-405 for r4. |
 | 2026-12-31 | New: B-401, the AI copilot knows the local rules, for r4.1 (Chris). B-400 is kept for the correction of the braking. |

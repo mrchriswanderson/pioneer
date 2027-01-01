@@ -194,12 +194,14 @@ metadata:
 - **Each bug now gets an issue on GitHub** (Chris): [README](README.md) sec. 3.
 - **Time no longer jumps up and down beside a moon** (B-341), and the ship first flies around the moon that it leaves. Before, it sank towards Amalthea at full thrust.
 - **The ship no longer gets stuck near a planet** (B-300), when the station it flies to is far around it. r3.1 has the same fault.
+- **The ship brakes in time for a station near a planet** (B-400), and no longer sinks low over the planet on the way there. In the test copies of r3.2 it could fly past at 80 km/s, or come down to 133 km. r3.1 does not have this fault.
+- **Known fault, for r4** (B-403): a ship that is too weak to hold itself near a planet, such as a full DSMiner at Earth, can be lost when the autopilot flies it to a station in a low orbit there. Fly the last part by hand, or go to another station. Other heavy ships can need a lot of fuel to catch such a station. r3.1 has both.
 - **The autopilot keeps clear of the largest stations** (B-402). When it docked at one that reaches out almost 7 km, it could fly into it at 200 m/s and more. r3.1 has this fault too.
 - **A ship comes down to a port on the ground** (B-391). In the test copies of r3.2 it could go back and forth high above the port and never land, because of the correction for B-300. r3.1 does not have this fault.
 - **Turning at 1x burns far less fuel** (B-251), also beside a turning orbital station.
 - **The messages about time** name the right body, do not repeat all the time (B-340, B-341), and say that time stays slow when the body is the goal.
 - **At 1x the autopilot no longer coasts while it turns** (B-298), so a heavy ship brakes in time beside its station. The crash of 2026-12-30 beside the port of Thebe is not repeated, so its cause is not proven.
-- **New limits (Chris, 2026-12-31):** 10,000x until 6 hours before the arrival, 1,000x until 30 minutes, 100x until 4 minutes, 10x until 1 minute, then 1x.
+- **New limits (Chris, 2026-12-31):** 10,000x until 1 hour before the arrival, 1,000x until 10 minutes, 100x until 2 minutes, 10x until 30 seconds, then 1x.
 - **Out of a station:** a ship flies straight on until it is out (B-349). This counts for every order, also for an orbit (B-368), and ends when the ship has left on the other side with a slow move (B-376). In the test copies of r3.2 it turned around inside a large station and flew into the wall. r3.1 does not have this fault.
 - **On the way into an orbit** time no longer goes back to 1,000x too early (B-296). The way down to a mining site keeps more braking in reserve.
 
