@@ -270,6 +270,8 @@ check_guards() {
   g "cs79 the wall of a station that turns moves too" 1 'MovesAlongWith(wall)' src/Space.cpp
   g "cs79 the ship of the player says when it moves along" 1 'bool Player::MovesAlongWith' src/Player.cpp
   g "cs79 scripts can start one, and measure" 7 '}, // FORK: cs79' src/lua/LuaShip.cpp
+  g "cs79 a turn looks with the whole hull" 3 'TouchedSurfaces(' src/ShipAICmdMove.cpp
+  g "cs79 and the pad does not hide a wall" 1 'size_t max_contacts = 8' src/collider/Geom.h
   g "cs82 scripts can draw text that can be selected" 1 '"SelectableText", l_pigui_selectable_text' src/lua/LuaPiGui.cpp
   g "cs82 a long order fits into an input line" 1 'char buffer\[8192\]; // FORK: cs82' src/lua/LuaPiGui.cpp
   g "cs82 the scripts know the two functions" 2 'FORK: cs82' data/pigui/libs/forwarded.lua

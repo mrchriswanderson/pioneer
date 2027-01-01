@@ -93,8 +93,6 @@ Expected at the end: `Total: 0 FAIL, 46 PASS`, with one PASS for each script in 
 
 The end of its output is shown, and all of it is in `build/test-logs/<test>.log`.
 
-**Known:** `slow-moves` fails with "it turns left beside the wall: stopped, the ship touched" when the ship gets a narrow bay. That is a fault of the game, [issue 459](https://github.com/mrchriswanderson/pioneer/issues/459).
-
 ## 4. The runner itself
 
 Tried on 2026-12-25 with stand-ins:
@@ -121,6 +119,7 @@ A correction after the full run needs the tests of what it touches again, and th
 
 | When | What |
 | --- | --- |
+| 2027-01-01 | `slow-moves` turns beside a wall in three bays (B-413), and its limit is 900 seconds. |
 | 2027-01-01 | `mining-ship`. |
 | 2027-01-01 | `ship-view`. |
 | 2027-01-01 | `ai-button`. |
