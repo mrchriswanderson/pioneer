@@ -239,7 +239,8 @@ check_guards() {
   g "cs53 an orbit looks out for the station beside the ship" 1 'if (besideStation ||' src/ShipAICmd.cpp
   g "cs53 a ship knows that it just left its bay" 1 'm_leftBayAt = Pi::game->GetTime(); // FORK: cs53' src/Ship.cpp
   g "cs53 time does not jump up and down" 1 'GetTime() < m_notFasterBefore' src/Game.cpp
-  g "cs53 markers in ShipAICmd.cpp" 20 'FORK: cs53' src/ShipAICmd.cpp
+  g "cs53 the autopilot keeps clear of the whole station" 1 'ParkingDistance() + 1000.0, body->GetPhysRadius());' src/ShipAICmd.cpp
+  g "cs53 markers in ShipAICmd.cpp" 21 'FORK: cs53' src/ShipAICmd.cpp
   g "cs53 the autopilot slows time down" 1 'SlowDownForAutopilot(newTimeAccel);' src/Game.cpp
   g "cs53 scripts can ask why, and overrule it" 2 '}, // FORK: cs53' src/lua/LuaGame.cpp
   g "cs47 the police forget a target that is gone" 2 "dropGoneTarget() -- FORK: cs47" data/modules/PolicePatrol/PolicePatrol.lua
