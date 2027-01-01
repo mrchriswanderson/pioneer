@@ -9,6 +9,8 @@ metadata:
 
 # The mission agent and the story engine
 
+> **Since 2026-12-31 (Chris):** the storyline moved from r5 to r6. Where this document says r5 for characters and stories, read r6.
+
 **What this is.** The smallest agent that could make missions in r2 (B-069), how the game can read missions and stories from files, and how stories
 (B-070) and a cloud version (B-071) grow from it. How the code works today is in [how-missions-work.md](how-missions-work.md). **What this is not:** code. The design is Claude's proposal for Chris's idea of 2026-12-26.
 

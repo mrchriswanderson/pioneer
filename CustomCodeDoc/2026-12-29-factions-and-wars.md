@@ -9,6 +9,8 @@ metadata:
 
 # Factions, wars, and people who belong somewhere
 
+> **Since 2026-12-31 (Chris):** the storyline moved from r5 to r6. Where this document says r5 for people, their homes and creatures, read r6.
+
 **What this is.** One design for B-195 to B-201 in the [backlog](backlog.md). **What this is not:** code, or a promise. Everything is Claude's proposal, unless it says Chris.
 Every number is a first guess, to be tuned in play.
 

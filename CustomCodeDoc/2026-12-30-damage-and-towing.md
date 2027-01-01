@@ -179,7 +179,7 @@ A weaker ship uses its fuel as well as before, but it speeds up less. A trip in 
 
 ## 6. The ship computer
 
-Sec. 5.9 of the [design for r4](2026-12-29-ship-computer-and-sensors.md) gives each device a data sheet with `working`. Engines join it:
+Sec. 5.9 of the [ship computer design](2026-12-29-ship-computer-and-sensors.md) gives each device a data sheet with `working`. Engines join it:
 
 ```lua
 devices.engines.thrust        -- 0.6: how much of the forward thrust is left

@@ -20,6 +20,14 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2026-12-31 -- The ship computer moves to r5, and the storyline to r6 (documents only)
+
+**Work item:** B-040, B-043 and others, in the [backlog](backlog.md) sec. 4.2 to 4.4
+**Status:** `COMMITTED`, a plan
+
+- **r4** is the game's interface and play. **r5** is the ship computer, its programs and its database. **r5.1**, until now called r4.1, has the drones and arrays. **r6** has the living stories beside the AI captains (Chris).
+- What is neither computer nor story stays in r5 as open, with a proposal for each group. Which sensor work needs the computer is in the [catalog](2026-12-29-sensor-parts.md) sec. 7.1.
+
 ## 2026-12-31 -- The AI copilot hears the radio
 
 **Work item:** B-381, [issue 393](https://github.com/mrchriswanderson/pioneer/issues/393)

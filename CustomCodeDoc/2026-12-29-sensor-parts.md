@@ -9,6 +9,8 @@ metadata:
 
 # Sensor parts, cloaks, and what the radar screen shows
 
+> **Since 2026-12-31 (Chris):** the ship computer is in r5 and no longer in r4, drones and arrays are in r5.1, and the storyline is in r6. Sec. 7.1 says which sensor work needs the computer. Where a table below says r5 for research, lost explorers or creatures, read r6.
+
 **What this is.** The parts list for the sensors of r4 (B-168), with the ping scanner (B-169) and cloaking (B-170) of r5, all in the [backlog](backlog.md). It belongs to the [ship computer design](2026-12-29-ship-computer-and-sensors.md), "the design" here. The physics is in the
 [sensor concept](2026-12-26-sensors-and-ship-computer.md), "the concept". **What this is not:** code. Everything marked **(Proposed)** is Claude's, and every number is a first guess for the test flights.
 
@@ -90,7 +92,7 @@ A radar follows ships. A ping scanner does not. You press a button, it shouts on
 - **Why it reaches farther than a radar (PLAUSIBLE):** it collects its energy for a minute, and it gives up exactness. A radar has to be sure many times in a minute.
 - **"One pulse" of a radar is something else** (step 5 of r4): one normal look, exact, and only as far as that radar sees.
 
-### 2.4 For r4.1
+### 2.4 For r5.1
 
 | Part | Price | Tech level | Described in |
 | --- | --- | --- | --- |
@@ -215,7 +217,7 @@ the sensors are worth nothing, because everybody looks there.
 | **Your radar, some seconds ago** | The square fades, and a circle around it grows: the ship is somewhere in it. Gone after 10 s, or 20 s with a track filter | `42 km +/- 1 km, 6 s ago` |
 | **Infrared or the warning receiver alone** | A line from the middle to the rim, without an end: the direction is known, the distance is not | `burning engine, distance unknown` |
 | **A ping** (r5) | A soft patch without a border, which fades. It cannot be chosen as a target | `something, about 300 km, 20 s ago` |
-| **An array alone** (r4.1) | A hollow square in another color, in a circle as large as the error. The age stands beside it | `ship, 61,000 km +/- 60 km, 12 s old` |
+| **An array alone** (r5.1) | A hollow square in another color, in a circle as large as the error. The age stands beside it | `ship, 61,000 km +/- 60 km, 12 s old` |
 
 - **Color never says it alone.** Solid, hollow, faded, patch and line can be told apart without color.
 - **When the circle is larger than the distance,** the mark becomes a line: only the direction is left.
@@ -285,7 +287,7 @@ The lengths are read from the collision models of the ships. With an error of 50
 | **A transponder** | It names the kind of ship, and so the size. It is only what the ship says |
 | **A target scanner, or nearer than 10 km** | The real one |
 | **Infrared or the warning receiver alone, or a ping** (r5) | None |
-| **An array** (r4.1) | As from the best radar that sees the thing |
+| **An array** (r5.1) | As from the best radar that sees the thing |
 
 - **What this adds to the game:** a raider with a coating looks like a harmless small ship until it is near. And a mask changes what the target scanner says, but not the echo: a "strong" ship that looks 8 m long is worth a doubt.
 - **The AI reads the same,** and no more: `size_m`, `size_error_percent` and the word. Programs get the size in `tracks`. **The exact type of a silent ship has to go** from `pioneer_radar`, and from the estimate of a fight, until the ship is identified
@@ -554,7 +556,7 @@ that is some kind of technology so we know something could be out there." The pi
 
 - **Every ship knows only its own list of tracks:** pirates, police, traders and you. A pirate with an amplifier sees you from 140 km, and you see it with today's radar from 100 km. Then it knows of you first.
 - **Better parts belong to better pilots.** A weak pirate has today's radar. Raiders and veterans have an amplifier or a fast radar, and some an infrared tracker. The police have a long radar where the ship can carry one.
-- **Arrays of others see you too** (r4.1): a station's array sees who flies around it, and a band's array sees who enters its area. That is one more reason to be a friend.
+- **Arrays of others see you too** (r5.1): a station's array sees who flies around it, and a band's array sees who enters its area. That is one more reason to be a friend.
 - **Meetings have to follow from this.** Today a script lets raiders appear 90 to 110 km from you, whether they could know of you or not (`data/modules/PirateTypes/PirateTypes.lua`). From r4 a pirate should come because it noticed you. So a quiet
   ship meets fewer of them, and hiding is worth something in every flight.
 - **The line under the screen says how visible you are,** and why:
@@ -650,7 +652,7 @@ Chris decided on 2026-12-29 that the ping scanner and cloaking come in r5. As Cl
 | Release | Part | Why there |
 | --- | --- | --- |
 | **r4**, step 4 | Others see you by the same rules, and meetings follow from it | It is the same list of tracks |
-| **r4.1** | Arrays of stations and bands that see you | They are the answer to a cloak, so they come first |
+| **r5.1** | Arrays of stations and bands that see you | They are the answer to a cloak, so they come first |
 | **r5** | Ping scanner, levels 1 to 3 | They fit smugglers (B-102) and bounty hunters (B-100). They use "radar on, off and one pulse" from step 5 of r4 |
 | **After research** (B-137), no release yet | Level 4 | It needs relic matter |
 
@@ -664,7 +666,7 @@ Chris, 2026-12-30: "we also can purchase scanner detectors, and other ships migh
 | --- | --- | --- | --- | --- | --- | --- |
 | **1. Radar warning receiver** (sec. 2.2) | The direction, the kind of scan, and whether it follows us | 5 degrees | 1,200 | 7 | r4, step 5 | REAL |
 | **2. Scan locator** | Also how far away the source is, roughly | 1 degree | 3,500 | 8 | r4, step 5 | REAL |
-| **3. Scan analyzer** | Also **which ship** it is, if we have met it before | 1 degree | 8,000 | 10 | r4.1, with the database (B-202) | REAL |
+| **3. Scan analyzer** | Also **which ship** it is, if we have met it before | 1 degree | 8,000 | 10 | r5.1, with the database (B-202) | REAL |
 
 **How level 2 gets a distance.** One direction alone never gives one. There are three ways:
 
@@ -672,7 +674,7 @@ Chris, 2026-12-30: "we also can purchase scanner detectors, and other ships migh
 | --- | --- | --- |
 | **How loud it is** | Each kind of radar has a known power, and a signal gets weaker with the square of the distance. Real receivers do [the same](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/9753123), and only roughly | At once, about 40% off. **A module fools it:** a radar with an amplifier sounds as if it were at half its distance, one with a quiet pulse as if at twice |
 | **Fly sideways** | Two directions from two places cross where the source is. We have to change our own course for it, and the other one must fly straight on meanwhile | 12% off at 100 km, after 20 km sideways. That takes 45 s at 20 m/s2. At 1,000 km the same 20 km are useless |
-| **Two ears** | A drone of our array hears it too (r4.1), and the two directions cross at once | The farther apart, the better |
+| **Two ears** | A drone of our array hears it too (r5.1), and the two directions cross at once | The farther apart, the better |
 
 **How level 3 knows a ship.** No two transmitters are quite alike, and small flaws in the signal [tell one from another](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9003364/). The detector compares them with our records (sec. 12.7) and says "probably the Kestrel, 85%".
 
@@ -722,6 +724,26 @@ The steps are those of the design, sec. 9:
 **Done when:** a pirate with its transponder off is not on the screen at 150 km, but it is with an amplifier at 130 km, and a ship with infrared sees a line toward it from much farther away when its engine burns.
 
 **Not known yet:** what the tracks of all ships cost in speed. How crowded the screen is with transponders in a busy system. Whether sockets inside a sensor look right in the equipment screen, and whether the radar of an old saved game gets them.
+
+### 7.1 Which sensor work needs the ship computer (2026-12-31)
+
+Chris moved the ship computer to r5: "we can focus on the game interface and play". The sensor work stays in r4 for now. **(Proposed) what to do with each:**
+
+| Work | Without the computer? | Recommendation |
+| --- | --- | --- |
+| **B-168**, parts, modules, and a radar screen that shows only what they pick up | **Yes.** Exception: a radar that looks more often helps mostly programs, and aiming only after step 4 | r4: the limits, the amplifier, transponders. The fast and the combat radar with step 4, or in r5 |
+| **B-041**, sensors as limits | **Half.** Range and accuracy count for the screen and the AI. The delay counts for programs | r4: range. r5: the delay |
+| **B-042**, the same limits for pirates | **Yes** | r4, with B-168. Otherwise only the player is limited |
+| **B-225**, mineral scanner | **Yes** | r4 |
+| **B-226**, the size of a thing | **Yes** | r4 |
+| **B-227**, readings, and a guess what it is | **Mostly.** The radar itself can compare the readings with the library. Programs for the radar need the computer | r5. It is large, and its programs and records come there. Only the size (B-226) is needed before |
+| **B-228**, six kinds of rock | **Yes** for the kinds and the ice. Their readings belong to B-227 | r4: the kinds, seen by the mineral scanner. The readings with B-227 |
+| **B-238**, scan detectors | **Levels 1 and 2, yes.** Level 3 needs the database (B-202) | r5, with the infrared tracker and the other silent sensors. Little in r4 depends on it |
+| **B-350**, proximity sensor | **Yes,** for the player and the AI copilot. Only the words for programs wait | r4 |
+| **B-279**, only the hostile ships on the map | **Yes,** but after B-168 | r4 |
+
+**The code that exists** ([PR 106](https://github.com/mrchriswanderson/pioneer/pull/106) and [PR 115](https://github.com/mrchriswanderson/pioneer/pull/115)) was built on top of the computer's branch ([PR 53](https://github.com/mrchriswanderson/pioneer/pull/53)). Its own scripts,
+`Tracks.lua` and `Chase.lua`, do not use the computer. So the part for r4 can move to a branch of its own, without the few lines that the computer and the practice fights need. This was read in the code, not tried.
 
 ## 8. What Chris decided
 
@@ -1137,7 +1159,7 @@ It was run on 2026-12-30 with the game's own Lua, outside the game, with a stand
 
 ### 12.7 Records of what was scanned
 
-The database of the ship computer (B-202) comes in r4 and has types of records ([design](2026-12-29-ship-computer-and-sensors.md) sec. 5.6). In r4.1 the type `object` is added, and it then holds **every object and not only ships:**
+The database of the ship computer (B-202) comes in r5 and has types of records ([design](2026-12-29-ship-computer-and-sensors.md) sec. 5.6). In r5.1 the type `object` is added, and it then holds **every object and not only ships:**
 
 | In a record | Example |
 | --- | --- |
@@ -1147,7 +1169,7 @@ The database of the ship computer (B-202) comes in r4 and has types of records (
 | **Names**, all of them | "MV Dorothea", before that "Kestrel" |
 
 - **A ship with a new name can be recognized** by its readings, but only as "could be the same". Two ships of one kind look alike. A coating or another load changes them.
-- **So the rule of the database changes a little.** In r4 it finds a ship only when that is identified. A contact without a name would get `db.like(t)`: the most similar records, with a percentage.
+- **So the rule of the database changes a little.** At first it finds a ship only when that is identified. A contact without a name would get `db.like(t)`: the most similar records, with a percentage.
 - **Rocks and boxes are gone after a jump,** as the game deletes them. A record of one is a note about a place and not a thing to return to. Asteroids and stations stay.
 - **Records can move on a PMU, and be sold:** stations want data on strange things (B-138).
 
@@ -1261,8 +1283,8 @@ Chris, 2026-12-30: "Have a bunch of different elements and other things and add 
 
 | Release | Part |
 | --- | --- |
-| **r4** | Readings of radar and laser, and of infrared with step 5. Six kinds of rock, ice among them. What a rock holds. The guess, the common library, the link, radar programs, and what the AI reads |
-| **r4.1** | Records of every object, in the database of r4 (B-202) |
+| **r4** | Readings of radar and laser, and of infrared with step 5. Six kinds of rock, ice among them. What a rock holds. The guess, the common library, the link, and what the AI reads. Radar programs come with the ship computer, in r5 |
+| **r5.1** | Records of every object, in the database of r5 (B-202) |
 | **r5** | Mass and density. Learning from logs, PMUs, parts and own scans. Wrecks, debris, lost boxes, relics and the first creature. Three new goods |
 
 **The work,** a guess: readings and the guess are one change set, in scripts. The page on the screen, the link and the programs are one more each. The library of ships can be worked out from the game's own data, and that of rocks is short. Together it makes r4 clearly larger.
@@ -1271,12 +1293,13 @@ Chris, 2026-12-30: "Have a bunch of different elements and other things and add 
 
 **Not known yet:** whether the numbers are fun or only work. How often the guess is wrong in real flights: it has to be measured with a few hundred contacts, as the fights were. Whether spin says anything useful about ships.
 
-**Open, for Chris:** is this what you mean, and does the split into r4, r4.1 and r5 fit, also for the objects and elements?
+**Open, for Chris:** is this what you mean, and does the split into r4, r5.1 and r5 fit, also for the objects and elements?
 
 ## History
 
 | When | What |
 | --- | --- |
+| 2026-12-31 | New, sec. 7.1: which sensor work needs the ship computer, which is in r5 now (Chris). The recommendation is a proposal. |
 | 2026-12-31 | New, sec. 5.11: the path of a ship only when you click it (Chris). How it works is a proposal. |
 | 2026-12-31 | Sec. 5.10: the gray circle around a station is decided, icons stay as they are, and ships get no circles (Chris). The station's sphere starts on: a proposal. |
 | 2026-12-31 | New, sec. 5.10: how large a station is on the system map, the distance under the ship, and the spheres (Chris). The number without words is decided, the rest is a proposal. |
