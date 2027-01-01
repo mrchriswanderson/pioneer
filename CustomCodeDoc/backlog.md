@@ -344,7 +344,7 @@ ship computer. The ship computer itself is in r5 (Chris, 2026-12-31: "we can foc
 - [ ] **B-237** **Details of a ship on the system map**, which should become "a go to place to do things" (Chris): a click on the info panel shows more, "like distance speed, mass" (Chris, 2026-12-30). Today it shows the type, and with a target scanner hyperdrive, mass and cargo. (Proposed) Also closing
   speed, course, time to reach it, hull and shields, how old and how sure each value is, and buttons to target it or fly there. Only what our sensors or its beacon provide. **r4 (Chris, 2026-12-31)**: [design](2026-12-29-sensor-parts.md) sec. 5.5
 - [ ] **B-399** **Bug:** the screen does not show the guns, shield generators and missiles that the advanced target scanner finds. Only the AI sees them. One more line in the panel of B-389: [issue 149](https://github.com/mrchriswanderson/pioneer/issues/149)
-- [ ] **B-407** **Bug, cause not found:** the system map moved wildly while the AI copilot flew to Metzger Orbiter (Chris, 2026-12-31: "it was all over the place"; test copy 12). What was checked and what is still possible: [issue 439](https://github.com/mrchriswanderson/pioneer/issues/439)
+- [ ] **B-407** **Bug:** the system map moved wildly while the AI copilot flew to Metzger Orbiter (Chris, 2026-12-31: "it was all over the place"; test copy 12). Very likely cause: one click on a time button of the map stops its clock, and then it works out a wrong past for a ship whose engines run. For r4: [issue 439](https://github.com/mrchriswanderson/pioneer/issues/439)
 - [ ] **B-406** **A button that saves what just happened** (Chris, 2026-12-31: "Not a key, but a button on the screen"). In every view. One folder with the last 60 seconds of the flight and of the view, a picture, a saved game and the log. For r4. (Proposed) In the bar at the top: [issue 440](https://github.com/mrchriswanderson/pioneer/issues/440)
 - [ ] **B-397** **A black box for the ship** (Chris, 2026-12-31: "Do we have a black box that records hits?"). Every contact and hit, also without damage: when, where, what, how fast, from which side, the damage and who was flying. In the Log Book (B-387), for the AI copilot, in the saved game, and still there after an escape by pod. For r4. (Proposed) The game reports most contacts already, but not how hard they were: [issue 422](https://github.com/mrchriswanderson/pioneer/issues/422)
 - [ ] **B-245** **A brain button that hides and shows the AI copilot window,** on every screen (Chris, 2026-12-30). Built and tested in hidden games, waits for r3.2 ([PR 161](https://github.com/mrchriswanderson/pioneer/pull/161)): [issue 160](https://github.com/mrchriswanderson/pioneer/issues/160)
@@ -1039,6 +1039,7 @@ Refining on board (B-153) and metal for your own station (B-155) are in r6.1. **
 
 | When | What |
 | --- | --- |
+| 2026-12-31 | B-407: the very likely cause is found, the map's own clock was stopped. |
 | 2026-12-31 | New: B-402, a ship strikes the largest stations, for r3.2. B-403 to B-405 for r4. |
 | 2026-12-31 | New: B-401, the AI copilot knows the local rules, for r4.1 (Chris). B-400 is kept for the correction of the braking. |
 | 2026-12-31 | B-289: a choice of who the AI is, with a frame for the testing AI (Chris). Three roles: First officer, Ship's robot, Test pilot. The details are proposals, with a test plan. |
