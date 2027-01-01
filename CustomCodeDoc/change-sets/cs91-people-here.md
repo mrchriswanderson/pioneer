@@ -77,9 +77,9 @@ A search is a mission of the type `Search`. Its deed ([cs89](cs89-deeds.md)) has
 | Test | Result |
 | --- | --- |
 | `people`, with the real scripts and files, and stand-ins for the world | 85 checks, no failure. 37 of them are for this |
-| In a running game | **Not done yet** |
+| In a running game | The list, a talk, the start of the search and the list of missions were opened in a hidden game, with the test `people-here` of [cs92](https://github.com/mrchriswanderson/pioneer/blob/cs/92-driver/CustomCodeDoc/change-sets/cs92-driver.md). It found two faults, now repaired: the buttons of a talk did nothing, and a search showed a deadline in the past |
 
-**Not tested:** how the list looks, and if the lobby has room for it in a small window. Nothing was seen on a screen yet.
+The list has room in a window of 1280 x 720, with five people. **Not tested:** eight people, and a search from start to end.
 
 ## History
 
