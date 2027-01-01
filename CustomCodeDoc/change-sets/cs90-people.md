@@ -70,11 +70,11 @@ New fields of a mission file. An AI cannot send them, because it does not know w
 | Test | Result |
 | --- | --- |
 | `people`, with the real scripts and mission files, and stand-ins for the world | 48 checks, no failure |
-| In a running game | **Not done yet** |
+| In a running game | A person who remembers was met in a hidden game, with the test `people-here` of [cs92](https://github.com/mrchriswanderson/pioneer/blob/cs/92-driver/CustomCodeDoc/change-sets/cs92-driver.md). **The second chapter of a story was not played** |
 
 The test found one mistake in cs89: a deed knew only the star system where it ended, not the station.
 
-**Not tested:** anything in a running game, and the C++ test of the mission files, which needs a build. The test `people` checks the files by the same rules.
+The C++ test of the mission files passes too (`unit`, 2027-01-01).
 
 ## History
 
