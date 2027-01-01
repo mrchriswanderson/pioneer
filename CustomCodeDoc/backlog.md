@@ -41,7 +41,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-414**. B-335, B-337, B-342, B-348 and B-349 are taken by work or issues that have no entry here yet. B-327 to B-329 are left out, because work that is not merged yet may use them. B-293, B-294 and B-300 to B-303 are left out, because work that is not merged yet may use them. B-287 is taken by work that is not merged yet, and so are B-255, B-232, B-234, B-235, B-283, B-284 and B-295 to B-298.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-415**. B-335, B-337, B-342, B-348 and B-349 are taken by work or issues that have no entry here yet. B-327 to B-329 are left out, because work that is not merged yet may use them. B-293, B-294 and B-300 to B-303 are left out, because work that is not merged yet may use them. B-287 is taken by work that is not merged yet, and so are B-255, B-232, B-234, B-235, B-283, B-284 and B-295 to B-298.
   B-181, B-215 and B-222 to B-224 are taken by work that is not merged yet. B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -895,6 +895,17 @@ fly missions too. The details, the order and the releases named in the [draft](2
   the same kind of entry with a model behind it (Chris)
 - [ ] **B-144** **The game AI decides their turning points,** through the connection of the storybook agent (B-070). Without it the rules decide (sec. 5 there) (Claude, after Chris's question how an outside AI fits in)
 
+**Work that you sign up for** (Chris, 2027-01-01: "Maybe one thing we can create is like a Uber driver role, for transport of people. Maybe we sign up for different roles, like miner, driver, fighter, etc."). Everything else here is
+Claude's proposal. **Chris has not chosen a release.**
+
+- [ ] **B-414** **Sign up for job roles, such as driver, hauler, miner, fighter, scout or rescuer** (Chris). Proposals from Claude:
+  - You sign up at a station for free, and can have several roles at once. While you are "on duty", offers come to you by radio or when you dock. You say yes or no
+  - Each role has a rating from the people you worked for: on time, no fight, no damage. A good rating brings better work. Old mistakes disappear after 20 jobs
+  - **The driver comes first,** with short rides inside one star system. Today every taxi job goes to another star
+  - **One system with the four tracks** (B-140): a role says how well you do a kind of work, a track says what it builds up. A finished job counts for both, and a role has no ranks of its own
+  - It is not the role of the AI (B-289). On the screen we say "work" or "job"
+  - Related: regular customers (B-154), orders for ore (B-152)
+
 **Building in space** (Chris, 2026-12-29: "back log Satellites and other items for space. Even us building a space station for science or for military"). It fits the four tracks
 above: what you build could count for its track (B-140). A station of your own (B-148) is in r6.1. **For the others, Chris has not chosen a release.** Claude's proposal: not before new stations (B-142), which the
 [draft](2026-12-29-tracks-and-captains.md) puts in r6.
@@ -1048,6 +1059,7 @@ Refining on board (B-153) and metal for your own station (B-155) are in r6.1. **
 
 | When | What |
 | --- | --- |
+| 2027-01-01 | New, no release yet: B-414, job roles to sign up for, such as driver, miner and fighter (Chris). |
 | 2027-01-01 | r3.2 is published (Chris). r4 is next. |
 | 2027-01-01 | Done for r4: B-275, five repairs from Pioneer, with B-271. |
 | 2027-01-01 | New: B-413, a slow turn that touches a wall, for r4. |
