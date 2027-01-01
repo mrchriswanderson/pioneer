@@ -32,13 +32,16 @@ function M.refresh()
 	people = station and require 'modules.People.Here'.list(station) or {}
 end
 
+-- Opens the window to talk to one of the list, and returns it
 local function talk(who)
 	form = ChatForm.New(function(f, option) return who.talk(f, nil, option) end, nil, -- an advert has its number in the middle
 		function() window:close(); M.refresh() end, function() end, 0, StationView,
 		{ buttonSize = Vector2(sizes.button.x, sizes.button.y) })
 	form.goodbye = l.GOODBYE
 	window:open()
+	return form
 end
+M.talk = talk
 
 function M.draw()
 	if #people == 0 then return end

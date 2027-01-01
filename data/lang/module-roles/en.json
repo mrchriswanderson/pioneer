@@ -1,0 +1,334 @@
+{
+  "AGAIN": {
+    "description": "A passenger says who knows the player",
+    "message": "It is you again, how good! Then I know that it will be a pleasant ride."
+  },
+  "BROKE_DIRECT": {
+    "description": "A passenger complains",
+    "message": "I asked you to go there directly. I did not want to see another station."
+  },
+  "BROKE_GENTLE": {
+    "description": "A passenger complains",
+    "message": "I asked you to fly gently. What is left of your hull?"
+  },
+  "BROKE_QUIET": {
+    "description": "A passenger complains",
+    "message": "I asked for a quiet flight. Somebody shot at us!"
+  },
+  "CLERK_OFF": {
+    "description": "A clerk says",
+    "message": "We look for drivers: short rides, from station to station. It costs nothing, and you can stop at any time."
+  },
+  "CLERK_ON": {
+    "description": "A clerk says",
+    "message": "You are on the list. Passengers will find you here, at every station, as long as you are on duty."
+  },
+  "DEADLINE": {
+    "description": "Label in the details of a ride",
+    "message": "Before"
+  },
+  "FARE": {
+    "description": "Label in the details of a ride",
+    "message": "Fare"
+  },
+  "GAVE_UP": {
+    "description": "A passenger complains",
+    "message": "This is not where I wanted to go, and it is too late now. I will find another ship."
+  },
+  "GETS_IN": {
+    "description": "A passenger says",
+    "message": "Thank you. So, to {station}."
+  },
+  "GET_IN": {
+    "description": "An answer of the player to a passenger",
+    "message": "Get in."
+  },
+  "GO_OFF_DUTY": {
+    "description": "An answer of the player",
+    "message": "Take me off the list. I am off duty."
+  },
+  "GO_ON_DUTY": {
+    "description": "An answer of the player",
+    "message": "Put me on the list. I am on duty."
+  },
+  "JOB_1": {
+    "description": "The job of a passenger",
+    "message": "Nurse"
+  },
+  "JOB_2": {
+    "description": "The job of a passenger",
+    "message": "Teacher"
+  },
+  "JOB_3": {
+    "description": "The job of a passenger",
+    "message": "Technician"
+  },
+  "JOB_4": {
+    "description": "The job of a passenger",
+    "message": "Clerk"
+  },
+  "JOB_5": {
+    "description": "The job of a passenger",
+    "message": "Student"
+  },
+  "JOB_6": {
+    "description": "The job of a passenger",
+    "message": "Salesperson"
+  },
+  "JOB_7": {
+    "description": "The job of a passenger",
+    "message": "Baker"
+  },
+  "JOB_8": {
+    "description": "The job of a passenger",
+    "message": "Retired"
+  },
+  "LATE": {
+    "description": "A passenger complains",
+    "message": "We are late. I pay half, and you know why."
+  },
+  "LOST": {
+    "description": "A passenger complains",
+    "message": "You left us behind! What kind of driver does that?"
+  },
+  "MORE_PEOPLE": {
+    "description": "A passenger says",
+    "message": "We are {count}."
+  },
+  "NEEDS_CABIN": {
+    "description": "A clerk says",
+    "message": "You have no cabin on your ship. Nobody wants to sit on the cargo. Buy one, and then come back."
+  },
+  "NOTE_OFF_DUTY": {
+    "description": "Beside the clerk in the list of people at a station",
+    "message": "looks for drivers"
+  },
+  "NOTE_ON_DUTY": {
+    "description": "Beside the clerk in the list of people at a station",
+    "message": "you are on duty as a driver"
+  },
+  "NOTE_RIDE": {
+    "description": "Beside a passenger in the list of people at a station",
+    "message": "wants to go to {station}, {pay}"
+  },
+  "NO_CABIN": {
+    "description": "A passenger says",
+    "message": "There is no free place in your cabins. What a pity."
+  },
+  "OFFICE": {
+    "description": "Who gives out work at a station. The job of a clerk, and the sender of a message",
+    "message": "Work office"
+  },
+  "PASSENGERS": {
+    "description": "Label in the details of a ride",
+    "message": "Passengers"
+  },
+  "POINTS": {
+    "description": "Experience points at the highest rank",
+    "message": "{points} points"
+  },
+  "POINTS_NEXT": {
+    "description": "Experience points, and the next rank with the points it takes",
+    "message": "{points} points, {next} at {needs}"
+  },
+  "RADIO": {
+    "description": "A call by radio",
+    "message": "Are you the driver on duty? I am at {from} and need a ride to {to}. I pay {pay}."
+  },
+  "RANK_DRIVER_0": {
+    "description": "Rank 0 of 5 in the work of a driver",
+    "message": "New driver"
+  },
+  "RANK_DRIVER_1": {
+    "description": "Rank 1 of 5 in the work of a driver",
+    "message": "Driver"
+  },
+  "RANK_DRIVER_2": {
+    "description": "Rank 2 of 5 in the work of a driver",
+    "message": "Private driver"
+  },
+  "RANK_DRIVER_3": {
+    "description": "Rank 3 of 5 in the work of a driver",
+    "message": "Chauffeur"
+  },
+  "RANK_DRIVER_4": {
+    "description": "Rank 4 of 5 in the work of a driver",
+    "message": "Master driver"
+  },
+  "RANK_DRIVER_5": {
+    "description": "Rank 5 of 5 in the work of a driver",
+    "message": "Legend"
+  },
+  "RANK_FIGHTER_0": {
+    "description": "Rank 0 of 5 in the work of a fighter",
+    "message": "Recruit"
+  },
+  "RANK_FIGHTER_1": {
+    "description": "Rank 1 of 5 in the work of a fighter",
+    "message": "Guard"
+  },
+  "RANK_FIGHTER_2": {
+    "description": "Rank 2 of 5 in the work of a fighter",
+    "message": "Escort"
+  },
+  "RANK_FIGHTER_3": {
+    "description": "Rank 3 of 5 in the work of a fighter",
+    "message": "Veteran"
+  },
+  "RANK_FIGHTER_4": {
+    "description": "Rank 4 of 5 in the work of a fighter",
+    "message": "Ace"
+  },
+  "RANK_FIGHTER_5": {
+    "description": "Rank 5 of 5 in the work of a fighter",
+    "message": "Legend"
+  },
+  "RANK_HAULER_0": {
+    "description": "Rank 0 of 5 in the work of a hauler",
+    "message": "Loader"
+  },
+  "RANK_HAULER_1": {
+    "description": "Rank 1 of 5 in the work of a hauler",
+    "message": "Hauler"
+  },
+  "RANK_HAULER_2": {
+    "description": "Rank 2 of 5 in the work of a hauler",
+    "message": "Freight pilot"
+  },
+  "RANK_HAULER_3": {
+    "description": "Rank 3 of 5 in the work of a hauler",
+    "message": "Convoy pilot"
+  },
+  "RANK_HAULER_4": {
+    "description": "Rank 4 of 5 in the work of a hauler",
+    "message": "Master hauler"
+  },
+  "RANK_HAULER_5": {
+    "description": "Rank 5 of 5 in the work of a hauler",
+    "message": "Legend"
+  },
+  "RANK_RESCUER_0": {
+    "description": "Rank 0 of 5 in the work of a rescuer",
+    "message": "Helper"
+  },
+  "RANK_RESCUER_1": {
+    "description": "Rank 1 of 5 in the work of a rescuer",
+    "message": "Rescuer"
+  },
+  "RANK_RESCUER_2": {
+    "description": "Rank 2 of 5 in the work of a rescuer",
+    "message": "Lifesaver"
+  },
+  "RANK_RESCUER_3": {
+    "description": "Rank 3 of 5 in the work of a rescuer",
+    "message": "Rescue captain"
+  },
+  "RANK_RESCUER_4": {
+    "description": "Rank 4 of 5 in the work of a rescuer",
+    "message": "Guardian"
+  },
+  "RANK_RESCUER_5": {
+    "description": "Rank 5 of 5 in the work of a rescuer",
+    "message": "Legend"
+  },
+  "RANK_SCOUT_0": {
+    "description": "Rank 0 of 5 in the work of a scout",
+    "message": "Spotter"
+  },
+  "RANK_SCOUT_1": {
+    "description": "Rank 1 of 5 in the work of a scout",
+    "message": "Scout"
+  },
+  "RANK_SCOUT_2": {
+    "description": "Rank 2 of 5 in the work of a scout",
+    "message": "Surveyor"
+  },
+  "RANK_SCOUT_3": {
+    "description": "Rank 3 of 5 in the work of a scout",
+    "message": "Pathfinder"
+  },
+  "RANK_SCOUT_4": {
+    "description": "Rank 4 of 5 in the work of a scout",
+    "message": "Trailblazer"
+  },
+  "RANK_SCOUT_5": {
+    "description": "Rank 5 of 5 in the work of a scout",
+    "message": "Legend"
+  },
+  "RATING_IS": {
+    "description": "The average opinion of the last clients",
+    "message": "Rating {rating} of 5, from {count} clients"
+  },
+  "RATING_NEW": {
+    "description": "There are too few clients for a rating",
+    "message": "No rating yet, too few clients"
+  },
+  "RIDE": {
+    "description": "A kind of mission",
+    "message": "Ride"
+  },
+  "RIDE_TEXT": {
+    "description": "Describes a mission",
+    "message": "{client} travels with you from {start} to {station}."
+  },
+  "RIDE_TO": {
+    "description": "A passenger says where to",
+    "message": "I have to go to {station}, before {deadline}. I pay {pay}."
+  },
+  "ROSE": {
+    "description": "A message when the player gets a new rank",
+    "message": "You have a new rank: {rank}."
+  },
+  "SAYS_1": {
+    "description": "A passenger says",
+    "message": "Hello. Are you the driver?"
+  },
+  "SAYS_2": {
+    "description": "A passenger says",
+    "message": "Good day. They told me at the desk that you are on duty."
+  },
+  "SAYS_3": {
+    "description": "A passenger says",
+    "message": "Is that your ship? It looks fine to me."
+  },
+  "SAYS_4": {
+    "description": "A passenger says",
+    "message": "I don't like to wait. So I am glad that you are here."
+  },
+  "THANKS": {
+    "description": "A passenger says goodbye",
+    "message": "Here we are. Thank you for the ride."
+  },
+  "THANKS_WISH": {
+    "description": "A passenger says goodbye",
+    "message": "That was just as I wanted it. I will ask for you again."
+  },
+  "TO": {
+    "description": "Label in the details of a ride",
+    "message": "To"
+  },
+  "WISH_DIRECT": {
+    "description": "A passenger has a wish",
+    "message": "One thing: go there directly. No stop on the way."
+  },
+  "WISH_GENTLE": {
+    "description": "A passenger has a wish",
+    "message": "One thing: fly gently. I want to hear no scratch on the hull."
+  },
+  "WISH_HURRY": {
+    "description": "A passenger has a wish",
+    "message": "One thing: I am in a hurry. Please don't be late."
+  },
+  "WISH_NONE": {
+    "description": "A passenger has no wish",
+    "message": "I have no special wishes."
+  },
+  "WISH_QUIET": {
+    "description": "A passenger has a wish",
+    "message": "One thing: I want a quiet flight. No shooting, please."
+  },
+  "WORK": {
+    "description": "Heading on the page with the personal information",
+    "message": "Work"
+  }
+}

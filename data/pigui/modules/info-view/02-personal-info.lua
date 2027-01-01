@@ -16,6 +16,7 @@ local icons = ui.theme.icons
 local textTable = require 'pigui.libs.text-table'
 
 local l = Lang.GetResource("ui-core")
+local lroles = Lang.GetResource("module-roles") -- FORK: cs92
 local lage = Lang.GetResource("module-age") -- FORK: cs30 -- CustomCodeDoc/change-sets/cs30-age.md
 
 local itemSpacing = ui.rescaleUI(Vector2(6, 12), Vector2(1920, 1200))
@@ -45,6 +46,13 @@ local function drawPlayerInfo()
 	})
 
 	ui.newLine()
+
+	-- FORK: cs92 -- the rank, points and rating of each kind of work
+	local work = require 'modules.Roles.Roles'.pages()
+	if #work > 0 then
+		textTable.withHeading(lroles.WORK, orbiteer.heading, work)
+		ui.newLine()
+	end
 
 	textTable.withHeading(l.FINANCE, orbiteer.heading, {
 		{ l.CASH .. ":", ui.Format.Money(PlayerState.GetMoney()) }
