@@ -1338,7 +1338,9 @@ bool AICmdFlyTo::TimeStepUpdate()
 	// FORK: cs53 -- the way to a goal in orbit can be clear, but far around the planet the goal moves in another direction than the ship. Matching that
 	// takes long and leads down into the planet. The ship then flew around, turned to the goal too early, sank, and began again until its tank was empty.
 	// So keep flying around until the goal is near enough
-	if (!m_waitForTurns && !m_tangent && body && body->IsType(ObjectType::TERRAINBODY) && targetAlt > erad && !Leaves(m_frameId, targframeId)) {
+	// Not for a goal that belongs to the planet itself, such as a port on its ground: the way there always leads down, and the ship circled above it for ever (B-391)
+	const bool goalOnBody = targframe && targframe->GetBody() == body;
+	if (!m_waitForTurns && !m_tangent && body && body->IsType(ObjectType::TERRAINBODY) && targetAlt > erad && !goalOnBody && !Leaves(m_frameId, targframeId)) {
 		const vector3d pos = m_dBody->GetPosition();
 		const double accel = m_prop->GetAccelFwd(), side = std::min(sidefactor, accel);
 		const vector3d thrust = perpdir * side + reldir * sqrt(accel * accel - side * side) * (curspeed > tt * maxdecel ? -1.0 : 1.0);

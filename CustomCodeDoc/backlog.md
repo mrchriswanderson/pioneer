@@ -819,6 +819,7 @@ above: what you build could count for its track (B-140). A station of your own (
 - [x] **B-368** **Bug** ([issue 365](https://github.com/mrchriswanderson/pioneer/issues/365)): the way out of B-349 did not count for an order for a high orbit, so the ship hit Clarke's Station again (Chris's flight in test copy 8). Corrected for all orders in one place, for r3.2. In 162 departures of 23 kinds of ships for a high orbit nothing was hit
 - [x] **B-377** **Bug** ([issue 384](https://github.com/mrchriswanderson/pioneer/issues/384)): after a lost ship the AI copilot could not go on (Chris: "Need to have a way AI Copilot can take control"). It sees the escape pod now, and can go to the station at once. Tested in hidden games, `escape-pod` ([cs29](change-sets/cs29-escape-pod.md) sec. 6). For r3.2
 - [x] **B-376** **Bug** ([issue 382](https://github.com/mrchriswanderson/pioneer/issues/382)): after a slow exit at the back of its bay, an order within 120 seconds of the launch flew the ship straight back through Clarke's Station, and it was lost (test copy 9). The way out of B-349 and B-368 now ends when the ship is not on it
+- [x] **B-391** **Bug** ([issue 410](https://github.com/mrchriswanderson/pioneer/issues/410)): a ship on autopilot went back and forth high above Histone, a port on the ground, and never came down (test copy 10). The correction for B-300 also worked for ports on the ground. In r3.2, cs53
 - [ ] **B-370** **Bug, for r4 (proposed)** ([issue 371](https://github.com/mrchriswanderson/pioneer/issues/371)): after a launch by hand from a large station, an order to the autopilot while the ship is still on its pad scrapes it along the bay. Older than B-368
 - [x] **B-341** **Bug** ([issue 318](https://github.com/mrchriswanderson/pioneer/issues/318)): time jumped between 100x and 10x beside a moon, and the ship sank towards it and burned its fuel (Chris's flight, 2026-12-30). In r3.2, cs53
 - [x] **B-340** **Bug** ([issue 313](https://github.com/mrchriswanderson/pioneer/issues/313)): the message said that time "slowed" from 1x to 10x, when it went faster. In r3.2, with the correction of B-251
@@ -971,6 +972,7 @@ Refining on board (B-153) is in r5, and metal for your own station (B-155) in r6
 | 2026-12-31 | New: B-372, start with a saved game, for r3.2, and B-373, any size for the game window (Chris). r4 for B-373 is a proposal. |
 | 2026-12-31 | New: B-361, sliders for the autopilot's time limits, for r8 (Chris). |
 | 2026-12-31 | New: B-377, the AI copilot goes on after a lost ship, for r3.2 (Chris). |
+| 2026-12-31 | New: B-391, a ship does not come down to a port on the ground, for r3.2. |
 | 2026-12-31 | New: B-376, a ship flies back through a station after a slow exit, for r3.2. |
 | 2026-12-31 | New: B-364 to B-366, from the flight report of an AI copilot, proposed for r4. |
 | 2026-12-31 | New: B-363, the test script that starts all tests at once, proposed for r4. |

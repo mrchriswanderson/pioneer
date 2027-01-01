@@ -63,6 +63,12 @@ Only when the goal is elsewhere, not in an orbit around the same body.
 From Mars the ship often reaches Earth far behind Torvalds Platform. It flies around Earth after the station. As soon as the straight way was clear, it turned towards the station and matched its speed, which so far around the planet points down into it. The ship
 sank, saved itself, and began again until the tank was empty. r3.1 does the same. **Now** it looks ahead here too, and keeps flying around the planet until the station is near enough (`m_chasesAround`).
 
+### A port on the ground (B-391)
+
+The rule for a station that flies away (B-300, above) also worked for a port on the ground of the planet. The way there always leads down, so after every pass over the port the ship flew around once more. At Histone it went back and forth some 86 to 115 km above the port,
+for 20 minutes and more, and used almost 5% of its fuel in 15 minutes. Giving the order again did not help. **Now** the rule leaves out every goal that belongs to the planet itself (`goalOnBody`). Tested by `land-from-above`: ports with strong gravity for their size, hardly any gravity, thin air and about 1 g, and a
+station in orbit. r3.1 does not have this fault. [Issue 410](https://github.com/mrchriswanderson/pioneer/issues/410).
+
 ### Out of a station (B-349)
 
 The bays of the largest stations in orbit lead out through the middle of the station. The autopilot takes a station for a solid ball: inside it, it wants to fly away from the middle, which is back towards the bay. In r3.1 the engines
