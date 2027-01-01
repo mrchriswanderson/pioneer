@@ -93,6 +93,11 @@ struck Metzger Orbiter and was lost. **Now** it keeps clear by at least the size
 A station closes an exit while a ship takes off there. When that ship was destroyed on its way out, nobody opened the exit again, and every ship behind it stayed docked for good, also after loading. **Now** an exit stays closed only while a ship really takes off there (`SpaceStation::FreePorts`). The station looks when a ship is gone,
 and when a game loads, so a saved game that has the fault frees itself. This is no fault of the autopilot: it was found with its takeoffs. r3.1 has it too. Tested by `closed-exit`. [Issue 447](https://github.com/mrchriswanderson/pioneer/issues/447).
 
+### A ship that appears in a used bay (B-410)
+
+A ship does not always fly into its bay. After the escape pod the player's new ship appears there, and so do traders and ships of missions. The station placed such a ship where the last one in that bay had ended its takeoff, and not on the pad: up to 1 km beside it in the largest stations, and mostly farther with each ship.
+Its takeoff led the whole way back. **Now** it starts in the middle of its pad (`SpaceStation::SetDocked`). Six ships in one bay of Johnston Depot: before, the last one stood 1 km off and needed 109 seconds to get out. Now all need 11 to 13 seconds. Tested by `closed-exit`. [issue 449](https://github.com/mrchriswanderson/pioneer/issues/449).
+
 ### Out of a station (B-349)
 
 The bays of the largest stations in orbit lead out through the middle of the station. The autopilot takes a station for a solid ball: inside it, it wants to fly away from the middle, which is back towards the bay. In r3.1 the engines
