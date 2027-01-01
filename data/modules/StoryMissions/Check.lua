@@ -14,16 +14,17 @@ M.MAX_STOPS = 3
 M.GENRES = { 'mystery', 'intrigue', 'rescue', 'exploration', 'comedy' }
 M.URGENCY = { low = 0.1, normal = 0.4, high = 0.8 }
 
-local limits = { title = 60, name = 40, job = 40, advert = 200, request = 600, message = 400, late = 300, on_the_way = 400, author = 80, license = 60, id = 60 }
+local limits = { title = 60, name = 40, job = 40, advert = 200, request = 600, if_unhappy = 600, if_lost = 600, message = 400, late = 300, on_the_way = 400, author = 80, license = 60, id = 60 }
 M.limits = limits
 
 local fields = { format = 'number', id = 'string', author = 'string', license = 'string', genre = 'string', title = 'string', client = 'table',
 	advert = 'string', request = 'string', urgency = 'string', stops = 'table', late = 'string', dangerous = 'boolean',
-	cargo = 'string', passenger = 'boolean', pirates = 'boolean', on_the_way = 'string' } -- FORK: cs20
-local onlyInFiles = { format = true, id = true, author = true, license = true }
+	cargo = 'string', passenger = 'boolean', pirates = 'boolean', on_the_way = 'string', -- FORK: cs20
+	after = 'string', if_unhappy = 'string', if_lost = 'string' } -- cs90
+local onlyInFiles = { format = true, id = true, author = true, license = true, after = true, if_unhappy = true, if_lost = true }
 local genders = { female = true, male = true }
 M.CARGO = { small = true, medium = true, large = true }
-local rules = { ['star:near'] = true, ['station:other'] = true, ['station:orbital'] = true, ['station:ground'] = true, ['station:start'] = true }
+local rules = { ['star:near'] = true, ['station:other'] = true, ['station:orbital'] = true, ['station:ground'] = true, ['station:start'] = true, ['station:before'] = true }
 
 local function length(s) return #s:gsub('[\128-\191]', '') end
 
@@ -98,6 +99,18 @@ function M.problems(def, fromFile)
 	end
 
 	-- cs20: another star, cargo, a passenger, pirates as the client
+	-- cs90: a chapter that follows another mission. Its client is the same person, and the request depends on how that one ended
+	if def.after == nil then
+		if def.if_unhappy ~= nil or def.if_lost ~= nil then bad("'if_unhappy' and 'if_lost' need 'after'") end
+	elseif type(def.after) ~= 'string' or not def.after:find('^[a-z0-9-]+/[a-z0-9-]+$') or def.after == def.id then
+		bad("'after' must be the id of another mission, such as core/clockmaker")
+	end
+	for _, name in ipairs { 'if_unhappy', 'if_lost' } do
+		local text = def[name]
+		check(name, text, limits[name], false)
+		if type(text) == 'string' and not text:find('{stop1}', 1, true) then bad("'%s' must tell the pilot where to go first: use {stop1}", name) end
+		if type(text) == 'string' and far and not text:find('{star}', 1, true) then bad("'%s' must tell the pilot which star it is: use {star}", name) end
+	end
 	if far then
 		for i = far + 1, stops do
 			local place = type(def.stops[i]) == 'table' and def.stops[i].place
@@ -130,6 +143,8 @@ function M.problems(def, fromFile)
 			local place = stop.place
 			if type(place) ~= 'string' or not rules[place] and (fromFile or not place:find('^body:%d+$')) then
 				bad("'%s.place' must be station:other, station:orbital, station:ground, station:start or star:near%s", where, fromFile and '' or ', or a handle such as body:12')
+			elseif place == 'station:before' and (i > 1 or def.after == nil) then
+				bad("'%s.place' can be station:before only as the first stop of a mission with 'after'", where)
 			elseif place == 'station:start' and i == 1 then
 				bad("'%s.place' cannot be station:start, because the pilot is there already", where)
 			end
@@ -141,7 +156,7 @@ end
 
 -- All texts of an errand that a player reads, for checks that need the star system
 function M.texts(def)
-	local out = { title = def.title, advert = def.advert, request = def.request, late = def.late, on_the_way = def.on_the_way }
+	local out = { title = def.title, advert = def.advert, request = def.request, if_unhappy = def.if_unhappy, if_lost = def.if_lost, late = def.late, on_the_way = def.on_the_way }
 	for i, stop in ipairs(def.stops) do out['stops[' .. i .. '].message'] = stop.message end
 	return out
 end

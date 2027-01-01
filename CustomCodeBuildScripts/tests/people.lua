@@ -1,0 +1,276 @@
+-- FORK: cs90 -- CustomCodeDoc/change-sets/cs90-people.md
+-- Run by people.sh. People who remember the player, and a mission that follows another one, without the game: the real scripts People.lua,
+-- Deeds.lua, LogBook.lua, Mission.lua, StoryMissions.lua and Check.lua with the real mission files, and stand-ins for the world around them.
+
+dofile 'data/libs/autoload.lua'
+unpack = table.unpack
+
+local failures, checks = 0, 0
+local function check(what, got, want)
+	checks = checks + 1
+	if got ~= want then failures = failures + 1; print(string.format('FAIL  %s: %s, expected %s', what, tostring(got), tostring(want))) end
+end
+
+-- Stands in for everything that is not named below
+local anything = {}
+setmetatable(anything, { __index = function() return anything end, __call = function() return anything end })
+
+local function read(path) local f = assert(io.open(path)); local s = f:read('*a'); f:close(); return s end
+local function lang(name)
+	local out, text = {}, read('data/lang/' .. name .. '/en.json')
+	for key, body in text:gmatch('"([%w_]+)": (%b{})') do out[key] = body:match('"message": "(.-)"[\n,]') end
+	return setmetatable(out, { __index = function(_, key) error('no text ' .. name .. '.' .. key) end })
+end
+
+-- As much JSON as the mission files have
+local function json(s)
+	local at = 1
+	local value
+	local function skip() at = s:find('[^%s,:]', at) end
+	local function str()
+		local out = {}
+		at = at + 1
+		while s:sub(at, at) ~= '"' do
+			local c = s:sub(at, at)
+			if c == '\\' then at = at + 1; c = s:sub(at, at); c = c == 'n' and '\n' or c end
+			out[#out + 1] = c; at = at + 1
+		end
+		at = at + 1
+		return table.concat(out)
+	end
+	function value()
+		skip()
+		local c = s:sub(at, at)
+		if c == '"' then return str() end
+		if c == '{' or c == '[' then
+			local out = {}
+			at = at + 1; skip()
+			while not s:sub(at, at):find('[%]}]') do
+				if c == '{' then local k = value(); out[k] = value() else out[#out + 1] = value() end
+				skip()
+			end
+			at = at + 1
+			return out
+		end
+		local word = s:match('^[%w%.%-]+', at)
+		at = at + #word
+		if word == 'true' then return true elseif word == 'false' then return false end
+		return tonumber(word)
+	end
+	return value()
+end
+
+local DAY = 86400
+local events, saved, log, heard, money = {}, {}, {}, {}, 0
+local function event(name, ...) for _, f in ipairs(events[name] or {}) do f(...) end end
+
+-- One star system with three stations, and the board of each
+local sol = { name = 'Sol' }
+local pathMeta = { __eq = function(a, b) return a.name == b.name end }
+pathMeta.__index = { IsSameSystem = function() return true end, GetSystemBody = function(p) return { name = p.name } end, GetStarSystem = function() return sol end, IsStation = function() return true end }
+local function path(name, i) return setmetatable({ name = name, bodyIndex = i }, pathMeta) end
+local stations = {}
+for i, name in ipairs { 'Home', 'There', 'Elsewhere' } do
+	local s = { path = path(name, i), label = name, board = {}, x = i * 1e10, type = 'STARPORT_ORBITAL' }
+	s.DistanceTo = function(a, b) return math.abs(a.x - b.x) end
+	s.AddAdvert = function(self, ad) local ref = #log + math.random(1e9); self.board[ref] = ad; return ref end
+	s.RemoveAdvert = function(self, ref) local ad = self.board[ref]; self.board[ref] = nil; ad.onDelete(ref) end
+	s.IsGroundStation = function() return i == 3 end
+	stations[i] = s
+end
+sol.path = path('Sol', 0)
+sol.DistanceTo = function() return 0 end
+
+local stub = {}
+stub.Engine = { rand = { Integer = function(_, a, b) return math.random(a, b) end, Number = function(_, a, b) return b and a + math.random() * (b - a) or math.random() * (a or 1) end }, nowTime = 0 }
+stub.Event = { Register = function(name, f) events[name] = events[name] or {}; table.insert(events[name], f) end, Queue = function() end }
+stub.Game = { time = 1000 * DAY, system = sol }
+local player = { GetHullPercent = function() return 100 end, GetFlightState = function() return 'DOCKED' end, IsPlayer = function() return true end,
+	GetDockedWith = function() return Docked end,
+	GetComponent = function() return { GetInstalledOfType = function() return {} end, GetFreeSpace = function() return 100 end, AddCommodity = function() end, CountCommodity = function() return 100 end } end }
+stub.Game.player = player
+stub.Lang = { GetResource = function(name) return lang(name) end }
+stub.Serializer = { RegisterClass = function() end, Register = function(_, name, s, u) saved[name] = { s, u } end }
+stub.Character = { persistent = { player = { missions = {}, reputation = 0, killcount = 0 } } }
+local seed = 0
+stub.Character.New = function(t) t = t or {}; seed = seed + 1; t.seed = seed; return setmetatable(t, { class = 'Character' }) end
+stub.PlayerState = { AddMoney = function(x) money = money + x end, AddCrime = function() end, GetMoney = function() return money end }
+stub.Format = { Money = function(x) return '$' .. x end, Date = function() return 'a day' end }
+stub.Timer = { CallEvery = function() end }
+stub.Comms = { Message = function(t, who) heard[#heard + 1] = who .. ': ' .. t end, ImportantMessage = function(t, who) heard[#heard + 1] = who .. ': ' .. t end }
+stub.Space = { GetBodies = function() return stations end }
+stub.FileSystem = { ReadDirectory = function()
+	local out = {}
+	local list = io.popen('ls data/missions/errands')
+	for name in list:lines() do out[#out + 1] = { name = name } end
+	list:close()
+	return out
+end }
+stub.Json = { LoadJson = function(name) return json(read('data/' .. name)) end }
+stub.Passengers = { CountFreeBerths = function() return 1 end, EmbarkPassenger = function() end, DisembarkPassenger = function() end, CheckEmbarked = function() return 1 end }
+stub['modules.Standing.Standing'] = { band = function() end, value = function() return 0 end }
+stub['modules.MissionUtils'] = { AU = 1.5e11, TravelTime = function() return DAY end, TravelTimeLocal = function() return 3 * DAY end, SetupOverdueTimer = function() end }
+stub['modules.AIBridge.Practice'] = { active = false }
+stub['modules.FlightLog.FlightLog'] = { AddEntry = function(e) log[#log + 1] = e end }
+stub['modules.FlightLog.FlightLogEntries'] = { Base = { meta = {}, Constructor = function() end } }
+stub.utils = { round = function(x, n) return math.floor(x / n + 0.5) * n end,
+	class = function() local c = {}; c.New = function(...) local o = setmetatable({}, { __index = c }); c.Constructor(o, ...); return o end; return c end }
+function logWarning(text) print('warning: ' .. text); failures = failures + 1 end
+
+local REAL = { ['modules.Deeds.Deeds'] = 'data/modules/Deeds/Deeds.lua', ['modules.People.People'] = 'data/modules/People/People.lua',
+	['modules.StoryMissions.Check'] = 'data/modules/StoryMissions/Check.lua', Mission = 'data/libs/Mission.lua' }
+local have = {}
+function require(name)
+	if have[name] == nil then
+		if REAL[name] then have[name] = dofile(REAL[name]) else have[name] = stub[name] or anything end
+	end
+	return have[name]
+end
+
+local Mission = require 'Mission'
+dofile 'data/modules/LogBook/LogBook.lua'
+local Deeds, People = require 'modules.Deeds.Deeds', require 'modules.People.People'
+dofile 'data/modules/StoryMissions/StoryMissions.lua'
+local Game, missions = stub.Game, stub.Character.persistent.player.missions
+event('onGameStart')
+
+local function dock(s) heard, Docked = {}, s; event('onPlayerDocked', player, s) end
+local function board(s, title) for ref, ad in pairs(s.board) do if ad.title == title then return ad, ref end end end
+-- What the client says, and with option 3 the advert is accepted
+local said
+local form = setmetatable({ SetMessage = function(_, t) said = t end, SetFace = function(f, c) f.face = c end }, { __index = function() return function() end end })
+local function ask(s, title, option)
+	local ad, ref = board(s, title)
+	ad.onChat(form, ref, option)
+	if option == 3 then s.board[ref] = nil end
+	return said
+end
+-- Fills the board at Home until the mission hangs there
+local function offer(title)
+	for _ = 1, 400 do
+		if board(stations[1], title) then return true end
+		for ref, ad in pairs(stations[1].board) do stations[1].board[ref] = nil; ad.onDelete(ref) end
+		event('onCreateBB', stations[1])
+	end
+end
+local function goes(m) for _, s in ipairs(stations) do if s.path == m.location then return s end end end
+
+local function copy(x) if type(x) ~= 'table' or getmetatable(x) == pathMeta or x == player then return x end; local out = {}; for k, v in pairs(x) do out[k] = copy(v) end; return setmetatable(out, getmetatable(x)) end
+
+local function newGame()
+	event('onGameEnd'); for i = #missions, 1, -1 do missions[i] = nil end
+	for _, s in ipairs(stations) do s.board = {} end
+	event('onGameStart')
+end
+
+-- A first mission, then its second chapter. 'days' pass before the first one is delivered
+local FIRST, SECOND = 'Chess by freighter', 'The pawn of the fourth year'
+local function chapter(days)
+	newGame()
+	check('the first mission is offered', offer(FIRST), true)
+	check('the second is not, before the first', board(stations[1], SECOND), nil)
+	ask(stations[1], FIRST, 3)
+	local to = goes(missions[1])
+	Game.time = Game.time + days * DAY
+	dock(to)
+	event('onUpdateBB', stations[1])
+	check('the second needs some days', board(stations[1], SECOND), nil)
+	Game.time = Game.time + 4 * DAY
+	event('onUpdateBB', stations[2]); event('onUpdateBB', stations[3])
+	check('it hangs only where the client lives', board(stations[2], SECOND) or board(stations[3], SECOND), nil)
+	event('onUpdateBB', stations[1])
+	return to
+end
+
+local to = chapter(1)
+local viktor = People.known('Viktor Lindqvist')
+check('the client is known', viktor ~= nil, true)
+check('home', viktor.home.name, 'Home')
+check('delighted counts 15', People.value(viktor), 15)
+check('in words', People.words(viktor):match('^friendly: you came %d+ %a+ early$') ~= nil, true)
+local face = viktor.char
+dock(stations[2]); local there = #heard
+dock(stations[1])
+check('nobody greets elsewhere', there, 0)
+check('a greeting at home, with the reason', heard[1]:match('^Viktor Lindqvist: .*you came .* early') ~= nil, true)
+dock(stations[1])
+check('and only once', #heard, 0)
+check('the second chapter thanks', ask(stations[1], SECOND, 0):find('There you are, the pilot with my envelope!', 1, true), 1)
+check('the same face', form.face, face)
+ask(stations[1], SECOND, 3)
+check('it goes where the first one ended', missions[1].location.name, to.path.name)
+Game.time = Game.time + 30 * DAY
+dock(stations[1])
+check('who waits for the player does not greet', #heard, 0)
+dock(to)
+check('late this time', Deeds.find(nil, 1)[1].result, 'late')
+check('one person, two deeds', #Deeds.find({ person = viktor.id }), 2)
+check('the opinion falls', People.value(viktor) < 15, true)
+Game.time = Game.time + 30 * DAY
+event('onUpdateBB', stations[1])
+check('a chapter comes once', board(stations[1], SECOND), nil)
+dock(stations[1])
+check('he remembers the last one', heard[1]:find('late', 1, true) ~= nil, true)
+
+-- Saving and an older game
+local old = { People = copy(saved.People[1]()), Deeds = copy(saved.Deeds[1]()) }
+local value = People.value(viktor)
+event('onGameEnd'); check('nobody is left after a game', People.known('Viktor Lindqvist'), nil)
+for name, data in pairs(old) do saved[name][2](data) end
+event('onGameStart')
+check('loaded', People.value(People.known('Viktor Lindqvist')), value)
+check('at the station', #People.at(stations[1].path), 1)
+event('onGameEnd'); saved.People[2]({}); event('onGameStart')
+check('a game from before this script', #People.at(stations[1].path), 0)
+
+-- Time heals, and slower what is strong
+chapter(1); viktor = People.known('Viktor Lindqvist')
+Game.time = Game.time + 30 * 10 * DAY
+check('after ten months', People.value(viktor) <= 5, true)
+viktor.value, viktor.at = 40, Game.time
+Game.time = Game.time + 30 * 4 * DAY
+check('a strong feeling fades slower', People.value(viktor), 38)
+Game.time = Game.time + 30 * 500 * DAY
+check('and not below nothing', People.value(viktor), 0)
+
+-- The other ways the first one can end
+chapter(60)
+check('late: he complains', ask(stations[1], SECOND, 0):find('You had my envelope. It came too late', 1, true), 1)
+check('cold', People.words(People.known('Viktor Lindqvist')):match('^unsure: you came .* late$') ~= nil, true)
+
+-- A ship that is lost: nobody is angry. Who was brought somewhere lives there now
+newGame()
+offer('Grandmother wants to see the sea'); ask(stations[1], 'Grandmother wants to see the sea', 3)
+to = goes(missions[1]); Game.time = Game.time + DAY; dock(to)
+check('grandmother stays by the sea', People.known('Wilhelmina Oduya').home.name, to.path.name)
+offer('Medicine for ward four'); ask(stations[1], 'Medicine for ward four', 3)
+Game.time = Game.time + DAY; event('onPlayerShipLost')
+local amara = People.known('Amara Osei')
+check('ship lost', People.value(amara) .. People.words(amara), '0unsure: your ship was lost on the way')
+check('she is glad that the player lives', People.greeting(amara):find('ship', 1, true) ~= nil, true)
+
+-- Combat practice leaves no trace
+stub['modules.AIBridge.Practice'].active = true
+dock(stations[1]); check('no greeting in practice', #heard, 0)
+stub['modules.AIBridge.Practice'].active = false
+
+-- The rules for the files
+local Check = require 'modules.StoryMissions.Check'
+local function problems(change)
+	local def = json(read('data/missions/errands/chess-rematch.json'))
+	change(def)
+	return #Check.problems(def, true)
+end
+check('the file is good', problems(function() end), 0)
+check('after itself', problems(function(d) d.after = d.id end), 1)
+check('station:before without after', problems(function(d) d.after, d.if_unhappy = nil, nil end), 1)
+check('if_unhappy without after', problems(function(d) d.after, d.stops[1].place = nil, 'station:other' end), 1)
+check('if_unhappy without the place', problems(function(d) d.if_unhappy = 'No.' end), 1)
+check('station:before later', problems(function(d) d.stops[2] = d.stops[1]; d.stops[1] = { place = 'station:other', message = 'a' } end), 1)
+local ids, lost = {}, 0
+for _, f in ipairs(stub.FileSystem.ReadDirectory()) do local d = json(read('data/missions/errands/' .. f.name)); ids[d.id] = d end
+for _, d in pairs(ids) do if d.after and not (ids[d.after] and ids[d.after].client.name == d.client.name) then lost = lost + 1 end end
+check('each chapter follows a mission of the same client', lost, 0)
+
+print(string.format('%s  %d checks of the people who remember, %d failed', failures == 0 and 'PASS' or 'FAIL', checks, failures))
+os.exit(failures == 0 and 0 or 1)
