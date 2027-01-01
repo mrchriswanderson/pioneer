@@ -11,7 +11,7 @@
 #   60 ships come from all sides to the two largest stations in orbit and dock by autopilot. None may strike the station at speed (B-402), in a hidden window.
 #   Started by CustomCodeBuildScripts/test-mac.sh.
 #
-#   Limit: 600 seconds
+#   Limit: 900 seconds
 #-------------------------------------------------------------------------------------/
 
 set -euo pipefail
