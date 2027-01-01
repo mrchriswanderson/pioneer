@@ -58,12 +58,17 @@ the part we look forward to most.
 | An AI that talks with you, flies, orbits and docks | Published as [r1](https://github.com/mrchriswanderson/pioneer/releases/tag/r1). It flew to Los Angeles and docked |
 | Prices, missions, refueling and repairs, fights, and jumps to other stars | Published as [r2](https://github.com/mrchriswanderson/pioneer/releases/tag/r2) |
 | This knowledge base and the personalities | First version. An AI has flown with the knowledge base and with one of the six personalities |
+| Clearer screens and maps, and a better autopilot | Planned for r4, may change |
+| A better AI copilot | Planned for r4.1, may change |
+| More trading, ship parts and crew | Planned for r4.2, may change |
+| Sensors to buy, and a radar that shows only what they see | Planned for r4.3, may change |
 | A computer in the ship that runs programs | Planned for r5, may change |
 | Missions made by an AI | First version, since r2 |
 | Ships that turn like real ships, pirates who can become friends or be fooled, a Log Book, mining by the AI | Published as [r3](https://github.com/mrchriswanderson/pioneer/releases/tag/r3) |
 | An escape pod, a distress call, and an AI that sees the radar and trades ships | Published as [r3.1](https://github.com/mrchriswanderson/pioneer/releases/tag/r3.1). No real AI has used these parts yet |
 | Living stories with people who come back | Planned for r6, may change |
-| Captains with ships of their own, an AI explorer | Planned for r6, may change |
+| Your own industry, and your own station | Planned for r6.1, may change |
+| Captains with ships of their own, an AI explorer, and powers with friends and enemies | Planned for r7, may change |
 | Several AIs or players in one universe | Planned for r9 and r10, may change |
 | Other galaxies | An idea |
 

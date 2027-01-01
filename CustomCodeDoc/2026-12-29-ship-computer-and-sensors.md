@@ -9,8 +9,8 @@ metadata:
 
 # The ship computer and its sensors
 
-> **Moved on 2026-12-31 (Chris):** "Let us move all the ship computer into r5", because it "is big, and a major change". The computer, its programs and its database come in **r5**, and the array of drones in **r5.1**. The sensor parts stay in r4 until Chris decides
-> ([which of them need the computer](2026-12-29-sensor-parts.md) sec. 7.1). In sec. 9, steps 1 and 2 are the computer, and steps 3 to 5 are mostly sensors.
+> **Moved on 2026-12-31 (Chris):** "Let us move all the ship computer into r5", because it "is big, and a major change". The computer, its programs and its database come in **r5**, and the array of drones in **r5.1**. The sensors that work without it come in **r4.3**
+> ([which ones](2026-12-29-sensor-parts.md) sec. 7.1). In sec. 9, steps 1 and 2 are the computer, and steps 3 to 5 are mostly sensors.
 
 **What this is.** The design for r5 of the [backlog](backlog.md): B-040, B-041, B-042, B-043, B-145 and B-150 in one document, and a first design for the sensor array after it (B-162, sec. 11). It replaces the
 [design of 2026-12-26](2026-12-26-ship-computer-design.md). The parts to buy and the radar screen are in the

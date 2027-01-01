@@ -9,7 +9,7 @@ metadata:
 
 # The technology tree
 
-> **Since 2026-12-31 (Chris):** the storyline moved from r5 to r6. Where this document says r5 for research, read r6.
+> **Since 2026-12-31 (Chris):** research is in **r6**, also the strange star (B-138). Engines (B-112) have no release. Industry is in **r6.1**. The [backlog](backlog.md) is right where a release below differs.
 
 **What this is.** A draft for B-132 of the [backlog](backlog.md): which technology exists, what can come, and how it moves through the galaxy. **What this is
 not:** code, or a promise. Everything marked **(Proposed)** is Claude's, and every number is a first guess to be tuned in play.

@@ -660,8 +660,8 @@ They fly in r7 (B-211, B-214), and you choose parts in r8 (B-213). The details a
 - [ ] **B-183** **A shipyard where you pay to store a ship** (Chris, 2026-12-29). It means that you can own more than one ship. Today you own exactly one: when you buy a ship, the
   station takes the old one as part of the price, and puts it up for sale (`data/pigui/modules/station-view/04-shipMarket.lua:163`). So the game first needs a list of your stored
   ships, with their place, equipment, cargo and state, that is kept in the saved game (Claude, read in the code, not run). It fits with the AI buying and selling ships (B-058)
-- [ ] **B-131** **A hibernation chamber:** you sleep, your AI watches over the ship and wakes you, and tells you what you missed (Chris, 2026-12-29). This is the simple version, and it comes together
-  with the AI captains. Very long sleeps come in r8 (B-194)
+- [ ] **B-131** **A hibernation chamber:** you sleep, your AI watches over the ship and wakes you, and tells you what you missed (Chris, 2026-12-29). This is the simple version, in r6. It does not
+  need the AI captains, which are in r7 now. Very long sleeps come in r8 (B-194)
   - **A chamber for when we warp** (Chris, 2026-12-29). You can get in and out of it, and the AI agent can wake you (Chris). As Claude reads it, "warp" is the time acceleration of the game
   - **Proposals from Claude:** the AI keeps watch while you sleep. It wakes you for reasons that you agreed on before, such as an unknown ship, damage, low fuel or the arrival. Then it
     tells you what happened, from the Log Book. Waking takes a moment, so a late call is a danger
@@ -889,7 +889,7 @@ fly missions too. The details, the order and the releases named in the [draft](2
 - [ ] **B-144** **The game AI decides their turning points,** through the connection of the storybook agent (B-070). Without it the rules decide (sec. 5 there) (Claude, after Chris's question how an outside AI fits in)
 
 **Building in space** (Chris, 2026-12-29: "back log Satellites and other items for space. Even us building a space station for science or for military"). It fits the four tracks
-above: what you build could count for its track (B-140). A station of your own (B-148) is in r6. **For the others, Chris has not chosen a release.** Claude's proposal: not before new stations (B-142), which the
+above: what you build could count for its track (B-140). A station of your own (B-148) is in r6.1. **For the others, Chris has not chosen a release.** Claude's proposal: not before new stations (B-142), which the
 [draft](2026-12-29-tracks-and-captains.md) puts in r6.
 
 - [ ] **B-147** **Satellites:** buy or build one, and place it in an orbit (B-146) (Chris). Possible uses, from Claude: mapping, communication, science, and watching others.

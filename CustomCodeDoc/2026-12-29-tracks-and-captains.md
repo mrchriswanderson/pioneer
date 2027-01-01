@@ -9,7 +9,7 @@ metadata:
 
 # Four tracks, and captains with careers
 
-> **Since 2026-12-31 (Chris):** the storyline moved from r5 to r6. Where this document says r5 for captains and stories, read r6.
+> **Since 2026-12-31 (Chris):** the captains are in **r7**, with the factions, and the station of your own is in **r6.1**. The [backlog](backlog.md) is right where a release below differs.
 
 **What this is.** A draft for a universe that builds itself up while time passes, and for other captains who take part in it. **What this is not:** code, or a promise.
 Everything marked **(Proposed)** is Claude's, and every number is a first guess to be tuned in play.
