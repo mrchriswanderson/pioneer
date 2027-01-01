@@ -232,6 +232,7 @@ check_guards() {
   g "cs53 the autopilot aims gently" 2 'AIFaceDirection(.*, 0.0, aimTime);' src/ShipAICmd.cpp
   g "cs53 the ship flies around the moon it leaves" 1 'if (AutopilotArrival::ThrustsInto(pos' src/ShipAICmd.cpp
   g "cs53 the ship flies around a planet after a station" 1 'm_chasesAround = AutopilotArrival::ThrustsInto(pos' src/ShipAICmd.cpp
+  g "cs53 a ship comes down to a port on the ground" 1 '&& !goalOnBody &&' src/ShipAICmd.cpp
   g "cs53 a ship flies straight out of a station" 1 'LeavesStationFirst() && FlyOutOfStation(this)' src/Ship-AI.cpp
   g "cs53 the way out ends when the ship is not on it" 1 'AutopilotArrival::OnTheWayOut(along, speed)' src/ShipAICmd.cpp
   g "cs53 an orbit looks out for the station beside the ship" 1 'if (besideStation ||' src/ShipAICmd.cpp
