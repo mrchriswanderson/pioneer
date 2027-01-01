@@ -13,15 +13,22 @@ local lm = Lang.GetResource("module-mining") -- FORK: cs52 -- CustomCodeDoc/chan
 -- These callbacks are triggered from C++ or Lua and are responsible for
 -- providing UI feedback about the scooping process.
 
-Event.Register("onShipScoopFuel", function(ship, body, amount)
-	---@type CargoManager
-	local cargoMgr = ship:GetComponent('CargoManager')
+-- FORK: cs88 -- CustomCodeDoc/change-sets/cs88-pioneer-repairs.md. The tank is filled in Ship::StaticUpdate, and the hold in Ship:OnScoopFuel.
+-- phase: "tank" or "cargo" when the scoop begins to fill it, "stop" when it ends, "collected" for whole tonnes in the hold (amount)
+Event.Register("onShipScoopFuel", function(ship, phase, amount)
+	if ship ~= Game.player then return end
 
-	cargoMgr:AddCommodity(Commodities.hydrogen, amount)
-
-	if ship == Game.player then
-		Game.AddCommsLogLine(lc.FUEL_SCOOP_ACTIVE_N_TONNES_H_COLLECTED:gsub('%%quantity',
-			cargoMgr:CountCommodity(Commodities.hydrogen)))
+	if phase == "tank" then
+		Game.AddCommsLogLine(lc.FUEL_SCOOP_ACTIVE_FILLING_MAIN_TANK)
+	elseif phase == "cargo" then
+		Game.AddCommsLogLine(lc.FUEL_SCOOP_ACTIVE_FILLING_CARGO)
+	elseif phase == "stop" then
+		Game.AddCommsLogLine(lc.FUEL_SCOOP_DEACTIVATED)
+	elseif phase == "collected" and amount > 0 then
+		---@type CargoManager
+		local cargoMgr = ship:GetComponent('CargoManager')
+		Game.AddCommsLogLine((lc.FUEL_SCOOP_ACTIVE_N_TONNES_H_COLLECTED:gsub('%%quantity',
+			cargoMgr:CountCommodity(Commodities.hydrogen))))
 	end
 end)
 

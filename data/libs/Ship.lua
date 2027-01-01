@@ -12,6 +12,7 @@ local ShipDef = require 'ShipDef'
 local Timer = require 'Timer'
 local Lang = require 'Lang'
 local CargoManager = require 'CargoManager'
+local Commodities = require 'Commodities' -- FORK: cs88
 local CommodityType = require 'CommodityType'
 local Character = require 'Character'
 local Comms = require 'Comms'
@@ -386,6 +387,25 @@ function Ship:Jettison(cargoType, quantity, lifetime)
 	elseif self.flightState == "LANDED" then
 		Event.Queue("onCargoUnload", self.frameBody, cargoType)
 	end
+end
+
+--
+-- Method: OnScoopFuel
+--
+-- FORK: cs88 -- CustomCodeDoc/change-sets/cs88-pioneer-repairs.md
+--
+-- Called from C++ with whole tonnes of scooped hydrogen that did not fit in
+-- the thruster tank. Stores them in the cargo hold. Returns unused tonnes.
+--
+---@param amount number
+---@return number unused
+function Ship:OnScoopFuel(amount)
+	---@type CargoManager
+	local cargoMgr = self:GetComponent('CargoManager')
+	local toCargo = math.min(amount, cargoMgr:GetFreeSpace())
+	cargoMgr:AddCommodity(Commodities.hydrogen, toCargo)
+	Event.Queue('onShipScoopFuel', self, 'collected', toCargo)
+	return amount - toCargo
 end
 
 --
