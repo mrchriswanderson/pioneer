@@ -13,7 +13,7 @@ metadata:
 | --- | --- |
 | **Change set** | cs76 |
 | **Work item** | B-334, [issue 301](https://github.com/mrchriswanderson/pioneer/issues/301) |
-| **Status** | `IN PROGRESS`. r4 (Proposed): merge it only after r3.2 is published |
+| **Status** | `LIVE-VERIFIED` in hidden games, for r4 |
 | **Touches** | `data/pigui/views/mainmenu.lua`, `src/pigui/ModelSpinner.h`, `src/pigui/ModelSpinner.cpp`, `src/pigui/LuaModelSpinner.cpp`, `src/graphics/opengl/RenderStateCache.cpp` |
 | **Files of ours** | `data/pigui/modules/ship-view.lua`, `data/lang/module-shipview/en.json`, `CustomCodeBuildScripts/tests/ship-view.sh` |
 | **Related** | B-335, [issue 302](https://github.com/mrchriswanderson/pioneer/issues/302): parts that are visible on the hull, sec. 5 |
@@ -105,6 +105,7 @@ were looked at: rings, flames, landing gear and part cards are right.
 
 | When | What |
 | --- | --- |
+| 2027-01-01 | Brought up to date with r4. |
 | 2026-12-30 | First run in the game: opaque background, wider column for the parts, and the clear color fixed. |
 | 2026-12-30 | A switch for the scoop door, for a model with the animation `scoop_door`. The first such ship is the Heterodon ([issue 305](https://github.com/mrchriswanderson/pioneer/issues/305)), which is not merged. |
 | 2026-12-30 | Sec. 5.1, scoops, a proposal (Chris asked). |

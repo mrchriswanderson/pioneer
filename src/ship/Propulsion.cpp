@@ -439,12 +439,16 @@ bool Propulsion::AIChangeVelBy(const vector3d &diffvel, const vector3d &powerLim
 vector3d Propulsion::AIChangeVelDir(const vector3d &reqdiffvel)
 {
 	// get max thrust in desired direction after external force compensation
-	vector3d maxthrust = GetThrust(reqdiffvel);
-	maxthrust += m_dBody->GetExternalForce() * m_dBody->GetOrient();
-	vector3d maxFA = maxthrust * (Pi::game->GetTimeStep() / m_dBody->GetMass());
-	maxFA.x = fabs(maxFA.x);
-	maxFA.y = fabs(maxFA.y);
-	maxFA.z = fabs(maxFA.z);
+	// FORK: cs88 -- CustomCodeDoc/change-sets/cs88-pioneer-repairs.md. GetThrust has no sign, so gravity must be added in the direction of the
+	// thrust. Before, a ship on its way down with thrusters as strong as gravity seemed to have no thrust left, and hung above its pad
+	const double frameTime = Pi::game->GetTimeStep() / m_dBody->GetMass();
+	const vector3d thrust = GetThrust(reqdiffvel);
+	const vector3d extForce = m_dBody->GetExternalForce() * m_dBody->GetOrient();
+	vector3d maxFA(0.0);
+	for (int axis = 0; axis < 3; axis++) {
+		if (is_zero_exact(reqdiffvel[axis])) continue;
+		maxFA[axis] = fabs((std::copysign(thrust[axis], reqdiffvel[axis]) + extForce[axis]) * frameTime);
+	}
 
 	// crunch diffvel by relative thruster power to get acceleration in right direction
 	vector3d diffvel = reqdiffvel;
@@ -481,7 +485,7 @@ void Propulsion::AIMatchAngVelObjSpace(const vector3d &angvel, const vector3d &p
 }
 
 // get updir as close as possible just using roll thrusters
-double Propulsion::AIFaceUpdir(const vector3d &updir, double av)
+double Propulsion::AIFaceUpdir(const vector3d &updir, double av, double calmTime)
 {
 	double maxAccel = GetTurnAccel().z; // FORK: cs16
 	double frameAccel = maxAccel * Pi::game->GetTimeStep();
@@ -492,7 +496,13 @@ double Propulsion::AIFaceUpdir(const vector3d &updir, double av)
 	uphead.Normalize(); // only care about roll axis
 
 	double ang = 0.0, dav = 0.0;
-	if (uphead.y < 0.99999999) {
+	if (calmTime > Pi::game->GetTimeStep()) {
+		// FORK: cs53 -- turn along with the station, and close the rest of the angle slowly. Without the sign of av, the ship turned with and against the station in turn
+		const double off = -atan2(uphead.x, uphead.y);
+		ang = std::abs(off);
+		const double closing = std::min(calc_ivel_pos(ang, 0.0, maxAccel), ang / calmTime);
+		dav = Clamp(av + std::copysign(closing, off), -std::max(m_turning.maxRate, std::abs(av)), std::max(m_turning.maxRate, std::abs(av)));
+	} else if (uphead.y < 0.99999999) {
 		ang = acos(Clamp(uphead.y, -1.0, 1.0));					 // scalar angle from head to curhead
 		double iangvel = std::min(av + calc_ivel_pos(ang, 0.0, maxAccel), std::max(m_turning.maxRate, av)); // ideal angvel at current time. FORK: cs16, the limit
 
@@ -503,8 +513,7 @@ double Propulsion::AIFaceUpdir(const vector3d &updir, double av)
 
 	if (m_aiSequentialThrusters) {
 		if (m_aiPitchActive || m_aiYawActive) {
-			m_aiRollActive = false;
-			m_angThrusters.z = 0.0;
+			m_aiRollActive = false; // FORK: cs88 -- and the roll thrusters keep what AIFaceDirection asked for
 			return ang;
 		}
 		m_aiRollActive = ang > AI_MAJOR_TURN_ANGLE;
@@ -519,7 +528,7 @@ double Propulsion::AIFaceUpdir(const vector3d &updir, double av)
 // Applies thrust directly
 // old: returns whether it can reach that direction in this frame
 // returns angle to target
-double Propulsion::AIFaceDirection(const vector3d &dir, double av)
+double Propulsion::AIFaceDirection(const vector3d &dir, double av, double calmTime)
 {
 	const vector3d axisAccel = GetTurnAccel(); // FORK: cs16
 
@@ -527,15 +536,19 @@ double Propulsion::AIFaceDirection(const vector3d &dir, double av)
 	vector3d dav(0.0, 0.0, 0.0);							   // desired angular velocity
 
 	double ang = 0.0;
-	if (head.z > -0.99999999) {
-		ang = acos(Clamp(-head.z, -1.0, 1.0));					 // scalar angle from head to curhead
+	// FORK: cs53 -- acos sees no angle below 0.0001, and then the ship jumps from "on target" to a full correction
+	const bool calm = calmTime > Pi::game->GetTimeStep();
+	const double side = sqrt(head.x * head.x + head.y * head.y);
+	if (calm ? side > 1e-12 || head.z > 0.0 : head.z > -0.99999999) {
+		ang = calm ? atan2(side, -head.z) : acos(Clamp(-head.z, -1.0, 1.0)); // scalar angle from head to curhead
 
 		// Normalize (head.x, head.y) to give desired angvel direction
 		if (head.z > 0.999999) head.x = 1.0;
 		double head2dnorm = 1.0 / sqrt(head.x * head.x + head.y * head.y); // NAN fix shouldn't be necessary if inputs are normalized
 		// FORK: cs16 -- the acceleration around the axis of this turn, and the limit
 		const double maxAccel = GetTurnAccel(vector3d(head.y * head2dnorm, -head.x * head2dnorm, 0.0));
-		const double iangvel = std::min(av + calc_ivel_pos(ang, 0.0, maxAccel), std::max(m_turning.maxRate, av)); // ideal angvel at current time
+		double iangvel = std::min(av + calc_ivel_pos(ang, 0.0, maxAccel), std::max(m_turning.maxRate, av)); // ideal angvel at current time
+		if (calm) iangvel = std::min(iangvel, av + ang / calmTime); // FORK: cs53
 		dav.x = head.y * head2dnorm * iangvel;
 		dav.y = -head.x * head2dnorm * iangvel;
 	}
@@ -559,8 +572,8 @@ double Propulsion::AIFaceDirection(const vector3d &dir, double av)
 	}
 
 	if (m_aiSequentialThrusters) {
-		// We're doing pitch and yaw, so zero out the rollLevel unless the player is explicitly setting it
-		const double rollLevel = (m_dBody->IsType(ObjectType::PLAYER) ? diff.z : 0.0);
+		// FORK: cs88 -- CustomCodeDoc/change-sets/cs88-pioneer-repairs.md. Finish a major turn on one axis before starting the other, but always damp
+		// the spin on the other axes. Without it, a ship that was struck rolled on without end
 		double pitchAng = 0.0;
 		double yawAng = 0.0;
 		if (head.z > -0.99999999) {
@@ -573,12 +586,12 @@ double Propulsion::AIFaceDirection(const vector3d &dir, double av)
 		m_aiYawActive = majorYawTurn;
 		m_aiRollActive = false;
 
-		if (majorPitchTurn)
-			SetAngThrusterState(vector3d(diff.x, 0.0, rollLevel));
-		else if (majorYawTurn)
-			SetAngThrusterState(vector3d(0.0, diff.y, rollLevel));
-		else
-			SetAngThrusterState(diff);
+		vector3d thrust = diff;
+		if (majorPitchTurn) // pitch first, and stop a yaw spin
+			thrust.y = is_zero_exact(frameAccel.y) ? 0.0 : -cav.y / frameAccel.y;
+		else if (majorYawTurn) // then yaw, and stop a pitch spin
+			thrust.x = is_zero_exact(frameAccel.x) ? 0.0 : -cav.x / frameAccel.x;
+		SetAngThrusterState(thrust);
 
 		return ang;
 	}
@@ -610,3 +623,12 @@ vector3d Propulsion::AIGetLeadDir(const Body *target, const vector3d &targaccel,
 	}
 	return leadpos.Normalized();
 }
+
+//====================================================================================\
+// Change Log (oldest first; add new entries at the end)
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+// 2026-12-28 - cs16: Ships turn by their real size and weight, within what a crew can stand.
+// 2026-12-28 - cs23: Ships turn by the place and size of their thrusters, and turning costs fuel.
+// 2026-12-30 - cs53: The autopilot aims gently, and turns along with a station.
+// 2027-01-01 - cs88: A spin is stopped while the ship turns, and gravity counts in the right direction on the way down.
+//------------------------------------------------------------------------------------/

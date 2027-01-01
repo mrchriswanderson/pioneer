@@ -11,7 +11,7 @@ metadata:
 
 # How the autopilot flies and brakes
 
-> **From r3.2.** This page is by our fork. It describes release r3.2, which **is not published yet**. The new braking and the slowdown are still being tested ([pull request 145](https://github.com/mrchriswanderson/pioneer/pull/145)). All numbers that may still change are in [one table at the end](#numbers-that-may-still-change).
+> **From r3.2.** This page is by our fork. It describes release r3.2. The autopilot of older releases brakes too late for some moons.
 
 This page is for players who want to know what the autopilot does, and why. For the orders, read [Autopilot and warp](autopilot-and-warp.md). For the buttons and messages, read [Time acceleration](time-acceleration.md).
 
@@ -19,7 +19,7 @@ This page is for players who want to know what the autopilot does, and why. For 
 
 ## The flight, step by step
 
-1. **Take off.** It leaves the station or the ground, and pulls in the landing gear.
+1. **Take off.** It leaves the station or the ground, and pulls in the landing gear. Out of a station in orbit it flies straight on until it is clear of the walls.
 2. **Speed up.** The main engines push at full power towards the goal.
 3. **Turn around.** The bow points away from the goal, because the main engines are the strongest brakes. It begins early enough for a ship that turns slowly.
 4. **Brake.** The speed falls evenly all the way to the goal.
@@ -28,6 +28,8 @@ This page is for players who want to know what the autopilot does, and why. For 
 **On a short way, below 10,000 km, it first tries without turning around.** It then brakes with the weaker engines at the bow. If that is not enough, it turns.
 
 **If a planet is in the way**, it flies around it. **If the ship falls towards a planet too fast**, saving the ship comes first: it turns to miss the planet, and goes on to the goal afterwards.
+
+**When it leaves a moon**, it first flies along the ground and a little up, until the way is free. **When a station is far around its planet**, it follows the station in orbit, and turns towards it only when it is near. **It keeps clear of the whole station**, also of the largest ones.
 
 ## When does it start to brake?
 
@@ -40,9 +42,9 @@ Many times each second it asks: **how fast may I be here, and still stop at the 
 
 It flies at **90 %** of that speed, as a reserve. As long as the ship is slower, it speeds up. When the ship reaches that speed, it brakes.
 
-**Gravity counts too.** Falling towards a planet costs braking power, and climbing away from it helps. A moon falls around its planet just like your ship does, so there only the difference counts. Release r3.1 gets this wrong, and that is the [moon problem](autopilot-and-warp.md#the-moon-problem). r3.2 repairs it.
+**Gravity counts too.** Falling towards a planet costs braking power, and climbing away from it helps. A moon falls around its planet just like your ship does, so there only the difference counts. Release r3.1 got this wrong, and that was the [moon problem](autopilot-and-warp.md#the-moon-problem). A station goes around its planet quickly, so its fall counts only in part, and the autopilot keeps a quarter of its braking power back there.
 
-**Fuel counts too.** The autopilot keeps a quarter of the tank back, or half of what is left when the tank is less than half full. With little fuel it flies slower, and glides in the middle.
+**Fuel counts too.** The autopilot keeps a quarter of the tank back, or half of what is left when the tank is less than half full. With little fuel it flies slower, and glides in the middle. **Below a quarter of the tank** it can creep for hours on the last way to a station.
 
 ## Why a heavy ship brakes worse
 
@@ -66,7 +68,7 @@ A ship with engines of 3,000 kN, as in a Mola Mola, flies **40,000 km** from one
 | Highest speed | 29.9 km/s | 26.8 km/s |
 | It starts to brake, with this left | 22,100 km | 22,100 km |
 | The whole flight in the game | 45 minutes | 50 minutes |
-| Time goes from 100x to 10x at | 1,120 km, 6.7 km/s | 895 km, 5.3 km/s |
+| Time goes from 100x to 10x at | 179 km, 2.7 km/s | 143 km, 2.1 km/s |
 
 You see: **the ship is fast for a long time, and slow only at the very end.** 1,000 km sounds far, but at 6 km/s it is only a few minutes.
 
@@ -94,9 +96,7 @@ While the autopilot flies, the game works out in each step how soon the ship cou
 
 If the gravity at a port is stronger than the bottom engines, or the air too thick for the hull, it refuses before the start.
 
-**Mining** has a landing part of its own. The normal autopilot flies down to a few kilometers above the asteroid. Then the ship points its bow at the ground, and comes down until it hangs about 600 m above the ground. For this part it plans with only half of its braking power, and the other half is the reserve. On a very small asteroid it is lower. While it mines, time stays at 1x. More about it: [Mining asteroids](mining-asteroids.md).
-
-> **This part is still changing.** For r3.2, mining gets a larger reserve on the way down, and the landing part begins later.
+**Mining** has a landing part of its own. The normal autopilot flies down to about 3 km above the asteroid, clear of the hills. On this way it keeps another 20 % of its braking power back. Then the ship points its bow at the ground, and comes down slowly until it hangs about 600 m above it. On a very small asteroid it is lower. While it mines, time stays at 1x. More about it: [Mining asteroids](mining-asteroids.md).
 
 ## What you and your AI can overrule
 
@@ -120,6 +120,8 @@ When the AI ignores the slowdown for something that the ship is about to hit, it
 
 If you do not know the numbers, look at the speed: it must fall steadily, and the ship must point away from the goal.
 
+**This can still go wrong in r3.2:** a station that is behind its planet when you arrive. The autopilot can come in low or miss it. And a full DSMiner is too weak for a low orbit around a planet like Earth, and can be lost there. Save before such a flight. More: [Known faults](whats-new-in-r3.2.md#known-faults).
+
 **If it is too fast:**
 
 1. **Go to 1x.** It costs nothing, and gives you time.
@@ -131,13 +133,4 @@ If you do not know the numbers, look at the speed: it must fall steadily, and th
 
 A ship that flies past its goal is not lost. The autopilot brakes, turns and comes back. That costs fuel, so look at the tank.
 
-## Numbers that may still change
-
-| What | In the test version of 2026-12-30 | Planned for r3.2 |
-| --- | --- | --- |
-| Real time (1x) starts | 30 seconds before the arrival | **2 minutes** before |
-| The AI cannot ignore the goal | In the last 5 minutes | The same |
-| Mining: braking power that the flight to the asteroid plans with | All of it | 80 % |
-| Mining: the landing part takes over | Below about 4.5 km, slower than 350 m/s | Later |
-
-*The method was read in the code of the test version on 2026-12-30. These flights were seen in the game, with the ship undamaged: Amalthea to Thebe, Io to Thebe, Mercury to Earth at up to 10,000x, and down to 2 km above Amalthea with a ship of 131 t. The example is calculated. The high orbit in place of a fast approach was flown once, in a test version of r3.2: ordered at 8.3 km above Amalthea and 743 m/s, the ship was down to 179 m/s at 2.6 km, undamaged. In that time it only braked, and did not climb. The other steps for a fast approach follow from how the autopilot works, and nobody has tried them yet.*
+*The method was read in the code of r3.2 on 2026-12-31. These flights were seen in the game, with the ship undamaged: Amalthea to Thebe, Io to Thebe, Mercury to Earth at up to 10,000x, and down to 2 km above Amalthea with a ship of 131 t. The example is calculated. The high orbit in place of a fast approach was flown once, in a test version of r3.2: ordered at 8.3 km above Amalthea and 743 m/s, the ship was down to 179 m/s at 2.6 km, undamaged. In that time it only braked, and did not climb. The other steps for a fast approach follow from how the autopilot works, and nobody has tried them yet.*

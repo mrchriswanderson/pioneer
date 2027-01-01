@@ -21,6 +21,7 @@ local Color = _G.Color
 local ui = require 'pigui'
 local Sidebar = require 'pigui.libs.sidebar'
 local FindMyShip = require 'pigui.modules.find-my-ship' -- FORK: cs38
+local AiButton = require 'pigui.modules.ai-button' -- FORK: cs55 -- CustomCodeDoc/change-sets/cs55-ai-button.md
 
 local Serializer = require 'Serializer'
 
@@ -822,6 +823,8 @@ local function drawEdgeButtons()
 					player:HyperjumpTo(target)
 				end
 			end
+
+			AiButton.button() -- FORK: cs55
 
 		end)
 	end)

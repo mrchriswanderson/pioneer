@@ -11,7 +11,7 @@ metadata:
 
 # Orbit planner
 
-> **This page is by our fork.** It is not a copy from the official wiki. It describes release r3.1. The planner itself is a part of the original game.
+> **This page is by our fork.** It is not a copy from the official wiki. It describes release r3.2. The planner itself is a part of the original game.
 
 The planner answers one question: **if I push now, or later, where will I go?** You choose a push, and the map draws the new orbit beside the old one. It uses no fuel and does not steer. You fly the push yourself.
 

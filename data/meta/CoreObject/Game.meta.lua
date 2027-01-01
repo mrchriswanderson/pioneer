@@ -93,6 +93,17 @@ function Game.SetTimeAcceleration(newAccel, force) end
 function Game.GetTimeAcceleration() end
 ---@return string
 function Game.GetRequestedTimeAcceleration() end
+---@return string? name FORK: cs53, what the autopilot slows time down for
+---@return number? distance in metres
+---@return number? seconds until the ship is there, nil when only the distance counts
+---@return boolean? goal the autopilot flies to it
+function Game.GetSlowedFor() end
+---@return string? name FORK: cs53, what time does not slow down for any more, until the ship has passed it
+---@return number? distance in metres
+---@return number? seconds until the ship is there
+---@return boolean? hits the ship is on course to hit it
+---@return boolean? refused it is the goal of the autopilot and too near to be ignored
+function Game.IgnoreSlowdown() end
 
 ---@return boolean
 function Game.InHyperspace() end

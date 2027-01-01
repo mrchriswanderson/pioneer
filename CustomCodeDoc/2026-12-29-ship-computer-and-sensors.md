@@ -1,6 +1,6 @@
 ---
 name: 2026-12-29-ship-computer-and-sensors
-description: The one draft design for r4 -- sensors, ports, CPU and memory as a chain, programs in Lua shut in a closed room, the program library, the manual for AI agents, the order of work, and a sensor array of drones for the time after r4. Read it before any work on B-040, B-041, B-042, B-043, B-145, B-150, B-162 or B-202. The catalog of sensors to buy is in 2026-12-29-sensor-parts.
+description: The one draft design for r5 -- sensors, ports, CPU and memory as a chain, programs in Lua shut in a closed room, the program library, the manual for AI agents, the order of work, and a sensor array of drones for the time after r5. Read it before any work on B-040, B-041, B-042, B-043, B-145, B-150, B-162 or B-202. The catalog of sensors to buy is in 2026-12-29-sensor-parts.
 metadata:
   status: draft -- the main choices are made (Chris, 2026-12-29); only a part of relic matter is open
   owner: Chris
@@ -9,7 +9,10 @@ metadata:
 
 # The ship computer and its sensors
 
-**What this is.** The design for r4 of the [backlog](backlog.md): B-040, B-041, B-042, B-043, B-145 and B-150 in one document, and a first design for the sensor array after it (B-162, sec. 11). It replaces the
+> **Moved on 2026-12-31 (Chris):** "Let us move all the ship computer into r5", because it "is big, and a major change". The computer, its programs and its database come in **r5**, and the array of drones in **r5.1**. The sensors that work without it come in **r4.3**
+> ([which ones](2026-12-29-sensor-parts.md) sec. 7.1). In sec. 9, steps 1 and 2 are the computer, and steps 3 to 5 are mostly sensors.
+
+**What this is.** The design for r5 of the [backlog](backlog.md): B-040, B-041, B-042, B-043, B-145 and B-150 in one document, and a first design for the sensor array after it (B-162, sec. 11). It replaces the
 [design of 2026-12-26](2026-12-26-ship-computer-design.md). The parts to buy and the radar screen are in the
 [catalog of sensor parts](2026-12-29-sensor-parts.md). The [sensor concept](2026-12-26-sensors-and-ship-computer.md), "the concept" here, stays the place
 for physics, the list of sensors and relic matter. **What this is not:** code. Everything marked **(Proposed)** is Claude's and can change.
@@ -22,7 +25,7 @@ for physics, the list of sensors and relic matter. **What this is not:** code. E
 
 | Question | Answer |
 | --- | --- |
-| **What did Chris decide?** | Lua, decisions before steering, a chain of parts, and a slow first computer with one program. Then where parts and sensors go, real light, equal limits for pirates, and program changes in a fight (sec. 1) |
+| **What did Chris decide?** | Lua, decisions before steering, a chain of parts, and a slow first computer with one program. Then where parts and sensors go, real light, equal limits for pirates, and program changes in a fight. Slow moves by program too (sec. 1) |
 | **How do pirates think today?** | Short Lua scripts decide whom to attack. One C++ autopilot flies the fight, with perfect eyes (sec. 2) |
 | **How fast is the first computer?** | It reacts at most 1.8 s after something happens. The best parts for every ship make that 0.5 s (sec. 3) |
 | **Do the parts fit the ships?** | Yes, all 27, if they sit inside the computer (sec. 4) |
@@ -31,12 +34,13 @@ for physics, the list of sensors and relic matter. **What this is not:** code. E
 | **Can the AI change a program in a fight?** | Yes. The old one keeps running until the new one is ready (sec. 5.3) |
 | **Is a program lost with the ship?** | No. A library on the player's Mac keeps every program, outside the saved game (sec. 5.4) |
 | **Can a program mine?** | Yes. It chooses the piece and when to stop, and the autopilot aims and catches (sec. 5.5) |
-| **Can the computer remember whom we met?** | Yes, with a database in the ship computer that programs read in real time (sec. 5.6). It comes in r4 (Chris) |
-| **Can a program watch the warp?** | It should: it slows time down by rules of its own, on top of the autopilot's (sec. 5.7, proposed for r4) |
+| **Can the computer remember whom we met?** | Yes, with a database in the ship computer that programs read in real time (sec. 5.6). It comes in r5 (Chris) |
+| **Can a program watch the warp?** | It should: it slows time down by rules of its own, on top of the autopilot's (sec. 5.7, proposed for r5) |
 | **Does a program know what is on board?** | Yes: `devices` lists each part, its reach and what it measures, and `autopilot` says how the flight goes (sec. 5.9, proposed) |
+| **Can a program free a stuck ship?** | Yes, with slow moves: push, turn and hold still (sec. 5.10, Chris) |
 | **How do we test it?** | By playing: the AI writes programs, and the game keeps a record of each version (sec. 9.1, Chris) |
 | **What does the radar screen show?** | From r4 on, only what the ship's sensors, drones and arrays pick up. The [catalog](2026-12-29-sensor-parts.md) has the parts |
-| **Can drones look for the ship?** | Yes, in r4.1: a few drones form a sensor array and report by radio. It warns early, but its news is too old to aim with (sec. 11) |
+| **Can drones look for the ship?** | Yes, in r5.1: a few drones form a sensor array and report by radio. It warns early, but its news is too old to aim with (sec. 11) |
 | **What is still open?** | Two of the relic devices, and they can wait (sec. 10) |
 
 ## 1. What is decided
@@ -46,7 +50,7 @@ Chris, 2026-12-29:
 | Question | Decision |
 | --- | --- |
 | **How are programs written?** | In a scripting language, Lua. AI agents write the programs, so they need the full rules |
-| **What does a program control in r4?** | Decisions, such as attack, run, jam missiles or dock. Steering, thrusters and guns come later |
+| **What does a program control in r5?** | Decisions, such as attack, run, jam missiles or dock. **Since 2026-12-31 also simple, slow moves:** push, turn and hold still (sec. 5.10). Full steering and guns come later |
 | **What makes a computer better?** | More speed, memory and sensor ports. Aiming stays with programs and sensors |
 | **Is CPU speed enough?** | No: "So speed of CPU works but too simple." The speed of the sensors and the ports counts too |
 | **What does a new player start with?** | A slow computer, with room for one short program that comes with the ship |
@@ -58,7 +62,7 @@ Chris, 2026-12-29:
 | **Do programs outlive the ship and the game?** | Yes, in a program library: a folder on the player's Mac, outside the saved game (sec. 5.4) |
 | **Do programs mine too?** | Yes, because the AI has to work with it (sec. 5.5) |
 | **What does the radar screen show from r4 on?** | Only what the ship's sensors, drones and arrays pick up, the same for the player and the AI |
-| **When do drones and connected sensor arrays come?** | In r4.1, a small release right after r4 (sec. 11) |
+| **When do drones and connected sensor arrays come?** | In r5.1, a small release right after r5 (sec. 11) |
 | **Can others find and shoot a drone?** | Yes |
 
 ### 1.1 The core principle: who thinks, and who reacts
@@ -89,7 +93,7 @@ Chris asked: "How do you do the logic and coding today for the other Pirates and
 
 - **We interact with a fight through one order:** `ship:AIKill(target)`. After that the C++ autopilot does everything until the order is changed. Nobody can tell it how to fight.
 - **It cheats.** It reads the true position, speed and acceleration of its target. No sensor and no delay is in between.
-- **So a program of r4 sits in the upper layer**, where the pirates' scripts are. It decides when to fight, whom, and when to run. The autopilot still flies.
+- **So a program of r5 sits in the upper layer**, where the pirates' scripts are. It decides when to fight, whom, and when to run. The autopilot still flies.
 
 ## 3. The chain
 
@@ -242,7 +246,7 @@ end
 | **`devices`, `autopilot`** | What is on board and what it can do, and how the flight goes (sec. 5.9) |
 | **`tracks`**, a list | `id`, `hostile`, `kind`, `bearing`, `distance`, `closing`, `hull`, `shields`, `error`, `age` |
 | **`pieces`**, a list, for mining (sec. 5.5) | `id`, `good`, `distance`, `closing` |
-| **`order`** | `attack(id)`, `escape()`, `hold()`, `ecm()`, `dock()`, `jump_away()`, `tell(text)`, `mine()`, `collect(id)` |
+| **`order`** | `attack(id)`, `escape()`, `hold()`, `ecm()`, `dock()`, `jump_away()`, `tell(text)`, `mine()`, `collect(id)`, and the slow moves `push`, `move`, `turn` and `still` (sec. 5.10) |
 | **`port`** | `tracks`: how many ships to read. `pieces`: how many loose pieces, 0 if the program says nothing |
 | **`memory`** | Whatever it wants to keep |
 | **From Lua** | `if`, loops, functions, tables, `ipairs`, `pairs`, `type`, `tostring`, `tonumber`, simple `math`, `table.insert`, `table.remove` |
@@ -330,14 +334,14 @@ lost too. The library stays, so the AI loads the program again as soon as it has
 Chris decided on 2026-12-29 that programs mine too: "the AI Agent needs to have it work with it." The details are **(Proposed)**.
 
 **How mining works in the game.** A mining cannon breaks pieces off the ground of an asteroid, and only there. Each piece flies away at 100 to 200 m/s, and a ship with a cargo scoop catches it by touching it.
-r3 has two flight commands for it, which decide nothing ([cs32](change-sets/cs32-ai-mining.md)). **The orders of r4 use the same two**, so there is only one piece of code that flies:
+r3 has two flight commands for it, which decide nothing ([cs32](change-sets/cs32-ai-mining.md)). **The orders of r5 use the same two**, so there is only one piece of code that flies:
 
 | Command of r3 | What it does |
 | --- | --- |
 | `Ship:AIShootGround(asteroid)` | Flies to 1,500 m above the ground, fires **one** shot, and ends when it has hit |
 | `Ship:AICatch(piece)` | Flies into the piece, and ends when it is gone |
 
-In r3 the script `data/modules/AIBridge/Mining.lua` decides. In r4 the program does, and a part of that script stays between the program and the ship:
+In r3 the script `data/modules/AIBridge/Mining.lua` decides. In r5 the program does, and a part of that script stays between the program and the ship:
 
 | Who | Does what |
 | --- | --- |
@@ -405,7 +409,7 @@ mining, stopped when the hold was full, and ran from an attack. It has not mined
 - **The library** (sec. 5.4) records tonnes, their value and the time for a mining program, in place of fights won.
 - **The player's yes** is needed as for any program, and **Take controls** ends it.
 
-**Where a program gets its stops.** The two flight commands have none: they do not watch the fuel, the hold or an enemy. In r3 the stops are in `Mining.lua`, together with its decisions. For r4 they move into the
+**Where a program gets its stops.** The two flight commands have none: they do not watch the fuel, the hold or an enemy. In r3 the stops are in `Mining.lua`, together with its decisions. For r5 they move into the
 mining watch, and both use it: the AI's `mine` order of r3, and `order.mine()` and `order.collect()`. So a program that forgets them is still safe. The watch ends the mining, and the ship hovers, when
 
 - the hold is full, or 25% of the fuel is left,
@@ -414,7 +418,7 @@ mining watch, and both use it: the AI's `mine` order of r3, and `order.mine()` a
 
 It also keeps the time at 1x near the ground. The program goes on after such a stop, so it can still run from an attack. The player and the AI are told the reason, and `mine()` is refused until it is gone.
 
-| Different from r3 | r3 | A program in r4 |
+| Different from r3 | r3 | A program in r5 |
 | --- | --- | --- |
 | **Which piece** | Always the nearest | Its own choice. The example takes the most valuable |
 | **Rubbish** | Always left behind | Its own choice. The example leaves it, and carbon ore too |
@@ -427,7 +431,7 @@ a large hold. The flights to sell it are not measured. A program never gets tire
 
 Chris, 2026-12-29: "I like the database in the computer." It is B-202. The reason is the core principle (sec. 1.1): a program can look something up in the middle of a fight, and a language model is too slow for that.
 
-> **Chris, 2026-12-30:** it comes in r4, with the modules (B-286). "Let us talk about the design as we want it to be a simple way to store and find items. Not sure it is SQL like but something with a type with a key pair".
+> **Chris, 2026-12-30:** it comes with the modules, now in r5 (B-286). "Let us talk about the design as we want it to be a simple way to store and find items. Not sure it is SQL like but something with a type with a key pair".
 
 **So a record has a type, a key and a few values.** Ships are just one type. The rest of this section is **(Proposed)**, and waits for that talk.
 
@@ -590,7 +594,7 @@ cannot.
 **When the ship is lost, the records are lost too, unless there is a backup** (Chris, 2026-12-29: "We should also have systems we can do backups to like real computers. So if a ship is destroyed the life pod could keep the
 data, if it has a backup port."). So the escape pod (B-121) keeps the data only when it has a backup port. How backups work gets a design and a backlog entry of its own.
 
-**Later:** records of every object that was scanned, with their readings and "could be the same" ([catalog](2026-12-29-sensor-parts.md) sec. 12.7). It is one more type, `object`, and stays in r4.1 (Proposed).
+**Later:** records of every object that was scanned, with their readings and "could be the same" ([catalog](2026-12-29-sensor-parts.md) sec. 12.7). It is one more type, `object`, and stays in r5.1 (Proposed).
 
 **Open, for Chris:**
 
@@ -602,7 +606,7 @@ data, if it has a backup port."). So the escape pod (B-121) keeps the data only 
 
 ### 5.7 A program that watches the warp (B-236)
 
-Chris, 2026-12-30: "If we have a computer program running, do we also want the program to have an autopilot watch for warping?" "Warp" is the time acceleration of the game, from 1x to 10000x. **Everything here is Claude's proposal,** for r4, and nothing is built.
+Chris, 2026-12-30: "If we have a computer program running, do we also want the program to have an autopilot watch for warping?" "Warp" is the time acceleration of the game, from 1x to 10000x. **Everything here is Claude's proposal,** for r5, and nothing is built.
 
 **The short answer:** yes. The autopilot keeps every ship safe without a program. A program adds rules of its own, and it reacts within two pictures on the screen, while an AI needs seconds.
 
@@ -731,9 +735,10 @@ autopilot.time_left               -- about 1200 seconds
 | --- | --- |
 | **`order.go(place)`, `order.dock(station)`, `order.orbit(body)`** | Yes |
 | **`order.hold()`** | Yes: the autopilot stops. The ship only coasts then, also towards the ground |
+| **`order.push(way, meters)`, `order.move(points, speed)`, `order.turn(way)`, `order.still()`** | Not yet. The moves are being made for r3.2 (sec. 5.10) |
 | **`order.go(body, position)`** | C++ can, scripts cannot yet |
 | **Land on open ground** | **No.** The autopilot can only dock, also at a station on the ground. Later |
-| **Fire a gun or turn the ship directly** | No script can (sec. 9). A program gives `order.attack` or `order.mine`, and the autopilot aims |
+| **Fire a gun, or steer freely** | No script can (sec. 9). A program gives `order.attack` or `order.mine`, and the autopilot aims |
 
 **Our own flight,** as the player reads it on the flight screen:
 
@@ -742,6 +747,11 @@ autopilot.time_left               -- about 1200 seconds
 | **`ship.speed`, `ship.climb`** | Meters in a second, seen from the body that we are at (`ship.near`). `climb` is below 0 when we sink |
 | **`ship.altitude`** | Meters above its ground |
 | **`ship.heading`, `ship.pitch`** | Degrees. North is 0, and the horizon is 0 |
+| **`ship.turning`** | Degrees in a second, around any axis |
+| **`ship.nose_to_flight`** | Degrees between the nose and the direction of flight: 180 for braking with the main engine |
+| **`ship.phase`** | What the engines do: `speeding`, `coasting`, `turning`, `steering`, `braking` |
+
+**The names come from one place:** `data/libs/ShipData.lua` ([cs74](change-sets/cs74-flight-recorder.md), B-329), which the AI copilot reads too. There `distance` and `closing` stand under `target`.
 
 **What costs time on the port:**
 
@@ -802,10 +812,75 @@ range, were stopped. The readings were made up, and nothing of this ran in the g
 
 | When | What |
 | --- | --- |
-| **r4, step 2** | `devices` for the eight parts above, the check, the panel, our own flight, and `autopilot` with all but `phase`. After cs53 |
-| **r4, then** | `phase`, and flying to a position, with the mining trip |
-| **r4, steps 3 to 5** | Sheets for the radars, their modules and the silent sensors |
-| **Later** | Landing on open ground, following a ship, and steering by program |
+| **r5, step 2** | `devices` for the eight parts above, the check, the panel, our own flight, and `autopilot` with all but `phase`. After cs53 |
+| **r5, then** | `phase`, and flying to a position, with the mining trip |
+| **With the sensors, steps 3 to 5** | Sheets for the radars, their modules and the silent sensors |
+| **Later** | Landing on open ground, following a ship, and full steering by program |
+
+### 5.10 Slow moves: push, turn, hold still, and go to a point (B-347)
+
+Chris, 2026-12-31, about simple, slow moves for the AI: "Yes - but we need it now. And we need to have this as a programable option in r4 ship computer, so AI Copilot could also write a quick program to do this."
+
+**Why:** the autopilot can fail in a tight place. In a test flight it stopped inside a station and flew into the wall. With these moves a program, or the AI, gets the ship free.
+
+**Decided (Chris):** programs get these moves in r5. **They are the same moves that the AI copilot gets in r3.2,** not a second version. All details below are **(Proposed)**, and the names follow r3.2 once it is built.
+
+| Order | What it does |
+| --- | --- |
+| **`order.push(way, meters)`** | Moves the ship slowly by that much, then stops it. `way` is `forward`, `back`, `up`, `down`, `left` or `right`, seen from the pilot's seat |
+| **`order.move(points, speed)`** | Flies slowly from point to point and stops at the last one. A point is `{ x, y, z }`, in meters, measured as `ship.position` (sec. 5.6). In a station it is measured from the station and turns with it |
+| **`order.turn(way)`** | Turns the nose, then stops the turning. What `way` can be is decided with r3.2 |
+| **`order.still()`** | Stops the ship and its turning, seen from the station or the ground beside it. `order.hold()` is different: it only switches the autopilot off, and the ship drifts on |
+
+**Rules:**
+
+- **The game ends each move, not the program.** The first computer reacts up to 1.8 s late (sec. 3). At 10 m/s the ship flies 18 m in that time, at 2 m/s 3.6 m. So a program says how far, and never has to stop a push in time.
+- **`job` says how it went,** as for every order: `'going'`, `'done'` or `'refused'`. A move that is stopped early, by a wall for example, counts as `'refused'`.
+- **The speed limit is the one of r3.2,** and a program cannot raise it.
+- **Only at 1x.** An order at a faster time is refused.
+- **The autopilot and a slow move never fly together.** The newer order ends the older one. **Take controls** stops both.
+- **It is not for fights.** The moves are too slow to dodge, and a program still cannot aim or fire by itself.
+
+**New to read:** `ship.inside`, the station that the ship is inside of, or `nil`. It costs one more word on the port.
+
+**Where the walls are (B-350).** Chris, 2026-12-31: the AI "also knows when near or hitting something". `tracks` shows ships only, so the proximity sensor gets words of its own. It is a part to buy and install in r4 (Chris; [catalog](2026-12-29-sensor-parts.md) sec. 2.6). The words are a proposal:
+
+| Word | What |
+| --- | --- |
+| **`clear.forward`**, and `back`, `up`, `down`, `left`, `right` | Free meters between the hull and the next thing on that side. `nil` when nothing is within reach. `clear` itself is `nil` without the sensor |
+| **`clear.nearest`, `clear.closing`** | The smallest gap around the ship, and how fast it shrinks |
+| **`ship.size`** | `length`, `width` and `height` of the ship, in meters |
+| **`ship.touched`** | What the hull last touched, and how many seconds ago. `nil` if nothing |
+
+- **On the port:** 6 words for the six sides, 0.06 s with the first computer. Only a program that uses them pays for them.
+- **With the sensor, the game stops the ship in front of a wall, not the program.** With 1.8 s of delay a program would be too late. The words are for choosing a way.
+- **Without it the moves still work, but blind (Proposed):** nothing stops the ship before it touches the wall. So a program checks `clear` first.
+
+**An example.** It ran outside the game, with a made-up station: it got out over 60 m, gave up at a wall after 30 m, and gave up after 20 pushes.
+
+```lua
+--@ program way_out: Gets out of a station slowly, when the autopilot cannot
+--@ first out
+--@ module out: Stop, push a little, look, and push again
+--@ set way = "back": forward, back, up, down, left or right
+--@ set tries = 20 (1 to 50): pushes of 10 m
+function look()
+  if job == 'going' then return end
+  if not ship.inside then return done() end
+  if not memory.pushes then
+    memory.pushes = 0
+    return order.still()
+  end
+  if job == 'refused' or memory.pushes >= set.tries then
+    order.tell('I cannot get out this way: ' .. set.way)
+    return done('failed')
+  end
+  memory.pushes = memory.pushes + 1
+  order.push(set.way, 10)
+end
+```
+
+**Done when** the AI writes such a program for a ship that is stuck inside a station, and the ship comes out without the autopilot and without damage.
 
 ## 6. Is Lua safe enough?
 
@@ -900,7 +975,7 @@ with steps, memory and the reaction time on this ship. A shared program is data 
 
 The concept stays valid for the track (sec. 3 there), the sensors (sec. 4) and relic matter (sec. 5). The chain changes this:
 
-- **Aiming.** In r4 the autopilot aims, not the program. "Aiming stays with programs and sensors" therefore means: **the autopilot has to aim at the track, not at the true ship.** Until it does (step 4 below),
+- **Aiming.** In r5 the autopilot aims, not the program. "Aiming stays with programs and sensors" therefore means: **the autopilot has to aim at the track, not at the true ship.** Until it does (step 4 below),
   a better sensor gives quicker decisions, but no better aim.
 - **Pirates.** They look 60 times a second and without error. Once the player has a chain, that is a large advantage. In step 4 they get the same radars and delays (Chris, 2026-12-29). They do not need programs for that.
 - **A relic core** that is only a faster CPU would gain little, as sec. 3.2 shows. Better: for one look, the whole chain has no delay (Proposed).
@@ -910,7 +985,7 @@ The concept stays valid for the track (sec. 3 there), the sensors (sec. 4) and r
 | Step | Build | Done when |
 | --- | --- | --- |
 | **1. The first piece to play** | The first computer, with today's radar and the whole chain. The closed room, **Careful fighter**, the small window. Only in practice fights | Chris starts a practice fight, the program fights and runs by itself, and the window says why and how late |
-| **2. AI programs** | The manual, `pioneer_computer`, saving a game, changing a program in flight, the library, mining, the fixes for Lua. Then also outside practice, and programs from others | An AI changes the program during a fight, the old one flies until then, and the ship fights differently. In a new game, the AI loads that program from the library. A program fills the hold with ore and stops |
+| **2. AI programs** | The manual, `pioneer_computer`, saving a game, changing a program in flight, the library, mining, the slow moves, the fixes for Lua. Then also outside practice, and programs from others | An AI changes the program during a fight, the old one flies until then, and the ship fights differently. In a new game, the AI loads that program from the library. A program fills the hold with ore and stops. A program gets a stuck ship out of a station (sec. 5.10) |
 | **3. Parts to buy** | Marks 2 to 4, the two faster radars and their first modules | The slowest step is replaced, and the window shows the gain. The same program wins more often, over about 60 fights on each side |
 | **4. Equal limits** | The autopilot of all ships aims at tracks with age and error. The radar screen, the marks in space and the map show tracks only | A pirate loses a ship that flies behind a moon |
 | **5. A second kind of sensor** | Infrared tracker and radar warning receiver, radar on, off and one pulse | A ship with its radar off surprises one that has its radar on |
@@ -919,8 +994,8 @@ The concept stays valid for the track (sec. 3 there), the sensors (sec. 4) and r
 
 **Being seen and hiding:** others see your ship by the same rules, a scanner can send one ping, and cloaks come in four levels (Chris, 2026-12-29). The ping and the cloaks come in r5 (Chris). See the [catalog](2026-12-29-sensor-parts.md), sec. 2.3 and 6.
 
-**After r4:** steering, thrusters and guns by program. That needs new C++, because no script can turn a ship or fire its guns today. Then learning modules (B-044) and the relic devices.
-The sensor array (sec. 11) comes right after r4, in r4.1.
+**After r5:** full steering and guns by program. That needs new C++, because no script can turn a ship or fire its guns today. The slow moves (sec. 5.10) are the one exception, and come in r5. Then learning modules (B-044) and the relic devices.
+The sensor array (sec. 11) comes right after r5, in r5.1.
 
 **Not known yet:**
 
@@ -991,10 +1066,10 @@ decided them on the same day, as recommended. Question 10 followed, and is decid
 
 Questions 2 to 5 were the concept's questions 1 to 4.
 
-## 11. After r4: a sensor array that helps the ship computer
+## 11. After r5: a sensor array that helps the ship computer
 
 Chris, 2026-12-29: radio inside one star system comes first after the ship computer, with relays and watch drones, and "let us think about a sensor array that can help ship computers." This section is that
-thought. **Decided by Chris on the same day:** it comes in r4.1, others can find and shoot a drone, and the radar screen shows only what sensors and arrays pick up. The rest is **(Proposed)** unless it names Chris.
+thought. **Decided by Chris on the same day:** it comes in r5.1, others can find and shoot a drone, and the radar screen shows only what sensors and arrays pick up. The rest is **(Proposed)** unless it names Chris.
 
 > **In one sentence:** you leave a few drones in space, they look for other ships and send what they see by radio, and your ship's program reads it as old news from far away.
 
@@ -1024,7 +1099,7 @@ For comparison, today's radar costs 680 credits and the autopilot 1,400.
 - **At most four drones in the first array.** Two give a place. The third and fourth cover what a planet hides, and replace a lost one.
 - **One drone is the hub.** It collects the reports, works out the places, and sends one list. When it is lost, the next drone takes over.
 - **You can pick a drone up again,** and use it elsewhere.
-- **Your satellites belong to the array too** (Chris, 2026-12-29). As Claude reads it: a satellite with a sensor is the same part as a sensor drone, left in an orbit for good, so it can come in r4.1. Satellites with
+- **Your satellites belong to the array too** (Chris, 2026-12-29). As Claude reads it: a satellite with a sensor is the same part as a sensor drone, left in an orbit for good, so it can come in r5.1. Satellites with
   other jobs stay in B-147, and one that you build later joins the array like a drone.
 
 ### 11.2 How exact, and how old
@@ -1105,7 +1180,7 @@ end
 ```
 
 **Measured** outside the game, like the examples in sec. 5: 2.6 KB, so it fits the first computer, and at most 82, 112 and 217 steps with 1, 3 and 10 ships in the list. With made-up readings it gave the right orders in 11 situations. It has
-not run in the game. `order.radar()` is new, and comes with step 5 of r4 (sec. 9).
+not run in the game. `order.radar()` is new, and comes with step 5 of r5 (sec. 9).
 
 **The first computer is fast enough for it.** With three ships, port, CPU and port out take about 1.3 s. The report itself is up to 10 s old, plus the light. So for an array the slowest step is outside the ship, and a faster computer
 does not help. More drones, better places and a relay do.
@@ -1148,7 +1223,7 @@ picked up. This solves both problems, costs almost nothing, and is saved with th
 
 ### 11.6 When, and in which order
 
-**Release: r4.1 (Chris, 2026-12-29),** a small release right after r4, as r3.1 follows r3. It cannot be in r4 itself, because it needs steps 4 and 5 of r4: tracks with age and error, and the infrared tracker. It also builds the first piece of the
+**Release: r5.1,** a small release right after the ship computer (Chris, 2026-12-29, then r4.1). It cannot come earlier, because it needs the programs and steps 4 and 5 of sec. 9: tracks with age and error, and the infrared tracker. It also builds the first piece of the
 communication network (B-158), so mail and news between the stars can use it later.
 
 | Step | Build | Done when |
@@ -1216,7 +1291,7 @@ drone 2   working              4 ships are known only through the array
 
 > **Chris, 2026-12-30:** "Like missiles, do you suggest the same design for drones?" And: "Or is a drone just a small ship design?"
 
-**(Proposed) A drone is a small ship without a crew.** It has a data file, slots, a hold, fuel, the same physics as every ship, and a small ship computer that runs one program. Only the bay and the launch come from the missiles. The releases stay as they are: the sensor drone in r4.1 (B-162), collector drones (B-219) and drones that you program (B-157) without a release.
+**(Proposed) A drone is a small ship without a crew.** It has a data file, slots, a hold, fuel, the same physics as every ship, and a small ship computer that runs one program. Only the bay and the launch come from the missiles. The releases stay as they are: the sensor drone in r5.1 (B-162), collector drones (B-219) and drones that you program (B-157) without a release.
 
 ### 12.1 Why not a missile
 
@@ -1261,7 +1336,7 @@ Read in the code at `bb2edd898`. Nothing was run in the game.
 
 | Kind | What it does | Needs |
 | --- | --- | --- |
-| **1. Watch drone** | Sees farther for you (sec. 11) | r4.1 |
+| **1. Watch drone** | Sees farther for you (sec. 11) | r5.1 |
 | **2. Collector** (B-219) | Picks up rocks while you keep shooting | A bay, a hold, a scoop. A rock of 1 t doubles or triples its mass, so it flies back slowly |
 | **3. Repair drone** | Works on the hull in space | Spare parts, and staying close to a hull without a crash |
 
@@ -1280,6 +1355,9 @@ How many ships fit was not measured yet. A measurement is planned. **Until then 
 
 | When | What |
 | --- | --- |
+| 2026-12-31 | The computer moves from r4 to r5, and the array from r4.1 to r5.1 (Chris moved the computer; the array follows it). Older rows and the questions in sec. 10 keep the release of their day. |
+| 2026-12-31 | Sec. 5.10: flying to points at a low speed, and reading how far the walls are (Chris). The words are a proposal. |
+| 2026-12-31 | Chris: programs get simple, slow moves in r4, the same ones as the AI copilot in r3.2. Sec. 5.10 is new, and its details are a proposal. This changes "decisions first, steering later" for these moves only. |
 | 2026-12-30 | New: sec. 12, drones as small ships without a crew (Chris asked). A proposal, no release is changed. |
 | 2026-12-30 | New: sec. 5.9, devices and the autopilot, and sec. 9.1, testing by playing. Chris asked for both. The details are a proposal. |
 | 2026-12-30 | Sec. 5.6: three ways to save a spot (Chris named them). The order and the keys are a proposal. |

@@ -33,7 +33,7 @@ the `CustomCode*` folders, `wiki/` and `business-brain/`. **What this is not:** 
 | Read the plan for the AI copilot and AI-flown ships | [2026-12-25-ai-ships-and-copilot.md](2026-12-25-ai-ships-and-copilot.md) |
 | Know what an AI needs access to in the game, area by area | [ai-agent-options.md](ai-agent-options.md) |
 | Compare our copilot with KSP AI Bridge, its model | [ksp-ai-bridge-features.md](ksp-ai-bridge-features.md) |
-| Read the design for r4: the ship computer, its sensors and programs in Lua. A draft, partly decided | [2026-12-29-ship-computer-and-sensors.md](2026-12-29-ship-computer-and-sensors.md) |
+| Read the design for r5: the ship computer, its sensors and programs in Lua. A draft, partly decided | [2026-12-29-ship-computer-and-sensors.md](2026-12-29-ship-computer-and-sensors.md) |
 | Read the catalog of sensors and upgrade modules for r4, the ping scanner, cloaking, and what the radar screen shows. A draft, partly decided | [2026-12-29-sensor-parts.md](2026-12-29-sensor-parts.md) |
 | Read the physics of sensors, the list of sensors and relic matter. A draft, not decided | [2026-12-26-sensors-and-ship-computer.md](2026-12-26-sensors-and-ship-computer.md) |
 | Read the older design of the ship computer. Replaced | [2026-12-26-ship-computer-design.md](2026-12-26-ship-computer-design.md) |
@@ -41,7 +41,7 @@ the `CustomCode*` folders, `wiki/` and `business-brain/`. **What this is not:** 
 | Read the draft of the technology tree: what exists, what can come, how it spreads, ten mixed ideas, and a proposal for research. Partly decided | [2026-12-29-technology-tree.md](2026-12-29-technology-tree.md) |
 | Read the draft for four tracks (science, military, trade, faith) that build up the universe, and for NPC captains with careers. Not decided | [2026-12-29-tracks-and-captains.md](2026-12-29-tracks-and-captains.md) |
 | Read the draft for industry: refining, fuel from planets, making parts, and plants that you build or buy, up to a station of your own. Partly decided | [2026-12-29-industry.md](2026-12-29-industry.md) |
-| Read the draft of the relics' back story: two stories, how they play and end, and four ways to send a message between stars, and the way into a new galaxy. Partly decided | [2026-12-29-relic-stories.md](2026-12-29-relic-stories.md) |
+| Read the draft of four ways to send a message between stars, and what a second galaxy needs in the code. Partly decided | [2026-12-29-messages-between-stars.md](2026-12-29-messages-between-stars.md) |
 | Read the draft of a map that you discover: what is hidden, how planets are found, maps to trade, who names things and who found them, the living map, explorers and their logs, trails read with the Hypercloud Analyzer, finds that help you travel. Partly decided | [2026-12-29-map-discovery.md](2026-12-29-map-discovery.md) |
 | Read the draft for r7: factions with friends and enemies, wars at the borders, peace that pays, and people who belong somewhere. Not decided | [2026-12-29-factions-and-wars.md](2026-12-29-factions-and-wars.md) |
 | Read the draft of the file that describes a creature or plant: its body, which planet it can live on, life codes, and three examples. Partly decided | [2026-12-29-species-file.md](2026-12-29-species-file.md) |
@@ -60,12 +60,17 @@ the `CustomCode*` folders, `wiki/` and `business-brain/`. **What this is not:** 
 | Read the draft for life support: air, water and food for the people on board, one number, what can fail, the ways out. Partly decided | [2026-12-30-life-support.md](2026-12-30-life-support.md) |
 | Read the draft for the rules page of a new game: how hard life support and failing parts are, where the choices are kept, old saved games. Partly decided | [2026-12-30-game-rules.md](2026-12-30-game-rules.md) |
 | Read the draft for spare parts in the hold: the space they take, tech levels for fitting and repairing, and what the crew can do. Partly decided | [2026-12-30-spare-parts.md](2026-12-30-spare-parts.md) |
+| Read the draft of the inertia field that lets ships turn faster, the power generators and fuels behind it, and heat. Partly decided | [2026-12-30-inertia-field.md](2026-12-30-inertia-field.md) |
+| Read the draft for the red and green lights of ships: on in flight, a switch, pirates that fly dark, the rule for ship models, and the tests. Not decided | [2026-12-31-navigation-lights.md](2026-12-31-navigation-lights.md) |
+| Read the draft for Comms and the notices of the ship: what is radio and what floats, and what the Log Book keeps. The split is decided | [2026-12-31-radio-and-notices.md](2026-12-31-radio-and-notices.md) |
+| Read the draft for the radar's filter and the panel for the object you click. How they work is not decided | [2026-12-31-radar-filter-and-target-panel.md](2026-12-31-radar-filter-and-target-panel.md) |
 | See what the 293 open issues of the original Pioneer mean for our game: problems we share, wishes worth taking, and the ten best. Nothing decided | [2026-12-30-pioneer-open-issues.md](2026-12-30-pioneer-open-issues.md) |
 | Switch on head tracking, or read what a later release could add | [head-tracking.md](head-tracking.md) |
 | Know how the game makes missions and stories today | [how-missions-work.md](how-missions-work.md) |
 | Read the plan for an AI that makes missions and stories | [2026-12-26-mission-and-story-agent.md](2026-12-26-mission-and-story-agent.md) |
 | Compile the game on a Mac | [mac-build.md](mac-build.md) |
 | Run the tests, or add one | [testing.md](testing.md) |
+| See which tests a release has passed | [test-results.md](test-results.md) |
 | Know what Pioneer's other repositories are, whether we use them, and their licenses | [other-repositories.md](other-repositories.md) |
 | Read the draft plan for a name and a look of our own. Not decided | [2026-12-29-own-identity.md](2026-12-29-own-identity.md) |
 | Take a new upstream version, or see what upstream did | [upstream-merge-and-review.md](upstream-merge-and-review.md) |
@@ -108,6 +113,23 @@ steps marked **(operator)** in [upstream-merge-and-review.md](upstream-merge-and
 
 **Bugs, features and ideas** are logged in the backlog when they come up, also when nobody works on them yet.
 
+**Each real bug also gets an [issue on GitHub](https://github.com/mrchriswanderson/pioneer/issues)** as soon as it is found (Chris, 2026-12-30). It holds:
+
+- what happens, what should happen, and how to repeat it
+- **the version where it was found** (Chris): the release or test build, and the version text of the load screen with its commit
+- which other releases have it, and how we know. Write "not checked" where that is so
+- the version of the copilot and whether it was connected, the Mac and the macOS version
+- the cause, when it is known, and how to avoid the bug until the fix is out
+
+**The fields of an issue** (Chris, 2026-12-30):
+
+- **Labels:** `bug`, one for the area (`autopilot`, `map`, `sensors`, or a new one), and `in a published release` where that is confirmed
+- **Type:** `Bug`, for reports later. Only if GitHub offers types for this repository
+- **Milestone:** the release that should fix it
+- **Assignee, fields and projects** stay empty (Proposed)
+
+The backlog entry links to the issue, and the pull request with the fix closes it (`Fixes #<number>`). Issues are public: no names, no paths of a computer, and no saved games.
+
 | Bug | What happens |
 | --- | --- |
 | **It stops the game or makes it unplayable** | Fixed as quickly as possible, in the current release |
@@ -118,6 +140,9 @@ steps marked **(operator)** in [upstream-merge-and-review.md](upstream-merge-and
 
 | When | What |
 | --- | --- |
+| 2026-12-31 | The draft for navigation lights joins the index. |
+| 2026-12-30 | Each bug gets an issue on GitHub: sec. 3 (Chris). |
+| 2026-12-30 | The draft of the inertia field joins the index. |
 | 2026-12-30 | The draft for the crew joins the index. |
 | 2026-12-30 | The draft for a trading network and a trading computer joins the index. |
 | 2026-12-30 | The draft for the rules of a game joins the index. |
@@ -136,7 +161,7 @@ steps marked **(operator)** in [upstream-merge-and-review.md](upstream-merge-and
 | 2026-12-29 | The page about Pioneer's other repositories joins the index. |
 | 2026-12-29 | The draft of the map that you discover joins the index. |
 | 2026-12-29 | The catalog of sensor parts joins the index. |
-| 2026-12-29 | The draft of the relic stories joins the index. |
+| 2026-12-29 | The draft of [messages between the stars](2026-12-29-messages-between-stars.md) joins the index. |
 | 2026-12-29 | The draft for four tracks and NPC captains joins the index. |
 | 2026-12-29 | The draft of the technology tree joins the index. |
 | 2026-12-26 | Four documents join the index: the copilot plan, what an AI needs, KSP AI Bridge's features, and the sensor concept. |

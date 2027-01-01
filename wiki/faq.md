@@ -64,7 +64,7 @@ No, this is not on the agenda, and none of the developers are motivated to push 
 
 #### How do I take screenshots?
 
-Ctrl+Printscreen saves .png files in the same directory where the game .ini and savegames are. You can cycle through full HUD/HUD without labels and cursor/No HUD and cockpit using TAB as described in [\[1](keyboard-and-mouse-controls.md#in-flight)\].
+F12 or Ctrl+Printscreen saves .png files in the folder screenshots, in the directory where the game .ini and savegames are. A message shows the name. On a MacBook press fn and F12, unless your function keys work without fn. You can cycle through full HUD/HUD without labels and cursor/No HUD and cockpit using TAB as described in [\[1](keyboard-and-mouse-controls.md#in-flight)\].
 
 #### How do I record a video?
 

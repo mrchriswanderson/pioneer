@@ -10,6 +10,7 @@
 local Commodities = require 'Commodities'
 local Game = require 'Game'
 local Rocks = require 'Rocks' -- cs52
+local Sites = require 'modules.AIBridge.Sites' -- cs61
 local Space = require 'Space'
 
 local Mining = {}
@@ -54,7 +55,8 @@ end
 function Mining.kinds(text)
 	if not text then return end
 	local set = {}
-	for name in text:gmatch('[%w_]+') do
+	for part in text:gmatch('[^,]+') do -- cs61: "precious metals" is the same as "precious_metals"
+		local name = part:lower():match('^%s*(.-)%s*$'):gsub('%s+', '_')
 		if not Commodities[name] then return nil, "there are no goods '" .. name .. "'. Mining gives metal_ore, carbon_ore, precious_metals, metal_alloys and rubbish" end
 		set[name] = true
 	end
@@ -62,9 +64,25 @@ function Mining.kinds(text)
 end
 
 function Mining.start(p)
-	p.mined = p.mined or { tons = 0, goods = {}, shots = 0, missed = 0, broken = 0, rubbish_left = 0, cleaned_t = 0 }
+	p.mined = p.mined or { tons = 0, goods = {}, shots = 0, missed = 0, broken = 0, rubbish_left = 0, other_goods_left = 0, cleaning_shots = 0, cleaned_t = 0 }
 	p.left, p.dry, p.piece = {}, 0, nil
+	p.turn = p.floating == false and 'best' or Sites.turn(p.target, p.keep) -- cs61
+	Sites.start(p.target, p.turn)
+	Mining.site(p)
 	Game.player:AIShootGround(p.target)
+end
+
+-- cs61: the tons that the ship left at this asteroid, or nil
+function Mining.floating(body)
+	local tons = Sites.floating(body)
+	return tons > 0 and tons or nil
+end
+
+-- cs61: for the AI: whose turn it is, and what still floats there
+function Mining.site(p)
+	local tons, worth, goods = Sites.floating(p.target)
+	p.mined.turn = p.keep and (p.turn == 'ore' and 'the ore that floats here' or 'only what you keep') or nil
+	p.mined.floating = tons > 0 and { tons = tons, worth_about = math.floor(worth), goods = goods } or nil
 end
 
 local function shoot(p)
@@ -85,11 +103,14 @@ end
 local function wanted(p, piece)
 	local kind = Rocks.kindOf(piece)
 	if not kind then return true end
-	if p.keep then return p.keep[kind.name] == true end
+	if p.keep and p.turn ~= 'ore' then return p.keep[kind.name] == true end -- cs61: turns
 	return kind ~= Commodities.rubbish
 end
 
 -- cs52: the heaviest piece that is caught whole
+-- cs61: seconds. p.holding: the program itself holds the ship without the autopilot, so nobody has switched it off
+local BRAKE_S = 20
+
 local function limit(p) return math.min(hold():GetFreeSpace(), p.max_tons or math.huge) end
 
 -- The nearest piece that is worth catching. One that must be broken first counts as farther away than all that fit.
@@ -100,11 +121,12 @@ local function choose(p)
 	for _, c in ipairs(Space.GetBodiesNear(P, REACH, 'CargoBody')) do
 		if c:exists() and not p.left[c] then
 			local d = P:DistanceTo(c)
-			if p.clean ~= false and c:IsRock() and Rocks.isRubbish(c) and not wanted(p, c) and d < CLEAN_REACH then
-				if not near or d < near then rubbish, near = c, d end
+			if p.clean ~= false and c:IsRock() and Rocks.isRubbish(c) and not wanted(p, c) then
+				if d < CLEAN_REACH and (not near or d < near) then rubbish, near = c, d end -- cs61: one that is farther away can come nearer
 			elseif not wanted(p, c) then
 				p.left[c] = true
-				p.mined.rubbish_left = p.mined.rubbish_left + 1
+				local what = Rocks.isRubbish(c) and 'rubbish_left' or 'other_goods_left' -- cs61: each piece counts once
+				p.mined[what] = p.mined[what] + 1
 			elseif not p.ended then
 				if c:GetTons() > limit(p) then d = d + REACH end
 				if d < distance then best, distance = c, d end
@@ -122,6 +144,7 @@ local function take(p, piece, rubbish)
 		p.dust_t = piece:TurnsToDust() and tons or 0
 		P:SetFlightControlState('CONTROL_AUTOPILOT')
 		P:AIBreak(piece)
+		p.mined.cleaning_shots = p.mined.cleaning_shots + 1 -- cs61
 		return true
 	end
 	local break_it = tons > limit(p) and tons > 1
@@ -133,8 +156,26 @@ local function take(p, piece, rubbish)
 end
 
 -- cs52: all good pieces of a shot come first, then its rubbish, and then the next shot. When the hold is full, only the rubbish
+-- cs61: before a new shot come the rocks that the ship left here on another visit, a few at a time
 local function goOn(p)
+	p.holding = nil
 	local piece, rubbish = choose(p)
+	if (not piece or rubbish) and not p.ended and p.floating ~= false then
+		local keep = nil
+		if p.turn ~= 'ore' then keep = p.keep end
+		if Sites.place(p.target, keep, limit(p)) > 0 then
+			p.piece, p.done, p.step, p.wait_until = nil, nil, 'collecting', Game.time + 1 -- the game finds new rocks one step later
+			p.holding = true
+			Mining.hover() -- or the autopilot fires in this second
+			Mining.site(p)
+			return true
+		end
+		if p.turn == 'ore' and p.keep and not piece then -- the ore is on board, and there is room left
+			p.turn = 'best'
+			Sites.drained(p.target)
+			Mining.site(p)
+		end
+	end
 	while piece and not take(p, piece, rubbish) do
 		p.left[piece] = true
 		piece, rubbish = choose(p)
@@ -149,6 +190,7 @@ function Mining.scooped(p, success, goods, tons)
 	local name, m = goods:GetName(), p.mined
 	m.tons, m.goods[name] = m.tons + tons, (m.goods[name] or 0) + tons
 	p.caught = true
+	if p.turn then Sites.caught(p.target) end -- cs61: not for a single catch
 end
 
 -- cs52: what was in the rubbish did not turn into dust
@@ -253,6 +295,30 @@ function Mining.update(p)
 	local station = working and stationNear(P)
 	if station then return 'stopped', station .. ' is near, where weapons are a crime' end
 
+	-- cs61: collect first. The autopilot fires while the ship still comes down, so the ship stops before that
+	if working and not p.arrived and P:GetAltitudeRelTo(p.target) < 1500 then
+		local keep = nil
+		if p.turn ~= 'ore' then keep = p.keep end
+		if p.floating == false or Sites.floating(p.target, keep) == 0 then
+			p.arrived = true
+		else
+			if not p.brake_until then
+				p.brake_until, p.step, p.holding = Game.time + BRAKE_S, 'slowing down', true
+				Mining.hover()
+			end
+			if P:GetVelocityRelTo(p.target):length() >= 20 and Game.time < p.brake_until then return end
+			p.arrived = true
+			goOn(p)
+			return
+		end
+	end
+	if p.wait_until then
+		if Game.time < p.wait_until then return end
+		p.wait_until = nil
+		goOn(p)
+		return
+	end
+
 	if p.piece then
 		if p.caught then p.caught = nil; goOn(p); return end
 		local there = p.piece:exists()
@@ -284,9 +350,9 @@ function Mining.update(p)
 	if not p.done then return end
 	if p.done ~= 'NONE' then return 'failed', 'the autopilot gave up: ' .. p.done end
 	p.mined.shots, p.done = p.mined.shots + 1, nil
-	local left = p.mined.rubbish_left
+	local left = p.mined.rubbish_left + p.mined.other_goods_left
 	if goOn(p) then return end
-	p.dry = p.mined.rubbish_left > left and 0 or p.dry + 1
+	p.dry = p.mined.rubbish_left + p.mined.other_goods_left > left and 0 or p.dry + 1
 	if p.dry >= DRY_SHOTS then return 'failed', 'the shots break nothing out of the ground here' end
 end
 

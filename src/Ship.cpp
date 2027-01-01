@@ -3,6 +3,7 @@
 
 #include "Ship.h"
 
+#include "AutopilotArrival.h" // FORK: cs53
 #include "CargoBody.h"
 #include "EnumStrings.h"
 #include "Frame.h"
@@ -256,6 +257,11 @@ Ship::Ship(const Json &jsonObj, Space *space) :
 		m_wheelState = shipObj["wheel_state"];
 		m_forceWheelUpdate = true;
 		m_launchLockTimeout = shipObj["launch_lock_timeout"];
+		if (shipObj.count("way_out_from")) { // FORK: cs53, older saves don't have it
+			m_leftBayAt = shipObj["left_bay_at"];
+			m_wayOut = shipObj["way_out"];
+			m_wayOutFrom = shipObj["way_out_from"];
+		}
 		m_testLanded = shipObj["test_landed"];
 		m_flightState = shipObj["flight_state"];
 
@@ -401,6 +407,11 @@ void Ship::SaveToJson(Json &jsonObj, Space *space)
 	shipObj["wheel_transition"] = m_wheelTransition;
 	shipObj["wheel_state"] = m_wheelState;
 	shipObj["launch_lock_timeout"] = m_launchLockTimeout;
+	if (JustLeftBay()) { // FORK: cs53
+		shipObj["left_bay_at"] = m_leftBayAt;
+		shipObj["way_out"] = m_wayOut;
+		shipObj["way_out_from"] = m_wayOutFrom;
+	}
 	shipObj["test_landed"] = m_testLanded;
 	shipObj["flight_state"] = int(m_flightState);
 	shipObj["alert_state"] = int(m_alertState);
@@ -969,6 +980,14 @@ void Ship::SetFlightState(Ship::FlightState newState)
 		AbortHyperjump();
 
 	if (newState == FLYING) {
+		if (m_flightState == UNDOCKING) { // FORK: cs53 -- a player who launches by hand is never UNDOCKING, and is still on the pad (B-370)
+			if (m_dockedWith) {
+				m_leftBayAt = Pi::game->GetTime(); // FORK: cs53
+				const matrix3x3d toStation = m_dockedWith->GetOrient().Transpose();
+				m_wayOut = -(toStation * GetOrient().VectorZ());
+				m_wayOutFrom = toStation * (GetPosition() - m_dockedWith->GetPosition());
+			}
+		}
 		m_testLanded = false;
 		if (m_flightState == DOCKING || m_flightState == DOCKED)
 			onUndock.emit();
@@ -1397,9 +1416,15 @@ void Ship::StaticUpdate(const float timeStep)
 	UpdateAlertState();
 
 	/* FUEL SCOOPING!!!!!!!!! */
+	// FORK: cs88 -- CustomCodeDoc/change-sets/cs88-pioneer-repairs.md. The scoop fills the main tank first, and then the hold
+	FuelScoopUIPhase desiredPhase = FuelScoopUIPhase::INACTIVE;
 	if (m_flightState == FLYING && m_stats.fuel_scoop_cap > 0) {
 		// TODO: this isn't the cleanest, but at least it's performant and the
 		// fiddly bits are delegated to Lua
+
+		bool inScoopRange = false;
+		double speed_times_density = 0.0;
+
 		Frame *frame = Frame::GetFrame(GetFrame());
 		Body *astro = frame->GetBody();
 		if (astro && astro->IsType(ObjectType::PLANET)) {
@@ -1413,7 +1438,7 @@ void Ship::StaticUpdate(const float timeStep)
 				const vector3d vdir = GetVelocity().Normalized();
 				const vector3d pdir = -GetOrient().VectorZ();
 				const double dot = vdir.Dot(pdir);
-				const double speed_times_density = speed * density;
+				speed_times_density = speed * density;
 				/*
 				 * speed = m/s, density = g/cm^3 -> T/m^3, pressure = Pa -> N/m^2 -> kg/(m*s^2)
 				 * m    T      kg         m*kg^2           kg^2
@@ -1422,17 +1447,55 @@ void Ship::StaticUpdate(const float timeStep)
 				 *
 				 * fuel_scoop_cap = area, m^2. rate = kg^2/(m*s^3) = (Pa*kg)/s^2
 				 */
-				const double hydrogen_density = 0.0002;
-				if ((m_stats.free_cargo > 0) && (dot > 0.90) && speed_times_density > (100.0 * 0.3)) {
-					const double rate = speed_times_density * hydrogen_density * double(m_stats.fuel_scoop_cap);
-					m_hydrogenScoopedAccumulator += rate * timeStep;
-					if (m_hydrogenScoopedAccumulator > 1) {
-						const double scoopedTons = floor(m_hydrogenScoopedAccumulator);
-						LuaEvent::Queue("onShipScoopFuel", this, p, scoopedTons);
-						m_hydrogenScoopedAccumulator -= scoopedTons;
-					}
+				inScoopRange = (dot > 0.90) && speed_times_density > (100.0 * 0.3);
+			}
+		}
+
+		const double fuelBefore = GetFuel();
+		const double tankMass = GetShipType()->fuelTankMass;
+		const bool tankHasSpace = fuelBefore < 1.0;
+		const bool cargoHasSpace = m_stats.free_cargo > 0;
+
+		if (inScoopRange && (tankHasSpace || cargoHasSpace)) {
+			const double hydrogen_density = 0.0002;
+			double scooped = speed_times_density * hydrogen_density * double(m_stats.fuel_scoop_cap) * timeStep;
+
+			// Fill the thruster tank first (fractional tonnes)
+			if (tankHasSpace) {
+				const double space = (1.0 - fuelBefore) * tankMass;
+				const double toTank = std::min(scooped, space);
+				// exactly full, or rounding could leave the tank a hair below and the messages would change to and fro
+				SetFuel(toTank >= space ? 1.0 : fuelBefore + toTank / tankMass);
+				UpdateFuelStats();
+				Properties().Set("fuel", GetFuel() * 100);
+				scooped -= toTank;
+			}
+
+			// Remainder goes into cargo hold (whole tonnes)
+			if (scooped > 0.0 && cargoHasSpace) {
+				m_hydrogenScoopedAccumulator += scooped;
+				if (m_hydrogenScoopedAccumulator > 1.0) {
+					const double scoopedTons = floor(m_hydrogenScoopedAccumulator);
+					const double unused = LuaObject<Ship>::CallMethod<double>(this, "OnScoopFuel", scoopedTons);
+					m_hydrogenScoopedAccumulator -= scoopedTons - unused;
 				}
 			}
+
+			if (GetFuel() < 1.0)
+				desiredPhase = FuelScoopUIPhase::MAIN_TANK;
+			else if (m_stats.free_cargo > 0)
+				desiredPhase = FuelScoopUIPhase::CARGO;
+		}
+	}
+
+	// Notify the player with comms messages about the current state of fuel scooping
+	if (m_fuelScoopUIPhase != desiredPhase) {
+		m_fuelScoopUIPhase = desiredPhase;
+		if (IsType(ObjectType::PLAYER)) {
+			const char *msg =
+				desiredPhase == FuelScoopUIPhase::MAIN_TANK ? "tank" :
+				desiredPhase == FuelScoopUIPhase::CARGO ? "cargo" : "stop";
+			LuaEvent::Queue("onShipScoopFuel", this, msg);
 		}
 	}
 
@@ -1627,6 +1690,12 @@ void Ship::OnDocked(SpaceStation *s, int port)
 void Ship::OnUndocked(SpaceStation *s, int port)
 {
 	LuaEvent::Queue("onShipUndocked", this, s, port);
+}
+
+// FORK: cs53
+bool Ship::JustLeftBay() const
+{
+	return Pi::game->GetTime() - m_leftBayAt < AutopilotArrival::SECONDS_TO_LEAVE;
 }
 
 void Ship::OnLanded(Body *b)
@@ -2043,3 +2112,16 @@ void Ship::SetRelations(Body *other, Uint8 percent)
 	m_relationsMap[other] = percent;
 	if (m_sensors.get()) m_sensors->UpdateIFF(other);
 }
+
+//====================================================================================\
+// Change Log (oldest first; add new entries at the end)
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+// 2026-12-28 - cs16: Ships turn by their real size and weight, within what a crew can stand.
+// 2026-12-28 - cs23: Ships turn by the place and size of their thrusters.
+// 2026-12-28 - cs22: Scripts can charge shields.
+// 2026-12-28 - cs24: Scripts hear about a ship that burns up or is crushed.
+// 2026-12-29 - cs29: The escape pod comes before the player's death.
+// 2026-12-30 - cs52: Only a gentle touch is a catch.
+// 2026-12-31 - cs53: The ship knows where its bay points, for the way out of a station.
+// 2027-01-01 - cs88: The fuel scoop fills the main tank first, and then the hold.
+//------------------------------------------------------------------------------------/

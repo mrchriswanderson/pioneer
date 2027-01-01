@@ -9,6 +9,7 @@
 #include "CargoBody.h"
 #include "Frame.h"
 #include "Game.h"
+#include "GroundAhead.h"
 #include "JsonUtils.h"
 #include "Pi.h"
 #include "Planet.h"
@@ -21,6 +22,8 @@
 static constexpr double HEIGHT = 600.0;		   // metres above the ground. FORK: cs52: the rocks are slower now, so the ship is nearer
 static constexpr double HANDOVER = 4500.0;	   // metres: from here the last way is quicker without AICmdFlyTo
 static constexpr double NEAR_HEIGHT = 15000.0;	   // below this the ship goes back to HEIGHT by itself, without the long way of AICmdFlyTo
+static constexpr double RESERVE = 0.2;			   // FORK: cs53: the way down to the ground is planned with this share of the braking kept back
+static constexpr double FAST_HEIGHT = 3000.0;	   // FORK: cs53: the fast way down ends here, clear of the hills beside the path
 static constexpr double MAX_DRIFT = 20.0;		   // m/s along the ground at the moment of the shot
 static constexpr double AIM_ERROR = DEG2RAD(1.0);
 
@@ -109,10 +112,21 @@ bool AICmdShootGround::TimeStepUpdate()
 	const double altitude = pos.Length() - terrain;
 
 	const bool flying = ship->GetFlightState() == Ship::FLYING;
-	if (!m_child && (!flying || altitude > NEAR_HEIGHT))
-		m_child.reset(new AICmdFlyTo(ship, ground, up * (terrain + height), 0.0, false));
+	// FORK: cs53 -- CustomCodeDoc/change-sets/cs53-autopilot-arrival.md. The way that the ship needs to stop with the reverse thrusters, which point
+	// at the ground here. AICmdFlyTo brakes with the main engines, and during the turn between the two the ship hardly brakes
+	const double speed = ship->GetVelocityRelTo(ground).Length();
+	const double stopping = speed * speed / (2.0 * (1.0 - RESERVE) * std::min(m_prop->GetAccelRev(), m_prop->GetAccelFwd()));
+	const double turning = speed * m_prop->GetTurnTime(M_PI);
+	const double left = altitude - height;
+	if (!m_child && (!flying || altitude > NEAR_HEIGHT || (left > 0.0 && stopping > left))) {
+		// The last way down is slow, and follows the ground below the ship. On a small moon this height stays inside its frame, and below the handover
+		const double fast = std::max(height, std::min(FAST_HEIGHT, 0.4 * (Frame::GetFrame(ground)->GetRadius() - terrain)));
+		AICmdFlyTo *way = new AICmdFlyTo(ship, ground, up * (terrain + fast), 0.0, false);
+		way->KeepReserve(RESERVE);
+		m_child.reset(way);
+	}
 	// the last kilometres are quicker without it
-	if (m_child && flying && altitude < std::min(HANDOVER, std::max(3.0 * height, 0.5 * (Frame::GetFrame(ground)->GetRadius() - terrain))) && ship->GetVelocityRelTo(ground).Length() < 350.0) m_child.reset();
+	if (m_child && flying && altitude < std::min(HANDOVER, std::max(3.0 * height, 0.5 * (Frame::GetFrame(ground)->GetRadius() - terrain))) && turning + stopping < left) m_child.reset();
 	if (!ProcessChild()) return false;
 	if (!flying) return false;
 
@@ -164,7 +178,12 @@ bool AICmdShootGround::TimeStepUpdate()
 
 static constexpr double TOUCH_SPEED = 0.5 * CargoBody::CATCH_SPEED; // m/s towards the piece when the ship touches it
 static constexpr double SHOOT_FROM = 150.0;							// metres between the ship and a rock that it breaks
-static constexpr double LOWEST = 120.0;								// metres above the ground: no piece is worth more than the ship
+static constexpr double LOWEST = GroundAhead::LOWEST;				// metres above the ground: no piece is worth more than the ship
+static constexpr double RISE_SECONDS = 60.0;						// FORK: B-359: a fresh rock that is not above LOWEST by then stays where it is
+static double HeightAboveGround(const Planet *planet, const vector3d &pos)
+{
+	return pos.Length() - planet->GetTerrainHeight(pos.NormalizedSafe());
+}
 
 AICmdCatch::AICmdCatch(DynamicBody *dBody, Body *target, bool shoot) :
 	AICommand(dBody, CMD_CATCH),
@@ -270,18 +289,30 @@ bool AICmdCatch::TimeStepUpdate()
 	}
 	vector3d want = m_target->GetVelocityRelTo(ship->GetFrame()) + closing * dir;
 
-	// Near the ground the ship never sinks faster than it can brake, and it leaves a piece that is too low
+	// Near the ground the ship keeps its distance from it, and it leaves a piece that is too low
+	vector3d change = (want - ship->GetVelocity()) * ship->GetOrient(); // in the axes of the ship
 	const Frame *frame = Frame::GetFrame(ship->GetFrame());
 	if (Body *b = frame->GetBody(); b && b->IsType(ObjectType::PLANET)) {
 		const FrameId ground = Frame::GetFrame(b->GetFrame())->GetRotFrame();
 		const Planet *planet = static_cast<Planet *>(b);
-		const vector3d pos = ship->GetPositionRelTo(ground), piece = m_target->GetPositionRelTo(ground);
-		const double high = pos.Length() - planet->GetTerrainHeight(pos.NormalizedSafe());
-		// a fresh rock rises from the ground: the ship waits above it. One that is low and falls is lost
-		if (piece.Length() - planet->GetTerrainHeight(piece.NormalizedSafe()) < LOWEST && m_target->GetVelocityRelTo(ground).Dot(piece) <= 0.0) return true;
-		const vector3d up = Frame::GetFrame(ground)->GetOrientRelTo(ship->GetFrame()) * pos.NormalizedSafe();
-		const double sink = -sqrt(2.0 * brake * std::max(0.0, high - LOWEST));
-		if (want.Dot(up) < sink) want += (sink - want.Dot(up)) * up;
+		// a fresh rock rises from the ground: the ship waits above it. One that is low and falls, or hardly rises, is lost
+		const vector3d piece = m_target->GetPositionRelTo(ground);
+		const double low = HeightAboveGround(planet, piece), rising = m_target->GetVelocityRelTo(ground).Dot(piece.NormalizedSafe());
+		if (low < LOWEST && (rising <= 0.0 || low + rising * RISE_SECONDS < LOWEST)) return true;
+
+		const matrix3x3d toShipFrame = Frame::GetFrame(ground)->GetOrientRelTo(ship->GetFrame());
+		const vector3d velocity = ship->GetVelocityRelTo(ground);
+		const vector3d moves = ship->GetVelocity() - toShipFrame * velocity; // the ground itself, seen from the frame of the ship
+		// upwards and sideways the ship has only its small thrusters
+		const auto height = [planet](const vector3d &pos) { return HeightAboveGround(planet, pos); };
+		const vector3d wish = (want - moves) * toShipFrame;
+		const vector3d safe = GroundAhead::KeepAbove(height, ship->GetPositionRelTo(ground), velocity, wish, 0.4 * m_prop->GetAccelMin(), dist);
+		if (!safe.ExactlyEqual(wish)) {
+			const auto axes = [&](const vector3d &v) { return (toShipFrame * v) * ship->GetOrient(); };
+			const double step = Pi::game->GetTimeStep() / ship->GetMass();
+			change = GroundAhead::Change(axes(velocity), axes(safe), axes(ship->GetPositionRelTo(ground).NormalizedSafe()),
+				m_prop->GetThrust(vector3d(1.0)) * step, m_prop->GetThrust(vector3d(-1.0)) * step);
+		}
 	}
 
 	// The engines work while the ship turns, as in a fight. Otherwise a big ship turns so long that the rock is gone
@@ -289,7 +320,7 @@ bool AICmdCatch::TimeStepUpdate()
 	m_prop->ClearLinThrusterState();
 	m_prop->ClearAngThrusterState();
 	m_prop->AIFaceDirection(dir);
-	m_prop->AIChangeVelBy((want - ship->GetVelocity()) * ship->GetOrient());
+	m_prop->AIChangeVelBy(change);
 
 	if (m_shoot) {
 		GunManager *guns = ship->GetComponent<GunManager>();

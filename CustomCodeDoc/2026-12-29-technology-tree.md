@@ -9,6 +9,8 @@ metadata:
 
 # The technology tree
 
+> **Since 2026-12-31 (Chris):** research is in **r6**, also the strange star (B-138). Engines (B-112) have no release. Industry is in **r6.1**. The [backlog](backlog.md) is right where a release below differs.
+
 **What this is.** A draft for B-132 of the [backlog](backlog.md): which technology exists, what can come, and how it moves through the galaxy. **What this is
 not:** code, or a promise. Everything marked **(Proposed)** is Claude's, and every number is a first guess to be tuned in play.
 
@@ -143,11 +145,15 @@ flowchart LR
 | **Hyperdrive**, civilian and military | -- | Jumps to other stars | Game | FICTION |
 | **Quick drive** | Military drive | The same range in about half the time. The game's sum already has a number for this, and no drive uses it (`factor_time` in `Types.lua`) | New | FICTION |
 | **Drive between planets** | Quick drive, heat store | Crosses a star system without speeding up the clock | r8, B-056 | FICTION |
-| **Gate to the next galaxy** | Drive between planets, long sleep, relic matter | "One galaxy at a time": many worlds have to build it together. Its story is in the [relic stories](2026-12-29-relic-stories.md) (sec. 5.2, B-191) | New, after r10 | FICTION |
+| **Gate to the next galaxy** | Drive between planets, long sleep, relic matter | "One galaxy at a time": many worlds have to build it together. What it needs in the code: [messages between the stars](2026-12-29-messages-between-stars.md) (sec. 3, B-191) | New, after r10 | FICTION |
 | **Better thrusters**, four grades | -- | More push | Game | REAL |
 | **Ion drive** | Improved thrusters | Hardly any fuel, hard to see, very weak | r4, B-112, a proposal | REAL |
 | **Fusion torch** | Naval thrusters, heat store | Very strong, thirsty, and visible from far away | r4, B-112, a proposal | PLAUSIBLE |
 | **Cold jets** | Ion drive | Steering without a trace of heat, for sneaking | New | PLAUSIBLE |
+| **Inertia Field Dampener** | Open | A ship turns as if it had only 25% of its weight, cargo included, in short bursts. A later upgrade brings it to 10% | r4, B-339. In shops of tech level 9 and more (Chris, 2026-12-31) | FICTION |
+
+**The Inertia Field Dampener** has its name, its 25%, its shops and its release from Chris (forms Mac-1230-27cf and Mac-1231-3076, 2026-12-31). How it shares a ship with shield generators, and what it costs in power and heat, is still a proposal:
+[issue 317](https://github.com/mrchriswanderson/pioneer/issues/317), [design](2026-12-30-inertia-field.md).
 
 ### 4.2 Sensors
 
@@ -167,8 +173,8 @@ flowchart LR
 | Step | Needs | What it changes | State | Label |
 | --- | --- | --- | --- | --- |
 | **Autopilot, trade computer** | -- | Fly there, know the prices | Game | REAL |
-| **Ship computer, Mark 1** | Autopilot | Runs one short program | r4, B-043 | REAL |
-| **Marks 2 to 4** | Mark before it | Longer programs, more ships in view | r4, B-043 | REAL |
+| **Ship computer, Mark 1** | Autopilot | Runs one short program | r5, B-043 | REAL |
+| **Marks 2 to 4** | Mark before it | Longer programs, more ships in view | r5, B-043 | REAL |
 | **Coded radio** | Mark 2 | Orders and news between your own ships that others cannot read | New | REAL |
 | **Learning modules** | Mark 3 | Trained aim and evasion | B-044 | REAL |
 | **The first officer's memory to carry** | Mark 2 memory | The first officer survives the loss of the ship | r6, B-080 | PLAUSIBLE |
@@ -212,7 +218,7 @@ flowchart LR
 | --- | --- | --- | --- | --- |
 | **Cabins, life support** | -- | Carry people and animals | Game | REAL |
 | **Escape pod** | -- | Losing the ship is not the end | r3.1, B-121 | REAL |
-| **Acceleration couch** | Life support | The crew stands harder turns, so a small ship turns faster | New | PLAUSIBLE |
+| **Acceleration couch** | Life support | The crew stands harder turns, so a small ship turns faster | **Dropped for now** (Chris, 2026-12-30), to keep it simpler | PLAUSIBLE |
 | **Hibernation** | Escape pod, Mark 2 | Sleep for months, with a doctor or an AI on watch | r6, B-131 | PLAUSIBLE |
 | **Long sleep** | Hibernation, learning modules | Sleep for decades | r8, B-194 | PLAUSIBLE |
 | **Young again** | Long sleep, relic matter | Takes years off a body (sec. 4.8) | r8, B-134 | FICTION |
@@ -358,7 +364,7 @@ Answered by Chris on 2026-12-29, form cloud-1229-4246:
 | 5 | **When does "young again" come?** | r8 |
 | 6 | **Which ideas do we try first**, as small scenes? | Idea 1, discoveries feed the tree, and idea 3, trust opens the shelf |
 
-**Relic matter:** Chris wants the relic link, and a back story for the relics (2026-12-29). Both of the [two stories](2026-12-29-relic-stories.md) are half true. The relic link is one of the four steps in sec. 2. The other relic devices are still open in the
+**Relic matter:** Chris wants the relic link (2026-12-29). It is one of the four steps in sec. 2, and its limits are in the design for [messages](2026-12-29-messages-between-stars.md). The other relic devices are still open in the
 [computer design](2026-12-29-ship-computer-and-sensors.md) sec. 10. Here it stands at the top of four branches.
 
 **How sure is this?** The facts about our game were read in the code. Those about other games come from their pages, their documents, or reports about them. Nobody played them for this. Some X4 pages describe older versions.
@@ -473,9 +479,11 @@ power the data. A faction's opinion of you is counted from r3 on, and has [no ef
 
 | When | What |
 | --- | --- |
+| 2026-12-31 | Sec. 4.1: the Inertia Field Dampener, 25%, in shops of tech level 9 and more, r4 (Chris). Sec. 4.7: the acceleration couch is dropped for now (Chris, 2026-12-30). |
+| 2026-12-30 | The acceleration couch and an inertia field are in the tree (Chris, form Mac-1230-cb2d). The field has a place only (sec. 4.1), its design is open. |
 | 2026-12-29 | Link to the [map that you discover](2026-12-29-map-discovery.md) (sec. 10.2). |
-| 2026-12-29 | Four ways to send messages between the stars (sec. 2), and the end of the relic stories (sec. 9) (Chris). |
-| 2026-12-29 | Chris wants the relic link. Link to the [relic stories](2026-12-29-relic-stories.md) (sec. 9). |
+| 2026-12-29 | Four ways to send messages between the stars (sec. 2) (Chris). |
+| 2026-12-29 | Chris wants the relic link (sec. 9). |
 | 2026-12-29 | One strange star comes in r4, the rest of research from r5 (Chris). Link to the four tracks (sec. 10.7). |
 | 2026-12-29 | Two answers about research: the AI's part, and what sets the speed (sec. 10.7). |
 | 2026-12-29 | Chris answered the six choices (sec. 9). New: sec. 10, a proposal for research. |

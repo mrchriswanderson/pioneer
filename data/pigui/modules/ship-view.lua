@@ -406,3 +406,6 @@ function ShipView.set(what)
 end
 
 return ShipView
+
+-- Change log (oldest first)
+-- 2026-12-30 - cs76: first version, with a switch for the scoop door.

@@ -9,7 +9,9 @@ metadata:
 
 # A unique id for everything
 
-**What this is.** How each thing gets an id that stays the same through saving, loading and sharing (B-330, [issue 293](https://github.com/mrchriswanderson/pioneer/issues/293)). For r4, with the database. **What this is not:** code.
+> **Since 2026-12-31 (Chris):** this is in **r5**, with the database of the ship computer, its first user.
+
+**What this is.** How each thing gets an id that stays the same through saving, loading and sharing (B-330, [issue 293](https://github.com/mrchriswanderson/pioneer/issues/293)). For r5. **What this is not:** code.
 
 > **Chris, 2026-12-30:** "What do you think about a UUID for every object that is in the game, so we can keep everything unique?" And: "So when we get to a multi-player game it will make sense."
 

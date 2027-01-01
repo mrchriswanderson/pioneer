@@ -11,7 +11,7 @@ metadata:
 
 # Fighting and staying alive
 
-> **This page is by our fork.** It is not a copy from the official wiki. It describes release r3.1. 
+> **This page is by our fork.** It is not a copy from the official wiki. It describes release r3.2. 
 
 **In short:** run early, keep your shields full, and do not shoot near a station. A lost cargo costs less than a lost ship.
 
@@ -94,4 +94,4 @@ Out of fuel is not the end either: see the [distress call](whats-new-in-r3.1.md#
 
 **Combat practice** in the main menu starts a fight near Mars. Nothing is saved, and your own games stay as they are. It is the best place to learn the keys. There is no escape pod in it.
 
-*Read in the code of r3.1. The results come from test fights of the autopilot, not of people.*
+*Read in the code of r3.1. r3.2 changed nothing here. The results come from test fights of the autopilot, not of people.*

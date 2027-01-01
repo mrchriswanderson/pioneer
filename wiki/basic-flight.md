@@ -65,7 +65,7 @@ Before you do any flying around, it's useful to mention how the autopilot can be
 
 For stations, you will have several options:
 
-- 1: **Request Docking clearance**: You need to request this if you want to land or dock to a spaceport or orbital station. It expires after about 5 minutes, so don't fool around too much.
+- 1: **Request Docking clearance**: You need to request this if you want to land or dock to a spaceport or orbital station. It expires after 10 minutes of game time, so don't fool around too much.
 - 2: **Autopilot: Dock with the space station**: Instruct your autopilot to land/dock on the navigation target. It will approach it first if it's far away. It requests clearance automatically.
 - 3: **Autopilot: Fly to the vicinity of \<nav target\>**: Instructs the autopilot to fly close to the navigation target and stop. You can use this to get back if you fly too far.
 
