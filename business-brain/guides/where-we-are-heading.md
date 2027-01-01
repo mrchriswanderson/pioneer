@@ -59,9 +59,10 @@ the part we look forward to most.
 | Prices, missions, refueling and repairs, fights, and jumps to other stars | Published as [r2](https://github.com/mrchriswanderson/pioneer/releases/tag/r2) |
 | This knowledge base and the personalities | First version. An AI has flown with the knowledge base and with one of the six personalities |
 | Clearer screens and maps, and a better autopilot | Planned for r4, may change |
-| A better AI copilot | Planned for r4.1, may change |
-| More trading, ship parts and crew | Planned for r4.2, may change |
-| Sensors to buy, and a radar that shows only what they see | Planned for r4.3, may change |
+| People who remember what you did for them, people to look for on stations, and work that you sign up for, such as driver or miner | Planned for r4.1, may change |
+| A better AI copilot | Planned for r4.2, may change |
+| More trading, ship parts and crew | Planned for r4.3, may change |
+| Sensors to buy, and a radar that shows only what they see | Planned for r4.4, may change |
 | A computer in the ship that runs programs | Planned for r5, may change |
 | Missions made by an AI | First version, since r2 |
 | Ships that turn like real ships, pirates who can become friends or be fooled, a Log Book, mining by the AI | Published as [r3](https://github.com/mrchriswanderson/pioneer/releases/tag/r3) |

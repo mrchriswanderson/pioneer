@@ -9,7 +9,7 @@ metadata:
 
 # The first officer lives in the world
 
-> **Since 2026-12-31 (Chris):** this comes in **r4.1**, the AI copilot part of r4.
+> **Since 2026-12-31 (Chris):** this comes with the AI copilot part of r4. That is **r4.2** since 2027-01-01, and was r4.1 before. Where this document says r4.1, read r4.2.
 
 **What this is.** A design rule for everything that the AI does and says, and settings for what does not fit it (B-289, [issue 240](https://github.com/mrchriswanderson/pioneer/issues/240)). **What this is not:** code.
 
