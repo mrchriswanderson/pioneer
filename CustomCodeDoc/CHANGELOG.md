@@ -23,7 +23,7 @@ metadata:
 ## 2027-01-01 -- Time no longer stays at 1x after a slowdown, for r3.2.1
 
 **Work item:** B-428, [issue 480](https://github.com/mrchriswanderson/pioneer/issues/480)
-**Status:** `COMMITTED`
+**Status:** `LIVE-VERIFIED`, by scripts only
 
 - [cs53](change-sets/cs53-autopilot-arrival.md): when the autopilot had just slowed time down, and time then went to 1x for another reason, no other speed worked for up to 50 minutes. Now the next speed that is asked for counts at once. r3.2 has the error, r3.1 does not. Nothing else differs from r3.2.
 
