@@ -51,6 +51,7 @@ local Sidebar = utils.class("UI.Sidebar")
 ---@field draw? fun(self, min, max)
 ---@field drawTitle? fun(self)
 ---@field drawBody fun(self)
+---@field drawBadge? fun(self, pos, size)
 
 function Sidebar:Constructor(id, side, offset)
 	self.modules = {}
@@ -123,6 +124,7 @@ function Sidebar:DrawButtons()
 	ui.setNextWindowSize(self.buttonSize, "Always")
 	ui.window(self.id .. "@Buttons", windowFlags, function()
 		for i, v in ipairs(self.modules) do
+			local buttonPos = ui.getCursorScreenPos() -- FORK: cs94 -- CustomCodeDoc/change-sets/cs94-message-list.md
 			if ui.mainMenuButton(v.icon, v.tooltip, v.active) then
 				local exclusive = self.active and self.active.exclusive or v.exclusive
 				if v ~= self.active and exclusive then
@@ -134,6 +136,7 @@ function Sidebar:DrawButtons()
 					if not v.closing then self:SafeCall(v, v.refresh) end
 				end
 			end
+			self:SafeCall(v, v.drawBadge, buttonPos, mainButtonSize) -- FORK: cs94
 
 			ui.sameLine()
 		end
