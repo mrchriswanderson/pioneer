@@ -139,7 +139,6 @@ Event.Register('onGameStart', function()
 		if not slot or not set:Install(autopilot, slot) then say('FAIL the autopilot does not fit') end
 		P:UpdateEquipStats()
 	end
-	letTheAIFly()
 	say('started')
 end)
 Event.Register('onPlayerShipLost', function() say('FAIL the ship is lost') say('ready') flights = {} end)
@@ -161,6 +160,7 @@ ui.registerModule('game', { id = 'autopilot-says-test', draw = function()
 	elseif phase == 'order' and now - since > 1 then
 		first, heard = #Game.GetCommsLines(), {}
 		if f.who == 'ai' then
+			letTheAIFly() -- not at the start of the game: the AI bridge may start after this test, and takes it back
 			say('order %s body:%d', f.word and 'dock' or 'fly_to', body.path.bodyIndex)
 		else
 			P:SetFlightControlState('CONTROL_AUTOPILOT')
