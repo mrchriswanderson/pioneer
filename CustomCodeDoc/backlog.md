@@ -42,7 +42,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-428**. B-337, B-342, B-348 and B-349 are taken by work or issues that have no entry here yet. B-327 to B-329 are left out, because work that is not merged yet may use them. B-293, B-294 and B-300 to B-303 are left out, because work that is not merged yet may use them. B-287 is taken by work that is not merged yet, and so are B-255, B-232, B-234, B-235, B-283, B-284 and B-295 to B-298.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-430**. B-337, B-342, B-348 and B-349 are taken by work or issues that have no entry here yet. B-327 to B-329 are left out, because work that is not merged yet may use them. B-293, B-294 and B-300 to B-303 are left out, because work that is not merged yet may use them. B-287 is taken by work that is not merged yet, and so are B-255, B-232, B-234, B-235, B-283, B-284 and B-295 to B-298.
   B-181, B-215 and B-222 to B-224 are taken by work that is not merged yet. B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -459,6 +459,7 @@ The third part of r4 (Chris, 2026-12-31). **It was r4.1 until 2027-01-01,** when
 - [ ] **B-418** **The AI copilot can fire missiles.** It sees them and can buy them, and no order fires one (found 2027-01-01). **r4.2 (Chris, 2027-01-01):** [issue 468](https://github.com/mrchriswanderson/pioneer/issues/468)
 - [ ] **B-423** **Bug** ([issue 475](https://github.com/mrchriswanderson/pioneer/issues/475)): a fight in which we are never hit is missing from the AI copilot's log and the Log Book, because a fight starts only with a hit on us. r3, r3.1 and r3.2 have it. Proposed for r4.2, together with B-417
 - [ ] **B-425** **The chance to win counts a beam laser at 45% of its power in every fight** ([issue 477](https://github.com/mrchriswanderson/pioneer/issues/477)). That is too little for a short fight and too much for a long one: the 2 MW rapid beam laser is too hot after about 7 seconds. The combat autopilot also aims ahead of the target with a beam, which hits at once. Read in the code, not measured. Proposed for r4.2
+- [ ] **B-429** **Nobody hears that news of a deed has arrived** ([issue 481](https://github.com/mrchriswanderson/pioneer/issues/481)): after 10 days the standing with a group changes in the other star systems without a message. Proposed for r4.2
 - [ ] **B-420** **A warning when several dangerous jobs lead to the same star,** because each brings its own pirates, for the player and the AI copilot (found 2027-01-01). **r4.2 (Chris, 2027-01-01):** [issue 470](https://github.com/mrchriswanderson/pioneer/issues/470)
 
 #### 4.2.3 Release r4.3: trading, parts and crew
@@ -964,6 +965,7 @@ above: what you build could count for its track (B-140). A station of your own (
 - [ ] **B-424** **Bug, from the original Pioneer** ([issue 476](https://github.com/mrchriswanderson/pioneer/issues/476)): some pirates have no gun and attack all the same, so they follow the ship without end and hold time at 10x. By calculation, 1 in 8 to 3 in 4 types of ship, depending on the strength. One reason is that a cannon counts as a beam laser. r3, r3.1 and r3.2 have it. Proposed for r4, together with B-419
 - [ ] **B-426** **Bug, from the original Pioneer** ([issue 478](https://github.com/mrchriswanderson/pioneer/issues/478)): ships that come to fight can have mining cannons instead of weapons, so a combat job with the highest danger can send a weak ship. r3, r3.1 and r3.2 have it. Proposed for r4, together with B-419 and B-424
 - [ ] **B-427** **Bug** ([issue 479](https://github.com/mrchriswanderson/pioneer/issues/479)): on long flights the AI copilot gets the false warning "fuel goes, but the ship comes no nearer", while the ship speeds up or turns around. r3.2 has it. Proposed for r4
+- [ ] **B-428** **Bug** ([issue 480](https://github.com/mrchriswanderson/pioneer/issues/480)): on autopilot, time can stay at 1x for up to 50 minutes, whatever speed is asked for. That happens when time goes to 1x for another reason right after the autopilot slowed it down. r3.2 has it, r3.1 does not. Proposed for r4
 - [ ] **B-422** **Bug** ([issue 474](https://github.com/mrchriswanderson/pioneer/issues/474)): a pirate destroyed in self-defense also counts as "You fired first on one of theirs", so its band takes 15 points too many. The last shot counts as a first one, because the ship was forgotten a moment before. r3, r3.1 and r3.2 have it. Proposed for r4
 - [ ] **B-405** **Bug** ([issue 437](https://github.com/mrchriswanderson/pioneer/issues/437)): on autopilot a ship often touches the edge of its bay while it docks, mostly with 0 to 3% loss of hull. For r4
 - [x] **B-391** **Bug** ([issue 410](https://github.com/mrchriswanderson/pioneer/issues/410)): a ship on autopilot went back and forth high above Histone, a port on the ground, and never came down (test copy 10). The correction for B-300 also worked for ports on the ground. In r3.2, cs53
@@ -1081,6 +1083,7 @@ Refining on board (B-153) and metal for your own station (B-155) are in r6.1. **
 
 | When | What |
 | --- | --- |
+| 2027-01-01 | New, from the fights of an AI copilot: B-428, time that stays at 1x on autopilot, proposed for r4, and B-429, no message when news of a deed arrives, proposed for r4.2. |
 | 2027-01-01 | New, from a combat job of an AI copilot: B-426, fighters with mining cannons, and B-427, a false warning about fuel, both proposed for r4. |
 | 2027-01-01 | New, from the fights of an AI copilot: B-423, a fight missing from the log, and B-425, beam lasers in the chance to win, proposed for r4.2. B-424, pirates without a gun, proposed for r4. |
 | 2027-01-01 | New: B-422, 15 points too many for a pirate destroyed in self-defense, proposed for r4. |
