@@ -115,7 +115,8 @@ void Player::TellBlow(Body *by, const char *kind, double speed, const vector3d &
 	const float hull = 100.0f * std::max(0.0f, hullBefore - GetStats().hull_mass_left) / std::max(1.0f, float(GetShipType()->hullMass));
 	const float shields = GetStats().shield_mass > 0.0f ? 100.0f * std::max(0.0f, shieldsBefore - GetStats().shield_mass_left) / GetStats().shield_mass : 0.0f;
 	const vector3d side = GetOrient().Transpose() * (where - GetPosition());
-	LuaEvent::Queue("onPlayerBlow", this, by, kind, speed, side, double(shields), double(hull));
+	// Nobody is the ship itself: an event loses an empty value in the middle, and the others move up
+	LuaEvent::Queue("onPlayerBlow", this, by ? by : static_cast<Body *>(this), kind, speed, side, double(shields), double(hull));
 }
 
 bool Player::OnCollision(Body *o, Uint32 flags, double relVel)

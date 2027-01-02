@@ -48,7 +48,7 @@ Every contact and every hit has an entry, also without damage: date, place, what
 
 ## 3. How
 
-- **`Player::OnCollision`, `OnDamage` and `DoDamage`** compare the shields and the hull before and after each blow, and send `onPlayerBlow` (ship, by, kind, speed, side, shields lost, hull lost). The kinds are `bump`, `ground`, `shot`, `missile`, `heat` and `pressure`. The old events stay as they are, because many scripts use them.
+- **`Player::OnCollision`, `OnDamage` and `DoDamage`** compare the shields and the hull before and after each blow, and send `onPlayerBlow` (ship, by, kind, speed, side, shields lost, hull lost). `by` is the ship itself when nobody did it, as with heat: an event drops an empty value in the middle, and the others would move up. The kinds are `bump`, `ground`, `shot`, `missile`, `heat` and `pressure`. The old events stay as they are, because many scripts use them.
 - **`Space.cpp`** gives the player the place of the contact, which upstream throws away. **`Missile.cpp`** gives the place of the explosion, so the shields also glow on that side.
 - **`Player:LaunchEscapePod(type, true)`** leaves the ship whole. The pod is the player's own body, as in cs29, so a twin of the ship is made at the same place (`Ship::MakeEmptyTwin`), and the pod starts above it.
 - **`ShipLoss.lua`:** each mission script says once which of its missions end with the ship. The question and the loss use the same function. **A new mission with something on board needs a rule there.**

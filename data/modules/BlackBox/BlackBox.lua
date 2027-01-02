@@ -77,7 +77,7 @@ Event.Register('onPlayerBlow', function(P, by, kind, speed, side, shields, hull)
 	if Practice.active or EscapePod.active() and P.shipId == 'escape_pod' then return end
 	if kind == 'ground' and speed < SOFT and shields + hull < LEAST then return end
 	local near = P.frameBody
-	local what = by and by:exists() and by.label ~= '' and by.label or (kind == 'heat' or kind == 'pressure') and near and near.label or nil
+	local what = by ~= P and by:exists() and by.label ~= '' and by.label or (kind == 'heat' or kind == 'pressure') and near and near.label or nil
 	local now, e = Game.time, box.entries[#box.entries]
 	local pause = (kind == 'shot' or kind == 'missile') and BURST_S or PAUSE_S
 	local goes_on = e and e.kind == kind and e.what == what and now >= e.to and (now - e.to < pause or latest and Engine.nowTime - latest < 1)
