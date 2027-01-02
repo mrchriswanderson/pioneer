@@ -201,7 +201,7 @@ play() {
   until grep -q 'BOXTEST done' "$LOG"; do
     kill -0 "$game" 2>/dev/null || { tail -n 30 "$LOG"; echo "[black-box] Error: $part: the game stopped by itself" >&2; exit 1; }
     seconds=$((seconds + 1))
-    [ "$seconds" -lt 900 ] || { grep 'BOXTEST' "$LOG" | tail -n 20; kill -KILL "$game"; echo "[black-box] Error: $part: nothing came of it" >&2; exit 1; }
+    [ "$seconds" -lt 900 ] || { kill -KILL "$game"; grep 'BOXTEST' "$LOG" | tail -n 20 || true; echo "[black-box] Error: $part: nothing came of it" >&2; exit 1; }
     sleep 0.2
   done
   kill -TERM "$game"

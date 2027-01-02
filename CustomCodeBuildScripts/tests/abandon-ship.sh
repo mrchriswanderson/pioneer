@@ -226,7 +226,7 @@ play() {
   until grep -q 'PODCHOICE done' "$LOG"; do
     kill -0 "$game" 2>/dev/null || { tail -n 30 "$LOG"; echo "[abandon-ship] Error: $part: the game stopped by itself" >&2; exit 1; }
     seconds=$((seconds + 1))
-    [ "$seconds" -lt 600 ] || { grep 'PODCHOICE' "$LOG" | tail -n 20; kill -KILL "$game"; echo "[abandon-ship] Error: $part: nothing came of it" >&2; exit 1; }
+    [ "$seconds" -lt 600 ] || { kill -KILL "$game"; grep 'PODCHOICE' "$LOG" | tail -n 20 || true; echo "[abandon-ship] Error: $part: nothing came of it" >&2; exit 1; }
     sleep 0.2
   done
   kill -TERM "$game"

@@ -24,7 +24,7 @@ can undo a change without any error.
 | cs06 | The version on the screen | `COMMITTED` | [cs06-version-on-screen.md](cs06-version-on-screen.md) | B-074 |
 | cs07 | Missions with a story, and the agent that writes them | `LIVE-VERIFIED` | [cs07-story-missions.md](cs07-story-missions.md) | B-069 |
 | cs08 | Scanning ships, pilots with different skill, the chance of winning | `COMMITTED` | [cs08-scan-and-pilots.md](cs08-scan-and-pilots.md) | B-072, B-075, B-076 |
-| cs98 | Abandon ship by choice, and a black box for every hit | `COMMITTED` | [cs98-abandon-and-black-box.md](cs98-abandon-and-black-box.md) | B-304, B-397 |
+| cs98 | Abandon ship by choice, and a black box for every hit | `LIVE-VERIFIED` | [cs98-abandon-and-black-box.md](cs98-abandon-and-black-box.md) | B-304, B-397 |
 | cs97 | A calm system map, and the time until arrival | `LIVE-VERIFIED` | [cs97-calm-map.md](cs97-calm-map.md) | B-407, B-392, B-256, B-437 |
 | cs96 | One data panel for everything you click | `LIVE-VERIFIED` | [cs96-data-panel.md](cs96-data-panel.md) | B-389, B-237, B-399 |
 | cs95 | Comms only for the radio, and notices of the ship beside it | `LIVE-VERIFIED` | [cs95-radio-and-notices.md](cs95-radio-and-notices.md) | B-387 |

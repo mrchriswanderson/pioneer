@@ -23,7 +23,7 @@ metadata:
 ## 2027-01-01 -- Abandon ship, and a black box, for r4
 
 **Work item:** B-304, [issue 254](https://github.com/mrchriswanderson/pioneer/issues/254). B-397, [issue 422](https://github.com/mrchriswanderson/pioneer/issues/422)
-**Status:** `COMMITTED`
+**Status:** `LIVE-VERIFIED` in hidden games
 
 - [cs98](change-sets/cs98-abandon-and-black-box.md): the player can leave the ship in the escape pod at any time in flight or on the ground. The game asks first and saves itself, and the empty ship stays behind. The AI copilot can only suggest it.
 - A black box records every contact and every hit: speed, side, damage and who was flying. It is in the Log Book and in the saved game, the AI can read it, and it survives the loss of the ship.

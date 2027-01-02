@@ -13,7 +13,7 @@ metadata:
 | --- | --- |
 | **Change set** | cs98 |
 | **Work item** | B-304, [issue 254](https://github.com/mrchriswanderson/pioneer/issues/254). B-397, [issue 422](https://github.com/mrchriswanderson/pioneer/issues/422). For r4 |
-| **Status** | `COMMITTED`. The hidden games come next |
+| **Status** | `LIVE-VERIFIED` in hidden games, 2027-01-01. Not tested by hand |
 | **Needs** | [cs19](cs19-log-book.md), [cs29](cs29-escape-pod.md), [cs33](cs33-distress-call.md), [cs74](cs74-flight-recorder.md), [cs95](cs95-radio-and-notices.md) |
 | **Touches** | `src/Player.cpp`, `src/Player.h`, `src/Ship.cpp`, `src/Ship.h`, `src/Space.cpp`, `src/Missile.cpp`, `src/lua/LuaPlayer.cpp`, `data/pigui/modules/info-view/01-ship-info.lua`, `data/pigui/modules/info-view/06-flightlog.lua`, and the missions `CargoRun.lua`, `Taxi.lua`, `FindPerson.lua`, `Scoop.lua`, `SearchRescue.lua` |
 | **Files of ours** | `data/libs/ShipLoss.lua`, `data/modules/BlackBox/BlackBox.lua`, `data/lang/module-blackbox/en.json`, `data/modules/EscapePod/EscapePod.lua`, `data/modules/LogBook/Messages.lua`, `CustomCodeBuildScripts/tests/abandon-ship.sh`, `CustomCodeBuildScripts/tests/black-box.sh`, and small additions to the distress call, the story missions, the copilot and its tools |
@@ -61,7 +61,13 @@ Every contact and every hit has an entry, also without damage: date, place, what
 
 ## 5. Tests
 
-`abandon-ship` and `black-box`, in hidden games.
+`abandon-ship` and `black-box`, in hidden games. Both pass (2027-01-01):
+
+- **Abandon ship:** in orbit at Mars and on its ground. The empty ship had its place, its cargo and its damage, the mission that waits for its cargo went on, and the game saved just before had the ship.
+- **The black box:** a bump at 5.9 m/s, shots while the autopilot flew, a missile, and a crash on Mars, each with its side and damage. All were there after the loss and after loading.
+- **Found by the test:** heat stopped the game with an error, because an event drops an empty value in the middle. Corrected.
+- Also pass: `escape-pod`, `distress-call`, `radio-and-notices`, `message-list`, `gone-ships`, `loose-ore`, `police-after-fight`, `game` and `unit`. `flight-recorder` failed once, because a waiting call ended too early, and then passed twice. The reason is not known.
+- **Not tested:** a picture of the question, a loss by heat or pressure alone, the button in the distress call, and a real AI.
 
 ## History
 
