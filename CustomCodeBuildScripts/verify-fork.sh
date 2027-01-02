@@ -167,6 +167,7 @@ check_guards() {
   g "cs15 a pirate gets its band from the template" 1 '== ShipTemplates.GenericPirate and M.band()' data/modules/Standing/Standing.lua
   g "cs18 a deal lets the player pass" 1 '^Standing.passes = M.with' data/modules/Alliances/Alliances.lua
   g "cs18 markers in StoryMissions.lua" 2 'FORK: cs18' data/modules/StoryMissions/StoryMissions.lua
+  g "cs18 the police leave the player alone after a fight" 1 'not onOurSide and enemy:GetCurrentAICommand' data/modules/PolicePatrol/PolicePatrol.lua
   g "cs16 every ship gets its shape and the limits of its crew" 1 'm_propulsion->SetTurning(turning);' src/Ship.cpp
   g "cs16 a turn uses the shape of the body" 1 'GetAngularResponse(m_torque)' src/DynamicBody.cpp
   g "cs16 the limits bind the flight computer" 1 'rate > m_turning.maxRate' src/ship/Propulsion.cpp

@@ -175,7 +175,7 @@ What an upstream merge could break, per change set.
 - **cs19:** upstream may change `FlightLogEntry.Custom`, how the flight log is saved, or the Continue button in `data/pigui/views/mainmenu.lua`. The author of a note must stay the last
   field. If `Mission.Remove` or `PlayerState.AddMoney` changes, missions show the wrong pay, without an error.
   In `src/lua/LuaSerializer.cpp`, a table entry without a key must be skipped at loading, or some saved games stop at "table index is nil".
-- **cs18:** it changes none of upstream's files. It needs `onShipHit` with the attacker, and `MakeShipNear` of `ShipBuilder.lua`.
+- **cs18:** it changes one of upstream's files, `data/modules/PolicePatrol/PolicePatrol.lua`: the patrol's search for ships with the order to attack leaves out the player and helpers. Then run the test `police-after-fight`. It needs `onShipHit` with the attacker, and `MakeShipNear` of `ShipBuilder.lua`.
 - **cs21:** upstream may open its log elsewhere than in `Pi::App::OnStartup`, or keep an older log itself. Then move our line in `src/Pi.cpp`, or drop it. It may also
   fix `l_game_in_hyperspace` in `src/lua/LuaGame.cpp`, or `destroySystem` in `data/libs/SpaceStation.lua`: then drop ours.
 - **cs20:** it changes none of upstream's files. It needs `Passengers.lua`, and `TravelTime` of `MissionUtils.lua`.
