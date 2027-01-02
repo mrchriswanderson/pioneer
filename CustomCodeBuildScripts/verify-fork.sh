@@ -244,7 +244,7 @@ check_guards() {
   g "cs53 the way out ends when the ship is not on it" 1 'AutopilotArrival::OnTheWayOut(along, speed)' src/ShipAICmd.cpp
   g "cs53 an orbit looks out for the station beside the ship" 1 'if (besideStation ||' src/ShipAICmd.cpp
   g "cs53 a ship knows that it just left its bay" 1 'm_leftBayAt = Pi::game->GetTime(); // FORK: cs53' src/Ship.cpp
-  g "cs53 time does not jump up and down" 1 'GetTime() < m_notFasterBefore' src/Game.cpp
+  g "cs53 time does not jump up and down" 1 'm_hold.Holds(GetTime(), m_timeAccel)' src/Game.cpp
   g "cs53 the autopilot keeps clear of the whole station" 1 'ParkingDistance() + 1000.0, body->GetPhysRadius());' src/ShipAICmd.cpp
   g "cs53 markers in ShipAICmd.cpp" 21 'FORK: cs53' src/ShipAICmd.cpp
   g "cs53 the autopilot slows time down" 1 'SlowDownForAutopilot(newTimeAccel);' src/Game.cpp
@@ -464,6 +464,7 @@ echo "Total: $FAILS FAIL, $WARNS WARN"
 # 2027-01-01 - 1.52.0: Guards for cs77. Its folder of generated files is not checked file by file.
 # 2027-01-01 - 1.53.0: Guards for cs93, and a warning when a script is close to 200 local names.
 # 2027-01-01 - 1.54.0: Guard for B-422.
+# 2027-01-01 - 1.54.1: The guard against time that jumps up and down follows B-428.
 # 2027-01-01 - 1.55.0: Guards for cs87.
 # 2027-01-01 - 1.56.0: Guards for cs94.
 #-------------------------------------------------------------------------------------/
