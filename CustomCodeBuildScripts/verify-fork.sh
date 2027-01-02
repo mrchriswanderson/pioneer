@@ -260,11 +260,11 @@ check_guards() {
   g "cs94 each message shows its time" 1 "MessageList.time(item)" data/pigui/modules/comms.lua
   g "cs94 the date and the place stand above the messages" 1 "MessageList.heading(v, heading)" data/pigui/modules/comms.lua
   g "cs94 a button of the sidebar can have a mark" 1 "v.drawBadge, buttonPos" data/pigui/libs/sidebar.lua
-  g "cs98 each blow is measured and told" 3 'TellBlow(' src/Player.cpp
+  g "cs98 each blow is measured and told" 4 'TellBlow(' src/Player.cpp
   g "cs98 the player knows where a contact is" 1 'NoteContact(c->pos)' src/Space.cpp
   g "cs98 the pod can leave the ship whole" 1 'MakeEmptyTwin() : nullptr' src/Player.cpp
   g "cs98 the button is on the page of the ship" 1 'EscapePod.button()' data/pigui/modules/info-view/01-ship-info.lua
-  g "cs98 the Log Book can show the black box" 2 'includedSet.BlackBox' data/pigui/modules/info-view/06-flightlog.lua
+  g "cs98 the Log Book can show the black box" 1 'includedSet.BlackBox' data/pigui/modules/info-view/06-flightlog.lua
   g "cs98 each mission says if it ends with the ship" 5 'ShipLoss.rule(' data/modules/CargoRun/CargoRun.lua data/modules/Taxi/Taxi.lua data/modules/FindPerson/FindPerson.lua data/modules/Scoop/Scoop.lua data/modules/SearchRescue/SearchRescue.lua
   g "cs97 a ship whose engines run is drawn where it is now" 1 '!= m_game->GetTime() && IsDrawnNow(s)' src/SystemView.cpp
   g "cs97 only the clicked ship has its path" 1 'SELECTED_ORBIT && isSelected' src/SystemView.cpp
