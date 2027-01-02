@@ -10,6 +10,7 @@ local lui = Lang.GetResource("ui-core");
 
 local ui = require 'pigui'
 local Rocks = require 'Rocks' -- FORK: cs52 -- CustomCodeDoc/change-sets/cs52-real-rocks.md
+local ObjectData = require 'pigui.modules.object-data' -- FORK: cs96 -- CustomCodeDoc/change-sets/cs96-data-panel.md
 
 local player = nil
 local pionillium = ui.fonts.pionillium
@@ -43,6 +44,7 @@ end
 -- click started and finished inside the radar area in order to trigger
 -- the popups and actions.
 local click_on_radar = false
+local HIT_PX, TOGETHER_PX = ui.rescaleUI(10), 4 -- FORK: cs96 -- how near to a dot the mouse must be, and how near to each other dots count as one spot
 local radar_popup_displayed = false
 local popup_targets = {}
 
@@ -93,6 +95,19 @@ local zoomSeq = {
 	math.log(5, 10),
 	1.0
 }
+
+-- FORK: cs96 -- of all the dots near the mouse only the nearest one, and those on the same spot. Returns their names too
+local function onOneSpot(targets)
+	local nearest, found, names = math.huge, {}, {}
+	for _, v in ipairs(targets) do nearest = math.min(nearest, v.mouse_px) end
+	for _, v in ipairs(targets) do
+		if v.mouse_px <= nearest + TOGETHER_PX then
+			table.insert(found, v)
+			table.insert(names, Rocks.onRadar(v.body)) -- FORK: cs52
+		end
+	end
+	return found, names
+end
 
 -- Given a number in log10 form, return the next number in the above sequence
 -- also in log10 form.
@@ -238,32 +253,27 @@ radar2d.draw = function(self, center)
 				ui.addCircleFilled(position, 2 * getSizeFor(v.body), color, 4, 1) -- FORK: cs52
 			end
 			local mouse_position = ui.getMousePos()
-			if (mouse_position - position):length() < 4 then
-				table.insert(tooltip, Rocks.onRadar(v.body)) -- FORK: cs52
-				table.insert(mouseTargets, v)
-			end
+			v.mouse_px = (mouse_position - position):length() -- FORK: cs96
+			if v.mouse_px < HIT_PX then table.insert(mouseTargets, v) end
 		end
 	end
+	mouseTargets, tooltip = onOneSpot(mouseTargets) -- FORK: cs96
 	if not radar_popup_displayed and #tooltip > 0 then
 		ui.setTooltip(table.concat(tooltip, "\n"))
 	end
 end
 
--- Return tooltip for target
+-- Return true when the mouse is over the target (FORK: cs96)
 local function drawTarget(target, scale, center, color)
 	local pos = target.rel_position
 	local basePos = Vector2(pos.x * scale.x + center.x, pos.z * scale.y + center.y)
 	local blobPos = Vector2(basePos.x, basePos.y - pos.y * scale.y);
 	local blobHalfSize = Vector2(blobSize / 2 * getSizeFor(target.body)) -- FORK: cs52
-	local tooltip = {}
 
 	ui.addLine(basePos, blobPos, color:shade(0.1), 2)
 	ui.addRectFilled(blobPos - blobHalfSize, blobPos + blobHalfSize, color, 0, ui.RoundCornersNone)
-	local mouse_position = ui.getMousePos()
-	if (mouse_position - blobPos):length() < 4 then
-		table.insert(tooltip, Rocks.onRadar(target.body)) -- FORK: cs52
-	end
-	return tooltip
+	target.mouse_px = (ui.getMousePos() - blobPos):length() -- FORK: cs96
+	return target.mouse_px < HIT_PX
 end
 
 -- Return distance of line-circle intersection.
@@ -323,11 +333,7 @@ radar3d.draw = function(self, center)
 			local color = (v.body == navTarget and colors.navTarget) or
 			              (v.body == combatTarget and colors.combatTarget) or
 						  getColorFor(v)
-			local radarTarget = drawTarget(v, scale, center, color)
-			if #radarTarget > 0 then
-				table.append(tooltip, radarTarget)
-				table.insert(mouseTargets, v)
-			end
+			if drawTarget(v, scale, center, color) then table.insert(mouseTargets, v) end
 		end
 	end
 
@@ -372,15 +378,12 @@ radar3d.draw = function(self, center)
 			local color = (v.body == navTarget and colors.navTarget) or
 			              (v.body == combatTarget and colors.combatTarget) or
 						  getColorFor(v)
-			local radarTarget = drawTarget(v, scale, center, color)
-			if #radarTarget > 0 then
-				table.append(tooltip, radarTarget)
-				table.insert(mouseTargets, v)
-			end
+			if drawTarget(v, scale, center, color) then table.insert(mouseTargets, v) end
 		end
 	end
 
 	-- display tooltip if mouse is over a target pip
+	mouseTargets, tooltip = onOneSpot(mouseTargets) -- FORK: cs96
 	if not radar_popup_displayed and #tooltip > 0 then
 		ui.setTooltip(table.concat(tooltip, "\n"))
 	end
@@ -403,7 +406,7 @@ radar3d.draw = function(self, center)
 end
 
 local function onTargetClicked(target)
-	if target.body:IsShip() then
+	if target.body:IsShip() or target.body:IsMissile() then -- FORK: cs96: a missile too, as in the window
 		if Game.player:GetCombatTarget() == target.body then
 			Game.player:SetCombatTarget(nil)
 		else
@@ -459,7 +462,7 @@ local function displayRadar()
 	--
 	ui.popup("radartargetselector", function()
 		for k,v in pairs(popup_targets) do
-			if ui.selectable(Rocks.label(v.body) .. '##' .. k) then -- FORK: cs52
+			if ui.selectable(ObjectData.short(v.body) .. '##' .. k) then -- FORK: cs96
 				onTargetClicked(v)
 				radar_popup_displayed = false
 			end

@@ -15,8 +15,8 @@ local MessageList = require 'pigui.modules.message-list'
 
 local colors = ui.theme.colors
 local MOST = 4         -- notices at once
-local SHOWN_S = 10     -- seconds of the player, at any speed of time
-local IMPORTANT_S = 30
+local SHOWN_S = 20     -- seconds of the player, at any speed of time. Chris chose both times on 2027-01-01
+local IMPORTANT_S = 60
 local FADE_S = 1.5     -- at the end of that time
 
 local Notices = { shown = {} } -- the newest first: text, times, priority, color, ends
@@ -84,3 +84,4 @@ return Notices
 
 -- Change log (oldest first)
 -- 2027-01-01 - cs95: First version, for B-387.
+-- 2027-01-01 - cs95: The notices stay twice as long.

@@ -35,10 +35,10 @@ metadata:
 - **Said by somebody, but without a sender today:** "you are entering our space" and the welcome of a station, the fines of the police at docking, one warning of the Rondel patrol, a greeting about scarce goods, and what the client says at the end of a rescue mission. They get their sender.
 - **With a sender, but a notice:** "Autopilot" and the mapping "Computer".
 
-## 3. The floating notices (Proposed)
+## 3. The floating notices (place and times decided by Chris, 2027-01-01)
 
 - They float at the left of the flight screen, below the short Comms, in smaller letters and without a box. At most four at a time.
-- A normal one fades after 10 seconds, an important one after 30. The colors stay: red and yellow for warnings, blue and yellow for the pilots.
+- A normal one fades after 20 seconds, an important one after 60. The colors stay: red and yellow for warnings, blue and yellow for the pilots.
 - Important ones still set time to 1x.
 
 **Why at the left, below Comms:** Chris asked for the autopilot's messages "in the left area of the window", and there they hide no ship and no target. Whether they fit there on a small window has to be tried.
@@ -64,5 +64,6 @@ metadata:
 
 | When | What |
 | --- | --- |
+| 2027-01-01 | Chris decided: at the left below Comms, for 20 and 60 seconds. |
 | 2027-01-01 | Built as [cs95](change-sets/cs95-radio-and-notices.md). Two things are different: the AI copilot gets all notices and not only the important ones, and the kind is read from the sender, without a mark. |
 | 2026-12-31 | First version (Chris). |

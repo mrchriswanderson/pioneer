@@ -20,6 +20,15 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2027-01-01 -- One data panel for everything you click, for r4
+
+**Work item:** B-389, [issue 405](https://github.com/mrchriswanderson/pioneer/issues/405). B-237. B-399, [issue 149](https://github.com/mrchriswanderson/pioneer/issues/149)
+**Status:** `COMMITTED`
+
+- [cs96](change-sets/cs96-data-panel.md): a click on any object shows its panel, on the flight screen and on the system map, with the same lines. It can be moved, and it says what a better scanner would show.
+- The advanced target scanner shows guns, shield generators and missiles on the screen.
+- A missile that is clicked on the radar is the combat target now, and a dot is easier to hit.
+
 ## 2027-01-01 -- Comms only for the radio, and notices of the ship beside it, for r4
 
 **Work item:** B-387, [issue 402](https://github.com/mrchriswanderson/pioneer/issues/402)

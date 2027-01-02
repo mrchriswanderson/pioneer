@@ -278,6 +278,13 @@ function M.demand()
 	return { ship = ship, goods = goods, tons = tons, ships = #alive(p) }
 end
 
+-- FORK: cs96 -- CustomCodeDoc/change-sets/cs96-data-panel.md -- is this ship one of those that want it?
+function M.demands(ship)
+	if not M.demand() then return false end
+	for _, s in ipairs(alive(S.party)) do if s == ship then return true end end
+	return false
+end
+
 -- Drops all that they want
 function M.pay()
 	local d = M.demand()

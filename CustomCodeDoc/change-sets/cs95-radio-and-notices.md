@@ -2,7 +2,7 @@
 name: cs95-radio-and-notices
 description: Change set cs95 -- Comms holds only what somebody says over the radio, the notices of the ship float beside it and fade, and the Log Book keeps both. Read it before you send a message with Comms.Message, or change the Comms list, the notices or the Log Book.
 metadata:
-  status: draft -- the split and the Log Book are decided by Chris (2026-12-31); the look, the place and the numbers are a proposal
+  status: draft -- the split and the Log Book are decided by Chris (2026-12-31); the place and the times of the notices too (2027-01-01); the look and the other numbers are a proposal
   owner: Chris
   written: 2027-01-01
 ---
@@ -24,7 +24,7 @@ Chris, 2026-12-31: "Maybe we treat comms like comms." Then: "If we want notifica
 ## 1. What the player sees
 
 - **Comms has only what somebody says:** stations, police, pirates, clients, and our own calls to a station.
-- **What the ship reports floats** at the left of the flight screen, below the short Comms: at most four notices, without a box. One goes away after 10 seconds, an important one after 30, in the player's own time and not the game's. With a panel open at the left they stand beside it, so that a warning is never hidden. (Proposed)
+- **What the ship reports floats** at the left of the flight screen, below the short Comms: at most four notices, without a box. One goes away after 20 seconds, an important one after 60, in the player's own time and not the game's. With a panel open at the left they stand beside it, so that a warning is never hidden. Chris decided the place and the times.
 - **The Log Book has two more kinds,** Comms and Ship notices, with date, place, sender and words. Ship notices start hidden. (Proposed)
 
 ## 2. How the game tells them apart
@@ -62,4 +62,5 @@ Checked once, without a test of its own: a game that was saved with r3.2 loads, 
 
 | When | What |
 | --- | --- |
+| 2027-01-01 | The notices stay twice as long: 20 and 60 seconds (Chris). |
 | 2027-01-01 | First version. |
