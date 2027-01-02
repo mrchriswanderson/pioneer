@@ -20,6 +20,13 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2027-01-01 -- In a fight, the autopilot no longer thrusts away from the enemy, for r4
+
+**Work item:** B-434, [issue 492](https://github.com/mrchriswanderson/pioneer/issues/492)
+**Status:** `COMMITTED`
+
+- [cs25](change-sets/cs25-fight-dodging.md): when an enemy flew past and braked harder than our ship can, our ship thrust backward, stayed kilometers away and didn't hit. Now it follows. It applies to every pilot with the fight autopilot, also pirates. From the original Pioneer, and in r3.2 too.
+
 ## 2027-01-01 -- Comms only for the radio, and notices of the ship beside it, for r4
 
 **Work item:** B-387, [issue 402](https://github.com/mrchriswanderson/pioneer/issues/402)

@@ -4,6 +4,7 @@
 #include "ShipAICmd.h"
 
 #include "AutopilotArrival.h" // FORK: cs53
+#include "FightDistance.h" // FORK: cs25
 
 #include "Frame.h"
 #include "Game.h"
@@ -586,15 +587,8 @@ bool AICmdKill::TimeStepUpdate()
 		m_coast = skillEvade + Pi::rng.Double() > 1.5;
 	}
 	if (!m_coast && heading.Dot(targdir) > IN_VIEW) {
-		double ispeed;
-		double rearaccel = m_prop->GetAccelRev();
-		rearaccel += targaccel.Dot(targdir);
-		// v = sqrt(2as), positive => towards
-		double as2 = 2.0 * rearaccel * (dist - m_fightDist);
-		if (as2 > 0)
-			ispeed = sqrt(as2);
-		else
-			ispeed = -sqrt(-as2);
+		// FORK: cs25 -- positive => towards. Never away from a target that is too far off already (B-434)
+		const double ispeed = FightDistance::WantedSpeed(dist, m_fightDist, m_prop->GetAccelRev(), targaccel.Dot(targdir));
 		double vdiff = ispeed + targvel.Dot(targdir);
 
 		if (vdiff * vdiff >= 400.0)
