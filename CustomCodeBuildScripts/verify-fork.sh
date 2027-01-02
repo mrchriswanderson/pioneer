@@ -3,8 +3,8 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/verify-fork.sh
-# Version: 1.54.0
-# Changed: 2027-01-01 04:24:13 PM PST
+# Version: 1.55.0
+# Changed: 2027-01-01 04:25:00 PM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   Is this fork still in order? Run it before every hand-off and during every upstream merge.
@@ -164,6 +164,7 @@ check_guards() {
   g "cs14 markers in target-scanner.lua" 5 'FORK: cs14' data/pigui/modules/flight-ui/target-scanner.lua
   g "cs15 enemies attack on sight" 1 "or s.status == 'ORBIT' and Standing.hunts(p)" data/modules/Pirates.lua
   g "cs15 markers in Pirates.lua" 2 'FORK: cs15' data/modules/Pirates.lua
+  g "cs15 the last shot is no first shot" 0 'S.hostile\[ship\], S.shot\[ship\], S.runs\[ship\] = nil' data/modules/Standing/Standing.lua
   g "cs15 a pirate gets its band from the template" 1 '== ShipTemplates.GenericPirate and M.band()' data/modules/Standing/Standing.lua
   g "cs18 a deal lets the player pass" 1 '^Standing.passes = M.with' data/modules/Alliances/Alliances.lua
   g "cs18 markers in StoryMissions.lua" 2 'FORK: cs18' data/modules/StoryMissions/StoryMissions.lua
@@ -459,5 +460,6 @@ echo "Total: $FAILS FAIL, $WARNS WARN"
 # 2027-01-01 - 1.51.0: Guards for cs76.
 # 2027-01-01 - 1.52.0: Guards for cs77. Its folder of generated files is not checked file by file.
 # 2027-01-01 - 1.53.0: Guards for cs93, and a warning when a script is close to 200 local names.
-# 2027-01-01 - 1.54.0: Guards for cs87.
+# 2027-01-01 - 1.54.0: Guard for B-422.
+# 2027-01-01 - 1.55.0: Guards for cs87.
 #-------------------------------------------------------------------------------------/
