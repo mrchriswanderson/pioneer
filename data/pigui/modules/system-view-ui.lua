@@ -123,6 +123,8 @@ local SystemViewComboState = {
 
 	--- The game configuration key
 	configKeySelectedItem = "",
+	--- FORK: cs97 -- the item from the start, when nothing is saved under the key. Only with it the saved number is the item + 1
+	startItem = nil,
 	--- The game configuration key for doDisplay, should only be set if
 	--- "displayModeOff" has been set.
 	configKeyDoDisplay = nil,
@@ -147,6 +149,7 @@ local SystemViewComboState = {
 	-- loads the configuration and applies it
 	loadConfig = function(self)
 		local selectedItemSetting = Game.GetConfigInt("SystemView", self.configKeySelectedItem)
+		if self.startItem then selectedItemSetting = selectedItemSetting > 0 and selectedItemSetting - 1 or self.startItem end -- FORK: cs97
 		local doDisplaySetting = false
 		if not isEmptyString(self.configKeyDoDisplay) then
 			doDisplaySetting = Game.GetConfigBool("SystemView", self.configKeyDoDisplay)
@@ -159,7 +162,7 @@ local SystemViewComboState = {
 
 	-- saves the configuration
 	saveConfig = function(self)
-		Game.SetConfigInt("SystemView", self.configKeySelectedItem, self.selectedItem)
+		Game.SetConfigInt("SystemView", self.configKeySelectedItem, self.selectedItem + (self.startItem and 1 or 0)) -- FORK: cs97
 		if not isEmptyString(self.configKeyDoDisplay) then
 			Game.SetConfigBool("SystemView", self.configKeyDoDisplay, self.doDisplay)
 		end
@@ -175,14 +178,17 @@ local SystemViewComboState = {
 local shipDisplayMode = SystemViewComboState:new{
 	items = {
 		lc.SHIPS_DISPLAY_MODE_SHIPS_ONLY,
-		lc.SHIPS_DISPLAY_MODE_SHIPS_ORBITS
+		lc.SHIPS_DISPLAY_MODE_SHIPS_ORBITS,
+		'Ships, Path of the Clicked One' -- FORK: cs97 -- CustomCodeDoc/change-sets/cs97-calm-map.md
 	},
 	displayModes = {
 		"SHIPS_ON",
-		"SHIPS_ORBITS"
+		"SHIPS_ORBITS",
+		"SHIPS_SELECTED_ORBIT" -- FORK: cs97
 	},
 	displayModeOff = "SHIPS_OFF",
-	configKeySelectedItem = "ShipDisplayMode",
+	configKeySelectedItem = "ShipDisplayChoice", -- FORK: cs97 -- a new name, so that the new choice counts for everybody (Chris). It was "ShipDisplayMode"
+	startItem = 2, -- FORK: cs97
 	configKeyDoDisplay = "ShipDisplayModeOn"
 }
 
@@ -262,7 +268,8 @@ local Windows = {
 	systemName = layout.NewWindow("SystemMapSystemName"),
 	edgeButtons = layout.NewWindow("SystemMapEdgeButtons"),
 	timeButtons = layout.NewWindow("SystemMapTimeButtons"),
-	unexplored = layout.NewWindow("SystemMapUnexplored")
+	unexplored = layout.NewWindow("SystemMapUnexplored"),
+	notNow = layout.NewWindow("SystemMapNotNow") -- FORK: cs97
 }
 
 Windows.systemName.style_colors["WindowBg"] = colors.transparent
@@ -559,6 +566,25 @@ table.insert(rightSidebar.modules, plannerView)
 --
 -- Window functions
 --
+
+-- FORK: cs97 -- one click on a time button stops the map's clock, and then everything on the map is from another time. That was not to be seen (B-407)
+function Windows.notNow.ShouldShow()
+	return systemView:GetDisplayMode() == 'Orrery' and not systemView:IsRealTime()
+end
+
+function Windows.notNow.Dummy() ui.text('') end
+
+function Windows.notNow.Show()
+	local shift = systemView:GetOrbitPlannerTime() - Game.time
+	local time = Destination.duration(math.abs(shift))
+	ui.textColored(colors.alertYellow, shift > 0 and 'This map shows the future, in ' .. time or 'This map shows the past, ' .. time .. ' ago')
+	ui.sameLine()
+	if ui.button('Back to now') then
+		time_selected_button_icon = icons.time_center
+		systemView:AccelerateTime(nil)
+	end
+	if systemView:DrawsPlayerNow() then ui.text('Your engines run, so your ship stays where it is now') end
+end
 
 function Windows.edgeButtons.ShouldShow()
 	return true
@@ -1089,6 +1115,7 @@ function systemViewLayout:onUpdateWindowPivots(w)
 	w.edgeButtons.anchors  = { ui.anchor.center,  ui.anchor.bottom }
 	w.timeButtons.anchors  = { ui.anchor.right,  ui.anchor.bottom }
 	w.unexplored.anchors   = { ui.anchor.center, ui.anchor.center }
+	w.notNow.anchors       = { ui.anchor.center, ui.anchor.top } -- FORK: cs97
 end
 
 function systemViewLayout:onUpdateWindowConstraints(w)
@@ -1098,6 +1125,10 @@ function systemViewLayout:onUpdateWindowConstraints(w)
 	w.systemName.size.x = 0 -- adaptive width
 
 	w.edgeButtons.size.x = 0 -- adaptive width
+
+	-- FORK: cs97
+	w.notNow.pos = w.systemName.pos + Vector2(0, w.systemName.size.y)
+	w.notNow.size = Vector2(0, 0)
 end
 
 local systemViewContents = ui.makeFullScreenHandler("SystemView", displayOnScreenObjects)

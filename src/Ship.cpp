@@ -386,6 +386,12 @@ void Ship::Init()
 	m_exhaustSpawner.RefreshMounts(GetModel());
 }
 
+// FORK: cs97 -- CustomCodeDoc/change-sets/cs97-calm-map.md
+bool Ship::EnginesRun() const
+{
+	return m_flightState == FLYING && (m_curAICmd || !GetComponent<Propulsion>()->GetLinThrusterState().ExactlyEqual(vector3d(0.0)));
+}
+
 void Ship::PostLoadFixup(Space *space)
 {
 	DynamicBody::PostLoadFixup(space);

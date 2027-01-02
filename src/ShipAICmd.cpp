@@ -1172,6 +1172,7 @@ void AICmdFlyTo::SaveToJson(Json &jsonObj)
 
 bool AICmdFlyTo::TimeStepUpdate()
 {
+	m_secondsLeft = -1.0; // FORK: cs97 -- CustomCodeDoc/change-sets/cs97-calm-map.md
 	// FORK: cs53 -- CustomCodeDoc/change-sets/cs53-autopilot-arrival.md. At 1x the engines would wait while the ship turns, one axis after the other.
 	// A heavy ship turns slowly, and then flew past its goal or into the ground. So it turns and brakes at once, as at 10x and more
 	if (!m_waitForTurns) m_prop->EndAISequentialThrusters(); // FORK: cs53
@@ -1379,6 +1380,12 @@ bool AICmdFlyTo::TimeStepUpdate()
 	if (m_target && m_target->IsType(ObjectType::SHIP)) fuelspeed -=
 		m_dBody->GetVelocityRelTo(Pi::game->GetSpace()->GetRootFrame()).Length();
 	if (ispeed > curspeed && curspeed > 0.9 * fuelspeed) ispeed = curspeed;
+	// FORK: cs97 -- as the ship speeds up, the speed that its fuel can still brake falls. Nobody knows where a ship goes that pushes itself
+	if (!m_target || !m_target->IsType(ObjectType::SHIP) || !static_cast<Ship *>(m_target)->EnginesRun()) {
+		const double top = std::max(curspeed, 0.9 * (fuelspeed + std::max(curspeed, 0.0)) / 1.9);
+		const double seconds = AutopilotArrival::SecondsToArrive(targdist, curspeed, m_endvel, m_prop->GetAccelFwd(), maxdecel, m_state ? m_prop->GetTurnTime(M_PI) : 0.0, top);
+		if (std::isfinite(seconds)) m_secondsLeft = seconds;
+	}
 
 	// Don't exit a frame faster than some fraction of radius
 	//	double maxframespeed = 0.2 * m_frameId->GetRadius() / timestep;

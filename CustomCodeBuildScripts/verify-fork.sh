@@ -3,8 +3,8 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/verify-fork.sh
-# Version: 1.59.0
-# Changed: 2027-01-01 05:49:33 PM PST
+# Version: 1.60.0
+# Changed: 2027-01-01 08:30:00 PM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   Is this fork still in order? Run it before every hand-off and during every upstream merge.
@@ -261,6 +261,12 @@ check_guards() {
   g "cs94 each message shows its time" 1 "MessageList.time(item)" data/pigui/modules/comms.lua
   g "cs94 the date and the place stand above the messages" 1 "MessageList.heading(v, heading)" data/pigui/modules/comms.lua
   g "cs94 a button of the sidebar can have a mark" 1 "v.drawBadge, buttonPos" data/pigui/libs/sidebar.lua
+  g "cs97 a ship whose engines run is drawn where it is now" 1 '!= m_game->GetTime() && IsDrawnNow(s)' src/SystemView.cpp
+  g "cs97 only the clicked ship has its path" 1 'SELECTED_ORBIT && isSelected' src/SystemView.cpp
+  g "cs97 what is selected gives its group the icon" 1 'm_projected.idx. == m_selectedObject' src/SystemView.cpp
+  g "cs97 the map says that its clock is not on now" 1 "'Back to now'" data/pigui/modules/system-view-ui.lua
+  g "cs97 the autopilot knows when it arrives" 1 'AutopilotArrival::SecondsToArrive' src/ShipAICmd.cpp
+  g "cs97 the screen and the AI have the same time" 3 'timeLeft()' data/libs/ShipData.lua data/pigui/modules/destination.lua
   g "cs96 only one place looks at the other ship's hull for the screen" 0 "GetHullPercent\|GetShieldsPercent" data/pigui/modules/object-data.lua
   g "cs96 the system map shows the same lines" 1 "ObjectPanel.draw(data" data/pigui/modules/system-view-ui.lua
   g "cs96 a click on the map opens the panel, and lists what shares the spot" 3 "leftSidebar:MakeActive(infoView) end\|list_at = ui.getTime()" data/pigui/modules/system-view-ui.lua
@@ -276,7 +282,7 @@ check_guards() {
   g "cs95 a station is the sender of its greeting" 1 "station.label) -- FORK: cs95" data/modules/NewsEventCommodity/NewsEventCommodity.lua
   g "cs95 the client is the sender at the end of a rescue" 5 "client.name) -- FORK: cs95" data/modules/SearchRescue/SearchRescue.lua
   g "cs72 the comms log says what was targeted" 1 "Destination.logColor(item)" data/pigui/modules/comms.lua
-  g "cs63 the line says how fast the ship gets closer" 2 'distanceAndSpeed(body))' data/pigui/modules/destination.lua
+  g "cs63 the line says how fast the ship gets closer" 2 'distanceAndSpeed(body)[,)]' data/pigui/modules/destination.lua
   g "cs57 the autopilot tells where it goes" 1 '"GetAIDestination", l_ship_get_ai_destination' src/lua/LuaShip.cpp
   g "cs57 each command has its destination" 4 'GetDestination() const override' src/ShipAICmd.h
   g "cs57 the flight screen draws it" 4 'FORK: cs57' data/pigui/modules/flight-ui/indicators.lua
@@ -484,5 +490,6 @@ echo "Total: $FAILS FAIL, $WARNS WARN"
 # 2027-01-01 - 1.56.0: Guards for cs94.
 # 2027-01-01 - 1.57.0: Guards for cs95.
 # 2027-01-01 - 1.58.0: Guards for cs96, and those of cs14 and cs54 follow the lines to object-data.lua.
-# 2027-01-01 - 1.59.0: Guard for B-434.
+# 2027-01-01 - 1.59.0: Guards for cs97.
+# 2027-01-01 - 1.60.0: Guard for B-434.
 #-------------------------------------------------------------------------------------/

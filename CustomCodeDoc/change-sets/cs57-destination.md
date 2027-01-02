@@ -12,7 +12,7 @@ metadata:
 | | |
 | --- | --- |
 | **Change set** | cs57 |
-| **Work item** | B-256, [issue 176](https://github.com/mrchriswanderson/pioneer/issues/176). The time until arrival and the marker of the AI copilot for plans come later |
+| **Work item** | B-256, [issue 176](https://github.com/mrchriswanderson/pioneer/issues/176). The time until arrival is [cs97](cs97-calm-map.md). The marker of the AI copilot for plans comes later |
 | **Status** | `LIVE-VERIFIED` in hidden games (2026-12-30). For r3.2 |
 | **Touches** | `src/ShipAICmd.h`, `src/ShipAICmd.cpp`, `src/lua/LuaShip.cpp`, `data/pigui/modules/system-view-ui.lua`, `data/pigui/modules/flight-ui/indicators.lua` |
 | **Files of ours** | `data/pigui/modules/destination.lua`, `data/pigui/modules/flight-ui/destination-line.lua`, `CustomCodeBuildScripts/tests/destination.sh`, and small additions to `data/modules/AIBridge/AIBridge.lua` |

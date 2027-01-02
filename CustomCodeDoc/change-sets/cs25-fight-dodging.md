@@ -92,6 +92,15 @@ The same 72 pairs of ships, guns, loads and pilots in each row. What happens in 
 | practice: Three raiders | 100% | 0% | 0% | 87 |
 | practice: A ship that may bluff | 30% | 70% | 0% | 34 |
 
+**All kinds of fights before and after B-434,** 2027-01-01, 20 each, 540 before and 540 after:
+
+| | Won | Lost | Open | Seconds to win, mean of the 27 kinds |
+| --- | --- | --- | --- | --- |
+| Before | 376 (70%) | 148 (27%) | 16 (3%) | 79 |
+| After | 393 (73%) | 136 (25%) | 11 (2%) | 73 |
+
+So fights stay about as even, and end a little sooner. With 20 fights of a kind, one kind can differ by 20 points by chance alone.
+
 **Not tested:** a gunfight flown by a person, and a fight with time running faster.
 
 ## History

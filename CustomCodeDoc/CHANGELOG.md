@@ -23,9 +23,19 @@ metadata:
 ## 2027-01-01 -- In a fight, the autopilot no longer thrusts away from the enemy, for r4
 
 **Work item:** B-434, [issue 492](https://github.com/mrchriswanderson/pioneer/issues/492)
-**Status:** `COMMITTED`
+**Status:** `LIVE-VERIFIED` in hidden games
 
 - [cs25](change-sets/cs25-fight-dodging.md): when an enemy flew past and braked harder than our ship can, our ship thrust backward, stayed kilometers away and didn't hit. Now it follows. It applies to every pilot with the fight autopilot, also pirates. From the original Pioneer, and in r3.2 too.
+
+## 2027-01-01 -- A calm system map, and the time until arrival, for r4
+
+**Work item:** B-407, [issue 439](https://github.com/mrchriswanderson/pioneer/issues/439). B-392, [issue 411](https://github.com/mrchriswanderson/pioneer/issues/411). B-256, [issue 176](https://github.com/mrchriswanderson/pioneer/issues/176). B-437, [issue 496](https://github.com/mrchriswanderson/pioneer/issues/496)
+**Status:** `LIVE-VERIFIED` in hidden games
+
+- [cs97](change-sets/cs97-calm-map.md): the system map says when its clock is not on "now", with a button back to it, and no longer jumps while the engines run.
+- Only the ship that is clicked has its path. The lines of all ships stay as a choice.
+- The line at the destination says in how much time the ship is there. The AI copilot reads the same number.
+- A selected ship or cloud in front of a planet keeps its icon, its name and its menu.
 
 ## 2027-01-01 -- A police patrol leaves us alone after a fight, for r4
 
