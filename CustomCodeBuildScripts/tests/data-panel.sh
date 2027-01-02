@@ -150,6 +150,7 @@ local function check(name, c, text)
 	expect(not lost, '%s: "%s" is missing in %s', name, tostring(lost), text)
 	for _, word in ipairs(c[4]) do expect(not text:find(word, 1, true), '%s: "%s" is in %s', name, word, text) end
 	say('%s: %s', name, text)
+	say('%s: the own ship: %.2f m/s2, %.1f t, hull %.0f%%', name, P:GetAcceleration('forward'), P.staticMass or -1, P.hullPercent)
 end
 
 local steps = {}
@@ -169,7 +170,8 @@ local function build()
 				only = things[c[1]]
 				mouse.at = way == 'radar' and radar + Vector2(7, 0) or Vector2(503, 302)
 			end)
-			step(2, function() expect(not words.ObjectPanel, '%s: the panel is there without a target', name) mouse.click = 0 mouse.down = 0 end)
+			-- the radar sees a new object only after the next step of the physics
+			step(6, function() expect(not words.ObjectPanel, '%s: the panel is there without a target', name) mouse.click = 0 mouse.down = 0 end)
 			step(1, function() mouse.click, mouse.down, mouse.release = nil, nil, 0 end)
 			step(1, function() mouse.release = nil mouse.at = Vector2(-100, -100) end)
 			step(3, function()
@@ -249,7 +251,8 @@ local function build()
 	-- move the panel to the upper left, past the edge of the screen
 	step(5, function()
 		local r = rects.ObjectPanel
-		expect(r[1].x + r[2].x > ui.screenWidth * 0.9 and r[1].y + r[2].y > ui.screenHeight * 0.9, 'the panel does not start at the lower right')
+		expect(r[1].x + r[2].x > ui.screenWidth * 0.9 and r[1].y + r[2].y > ui.screenHeight * 0.85, 'the panel does not start at the lower right')
+		expect(r[1].y + r[2].y < ui.screenHeight * 0.95, 'the panel covers the height and the position over the planet')
 		expect(r[1].y > 0 and r[2].y < ui.screenHeight, 'the panel is higher than the screen')
 		mouse.over, mouse.at, mouse.click, mouse.down = 'ObjectPanel', r[1] + Vector2(5, 5), 0, 0
 	end)

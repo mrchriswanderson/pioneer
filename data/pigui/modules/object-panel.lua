@@ -10,6 +10,7 @@ local Engine = require 'Engine'
 local Event = require 'Event'
 local Game = require 'Game'
 local Lang = require 'Lang'
+local AiButton = require 'pigui.modules.ai-button'
 local ObjectData = require 'pigui.modules.object-data'
 local gameView = require 'pigui.views.game'
 local ui = require 'pigui'
@@ -141,6 +142,7 @@ Event.Register('onGameEnd', forget)
 
 local place -- { right =, bottom =, x =, y = }: the nearest corner, and how far from it. Nil: the lower right
 local size = Vector2(0, 0)
+local LEAST_HEIGHT = 0.15 -- of the screen. With less room, the panel goes under the window of the AI copilot
 local grab  -- while the player moves it: from its upper left corner to the mouse
 
 local function loadPlace()
@@ -200,9 +202,7 @@ local function drawContent(body, width)
 	end
 
 	local open = factsOpen()
-	ObjectPanel.draw(data, width, open)
-
-	ui.spacing()
+	-- over the lines: they stay in sight when a long list scrolls
 	ObjectPanel.flyButton(body)
 	if body:GetSystemBody() or body:IsShip() or body:IsHyperspaceCloud() then
 		ui.sameLine()
@@ -215,6 +215,24 @@ local function drawContent(body, width)
 			Engine.SaveSettings()
 		end
 	end
+	ui.spacing()
+	ObjectPanel.draw(data, width, open)
+end
+
+-- The height and the position over a planet stand at the lower right (planetary-info.lua): three lines. The panel starts over them
+local function readoutHeight()
+	return ui.withFont(fonts.body, function() return ui.getTextLineHeightWithSpacing() * 3 - ui.getItemSpacing().y + ui.getWindowPadding().y * 2 end)
+end
+
+-- How high the panel may be at the lower right: up to the window of the AI copilot, when that is over it. A longer list scrolls
+local function roomOver(bottom, width, margin)
+	local other = AiButton.window
+	local room = bottom - margin
+	if other and other.pos.x + other.size.x > ui.screenWidth - margin - width then
+		local under = bottom - (other.pos.y + other.size.y) - ui.getItemSpacing().y
+		if under >= ui.screenHeight * LEAST_HEIGHT then room = math.min(room, under) end
+	end
+	return room
 end
 
 local window_flags = ui.WindowFlags { 'NoTitleBar', 'NoResize', 'NoMove', 'NoSavedSettings', 'NoFocusOnAppearing', 'NoBringToFrontOnFocus' }
@@ -227,7 +245,7 @@ local function drawWindow()
 	move()
 
 	local width = math.max(ui.timeWindowSize and ui.timeWindowSize.x or 0, ui.screenWidth / 5.5)
-	local at = place or { right = true, bottom = true, x = margin, y = margin }
+	local at = place or { right = true, bottom = true, x = margin, y = readoutHeight() }
 	-- the window may have another size now
 	local x = math.clamp(at.x, 0, math.max(ui.screenWidth - width, 0))
 	local y = math.clamp(at.y, 0, math.max(ui.screenHeight - size.y, 0))
@@ -235,7 +253,7 @@ local function drawWindow()
 	if sidebar.displayAlpha > 0 and at.right and x < sidebar.displaySize.x then return end
 
 	ui.setNextWindowPos(Vector2(at.right and ui.screenWidth - x or x, at.bottom and ui.screenHeight - y or y), 'Always', Vector2(at.right and 1 or 0, at.bottom and 1 or 0))
-	ui.setNextWindowSizeConstraints(Vector2(width, 0), Vector2(width, ui.screenHeight - margin * 2))
+	ui.setNextWindowSizeConstraints(Vector2(width, 0), Vector2(width, place and ui.screenHeight - margin * 2 or roomOver(ui.screenHeight - at.y, width, margin)))
 	ui.setNextWindowSize(Vector2(width, 0), 'Always')
 	ui.window('ObjectPanel', window_flags, function()
 		size = ui.getWindowSize()

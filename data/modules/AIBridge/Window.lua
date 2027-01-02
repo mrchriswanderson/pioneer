@@ -66,6 +66,7 @@ local TEXT_STEPS = { 80, 90, 100, 115, 130, 150, 175, 200 }
 local TEXT_SETTING = 'AICopilotTextSize'
 local textStep           -- the place in TEXT_STEPS
 local resized            -- the window's new place and size, after a step
+local START_Y, OLD_START_Y = 0.07, 0.30 -- cs96: the upper edge at the start, as a part of the screen's height
 
 local function findTextStep()
 	local kept = Engine.SettingsGetInt(TEXT_SETTING) -- 0 when the player never changed it
@@ -117,16 +118,23 @@ local function setJobs(asks)
 end
 
 local function draw()
-	AiButton.contentShown = false
+	AiButton.contentShown, AiButton.window = false, nil
 	if AiButton.isPanelHidden() then return end
 	if not textStep then findTextStep() end
 	local percent = TEXT_STEPS[textStep] / 100
 	local size = Vector2(math.min(ui.screenWidth * 0.24 * percent, ui.screenWidth - 24), math.min(ui.screenHeight * 0.36 * math.max(percent, 1), ui.screenHeight - 24))
 	ui.setNextWindowSize(resized and resized.size or size, resized and 'Always' or 'FirstUseEver')
-	ui.setNextWindowPos(resized and resized.pos or Vector2(ui.screenWidth - size.x - 12, math.min(ui.screenHeight * 0.30, ui.screenHeight - size.y - 12)), resized and 'Always' or 'FirstUseEver')
+	-- cs96: at the upper right, so that the panel of the target has the place under it
+	ui.setNextWindowPos(resized and resized.pos or Vector2(ui.screenWidth - size.x - 12, math.min(ui.screenHeight * START_Y, ui.screenHeight - size.y - 12)), resized and 'Always' or 'FirstUseEver')
 	resized = nil
 	local font = ui.fonts.pionillium.details
 	ui.window('AI copilot', { 'NoFocusOnAppearing', 'NoScrollbar' }, function()
+		local pos, now_size = ui.getWindowPos(), ui.getWindowSize()
+		AiButton.window = { pos = pos, size = now_size }
+		-- cs96: it is still where older versions put it, so the player never moved it
+		if not resized and math.abs(pos.y - ui.screenHeight * OLD_START_Y) < 2 and math.abs(pos.x + now_size.x + 12 - ui.screenWidth) < 2 then
+			resized = { size = now_size, pos = Vector2(pos.x, ui.screenHeight * START_Y) }
+		end
 		AiButton.contentShown, S.unread = true, nil -- cs55: not when the window is folded
 		ui.withFont(font.name, math.floor(font.size * percent + 0.5), function()
 			-- cs35: '-' and '+' in the top right corner, and the state of the AI beside them. A long one goes on in the next line
@@ -277,3 +285,4 @@ return {
 
 -- Change log (oldest first)
 -- 2027-01-01 - cs93: First version. The code comes from AIBridge.lua, and does the same as before (B-333).
+-- 2027-01-01 - cs96: The window starts at the upper right, and says where it is, for the panel of the target.
