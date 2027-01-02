@@ -14,7 +14,7 @@ metadata:
 | **Change set** | cs25 |
 | **Work item** | B-117 |
 | **Status** | `COMMITTED` |
-| **Touches** | `src/ShipAICmd.h`, `src/ShipAICmd.cpp` |
+| **Touches** | `src/ShipAICmd.h`, `src/ShipAICmd.cpp`, `src/FightDistance.h`, `src/test/TestFightDistance.cpp` |
 | **Builds on** | [cs08](cs08-scan-and-pilots.md), the skill of pilots; [cs16](cs16-ship-turning.md) and [cs23](cs23-thruster-placement.md), turning; [cs22](cs22-fight-tuning.md), how fights are measured |
 
 ## 1. Why
@@ -37,6 +37,9 @@ All of it is in `AICmdKill::TimeStepUpdate`.
 - **Dodges** for 1.5 to 3.5 seconds (`DODGE_MIN`, `DODGE_MAX`), then pauses. **The numbers to change** when ships should dodge more or less. A good pilot makes shorter pauses.
 - **Stops the drift** to the side between two dodges (`STOP_DRIFT`). Without it, both ships drift about and nobody can aim.
 - **Holds a distance** of 0 to 750 m, looks at it in every step, and thrusts for it only when the target is within 45 degrees of the bow (`IN_VIEW`).
+- **Never thrusts away from a target that is too far off** (B-434, [issue 492](https://github.com/mrchriswanderson/pioneer/issues/492)). Upstream adds the target's acceleration to the ship's own braking. When a target flew past and then
+  braked toward the ship, harder than the ship's reverse engine can, the sum was negative, and the ship thrust backward, out of the distance where it hits. Now it always counts on a quarter of its own braking
+  (`LEAST_BRAKING` in `src/FightDistance.h`, with a unit test). The test `fight-follow` flies it.
 - **Thrusts while it turns,** and pitches and yaws at the same time. Only in the fight itself: the flight to a target further than 16 km, docking and travel are as upstream made them.
 
 ## 3. Tests (2026-12-28, hidden test copies on a Mac, normal game speed, sped up from outside)
@@ -89,10 +92,20 @@ The same 72 pairs of ships, guns, loads and pilots in each row. What happens in 
 | practice: Three raiders | 100% | 0% | 0% | 87 |
 | practice: A ship that may bluff | 30% | 70% | 0% | 34 |
 
+**All kinds of fights before and after B-434,** 2027-01-01, 20 each, 540 before and 540 after:
+
+| | Won | Lost | Open | Seconds to win, mean of the 27 kinds |
+| --- | --- | --- | --- | --- |
+| Before | 376 (70%) | 148 (27%) | 16 (3%) | 79 |
+| After | 393 (73%) | 136 (25%) | 11 (2%) | 73 |
+
+So fights stay about as even, and end a little sooner. With 20 fights of a kind, one kind can differ by 20 points by chance alone.
+
 **Not tested:** a gunfight flown by a person, and a fight with time running faster.
 
 ## History
 
 | When | What |
 | --- | --- |
+| 2027-01-01 | The ship follows a target that flies off and brakes (B-434). |
 | 2026-12-28 | First version. |
