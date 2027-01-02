@@ -57,6 +57,7 @@ Expected at the end: `Total: 0 FAIL, 52 PASS`, with one PASS for each script in 
 | `flight-recorder` | The AI asks how the ship moves: docked, on a trip, and while the ship turns on and on. The warning wakes a call that waits, another call is answered meanwhile, and after damage the last minute is in the log | 150 s |
 | `slow-moves` | A heavy ship moves slowly without the autopilot: it holds still in a station that turns, stops before a wall, turns beside it, and leaves through the exit from point to point. The AI does the same over the web server, and wrong orders are refused. Above the ground, and after loading a game that was saved during a move | 600 s |
 | `time-back` | The autopilot slows time from 10000x to 1000x, something sets it to 1x, and then 1000x is asked for. It comes back in less than 2 seconds | 400 s |
+| `police-after-fight` | A police patrol leaves the player alone after both fought pirates, also when the autopilot still has the order to attack. It attacks a player who shoots at a peaceful ship | 900 s |
 | `first-shot` | Whoever destroys a pirate that attacked loses points for the kill only. A first shot at a peaceful one counts once, also when it destroys the ship | 240 s |
 | `gone-ships` | Ships that disappear are taken off the lists of our scripts: no warning at saving, and the game loads. A saved game that was damaged before cs47 loads too | 180 s |
 | `autopilot-arrival` | The autopilot flies from Amalthea to Thebe at 100x and brakes in time. Time slows down and comes back, and the AI hears it and overrules it | 800 s |
@@ -129,6 +130,7 @@ A correction after the full run needs the tests of what it touches again, and th
 | 2027-01-01 | `radio-and-notices`. |
 | 2027-01-01 | `message-list`. |
 | 2027-01-01 | `autopilot-says`. |
+| 2027-01-01 | `police-after-fight`. |
 | 2027-01-01 | `time-back`. |
 | 2027-01-01 | `first-shot`. |
 | 2027-01-01 | `slow-moves` turns beside a wall in three bays (B-413), and its limit is 900 seconds. |
