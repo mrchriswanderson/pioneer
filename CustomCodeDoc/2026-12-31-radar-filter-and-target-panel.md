@@ -1,15 +1,15 @@
 ---
 name: 2026-12-31-radar-filter-and-target-panel
-description: Design for r4 (B-388, B-389) -- a filter for what the radar shows, and the panel at the lower right of the flight screen for every object that was clicked, not only for ships. Read it before you change radar.lua or target-scanner.lua.
+description: Design for r4 (B-388, B-389) -- a filter for what the radar shows, and the panel at the lower right of the flight screen for every object that was clicked, not only for ships. Read it before you change radar.lua or object-panel.lua.
 metadata:
-  status: draft -- Chris wants both; how they work is a proposal; nothing is built
+  status: draft -- Chris wants both; how they work is a proposal; the panel is built as cs96 (2027-01-01), the filter is not
   owner: Chris
   written: 2026-12-31
 ---
 
 # A filter for the radar, and a panel for the object you click
 
-**What this is.** The design for B-388 and B-389 in the [backlog](backlog.md): [issue 404](https://github.com/mrchriswanderson/pioneer/issues/404) and [issue 405](https://github.com/mrchriswanderson/pioneer/issues/405). **What this is not:** code. It was read in the code at `ab3b58daf`, and the map at `bcf2998e6`. Nothing was run.
+**What this is.** The design for B-388 and B-389 in the [backlog](backlog.md): [issue 404](https://github.com/mrchriswanderson/pioneer/issues/404) and [issue 405](https://github.com/mrchriswanderson/pioneer/issues/405). The panel is built as [cs96](change-sets/cs96-data-panel.md), the filter is not. It was read in the code at `ab3b58daf`, and the map at `bcf2998e6`. Nothing was run.
 
 **What Chris asked** (2026-12-31): "Is there a way to unselect items in the radar like departed hyperclouds?" And: "Also when I click on an object it does not pull up the left plane for that object meta data." Then, with a picture of the system map and the panel of a ship: "When click on a dot on the map should see the panel for that dot." Later, with a picture of the flight screen: "I was wrong about the ship card/panel when selecting a ship in the Ship view (Internal, External, Sidereal) as it does show the selected ship in the lower right." And: "I have a red icon on a ship, but the panel does not state anything. Does a scanner help to get more information. Also can we make the panel moveable in the lower right?"
 
@@ -98,6 +98,7 @@ In the code it does, on the radar and in the window: nothing there drops it. Thr
 
 | When | What |
 | --- | --- |
+| 2027-01-01 | Sec. 4 is built as [cs96](change-sets/cs96-data-panel.md). New there: a button to close the panel, and "More" for the long list of a planet. Sec. 3 tells how it was before. |
 | 2026-12-31 | New: the panel can be moved, and it says what red means (Chris). What the advanced scanner adds. |
 | 2026-12-31 | Corrected: the flight screen has the panel for ships already, at the lower right (Chris). It is the base and stays there, a proposal. |
 | 2026-12-31 | The same panel on the map, the radar and the flight screen (Chris). |
