@@ -1,0 +1,41 @@
+version 2
+# Made by CustomCodeBuildScripts/ships/export.mjs
+
+material "hull" {
+	shader "multi"
+	diffuse 1.0 1.0 1.0
+	specular 1.0 1.0 1.0
+	shininess 35
+
+	texture diffuse  "heterodon_diff.dds"
+	texture specular "heterodon_spec.dds"
+	texture normal   "heterodon_norm.png"
+	texture glow     "heterodon_glow.dds"
+	texture ambient  "heterodon_ambient.dds"
+
+	use_patterns
+}
+
+material "glass" {
+	shader "multi"
+	diffuse 0.030 0.050 0.080
+	specular 1.000 1.000 1.000
+	shininess 120
+}
+
+lod 300 {
+	mesh "heterodon_hi.dae"
+}
+
+lod 150 {
+	mesh "heterodon_mid.dae"
+}
+
+lod 50 {
+	mesh "heterodon_low.dae"
+}
+
+anim "gear_down" 0 96
+anim "scoop_door" 120 192
+
+collision "heterodon_coll.dae"

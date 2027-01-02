@@ -20,6 +20,116 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2027-01-01 -- The autopilot says what it does, for r4
+
+**Work item:** B-385, [issue 398](https://github.com/mrchriswanderson/pioneer/issues/398)
+**Status:** `COMMITTED`
+
+- [cs87](change-sets/cs87-autopilot-says.md): before a station answers, the messages show the question: "VD-2135 autopilot: Kaliurip, asking for clearance to land." Two more lines say that the landing begins, and that the ship has arrived. The AI copilot hears them too.
+
+## 2027-01-01 -- The AI copilot's script in smaller files, for r4
+
+**Work item:** B-333, [issue 299](https://github.com/mrchriswanderson/pioneer/issues/299)
+**Status:** `LIVE-VERIFIED` in hidden games
+
+- [cs93](change-sets/cs93-split-ai-bridge.md): `AIBridge.lua` was close to Lua's limit of 200 local names, and is now 17 files. Nothing changes in the game. A check warns before a script is full again.
+
+## 2027-01-01 -- A slow turn beside a wall does not touch it
+
+**Work item:** B-413, [issue 459](https://github.com/mrchriswanderson/pioneer/issues/459)
+**Status:** `LIVE-VERIFIED`, by scripts only
+
+- When the AI copilot turned the ship close beside a wall in a station, without the autopilot, the ship could touch it. Now it stops its turn before that. In hidden games: 8 of 128 turns ended by a touch before, none of 192 now.
+
+## 2027-01-01 -- The Heterodon, a small ship made for mining, for r4
+
+**Work item:** B-336, [issue 305](https://github.com/mrchriswanderson/pioneer/issues/305)
+**Status:** `LIVE-VERIFIED` in hidden games
+
+- [cs77](change-sets/cs77-mining-ship.md): a new ship of our own, with a mount for the 17 MW mining cannon, a scoop mouth under the nose, 60 t of hold and two seats, for $118,500. It is sold where other ships are. Shape and textures are made by a script.
+
+## 2027-01-01 -- Landing feet for the Coronatrix, for r4
+
+**Work item:** B-367, [issue 364](https://github.com/mrchriswanderson/pioneer/issues/364)
+**Status:** `LIVE-VERIFIED` in hidden games
+
+- [cs83](change-sets/cs83-coronatrix-feet.md): three feet with clamps instead of wheels, made by a script, also for the police Coronatrix. Height, collision shape and gear time are the same.
+
+## 2027-01-01 -- Ships and parts in the main menu, for r4
+
+**Work item:** B-334, [issue 301](https://github.com/mrchriswanderson/pioneer/issues/301), and B-335, [issue 302](https://github.com/mrchriswanderson/pioneer/issues/302)
+**Status:** `LIVE-VERIFIED` in hidden games
+
+- [cs76](change-sets/cs76-ship-view.md): a view of every ship with its engines, landing gear, paint, numbers and the parts that fit each slot. Sec. 5 there has the plan for parts that are visible on the hull.
+
+## 2027-01-01 -- A button for the AI copilot, for r4
+
+**Work item:** B-245, [issue 160](https://github.com/mrchriswanderson/pioneer/issues/160)
+**Status:** `LIVE-VERIFIED` in hidden games
+
+- A button with a brain at the bottom of every screen hides and shows the window of the AI copilot. The window comes back as it was, folded or not, and the choice is kept.
+- A dot on the button when the AI asks or has written something, or a pirate wants cargo, and the window cannot be seen. See [cs55](change-sets/cs55-ai-button.md).
+
+## 2027-01-01 -- r4.1 is the first story release (documents only)
+
+**Work item:** B-414 to B-416, and all open items of r4.1 to r4.3, in the [backlog](backlog.md) sec. 4.2
+**Status:** `COMMITTED`, a plan
+
+- **r4.1** is now people who remember you (B-415), people to find on stations (B-416) and job roles (B-414). It goes first because it makes playing more fun soonest (Chris, form cloud-0101-2a64).
+- **r4.2** is the AI copilot, until now r4.1. **r4.3** is trading, parts and crew, until now r4.2. **r4.4** is the sensors without a ship computer, until now r4.3. r4, r5 and r6 stay.
+- The milestones on GitHub have the same releases. Each design whose release changed says so at its top.
+
+## 2027-01-01 -- Five repairs from Pioneer
+
+**Work item:** B-275, [issue 201](https://github.com/mrchriswanderson/pioneer/issues/201), and B-271, [issue 187](https://github.com/mrchriswanderson/pioneer/issues/187)
+**Status:** `LIVE-VERIFIED` in hidden games, for r4
+
+- [cs88](change-sets/cs88-pioneer-repairs.md): a ship on autopilot stops rolling and does not hang above its pad, the entrance of a station is no wall for a ship that leaves, the guns stay silent while the ship only turns, and the fuel scoop fills the main tank to 100%.
+- The code is by Sam Hopkins, from proposals to the original Pioneer, and adapted to ours.
+
+## 2027-01-01 -- The tests run one after the other
+
+**Work item:** B-363, [issue 349](https://github.com/mrchriswanderson/pioneer/issues/349)
+**Status:** `COMMITTED`
+
+- **One test at a time.** `test-mac.sh` started all tests at once, some 30 hidden games. That slowed down the game that Chris was playing, and tests failed only because of the load. `--jobs N` runs up to N at the same time.
+- **No game is left running** when a test ends early or fails.
+- Each result shows as soon as it is known. A full run takes about one and a half hours.
+
+## 2027-01-01 -- r3.2 is published
+
+**Work item:** sec. 4.1.2 of the [backlog](backlog.md)
+**Status:** `LIVE-VERIFIED`, partly by scripts only
+
+- [r3.2](https://github.com/mrchriswanderson/pioneer/releases/tag/r3.2), from `4f426e2c8` on `master`: everything below that says "for r3.2". The game code is that of `5ae5f3145`, as in test copy 15. Only documents came after it.
+- The full run: [test-results.md](test-results.md). On the release build the unit test and the copilot's own 20 tests passed. The packed app was started from the download file in hidden windows: the main menu, a new game, and three games saved with r3.1 (docked, in flight on autopilot, and an older game with 18 parts). Ship, money, cargo, parts and place were the same as in r3.1.
+- The release page lists the known faults, what real AIs did in the test copies, and what is untested.
+- `master` says `r4-dev` now.
+
+## 2026-12-31 -- Who the AI copilot is, a draft (documents only)
+
+**Work item:** B-289, [issue 240](https://github.com/mrchriswanderson/pioneer/issues/240)
+**Status:** `COMMITTED`, documents only. Nothing is built
+
+- [2026-12-30-first-officer-in-the-world.md](2026-12-30-first-officer-in-the-world.md) sec. 4: first officer, robot or test pilot, what each one is told, what the game can enforce, and a test plan (Proposed).
+
+## 2026-12-31 -- r4 in four releases, after a review of every open item (documents only)
+
+**Work item:** all open items of r4, in the [backlog](backlog.md) sec. 4.2 to 4.5
+**Status:** `COMMITTED`, a plan
+
+- **r4** is screen, maps and flying, **r4.1** the AI copilot, **r4.2** trading, parts and crew, **r4.3** the sensors that work without a ship computer (Chris, form cloud-1231-ea49).
+- **r6.1** is new: industry and the station of your own. The AI captains move from r6 to **r7**, with the factions.
+- The issues on GitHub have the same releases. Each design whose release changed has a note at its top.
+
+## 2026-12-31 -- The ship computer moves to r5, and the storyline to r6 (documents only)
+
+**Work item:** B-040, B-043 and others, in the [backlog](backlog.md) sec. 4.2 to 4.4
+**Status:** `COMMITTED`, a plan
+
+- **r4** is the game's interface and play. **r5** is the ship computer, its programs and its database. **r5.1**, until now called r4.1, has the drones and arrays. **r6** has the living stories beside the AI captains (Chris).
+- What is neither computer nor story stays in r5 as open, with a proposal for each group. Which sensor work needs the computer is in the [catalog](2026-12-29-sensor-parts.md) sec. 7.1.
+
 ## 2026-12-31 -- The AI copilot hears the radio
 
 **Work item:** B-381, [issue 393](https://github.com/mrchriswanderson/pioneer/issues/393)
@@ -170,10 +280,16 @@ metadata:
 - **Each bug now gets an issue on GitHub** (Chris): [README](README.md) sec. 3.
 - **Time no longer jumps up and down beside a moon** (B-341), and the ship first flies around the moon that it leaves. Before, it sank towards Amalthea at full thrust.
 - **The ship no longer gets stuck near a planet** (B-300), when the station it flies to is far around it. r3.1 has the same fault.
+- **The ship brakes in time for a station near a planet** (B-400), and no longer sinks low over the planet on the way there. In the test copies of r3.2 it could fly past at 80 km/s, or come down to 133 km. r3.1 does not have this fault.
+- **Known fault, for r4** (B-403): a ship that is too weak to hold itself near a planet, such as a full DSMiner at Earth, can be lost when the autopilot flies it to a station in a low orbit there. Fly the last part by hand, or go to another station. Other heavy ships can need a lot of fuel to catch such a station. r3.1 has both.
+- **The autopilot keeps clear of the largest stations** (B-402). When it docked at one that reaches out almost 7 km, it could fly into it at 200 m/s and more. r3.1 has this fault too.
+- **A ship no longer stays docked for good** (B-409) when another one was destroyed during its takeoff at the same exit. A saved game with such a closed exit frees itself when it loads. r3.1 has this fault too.
+- **The new ship after an escape pod stands on its pad** (B-410). When the lost ship had left the same bay by autopilot, the new one stood up to 1 km beside the pad, and its takeoff took up to ten times as long. The same for traders that start in a station.
+- **A ship comes down to a port on the ground** (B-391). In the test copies of r3.2 it could go back and forth high above the port and never land, because of the correction for B-300. r3.1 does not have this fault.
 - **Turning at 1x burns far less fuel** (B-251), also beside a turning orbital station.
 - **The messages about time** name the right body, do not repeat all the time (B-340, B-341), and say that time stays slow when the body is the goal.
 - **At 1x the autopilot no longer coasts while it turns** (B-298), so a heavy ship brakes in time beside its station. The crash of 2026-12-30 beside the port of Thebe is not repeated, so its cause is not proven.
-- **New limits (Chris, 2026-12-31):** 10,000x until 6 hours before the arrival, 1,000x until 30 minutes, 100x until 4 minutes, 10x until 1 minute, then 1x.
+- **New limits (Chris, 2026-12-31):** 10,000x until 1 hour before the arrival, 1,000x until 10 minutes, 100x until 2 minutes, 10x until 30 seconds, then 1x.
 - **Out of a station:** a ship flies straight on until it is out (B-349). This counts for every order, also for an orbit (B-368), and ends when the ship has left on the other side with a slow move (B-376). In the test copies of r3.2 it turned around inside a large station and flew into the wall. r3.1 does not have this fault.
 - **On the way into an orbit** time no longer goes back to 1,000x too early (B-296). The way down to a mining site keeps more braking in reserve.
 

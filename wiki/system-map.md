@@ -11,7 +11,7 @@ metadata:
 
 # System map
 
-> **This page is by our fork.** It is not a copy from the official wiki. It describes release r3.1. Most of the map is a part of the original game; **Find my ship** is ours.
+> **This page is by our fork.** It is not a copy from the official wiki. It describes release r3.2. Most of the map is a part of the original game; **Find my ship** is ours.
 
 The system map shows one star system from outside: planets, moons, stations, ships, and the paths they fly on. You can look at it at any time. It never moves your ship.
 
@@ -71,6 +71,12 @@ Press **H**, or the button with the pin. The map goes to the system where you ar
 
 It does not work during a jump, because the ship is in no system then. The flat overview (**F7**) shows no ships, so there it marks the station, planet or moon nearby.
 
+## Where the ship is going
+
+A frame marks the goal of the flight, with a line below it: *Autopilot to Thebe, 13,450 km, 6 km/s*. The last number says how fast you get closer. When nobody flies, it says *Your target*.
+
+**The color shows who flies there:** yellow for the autopilot, light blue for the AI copilot, near white for you. The flight screen and the flat overview use the same line and colors.
+
 ## The lines and marks
 
 - **A line** is an orbit, the path on which something falls around a planet or a star.
@@ -94,7 +100,7 @@ They are two points on the orbit of a planet or moon. **L4 runs 60 degrees ahead
 
 On the map itself both look alike, so read the name. A cloud lasts for two days at most. **An arrival disappears from the map as soon as its ship has come out.** In the flight view, the empty cloud stays for a while, with the name *Arrival (Remnant)*.
 
-> **Known problem: do not leave an arrival selected.** When the ship of a selected **Arrival** comes out while the map is open, the panel with the facts on the left goes blank. It stays blank until you start the game again. The game itself goes on. **Click an empty spot before the ship arrives.** Also close the right-click menu of a cloud or ship in time: by the code, the game can close when its ship or cloud goes away, though nobody has seen that. The fix comes with r3.2. Details: [issue 154](https://github.com/mrchriswanderson/pioneer/issues/154).
+When the ship of a selected arrival comes out, the selection ends. In releases before r3.2, the panel on the left went blank then, until the game was started again ([issue 154](https://github.com/mrchriswanderson/pioneer/issues/154)).
 
 ### What are they good for?
 
@@ -118,6 +124,6 @@ With the analyzer, the panel on the left shows the type and mass of the ship, wh
 
 - **A star nobody has explored** shows no map.
 - **Mass, drive and cargo of another ship** appear only with a target scanner.
-- **F7** opens the flat overview: the same system as a tidy row of planets, without ships.
+- **F7** opens the flat overview: the same system as a tidy row of planets, without ships. Right click on something there and choose **Show in System Map** to see it on this map, in the middle.
 
-*Read in the code of r3.1. The view, the lists and Find my ship were seen in the running game. Following a cloud with the analyzer was not tried.*
+*Read in the code of r3.1 and r3.2. The view, the lists and Find my ship were seen in the running game. Following a cloud with the analyzer was not tried.*

@@ -9,6 +9,8 @@ metadata:
 
 # Sensors and the ship computer
 
+> **Since 2026-12-31 (Chris):** the ship computer is in r5. The sensors that work without it are in r4.4, which was r4.3 until 2027-01-01.
+
 > **Since 2026-12-29 the [joined design](2026-12-29-ship-computer-and-sensors.md) decides for r4.** It replaces sec. 6 (the computer), sec. 9 (the first set) and sec. 10 (the questions) here.
 > Physics, tracks, sensors, relic matter and tricks (sec. 2 to 5 and 7) stay valid. Of the questions in sec. 10, Chris decided 1 to 3 as recommended. Of question 4, relic matter, the relic link is decided (Chris, 2026-12-29). The lens and the core are open.
 

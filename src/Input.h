@@ -166,7 +166,7 @@ public:
 
 	// Call EnableBindings() to temporarily disable handling input bindings while
 	// you're recording a new input binding or are in a modal window.
-	void EnableBindings(bool enabled) { m_enableBindings = enabled; }
+	void EnableBindings(bool enabled); // FORK: cs88
 
 	// Save the given action or axis bindings back to the config
 	void SaveActionBinding(InputBindings::Action *action, const std::string &id);
@@ -269,3 +269,9 @@ private:
 };
 
 #endif
+
+//====================================================================================\
+// Change Log (oldest first; add new entries at the end)
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+// 2027-01-01 - cs88: Keys that are held while a menu opens count as let go.
+//------------------------------------------------------------------------------------/

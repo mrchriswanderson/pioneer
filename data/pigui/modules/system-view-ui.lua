@@ -21,6 +21,7 @@ local Sidebar = require 'pigui.libs.sidebar'
 
 local systemEconView = require 'pigui.modules.system-econ-view'.New()
 local FindMyShip = require 'pigui.modules.find-my-ship' -- FORK: cs38 -- CustomCodeDoc/change-sets/cs38-find-my-ship.md
+local AiButton = require 'pigui.modules.ai-button' -- FORK: cs55 -- CustomCodeDoc/change-sets/cs55-ai-button.md
 
 local Destination = require 'pigui.modules.destination' -- FORK: cs57 -- CustomCodeDoc/change-sets/cs57-destination.md
 
@@ -773,6 +774,8 @@ function Windows.edgeButtons.Show()
 				cloudDisplayMode:toggleDisplay()
 			end
 		end
+
+		AiButton.button() -- FORK: cs55
 	end)
 end
 

@@ -3,8 +3,8 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/tests/autopilot-arrival.sh
-# Version: 1.0.1
-# Changed: 2026-12-30 08:30:00 AM PST
+# Version: 1.0.2
+# Changed: 2026-12-31 07:45:00 PM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   FORK: cs53 -- CustomCodeDoc/change-sets/cs53-autopilot-arrival.md
@@ -89,7 +89,7 @@ Event.Register('onGameStart', function()
 		local now = Game.GetTimeAcceleration()
 		if now ~= last then last = now; say('%s at %.0f km, %.0f m/s, %s', now, d / 1000, v:length(), tostring((Game.GetSlowedFor()))) end
 		if now == '100x' and not away and P:DistanceTo(amalthea) > 3e6 then away = true; say('under way') end
-		if now == '10x' and not back and d < 2e7 and d > 2.2e5 then
+		if now == '10x' and not back and d < 2e7 and d > 3e4 then
 			-- fly away from it for a moment: the way is long again, so the old speed comes back
 			back = P:GetVelocity()
 			P:SetVelocity(back + thebe:GetVelocityRelTo(P) * 1.6)
@@ -100,7 +100,7 @@ Event.Register('onGameStart', function()
 			say('fast again')
 		end
 		if back == true and now == '10x' then back = 'done'; say('slow again') end
-		if back == 'done' and d < 3e5 and now ~= '10x' and now ~= '1x' then ended = true; say('FAIL %s at %.0f km, %.0f m/s', now, d / 1000, v:length()) end
+		if back == 'done' and d < 4e4 and now ~= '10x' and now ~= '1x' then ended = true; say('FAIL %s at %.0f km, %.0f m/s', now, d / 1000, v:length()) end
 		if d < 2e5 and away ~= 'near' and away ~= 'port' then away = 'near'; say('arrives at %.0f m/s', v:length()) end
 		if away == 'near' and now == '1x' then away = 'port'; say('slow at the end, %.0f km', d / 1000); Game.SetTimeAcceleration('1000x') end
 		-- the port is on the ground. A ship that does not brake while it turns flies past it, or into the ground
@@ -198,4 +198,5 @@ echo "The autopilot brakes in time for a moon and slows time down, the AI hears 
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # 2026-12-30 - 1.0.0: First version, for cs53.
 # 2026-12-31 - 1.0.1: 10x begins 4 minutes before the goal, no longer 5, so the check for it is nearer to Thebe. 1000x is allowed on the way now, so the AI asks for 10000x. Flying slowly is not enough any more for 100x so near the goal, so the ship flies away from it for a moment.
+# 2026-12-31 - 1.0.2: 10x begins 2 minutes before the goal, so the checks for it are nearer to Thebe.
 #-------------------------------------------------------------------------------------/

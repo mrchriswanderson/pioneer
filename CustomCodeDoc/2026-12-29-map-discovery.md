@@ -9,6 +9,8 @@ metadata:
 
 # A map that you discover
 
+> **Since 2026-12-31 (Chris):** the map, the explorers and the trail of clouds are in **r6**, the captains in **r7**. The [backlog](backlog.md) is right where a release below differs.
+
 **What this is.** A proposal for B-172 in the [backlog](backlog.md): the map shows what somebody has found, not everything that exists. It belongs to research, sec. 10 of the
 [technology tree](2026-12-29-technology-tree.md). **What this is not:** code, or a promise. Everything is **(Proposed)** unless it names Chris or is marked as decided.
 

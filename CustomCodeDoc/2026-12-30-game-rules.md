@@ -9,6 +9,8 @@ metadata:
 
 # The rules of your game
 
+> **Since 2026-12-31 (Chris):** the page is in **r6**, with life support. The three boxes for the AI copilot (B-289) are in **r4.2**, which was r4.1 until 2027-01-01. The [backlog](backlog.md) is right where a release below differs.
+
 **What this is.** One page in the New Game window for the choices that make a game easy or hard: B-310, [issue 264](https://github.com/mrchriswanderson/pioneer/issues/264).
 **What this is not:** code, or a promise. Everything is **(Proposed)** unless it names Chris.
 

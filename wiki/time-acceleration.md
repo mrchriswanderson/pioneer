@@ -11,7 +11,7 @@ metadata:
 
 # Time acceleration
 
-> **From r3.2.** This page is by our fork. It describes release r3.2, which **is not published yet**. The automatic slowdown for the autopilot is still being tested ([pull request 145](https://github.com/mrchriswanderson/pioneer/pull/145)), so its numbers can change. For r3.1, read [Autopilot and warp](autopilot-and-warp.md#how-fast-time-may-run).
+> **From r3.2.** This page is by our fork. It describes release r3.2. In older releases, time does not slow down by itself for the autopilot, and there are no colors.
 
 Space is large, and a flight can take days. Time acceleration, or **warp**, makes the game's clock run faster. The controls are at the bottom left, in flight, in a station and on the maps.
 
@@ -71,6 +71,7 @@ At 1x and in a pause, the line goes away after 15 seconds, unless something stil
 | Message | Meaning |
 | --- | --- |
 | Autopilot: 100x, Amalthea is 5 minutes away | The ship could reach Amalthea in about 5 minutes of **game time**, so time slows down. It speeds up again when the way is clear |
+| Autopilot: 10x, Thebe is 900 km away | The same, by distance: the ship is close to Thebe |
 
 It can name your goal, or another planet, moon or station near the way.
 
@@ -102,7 +103,7 @@ With the AI copilot switched on, the autopilot's slowdown is also told in a long
 
 | Message | Meaning |
 | --- | --- |
-| The autopilot slowed time from 1000x to 100x: Amalthea is ... km away ... | The slowdown began, or went one step further |
+| The autopilot slowed time from 1000x to 100x: Amalthea is ... km away ... | The slowdown began, or went one step further. For the goal itself, it says that time stays slow until the ship is there. **In r3.2 it can be wrong before a landing at a port on the ground:** it says that time goes back to 10000x, but time stays slow |
 | Amalthea is no longer in the way. Time goes at 1000x again | The way is clear |
 | The AI does not slow down for Amalthea: ... | Your AI overruled the slowdown for this one body, and gives its reason. It cannot do that for the goal in the last 5 minutes |
 | The AI has not answered. Time goes on at 1000x | After an unknown ship, the AI said nothing for 90 seconds |
@@ -115,13 +116,14 @@ While the autopilot flies, the game looks at how long the ship needs to the next
 
 | Time left, in the game | Fastest |
 | --- | --- |
-| More than 6 hours | 10,000x |
-| 30 minutes to 6 hours | 1,000x |
-| 4 to 30 minutes | 100x |
-| 1 to 4 minutes | 10x |
-| The last minute | 1x |
+| More than 1 hour | 10,000x |
+| 10 minutes to 1 hour | 1,000x |
+| 2 to 10 minutes | 100x |
+| 30 seconds to 2 minutes | 10x |
+| The last 30 seconds | 1x |
 
-- **Time speeds up again by itself**, a little later than these numbers say, so that it does not jump up and down.
+- **Time speeds up again by itself**, a little later than these numbers say, and at least 3 seconds after it slowed down. So it does not jump up and down.
+- **A slow ship may dock at 10x.** Near the goal, a ship that hardly moves does not need 1x.
 - **If you choose another speed on the way**, that is the one that comes back.
 - **After shots or a missile**, time stays at 1x while the autopilot flies, until you or your AI asks for more.
 - **At the end of the flight** time goes to 1x and stays there.
@@ -161,4 +163,4 @@ It does not work after shots, or while you dock, take off or jump.
 
 **Can I leave it at 10,000x for the whole trip?** With the autopilot, that is what the slowdown is for. A trip from Mercury to Earth at up to 10,000x went well. A flight close past another planet at that speed has not been tried yet. It does **not** help enough against other ships: when they come fast, the limit of 10x comes too late.
 
-*The words, colors and numbers were read in the code of r3.2 on 2026-12-30. The colors, the gray box, the pause and the autopilot's line were seen in the game. The orange lines for ships, shots, turning, the station, the jump and an unknown ship were not seen yet.*
+*The words, colors and numbers were read in the code of r3.2 on 2026-12-31. The colors, the gray box, the pause and the autopilot's line were seen in the game. The orange lines for ships, shots, turning, the station, the jump and an unknown ship were not seen yet.*

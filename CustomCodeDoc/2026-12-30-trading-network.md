@@ -9,6 +9,8 @@ metadata:
 
 # The trading network, and the trading computer
 
+> **Since 2026-12-31 (Chris):** the first step (B-311) is the last piece of **r4.3**, which was r4.2 until 2027-01-01, the trading computer (B-313) is in **r5**, and steps 3 to 6 (B-314 to B-317) are in **r7**. The [backlog](backlog.md) is right where a release below differs.
+
 **What this is.** How you find goods, parts, ships and missions at other stations without flying there first, and a computer that compares them (B-311, B-313 to B-317, [issue 265](https://github.com/mrchriswanderson/pioneer/issues/265)).
 **What this is not:** code, or a promise. Everything is **(Proposed)** unless it names Chris. Every number is a first guess, except where a calculation is named.
 

@@ -398,6 +398,8 @@ private:
 	double m_stalled = 0.0;
 	double m_looked = 0.0;
 	std::vector<vector3d> m_hull;
+	bool m_clear = false; // the hull touched no wall of the station where the turn began
+	int m_noWall = 0;	  // and these flags of the station's surface do not count as one
 	std::string m_blockedBy;
 
 	int m_placeIndex; // used during deserialisation

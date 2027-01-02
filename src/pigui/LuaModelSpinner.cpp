@@ -1,5 +1,6 @@
 
 #include "Pi.h"
+#include "lua/LuaColor.h"
 #include "lua/LuaMetaType.h"
 #include "lua/LuaObject.h"
 #include "lua/LuaPushPull.h"
@@ -55,6 +56,17 @@ void LuaObject<PiGui::ModelSpinner>::RegisterClass()
 		.AddFunction("setSize", &T::SetSize)
 		.AddFunction("setModel", &l_model_set_model)
 		.AddFunction("getTagPos", &T::GetTagPos)
+		// FORK: cs76 -- CustomCodeDoc/change-sets/cs76-ship-view.md
+		.AddFunction("hasTag", &T::HasTag)
+		.AddFunction("isTagInFront", &T::IsTagInFront)
+		.AddFunction("setThrusterColors", &T::SetThrusterColors)
+		.AddFunction("setBackground", [](lua_State *l, T *self) {
+			self->SetBackground(LuaPull<Color4ub>(l, 2));
+			return 0;
+		})
+		.AddFunction("setThrust", &T::SetThrust)
+		.AddFunction("hasAnimation", &T::HasAnimation)
+		.AddFunction("setAnimation", &T::SetAnimation)
 		.AddFunction("draw", [](lua_State *l, T *obj) {
 			obj->Render();
 			obj->DrawPiGui();
@@ -66,3 +78,6 @@ void LuaObject<PiGui::ModelSpinner>::RegisterClass()
 
 	LUA_DEBUG_END(l, 0);
 }
+
+// Change log of our fork (oldest first)
+// 2026-12-30 - cs76: the new functions of the spinner for Lua.

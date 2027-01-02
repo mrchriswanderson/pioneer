@@ -9,6 +9,8 @@ metadata:
 
 # Factions, wars, and people who belong somewhere
 
+> **Since 2026-12-31 (Chris):** the AI captains come in **r7** too, with the factions. Stories, creatures and the living map are in **r6**. The [backlog](backlog.md) is right where a release below differs.
+
 **What this is.** One design for B-195 to B-201 in the [backlog](backlog.md). **What this is not:** code, or a promise. Everything is Claude's proposal, unless it says Chris.
 Every number is a first guess, to be tuned in play.
 

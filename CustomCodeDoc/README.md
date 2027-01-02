@@ -33,7 +33,7 @@ the `CustomCode*` folders, `wiki/` and `business-brain/`. **What this is not:** 
 | Read the plan for the AI copilot and AI-flown ships | [2026-12-25-ai-ships-and-copilot.md](2026-12-25-ai-ships-and-copilot.md) |
 | Know what an AI needs access to in the game, area by area | [ai-agent-options.md](ai-agent-options.md) |
 | Compare our copilot with KSP AI Bridge, its model | [ksp-ai-bridge-features.md](ksp-ai-bridge-features.md) |
-| Read the design for r4: the ship computer, its sensors and programs in Lua. A draft, partly decided | [2026-12-29-ship-computer-and-sensors.md](2026-12-29-ship-computer-and-sensors.md) |
+| Read the design for r5: the ship computer, its sensors and programs in Lua. A draft, partly decided | [2026-12-29-ship-computer-and-sensors.md](2026-12-29-ship-computer-and-sensors.md) |
 | Read the catalog of sensors and upgrade modules for r4, the ping scanner, cloaking, and what the radar screen shows. A draft, partly decided | [2026-12-29-sensor-parts.md](2026-12-29-sensor-parts.md) |
 | Read the physics of sensors, the list of sensors and relic matter. A draft, not decided | [2026-12-26-sensors-and-ship-computer.md](2026-12-26-sensors-and-ship-computer.md) |
 | Read the older design of the ship computer. Replaced | [2026-12-26-ship-computer-design.md](2026-12-26-ship-computer-design.md) |
@@ -63,13 +63,14 @@ the `CustomCode*` folders, `wiki/` and `business-brain/`. **What this is not:** 
 | Read the draft of the inertia field that lets ships turn faster, the power generators and fuels behind it, and heat. Partly decided | [2026-12-30-inertia-field.md](2026-12-30-inertia-field.md) |
 | Read the draft for the red and green lights of ships: on in flight, a switch, pirates that fly dark, the rule for ship models, and the tests. Not decided | [2026-12-31-navigation-lights.md](2026-12-31-navigation-lights.md) |
 | Read the draft for Comms and the notices of the ship: what is radio and what floats, and what the Log Book keeps. The split is decided | [2026-12-31-radio-and-notices.md](2026-12-31-radio-and-notices.md) |
-| Read the draft for the radar's filter and the panel at the left for the object you click. How they work is not decided | [2026-12-31-radar-filter-and-target-panel.md](2026-12-31-radar-filter-and-target-panel.md) |
+| Read the draft for the radar's filter and the panel for the object you click. How they work is not decided | [2026-12-31-radar-filter-and-target-panel.md](2026-12-31-radar-filter-and-target-panel.md) |
 | See what the 293 open issues of the original Pioneer mean for our game: problems we share, wishes worth taking, and the ten best. Nothing decided | [2026-12-30-pioneer-open-issues.md](2026-12-30-pioneer-open-issues.md) |
 | Switch on head tracking, or read what a later release could add | [head-tracking.md](head-tracking.md) |
 | Know how the game makes missions and stories today | [how-missions-work.md](how-missions-work.md) |
 | Read the plan for an AI that makes missions and stories | [2026-12-26-mission-and-story-agent.md](2026-12-26-mission-and-story-agent.md) |
 | Compile the game on a Mac | [mac-build.md](mac-build.md) |
 | Run the tests, or add one | [testing.md](testing.md) |
+| See which tests a release has passed | [test-results.md](test-results.md) |
 | Know what Pioneer's other repositories are, whether we use them, and their licenses | [other-repositories.md](other-repositories.md) |
 | Read the draft plan for a name and a look of our own. Not decided | [2026-12-29-own-identity.md](2026-12-29-own-identity.md) |
 | Take a new upstream version, or see what upstream did | [upstream-merge-and-review.md](upstream-merge-and-review.md) |

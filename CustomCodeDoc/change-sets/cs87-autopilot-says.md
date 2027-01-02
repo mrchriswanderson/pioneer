@@ -13,7 +13,7 @@ metadata:
 | --- | --- |
 | **Change set** | cs87 |
 | **Work item** | B-385, [issue 398](https://github.com/mrchriswanderson/pioneer/issues/398). For r4 |
-| **Status** | Three lines are written on the branch `cs/87-autopilot-says`. Merged only after r3.2 is published |
+| **Status** | `COMMITTED`, three lines. Not tested in a game yet |
 | **Needs** | [cs57](cs57-destination.md) and [cs72](cs72-clear-target.md), whose lines and colors it continues |
 
 Chris, 2026-12-31: "We also need to have the autopilot display message like requested permission to land in the left area of the window." And later: "Make sure to add the Autopilot to display docking request in the Comms and let the AI Pilot know it has comms message."
@@ -34,7 +34,7 @@ One line for each step, once, in the color of the pilot: yellow for the autopilo
 | **It asks a station,** directly before the answer | "VD-2135 autopilot: Kaliurip, asking for clearance to land.", or "to dock" at a station in orbit. When the AI copilot flies: "VD-2135 AI copilot: ..." | Written |
 | **The last part of the approach begins** | "Autopilot begins to land at Kaliurip" | Written |
 | **It has arrived** at a planet, a moon or near a station | "Autopilot has reached Pontianak" | Written |
-| **It brakes** for the approach | "Autopilot brakes for Kaliurip" | Open: the ship also brakes for small corrections, so a test flight must show when it is the approach |
+| **It brakes** for the approach | "Autopilot brakes for Kaliurip" | Not built: the ship also brakes for small corrections, and the slowed time already says what the ship comes near to ([cs53](cs53-autopilot-arrival.md)) |
 | **It waits** after a refusal | "Autopilot waits near Kaliurip and asks again", once and not at each try | Comes with B-384 ([issue 397](https://github.com/mrchriswanderson/pioneer/issues/397)), which makes the ship wait |
 
 **Only what is said to a station is radio.** The other lines are notices of the ship itself, without a sender. With B-387 they float outside Comms ([design](../2026-12-31-radio-and-notices.md)).
@@ -61,6 +61,7 @@ One line for each step, once, in the color of the pilot: yellow for the autopilo
 
 | When | What |
 | --- | --- |
+| 2027-01-01 | Brought up to date with the split of `AIBridge.lua` (cs93). |
 | 2026-12-31 | `Radio.lua` asks `knownToAI`, and the test `autopilot-says` is written. |
 | 2026-12-31 | The request reads like radio, with the ship and the pilot as the sender (Chris). |
 | 2026-12-31 | The request stays in the Comms list, and the AI copilot is told of it (Chris). |

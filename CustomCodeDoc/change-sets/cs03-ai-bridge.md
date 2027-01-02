@@ -33,7 +33,7 @@ What is still missing is in [issue 399](https://github.com/mrchriswanderson/pion
 | --- | --- |
 | `src/aibridge/AiBridge.cpp` | The web server, on threads of its own. It checks each request and puts it in a queue. It never touches the game |
 | `src/aibridge/LuaAiBridge.cpp` | `AIBridge.Next`, `Reply`, `IsWaiting` and `Port` for the game's scripts. Mods cannot use them |
-| `data/modules/AIBridge/AIBridge.lua` | The commands, the chat window, the program that watches the autopilot |
+| `data/modules/AIBridge/AIBridge.lua` | The list of commands and the hooks into the game. The work is done in the files beside it: [cs93](cs93-split-ai-bridge.md) |
 | `src/Pi.cpp` | Starts the bridge after Lua, and stops it first when the game closes |
 | `copilot/` | The MCP server, a program of its own |
 
@@ -222,6 +222,7 @@ A station told the ship its docking bay, the captain read it at the left of the 
 
 | When | What |
 | --- | --- |
+| 2027-01-01 | `AIBridge.lua` is split into smaller files (cs93). |
 | 2026-12-31 | `pioneer_wait` tells only what has changed (B-374). |
 | 2026-12-28 | Several copies of the game at the same time (B-096). |
 | 2026-12-28 | ECM really works against missiles (B-106). |

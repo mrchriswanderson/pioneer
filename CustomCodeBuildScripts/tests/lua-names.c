@@ -1,4 +1,5 @@
-// Prints every global name that a script of the game uses: "<file>:<line> <name>". Built and read by lua-names.sh.
+// Prints every global name that a script of the game uses: "<file>:<line> <name>". On the error output it prints how many
+// local names each function has in use at once: "<number> <file>:<line>". Lua allows 200. Built and read by lua-names.sh.
 #include "lauxlib.h"
 #include "lobject.h"
 #include "lopcodes.h"
@@ -18,6 +19,14 @@ static void walk(const Proto *f, const char *file)
 		if (f->upvalues[up].name && !strcmp(getstr(f->upvalues[up].name), "_ENV") && ISK(key))
 			printf("%s:%d %s\n", file, f->lineinfo ? f->lineinfo[i] : 0, svalue(&f->k[INDEXK(key)]));
 	}
+	int most = 0;
+	for (int i = 0; i < f->sizelocvars; i++) { // the number changes only where a name begins
+		int now = 0;
+		for (int k = 0; k < f->sizelocvars; k++)
+			now += f->locvars[k].startpc <= f->locvars[i].startpc && f->locvars[i].startpc < f->locvars[k].endpc;
+		if (now > most) most = now;
+	}
+	fprintf(stderr, "%d %s:%d\n", most, file, f->linedefined);
 	for (int i = 0; i < f->sizep; i++) walk(f->p[i], file);
 }
 

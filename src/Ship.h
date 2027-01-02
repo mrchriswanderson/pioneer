@@ -384,6 +384,9 @@ private:
 	std::string m_shipName;
 
 	double m_hydrogenScoopedAccumulator = 0;
+	// FORK: cs88 -- CustomCodeDoc/change-sets/cs88-pioneer-repairs.md
+	enum class FuelScoopUIPhase : uint8_t { INACTIVE = 0, MAIN_TANK, CARGO };
+	FuelScoopUIPhase m_fuelScoopUIPhase = FuelScoopUIPhase::INACTIVE;
 
 	double m_latestSpawnTime = 0.0;
 
@@ -413,3 +416,15 @@ public:
 };
 
 #endif /* _SHIP_H */
+
+//====================================================================================\
+// Change Log (oldest first; add new entries at the end)
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+// 2026-12-28 - cs22: Scripts can charge shields.
+// 2026-12-29 - cs29: The escape pod comes before the player's death.
+// 2026-12-29 - cs32: The command that shoots at the ground of an asteroid.
+// 2026-12-30 - cs52: The command that catches or breaks a rock.
+// 2026-12-31 - cs53: The ship knows where its bay points, for the way out of a station.
+// 2026-12-31 - cs79: The command of the slow moves.
+// 2027-01-01 - cs88: What the fuel scoop fills now.
+//------------------------------------------------------------------------------------/

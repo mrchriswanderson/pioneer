@@ -89,11 +89,16 @@ stub.Serializer = setmetatable({ Register = function(_, name, _, load) if name =
 -- Our other scripts have nothing to say here
 stub['modules.AIBridge.Practice'] = { active = false, carried = function() end, status = function() end, update = function() end, draw = function() end }
 stub['modules.AIBridge.Memory'] = { start = function() end, update = function() end, touch = function() end, read = function() end, stop = function() end }
+stub['pigui.modules.ai-button'] = { isPanelHidden = function() return false end }
 stub['modules.StoryMissions.Bridge'] = { update = function() end, draw = function() end }
 for _, name in ipairs { 'TollTakers.TollTakers', 'PirateTypes.PirateTypes' } do stub['modules.' .. name] = { demand = function() end } end
 
 local real = { utils = 'data/libs/utils.lua', HullConfig = 'data/libs/HullConfig.lua', EquipSet = 'data/libs/EquipSet.lua', EquipType = 'data/libs/EquipType.lua', Equipment = 'data/libs/Equipment.lua',
 	['.Types'] = 'data/modules/Equipment/Types.lua', ['modules.AIBridge.Parts'] = 'data/modules/AIBridge/Parts.lua', ['modules.AIBridge.Ships'] = 'data/modules/AIBridge/Ships.lua', Passengers = 'data/libs/Passengers.lua' }
+-- cs93: the files of the copilot itself
+for _, name in ipairs { 'Json', 'State', 'Look', 'Permission', 'Distress', 'Status', 'Station', 'Trip', 'Deals', 'Program', 'Watch', 'Fight', 'Bands', 'Sleep', 'Connection', 'Window' } do
+	real['modules.AIBridge.' .. name] = 'data/modules/AIBridge/' .. name .. '.lua'
+end
 local loaded = {}
 package.core = stub
 function logWarning(text) print('warning: ' .. text) end
