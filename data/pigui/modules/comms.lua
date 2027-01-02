@@ -12,6 +12,7 @@ local ui = require 'pigui'
 
 local gameView = require 'pigui.views.game'
 local Destination = require 'pigui.modules.destination' -- FORK: cs72
+local MessageList = require 'pigui.modules.message-list' -- FORK: cs94 -- CustomCodeDoc/change-sets/cs94-message-list.md
 
 local colors = ui.theme.colors
 local icons = ui.theme.icons
@@ -25,6 +26,7 @@ local function showItem(item)
 		color = colors.alertRed
 	end
 	color = Destination.logColor(item) or color -- FORK: cs72 -- CustomCodeDoc/change-sets/cs72-clear-target.md
+	MessageList.time(item) -- FORK: cs94
 	if item.sender and item.sender ~= "" then
 		ui.textColored(color, item.sender .. ": " .. item.text)
 	else
@@ -35,8 +37,9 @@ end
 -- Iterate through the CommsLog and collapse duplicate messages.
 -- This should probably be done when adding a message to the log...
 local function iterCommsLog(expireTime)
-	local formatLine = function(line, rep)
+	local formatLine = function(line, rep, newest) -- FORK: cs94 newest: its time and place are shown
 		return {
+			time = newest.time, place = newest.place, -- FORK: cs94
 			sender = line.sender, priority = line.priority,
 			text = line.text .. ((rep > 1) and (' x ' .. rep) or '')
 		}
@@ -44,6 +47,7 @@ local function iterCommsLog(expireTime)
 
 	local iter = function(lines, start)
 		local line = nil
+		local newest = nil -- FORK: cs94
 		local rep = 0
 
 		for i, v in utils.reverse(lines, start) do
@@ -55,6 +59,7 @@ local function iterCommsLog(expireTime)
 
 				-- process the first line
 				line = v
+				newest = v -- FORK: cs94
 				rep = 1
 			elseif line.text == v.text and line.sender == v.sender then
 				-- accumulate copies of the current line
@@ -62,13 +67,13 @@ local function iterCommsLog(expireTime)
 				line = v
 			else
 				-- return the accumulated lines and process this index next time
-				return i, formatLine(line, rep)
+				return i, formatLine(line, rep, newest)
 			end
 		end
 
 		-- we've reached the end of the list, send the last line if present
 		if line then
-			return 0, formatLine(line, rep)
+			return 0, formatLine(line, rep, newest)
 		end
 	end
 
@@ -81,10 +86,14 @@ gameView.registerSidebarModule("comms", {
 	tooltip = lui.TOGGLE_FULL_COMMS_WINDOW,
 	title = lc.COMMS,
 	exclusive = true,
+	drawBadge = function(_, pos, size) MessageList.badge(pos, size) end, -- FORK: cs94
 	drawBody = function()
 		ui.pushTextWrapPos(0.0)
 
+		MessageList.readAll() -- FORK: cs94
+		local heading -- FORK: cs94
 		for _, v in iterCommsLog() do
+			heading = MessageList.heading(v, heading) -- FORK: cs94
 			showItem(v)
 		end
 

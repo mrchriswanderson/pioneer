@@ -7,6 +7,7 @@
 -- AIBridge.lua gives each one to the AI once, as one line of text with the game's time and the sender.
 
 local Destination = require 'pigui.modules.destination'
+local MessageList = require 'pigui.modules.message-list' -- cs94: it writes the place into each message, before hear() gets it
 local Format = require 'Format'
 local Game = require 'Game'
 
@@ -27,15 +28,6 @@ local function isText(line) return type(line) == 'table' and type(line.text) == 
 local function important(line) return type(line.priority) == 'number' and line.priority > 0 end
 local function same(a, b) return a.text == b.text and (a.sender or '') == (b.sender or '') end
 
--- Where our ship is now
-local function here()
-	local P = Game.player
-	if not P then return nil end
-	if not Game.system or Game.InHyperspace() then return 'hyperspace' end
-	local dock, by = P:GetDockedWith(), P.frameBody
-	return Game.system.name .. (dock and ', docked at ' .. dock.label or by and (P:GetFlightState() == 'LANDED' and ', landed on ' or ', near ') .. by.label or '')
-end
-
 local function words(line)
 	local sender, text = tostring(line.sender or ''), line.text
 	if #text > LONGEST then text = text:sub(1, LONGEST):gsub('[\192-\255][\128-\191]*$', '') .. '...' end
@@ -50,14 +42,13 @@ end
 -- For a new message: the time, and the date and the place only when they are others than in the message before
 local date, place
 local function short(line)
-	local day, minutes = Format.DateOnly(line.time), math.floor(line.time / 60) % 1440
-	local out = string.format('%s%02d:%02d ', day ~= date and day .. ' ' or '', math.floor(minutes / 60), minutes % 60)
+	local day = Format.DateOnly(line.time)
+	local out = (day ~= date and day .. ' ' or '') .. MessageList.clock(line.time) .. ' '
 		.. (line.place and line.place ~= place and '[' .. line.place .. '] ' or '') .. words(line)
 	date, place = day, line.place
 	return out
 end
 
--- The place is kept in the line itself, so the game saves it with the messages
 local add = Game.AddCommsLogLine
 local last
 Game.AddCommsLogLine = function(text, sender, priority)
@@ -65,8 +56,6 @@ Game.AddCommsLogLine = function(text, sender, priority)
 	local lines = Game.GetCommsLines()
 	local line = lines[#lines]
 	if not isText(line) then return end
-	local ok, where = pcall(here)
-	line.place = ok and where or nil
 	if onlyTarget(line) then return end
 	local again = last and same(last, line) and line.time >= last.time and line.time - last.time < AGAIN_S
 	last = line
@@ -124,3 +113,4 @@ return M
 
 -- Change log (oldest first)
 -- 2026-12-31 - First version, for B-381 (Chris: "Do we have a way for AI to get message sent?").
+-- 2027-01-01 - cs94: The place and the clock come from message-list.lua.

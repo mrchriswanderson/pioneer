@@ -18,7 +18,7 @@ run does not say that the game looks right.
 CustomCodeBuildScripts/test-mac.sh
 ```
 
-Expected at the end: `Total: 0 FAIL, 47 PASS`, with one PASS for each script in `CustomCodeBuildScripts/tests/`. For one test, name it:
+Expected at the end: `Total: 0 FAIL, 48 PASS`, with one PASS for each script in `CustomCodeBuildScripts/tests/`. For one test, name it:
 `CustomCodeBuildScripts/test-mac.sh --no-build renderer`.
 
 **The tests run one after the other**, so that somebody can play meanwhile. All of them take about one and a half hours, and each result shows as soon as it is known.
@@ -50,6 +50,7 @@ Expected at the end: `Total: 0 FAIL, 47 PASS`, with one PASS for each script in 
 | `ai-radar` | The AI finds ships 50, 5,000 and 900,000 km away, as many as the radar draws, and only near ones without a radar. A far ship cannot be scanned | 120 s |
 | `ai-radio` | The AI copilot gets each radio message once, an important one at once, and none about the target. Its list has date, time and place, also after a load. A refused docking ends its wait at once | 240 s |
 | `autopilot-says` | The autopilot and the AI copilot land at a port, dock at a station in orbit and fly to a moon. Each asks the station before it answers, and says once what it does, in its own color. The AI hears it, without the lines about a target. `FLIGHTS=1,4` flies only these. Not run yet | 900 s |
+| `message-list` | The list of messages shows the date, the place and the time of each message, and its button the number that is not read, also after loading. Opening the list takes the number away | 120 s |
 | `ai-pictures` | The AI gets a picture in flight and of the system map without ships, in the right size. It gets none too soon, with ships on the map, with the settings open, or when the player has switched it off. F12 works, and only the newest 40 stay | 150 s |
 | `flight-recorder` | The AI asks how the ship moves: docked, on a trip, and while the ship turns on and on. The warning wakes a call that waits, another call is answered meanwhile, and after damage the last minute is in the log | 150 s |
 | `slow-moves` | A heavy ship moves slowly without the autopilot: it holds still in a station that turns, stops before a wall, turns beside it, and leaves through the exit from point to point. The AI does the same over the web server, and wrong orders are refused. Above the ground, and after loading a game that was saved during a move | 600 s |
@@ -120,6 +121,7 @@ A correction after the full run needs the tests of what it touches again, and th
 
 | When | What |
 | --- | --- |
+| 2027-01-01 | `message-list`. |
 | 2027-01-01 | `autopilot-says`. |
 | 2027-01-01 | `slow-moves` turns beside a wall in three bays (B-413), and its limit is 900 seconds. |
 | 2027-01-01 | `mining-ship`. |

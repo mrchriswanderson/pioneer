@@ -20,6 +20,13 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2027-01-01 -- When and where a message came, and how many are not read, for r4
+
+**Work item:** B-383, [issue 396](https://github.com/mrchriswanderson/pioneer/issues/396), and B-268, [issue 197](https://github.com/mrchriswanderson/pioneer/issues/197)
+**Status:** `COMMITTED`
+
+- [cs94](change-sets/cs94-message-list.md): the list of messages shows the date and the place above the messages, and the time before each. The button of the list shows how many messages are not read.
+
 ## 2027-01-01 -- The autopilot says what it does, for r4
 
 **Work item:** B-385, [issue 398](https://github.com/mrchriswanderson/pioneer/issues/398)
