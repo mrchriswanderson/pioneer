@@ -3,8 +3,8 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/tests/data-panel.sh
-# Version: 1.0.0
-# Changed: 2027-01-01 05:48:48 PM PST
+# Version: 1.0.1
+# Changed: 2027-01-01 09:15:00 PM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   FORK: cs96 -- CustomCodeDoc/change-sets/cs96-data-panel.md
@@ -191,12 +191,12 @@ local function build()
 	step(1, function() P:SetCombatTarget(things.ship) end)
 	step(2, function()
 		expect((words.ObjectPanel or ''):find('SEEN-1', 1, true), 'the panel does not show the newest target')
-		State.attackers[things.ship] = true
+		State.attackers[things.ship], State.shown[things.ship] = true, { near = 0, hit = 0 } -- both, as the game does it, or its look at the fight once a second fails
 		Masks.give(things.bare, 'lion')
 	end)
 	step(2, function()
 		expect((words.ObjectPanel or ''):find('It shot at you.', 1, true), 'the panel does not say that it shot')
-		State.attackers[things.ship] = nil
+		State.attackers[things.ship], State.shown[things.ship] = nil, nil
 		level(1)
 		P:SetCombatTarget(things.bare)
 	end)
@@ -347,4 +347,5 @@ echo "Every kind of object shows its lines on the flight screen and on the map, 
 # Change Log (oldest first; add new entries at the end)
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # 2027-01-01 - 1.0.0: First version, for cs96.
+# 2027-01-01 - 1.0.1: The attacker is known in both lists. The test failed now and then with an error in Fight.lua.
 #-------------------------------------------------------------------------------------/
