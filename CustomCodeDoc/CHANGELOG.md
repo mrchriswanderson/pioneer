@@ -20,6 +20,13 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2027-01-01 -- A police patrol leaves us alone after a fight, for r4
+
+**Work item:** B-436, [issue 495](https://github.com/mrchriswanderson/pioneer/issues/495)
+**Status:** `LIVE-VERIFIED` in hidden games
+
+- [cs18](change-sets/cs18-alliances.md) sec. 7.1: a patrol attacked any ship whose autopilot had the order to attack, also the player after a fight that both had won. Now it leaves out the player and the ships that help the player.
+
 ## 2027-01-01 -- One data panel for everything you click, for r4
 
 **Work item:** B-389, [issue 405](https://github.com/mrchriswanderson/pioneer/issues/405). B-237. B-399, [issue 149](https://github.com/mrchriswanderson/pioneer/issues/149)

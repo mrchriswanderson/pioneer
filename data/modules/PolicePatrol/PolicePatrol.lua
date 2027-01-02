@@ -16,6 +16,7 @@ local ui = require 'pigui'
 
 local MissionUtils = require 'modules.MissionUtils'
 local ShipBuilder  = require 'modules.MissionUtils.ShipBuilder'
+local Alliances    = require 'modules.Alliances.Alliances' -- FORK: cs18
 
 local l = Lang.GetResource("module-policepatrol")
 local l_ui_core = Lang.GetResource("ui-core")
@@ -246,7 +247,10 @@ local onEnterSystem = function (player)
 
 		local ships = Space.GetBodiesNear(patrol[1], lawEnforcedRange, "Ship")
 		for _, enemy in ipairs(ships) do
-			if enemy.shipId ~= policeId and enemy:GetCurrentAICommand() == "CMD_KILL" then
+			-- FORK: cs18 -- CustomCodeDoc/change-sets/cs18-alliances.md, B-436. The player, and a friend who helps, also fight on autopilot.
+			-- That alone is no piracy. Who shoots without a reason is found in onShipFiring and onShipHit
+			local onOurSide = enemy:IsPlayer() or Alliances.helps(enemy)
+			if enemy.shipId ~= policeId and not onOurSide and enemy:GetCurrentAICommand() == "CMD_KILL" then
 				if not piracy then
 					Comms.ImportantMessage(string.interp(l_ui_core.X_CANNOT_BE_TOLERATED_HERE, { crime = l_ui_core.PIRACY }), patrol[1].label)
 					Comms.ImportantMessage(string.interp(l["RESTRICTIONS_WITHDRAWN_" .. Engine.rand:Integer(1, MissionUtils.getNumberOfFlavours(l, "RESTRICTIONS_WITHDRAWN"))], { ship_label = player.label }), patrol[1].label)

@@ -73,6 +73,7 @@ by 10, at most once a day.
 | `data/modules/Standing/Standing.lua`, `data/lang/module-standing/en.json` | Of cs15. Three hooks and the new reasons |
 | `data/modules/StoryMissions/StoryMissions.lua` | Of cs07. A mission's pirate keeps to a deal |
 | `data/modules/AIBridge/AIBridge.lua`, `copilot/src/server.ts` | Of cs03. Sec. 5 |
+| `data/modules/PolicePatrol/PolicePatrol.lua` | Upstream's. A patrol leaves the player and the helpers alone when they only have the order to attack (B-436) |
 | `CustomCodeBuildScripts/tests/lua-names.sh` | Of cs05. Checks the new folder too |
 
 ## 7. Tests
@@ -102,8 +103,22 @@ In hidden test copies, 2026-12-28:
 
 **Not tested:** the buttons in the window, a pirate of a mission with a deal, a call that comes by itself, an ally's arrival elsewhere, a real AI captain.
 
+### 7.1 A police patrol after a fight (B-436, [issue 495](https://github.com/mrchriswanderson/pioneer/issues/495))
+
+Every 15 seconds, a patrol without a target attacks the first ship whose autopilot has the order to attack. That was also the player, after a fight that both had won together. Now the patrol leaves out the player and the ships that help the player. Who shoots first near a patrol that has no target is still attacked, as in the original.
+
+The test `police-after-fight`, 2027-01-01, in hidden games:
+
+| Game | After the police chased two pirates, the player has the order to attack a ship 1,000 km away | The player shoots at a peaceful ship |
+| --- | --- | --- |
+| r3.2 | The police attack the player after 15 s. Nobody had fired | Not reached |
+| With the repair | Left alone for 40 s | The police attack the player after 5 s |
+
+**Not tested:** a helper of a band near a patrol, and a whole fight beside the police. **Not changed:** a ship of a friend without a deal, for example one that answers a distress call, can still be attacked. The order of the patrol is still not taken back when its target gives up.
+
 ## History
 
 | When | What |
 | --- | --- |
+| 2027-01-01 | Sec. 7.1: the police leave the player alone after a fight (B-436). |
 | 2026-12-28 | First version. |
