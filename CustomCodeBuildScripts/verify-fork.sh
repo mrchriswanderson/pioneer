@@ -3,7 +3,7 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/verify-fork.sh
-# Version: 1.59.0
+# Version: 1.60.0
 # Changed: 2027-01-01 08:30:00 PM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
@@ -221,6 +221,7 @@ check_guards() {
   g "cs23 markers in ShipAICmd.cpp" 1 'FORK: cs23' src/ShipAICmd.cpp
   g "cs25 a pilot keeps its choice" 1 'evadethrust = m_dodge;' src/ShipAICmd.cpp
   g "cs25 a pilot stops its drift" 1 'Clamp(drift.x \* STOP_DRIFT' src/ShipAICmd.cpp
+  g "cs25 a pilot follows a target that brakes" 1 'FightDistance::WantedSpeed(dist, m_fightDist' src/ShipAICmd.cpp
   g "cs25 a pilot thrusts while it turns" 1 '^	m_prop->EndAISequentialThrusters();$' src/ShipAICmd.cpp
   g "cs24 heat and pressure tell the scripts too" 1 'LuaEvent::Queue("onShipDestroyed", this, planet' src/Ship.cpp
   g "cs38 scripts can ask for the ship" 1 '"FindPlayerShip", l_systemview_find_player_ship' src/lua/LuaSystemView.cpp
@@ -490,4 +491,5 @@ echo "Total: $FAILS FAIL, $WARNS WARN"
 # 2027-01-01 - 1.57.0: Guards for cs95.
 # 2027-01-01 - 1.58.0: Guards for cs96, and those of cs14 and cs54 follow the lines to object-data.lua.
 # 2027-01-01 - 1.59.0: Guards for cs97.
+# 2027-01-01 - 1.60.0: Guard for B-434.
 #-------------------------------------------------------------------------------------/

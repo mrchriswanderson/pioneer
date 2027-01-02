@@ -20,6 +20,13 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2027-01-01 -- In a fight, the autopilot no longer thrusts away from the enemy, for r4
+
+**Work item:** B-434, [issue 492](https://github.com/mrchriswanderson/pioneer/issues/492)
+**Status:** `LIVE-VERIFIED` in hidden games
+
+- [cs25](change-sets/cs25-fight-dodging.md): when an enemy flew past and braked harder than our ship can, our ship thrust backward, stayed kilometers away and didn't hit. Now it follows. It applies to every pilot with the fight autopilot, also pirates. From the original Pioneer, and in r3.2 too.
+
 ## 2027-01-01 -- A calm system map, and the time until arrival, for r4
 
 **Work item:** B-407, [issue 439](https://github.com/mrchriswanderson/pioneer/issues/439). B-392, [issue 411](https://github.com/mrchriswanderson/pioneer/issues/411). B-256, [issue 176](https://github.com/mrchriswanderson/pioneer/issues/176). B-437, [issue 496](https://github.com/mrchriswanderson/pioneer/issues/496)
