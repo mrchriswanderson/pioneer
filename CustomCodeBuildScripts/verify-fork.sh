@@ -3,8 +3,8 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/verify-fork.sh
-# Version: 1.54.1
-# Changed: 2027-01-01 04:30:00 PM PST
+# Version: 1.55.0
+# Changed: 2027-01-01 04:25:00 PM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   Is this fork still in order? Run it before every hand-off and during every upstream merge.
@@ -255,6 +255,8 @@ check_guards() {
   g "cs62 scripts can zoom the system map" 1 '"ZoomToDistance", l_systemview_zoom_to_distance' src/lua/LuaSystemView.cpp
   g "cs54 the panel and the menu look first" 2 'FORK: cs54' data/pigui/modules/system-view-ui.lua
   g "cs72 the target has the color of its pilot on the flight screen" 1 "Destination.markGroups(" data/pigui/views/game.lua
+  g "cs87 the autopilot says that it asks, and that it begins to dock" 2 'LuaEvent::Queue("onAutopilotStep", ship,' src/ShipAICmd.cpp
+  g "cs87 the autopilot says that it has arrived" 1 'LuaEvent::Queue("onAutopilotStep", this, "reached"' src/Ship-AI.cpp
   g "cs72 the comms log says what was targeted" 1 "Destination.logColor(item)" data/pigui/modules/comms.lua
   g "cs63 the line says how fast the ship gets closer" 2 'distanceAndSpeed(body))' data/pigui/modules/destination.lua
   g "cs57 the autopilot tells where it goes" 1 '"GetAIDestination", l_ship_get_ai_destination' src/lua/LuaShip.cpp
@@ -460,4 +462,5 @@ echo "Total: $FAILS FAIL, $WARNS WARN"
 # 2027-01-01 - 1.53.0: Guards for cs93, and a warning when a script is close to 200 local names.
 # 2027-01-01 - 1.54.0: Guard for B-422.
 # 2027-01-01 - 1.54.1: The guard against time that jumps up and down follows B-428.
+# 2027-01-01 - 1.55.0: Guards for cs87.
 #-------------------------------------------------------------------------------------/

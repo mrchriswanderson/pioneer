@@ -20,6 +20,13 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2027-01-01 -- The autopilot says what it does, for r4
+
+**Work item:** B-385, [issue 398](https://github.com/mrchriswanderson/pioneer/issues/398)
+**Status:** `COMMITTED`
+
+- [cs87](change-sets/cs87-autopilot-says.md): before a station answers, the messages show the question: "VD-2135 autopilot: Kaliurip, asking for clearance to land." Two more lines say that the landing begins, and that the ship has arrived. The AI copilot hears them too.
+
 ## 2027-01-01 -- Time no longer stays at 1x after a slowdown, for r4
 
 **Work item:** B-428, [issue 480](https://github.com/mrchriswanderson/pioneer/issues/480)

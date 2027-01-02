@@ -76,13 +76,38 @@ function Destination.markGroups(groups)
 	return others
 end
 
--- The color of a line of target-log.lua in the comms log, or nil for any other line
-function Destination.logColor(item)
+local target_lines = { '^ targets ', '^ has targeted ' }
+local step_lines = { '^ begins to ', '^ has reached ' } -- FORK: cs87 -- those of autopilot-log.lua
+
+-- FORK: cs87 -- the name of a pilot on the radio, after the name of the ship: "VD-2135 autopilot"
+local radio_name = { [TimeInfo.who.ai] = 'AI copilot', [TimeInfo.who.autopilot] = 'autopilot' }
+function Destination.radioName(ship_label, name)
+	return ship_label .. ' ' .. (name == TimeInfo.who.ai.name and radio_name[TimeInfo.who.ai] or radio_name[TimeInfo.who.autopilot])
+end
+
+local function pilotOf(item, patterns)
 	if item.sender and item.sender ~= '' then return end
 	for _, who in ipairs({ TimeInfo.who.ai, TimeInfo.who.autopilot }) do
 		local rest = item.text:sub(1, #who.name) == who.name and item.text:sub(#who.name + 1) or ''
-		if rest:find('^ targets ') or rest:find('^ has targeted ') then return who.color end
+		for _, pattern in ipairs(patterns) do if rest:find(pattern) then return who end end
 	end
+end
+
+-- The color of a line of target-log.lua or autopilot-log.lua in the comms log, or nil for any other line
+function Destination.logColor(item)
+	-- FORK: cs87 -- what a pilot says on the radio
+	for _, who in ipairs({ TimeInfo.who.ai, TimeInfo.who.autopilot }) do
+		if (item.sender or ''):sub(-#radio_name[who] - 1) == ' ' .. radio_name[who] then return who.color end
+	end
+	local who = pilotOf(item, target_lines) or pilotOf(item, step_lines)
+	return who and who.color
+end
+
+-- FORK: cs87 -- the AI copilot is told of the lines in the comms log, but not of these: what was targeted, also by the player,
+-- and that its own flight has arrived. It has both from its status
+function Destination.knownToAI(item)
+	if pilotOf(item, target_lines) then return true end
+	return (item.sender or '') == '' and (item.text:find('^You target ') or item.text:find('^' .. TimeInfo.who.ai.name .. ' has reached ')) ~= nil
 end
 
 function Destination.distance(body)

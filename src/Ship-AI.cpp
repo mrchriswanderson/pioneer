@@ -35,9 +35,12 @@ bool Ship::AITimeStep(float timeStep)
 	const bool aiComplete = !(m_curAICmd->LeavesStationFirst() && FlyOutOfStation(this)) && m_curAICmd->TimeStepUpdate();
 	m_propulsion->EndAISequentialThrusters();
 	if (aiComplete) {
+		Body *reached = IsType(ObjectType::PLAYER) ? m_curAICmd->GetDestination() : nullptr; // FORK: cs87
 		AIClearInstructions();
 		//		ClearThrusterState();		// otherwise it does one timestep at 10k and gravity is fatal
-		LuaEvent::Queue("onAICompleted", this, EnumStrings::GetString("ShipAIError", AIMessage()));
+		const AIError error = AIMessage();
+		if (reached && error == AIERROR_NONE) LuaEvent::Queue("onAutopilotStep", this, "reached", reached); // FORK: cs87 -- CustomCodeDoc/change-sets/cs87-autopilot-says.md
+		LuaEvent::Queue("onAICompleted", this, EnumStrings::GetString("ShipAIError", error));
 		return true;
 	} else
 		return false;

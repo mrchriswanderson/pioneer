@@ -13,6 +13,7 @@
 #include "Ship.h"
 #include "Space.h"
 #include "SpaceStation.h"
+#include "lua/LuaEvent.h" // FORK: cs87
 #include "perlin.h"
 #include "ship/GunManager.h"
 #include "ship/Propulsion.h"
@@ -1602,6 +1603,7 @@ bool AICmdDock::TimeStepUpdate()
 
 	int port = m_target->GetMyDockingPort(ship);
 	if (port == -1) {
+		if (ship->IsType(ObjectType::PLAYER)) LuaEvent::Queue("onAutopilotStep", ship, "asks", m_target); // FORK: cs87 -- before the station's answer
 		const bool cleared = m_target->GetDockingClearance(ship);
 		port = m_target->GetMyDockingPort(ship);
 		if (!cleared || (port == -1)) {
@@ -1634,6 +1636,7 @@ bool AICmdDock::TimeStepUpdate()
 		if (m_state != eDockGetDataEnd) {
 			m_dockpos = m_target->GetOrient() * m_dockpos + m_target->GetPosition();
 		}
+		if (m_state == eDockGetDataEnd && ship->IsType(ObjectType::PLAYER)) LuaEvent::Queue("onAutopilotStep", ship, "begins", m_target); // FORK: cs87
 		IncrementState();
 		// should have m_dockpos in target frame, dirs relative to target orient
 	}

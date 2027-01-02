@@ -26,7 +26,7 @@ can undo a change without any error.
 | cs08 | Scanning ships, pilots with different skill, the chance of winning | `COMMITTED` | [cs08-scan-and-pilots.md](cs08-scan-and-pilots.md) | B-072, B-075, B-076 |
 | cs93 | The AI copilot's script in smaller files | `LIVE-VERIFIED` | [cs93-split-ai-bridge.md](cs93-split-ai-bridge.md) | B-333 |
 | cs86 | Shift with right or left goes through the views | `LIVE-VERIFIED` | [cs86-shift-views.md](cs86-shift-views.md) | B-378 |
-| cs87 | The autopilot says in the comms log what it does | On a branch, for r4 | [cs87-autopilot-says.md](cs87-autopilot-says.md) | B-385 |
+| cs87 | The autopilot says in the comms log what it does | `COMMITTED` | [cs87-autopilot-says.md](cs87-autopilot-says.md) | B-385 |
 | cs85 | Automatic runs: the game runs at once, and the AI may fly if the player allowed it | `LIVE-VERIFIED` | [cs85-automatic-runs.md](cs85-automatic-runs.md) | B-375 |
 | cs84 | Start the game with a saved game | `LIVE-VERIFIED` | [cs84-start-options.md](cs84-start-options.md) | B-372 |
 | cs79 | Slow moves without the autopilot | `LIVE-VERIFIED` | [cs79-slow-moves.md](cs79-slow-moves.md) | B-346 |
