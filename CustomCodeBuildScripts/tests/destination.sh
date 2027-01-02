@@ -3,8 +3,8 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/tests/destination.sh
-# Version: 1.0.0
-# Changed: 2026-12-30 11:18:42 AM PST
+# Version: 1.0.1
+# Changed: 2027-01-01 08:30:00 PM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   FORK: cs57 -- CustomCodeDoc/change-sets/cs57-destination.md
@@ -106,7 +106,7 @@ local function check_speed(name, body)
 	for short, line in pairs(full) do if short:sub(-#body.label) == body.label then text = line end end
 	if not text then return end
 	local real = (before[body] - P:DistanceTo(body)) / (Game.time - before.time)
-	local away, number, unit = text:match(', (%D-)([%d.]+) (k?m/s)$')
+	local away, number, unit = text:gsub(', there in .*$', ''):match(', (%D-)([%d.]+) (k?m/s)$') -- cs97: the time until arrival comes last
 	local shown = number and tonumber(number) * (unit == 'km/s' and 1000 or 1) * (away == 'moving away at ' and -1 or 1)
 	if not shown or away ~= '' and away ~= 'moving away at ' or math.abs(shown - real) > math.max(20, math.abs(real) * 0.1) then
 		say('FAIL %s: "%s", but the distance shrinks by %.0f m/s', name, text, real)
@@ -271,4 +271,5 @@ echo "The marker shows where the ship goes and who flies, on the flight screen a
 # Change Log (oldest first; add new entries at the end)
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # 2026-12-30 - 1.0.0: First version, for cs57.
+# 2027-01-01 - 1.0.1: The time until arrival comes after the speed (cs97).
 #-------------------------------------------------------------------------------------/

@@ -74,6 +74,9 @@ public:
 	// FORK: cs57 -- CustomCodeDoc/change-sets/cs57-destination.md
 	// Where it flies to, for the screen. nullptr when it goes to no place, such as in a fight
 	virtual Body *GetDestination() const { return nullptr; }
+	// FORK: cs97 -- CustomCodeDoc/change-sets/cs97-calm-map.md
+	// Seconds until it is there, or below 0 when nobody can say that well: on the way around a planet, at the docking, in a fight
+	virtual double GetSecondsLeft() const { return -1.0; }
 
 protected:
 	DynamicBody *m_dBody;
@@ -91,6 +94,7 @@ public:
 	virtual bool TimeStepUpdate();
 	AICmdDock(DynamicBody *dBody, SpaceStation *target);
 	Body *GetDestination() const override; // FORK: cs57
+	double GetSecondsLeft() const override { return m_child && m_state == eDockGetDataStart ? m_child->GetSecondsLeft() : -1.0; } // FORK: cs97, until it is near the station
 
 	virtual const Body *GetGoal() const; // FORK: cs53
 	virtual void GetStatusText(char *str);
@@ -136,6 +140,7 @@ public:
 	AICmdFlyTo(DynamicBody *dBody, FrameId targframeId, const vector3d &posoff, double endvel, bool tangent);
 	AICmdFlyTo(DynamicBody *dBody, Body *target);
 	Body *GetDestination() const override; // FORK: cs57
+	double GetSecondsLeft() const override { return m_child ? -1.0 : m_secondsLeft; } // FORK: cs97
 
 	virtual const Body *GetGoal() const { return m_target; } // FORK: cs53
 	void KeepReserve(double share) { m_brakeShare = 1.0 - share; } // FORK: cs53, this share of the braking is not planned with
@@ -162,6 +167,7 @@ private:
 	bool m_suicideRecovery;
 	bool m_waitForTurns = false; // FORK: cs53. Not saved, as below
 	bool m_chasesAround = false; // FORK: cs53, flies around the planet after a goal in orbit, although the way is clear. Not saved: it is found again
+	double m_secondsLeft = -1.0; // FORK: cs97. Not saved: each step sets it
 	double m_brakeShare = 1.0; // FORK: cs53. Not saved: only the mining sets it, and it makes a new flight after loading
 };
 
@@ -182,6 +188,7 @@ public:
 		// check against obstructor?
 	}
 	Body *GetDestination() const override { return m_obstructor; } // FORK: cs57
+	double GetSecondsLeft() const override { return m_child && m_targmode > 0 ? m_child->GetSecondsLeft() : -1.0; } // FORK: cs97, until the orbit begins
 	void SetTargPos(const vector3d &targpos)
 	{
 		m_targpos = targpos;

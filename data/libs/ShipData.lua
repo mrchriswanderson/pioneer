@@ -31,13 +31,15 @@ local AGAIN = 60         -- real seconds before the same warning can come again
 local THRUSTERS = { 'REVERSE', 'FORWARD', 'UP', 'DOWN', 'LEFT', 'RIGHT' }
 for _, name in ipairs(THRUSTERS) do THRUSTERS[name] = Engine.GetEnumValue('ShipTypeThruster', name) end
 
+local ARRIVAL_KEPT = 3   -- real seconds. The autopilot corrects its way now and then, and cannot say for a moment when it arrives (cs97)
+
 -- What goes to a place. In a fight or near a rock the ship turns and swerves all the time
 local TRIPS = { autopilot = true, fly_to = true, dock = true, orbit = true }
 
 local samples, last, state
 
 function M.reset()
-	samples, last, state = {}, nil, { warned = {}, kept = -1000 }
+	samples, last, state = {}, nil, { warned = {}, kept = -1000, arrival = nil }
 end
 M.reset()
 
@@ -206,6 +208,23 @@ local function rate(get)
 	return (get(b) - get(a)) / (b.time - a.time)
 end
 
+-- FORK: cs97 -- CustomCodeDoc/change-sets/cs97-calm-map.md
+-- Game seconds until the autopilot or the AI copilot is there, and the body it goes to. Near a station that is where the docking begins. Nil when nobody can say
+-- that well: in the first moments, on the way around a planet, at the docking, in a fight and while mining. The screen and the AI both read it here
+function M.timeLeft()
+	local P = Game.player
+	if not P or Game.InHyperspace() or P:GetFlightState() ~= 'FLYING' then return nil end
+	local doing, body = goal(P)
+	if not body or not TRIPS[doing] then return nil end
+	local left, known = P:GetAISecondsLeft(), state.arrival
+	if left then
+		state.arrival = { body = body, doing = doing, at = Game.time + left, real = Engine.nowTime }
+	elseif known and known.body == body and known.doing == doing and Engine.nowTime - known.real < ARRIVAL_KEPT and P:GetCurrentAICommand() then
+		left = known.at - Game.time
+	end
+	return left and left > 0 and left or nil, body
+end
+
 -- Everything about the ship now
 function M.now()
 	local s = measure()
@@ -250,7 +269,7 @@ function M.now()
 	out.autopilot = { on = s.doing ~= nil, doing = s.doing, to = s.doing and s.to or nil, now = inWords(s, samples[#samples - 1]) }
 	if s.doing then
 		out.autopilot.braking, out.autopilot.brake_reserve = round(s.needed, 2), round(s.reserve)
-		if s.closing and s.closing > 1 then out.autopilot.time_left = round(s.distance / s.closing * (s.phase == 'braking' and 2 or 1)) end
+		out.autopilot.time_left = round(M.timeLeft()) -- FORK: cs97
 	end
 	return out
 end
@@ -262,7 +281,7 @@ function M.short()
 	local ship, target, e = all.ship, all.target or {}, all.ship.engines
 	return {
 		phase = ship.phase, autopilot = all.autopilot.now, turning = ship.turning, nose_to_flight = ship.nose_to_flight, nose_to_target = target.nose_to_target,
-		main_engine = e.main, reverse_engine = e.reverse, acceleration = ship.acceleration, closing = target.closing, brake_reserve = all.autopilot.brake_reserve,
+		main_engine = e.main, reverse_engine = e.reverse, acceleration = ship.acceleration, closing = target.closing, brake_reserve = all.autopilot.brake_reserve, time_left = all.autopilot.time_left,
 		summary = M.summary(10),
 	}
 end

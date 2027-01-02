@@ -138,6 +138,33 @@ TEST_CASE("Autopilot arrival: time")
 		CHECK(hold.Holds(1049.0, 2));
 		CHECK_FALSE(hold.Holds(1049.0, 4));
 	}
+	SUBCASE("the time until the autopilot arrives is that of a flight in small steps") // FORK: cs97
+	{
+		// flies as AICmdFlyTo does: at 0.9 of the speed from which it could stop, and it stops pushing before it turns around
+		const auto flight = [](double distance, double speed, double endSpeed, double accel, double brake, double turn, double top) {
+			const double step = 0.05;
+			bool turned = false;
+			for (double time = 0.0;; time += step) {
+				const double allowed = 0.9 * sqrt(endSpeed * endSpeed + 2.0 * brake * distance);
+				turned = turned || allowed - speed < brake * turn;
+				if (speed > allowed) speed = allowed;
+				else if (!turned) speed = std::min(speed + accel * step, std::max(speed, top));
+				distance -= speed * step;
+				if (distance <= 1.0 + speed * step) return time;
+			}
+		};
+		const double cases[][7] = {
+			{ 200e6, 0.0, 0.0, 20.0, 15.0, 8.0, 1e9 }, { 200e6, 30e3, 0.0, 20.0, 15.0, 8.0, 1e9 }, { 200e6, -5e3, 0.0, 20.0, 15.0, 8.0, 1e9 },
+			{ 5e6, 10e3, 0.0, 20.0, 15.0, 8.0, 1e9 }, { 5e9, 0.0, 0.0, 20.0, 15.0, 30.0, 100e3 }, { 5e9, 120e3, 0.0, 20.0, 15.0, 30.0, 100e3 },
+			{ 80e6, 2e3, 3e3, 20.0, 20.0, 8.0, 1e9 }, { 50e3, 0.0, 0.0, 20.0, 8.0, 0.0, 1e9 },
+		};
+		for (const auto &c : cases) {
+			const double real = flight(c[0], c[1], c[2], c[3], c[4], c[5], c[6]);
+			CHECK(SecondsToArrive(c[0], c[1], c[2], c[3], c[4], c[5], c[6]) == doctest::Approx(real).epsilon(0.03));
+		}
+		CHECK(SecondsToArrive(0.0, 10.0, 0.0, 20.0, 15.0, 8.0, 1e9) == 0.0);
+		CHECK(std::isinf(SecondsToArrive(1e6, 10.0, 0.0, 20.0, 0.0, 8.0, 1e9)));
+	}
 	SUBCASE("when the AI may still overrule the goal, one step of the physics at 10000x does not reach it")
 	{
 		CHECK(LAST_SECONDS >= SECONDS_FOR[1]);

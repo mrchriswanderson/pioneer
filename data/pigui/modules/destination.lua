@@ -7,6 +7,7 @@
 
 local Engine = require 'Engine'
 local Game = require 'Game'
+local ShipData = require 'ShipData' -- cs97
 local ui = require 'pigui'
 local TimeInfo = require 'pigui.modules.time-info'
 
@@ -134,10 +135,28 @@ local function distanceAndSpeed(body)
 	return string.format('%s, %s%s', text, closing <= -1 and 'moving away at ' or '', ui.Format.Speed(math.abs(closing)))
 end
 
+-- FORK: cs97 -- CustomCodeDoc/change-sets/cs97-calm-map.md
+-- Game time in two parts at most: "40 s", "12 min", "1 h 20 min", "3 d 4 h"
+function Destination.duration(seconds)
+	local minutes = math.floor(seconds / 60 + 0.5)
+	if seconds < 59.5 then return string.format('%d s', math.floor(seconds + 0.5)) end
+	if minutes < 60 then return minutes .. ' min' end
+	local hours = math.floor(minutes / 60)
+	if hours < 24 then return string.format('%d h %d min', hours, minutes % 60) end
+	hours = math.floor(minutes / 60 + 0.5)
+	return string.format('%d d %d h', math.floor(hours / 24), hours % 24)
+end
+
+-- ", there in 1 h 20 min", or nothing when the autopilot cannot say it well
+local function arrival()
+	local left = ShipData.timeLeft()
+	return left and ', there in ' .. Destination.duration(left) or ''
+end
+
 -- What stands at a body: one line, its color. Nil when the ship does not go there and it is no target
 function Destination.describe(body)
 	local to, who = Destination.flight()
-	if body == to then return string.format('%s to %s, %s', who.name, body.label, distanceAndSpeed(body)), who.color end
+	if body == to then return string.format('%s to %s, %s%s', who.name, body.label, distanceAndSpeed(body), arrival()), who.color end
 	if body ~= Game.player:GetNavTarget() then return end
 	local whose = ai_target == body and "AI copilot's target" or 'Your target'
 	return string.format('%s: %s, %s', whose, body.label, distanceAndSpeed(body)), Destination.targetColor(body)

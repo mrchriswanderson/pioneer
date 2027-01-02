@@ -37,6 +37,7 @@ namespace Background {
 enum ShipDrawing {
 	BOXES,
 	ORBITS,
+	SELECTED_ORBIT, // FORK: cs97 -- CustomCodeDoc/change-sets/cs97-calm-map.md: only the clicked ship has its orbit
 	OFF
 };
 
@@ -215,6 +216,11 @@ private:
 	const SystemBody *FindBodyNearPlayer(double &distance) const;
 	bool IsBodyGone(const Projectable &p, bool orEmptyCloud) const; // FORK: cs54
 
+public:
+	// FORK: cs97 -- does the map draw the player's ship where it is now, although the map's clock shows another time?
+	bool IsPlayerDrawnNow() const;
+
+private:
 	void CalculateShipPositionAtTime(const Ship *s, const Orbit &o, double t, vector3d &pos);
 	void CalculateFramePositionAtTime(FrameId frameId, double t, vector3d &pos);
 
@@ -233,6 +239,8 @@ private:
 	bool m_viewingCurrentSystem;
 	bool m_unexplored;
 	bool m_findPlayerShip = false; // FORK: cs38
+	bool IsDrawnNow(const Ship *s) const; // FORK: cs97
+	Uint32 m_playerPushed = 0; // FORK: cs97 -- real milliseconds, when the player's engines last ran while the map was open. 0: never
 };
 
 /**
