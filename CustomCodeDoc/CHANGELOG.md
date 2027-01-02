@@ -20,6 +20,13 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2027-01-01 -- Time no longer stays at 1x after a slowdown, for r4
+
+**Work item:** B-428, [issue 480](https://github.com/mrchriswanderson/pioneer/issues/480)
+**Status:** `LIVE-VERIFIED`, by scripts only
+
+- [cs53](change-sets/cs53-autopilot-arrival.md): when the autopilot had just slowed time down, and time then went to 1x for another reason, no other speed worked for up to 50 minutes. Now the next speed that is asked for counts at once. r3.2 has the error, r3.1 does not.
+
 ## 2027-01-01 -- A pirate destroyed in self-defense is no first shot, for r4
 
 **Work item:** B-422, [issue 474](https://github.com/mrchriswanderson/pioneer/issues/474)

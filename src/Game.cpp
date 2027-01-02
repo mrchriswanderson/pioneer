@@ -429,7 +429,7 @@ void Game::SlowDownForAutopilot(TimeAccel &accel)
 Game::SlowedFor Game::IgnoreSlowdown()
 {
 	if (!m_slowedFor.last) m_ignoredBody = m_slowedFor.name;
-	m_notFasterBefore = 0.0;
+	m_hold = {};
 	return m_slowedFor;
 }
 
@@ -531,9 +531,9 @@ bool Game::UpdateTimeAccel()
 	// FORK: cs53 -- not up and down in every frame
 	if (m_player->AIIsActive() && !m_forceTimeAccel && m_player->GetFlightState() == Ship::FLYING && m_timeAccel >= TIMEACCEL_1X) {
 		if (newTimeAccel < m_timeAccel && newTimeAccel < m_requestedTimeAccel) {
-			m_notFasterBefore = GetTime() + AutopilotArrival::HOLD_SECONDS * s_timeAccelRates[newTimeAccel];
+			m_hold.Begin(GetTime(), newTimeAccel, s_timeAccelRates[newTimeAccel]);
 			m_heldFor = m_slowedFor;
-		} else if (newTimeAccel > m_timeAccel && GetTime() < m_notFasterBefore) {
+		} else if (newTimeAccel > m_timeAccel && m_hold.Holds(GetTime(), m_timeAccel)) {
 			newTimeAccel = m_timeAccel;
 			m_slowedFor = m_heldFor;
 		}
