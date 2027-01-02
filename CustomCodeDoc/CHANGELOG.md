@@ -20,6 +20,14 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2027-01-01 -- Comms only for the radio, and notices of the ship beside it, for r4
+
+**Work item:** B-387, [issue 402](https://github.com/mrchriswanderson/pioneer/issues/402)
+**Status:** `COMMITTED`
+
+- [cs95](change-sets/cs95-radio-and-notices.md): what the ship reports floats beside Comms and fades. The Log Book keeps both. The AI copilot gets the notices marked as such.
+- The warning of the Rondel patrol now names its sender. Upstream gave the name to the wrong function.
+
 ## 2027-01-01 -- When and where a message came, and how many are not read, for r4
 
 **Work item:** B-383, [issue 396](https://github.com/mrchriswanderson/pioneer/issues/396), and B-268, [issue 197](https://github.com/mrchriswanderson/pioneer/issues/197)

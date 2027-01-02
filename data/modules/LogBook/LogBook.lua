@@ -23,6 +23,7 @@ local Timer = require 'Timer'
 local TollTakers = require 'modules.TollTakers.TollTakers'
 local ui = require 'pigui'
 local utils = require 'utils'
+require 'modules.LogBook.Messages' -- FORK: cs95 -- CustomCodeDoc/change-sets/cs95-radio-and-notices.md
 
 local l = Lang.GetResource('module-logbook')
 local lc = Lang.GetResource('ui-core')
@@ -224,7 +225,7 @@ end
 -- The newest entries first. 'skip' leaves out that many of the newest, to read further back.
 function M.read(a, array)
 	local show = a.show or 'all'
-	if show ~= 'all' and not GROUPS[show] then error("'show' must be all, missions, events, notes or travel. Nothing was done.", 0) end
+	if show ~= 'all' and not GROUPS[show] then error("'show' must be all, missions, events, notes, travel, radio or notices. Nothing was done.", 0) end
 	local limit, skip = math.max(1, math.min(a.limit or 15, 40)), math.max(0, a.skip or 0)
 	local out, found = array(), 0
 	for e in FlightLog:GetLogEntries(GROUPS[show]) do

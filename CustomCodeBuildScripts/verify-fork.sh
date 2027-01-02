@@ -3,8 +3,8 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/verify-fork.sh
-# Version: 1.55.0
-# Changed: 2027-01-01 04:27:00 PM PST
+# Version: 1.56.0
+# Changed: 2027-01-01 04:31:13 PM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   Is this fork still in order? Run it before every hand-off and during every upstream merge.
@@ -259,6 +259,15 @@ check_guards() {
   g "cs94 each message shows its time" 1 "MessageList.time(item)" data/pigui/modules/comms.lua
   g "cs94 the date and the place stand above the messages" 1 "MessageList.heading(v, heading)" data/pigui/modules/comms.lua
   g "cs94 a button of the sidebar can have a mark" 1 "v.drawBadge, buttonPos" data/pigui/libs/sidebar.lua
+  g "cs95 Comms leaves out the notices of the ship" 1 "MessageList.isNotice(v)" data/pigui/modules/comms.lua
+  g "cs95 the game saves the newest of each kind of message" 1 "Game.CommsLinesToSave()" data/libs/Game.lua
+  g "cs95 the Log Book can show the radio and the notices" 2 "ui.checkbox(logbook.COMMS\|ui.checkbox(logbook.NOTICES" data/pigui/modules/info-view/06-flightlog.lua
+  g "cs95 a station is the sender of its messages" 2 "station.label) -- FORK: cs95" data/modules/StationTrafficControl/StationTrafficControl.lua
+  g "cs95 a station is the sender of its fees" 4 "station.label) -- FORK: cs95" data/modules/StationRefuelling/StationRefuelling.lua
+  g "cs95 the police are the sender of a fine" 1 "policeName) -- FORK: cs95" data/modules/PolicePatrol/PolicePatrol.lua
+  g "cs95 the patrol of Rondel is the sender" 1 "patrol.1..label) -- FORK: cs95" data/modules/Rondel/Rondel.lua
+  g "cs95 a station is the sender of its greeting" 1 "station.label) -- FORK: cs95" data/modules/NewsEventCommodity/NewsEventCommodity.lua
+  g "cs95 the client is the sender at the end of a rescue" 5 "client.name) -- FORK: cs95" data/modules/SearchRescue/SearchRescue.lua
   g "cs72 the comms log says what was targeted" 1 "Destination.logColor(item)" data/pigui/modules/comms.lua
   g "cs63 the line says how fast the ship gets closer" 2 'distanceAndSpeed(body))' data/pigui/modules/destination.lua
   g "cs57 the autopilot tells where it goes" 1 '"GetAIDestination", l_ship_get_ai_destination' src/lua/LuaShip.cpp
@@ -464,4 +473,5 @@ echo "Total: $FAILS FAIL, $WARNS WARN"
 # 2027-01-01 - 1.53.0: Guards for cs93, and a warning when a script is close to 200 local names.
 # 2027-01-01 - 1.54.0: Guards for cs87.
 # 2027-01-01 - 1.55.0: Guards for cs94.
+# 2027-01-01 - 1.56.0: Guards for cs95.
 #-------------------------------------------------------------------------------------/

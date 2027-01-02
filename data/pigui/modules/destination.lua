@@ -106,8 +106,13 @@ end
 -- FORK: cs87 -- the AI copilot is told of the lines in the comms log, but not of these: what was targeted, also by the player,
 -- and that its own flight has arrived. It has both from its status
 function Destination.knownToAI(item)
-	if pilotOf(item, target_lines) then return true end
-	return (item.sender or '') == '' and (item.text:find('^You target ') or item.text:find('^' .. TimeInfo.who.ai.name .. ' has reached ')) ~= nil
+	if Destination.isTargetLine(item) then return true end
+	return (item.sender or '') == '' and item.text:find('^' .. TimeInfo.who.ai.name .. ' has reached ') ~= nil
+end
+
+-- FORK: cs95 -- what was targeted, by a pilot or by the player
+function Destination.isTargetLine(item)
+	return pilotOf(item, target_lines) ~= nil or (item.sender or '') == '' and (item.text:find('^You target ') or item.text:find('^You have targeted ')) ~= nil
 end
 
 function Destination.distance(body)

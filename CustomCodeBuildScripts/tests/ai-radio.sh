@@ -3,8 +3,8 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/tests/ai-radio.sh
-# Version: 1.0.0
-# Changed: 2026-12-31 12:55:00 PM PST
+# Version: 1.1.0
+# Changed: 2027-01-01 04:30:07 PM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   FORK: cs03 -- CustomCodeDoc/change-sets/cs03-ai-bridge.md
@@ -54,7 +54,7 @@ local steps = {
 	talk = function()
 		Comms.Message('Proceed to bay 7', 'Port "A"')
 		Comms.Message('Proceed to bay 7', 'Port "A"')
-		Comms.Message('Welcome to our space')
+		Comms.Message('Fuel scoop deactivated')
 		Comms.Message('You target Mars, planet, 5 km')
 	end,
 	later = function() later = 60 end,
@@ -129,7 +129,7 @@ ask() {
 # Function list - Read the list. Arguments: the arguments in JSON. LIST gets the lines
 list() {
   ask log "$1"
-  LIST=$(python3 -I -c 'import json, sys; r = json.load(sys.stdin)["result"]; print("\n".join(r["radio"] + ["older: %d" % r["older"]]))' <<< "$ANSWER")
+  LIST=$(python3 -I -c 'import json, sys; r = json.load(sys.stdin)["result"]; print("\n".join(r.get("radio", r.get("notices")) + ["older: %d" % r["older"]]))' <<< "$ANSWER")
   echo "$LIST"
 }
 
@@ -140,25 +140,27 @@ open_game -sa=0,0,0,0,18
 ask status '{}'
 grep -Eq '"landing_gear":"(up|down)"' <<< "$ANSWER" || fail "the status does not show the landing gear"
 ask log '{"note":"talk"}'
-grep -Eq "${WHEN}${WHERE}"'Port "A": Proceed to bay 7[|][0-9]{2}:[0-9]{2} Welcome to our space$' <<< "$RADIO" || fail "not the two messages, once each, without the target"
+grep -Eq "${WHEN}${WHERE}"'Port "A": Proceed to bay 7[|][0-9]{2}:[0-9]{2} [(]ship notice[)] Fuel scoop deactivated$' <<< "$RADIO" || fail "not the message and the notice, once each, without the target"
 ask wait '{"max_s":1}'
 [ -z "$RADIO" ] || fail "a message came twice"
 grep -q '"ended_because":"time is up"' <<< "$ANSWER" || fail "the wait ended without a reason"
 if grep -q 'radio_heard' <<< "$ANSWER"; then fail "a wait repeats the old messages"; fi
 ask status '{}'
 [ -z "$RADIO" ] || fail "a message came twice"
-grep -Eq '"radio_heard":\[.*Proceed to bay 7.*Welcome to our space"\]' <<< "$ANSWER" || fail "the status does not show the older messages"
+grep -Eq '"radio_heard":\[.*Proceed to bay 7.*[(]ship notice[)] Fuel scoop deactivated"\]' <<< "$ANSWER" || fail "the status does not show the older messages"
 ask log '{"note":"later"}'
 ask wait '{"max_s":30}'
 grep -q '"ended_because":"an important radio message"' <<< "$ANSWER" || fail "an important message does not end the wait"
 grep -Eq '^[0-9]{2}:[0-9]{2} [(]important[)] Port "A": Your clearance has expired$' <<< "$RADIO" || fail "not the important message"
 
-list '{"show":"radio","limit":3}'
+list '{"show":"radio","limit":2}'
 sed -n 1p <<< "$LIST" | grep -Eq "${WHEN}${WHERE}"'[(]important[)] Port "A": Your clearance has expired$' || fail "not the newest message first"
-sed -n 2p <<< "$LIST" | grep -Eq "${WHEN}${WHERE}"'Welcome to our space$' || fail "not the second message"
-sed -n 3p <<< "$LIST" | grep -Eq "${WHEN}${WHERE}"'Port "A": Proceed to bay 7 x 2$' || fail "the repeated message is not one line"
+sed -n 2p <<< "$LIST" | grep -Eq "${WHEN}${WHERE}"'Port "A": Proceed to bay 7 x 2$' || fail "the repeated message is not one line"
 list '{"show":"radio","limit":1,"skip":1}'
-sed -n 1p <<< "$LIST" | grep -q 'Welcome to our space$' || fail "skip does not lead to older messages"
+sed -n 1p <<< "$LIST" | grep -q 'Proceed to bay 7 x 2$' || fail "skip does not lead to older messages"
+list '{"show":"notices"}'
+grep -Eq "${WHEN}${WHERE}"'[(]ship notice[)] Fuel scoop deactivated$' <<< "$LIST" || fail "the notice is not in its list"
+if grep -q 'Port "A"\|You target' <<< "$LIST"; then fail "the list of the notices has more than the notices"; fi
 list '{"show":"radio_all"}'
 grep -q 'You target Mars' <<< "$LIST" || fail "radio_all leaves out the target"
 BEFORE=$LIST
@@ -201,4 +203,5 @@ echo "The AI gets each radio message once, an important one at once, and a list 
 # Change Log (oldest first; add new entries at the end)
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # 2026-12-31 - 1.0.0: First version, for B-381.
+# 2027-01-01 - 1.1.0: The notices of the ship are marked, and have a list of their own (cs95).
 #-------------------------------------------------------------------------------------/

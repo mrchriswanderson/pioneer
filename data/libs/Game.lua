@@ -37,6 +37,7 @@ Event.Register('onGameEnd', function()
 end)
 
 local function _serialize()
+	if Game.CommsLinesToSave then return { startTime = gameStartTime, comms_log_lines = Game.CommsLinesToSave() } end -- FORK: cs95 -- CustomCodeDoc/change-sets/cs95-radio-and-notices.md
 	local length_comms_log = 200	-- Max number of Comms log messages saved
 	local comms_log_lines = {}
 	if #Game.comms_log_lines > length_comms_log then

@@ -37,13 +37,13 @@ local function notifyControlledSpace ()
 				if not playerInControlledSpace then
 					playerInControlledSpace = true
 					local message = l["YOU_ARE_ENTERING_STATION_SPACE_" .. Engine.rand:Integer(1, enteringFlavors)]
-					Comms.Message(string.interp(message, { station = station.label, playerShipLabel = Game.player:GetLabel() }))
+					Comms.Message(string.interp(message, { station = station.label, playerShipLabel = Game.player:GetLabel() }), station.label) -- FORK: cs95 the sender -- CustomCodeDoc/change-sets/cs95-radio-and-notices.md
 				end
 			else
 				if playerInControlledSpace then
 					playerInControlledSpace = false
 					local message = l["YOU_ARE_LEAVING_STATION_SPACE_" .. Engine.rand:Integer(1, leavingFlavors)]
-					Comms.Message(string.interp(message, { station = station.label, playerShipLabel = Game.player:GetLabel() }))
+					Comms.Message(string.interp(message, { station = station.label, playerShipLabel = Game.player:GetLabel() }), station.label) -- FORK: cs95 the sender -- CustomCodeDoc/change-sets/cs95-radio-and-notices.md
 				end
 			end
 		end

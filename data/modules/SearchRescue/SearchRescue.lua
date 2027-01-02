@@ -1387,7 +1387,7 @@ local closeMission = function (mission)
 
 	-- if mission due date has passed
 	if Game.time > mission.due then
-		Comms.ImportantMessage(mission.flavour.failuremsg)
+		Comms.ImportantMessage(mission.flavour.failuremsg, mission.client.name) -- FORK: cs95 the sender -- CustomCodeDoc/change-sets/cs95-radio-and-notices.md
 		Character.persistent.player.reputation = Character.persistent.player.reputation - delta_reputation
 		Event.Queue("onReputationChanged", oldReputation, Character.persistent.player.killcount,
 		            Character.persistent.player.reputation, Character.persistent.player.killcount)
@@ -1397,14 +1397,14 @@ local closeMission = function (mission)
 	-- if mission was aborted (target destroyed)
 	elseif missionStatus(mission) == "ABORT" then
 		if mission.target_destroyed == "BY_PLAYER" then
-			Comms.ImportantMessage(l.PLAYER_DESTROYED_TARGET)
+			Comms.ImportantMessage(l.PLAYER_DESTROYED_TARGET, mission.client.name) -- FORK: cs95 the sender -- CustomCodeDoc/change-sets/cs95-radio-and-notices.md
 			Character.persistent.player.reputation = Character.persistent.player.reputation - 2*delta_reputation
 			Event.Queue("onReputationChanged", oldReputation, Character.persistent.player.killcount,
 			            Character.persistent.player.reputation, Character.persistent.player.killcount)
 			removeMission(mission)
 		else
 			local destroyedtxt = string.interp(l.ACCIDENT_DESTROYED_TARGET, {shiplabel = mission.shiplabel})
-			Comms.ImportantMessage(destroyedtxt)
+			Comms.ImportantMessage(destroyedtxt, mission.client.name) -- FORK: cs95 the sender -- CustomCodeDoc/change-sets/cs95-radio-and-notices.md
 			PlayerState.AddMoney(mission.reward/2)
 			Character.persistent.player.reputation = Character.persistent.player.reputation + delta_reputation
 			Event.Queue("onReputationChanged", oldReputation, Character.persistent.player.killcount,
@@ -1415,7 +1415,7 @@ local closeMission = function (mission)
 		-- mission has been completed
 		if missionStatus(mission) == "COMPLETE" then
 			local successtxt = string.interp(mission.flavour.successmsg, {cash = Format.Money(mission.reward)})
-			Comms.ImportantMessage(successtxt)
+			Comms.ImportantMessage(successtxt, mission.client.name) -- FORK: cs95 the sender -- CustomCodeDoc/change-sets/cs95-radio-and-notices.md
 			PlayerState.AddMoney(mission.reward)
 			Character.persistent.player.reputation = Character.persistent.player.reputation + delta_reputation
 			Event.Queue("onReputationChanged", oldReputation, Character.persistent.player.killcount,
@@ -1424,7 +1424,7 @@ local closeMission = function (mission)
 
 			-- if mission has been partially completed
 		elseif missionStatus(mission) == "PARTIAL" then
-			Comms.ImportantMessage(l.PARTIAL)
+			Comms.ImportantMessage(l.PARTIAL, mission.client.name) -- FORK: cs95 the sender -- CustomCodeDoc/change-sets/cs95-radio-and-notices.md
 			missionStatusReset(mission)
 		end
 	end

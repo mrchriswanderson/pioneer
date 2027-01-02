@@ -347,7 +347,7 @@ local onPlayerDocked = function (ship, station)
 			if ship:GetComponent('CargoManager'):CountCommodity(cargo_item) > 0 and n.multiplier > 0 then
 				local greeting = string.interp(l["GRATEFUL_GREETING_"..Engine.rand:Integer(0,maxIndexOfGreetings)],
 					{cargo = cargo_item:GetName()})
-				Comms.Message(greeting)
+				Comms.Message(greeting, station.label) -- FORK: cs95 the sender -- CustomCodeDoc/change-sets/cs95-radio-and-notices.md
 			end
 
 			local price = station:GetCommodityPrice(cargo_item)

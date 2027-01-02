@@ -137,7 +137,7 @@ local onShipFiring = function (ship)
 		for i = 1, #patrol do
 			if ship:DistanceTo(patrol[i]) <= 4000000 and not shipFiring then
 				shipFiring = true
-				Comms.ImportantMessage(string.interp(l_rondel.WEAPONS_EVASIVE_ACTION, patrol[1].label))
+				Comms.ImportantMessage(l_rondel.WEAPONS_EVASIVE_ACTION, patrol[1].label) -- FORK: cs95 the sender -- CustomCodeDoc/change-sets/cs95-radio-and-notices.md
 				attackShip(ship)
 				break
 			end

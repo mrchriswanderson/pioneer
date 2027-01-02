@@ -37,7 +37,7 @@ One line for each step, once, in the color of the pilot: yellow for the autopilo
 | **It brakes** for the approach | "Autopilot brakes for Kaliurip" | Not built: the ship also brakes for small corrections, and the slowed time already says what the ship comes near to ([cs53](cs53-autopilot-arrival.md)) |
 | **It waits** after a refusal | "Autopilot waits near Kaliurip and asks again", once and not at each try | Comes with B-384 ([issue 397](https://github.com/mrchriswanderson/pioneer/issues/397)), which makes the ship wait |
 
-**Only what is said to a station is radio.** The other lines are notices of the ship itself, without a sender. With B-387 they float outside Comms ([design](../2026-12-31-radio-and-notices.md)).
+**Only what is said to a station is radio.** The other lines are notices of the ship itself, without a sender. Since [cs95](cs95-radio-and-notices.md) they float outside Comms ([design](../2026-12-31-radio-and-notices.md)).
 
 **What it does not say:**
 

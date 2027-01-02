@@ -93,7 +93,7 @@ local commands = {
 
 	log = { args = { show = 'string', limit = 'number', skip = 'number', note = 'string' }, run = function(a)
 		if a.note then Memory.touch(); return LogBook.write(a.note) end
-		if a.show == 'radio' or a.show == 'radio_all' then return Radio.list(a, array()) end -- B-381
+		if a.show == 'radio' or a.show == 'radio_all' or a.show == 'notices' then return Radio.list(a, array()) end -- B-381, cs95
 		return LogBook.read(a, array)
 	end },
 
