@@ -26,6 +26,7 @@ local Event, Game, Space = require 'Event', require 'Game', require 'Space'
 local ui = require 'pigui'
 local ShipData = require 'ShipData'
 local Destination = require 'pigui.modules.destination'
+local ObjectData = require 'pigui.modules.object-data'
 
 local function say(...) print('TIMETEST ' .. string.format(...)) end
 local function named(name) for _, b in ipairs(Space.GetBodies()) do if b.label == name then return b end end end
@@ -99,6 +100,11 @@ ui.registerModule('game', { id = 'arrival-time-test', draw = function()
 		if left then
 			f.known = f.known + step
 			table.insert(f.samples, { time = Game.time, left = left })
+			if #f.samples == 20 then -- the data panel must not show another time than the line
+				local text = '?'
+				for _, line in ipairs(ObjectData.of(body).lines) do if line[1] == 'Time to reach it' then text = line[2] end end
+				if text ~= 'about ' .. Destination.duration(left) then say('FAIL %s: the panel says "%s", the line %s', f.name, text, Destination.duration(left)) end
+			end
 			if body ~= f.to() then say('FAIL %s: the time is for %s', f.name, body.label) end
 			f.text = f.text or Destination.describe(body)
 			local told = ShipData.now().autopilot.time_left

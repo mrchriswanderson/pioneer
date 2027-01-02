@@ -57,7 +57,7 @@ Chris, 2026-12-31: "When click on a dot on the map should see the panel for that
 
 **The first games showed what was wrong,** and it is repaired: "It shot at you" could never appear, the map always said that its values are "for now", and the panel lay over the height and the position, and under the window of the AI copilot.
 
-**`gone-cloud` fails now and then:** in 2 of 26 runs with this change set the cloud was "not on the map, or behind something else", and in 0 of 8 without it. The cause is not found. The test puts the cloud at a random place, so a planet may lie in front of it.
+**`gone-cloud` fails now and then:** in 2 of 26 runs with this change set the cloud was "not on the map, or behind something else", and in 0 of 8 without it. The cause was a planet behind the cloud, repaired in [cs97](cs97-calm-map.md).
 
 ## History
 

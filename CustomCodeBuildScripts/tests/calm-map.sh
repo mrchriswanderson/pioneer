@@ -56,6 +56,14 @@ ui.button = function(name, ...)
 	if press and name == 'Back to now' then press = false return true end
 	return clicked
 end
+-- One click on a time button of the map, as a player does it. It stops the map's clock
+local click_time = false
+local real_menu_button = ui.mainMenuButton
+ui.mainMenuButton = function(icon, tooltip, ...)
+	local clicked = real_menu_button(icon, tooltip, ...)
+	if click_time and tooltip == '1,000x' then click_time = false return true end
+	return clicked
+end
 local function noticed() return ui.getTime() - notice_at < 0.5 end
 
 -- Where Mars is, seen from our ship, as a part of the height: the largest step between two pictures
@@ -89,7 +97,7 @@ local steps = {
 	{ go = function() P, view = Game.player, Game.systemView P:SetInvulnerable(true) P:Undock() end },
 	{ ready = function() return P.flightState == 'FLYING' end, go = function()
 		Space.PutShipIntoOrbit(P, named('Mars'))
-		for i = 1, 3 do ships[i] = Space.SpawnShipNear('sinonatrix', P, 2000 * i, 2000 * i + 500) end
+		for i = 1, 3 do ships[i] = Space.SpawnShipNear('sinonatrix', P, 2000 * i, 2000 * i + 500) Space.PutShipIntoOrbit(ships[i], named('Mars')) end -- one that falls straight down has no path
 		Game.SetView('SystemView')
 		view:SetDisplayMode('Orrery')
 	end },
@@ -100,6 +108,8 @@ local steps = {
 	end },
 	{ go = function() expect('nothing is clicked', 0) view:SetSelectedObject(OBJECT, SHIP, ships[2]) end },
 	{ go = function()
+		local o = ships[2]:GetOrbit()
+		say('its orbit: %s, lowest %s, highest %s, %s, near %s', tostring(o.eccentricity), tostring(o.perigee), tostring(o.apogee), ships[2].flightState, ships[2].frameBody and ships[2].frameBody.label or '?')
 		expect('a ship is clicked', 1, ships[2])
 		if main_of(ships[2]) ~= ships[2] then say('FAIL something else has the icon of the clicked ship') end
 		view:SetSelectedObject(OBJECT, SYSTEMBODY, named('Mars'):GetSystemBody())
@@ -117,13 +127,16 @@ local steps = {
 		view:ViewSelectedObject()
 		view:ZoomToDistance(3e7)
 		P:SetFlightControlState('CONTROL_AUTOPILOT')
-		P:AIFlyTo(named('Deimos'))
-		view:AccelerateTime(0)
+		-- from far out, so that time can run at 100x, and long enough to brake too: that was where the map jumped most
+		Space.PutShipIntoOrbit(P, named('Deimos'))
+		P:AIFlyTo(named('Mars'))
+		click_time = true
 		Game.SetTimeAcceleration('100x')
 	end },
-	{ go = function() watching, was, worst, seen = true, nil, 0, 0 end, wait = 12 },
+	{ go = function() watching, was, worst, seen = true, nil, 0, 0 end, wait = 14 },
 	{ go = function()
 		watching = false
+		if click_time then say('FAIL the map has no time button') end
 		say('"%s", %d pictures, the largest step of Mars is %.3f of the height, %.0f km away', notice, seen, worst, P:DistanceTo(named('Mars')) / 1000)
 		if not noticed() or not notice:find('the past') then say('FAIL the map does not say that it shows the past') end
 		if not view:DrawsPlayerNow() then say('FAIL the ship is not drawn where it is now') end

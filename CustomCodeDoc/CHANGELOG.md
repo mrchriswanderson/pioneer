@@ -23,7 +23,7 @@ metadata:
 ## 2027-01-01 -- A calm system map, and the time until arrival, for r4
 
 **Work item:** B-407, [issue 439](https://github.com/mrchriswanderson/pioneer/issues/439). B-392, [issue 411](https://github.com/mrchriswanderson/pioneer/issues/411). B-256, [issue 176](https://github.com/mrchriswanderson/pioneer/issues/176). B-437, [issue 496](https://github.com/mrchriswanderson/pioneer/issues/496)
-**Status:** `COMMITTED`
+**Status:** `LIVE-VERIFIED` in hidden games
 
 - [cs97](change-sets/cs97-calm-map.md): the system map says when its clock is not on "now", with a button back to it, and no longer jumps while the engines run.
 - Only the ship that is clicked has its path. The lines of all ships stay as a choice.

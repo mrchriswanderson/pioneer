@@ -269,7 +269,7 @@ function M.now()
 	out.autopilot = { on = s.doing ~= nil, doing = s.doing, to = s.doing and s.to or nil, now = inWords(s, samples[#samples - 1]) }
 	if s.doing then
 		out.autopilot.braking, out.autopilot.brake_reserve = round(s.needed, 2), round(s.reserve)
-		out.autopilot.time_left = round(M.timeLeft()) -- FORK: cs97
+		out.autopilot.time_left = round((M.timeLeft())) -- FORK: cs97
 	end
 	return out
 end
