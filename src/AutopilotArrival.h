@@ -136,6 +136,20 @@ namespace AutopilotArrival {
 			if (seconds >= SECONDS_FOR[i] * (i + 1 > current ? MARGIN_UP : 1.0)) level = i + 1;
 		return level;
 	}
+
+	// After a step down, time stays slow for a moment (HOLD_SECONDS). That counts only at the speed it went down to. When time went to 1x
+	// for another reason, the game time that was left lasted up to 50 minutes there, whatever speed was asked for (B-428)
+	struct Hold {
+		double until = 0.0; // game time
+		int level = -1;
+
+		void Begin(double now, int downTo, double rate)
+		{
+			until = now + HOLD_SECONDS * rate;
+			level = downTo;
+		}
+		bool Holds(double now, int current) const { return current == level && now < until; }
+	};
 } // namespace AutopilotArrival
 
 #endif

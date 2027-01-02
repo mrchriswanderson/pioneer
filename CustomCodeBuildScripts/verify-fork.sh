@@ -3,8 +3,8 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/verify-fork.sh
-# Version: 1.48.0
-# Changed: 2026-12-31 05:01:52 PM PST
+# Version: 1.48.1
+# Changed: 2027-01-01 06:35:00 PM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   Is this fork still in order? Run it before every hand-off and during every upstream merge.
@@ -242,7 +242,7 @@ check_guards() {
   g "cs53 the way out ends when the ship is not on it" 1 'AutopilotArrival::OnTheWayOut(along, speed)' src/ShipAICmd.cpp
   g "cs53 an orbit looks out for the station beside the ship" 1 'if (besideStation ||' src/ShipAICmd.cpp
   g "cs53 a ship knows that it just left its bay" 1 'm_leftBayAt = Pi::game->GetTime(); // FORK: cs53' src/Ship.cpp
-  g "cs53 time does not jump up and down" 1 'GetTime() < m_notFasterBefore' src/Game.cpp
+  g "cs53 time does not jump up and down" 1 'm_hold.Holds(GetTime(), m_timeAccel)' src/Game.cpp
   g "cs53 the autopilot keeps clear of the whole station" 1 'ParkingDistance() + 1000.0, body->GetPhysRadius());' src/ShipAICmd.cpp
   g "cs53 markers in ShipAICmd.cpp" 21 'FORK: cs53' src/ShipAICmd.cpp
   g "cs53 the autopilot slows time down" 1 'SlowDownForAutopilot(newTimeAccel);' src/Game.cpp
@@ -421,4 +421,5 @@ echo "Total: $FAILS FAIL, $WARNS WARN"
 # 2026-12-31 - 1.46.0: Guards for cs85.
 # 2026-12-31 - 1.47.0: Guard for cs86.
 # 2026-12-31 - 1.48.0: The headers of the Markdown files must be YAML.
+# 2027-01-01 - 1.48.1: The guard against time that jumps up and down follows B-428.
 #-------------------------------------------------------------------------------------/

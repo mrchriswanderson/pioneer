@@ -124,6 +124,20 @@ TEST_CASE("Autopilot arrival: time")
 		CHECK(FastestLevel(36, 0) == 0);
 		CHECK(FastestLevel(38, 0) == 1);
 	}
+	SUBCASE("after a step down time stays slow for 3 real seconds, but only at the speed it went down to")
+	{
+		Hold hold;
+		CHECK_FALSE(hold.Holds(1000.0, 1));
+		hold.Begin(1000.0, 4, 1000.0);
+		CHECK(hold.Holds(1000.0, 4));
+		CHECK(hold.Holds(3999.0, 4));
+		CHECK_FALSE(hold.Holds(4001.0, 4));
+		// something else set time to 1x: the next speed that is asked for counts at once
+		CHECK_FALSE(hold.Holds(1010.0, 1));
+		hold.Begin(1020.0, 2, 10.0);
+		CHECK(hold.Holds(1049.0, 2));
+		CHECK_FALSE(hold.Holds(1049.0, 4));
+	}
 	SUBCASE("when the AI may still overrule the goal, one step of the physics at 10000x does not reach it")
 	{
 		CHECK(LAST_SECONDS >= SECONDS_FOR[1]);

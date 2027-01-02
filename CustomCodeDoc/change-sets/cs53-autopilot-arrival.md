@@ -153,6 +153,9 @@ These are the second numbers of 2026-12-31 (Chris), to try out. Before, they wer
 
 - **No jumping up and down (B-341, [issue 318](https://github.com/mrchriswanderson/pioneer/issues/318)).** When time goes down, the game takes back the last step of thrust (`Ship::TimeAccelAdjust`, upstream, against overshooting). Beside Amalthea time jumped between 100x and 10x
   in nearly every frame, so a ship at full thrust kept 66 m/s, sank and burned its fuel. Now time stays slow for at least 3 real seconds after each step down (`HOLD_SECONDS`).
+- **The hold counts only at the speed time went down to (B-428, [issue 480](https://github.com/mrchriswanderson/pioneer/issues/480)).** It is kept as game time: 3,000 seconds after a step down to 1,000x. When time then went to 1x for another
+  reason, those 3,000 seconds lasted 50 minutes, whatever speed was asked for. `AutopilotArrival::Hold` now also keeps the speed. The unit test has the rule, and the test `time-back` flies it. With r3.2 time
+  still runs at 1x after 2 seconds, with the correction it runs at 1,000x.
 - **The name is that of the body that counts.** Upstream's older limit, by distance only, can be slower than the one for the goal. Then its body is named, with its distance and no seconds.
 - **For the goal itself** the message says that time stays slow until the ship is there, not that it goes back to 10,000x when the way is clear.
 - **The same step for the same body** is told at most once a minute, and a step up is not told until time runs as asked (B-340).

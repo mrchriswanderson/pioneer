@@ -18,7 +18,7 @@ run does not say that the game looks right.
 CustomCodeBuildScripts/test-mac.sh
 ```
 
-Expected at the end: `Total: 0 FAIL, 39 PASS`, with one PASS for each script in `CustomCodeBuildScripts/tests/`. For one test, name it:
+Expected at the end: `Total: 0 FAIL, 40 PASS`, with one PASS for each script in `CustomCodeBuildScripts/tests/`. For one test, name it:
 `CustomCodeBuildScripts/test-mac.sh --no-build renderer`.
 
 **The command starts all tests at the same time**, which is some 30 games at once. That is too much for a Mac that somebody plays on, and
@@ -51,6 +51,7 @@ slow games can reach their limits. So for now a full run goes one test after the
 | `flight-recorder` | The AI asks how the ship moves: docked, on a trip, and while the ship turns on and on. The warning wakes a call that waits, another call is answered meanwhile, and after damage the last minute is in the log | 150 s |
 | `slow-moves` | A heavy ship moves slowly without the autopilot: it holds still in a station that turns, stops before a wall, turns beside it, and leaves through the exit from point to point. The AI does the same over the web server, and wrong orders are refused. Above the ground, and after loading a game that was saved during a move | 600 s |
 | `gone-ships` | Ships that disappear are taken off the lists of our scripts: no warning at saving, and the game loads. A saved game that was damaged before cs47 loads too | 180 s |
+| `time-back` | The autopilot slows time from 10000x to 1000x, something sets it to 1x, and then 1000x is asked for. It comes back in less than 2 seconds | 400 s |
 | `autopilot-arrival` | The autopilot flies from Amalthea to Thebe at 100x and brakes in time. Time slows down and comes back, and the AI hears it and overrules it | 800 s |
 | `leave-station` | The autopilot takes a ship out of the largest kind of station in orbit, through its middle, with 13 kinds of orders, and the hull stays at 100% | 600 s |
 | `leave-by-back` | A ship leaves the largest kind of station in orbit at the back of its bay, first with a slow move, and gets an order at once: dock, orbit, fly to, and a second slow move. The hull stays at 100% | 900 s |
@@ -118,6 +119,7 @@ A correction after the full run needs the tests of what it touches again, and th
 
 | When | What |
 | --- | --- |
+| 2027-01-01 | `time-back`. |
 | 2027-01-01 | `closed-exit`. |
 | 2026-12-31 | The full run before a release, and its results in test-results.md. |
 | 2026-12-31 | `dock-large-station`. |
