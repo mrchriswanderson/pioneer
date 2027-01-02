@@ -125,7 +125,7 @@ local flight = {
 	{ ready = function() return shows(BUTTON) end, name = 'the button', go = function() press = BUTTON end },
 	{ ready = open, name = 'the question', go = function()
 		say('the question: %s', screen:match('ABANDON SHIP.*'):sub(1, 900))
-		for _, text in ipairs { label, 'Hydrogen', '(3 t)', 'Bring it', 'end (1)', 'There is no way back', STAY } do expect(shows(text), 'the question does not say: %s', text) end
+		for _, text in ipairs { label, 'hydrogen', '(3 t)', 'Bring it', 'end (1)', 'There is no way back', STAY } do expect(shows(text), 'the question does not say: %s', text) end
 		expect(not shows('Fetch it'), 'the question names a mission that goes on')
 		press = '[none]'
 	end },
@@ -237,9 +237,9 @@ play() {
 }
 
 cd "$ROOT"
-play flight -sa=0,0,0,0,16
+play flight -sa=0,0,0,0,18
 play before -game
-play landed -sa=0,0,0,0,16
+play landed -sa=0,0,0,0,18
 
 echo "The player can leave the ship in the escape pod, and the empty ship stays behind."
 

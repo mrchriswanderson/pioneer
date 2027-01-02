@@ -69,6 +69,7 @@ local function start(list) steps, at, since = list, 1, ui.getTime() end
 ui.registerModule('game', { id = 'BOXTEST-steps', showInHyperspace = true, draw = function() run() end })
 
 local P, other, side, count
+local told = 0
 local function named(name) for _, b in ipairs(Space.GetBodies()) do if b.label == name then return b end end end
 local function array(t) return t or {} end
 local function read() return BlackBox.read({ limit = 40 }, array).entries end
@@ -78,7 +79,8 @@ local function show(e) say('%s: %s, %s, %s, shields %s, hull %s, %s, %s', e.date
 -- Straight at the other ship, 10 m/s faster than it
 local function ram()
 	local way = other:GetPositionRelTo(P)
-	if way:length() > 60 then P:SetVelocity(other:GetVelocity() + way:normalized() * 10) end
+	P:SetVelocity(other:GetVelocity() + way:normalized() * (way:length() > 100 and 40 or 10))
+	if ui.getTime() - told > 5 then told = ui.getTime() say('%.0f m to go', way:length()) end
 	local seen = ShipData.where(other).position
 	side = math.abs(seen[1]) > math.abs(seen[2]) and math.abs(seen[1]) > math.abs(seen[3]) and (seen[1] > 0 and 'right' or 'left')
 		or math.abs(seen[2]) > math.abs(seen[3]) and (seen[2] > 0 and 'above' or 'below') or (seen[3] > 0 and 'behind' or 'in front')
@@ -204,7 +206,7 @@ play() {
 }
 
 cd "$ROOT"
-play play -sa=0,0,0,0,16
+play play -sa=0,0,0,0,18
 play load -game
 
 echo "The black box records what touches and hits the ship, and keeps it after a loss."
