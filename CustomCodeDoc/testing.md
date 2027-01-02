@@ -54,6 +54,8 @@ Expected at the end: `Total: 0 FAIL, 52 PASS`, with one PASS for each script in 
 | `data-panel` | A click on each kind of object, on the radar and through the window, shows its lines, with each level of scanner. The system map shows the same. A moved panel keeps its place after a restart | 200 s |
 | `calm-map` | The system map shows the path of the clicked ship only, and a clicked ship keeps its icon in front of a planet. With the map's clock stopped while the autopilot flies, the map says so and does not jump, and the button brings it back to now | 120 s |
 | `arrival-time` | The autopilot flies to a moon, into an orbit, to a station and to another planet. The time until arrival on the screen is compared with the real one, and the AI reads the same | 240 s |
+| `abandon-ship` | The player leaves the ship in the escape pod, in flight and on the ground. The question names what is lost, the AI can only suggest it, the empty ship stays behind with its cargo, and the game saved before has the ship | 300 s |
+| `black-box` | A bump, shots, a missile and a crash each have an entry with speed, side, damage and who was flying. They are in the Log Book, and still there after the loss of the ship and after loading | 300 s |
 | `radio-and-notices` | Comms has only what somebody says. The notices of the ship float beside it, at most four, and go away. The Log Book has both, also after a load | 150 s |
 | `ai-pictures` | The AI gets a picture in flight and of the system map without ships, in the right size. It gets none too soon, with ships on the map, with the settings open, or when the player has switched it off. F12 works, and only the newest 40 stay | 150 s |
 | `flight-recorder` | The AI asks how the ship moves: docked, on a trip, and while the ship turns on and on. The warning wakes a call that waits, another call is answered meanwhile, and after damage the last minute is in the log | 150 s |
@@ -128,6 +130,7 @@ A correction after the full run needs the tests of what it touches again, and th
 
 | When | What |
 | --- | --- |
+| 2027-01-01 | `abandon-ship` and `black-box`. |
 | 2027-01-01 | `calm-map` and `arrival-time`. |
 | 2027-01-01 | `data-panel`. |
 | 2027-01-01 | `radio-and-notices`. |

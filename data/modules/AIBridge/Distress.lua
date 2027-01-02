@@ -34,6 +34,12 @@ local function distressCall(a)
 		if skipped then chatLine('note', 'The AI chose: Go to the station now') end
 		return { asked = skipped or nil, already_on_the_way = not skipped or nil, pause_ended = was or nil, next = 'use pioneer_wait. It ends when you are at a station with a new ship' }
 	end
+	if a.action == 'suggest_pod' then -- cs98
+		local ok, why = pcall(EscapePod.suggest, a.why)
+		if not ok then error(tostring(why) .. '. Nothing was done.', 0) end
+		chatLine('note', 'The AI suggests to abandon the ship. Only you can decide that')
+		return { asked = true, next = 'only the player can answer. pioneer_wait ends with the answer' }
+	end
 	if (a.action == 'call' or a.action == 'accept') and EscapePod.active() then error("you are in the escape pod, and help is on its way. 'to_station' skips the wait. Nothing was done.", 0) end
 	if a.action == 'look' then return distress() or { note = 'the ship has fuel, so no call is needed' } end
 	if a.action == 'call_off' then DistressCall.callOff(); return { called_off = true } end
@@ -45,7 +51,7 @@ local function distressCall(a)
 		end
 		return ask('Send a distress call. It is free, but pirates may hear it, danger ' .. DistressCall.risk(), DistressCall.call)
 	end
-	if a.action ~= 'accept' or not a.offer then error("'action' is look, call, accept with the number of an 'offer', call_off, or to_station. Nothing was done.", 0) end
+	if a.action ~= 'accept' or not a.offer then error("'action' is look, call, accept with the number of an 'offer', call_off, to_station, or suggest_pod with 'why'. Nothing was done.", 0) end
 	local n, chosen = a.offer, DistressCall.offer(a.offer)
 	return ask(DistressCall.describe(n), function()
 		if DistressCall.offer(n) ~= chosen then error('that answer is from an older call', 0) end
@@ -59,3 +65,4 @@ return {
 
 -- Change log (oldest first)
 -- 2027-01-01 - cs93: First version. The code comes from AIBridge.lua, and does the same as before (B-333).
+-- 2027-01-01 - cs98: 'suggest_pod'.

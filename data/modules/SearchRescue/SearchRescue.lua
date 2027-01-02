@@ -51,6 +51,7 @@ local PlayerState = require 'PlayerState'
 
 local MissionUtils = require 'modules.MissionUtils'
 local ShipBuilder  = require 'modules.MissionUtils.ShipBuilder'
+local ShipLoss = require 'ShipLoss' -- FORK: cs98 -- CustomCodeDoc/change-sets/cs98-abandon-and-black-box.md
 
 local OutfitRules  = ShipBuilder.OutfitRules
 
@@ -2206,9 +2207,10 @@ Event.Register("onEnterSystem", onEnterSystem)
 Event.Register("onLeaveSystem", onLeaveSystem)
 Event.Register("onShipDocked", onShipDocked)
 -- FORK: cs29 -- CustomCodeDoc/change-sets/cs29-escape-pod.md. The ship is lost and the player is in the escape pod: missions with people or goods on board end
+local onBoard = ShipLoss.rule('searchrescue', function (mission) return #mission.cargo_pass > 0 or next(mission.cargo_comm) ~= nil end) -- FORK: cs98
 Event.Register("onPlayerShipLost", function (player)
 	for _, mission in pairs(table.copy(missions)) do
-		if #mission.cargo_pass > 0 or next(mission.cargo_comm) then
+		if onBoard(mission) then
 			for _, passenger in ipairs(mission.cargo_pass) do
 				Passengers.DisembarkPassenger(player, passenger)
 			end

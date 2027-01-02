@@ -225,7 +225,7 @@ end
 -- The newest entries first. 'skip' leaves out that many of the newest, to read further back.
 function M.read(a, array)
 	local show = a.show or 'all'
-	if show ~= 'all' and not GROUPS[show] then error("'show' must be all, missions, events, notes, travel, radio or notices. Nothing was done.", 0) end
+	if show ~= 'all' and not GROUPS[show] then error("'show' must be all, missions, events, notes, travel, radio, notices, black_box or last_minute. Nothing was done.", 0) end
 	local limit, skip = math.max(1, math.min(a.limit or 15, 40)), math.max(0, a.skip or 0)
 	local out, found = array(), 0
 	for e in FlightLog:GetLogEntries(GROUPS[show]) do

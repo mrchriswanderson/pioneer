@@ -16,6 +16,7 @@ local ShipBuilder = require 'modules.MissionUtils.ShipBuilder'
 local ShipDef = require 'ShipDef'
 local utils = require 'utils'
 local PlayerState = require 'PlayerState'
+local ShipLoss = require 'ShipLoss' -- FORK: cs98 -- CustomCodeDoc/change-sets/cs98-abandon-and-black-box.md
 
 local PirateTemplate = MissionUtils.ShipTemplates.GenericPirate
 
@@ -511,6 +512,7 @@ Event.Register("onLeaveSystem", onLeaveSystem)
 Event.Register("onPlayerUndocked", onPlayerUndocked)
 Event.Register("onPlayerDocked", onPlayerDocked)
 -- FORK: cs29 -- CustomCodeDoc/change-sets/cs29-escape-pod.md. The ship is lost and the player is in the escape pod: the passengers do not fly on
+ShipLoss.rule('Taxi', function () return true end) -- FORK: cs98
 Event.Register("onPlayerShipLost", function ()
 	for ref, mission in pairs(missions) do
 		remove_passengers(mission.group)

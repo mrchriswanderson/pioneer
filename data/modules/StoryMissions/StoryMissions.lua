@@ -31,6 +31,7 @@ local Check = require 'modules.StoryMissions.Check'
 local ShipBuilder = require 'modules.MissionUtils.ShipBuilder'
 local Standing = require 'modules.Standing.Standing' -- FORK: cs18
 local TollTakers = require 'modules.TollTakers.TollTakers'
+local ShipLoss = require 'ShipLoss' -- FORK: cs98 -- CustomCodeDoc/change-sets/cs98-abandon-and-black-box.md
 
 local l = Lang.GetResource('module-storymissions')
 
@@ -585,10 +586,11 @@ Event.Register('onCreateBB', onCreateBB)
 Event.Register('onUpdateBB', onUpdateBB)
 Event.Register('onPlayerDocked', onPlayerDocked)
 -- cs29: the ship is lost, and with it the cargo or the passenger. Nobody blames the player
+local onBoard = ShipLoss.rule('Errand', function(m) return m.amount or m.passenger end) -- cs98
 Event.Register('onPlayerShipLost', function()
 	for i = #S.missions, 1, -1 do
 		local m = S.missions[i]
-		if m.amount or m.passenger then
+		if onBoard(m) then
 			if m.passenger then Passengers.DisembarkPassenger(Game.player, m.client) end
 			m:Remove()
 			table.remove(S.missions, i)

@@ -1,0 +1,110 @@
+{
+  "BLACK_BOX": {
+    "description": "Kind of log entry: the black box, which records every contact and every hit of the ship. Also a checkbox that shows or hides them",
+    "message": "Black box"
+  },
+  "PLACE": {
+    "description": "Label before the place where it happened",
+    "message": "Place"
+  },
+  "WHAT": {
+    "description": "Label before the description of what happened",
+    "message": "What happened"
+  },
+  "SPEED": {
+    "description": "Label before the speed of the blow",
+    "message": "Speed of the blow"
+  },
+  "SIDE": {
+    "description": "Label before the side of the ship that was hit",
+    "message": "Where on the ship"
+  },
+  "DAMAGE": {
+    "description": "Label before the damage",
+    "message": "Damage"
+  },
+  "FLOWN_BY": {
+    "description": "Label before who was flying the ship, and how fast time went",
+    "message": "Flown by"
+  },
+  "SHIP": {
+    "description": "Label before the type and name of the ship",
+    "message": "Ship"
+  },
+  "BUMP": {
+    "description": "{what} is a ship, a station, a planet or a piece of cargo",
+    "message": "The ship touched {what}"
+  },
+  "SCRAPE": {
+    "description": "{what} is a ship, a station or a planet, {time} a duration",
+    "message": "The ship scraped along {what} for {time}"
+  },
+  "GROUND": {
+    "description": "A hard landing or a crash. {what} is a planet or a moon",
+    "message": "Hard contact with the ground of {what}"
+  },
+  "SHOT": {
+    "description": "{what} is a ship, {n} the number of hits",
+    "message": "Shots of {what}. Hits: {n}"
+  },
+  "MISSILE": {
+    "description": "{what} is the ship that fired, {n} the number of missiles",
+    "message": "Missile of {what}. Explosions: {n}"
+  },
+  "HEAT": {
+    "description": "{what} is a planet or a star, {time} a duration",
+    "message": "Heat at {what}, for {time}"
+  },
+  "PRESSURE": {
+    "description": "{what} is a planet, {time} a duration",
+    "message": "Too much air pressure at {what}, for {time}"
+  },
+  "UNKNOWN": {
+    "description": "When nobody knows who or what it was",
+    "message": "something unknown"
+  },
+  "NO_DAMAGE": {
+    "description": "The blow did no harm",
+    "message": "No damage"
+  },
+  "DAMAGE_OF": {
+    "description": "{shields} and {hull} are percentages that were lost",
+    "message": "Shields {shields}, hull {hull}"
+  },
+  "LEFT": {
+    "description": "Side of the ship",
+    "message": "left"
+  },
+  "RIGHT": {
+    "description": "Side of the ship",
+    "message": "right"
+  },
+  "ABOVE": {
+    "description": "Side of the ship",
+    "message": "above"
+  },
+  "BELOW": {
+    "description": "Side of the ship",
+    "message": "below"
+  },
+  "AHEAD": {
+    "description": "Side of the ship",
+    "message": "in front"
+  },
+  "BEHIND": {
+    "description": "Side of the ship",
+    "message": "behind"
+  },
+  "PLAYER": {
+    "description": "Who was flying",
+    "message": "you"
+  },
+  "AUTOPILOT": {
+    "description": "Who was flying",
+    "message": "the autopilot"
+  },
+  "AI": {
+    "description": "Who was flying",
+    "message": "the AI copilot"
+  }
+}

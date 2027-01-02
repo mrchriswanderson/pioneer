@@ -82,5 +82,65 @@
   "LOG_CREW": {
     "description": "Who picked up the pod, when no ship was seen",
     "message": "a rescue crew"
+  },
+  "ABANDON": {
+    "description": "Button that opens the question, and the one in it that leaves the ship",
+    "message": "Abandon ship"
+  },
+  "ABANDON_TIP": {
+    "description": "Tooltip of the button",
+    "message": "Everybody leaves in the escape pod. It asks first"
+  },
+  "QUESTION": {
+    "description": "Heading of the question",
+    "message": "ABANDON SHIP?"
+  },
+  "SUGGESTED": {
+    "description": "The AI has opened the question. {why} are its words",
+    "message": "Your AI copilot suggests it: \"{why}\""
+  },
+  "Q_SHIP": {
+    "description": "{ship} is the type and name of the ship",
+    "message": "You leave {ship} with all its equipment. It stays behind, empty, and is gone when you leave this system."
+  },
+  "Q_CARGO": {
+    "description": "{tons} is a number, {goods} a list of goods",
+    "message": "Cargo that stays on board ({tons} t): {goods}."
+  },
+  "Q_MISSIONS": {
+    "description": "{n} is a number, {names} a list of missions",
+    "message": "Missions that end ({n}): {names}."
+  },
+  "Q_CREW": {
+    "description": "{n} is a number of crew members",
+    "message": "The new ship is too small for everybody. Crew members who leave: {n}."
+  },
+  "Q_NEW": {
+    "description": "{ship} is a type of ship",
+    "message": "A ship picks up the pod and takes you to a station. A simple ship waits for you there: {ship}."
+  },
+  "Q_BACK": {
+    "description": "Warning at the end of the question",
+    "message": "There is no way back. The game is saved just before you leave."
+  },
+  "NOT_SAVED": {
+    "description": "{why} is the reason of the game",
+    "message": "The game could not be saved: {why}. Press 'Abandon ship' again to leave without a saved game."
+  },
+  "STAY": {
+    "description": "Button that closes the question",
+    "message": "Stay on board"
+  },
+  "LEFT": {
+    "description": "The player has left the ship. {ship} is its type and name",
+    "message": "You have left your ship: {ship}. Everybody is in the escape pod."
+  },
+  "EMPTY_SHIP": {
+    "description": "Name of the ship that was left behind, on the radar. {label} is its registration",
+    "message": "{label}, abandoned"
+  },
+  "LOG_LEFT": {
+    "description": "Log Book. {ship} is the type and name of the ship",
+    "message": "Abandoned the ship: {ship}. Everybody left in the escape pod"
   }
 }

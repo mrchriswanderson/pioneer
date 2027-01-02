@@ -23,6 +23,7 @@ local CommodityType = require 'CommodityType'
 local Commodities   = require 'Commodities'
 
 local utils = require 'utils'
+local ShipLoss = require 'ShipLoss' -- FORK: cs98 -- CustomCodeDoc/change-sets/cs98-abandon-and-black-box.md
 
 local l = Lang.GetResource("module-scoop")
 local lc = Lang.GetResource("ui-core")
@@ -874,15 +875,16 @@ Event.Register("onCreateBB", onCreateBB)
 Event.Register("onUpdateBB", onUpdateBB)
 Event.Register("onPlayerDocked", onPlayerDocked)
 -- FORK: cs29 -- CustomCodeDoc/change-sets/cs29-escape-pod.md. The ship is lost and the player is in the escape pod: missions with cargo that was already scooped end
+local onBoard = ShipLoss.rule('Scoop', function (mission) -- FORK: cs98
+	for _, e in pairs(mission.debris) do if e.body == nil then return true end end
+	return false
+end)
 Event.Register("onPlayerShipLost", function ()
 	for ref, mission in pairs(missions) do
-		for _, e in pairs(mission.debris) do
-			if e.body == nil then
-				mission.client_ship = nil
-				mission:Remove()
-				missions[ref] = nil
-				break
-			end
+		if onBoard(mission) then
+			mission.client_ship = nil
+			mission:Remove()
+			missions[ref] = nil
 		end
 	end
 end)

@@ -6,6 +6,9 @@
 -- When the hull of the player's ship gives out, the game goes on: everybody leaves in the escape pod, a ship picks it up,
 -- and the player starts again at a station with a simple ship. The engine (Ship::SavedByEscapePod) sends 'onPlayerShipLost'
 -- instead of the player's death, but only when this script has set the ship's property 'escape_pod'.
+--
+-- FORK: cs98 -- CustomCodeDoc/change-sets/cs98-abandon-and-black-box.md
+-- The player can also leave a whole ship, with the button "Abandon ship". Then this script sends 'onPlayerShipLost' itself, and the rest is the same.
 
 local CommodityType = require 'CommodityType'
 local Engine = require 'Engine'
@@ -21,6 +24,7 @@ local ModalWindow = require 'pigui.libs.modal-win'
 local Serializer = require 'Serializer'
 local Ship = require 'Ship'
 local ShipDef = require 'ShipDef'
+local ShipLoss = require 'ShipLoss' -- cs98
 local Space = require 'Space'
 local SystemPath = require 'SystemPath'
 local Timer = require 'Timer'
@@ -43,6 +47,7 @@ local RESCUERS = { 'coronatrix', 'xylophis', 'pumpkinseed', 'lunarshuttle' }
 
 local S                            -- nil while the player has a ship. Is in the saved game
 local loaded
+local byChoice                     -- cs98: the next loss is the player's own wish
 
 -- For the AI copilot, which sets this
 M.news = function(_text, _wake) end
@@ -103,6 +108,15 @@ local function dropCargo(P)
 	local cargo, goods = P:GetComponent('CargoManager'), {}
 	for name, count in cargo:Commodities() do goods[name] = count end
 	for name, count in pairs(goods) do cargo:RemoveCommodity(CommodityType.GetCommodity(name), count) end
+	return goods
+end
+
+-- cs98: the ship that stays behind has the cargo, and a name that tells what it is
+local function leaveBehind(ship, label, goods)
+	ship:SetLabel(say('EMPTY_SHIP', { label = label }))
+	ship:setprop('abandoned', 1)
+	local cargo = ship:GetComponent('CargoManager')
+	for name, count in pairs(goods) do cargo:AddCommodity(CommodityType.GetCommodity(name), count) end
 end
 
 -- The missions that end because of the loss, for the window at the end
@@ -122,6 +136,7 @@ Event.Register('onPlayerShipLost', function(P, by)
 		type = P.shipId, name = def.name .. ' ' .. P.label, skin = P:GetSkin(),
 		camera = Game.GetWorldCamType(), missions = {}, left = 0,
 	}
+	S.byChoice, byChoice = byChoice, nil
 	local cause = by and by ~= P and by:exists() and by:GetLabel()
 	S.by = cause and cause ~= '' and cause or nil
 	Event.Queue('onEscapePodLaunch', P)
@@ -129,9 +144,14 @@ end, true)
 
 Event.Register('onEscapePodLaunch', function(P)
 	S.stage = 'calling'
-	dropCargo(P)
-	P:LaunchEscapePod(POD)
+	local label, goods = P.label, dropCargo(P)
+	local left = P:LaunchEscapePod(POD, S.byChoice)
+	if left then leaveBehind(left, label, goods) end
 	Game.SetView('WorldView')
+	if S.byChoice then
+		LogBook.event(say('LOG_LEFT', { ship = S.name }))
+		return M.news(say('LEFT', { ship = S.name }), 'the player has left the ship, and you are in the escape pod')
+	end
 	LogBook.event(S.by and say('LOG_LOST', { ship = S.name, by = S.by }) or say('LOG_LOST_ALONE', { ship = S.name }))
 	M.news(say('LOST', { ship = S.name }), 'the ship is lost, and you are in the escape pod')
 end)
@@ -280,7 +300,7 @@ local function lines()
 	if S.stage == 'coming' then now = S.rescuerName and say('COMING', { ship = S.rescuerName }) or l.GROUND
 	elseif S.full then now = l.NO_ROOM
 	elseif S.to then now = say('FAR', { system = S.to }) end
-	return { say('LOST', { ship = S.name }), now }
+	return { say(S.byChoice and 'LEFT' or 'LOST', { ship = S.name }), now }
 end
 
 local function heading(text) ui.withFont(ui.fonts.orbiteer.xlarge, function() ui.text(text) end) end
@@ -320,6 +340,104 @@ end
 ui.registerModule('game', { id = 'escape-pod', showInHyperspace = true, draw = draw })
 
 -- ---------------------------------------------------------------------------------------------------------------------
+-- cs98: leaving the ship by choice
+
+local BEFORE = '_before_pod'       -- the saved game from just before the pod leaves
+local AGAIN_S = 300                -- after a "Stay on board", the AI may not ask again for this long. Real time
+local WHY = 300                    -- letters
+
+local question                     -- { why = the AI's words, notSaved = the reason }, while it is open
+local refusedAt
+
+-- Why the player cannot leave the ship now, or nil
+function M.cannotLeave()
+	local P = Game.player
+	if not P or Practice.active then return 'there is no escape pod in a practice fight' end
+	if S and S.stage ~= 'safe' then return 'you are in the escape pod already' end
+	if Game.InHyperspace() or P:IsHyperspaceActive() then return 'the ship jumps to another star now' end
+	local state = P:GetFlightState()
+	if state ~= 'FLYING' and state ~= 'LANDED' then return 'the ship is at a station' end
+	return nil
+end
+
+local function leave()
+	byChoice, question = true, nil
+	local P = Game.player
+	P:SetInvulnerable(true)
+	Game.SetTimeAcceleration('1x', true)
+	Event.Queue('onPlayerShipLost', P, P)
+end
+
+local function questionLines()
+	local P, out = Game.player, {}
+	local type = newShipType(P.shipId)
+	if question.why then out[1] = say('SUGGESTED', { why = question.why }) end
+	out[#out + 1] = say('Q_SHIP', { ship = ShipDef[P.shipId].name .. ' ' .. P.label })
+	local goods, tons = {}, 0
+	for name, count in P:GetComponent('CargoManager'):Commodities() do
+		if count > 0 then goods[#goods + 1], tons = CommodityType.GetCommodity(name):GetName(), tons + count end
+	end
+	if tons > 0 then out[#out + 1] = say('Q_CARGO', { tons = tons, goods = table.concat(goods, ', ') }) end
+	local missions, crew = ShipLoss.missions(), P:CrewNumber() - ShipDef[type].maxCrew
+	if #missions > 0 then out[#out + 1] = say('Q_MISSIONS', { n = #missions, names = table.concat(missions, ', ') }) end
+	if crew > 0 then out[#out + 1] = say('Q_CREW', { n = crew }) end
+	out[#out + 1] = l.KEPT
+	out[#out + 1] = say('Q_NEW', { ship = ShipDef[type].name })
+	out[#out + 1] = question.notSaved and say('NOT_SAVED', { why = question.notSaved }) or l.Q_BACK
+	return out
+end
+
+local ask = ModalWindow.New('abandon-ship', function(self)
+	if not question or M.cannotLeave() then question = nil return self:close() end -- such as a ship that was lost meanwhile
+	heading(l.QUESTION)
+	ui.withFont(ui.fonts.pionillium.body, function()
+		for _, text in ipairs(questionLines()) do ui.textWrapped(text); ui.spacing() end
+	end)
+	if question.fresh then ui.setKeyboardFocusHere(0) question.fresh = nil end -- this one is chosen from the start
+	if ui.button(l.STAY, Vector2(0, 0)) or ui.escapeKeyReleased(true) then
+		if question.why then
+			refusedAt = Engine.nowTime
+			M.news('the player stays on board', 'the player stays on board')
+		end
+		question = nil
+		return self:close()
+	end
+	ui.sameLine()
+	if ui.button(l.ABANDON, Vector2(0, 0)) then
+		local ok, why = pcall(Game.SaveGame, BEFORE)
+		if not ok and not question.notSaved then question.notSaved = tostring(why) return end
+		self:close()
+		leave()
+	end
+end)
+ask.centered = true
+
+-- Opens the question. Only the player's click in it leaves the ship
+local function open(why)
+	question = { why = why, fresh = true }
+	ask.size = Vector2(ui.screenHeight * 0.55, 0)
+	ask:open()
+end
+
+-- The button, for the ship's page and the distress call. Draws nothing while nobody can leave
+function M.button()
+	if M.cannotLeave() then return false end
+	if ui.button(l.ABANDON .. '##pod', Vector2(0, 0), nil, l.ABANDON_TIP) then open() end
+	return true
+end
+
+-- The AI opens the question and says why. It cannot answer it
+function M.suggest(why)
+	local no = M.cannotLeave()
+	if no then error(no, 0) end
+	if question then error('the question is open already', 0) end
+	if refusedAt and Engine.nowTime - refusedAt < AGAIN_S then error('the player chose to stay on board a moment ago. Do not ask again now', 0) end
+	why = tostring(why or ''):gsub('%c+', ' '):match('^%s*(.-)%s*$')
+	if why == '' or #why > WHY then error("'why' is needed, in at most " .. WHY .. ' letters', 0) end
+	open(why)
+end
+
+-- ---------------------------------------------------------------------------------------------------------------------
 
 -- Is the player in the pod now?
 function M.active() return S ~= nil and S.stage ~= 'safe' end
@@ -348,7 +466,7 @@ Event.Register('onGameStart', function()
 end)
 
 Event.Register('onPlayerUndocked', function() if S and S.stage == 'safe' then S = nil end end)
-Event.Register('onGameEnd', function() S = nil end)
+Event.Register('onGameEnd', function() S, byChoice, question, refusedAt = nil, nil, nil, nil end)
 
 Serializer:Register('EscapePod', function()
 	if S and not GoneShips.there(S.rescuer) then S.rescuer = nil end
@@ -359,3 +477,4 @@ return M
 
 -- Change log (oldest first)
 -- 2026-12-31 - B-377: 'status' and 'skip', so that the AI copilot can go on after a lost ship.
+-- 2027-01-01 - cs98: the ship can be left by choice (B-304).

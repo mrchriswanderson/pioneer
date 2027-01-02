@@ -753,6 +753,28 @@ bool Ship::SavedByEscapePod(Body *attacker)
 	return true;
 }
 
+// FORK: cs98 -- CustomCodeDoc/change-sets/cs98-abandon-and-black-box.md. The same ship at the same place, with nobody on board: it stays behind when the player leaves in the pod.
+// It is in no space yet.
+Ship *Ship::MakeEmptyTwin() const
+{
+	Ship *twin = new Ship(m_type->id);
+	twin->SetFrame(GetFrame());
+	twin->SetPosition(GetPosition());
+	twin->SetOrient(GetOrient());
+	twin->SetSkin(m_skin);
+	twin->SetPercentHull(GetPercentHull());
+	twin->SetFuel(GetFuel());
+	twin->m_wheelState = m_wheelState;
+	twin->m_forceWheelUpdate = true;
+	if (m_flightState == LANDED) {
+		twin->SetFlightState(LANDED);
+	} else {
+		twin->SetVelocity(GetVelocity());
+		twin->SetAngVelocity(GetAngVelocity());
+	}
+	return twin;
+}
+
 //destroy ship in an explosion
 void Ship::Explode()
 {
