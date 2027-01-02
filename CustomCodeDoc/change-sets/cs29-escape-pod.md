@@ -91,7 +91,11 @@ In a test flight the ship was lost, the AI had paused the game, and nobody went 
 - **Loading a saved game is not in it.** It comes in r4 with the check box "The AI may save and load", which starts off (B-289, Chris).
 - The part `copilot` of `escape-pod.sh` plays it.
 
-## 7. Later
+## 7. By choice
+
+Since [cs98](cs98-abandon-and-black-box.md) the player can also leave a whole ship, with the button "Abandon ship" (B-304).
+
+## 8. Later
 
 - **B-122:** insurance for the ship.
 - **B-123:** a pirate or a friend picks up the pod. An idea for the story releases.

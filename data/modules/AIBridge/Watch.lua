@@ -51,7 +51,7 @@ local function watch()
 
 	local new, distance
 	for _, s in ipairs(Space.GetBodiesNear(P, RADAR_RANGE, 'Ship')) do
-		if s ~= P and s ~= DistressCall.helper() and not S.met[s] and not S.attackers[s] and s:GetFlightState() == 'FLYING' then
+		if s ~= P and s ~= DistressCall.helper() and not S.met[s] and not S.attackers[s] and s.abandoned ~= 1 and s:GetFlightState() == 'FLYING' then -- cs98: not the ship that we have left
 			local d = P:DistanceTo(s)
 			if d < RADAR_RANGE and (not distance or d < distance) then new, distance = s, d end
 		end

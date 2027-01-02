@@ -12,7 +12,7 @@ metadata:
 **What this is.** Every change we carry in one of upstream's files. Check each upstream merge against it, because a merge
 can undo a change without any error.
 
-**The next number is cs98.** cs89 to cs92 are on branches of their own. cs86 is on a branch of its own. cs78 is on a branch of its own. cs13 was not used here. cs28, cs31, cs43, cs44, cs46, cs48 to cs50, cs60, cs65 to cs71, cs73 and cs75 are on branches of their own or kept for one. cs64 is a design only. Numbers are never used twice.
+**The next number is cs99.** cs89 to cs92 are on branches of their own. cs86 is on a branch of its own. cs78 is on a branch of its own. cs13 was not used here. cs28, cs31, cs43, cs44, cs46, cs48 to cs50, cs60, cs65 to cs71, cs73 and cs75 are on branches of their own or kept for one. cs64 is a design only. Numbers are never used twice.
 
 | # | Change set | Status | Document | Work item |
 | --- | --- | --- | --- | --- |
@@ -24,6 +24,7 @@ can undo a change without any error.
 | cs06 | The version on the screen | `COMMITTED` | [cs06-version-on-screen.md](cs06-version-on-screen.md) | B-074 |
 | cs07 | Missions with a story, and the agent that writes them | `LIVE-VERIFIED` | [cs07-story-missions.md](cs07-story-missions.md) | B-069 |
 | cs08 | Scanning ships, pilots with different skill, the chance of winning | `COMMITTED` | [cs08-scan-and-pilots.md](cs08-scan-and-pilots.md) | B-072, B-075, B-076 |
+| cs98 | Abandon ship by choice, and a black box for every hit | `LIVE-VERIFIED` | [cs98-abandon-and-black-box.md](cs98-abandon-and-black-box.md) | B-304, B-397 |
 | cs97 | A calm system map, and the time until arrival | `LIVE-VERIFIED` | [cs97-calm-map.md](cs97-calm-map.md) | B-407, B-392, B-256, B-437 |
 | cs96 | One data panel for everything you click | `LIVE-VERIFIED` | [cs96-data-panel.md](cs96-data-panel.md) | B-389, B-237, B-399 |
 | cs95 | Comms only for the radio, and notices of the ship beside it | `LIVE-VERIFIED` | [cs95-radio-and-notices.md](cs95-radio-and-notices.md) | B-387 |
@@ -179,6 +180,7 @@ What an upstream merge could break, per change set.
 - **cs21:** upstream may open its log elsewhere than in `Pi::App::OnStartup`, or keep an older log itself. Then move our line in `src/Pi.cpp`, or drop it. It may also
   fix `l_game_in_hyperspace` in `src/lua/LuaGame.cpp`, or `destroySystem` in `data/libs/SpaceStation.lua`: then drop ours.
 - **cs20:** it changes none of upstream's files. It needs `Passengers.lua`, and `TravelTime` of `MissionUtils.lua`.
+- **cs98:** a new mission script of upstream's with something on board needs `onPlayerShipLost` and a rule in `data/libs/ShipLoss.lua`. `Player::OnCollision` relies on what `Ship::OnCollision` returns.
 - **cs97:** upstream may change `calc_ivel` in `src/ship/Propulsion.cpp`. `BRAKE_PART` in `src/AutopilotArrival.h` has to follow, or the time until arrival is wrong.
 - **cs96:** upstream may change `data/pigui/modules/flight-ui/target-scanner.lua`, which we removed. Keep it removed, and take the change over into `data/pigui/modules/object-data.lua`.
 - **cs14:** the panel of cs96 must read `Scan.look`, or it shows the truth behind every mask.

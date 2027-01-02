@@ -9,6 +9,7 @@ local HullConfig = require 'HullConfig'
 local InfoView = require 'pigui.views.info-view'
 local Passengers = require 'Passengers'
 local Gravity = require 'pigui.libs.gravity'
+local EscapePod = require 'modules.EscapePod.EscapePod' -- FORK: cs98 -- CustomCodeDoc/change-sets/cs98-abandon-and-black-box.md
 local Vector2 = Vector2
 
 local ui = require 'pigui'
@@ -88,6 +89,7 @@ table.insert(equipmentWidget.tabs, 1, {
 	name = l.SHIP_INFORMATION,
 	draw = function()
 		ui.withStyleVars({ ItemSpacing = Vector2(8, 6) }, function()
+			if EscapePod.button() then ui.separator() end -- FORK: cs98
 			shipStats()
 		end)
 	end

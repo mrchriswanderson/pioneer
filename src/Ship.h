@@ -240,6 +240,7 @@ public:
 	void SetPattern(unsigned int num);
 
 	void SetLabel(const std::string &label) override;
+	Ship *MakeEmptyTwin() const; // FORK: cs98 -- CustomCodeDoc/change-sets/cs98-abandon-and-black-box.md
 	void SetShipName(const std::string &shipName);
 
 	const std::string &GetShipName() const { return m_shipName; }

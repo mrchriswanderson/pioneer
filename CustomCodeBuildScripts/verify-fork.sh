@@ -3,8 +3,8 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/verify-fork.sh
-# Version: 1.60.0
-# Changed: 2027-01-01 08:30:00 PM PST
+# Version: 1.61.0
+# Changed: 2027-01-01 09:55:00 PM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   Is this fork still in order? Run it before every hand-off and during every upstream merge.
@@ -261,6 +261,12 @@ check_guards() {
   g "cs94 each message shows its time" 1 "MessageList.time(item)" data/pigui/modules/comms.lua
   g "cs94 the date and the place stand above the messages" 1 "MessageList.heading(v, heading)" data/pigui/modules/comms.lua
   g "cs94 a button of the sidebar can have a mark" 1 "v.drawBadge, buttonPos" data/pigui/libs/sidebar.lua
+  g "cs98 each blow is measured and told" 4 'TellBlow(' src/Player.cpp
+  g "cs98 the player knows where a contact is" 1 'NoteContact(c->pos)' src/Space.cpp
+  g "cs98 the pod can leave the ship whole" 1 'MakeEmptyTwin() : nullptr' src/Player.cpp
+  g "cs98 the button is on the page of the ship" 1 'EscapePod.button()' data/pigui/modules/info-view/01-ship-info.lua
+  g "cs98 the Log Book can show the black box" 1 'includedSet.BlackBox' data/pigui/modules/info-view/06-flightlog.lua
+  g "cs98 each mission says if it ends with the ship" 5 'ShipLoss.rule(' data/modules/CargoRun/CargoRun.lua data/modules/Taxi/Taxi.lua data/modules/FindPerson/FindPerson.lua data/modules/Scoop/Scoop.lua data/modules/SearchRescue/SearchRescue.lua
   g "cs97 a ship whose engines run is drawn where it is now" 1 '!= m_game->GetTime() && IsDrawnNow(s)' src/SystemView.cpp
   g "cs97 only the clicked ship has its path" 1 'SELECTED_ORBIT && isSelected' src/SystemView.cpp
   g "cs97 what is selected gives its group the icon" 1 'm_projected.idx. == m_selectedObject' src/SystemView.cpp
@@ -492,4 +498,5 @@ echo "Total: $FAILS FAIL, $WARNS WARN"
 # 2027-01-01 - 1.58.0: Guards for cs96, and those of cs14 and cs54 follow the lines to object-data.lua.
 # 2027-01-01 - 1.59.0: Guards for cs97.
 # 2027-01-01 - 1.60.0: Guard for B-434.
+# 2027-01-01 - 1.61.0: Guards for cs98.
 #-------------------------------------------------------------------------------------/

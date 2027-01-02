@@ -57,10 +57,35 @@ local function messages(types)
 	return out -- the oldest first
 end
 
+local M = {}
+
+-- cs98: other scripts with entries of their own. 'get' gives them all, the oldest first
+local others = {}
+function M.source(kind, get) others[kind] = get end
+
+local function mixedIn(types)
+	local list, more = (types.Comms or types.Notice) and messages(types) or nil, false
+	for kind, get in pairs(others) do
+		if types[kind] then
+			if list then
+				more = true
+				for _, e in ipairs(get()) do list[#list + 1] = e end
+			else list = get() end
+		end
+	end
+	if more then
+		local place = {} -- those of the same moment keep their order
+		for i, e in ipairs(list) do place[e] = i end
+		table.sort(list, function(a, b) return a.sort_date < b.sort_date or a.sort_date == b.sort_date and place[a] < place[b] end)
+	end
+	return list
+end
+
 local getLogEntries = FlightLog.GetLogEntries
 function FlightLog:GetLogEntries(types, maximum, earliest_first)
-	if not types or not (types.Comms or types.Notice) then return getLogEntries(self, types, maximum, earliest_first) end
-	local nextEntry, list = getLogEntries(self, types, nil, earliest_first), messages(types)
+	local list = types and mixedIn(types)
+	if not list then return getLogEntries(self, types, maximum, earliest_first) end
+	local nextEntry = getLogEntries(self, types, nil, earliest_first)
 	local entry, i, step, count = nextEntry(), earliest_first and 1 or #list, earliest_first and 1 or -1, 0
 	return function()
 		if maximum and count >= maximum then return nil end
@@ -76,5 +101,8 @@ function FlightLog:GetLogEntries(types, maximum, earliest_first)
 	end
 end
 
+return M
+
 -- Change log (oldest first)
 -- 2027-01-01 - cs95: First version, for B-387.
+-- 2027-01-01 - cs98: The black box is mixed in the same way.

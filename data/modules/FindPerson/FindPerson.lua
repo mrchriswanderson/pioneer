@@ -22,6 +22,7 @@ local PlayerState = require 'PlayerState'
 
 local MissionUtils = require 'modules.MissionUtils'
 local ShipBuilder = require 'modules.MissionUtils.ShipBuilder'
+local ShipLoss = require 'ShipLoss' -- FORK: cs98 -- CustomCodeDoc/change-sets/cs98-abandon-and-black-box.md
 
 local l = Lang.GetResource 'module-findperson'
 local lc = Lang.GetResource 'core'
@@ -583,9 +584,10 @@ Event.Register("onEnterSystem", onEnterSystem)
 Event.Register("onLeaveSystem", onLeaveSystem)
 Event.Register("onPlayerDocked", onPlayerDocked)
 -- FORK: cs29 -- CustomCodeDoc/change-sets/cs29-escape-pod.md. The ship is lost and the player is in the escape pod: the person who was on board goes home alone
+local onBoard = ShipLoss.rule('FindPerson', function (mission) return mission.flavour.taxi and mission.status == "PENDING_RETURN" end) -- FORK: cs98
 Event.Register("onPlayerShipLost", function (player)
 	for ref, mission in pairs(missions) do
-		if mission.flavour.taxi and mission.status == "PENDING_RETURN" then
+		if onBoard(mission) then
 			Passengers.DisembarkPassenger(player, mission.wanted)
 			mission.wanted:UnSave()
 			mission:Remove()

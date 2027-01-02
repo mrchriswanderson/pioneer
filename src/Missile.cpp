@@ -303,6 +303,7 @@ void Missile::Explode()
 	double queryRadius = m_missileStats.effectiveRadius;
 
 	CollisionContact dummy;
+	dummy.pos = GetPosition(); // FORK: cs98 -- CustomCodeDoc/change-sets/cs98-abandon-and-black-box.md. So the shields glow on the side of the blast
 	Space::BodyNearList nearby = Pi::game->GetSpace()->GetBodiesMaybeNear(this, queryRadius);
 	for (Body *body : nearby) {
 		if (body->GetType() == ObjectType::PROJECTILE)

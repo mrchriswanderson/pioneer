@@ -334,7 +334,9 @@ local function calling()
 		ui.sameLine()
 		ui.textWrapped(say('OFFER', { who = title(o), price = cost(o), time = duration(o.seconds) }))
 	end
-	if button(l.CALL_OFF) then M.callOff() end
+	if button(l.CALL_OFF) then M.callOff() return end
+	ui.sameLine()
+	EscapePod.button() -- cs98
 end
 
 local function draw()
@@ -355,10 +357,14 @@ local function draw()
 					ui.sameLine()
 				end
 				if button(l.NOT_NOW) then hidden = true end
+				ui.sameLine()
+				EscapePod.button() -- cs98
 			elseif S.near then ui.textWrapped(say('NEAR', { ship = GoneShips.there(S.ship) and S.ship.label or S.chosen.name }))
 			elseif S.chosen then
 				ui.textWrapped(say('COMING', { who = title(S.chosen), price = cost(S.chosen), time = duration(math.max(0, S.due - Game.time)) }))
-				if button(l.CALL_OFF) then M.callOff() end
+				if button(l.CALL_OFF) then M.callOff() return end
+				ui.sameLine()
+				EscapePod.button() -- cs98
 			else calling() end
 		end)
 	end)

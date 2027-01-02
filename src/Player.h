@@ -36,7 +36,11 @@ public:
 	void DoFixspeedTakeoff(SpaceStation *from = nullptr);
 
 	virtual void SetShipType(const ShipType::Id &shipId) override;
-	void LaunchEscapePod(const ShipType::Id &podId); // FORK: cs29 -- CustomCodeDoc/change-sets/cs29-escape-pod.md
+	Ship *LaunchEscapePod(const ShipType::Id &podId, bool leaveShip); // FORK: cs29 -- CustomCodeDoc/change-sets/cs29-escape-pod.md, cs98 leaveShip
+
+	// FORK: cs98 -- CustomCodeDoc/change-sets/cs98-abandon-and-black-box.md. For the black box: what each blow does
+	virtual bool OnCollision(Body *o, Uint32 flags, double relVel) override;
+	void NoteContact(const vector3d &pos) { m_contactPos = pos; } // where the contact is that OnCollision hears of next
 
 	PlayerShipController *GetPlayerController() const;
 	//XXX temporary things to avoid causing too many changes right now
@@ -68,6 +72,11 @@ protected:
 	virtual void OnEnterHyperspace() override;
 
 private:
+	// FORK: cs98
+	void TellBlow(Body *by, const char *kind, double speed, const vector3d &where, float hullBefore, float shieldsBefore);
+	vector3d m_contactPos = vector3d(0.0);
+	bool m_inContact = false;
+
 	std::unique_ptr<ShipCockpit> m_cockpit;
 	Sound::Event m_creakSound;
 	vector3d m_atmosAccel;

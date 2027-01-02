@@ -17,12 +17,13 @@ local gray = Color(145, 145, 145)
 
 local l = Lang.GetResource("ui-core")
 local logbook = Lang.GetResource("module-logbook") -- FORK: cs19 -- CustomCodeDoc/change-sets/cs19-log-book.md
+local blackbox = Lang.GetResource("module-blackbox") -- FORK: cs98 -- CustomCodeDoc/change-sets/cs98-abandon-and-black-box.md
 
 local iconSize = ui.rescaleUI(Vector2(28, 28))
 
 local earliestFirst = true
 local exportHtml = true
-local includedSet = { System = true, Custom = true, Station = true, Mission = true, Event = true, Comms = true, Notice = false } -- FORK: cs19 Mission, Event, cs95 Comms, Notice
+local includedSet = { System = true, Custom = true, Station = true, Mission = true, Event = true, Comms = true, Notice = false, BlackBox = true } -- FORK: cs19 Mission, Event, cs95 Comms, Notice, cs98 BlackBox
 
 local function writeLogEntry( entry, formatter, write_header )
 	if write_header then
@@ -168,6 +169,7 @@ local function displayFilterOptions()
 	c,includedSet.Event = ui.checkbox(logbook.EVENTS, includedSet.Event) -- FORK: cs19
 	c,includedSet.Comms = ui.checkbox(logbook.COMMS, includedSet.Comms) -- FORK: cs95 -- CustomCodeDoc/change-sets/cs95-radio-and-notices.md
 	c,includedSet.Notice = ui.checkbox(logbook.NOTICES, includedSet.Notice) -- FORK: cs95
+	c,includedSet.BlackBox = ui.checkbox(blackbox.BLACK_BOX, includedSet.BlackBox) -- FORK: cs98
 	c,includedSet.Station = ui.checkbox(l.LOG_STATION, includedSet.Station)
 	c,includedSet.System = ui.checkbox(l.LOG_SYSTEM, includedSet.System)
 	ui.separator()

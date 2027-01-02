@@ -691,6 +691,11 @@ static int l_player_is_ship_drifting(lua_State *l)
  * Destroys the player's ship. The player flies on in an escape pod, which nothing can damage.
  *
  * > player:LaunchEscapePod(type)
+ *
+ * FORK: cs98 -- CustomCodeDoc/change-sets/cs98-abandon-and-black-box.md. With a second argument that is true nothing is destroyed:
+ * the empty ship stays behind, and is returned. Not in hyperspace.
+ *
+ * > ship = player:LaunchEscapePod(type, true)
  */
 static int l_player_launch_escape_pod(lua_State *l)
 {
@@ -698,8 +703,10 @@ static int l_player_launch_escape_pod(lua_State *l)
 	const char *type = luaL_checkstring(l, 2);
 	if (!ShipType::Get(type))
 		return luaL_error(l, "Unknown ship type '%s'", type);
-	player->LaunchEscapePod(type);
-	return 0;
+	Ship *left = player->LaunchEscapePod(type, lua_toboolean(l, 3)); // FORK: cs98
+	if (!left) return 0;
+	LuaObject<Ship>::PushToLua(left);
+	return 1;
 }
 
 template <>

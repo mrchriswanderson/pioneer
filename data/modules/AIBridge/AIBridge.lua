@@ -43,6 +43,7 @@ local Alliances = require 'modules.Alliances.Alliances' -- cs18
 local Masks = require 'modules.Masks.Masks' -- cs14
 require 'modules.PirateTypes.PirateTypes' -- cs12
 local EscapePod = require 'modules.EscapePod.EscapePod' -- cs29
+local BlackBox = require 'modules.BlackBox.BlackBox' -- cs98
 local DistressCall = require 'modules.DistressCall.DistressCall' -- cs33
 local Radio = require 'modules.AIBridge.Radio'
 
@@ -94,6 +95,8 @@ local commands = {
 	log = { args = { show = 'string', limit = 'number', skip = 'number', note = 'string' }, run = function(a)
 		if a.note then Memory.touch(); return LogBook.write(a.note) end
 		if a.show == 'radio' or a.show == 'radio_all' or a.show == 'notices' then return Radio.list(a, array()) end -- B-381, cs95
+		if a.show == 'black_box' then return BlackBox.read(a, array) end -- cs98
+		if a.show == 'last_minute' then return BlackBox.lastMinute(array) end
 		return LogBook.read(a, array)
 	end },
 
@@ -145,7 +148,7 @@ local commands = {
 
 	alliance = { args = { action = 'string', group = 'string', deal = 'string' }, run = alliance },
 
-	distress = { args = { action = 'string', offer = 'number' }, run = distressCall }, -- cs33
+	distress = { args = { action = 'string', offer = 'number', why = 'string' }, run = distressCall }, -- cs33
 
 	practice = { args = { scenario = 'string' }, run = function(a) return Practice.start(a.scenario) end },
 

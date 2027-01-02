@@ -121,9 +121,9 @@ function build(): McpServer {
   server.registerTool("pioneer_log", {
     description: "The ship's Log Book, which the player reads too: missions with their end and pay, fights, tolls, damage, fines, changed opinions, the places visited, and the captain's notes. Newest first. " +
       "With 'note' it writes a captain's note of one or two sentences, and reads nothing. " +
-      "'radio' is another list: what stations, ships and clients have said, with date, time and where our ship was. 'notices' is what our own ship has reported. 'radio_all' has both, and the lines about targets.",
+      "'radio' is another list: what stations, ships and clients have said, with date, time and where our ship was. 'notices' is what our own ship has reported. 'radio_all' has both, and the lines about targets. 'black_box' records every contact and every hit of our ship, also without damage: what, how fast, on which side, the damage, and who was flying. 'last_minute' is the flight recorder of the last ship that was lost.",
     inputSchema: z.strictObject({
-      show: z.enum(["all", "missions", "events", "notes", "travel", "radio", "notices", "radio_all"]).optional(),
+      show: z.enum(["all", "missions", "events", "notes", "travel", "radio", "notices", "radio_all", "black_box", "last_minute"]).optional(),
       limit: z.int().min(1).max(40).optional().describe("How many entries. 15 if left out, 10 for radio and notices"),
       skip: z.int().min(0).max(100000).optional().describe("Leave out this many of the newest, to read further back"),
       note: z.string().min(1).max(500).optional(),
@@ -296,10 +296,12 @@ function build(): McpServer {
   server.registerTool("pioneer_distress", {
     description: "A distress call, only for a ship without fuel: the main tank below 5%, or no star with a station in reach and none here. A station, a passing trader or a friendly band of pirates answers after minutes or hours, and brings fuel for a price. " +
       "'look' shows what is possible, the answers, or who is coming. 'call' and 'accept' ask the player first, except in full autonomy. The price is paid when the fuel is on board. 'call_off' ends it, without cost. " +
-      "After a lost ship, when 'escape_pod' is in pioneer_status: 'to_station' takes everybody to a station at once, and ends a pause.",
+      "After a lost ship, when 'escape_pod' is in pioneer_status: 'to_station' takes everybody to a station at once, and ends a pause. " +
+      "'suggest_pod' with 'why' asks the player to leave the ship in the escape pod, which costs the ship and its cargo. Only for a ship that cannot be saved or cannot get away. Only the player can say yes, also in full autonomy.",
     inputSchema: z.strictObject({
-      action: z.enum(["look", "call", "accept", "call_off", "to_station"]),
+      action: z.enum(["look", "call", "accept", "call_off", "to_station", "suggest_pod"]),
       offer: z.int().min(1).max(9).optional().describe("For 'accept': the number of the answer"),
+      why: z.string().min(1).max(300).optional().describe("For 'suggest_pod': the reason, in one or two sentences. The player reads it"),
     }), annotations: act,
   }, (args) => safely(async () => answer(await game.call("distress", args))));
 
@@ -379,3 +381,4 @@ process.on("SIGINT", leave);
 // 2026-12-31 - B-374: pioneer_wait tells only what changed.
 // 2026-12-31 - B-381: the radio messages.
 // 2027-01-01 - cs95: the notices of the ship.
+// 2027-01-01 - cs98: the black box, and 'suggest_pod'.

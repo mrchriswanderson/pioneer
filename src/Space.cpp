@@ -942,6 +942,7 @@ void Space::GenBody(const double at_time, SystemBody *sbody, FrameId fId, std::v
 static bool OnCollision(Body *o1, Body *o2, CollisionContact *c, double relativeVel)
 {
 	/* XXX: if you create a new class inheriting from Object instead of Body, this code must be updated */
+	if (Pi::player && (o1 == Pi::player || o2 == Pi::player)) Pi::player->NoteContact(c->pos); // FORK: cs98 -- CustomCodeDoc/change-sets/cs98-abandon-and-black-box.md
 	if (o1 && !o1->OnCollision(o2, c->geomFlag, relativeVel)) return false;
 	if (o2 && !o2->OnCollision(o1, c->geomFlag, relativeVel)) return false;
 	return true;

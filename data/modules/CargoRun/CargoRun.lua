@@ -16,6 +16,7 @@ local PlayerState = require 'PlayerState'
 
 local MissionUtils = require 'modules.MissionUtils'
 local ShipBuilder = require 'modules.MissionUtils.ShipBuilder'
+local ShipLoss = require 'ShipLoss' -- FORK: cs98 -- CustomCodeDoc/change-sets/cs98-abandon-and-black-box.md
 
 local l = Lang.GetResource("module-cargorun")
 local lc = Lang.GetResource 'core'
@@ -889,9 +890,10 @@ Event.Register("onEnterSystem", onEnterSystem)
 Event.Register("onLeaveSystem", onLeaveSystem)
 Event.Register("onPlayerDocked", onPlayerDocked)
 -- FORK: cs29 -- CustomCodeDoc/change-sets/cs29-escape-pod.md. The ship is lost and the player is in the escape pod: missions whose cargo was on board end
+local onBoard = ShipLoss.rule('CargoRun', function (mission) return not mission.pickup or mission.cargo_picked_up end) -- FORK: cs98
 Event.Register("onPlayerShipLost", function ()
 	for ref, mission in pairs(missions) do
-		if not mission.pickup or mission.cargo_picked_up then
+		if onBoard(mission) then
 			mission:Remove()
 			missions[ref] = nil
 		end
