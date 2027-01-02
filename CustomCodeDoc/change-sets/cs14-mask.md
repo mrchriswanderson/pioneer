@@ -1,6 +1,6 @@
 ---
 name: cs14-mask
-description: Change set cs14 -- the mask, a device with which a ship looks stronger or weaker to a scan than it is, for the player and for pirates. Read it before you change Masks.lua, Scan.lua or the target scanner on the screen.
+description: Change set cs14 -- the mask, a device with which a ship looks stronger or weaker to a scan than it is, for the player and for pirates. Read it before you change Masks.lua, Scan.lua or the data panel on the screen.
 metadata:
   status: draft -- for Chris to review
   owner: Chris
@@ -60,7 +60,7 @@ There are no dice. Three things add up to the **look**, and the simple mask has 
 
 ## 5. The screen and the copilot
 
-- The target scanner on the screen reads the same report, and has one more row: "As reported", "Does not add up" or "Wears a mask".
+- The panel on the screen reads the same report, and has one more row: "As reported", "Does not add up" or "Wears a mask".
 - `scan` gives the AI captain a `mask` warning at the same moments, and the number of places its type has for guns and devices. The game says no more than that: to compare is the captain's work.
 - `fight` with the action `mask` sets our own. **The player is asked before "lamb"**, because it invites pirates, but not in combat practice. The window has a list to set it by hand.
 - Two practice fights: `stranger`, one of three ships by chance (honest, lion or lamb), and `mask`, the scavenger with a mask on board of your damaged ship.
@@ -69,7 +69,7 @@ There are no dice. Three things add up to the **look**, and the simple mask has 
 
 | File | Holds |
 | --- | --- |
-| `data/pigui/modules/flight-ui/target-scanner.lua` | Upstream's. The panel reads the report |
+| `data/pigui/modules/object-data.lua` | Of [cs96](cs96-data-panel.md), before it `target-scanner.lua` of upstream. The panel reads the report |
 | `data/modules/Masks/Masks.lua`, `data/lang/module-masks/en.json` | The device, its cost, the pirates who wear one |
 | `data/modules/AIBridge/Scan.lua` | Of cs08. Look against mask, the false values, the truth after a fight |
 | `data/modules/PirateTypes/PirateTypes.lua` | Of cs12. Sec. 4 |
@@ -104,4 +104,5 @@ In hidden test copies, 2026-12-28:
 
 | When | What |
 | --- | --- |
+| 2027-01-01 | The panel is the one of [cs96](cs96-data-panel.md). |
 | 2026-12-28 | First version. |

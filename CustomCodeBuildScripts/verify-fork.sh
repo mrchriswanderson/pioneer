@@ -3,8 +3,8 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/verify-fork.sh
-# Version: 1.58.0
-# Changed: 2027-01-01 06:40:00 PM PST
+# Version: 1.59.0
+# Changed: 2027-01-01 05:49:33 PM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   Is this fork still in order? Run it before every hand-off and during every upstream merge.
@@ -159,15 +159,15 @@ check_guards() {
   g "cs12 a pirate of a type decides by itself when it is hit" 1 'and not PirateTypes.has(ship) then' data/modules/Pirates.lua
   g "cs12 markers in Pirates.lua" 3 'FORK: cs12' data/modules/Pirates.lua
   g "cs11 markers in Pirates.lua" 2 'FORK: cs11' data/modules/Pirates.lua
-  g "cs14 the scanner on the screen reads the report" 1 'local report = Scan.look(target)' data/pigui/modules/flight-ui/target-scanner.lua
+  g "cs14 the panel on the screen reads the report" 1 "function read.report(ship) return Scan.look(ship) end" data/pigui/modules/object-data.lua
   g "cs14 every maker of ships may give a pirate a mask" 1 "template.role == 'pirate' and Engine.rand" data/modules/Masks/Masks.lua
-  g "cs14 markers in target-scanner.lua" 5 'FORK: cs14' data/pigui/modules/flight-ui/target-scanner.lua
   g "cs15 enemies attack on sight" 1 "or s.status == 'ORBIT' and Standing.hunts(p)" data/modules/Pirates.lua
   g "cs15 markers in Pirates.lua" 2 'FORK: cs15' data/modules/Pirates.lua
   g "cs15 the last shot is no first shot" 0 'S.hostile\[ship\], S.shot\[ship\], S.runs\[ship\] = nil' data/modules/Standing/Standing.lua
   g "cs15 a pirate gets its band from the template" 1 '== ShipTemplates.GenericPirate and M.band()' data/modules/Standing/Standing.lua
   g "cs18 a deal lets the player pass" 1 '^Standing.passes = M.with' data/modules/Alliances/Alliances.lua
   g "cs18 markers in StoryMissions.lua" 2 'FORK: cs18' data/modules/StoryMissions/StoryMissions.lua
+  g "cs18 the police leave the player alone after a fight" 1 'not onOurSide and enemy:GetCurrentAICommand' data/modules/PolicePatrol/PolicePatrol.lua
   g "cs16 every ship gets its shape and the limits of its crew" 1 'm_propulsion->SetTurning(turning);' src/Ship.cpp
   g "cs16 a turn uses the shape of the body" 1 'GetAngularResponse(m_torque)' src/DynamicBody.cpp
   g "cs16 the limits bind the flight computer" 1 'rate > m_turning.maxRate' src/ship/Propulsion.cpp
@@ -254,13 +254,18 @@ check_guards() {
   g "cs54 the map forgets a cloud that is gone" 1 'if (IsBodyGone(\*m_map->GetSelectedObject(), true))' src/SystemView.cpp
   g "cs62 the overview shows a body in the system map" 1 'ui.selectable(luc.SHOW_IN_SYSTEM_MAP' data/pigui/modules/system-view-ui.lua
   g "cs62 scripts can zoom the system map" 1 '"ZoomToDistance", l_systemview_zoom_to_distance' src/lua/LuaSystemView.cpp
-  g "cs54 the panel and the menu look first" 2 'FORK: cs54' data/pigui/modules/system-view-ui.lua
+  g "cs54 the menu looks first" 1 'FORK: cs54' data/pigui/modules/system-view-ui.lua
   g "cs72 the target has the color of its pilot on the flight screen" 1 "Destination.markGroups(" data/pigui/views/game.lua
   g "cs87 the autopilot says that it asks, and that it begins to dock" 2 'LuaEvent::Queue("onAutopilotStep", ship,' src/ShipAICmd.cpp
   g "cs87 the autopilot says that it has arrived" 1 'LuaEvent::Queue("onAutopilotStep", this, "reached"' src/Ship-AI.cpp
   g "cs94 each message shows its time" 1 "MessageList.time(item)" data/pigui/modules/comms.lua
   g "cs94 the date and the place stand above the messages" 1 "MessageList.heading(v, heading)" data/pigui/modules/comms.lua
   g "cs94 a button of the sidebar can have a mark" 1 "v.drawBadge, buttonPos" data/pigui/libs/sidebar.lua
+  g "cs96 only one place looks at the other ship's hull for the screen" 0 "GetHullPercent\|GetShieldsPercent" data/pigui/modules/object-data.lua
+  g "cs96 the system map shows the same lines" 1 "ObjectPanel.draw(data" data/pigui/modules/system-view-ui.lua
+  g "cs96 a click on the map opens the panel, and lists what shares the spot" 3 "leftSidebar:MakeActive(infoView) end\|list_at = ui.getTime()" data/pigui/modules/system-view-ui.lua
+  g "cs96 a missile is a combat target on the radar" 1 "target.body:IsMissile() then -- FORK: cs96" data/pigui/modules/radar.lua
+  g "cs96 a missile is a combat target in the list" 1 "setTarget(b) -- FORK: cs96" data/pigui/views/game.lua
   g "cs95 Comms leaves out the notices of the ship" 1 "MessageList.isNotice(v)" data/pigui/modules/comms.lua
   g "cs95 the game saves the newest of each kind of message" 1 "Game.CommsLinesToSave()" data/libs/Game.lua
   g "cs95 the Log Book can show the radio and the notices" 2 "ui.checkbox(logbook.COMMS\|ui.checkbox(logbook.NOTICES" data/pigui/modules/info-view/06-flightlog.lua
@@ -478,5 +483,6 @@ echo "Total: $FAILS FAIL, $WARNS WARN"
 # 2027-01-01 - 1.55.0: Guards for cs87.
 # 2027-01-01 - 1.56.0: Guards for cs94.
 # 2027-01-01 - 1.57.0: Guards for cs95.
-# 2027-01-01 - 1.58.0: Guard for B-434.
+# 2027-01-01 - 1.58.0: Guards for cs96, and those of cs14 and cs54 follow the lines to object-data.lua.
+# 2027-01-01 - 1.59.0: Guard for B-434.
 #-------------------------------------------------------------------------------------/

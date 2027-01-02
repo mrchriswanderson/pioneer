@@ -12,6 +12,19 @@ metadata:
 **What this is.** One section for each release, from r3.2 on, with the result of its full run. What the tests check, and how the full run goes: [testing.md](testing.md).
 **What this is not:** the results of the single changes. Those are in their pull requests.
 
+## r3.2.1
+
+**The code of the release:** r3.2 with one repair, for time that stayed at 1x (B-428, [issue 480](https://github.com/mrchriswanderson/pioneer/issues/480)). Tested on 2027-01-01 on a Mac with Apple silicon, in hidden windows.
+
+**In short:** what the repair touches passed. The other tests did not run again. Their last results are those of r3.2, below.
+
+| Test | Result |
+| --- | --- |
+| `unit` | Passed, 28 of 28 |
+| `time-back` | Passed. 1,000x runs 17 ms after it is asked for. With r3.2 time is still at 1x after 2 seconds |
+| `autopilot-arrival` | Passed. Docked at Thebe with 100% hull |
+| The packed app | It starts, opens a new game, and opens two games saved with r3.1 and three saved with r3.2. In each, time ran for 30 seconds of game time, and the game could be saved again. The published download did the same with two games of each. The fifth, an autosave of r3.2, was tried only with the build before the tag |
+
 ## r3.2
 
 **The code of the release:** `5ae5f3145` (2027-01-01). Tested on a Mac with Apple silicon, one test after the other, all in hidden windows.

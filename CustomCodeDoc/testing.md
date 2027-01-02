@@ -51,12 +51,14 @@ Expected at the end: `Total: 0 FAIL, 52 PASS`, with one PASS for each script in 
 | `ai-radio` | The AI copilot gets each radio message once, an important one at once, and none about the target. Its list has date, time and place, also after a load. A refused docking ends its wait at once | 240 s |
 | `autopilot-says` | The autopilot and the AI copilot land at a port, dock at a station in orbit and fly to a moon. Each asks the station before it answers, and says once what it does, in its own color. The AI hears it, without the lines about a target. `FLIGHTS=1,4` flies only these. Not run yet | 900 s |
 | `message-list` | The list of messages shows the date, the place and the time of each message, and its button the number that is not read, also after loading. Opening the list takes the number away | 120 s |
+| `data-panel` | A click on each kind of object, on the radar and through the window, shows its lines, with each level of scanner. The system map shows the same. A moved panel keeps its place after a restart | 200 s |
 | `radio-and-notices` | Comms has only what somebody says. The notices of the ship float beside it, at most four, and go away. The Log Book has both, also after a load | 150 s |
 | `ai-pictures` | The AI gets a picture in flight and of the system map without ships, in the right size. It gets none too soon, with ships on the map, with the settings open, or when the player has switched it off. F12 works, and only the newest 40 stay | 150 s |
 | `flight-recorder` | The AI asks how the ship moves: docked, on a trip, and while the ship turns on and on. The warning wakes a call that waits, another call is answered meanwhile, and after damage the last minute is in the log | 150 s |
 | `slow-moves` | A heavy ship moves slowly without the autopilot: it holds still in a station that turns, stops before a wall, turns beside it, and leaves through the exit from point to point. The AI does the same over the web server, and wrong orders are refused. Above the ground, and after loading a game that was saved during a move | 600 s |
 | `time-back` | The autopilot slows time from 10000x to 1000x, something sets it to 1x, and then 1000x is asked for. It comes back in less than 2 seconds | 400 s |
 | `fight-follow` | A Sinonatrix fights a Pumpkinseed that flies off and brakes harder than it can. It follows, and never thrusts backward. When the two come together too fast, it brakes | 240 s |
+| `police-after-fight` | A police patrol leaves the player alone after both fought pirates, also when the autopilot still has the order to attack. It attacks a player who shoots at a peaceful ship | 900 s |
 | `first-shot` | Whoever destroys a pirate that attacked loses points for the kill only. A first shot at a peaceful one counts once, also when it destroys the ship | 240 s |
 | `gone-ships` | Ships that disappear are taken off the lists of our scripts: no warning at saving, and the game loads. A saved game that was damaged before cs47 loads too | 180 s |
 | `autopilot-arrival` | The autopilot flies from Amalthea to Thebe at 100x and brakes in time. Time slows down and comes back, and the AI hears it and overrules it | 800 s |
@@ -125,10 +127,12 @@ A correction after the full run needs the tests of what it touches again, and th
 
 | When | What |
 | --- | --- |
+| 2027-01-01 | `data-panel`. |
 | 2027-01-01 | `radio-and-notices`. |
 | 2027-01-01 | `message-list`. |
 | 2027-01-01 | `autopilot-says`. |
 | 2027-01-01 | `fight-follow`. |
+| 2027-01-01 | `police-after-fight`. |
 | 2027-01-01 | `time-back`. |
 | 2027-01-01 | `first-shot`. |
 | 2027-01-01 | `slow-moves` turns beside a wall in three bays (B-413), and its limit is 900 seconds. |

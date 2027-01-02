@@ -15,6 +15,7 @@ local ShipDef = require 'ShipDef'
 local M = {}
 
 local SHIELD_T = 10         -- one shield generator holds as much damage as 10 t of hull
+M.SHIELD_T = SHIELD_T       -- cs96: the panel turns the tons back into a number of generators
 local GUN_RANGE = 4000      -- metres. The combat autopilot of the game fires only when it is closer
 local SCAN_FRESH_S = 5
 local BEAM = 0.45           -- a beam laser does this much of what its numbers promise. Measured (cs08)

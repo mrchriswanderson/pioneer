@@ -6,15 +6,10 @@ local Engine = require 'Engine'
 local Event = require 'Event'
 local Lang = require 'Lang'
 local ui = require 'pigui'
-local Format = require 'Format'
-local Gravity = require 'pigui.libs.gravity'
-local SpaceStation = require 'SpaceStation'
-local ShipDef = require 'ShipDef'
 local Constants = _G.Constants
 
 local Vector2 = _G.Vector2
 local lc = Lang.GetResource("core")
-local ls = Lang.GetResource("ships")
 local luc = Lang.GetResource("ui-core")
 local layout = require 'pigui.libs.window-layout'
 local Sidebar = require 'pigui.libs.sidebar'
@@ -24,6 +19,8 @@ local FindMyShip = require 'pigui.modules.find-my-ship' -- FORK: cs38 -- CustomC
 local AiButton = require 'pigui.modules.ai-button' -- FORK: cs55 -- CustomCodeDoc/change-sets/cs55-ai-button.md
 
 local Destination = require 'pigui.modules.destination' -- FORK: cs57 -- CustomCodeDoc/change-sets/cs57-destination.md
+local ObjectData = require 'pigui.modules.object-data' -- FORK: cs96 -- CustomCodeDoc/change-sets/cs96-data-panel.md
+local ObjectPanel = require 'pigui.modules.object-panel' -- FORK: cs96
 
 local player = nil
 local colors = ui.theme.colors
@@ -291,11 +288,6 @@ end
 -- Helper functions
 --
 
-local function textIcon(icon, tooltip)
-	ui.icon(icon, Vector2(ui.getTextLineHeight()), svColor.FONT, tooltip)
-	ui.sameLine()
-end
-
 local function showDvLine(leftIcon, resetIcon, rightIcon, key, Formatter, leftTooltip, resetTooltip, rightTooltip)
 	local wheel = function()
 		if ui.isItemHovered() then
@@ -349,181 +341,7 @@ local function timeButton(icon, tooltip, factor)
 	return active
 end
 
--- Format the mass in tonnes
--- The ui.Format() function reformats the units whereas we always want to
--- display using tonnes.
-local function formatMass(massInTonnes)
-	return string.format("%d %s", massInTonnes or 0, lc.UNIT_TONNES)
-end
-
--- cache some data to reduce per-frame overheads
-local data_cache = {
-	body = {},
-	prev_body = nil
-}
-
-local function appendPlayerTWR(data, systemBody)
-	if not player then return data end
-
-	local out = {}
-	for _, row in ipairs(data) do
-		table.insert(out, row)
-		if row.name == lc.SURFACE_GRAVITY then
-			table.insert(out, {
-				name = luc.TWR_AT_SURFACE,
-				icon = icons.body_radius,
-				value = ui.Format.TWR(player:GetAcceleration("up") / (Gravity.GetSurfaceGravity(systemBody) or math.huge), 2),
-			})
-		end
-	end
-	return out
-end
-
--- populate a data structure with information about the currently selected body
-local function getObjectData(obj)
-	local isSystemBody = obj.base == Projectable.SYSTEMBODY
-	local body = obj.ref
-
-	local data = {}
-
-	--SystemBody data is static so we use cache
-	--Ship data migh be dynamic in the future
-	if isSystemBody and data_cache.prev_body == body then
-		data = data_cache.body
-	else
-		data_cache.prev_body = body
-
-		if isSystemBody then -- system body
-			local parent = body.parent
-			local starport = body.superType == "STARPORT"
-			local surface = body.type == "STARPORT_SURFACE"
-			local sma = body.semiMajorAxis
-			local semimajoraxis = nil
-			if sma and sma > 0 then
-				semimajoraxis = ui.Format.Distance(sma)
-			end
-			local rp = body.rotationPeriod * 24 * 60 * 60
-			local op = body.orbitPeriod * 24 * 60 * 60
-			local pop = math.round(body.population * 1e9)
-			local techLevel = starport and SpaceStation.GetTechLevel(body) or nil
-			if techLevel == 11 then
-				techLevel = luc.MILITARY
-			end
-			data = {
-				{ name = lc.MASS, icon = icons.body_radius,
-					value = (not starport) and ui.Format.Mass(body.mass) or nil },
-				{ name = lc.RADIUS, icon = icons.body_radius,
-					value = (not starport) and ui.Format.Distance(body.radius) or nil },
-				{ name = lc.SURFACE_TEMPERATURE, icon = icons.temperature,
-					value = (not starport) and ui.Format.Temperature(body.averageTemp) or nil },
-				{ name = lc.SURFACE_PRESSURE, icon = icons.pressure,
-					value = (not starport) and ui.Format.Pressure(body.surfacePressure) or nil },
-				{ name = lc.SURFACE_GRAVITY, icon = icons.body_radius,
-					value = (not starport) and ui.Format.Speed(body.gravity, true).."²"..
-												" ("..ui.Format.Gravity(body.gravity / 9.80665)..")" or nil },
-				{ name = lc.ESCAPE_VELOCITY, icon = icons.body_radius,
-					value = (not starport) and ui.Format.Speed(body.escapeVelocity , true) or nil },
-				{ name = lc.MEAN_DENSITY, icon = icons.body_radius,
-					value = (not starport) and ui.Format.Number(body.meanDensity, 0).." "..lc.UNIT_DENSITY or nil },
-				{ name = lc.ORBITAL_PERIOD, icon = icons.body_orbit_period,
-					value = op and op > 0 and ui.Format.Duration(op, 2) or nil },
-				{ name = lc.DAY_LENGTH, icon = icons.body_day_length,
-					value = rp > 0 and ui.Format.Duration(rp, 2) or nil },
-				{ name = luc.ORBIT_APOAPSIS, icon = icons.body_semi_major_axis,
-					value = (parent and not surface) and ui.Format.Distance(body.apoapsis) or nil },
-				{ name = luc.ORBIT_PERIAPSIS, icon = icons.body_semi_major_axis,
-					value = (parent and not surface) and ui.Format.Distance(body.periapsis) or nil },
-				{ name = lc.SEMI_MAJOR_AXIS, icon = icons.body_semi_major_axis,
-					value = semimajoraxis },
-				{ name = lc.ECCENTRICITY, icon = icons.body_semi_major_axis,
-					value = (parent and not surface) and string.format("%0.2f", body.eccentricity) or nil },
-				{ name = lc.AXIAL_TILT, icon = icons.body_semi_major_axis,
-					value = (not starport) and string.format("%0.2f", body.axialTilt) or nil },
-				{ name = lc.POPULATION, icon = icons.personal,
-					value = pop > 0 and ui.Format.NumberAbbv(pop) or nil },
-				{ name = luc.TECH_LEVEL, icon = icons.equipment,
-					value = starport and techLevel or nil }
-			}
-
-			--change the internal cached data only when new is fully built
-			--prevents additional flickering
-			data_cache.body = data
-
-		elseif obj.ref:IsShip() then -- physical body
-			---@cast body Ship
-			-- TODO: the advanced target scanner should add additional data here,
-			-- but we really do not want to hardcode that here. there should be
-			-- some kind of hook that the target scanner can hook into to display
-			-- more info here.
-			-- This is what should be inserted:
-			local shipdef = ShipDef[body.shipId]
-			table.insert(data, { name = luc.SHIP_TYPE, value = ls[shipdef.i18n_key] })
-			if (player["target_scanner_level_cap"] or 0) > 0 then
-				local hd = body:GetInstalledHyperdrive()
-				table.insert(data, { name = luc.HYPERDRIVE, value = hd and hd:GetName() or lc.NO_HYPERDRIVE })
-				table.insert(data, { name = luc.MASS, value = Format.MassTonnes(body.staticMass) })
-				table.insert(data, { name = luc.CARGO, value = Format.MassTonnes(body.usedCargo) })
-			end
-		elseif obj.ref:IsHyperspaceCloud() then
-			---@cast body HyperspaceCloud
-			local hypercloud_level = (player["hypercloud_analyzer_cap"] or 0)
-			local ship = body:GetShip()
-			local shipdef = ship and ShipDef[ship.shipId] -- FORK: cs54 -- an empty cloud has no ship
-			-- TODO: different levels of hypercloud analyser should provide
-			-- increasingly detailed amounts of information.
-			if hypercloud_level > 0 and ship then
-				local _,systemName = ship:GetHyperspaceDestination()
-				local systemLabel = body:IsArrival() and luc.HUD_HYPERSPACE_ORIGIN or luc.HUD_HYPERSPACE_DESTINATION
-				table.insert(data, { name = luc.SHIP_TYPE, value = ls[shipdef.i18n_key] })
-				table.insert(data, { name = luc.HUD_MASS, value = formatMass(ship.staticMass) })
-				table.insert(data, { name = systemLabel, value = systemName })
-				table.insert(data, { name = luc.HUD_ARRIVAL_DATE, value = ui.Format.Datetime(body:GetDueDate()) })
-			end
-		else
-			data = {}
-		end
-	end
-
-	if isSystemBody then
-		return appendPlayerTWR(data, body)
-	end
-	return data
-end
-
--- render a two-column dataset
-local function tabular(data, maxSize)
-	if data and #data > 0 then
-		ui.columns(2, "Attributes", false)
-		local nameWidth = 0
-		local valueWidth = 0
-
-		for _,item in pairs(data) do
-			if item.value then
-				local nWidth = ui.calcTextSize(item.name).x + ui.getItemSpacing().x
-				local vWidth = ui.calcTextSize(item.value).x + ui.getItemSpacing().x
-				if ui.getColumnWidth() < nWidth then
-					textIcon(item.icon or icons.info, item.name)
-				else
-					ui.text(item.name)
-				end
-				ui.nextColumn()
-				ui.text(item.value)
-				ui.nextColumn()
-
-				nameWidth = math.max(nameWidth, nWidth)
-				valueWidth = math.max(valueWidth, vWidth)
-			end
-		end
-		if maxSize > 0 and nameWidth + valueWidth > maxSize then
-			-- first of all, we want to see the values, but the keys should not be too small either
-			nameWidth = math.max(maxSize - valueWidth, maxSize * 0.1)
-		end
-		ui.setColumnWidth(0, nameWidth)
-
-		-- reset columns
-		ui.columns(1)
-	end
-end
+-- FORK: cs96 -- the lines about the selected object were here. They are in object-data.lua, for the flight screen too
 
 local _getBodyIcon = require 'pigui.modules.flight-ui.body-icons'
 local function getBodyIcon(obj, forWorld, isOrrery)
@@ -653,6 +471,17 @@ local settingsView = {
 	end
 }
 
+-- FORK: cs96 -- what a click on it does on the flight screen
+local function setTarget(body)
+	if body:IsShip() or body:IsMissile() then
+		if player:GetNavTarget() == body then player:SetNavTarget(nil) end
+		player:SetCombatTarget(body)
+	else
+		player:SetNavTarget(body)
+	end
+	ui.playSfx("OK")
+end
+
 ---@type UI.Sidebar.Module
 local infoView = {
 	icon = icons.info,
@@ -673,18 +502,21 @@ local infoView = {
 		local obj = systemView:GetSelectedObject()
 
 		if obj ~= nil and obj.ref ~= nil then
-			local isSystemBody = obj.base == Projectable.SYSTEMBODY
 			local body = obj.ref
 
-			if isSystemBody then
-				ui.textWrapped(body.astroDescription)
-
-				ui.separator()
+			-- FORK: cs96 -- the same lines as on the flight screen
+			local data = ObjectData.of(body)
+			ui.textWrapped(data.kind)
+			ui.separator()
+			ui.spacing()
+			if data.body and math.abs((systemView:GetOrbitPlannerTime() or Game.time) - Game.time) > 60 then ui.textColored(colors.fontDim, 'Distance, speed and orbit are for now') end -- the map shows another time
+			ObjectPanel.draw(data, ui.getContentRegion().x - ui.getWindowPadding().x, true)
+			if data.body and data.body ~= player then
 				ui.spacing()
+				if ui.button('Set as target') then setTarget(data.body) end
+				ui.sameLine()
+				ObjectPanel.flyButton(data.body)
 			end
-
-			local data = getObjectData(obj)
-			tabular(data, 0)
 		else
 			ui.textColored(colors.fontDim, lc.SELECT_A_TARGET .. "...")
 		end
@@ -1004,6 +836,54 @@ local function showInSystemMap(body)
 	systemView:ViewSelectedObject()
 end
 
+-- FORK: cs96 -- the same from the flight screen, for ships and hyperspace clouds too. The map forgets its selection when it goes to another
+-- star system, so this waits until it is there
+local show_next
+ObjectPanel.showOnMap = function(body)
+	systemView:SetSystemSelectionMode("CURRENT_SYSTEM")
+	show_next = body
+	Game.SetView("SystemView")
+end
+local function showNext()
+	if not show_next or not systemView:GetSystem() or systemView:GetSystem().path ~= Game.system.path then return end
+	local body = show_next
+	show_next = nil
+	if not body:exists() then return end
+	if not infoView.active and not leftSidebar.active then leftSidebar:MakeActive(infoView) end
+	if body:GetSystemBody() then return showInSystemMap(body:GetSystemBody()) end
+	local isShip = body:IsShip()
+	local display = isShip and shipDisplayMode or cloudDisplayMode
+	if not display.doDisplay then display:toggleDisplay() end
+	systemView:SetDisplayMode("Orrery")
+	selectedObject = body
+	systemView:SetSelectedObject(Projectable.OBJECT, isShip and Projectable.SHIP or Projectable.BODY, body)
+	systemView:ZoomToDistance(math.max(player:DistanceTo(body) * 2, 1e7)) -- our ship stays in view
+	systemView:ViewSelectedObject()
+end
+
+-- FORK: cs96 -- several things on one spot: a click takes the main one, and a list offers the others. A double click zooms in, so the list
+-- waits until it is sure that there is no second click
+local LIST_AFTER_S = 0.35
+local list_objects, list_at
+local function drawList()
+	if list_at and ui.getTime() > list_at then
+		list_at = nil
+		ui.openPopup("system-view-ui-list")
+	end
+	ui.popup("system-view-ui-list", function()
+		for i, object in ipairs(list_objects or {}) do
+			if object.base == Projectable.SYSTEMBODY or object.ref:exists() then
+				ui.icon(getBodyIcon(object), bodyIconSize, getColor(object))
+				ui.sameLine()
+				if ui.selectable(ObjectData.short(object.ref) .. "##" .. i, object.ref == selectedObject, {}) then
+					selectedObject = object.ref
+					systemView:SetSelectedObject(object.type, object.base, object.ref)
+				end
+			end
+		end
+	end)
+end
+
 local popup_object
 function makePopup()
 	ui.popup("system-view-ui-popup", function()
@@ -1069,6 +949,7 @@ local function displayOnScreenObjects()
 	local objects_grouped = systemView:GetProjectedGrouped(collapse, 1e64)
 
 	local hoveredObject = nil
+	local hoveredObjects = nil -- FORK: cs96 -- all that share its spot
 	local was_hovered = false
 	local atlas_label_objects = {}
 	local destination, who = Destination.flight() -- FORK: cs57
@@ -1164,10 +1045,12 @@ local function displayOnScreenObjects()
 		-- mouse release handler for left button
 		if mouseover and mainObject.type == Projectable.OBJECT then
 			hoveredObject = mainObject
+			hoveredObjects = isOrrery and group.objects -- FORK: cs96
 		end
 		objectCounter = objectCounter + 1
 	end
 	makePopup()
+	drawList() -- FORK: cs96
 	if not was_hovered then expanded_hover_body = nil end
 
 	-- atlas body labels have to be drawn after icons for proper ordering
@@ -1186,6 +1069,13 @@ local function displayOnScreenObjects()
 			selectedObject = hoveredObject.ref
 			systemView:SetSelectedObject(hoveredObject.type, hoveredObject.base, hoveredObject.ref)
 			if ui.isMouseDoubleClicked(0) then systemView:ViewSelectedObject() end
+			-- FORK: cs96 -- a click always opens the panel. Not when the trade panel is open, which shows the selected station too
+			if not infoView.active and not leftSidebar.active then leftSidebar:MakeActive(infoView) end
+			list_objects, list_at = {}, nil
+			for _, object in ipairs(hoveredObjects or {}) do
+				if object.type == Projectable.OBJECT and object.base ~= Projectable.PLANNER then table.insert(list_objects, object) end
+			end
+			if #list_objects > 1 and not ui.isMouseDoubleClicked(0) then list_at = ui.getTime() + LIST_AFTER_S end
 		else
 			selectedObject = nil
 			systemView:ClearSelectedObject()
@@ -1227,6 +1117,7 @@ local function displaySystemViewUI(delta_t, refresh)
 	if not ui.shouldDrawUI() then return end
 
 	player = Game.player
+	showNext() -- FORK: cs96
 
 	if ui.isKeyReleased(ui.keys.tab) then
 		systemViewLayout.enabled = not systemViewLayout.enabled

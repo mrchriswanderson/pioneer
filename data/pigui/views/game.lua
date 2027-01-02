@@ -91,6 +91,7 @@ end
 local getBodyIcon = require 'pigui.modules.flight-ui.body-icons'
 local Rocks = require 'Rocks' -- FORK: cs52
 local Destination = require 'pigui.modules.destination' -- FORK: cs72 -- CustomCodeDoc/change-sets/cs72-clear-target.md
+local ObjectData = require 'pigui.modules.object-data' -- FORK: cs96 -- CustomCodeDoc/change-sets/cs96-data-panel.md
 
 local function setTarget(body)
 	if body:IsShip() or body:IsMissile() then
@@ -173,13 +174,8 @@ local function displayOnScreenObjects()
 				ui.icon(getBodyIcon(b, true), small_iconsize, colors.frame)
 				ui.sameLine()
 				ui.alignTextToLineHeight(small_iconsize.y)
-				if ui.selectable(Rocks.label(b) .. "##" .. tostring(b), b == navTarget, {}) then
-					if b:IsShip() then
-						player:SetCombatTarget(b)
-					else
-						player:SetNavTarget(b)
-						ui.playSfx("OK")
-					end
+				if ui.selectable(ObjectData.short(b) .. "##" .. tostring(b), b == navTarget, {}) then -- FORK: cs96
+					setTarget(b) -- FORK: cs96: a missile is a combat target here too
 					if ui.ctrlHeld() then
 						-- also set follow-target target on ctrl-click
 						player:SetFollowTarget(b)

@@ -201,7 +201,7 @@ Today four places show ships, each in its own way, and all of them know the exac
 | **The radar screen** | 1,000,000 km | `data/pigui/modules/radar.lua:20`, `:275` |
 | **The marks in space**, through the window | 1,000 km | `data/pigui/views/game.lua:33` |
 | **The map of the star system** | Everywhere | `SystemView::RefreshShips`, `src/SystemView.cpp:136` |
-| **The target scanner** | Any distance, once a ship is chosen | `data/pigui/modules/flight-ui/target-scanner.lua` |
+| **The target scanner** | Any distance, once a ship is chosen | `data/pigui/modules/object-data.lua` |
 
 **From r4 all four read one list: the tracks of your ship.** The AI and the programs read the same one. In r3.1 the AI gets what the screen shows. That step stays useful: in r4 the list behind both is replaced once. If one of the four is forgotten,
 the sensors are worth nothing, because everybody looks there.
@@ -1299,6 +1299,7 @@ Chris, 2026-12-30: "Have a bunch of different elements and other things and add 
 
 | When | What |
 | --- | --- |
+| 2027-01-01 | Sec. 5.5 is built as [cs96](change-sets/cs96-data-panel.md), without what needs the sensors. They change only the table `read` in `data/pigui/modules/object-data.lua`. |
 | 2027-01-01 | The release of the sensors without the ship computer is r4.4 now, and was r4.3 (Chris). Older rows keep the release of their day. |
 | 2026-12-31 | Decided (Chris): the sensors that work without the ship computer come in r4.3, B-227 and B-238 in r5. |
 | 2026-12-31 | New, sec. 7.1: which sensor work needs the ship computer, which is in r5 now (Chris). The recommendation is a proposal. |

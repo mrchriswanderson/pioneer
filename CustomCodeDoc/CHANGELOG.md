@@ -27,6 +27,30 @@ metadata:
 
 - [cs25](change-sets/cs25-fight-dodging.md): when an enemy flew past and braked harder than our ship can, our ship thrust backward, stayed kilometers away and didn't hit. Now it follows. It applies to every pilot with the fight autopilot, also pirates. From the original Pioneer, and in r3.2 too.
 
+## 2027-01-01 -- A police patrol leaves us alone after a fight, for r4
+
+**Work item:** B-436, [issue 495](https://github.com/mrchriswanderson/pioneer/issues/495)
+**Status:** `LIVE-VERIFIED` in hidden games
+
+- [cs18](change-sets/cs18-alliances.md) sec. 7.1: a patrol attacked any ship whose autopilot had the order to attack, also the player after a fight that both had won. Now it leaves out the player and the ships that help the player.
+
+## 2027-01-01 -- One data panel for everything you click, for r4
+
+**Work item:** B-389, [issue 405](https://github.com/mrchriswanderson/pioneer/issues/405). B-237. B-399, [issue 149](https://github.com/mrchriswanderson/pioneer/issues/149)
+**Status:** `COMMITTED`
+
+- [cs96](change-sets/cs96-data-panel.md): a click on any object shows its panel, on the flight screen and on the system map, with the same lines. It can be moved, and it says what a better scanner would show.
+- The advanced target scanner shows guns, shield generators and missiles on the screen.
+- A missile that is clicked on the radar is the combat target now, and a dot is easier to hit.
+
+## 2027-01-01 -- r3.2.1 is published
+
+**Work item:** B-428, [issue 480](https://github.com/mrchriswanderson/pioneer/issues/480)
+**Status:** `LIVE-VERIFIED`, by scripts only
+
+- [r3.2.1](https://github.com/mrchriswanderson/pioneer/releases/tag/r3.2.1), from `e1be82d74` on the branch `release/r3.2.1`: the code of r3.2 with one repair, for time that stayed at 1x on autopilot. Nothing of r4 is in it.
+- Only what the repair touches was tested again: [test-results.md](test-results.md). The packed app was started from the download file in hidden windows.
+
 ## 2027-01-01 -- Comms only for the radio, and notices of the ship beside it, for r4
 
 **Work item:** B-387, [issue 402](https://github.com/mrchriswanderson/pioneer/issues/402)

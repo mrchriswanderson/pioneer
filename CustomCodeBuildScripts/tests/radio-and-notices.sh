@@ -3,7 +3,7 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/tests/radio-and-notices.sh
-# Version: 1.0.0
+# Version: 1.0.1
 # Changed: 2027-01-01 04:30:07 PM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
@@ -92,7 +92,7 @@ local phases = {
 		expect(count(SCOOP .. ' x 2') == 1 and count('Autopilot: ' .. GAVE_UP) == 1, 'a notice is hidden by the open list, or is in it')
 		go('late')
 	end },
-	late = { 8, function()
+	late = { 18, function()
 		expect(count(SCOOP .. ' x 2') == 0, 'the notice does not go away')
 		expect(count('Autopilot: ' .. GAVE_UP) == 1, 'the important notice goes away too soon')
 		for i = 1, 5 do Comms.Message('Notice ' .. i) end
@@ -165,4 +165,5 @@ echo "Comms has only the radio, the notices of the ship float and go away, and t
 # Change Log (oldest first; add new entries at the end)
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # 2027-01-01 - 1.0.0: First version, for cs95.
+# 2027-01-01 - 1.0.1: A notice stays for 20 seconds, not 10.
 #-------------------------------------------------------------------------------------/
