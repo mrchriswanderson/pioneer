@@ -42,7 +42,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-430**. B-337, B-342, B-348 and B-349 are taken by work or issues that have no entry here yet. B-327 to B-329 are left out, because work that is not merged yet may use them. B-293, B-294 and B-300 to B-303 are left out, because work that is not merged yet may use them. B-287 is taken by work that is not merged yet, and so are B-255, B-232, B-234, B-235, B-283, B-284 and B-295 to B-298.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-431**. B-337, B-342, B-348 and B-349 are taken by work or issues that have no entry here yet. B-327 to B-329 are left out, because work that is not merged yet may use them. B-293, B-294 and B-300 to B-303 are left out, because work that is not merged yet may use them. B-287 is taken by work that is not merged yet, and so are B-255, B-232, B-234, B-235, B-283, B-284 and B-295 to B-298.
   B-181, B-215 and B-222 to B-224 are taken by work that is not merged yet. B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -335,7 +335,7 @@ and the sensors from r4.3 to r4.4. r4 itself, r5 and r6 stay as they are. An ent
   and the tank does not fill to 100% by scooping. Each one is tested in our game first. The list with pull requests, authors and licenses: [issue 201](https://github.com/mrchriswanderson/pioneer/issues/201).
   Done as [cs88](change-sets/cs88-pioneer-repairs.md), 2027-01-01
 - [x] **B-271** **Bug:** (the fourth repair of B-275, and it keeps its own entry, Chris, 2026-12-31) turning the ship can fire the lasers, after a mouse button was let go over a window: [issue 187](https://github.com/mrchriswanderson/pioneer/issues/187)
-- [ ] **B-333** **Split `AIBridge.lua`** (found while r3.2 was put together, 2026-12-30). Lua allows 200 local names at the top of a file, and this one has 197 to 199. With more it does not load, and the AI copilot does not work. Right after B-275, because almost every other change needs room in this file (it includes B-371), with a warning from 180 names in `verify-fork.sh`: [issue 299](https://github.com/mrchriswanderson/pioneer/issues/299)
+- [x] **B-333** **Split `AIBridge.lua`** (found while r3.2 was put together, 2026-12-30). Lua allows 200 local names at the top of a file, and this one has 197 to 199. With more it does not load, and the AI copilot does not work. Right after B-275, because almost every other change needs room in this file (it includes B-371), with a warning from 180 names in `verify-fork.sh`: [issue 299](https://github.com/mrchriswanderson/pioneer/issues/299). Done as [cs93](change-sets/cs93-split-ai-bridge.md), 2027-01-01
 - [x] **B-363** **Bug:** `test-mac.sh` started all tests at once, and with 30 of them many failed from the load. Now one at a time, and `--jobs N` for more. **r4 (Chris, 2026-12-31)**: [issue 349](https://github.com/mrchriswanderson/pioneer/issues/349)
 
 **Screen and messages**
@@ -966,6 +966,7 @@ above: what you build could count for its track (B-140). A station of your own (
 - [ ] **B-426** **Bug, from the original Pioneer** ([issue 478](https://github.com/mrchriswanderson/pioneer/issues/478)): ships that come to fight can have mining cannons instead of weapons, so a combat job with the highest danger can send a weak ship. r3, r3.1 and r3.2 have it. Proposed for r4, together with B-419 and B-424
 - [ ] **B-427** **Bug** ([issue 479](https://github.com/mrchriswanderson/pioneer/issues/479)): on long flights the AI copilot gets the false warning "fuel goes, but the ship comes no nearer", while the ship speeds up or turns around. r3.2 has it. Proposed for r4
 - [ ] **B-428** **Bug** ([issue 480](https://github.com/mrchriswanderson/pioneer/issues/480)): on autopilot, time can stay at 1x for up to 50 minutes, whatever speed is asked for. That happens when time goes to 1x for another reason right after the autopilot slowed it down. r3.2 has it, r3.1 does not. Proposed for r4
+- [ ] **B-430** **Bug in a test** ([issue 482](https://github.com/mrchriswanderson/pioneer/issues/482)): `flight-recorder` can fail on a busy Mac, because it expects its checks to end before the ship spins. The game is not at fault
 - [ ] **B-422** **Bug** ([issue 474](https://github.com/mrchriswanderson/pioneer/issues/474)): a pirate destroyed in self-defense also counts as "You fired first on one of theirs", so its band takes 15 points too many. The last shot counts as a first one, because the ship was forgotten a moment before. r3, r3.1 and r3.2 have it. Proposed for r4
 - [ ] **B-405** **Bug** ([issue 437](https://github.com/mrchriswanderson/pioneer/issues/437)): on autopilot a ship often touches the edge of its bay while it docks, mostly with 0 to 3% loss of hull. For r4
 - [x] **B-391** **Bug** ([issue 410](https://github.com/mrchriswanderson/pioneer/issues/410)): a ship on autopilot went back and forth high above Histone, a port on the ground, and never came down (test copy 10). The correction for B-300 also worked for ports on the ground. In r3.2, cs53
@@ -1083,6 +1084,7 @@ Refining on board (B-153) and metal for your own station (B-155) are in r6.1. **
 
 | When | What |
 | --- | --- |
+| 2027-01-01 | Done for r4: B-333, the AI copilot's script in smaller files. New: B-430, a test that can fail on a busy Mac. |
 | 2027-01-01 | New, from the fights of an AI copilot: B-428, time that stays at 1x on autopilot, proposed for r4, and B-429, no message when news of a deed arrives, proposed for r4.2. |
 | 2027-01-01 | New, from a combat job of an AI copilot: B-426, fighters with mining cannons, and B-427, a false warning about fuel, both proposed for r4. |
 | 2027-01-01 | New, from the fights of an AI copilot: B-423, a fight missing from the log, and B-425, beam lasers in the chance to win, proposed for r4.2. B-424, pirates without a gun, proposed for r4. |

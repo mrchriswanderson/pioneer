@@ -23,7 +23,7 @@ metadata:
 ## 2027-01-01 -- The AI copilot's script in smaller files, for r4
 
 **Work item:** B-333, [issue 299](https://github.com/mrchriswanderson/pioneer/issues/299)
-**Status:** `IN PROGRESS`
+**Status:** `LIVE-VERIFIED` in hidden games
 
 - [cs93](change-sets/cs93-split-ai-bridge.md): `AIBridge.lua` was close to Lua's limit of 200 local names, and is now 17 files. Nothing changes in the game. A check warns before a script is full again.
 

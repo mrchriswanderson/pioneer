@@ -24,7 +24,7 @@ can undo a change without any error.
 | cs06 | The version on the screen | `COMMITTED` | [cs06-version-on-screen.md](cs06-version-on-screen.md) | B-074 |
 | cs07 | Missions with a story, and the agent that writes them | `LIVE-VERIFIED` | [cs07-story-missions.md](cs07-story-missions.md) | B-069 |
 | cs08 | Scanning ships, pilots with different skill, the chance of winning | `COMMITTED` | [cs08-scan-and-pilots.md](cs08-scan-and-pilots.md) | B-072, B-075, B-076 |
-| cs93 | The AI copilot's script in smaller files | `IN PROGRESS` | [cs93-split-ai-bridge.md](cs93-split-ai-bridge.md) | B-333 |
+| cs93 | The AI copilot's script in smaller files | `LIVE-VERIFIED` | [cs93-split-ai-bridge.md](cs93-split-ai-bridge.md) | B-333 |
 | cs86 | Shift with right or left goes through the views | `LIVE-VERIFIED` | [cs86-shift-views.md](cs86-shift-views.md) | B-378 |
 | cs87 | The autopilot says in the comms log what it does | On a branch, for r4 | [cs87-autopilot-says.md](cs87-autopilot-says.md) | B-385 |
 | cs85 | Automatic runs: the game runs at once, and the AI may fly if the player allowed it | `LIVE-VERIFIED` | [cs85-automatic-runs.md](cs85-automatic-runs.md) | B-375 |

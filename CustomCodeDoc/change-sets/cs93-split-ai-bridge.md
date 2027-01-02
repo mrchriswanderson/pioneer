@@ -13,7 +13,7 @@ metadata:
 | --- | --- |
 | **Change set** | cs93 |
 | **Work items** | B-333, [issue 299](https://github.com/mrchriswanderson/pioneer/issues/299). For r4 |
-| **Status** | `IN PROGRESS`: checked without the game, not yet in the game |
+| **Status** | `LIVE-VERIFIED` in hidden games, 2027-01-01 |
 | **Touches** | Only files of ours: `data/modules/AIBridge/AIBridge.lua`; new beside it: `data/modules/AIBridge/Bands.lua`, `data/modules/AIBridge/Connection.lua`, `data/modules/AIBridge/Deals.lua`, `data/modules/AIBridge/Distress.lua`, `data/modules/AIBridge/Fight.lua`, `data/modules/AIBridge/Json.lua`, `data/modules/AIBridge/Look.lua`, `data/modules/AIBridge/Permission.lua`, `data/modules/AIBridge/Program.lua`, `data/modules/AIBridge/Sleep.lua`, `data/modules/AIBridge/State.lua`, `data/modules/AIBridge/Station.lua`, `data/modules/AIBridge/Status.lua`, `data/modules/AIBridge/Trip.lua`, `data/modules/AIBridge/Watch.lua`, `data/modules/AIBridge/Window.lua`; `CustomCodeBuildScripts/tests/lua-names.c`, `CustomCodeBuildScripts/tests/lua-names.sh`, `CustomCodeBuildScripts/tests/ship-parts.lua`, `CustomCodeBuildScripts/verify-fork.sh` |
 | **Related** | [cs03](cs03-ai-bridge.md) |
 
@@ -70,7 +70,13 @@ Without the game, 2027-01-01:
 - **Every line moved, none retyped.** A script cut the old file by line numbers. A comparison of both versions shows only the changes of sec. 3 and the new lists of names.
 - **Old and new side by side.** Both versions played the same random games with stand-ins for the game: all commands, the buttons of the window, hits, fights, trade, the end of a game and the next one. Every answer, event, call into the game and registration was compared. 60 games, about 640,000 lines of output, no difference. All but about 25 lines of the code were run.
 - **One difference, which cannot be seen in the game:** the button with the brain can now be asked for news while no game runs. The old script stopped with an error there, but the button never asks then.
-- `lua-names`, `ship-parts`, `unit` and `verify-fork.sh` pass.
+- `verify-fork.sh`: 0 FAIL.
+
+In hidden games, 2027-01-01:
+
+- **A saved game from before.** The old scripts saved a game with a plan, a note, a fight, a spending limit and a rule for missions. The new ones load it, and all of it is there.
+- **The order of the hooks.** All 340 functions that hear an event of the game are in the same order as before, from both versions in the real game.
+- **All 46 tests, one after the other:** 45 passed. `flight-recorder` failed once, and then passed 11 times with the new scripts and 9 times with the old ones. The likely cause is the test itself on a busy Mac ([issue 482](https://github.com/mrchriswanderson/pioneer/issues/482)): with an added delay it fails in the same way with both versions.
 
 ## History
 
