@@ -34,6 +34,7 @@
 #include "imgui/imgui.h"
 #include "profiler/Profiler.h"
 #include <SDL_keycode.h>
+#include <SDL_timer.h> // FORK: cs97
 
 using namespace Graphics;
 
@@ -105,8 +106,28 @@ void SystemView::CalculateShipPositionAtTime(const Ship *s, const Orbit &o, doub
 	} else {
 		vector3d fpos(0.0);
 		CalculateFramePositionAtTime(shipNonRotFrameId, t, fpos);
-		pos += (fpos + o.OrbitalPosAtTime(t - m_game->GetTime()));
+		// FORK: cs97 -- CustomCodeDoc/change-sets/cs97-calm-map.md. While the engines run, each push changes the orbit, and so the past and the future that it gives:
+		// the ship jumped over the map, and everything else with it when the ship was in the middle (B-407). So it stays beside its planet
+		if (t != m_game->GetTime() && IsDrawnNow(s))
+			pos += fpos + s->GetPositionRelTo(shipNonRotFrameId);
+		else
+			pos += (fpos + o.OrbitalPosAtTime(t - m_game->GetTime()));
 	}
+}
+
+// FORK: cs97
+// By hand or at a set speed the engines push in short bursts, so those of the player count for some seconds more
+bool SystemView::IsDrawnNow(const Ship *s) const
+{
+	static const Uint32 AFTER_MS = 5000;
+	if (s->GetFlightState() != Ship::FLYING) return false;
+	return s->EnginesRun() || (s == Pi::player && m_playerPushed && SDL_GetTicks() - m_playerPushed < AFTER_MS);
+}
+
+// FORK: cs97
+bool SystemView::IsPlayerDrawnNow() const
+{
+	return m_game->IsNormalSpace() && m_viewingCurrentSystem && IsDrawnNow(Pi::player);
 }
 
 //frame must be nonrotating
@@ -187,7 +208,8 @@ void SystemView::AddShipTracks(double time)
 		const bool isSelected = *m_map->GetSelectedObject() == p;
 		m_map->AddObjectTrack(p);
 
-		if (m_map->GetShipDrawing() == ORBITS && s->first->GetFlightState() == Ship::FlightState::FLYING) {
+		const bool drawOrbit = m_map->GetShipDrawing() == ORBITS || (m_map->GetShipDrawing() == SELECTED_ORBIT && isSelected); // FORK: cs97
+		if (drawOrbit && s->first->GetFlightState() == Ship::FlightState::FLYING) {
 			const Color orbitColor = isSelected ? m_map->svColor[Col::SELECTED_SHIP_ORBIT] : m_map->svColor[Col::SHIP_ORBIT];
 			vector3d framepos(0.0);
 			CalculateFramePositionAtTime(s->first->GetFrame(), time, framepos);
@@ -214,6 +236,7 @@ void SystemView::Update()
 {
 	const float ft = Pi::GetFrameTime();
 	m_map->SetReferenceTime(m_game->GetTime());
+	if (Pi::player->EnginesRun()) m_playerPushed = std::max<Uint32>(SDL_GetTicks(), 1); // FORK: cs97
 
 	SystemPath path;
 	if (m_systemSelectionMode == SystemSelectionMode::CURRENT_SYSTEM) {
@@ -1232,6 +1255,15 @@ std::vector<Projectable::GroupInfo> SystemMapViewport::GroupProjectables(vector2
 		}
 	}
 
+	// FORK: cs97 -- what is selected gives the icon, the name and the menu to its group. A planet behind a selected ship or cloud had them (B-437).
+	// Not in the atlas, where the icon is the body itself
+	if (m_displayMode == SystemView::Mode::Orrery && m_selectedObject.type != Projectable::NONE) {
+		for (auto &group : outGroups) {
+			auto it = std::find_if(group.tracks.begin(), group.tracks.end(), [&](int idx) { return m_projected[idx] == m_selectedObject; });
+			if (it != group.tracks.end()) std::rotate(group.tracks.begin(), it, it + 1);
+		}
+	}
+
 	//shuffle groups so Object groups are drawn after other groups
 	std::stable_sort(outGroups.begin(), outGroups.end(), [](const auto &a, const auto &b){ return a.type > b.type; });
 
@@ -1301,6 +1333,8 @@ void SystemMapViewport::SetVisibility(const std::string &param)
 		m_shipDrawing = ShipDrawing::BOXES;
 	} else if (param == "SHIPS_ORBITS") {
 		m_shipDrawing = ShipDrawing::ORBITS;
+	} else if (param == "SHIPS_SELECTED_ORBIT") { // FORK: cs97
+		m_shipDrawing = ShipDrawing::SELECTED_ORBIT;
 	} else if (param == "CLOUDS_OFF") {
 		m_cloudDrawing = CLOUD_OFF;
 	} else if (param == "CLOUDS_ON") {

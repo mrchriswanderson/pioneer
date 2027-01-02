@@ -1712,6 +1712,19 @@ static int l_ship_get_ai_destination(lua_State *l)
 	return 1;
 }
 
+// FORK: cs97 -- CustomCodeDoc/change-sets/cs97-calm-map.md
+// The game seconds until the autopilot is there, or nil when it cannot say that well. Scripts ask ShipData.timeLeft, which knows what the AI does too
+static int l_ship_get_ai_seconds_left(lua_State *l)
+{
+	const AICommand *cmd = LuaObject<Ship>::CheckFromLua(1)->GetAICommand();
+	const double seconds = cmd ? cmd->GetSecondsLeft() : -1.0;
+	if (seconds >= 0.0)
+		LuaPush<double>(l, seconds);
+	else
+		lua_pushnil(l);
+	return 1;
+}
+
 /*
  * Method: CancelAI
  *
@@ -1849,6 +1862,7 @@ void LuaObject<Ship>::RegisterClass()
 		{ "SetFlightControlState", l_ship_set_flight_control_state },
 		{ "GetCurrentAICommand", l_ship_get_current_ai_command },
 		{ "GetAIDestination", l_ship_get_ai_destination }, // FORK: cs57
+		{ "GetAISecondsLeft", l_ship_get_ai_seconds_left }, // FORK: cs97
 
 		{ 0, 0 }
 	};

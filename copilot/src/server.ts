@@ -312,7 +312,7 @@ function build(): McpServer {
   server.registerTool("pioneer_telemetry", {
     description: "The flight recorder: everything about how the ship moves now, and the last seconds as a table, two samples a second. It only looks, so use it whenever something about the flight seems odd, also between two waits. " +
       "Metres, seconds, m/s, degrees, tons and percent; right, up and ahead as the pilot sees them. 'phase' is speeding, coasting, turning, steering or braking. nose_to_flight 0 means the nose points where the ship flies, 180 means it points back, as for braking with the main engine. " +
-      "brake_reserve: how much of the possible braking is left over before a station; below 0 the ship cannot stop in time. In the table 'ago' is in real seconds, 'game_s' in game time, and false means not known.",
+      "brake_reserve: how much of the possible braking is left over before a station; below 0 the ship cannot stop in time. time_left: game seconds until the autopilot is there, for a station until the docking begins; missing when nobody can say it well. In the table 'ago' is in real seconds, 'game_s' in game time, and false means not known.",
     inputSchema: z.strictObject({ last_s: z.int().min(0).max(60).optional().describe("Real seconds to look back. 10 if left out; 0 for only now") }), annotations: look,
   }, (args) => safely(async () => answer(await game.call("telemetry", args))));
 

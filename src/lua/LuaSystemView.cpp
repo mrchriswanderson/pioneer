@@ -222,6 +222,22 @@ static int l_systemview_shows_ships(lua_State *l)
 	return 1;
 }
 
+// FORK: cs97 -- CustomCodeDoc/change-sets/cs97-calm-map.md -- is the map's clock on "now"?
+static int l_systemview_is_real_time(lua_State *l)
+{
+	SystemView *sv = LuaObject<SystemView>::CheckFromLua(1);
+	lua_pushboolean(l, sv->GetMap()->IsRealTime());
+	return 1;
+}
+
+// FORK: cs97 -- do the engines of the player's ship run, so that the map draws it where it is now at any time of its clock?
+static int l_systemview_draws_player_now(lua_State *l)
+{
+	SystemView *sv = LuaObject<SystemView>::CheckFromLua(1);
+	lua_pushboolean(l, sv->IsPlayerDrawnNow());
+	return 1;
+}
+
 static int l_systemview_set_visibility(lua_State *l)
 {
 	SystemView *sv = LuaObject<SystemView>::CheckFromLua(1);
@@ -421,6 +437,8 @@ void LuaObject<SystemView>::RegisterClass()
 		{ "ZoomToDistance", l_systemview_zoom_to_distance }, // FORK: cs62
 		{ "SetVisibility", l_systemview_set_visibility },
 		{ "ShowsShips", l_systemview_shows_ships }, // FORK: cs81
+		{ "IsRealTime", l_systemview_is_real_time }, // FORK: cs97
+		{ "DrawsPlayerNow", l_systemview_draws_player_now }, // FORK: cs97
 		{ "SetColor", l_systemview_set_color },
 		{ "SetRotateMode", l_systemview_set_rotate_mode },
 		{ "SetZoomMode", l_systemview_set_zoom_mode },

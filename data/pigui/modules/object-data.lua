@@ -12,6 +12,7 @@ local Gravity = require 'pigui.libs.gravity'
 local Lang = require 'Lang'
 local Rocks = require 'Rocks'
 local Scan = require 'modules.AIBridge.Scan'
+local ShipData = require 'ShipData' -- cs97
 local ShipDef = require 'ShipDef'
 local SpaceStation = require 'SpaceStation'
 local ui = require 'pigui'
@@ -129,8 +130,10 @@ local function addGeneral(lines, body)
 	if math.abs(closing) >= 1 then
 		table.insert(lines, { closing > 0 and 'Coming closer at' or 'Moving away at', Format.Speed(math.abs(closing)) })
 	end
-	local time = timeToReach(distance, closing)
-	if time then table.insert(lines, { 'Time to reach it', 'about ' .. Format.Duration(time, 2) }) end
+	-- FORK: cs97 -- the autopilot knows better when it is there, and the line at the destination shows its number
+	local left, goal = ShipData.timeLeft()
+	local time = left and goal == body and left or timeToReach(distance, closing)
+	if time then table.insert(lines, { 'Time to reach it', 'about ' .. Destination.duration(time) }) end
 end
 
 local function counted(names)

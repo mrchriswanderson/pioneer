@@ -225,6 +225,8 @@ public:
 	void AIBodyDeleted(const Body *const body){}; // Note: defined in Ship-AI.cpp // todo: signals
 
 	const AICommand *GetAICommand() const { return m_curAICmd; }
+	// FORK: cs97 -- CustomCodeDoc/change-sets/cs97-calm-map.md. It flies by its engines, so its orbit does not say where it was or will be
+	bool EnginesRun() const;
 	bool IsAIAttacking(const Ship *target) const;
 
 	void PostLoadFixup(Space *space) override;
