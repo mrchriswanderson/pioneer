@@ -42,7 +42,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-436**. B-337, B-342, B-348 and B-349 are taken by work or issues that have no entry here yet. B-327 to B-329 are left out, because work that is not merged yet may use them. B-293, B-294 and B-300 to B-303 are left out, because work that is not merged yet may use them. B-287 is taken by work that is not merged yet, and so are B-255, B-232, B-234, B-235, B-283, B-284 and B-295 to B-298.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-437**. B-337, B-342, B-348 and B-349 are taken by work or issues that have no entry here yet. B-327 to B-329 are left out, because work that is not merged yet may use them. B-293, B-294 and B-300 to B-303 are left out, because work that is not merged yet may use them. B-287 is taken by work that is not merged yet, and so are B-255, B-232, B-234, B-235, B-283, B-284 and B-295 to B-298.
   B-181, B-215 and B-222 to B-224 are taken by work that is not merged yet. B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -968,6 +968,7 @@ above: what you build could count for its track (B-140). A station of your own (
 - [ ] **B-426** **Bug, from the original Pioneer** ([issue 478](https://github.com/mrchriswanderson/pioneer/issues/478)): ships that come to fight can have mining cannons instead of weapons, so a combat job with the highest danger can send a weak ship. r3, r3.1 and r3.2 have it. Proposed for r4, together with B-419 and B-424
 - [ ] **B-427** **Bug** ([issue 479](https://github.com/mrchriswanderson/pioneer/issues/479)): on long flights the AI copilot gets the false warning "fuel goes, but the ship comes no nearer", while the ship speeds up or turns around. r3.2 has it. Proposed for r4
 - [ ] **B-434** **Bug** ([issue 492](https://github.com/mrchriswanderson/pioneer/issues/492)): in a fight, the autopilot can thrust backward, away from an enemy that it should follow, and then it doesn't hit. Likely when the enemy brakes toward us harder than our own reverse engine can. From the code and one fight, not tested in a game yet. Also in r3.2. Proposed for r4
+- [ ] **B-436** **Bug** ([issue 495](https://github.com/mrchriswanderson/pioneer/issues/495)): a police patrol can attack us after we fought pirates together, because our fight autopilot looks like that of a pirate. Cause from the code, not tested in a game yet. The original Pioneer can do it too, but seldom. r3.2 has it. Proposed for r4
 - [ ] **B-433** **A job's deadline can be too short to meet in a system with several stars** ([issue 491](https://github.com/mrchriswanderson/pioneer/issues/491)). A bug, also in the original Pioneer. The way inside the target system counts only from the planet to its own star, not from the star where the ship arrives. Three jobs were lost this way in one day of play, so it is proposed for r4, not r4.2
 - [ ] **B-435** **Bug** ([issue 494](https://github.com/mrchriswanderson/pioneer/issues/494)): `pioneer_scan` gives the AI copilot a script error for a ship that has just jumped away. r3.2 has it. Small, proposed for r4
 - [x] **B-428** **Bug** ([issue 480](https://github.com/mrchriswanderson/pioneer/issues/480)): on autopilot, time can stay at 1x for up to 50 minutes, whatever speed is asked for. That happens when time goes to 1x for another reason right after the autopilot slowed it down. r3.2 has it, r3.1 does not. Corrected for r4 with [cs53](change-sets/cs53-autopilot-arrival.md)
@@ -1089,6 +1090,7 @@ Refining on board (B-153) and metal for your own station (B-155) are in r6.1. **
 
 | When | What |
 | --- | --- |
+| 2027-01-01 | New, from a fight of an AI copilot: B-436, a police patrol that attacks us after a fight, proposed for r4. |
 | 2027-01-01 | New: B-435, a script error when the AI copilot scans a ship that has jumped away, proposed for r4. B-433, deadlines that can't be met, is proposed for r4 now, not r4.2. |
 | 2027-01-01 | New, from a fight of an AI copilot: B-434, the autopilot that thrusts away from the enemy, proposed for r4. |
 | 2027-01-01 | Done for r4: B-387, Comms only for the radio, notices beside it, and both in the Log Book. |
