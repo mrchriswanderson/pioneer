@@ -181,6 +181,7 @@ local before = {
 local function land()
 	local mars = P.frameBody
 	local up, height = P:GetPositionRelTo(mars):normalized(), P:GetAltitudeRelTo(mars)
+	if height < 20000 and P:GetWheelState() == 0 then P:ToggleWheelState() end
 	P:SetVelocity(up * -math.max(6, math.min(20000, (height - 60) / 3)))
 	local axes = { Engine.WorldSpaceToShipSpace(Vector3(1, 0, 0)), Engine.WorldSpaceToShipSpace(Vector3(0, 1, 0)), Engine.WorldSpaceToShipSpace(Vector3(0, 0, 1)) }
 	local turn = Vector3(0, 1, 0):cross(Engine.WorldSpaceToShipSpace(up)) * 2
@@ -190,7 +191,7 @@ local told = 0
 local landed = {
 	{ after = 1, go = function() P = Game.player P:SetInvulnerable(true) P:Undock() end },
 	{ ready = function() return flying() end, go = function() Space.PutShipIntoOrbit(P, named('Mars')) Game.SetView('WorldView') end },
-	{ go = function() P:ToggleWheelState() prepare() end },
+	{ go = function() prepare() end },
 	{ ready = function()
 		if P.flightState == 'LANDED' then return true end
 		land()

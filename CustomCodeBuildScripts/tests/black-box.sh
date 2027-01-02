@@ -92,6 +92,8 @@ local steps_of_play = {
 		expect(#read() == 0, 'leaving the station made an entry')
 		Space.PutShipIntoOrbit(P, named('Mars'))
 		Game.SetView('WorldView')
+	end },
+	{ after = 1, go = function() -- the ship is at its new place now
 		other = Space.SpawnShipNear('coronatrix', P, 0.3, 0.4)
 		other:SetLabel('BUMPED-1')
 		other:SetInvulnerable(true)
@@ -122,12 +124,17 @@ local steps_of_play = {
 		other:SetInvulnerable(true)
 		P:CancelAI()
 		P:SetHullPercent(100)
+		P:SetAngVelocity(Vector3(0, 0, 0))
+		other = Space.SpawnShipNear('coronatrix', P, 2, 2) -- a new one, because the first has flown away
+		other:SetLabel('LAUNCHER-1')
+	end },
+	{ after = 1, go = function()
 		-- a small one, or it is the end of the ship
 		local missile = other:SpawnMissile({ shipType = 'missile_guided', guided = true, warheadSize = 5, fuzeRadius = 30, effectiveRadius = 800, chargeEffectiveness = 1, ecmResist = 1 }, P)
 		Timer:CallEvery(2, function() if not missile:exists() then return true end missile:Arm() end)
 	end },
-	{ ready = function() return newest('Missile of SHOOTER-1') or EscapePod.active() end, limit = 90, name = 'the missile', go = function()
-		local e = newest('Missile of SHOOTER-1')
+	{ ready = function() return newest('Missile of LAUNCHER-1') or EscapePod.active() end, limit = 40, name = 'the missile', go = function()
+		local e = newest('Missile of LAUNCHER-1')
 		if e then show(e) end
 		count = #read()
 		InfoView:SwitchTo('captainsLog')
@@ -168,7 +175,7 @@ local steps_of_play = {
 local after_load = {
 	{ after = 1, go = function()
 		say('loaded with %d entries', #read())
-		expect(#read() >= 3 and newest('BUMPED-1') and newest('SHOOTER-1'), 'entries are gone')
+		expect(#read() >= 3 and newest('BUMPED-1') and newest('SHOOTER-1') and newest('LAUNCHER-1'), 'entries are gone')
 		expect(#BlackBox.lastMinute(array).rows > 2, 'the last minute is gone')
 		say('done')
 	end },
@@ -194,7 +201,7 @@ play() {
   until grep -q 'BOXTEST done' "$LOG"; do
     kill -0 "$game" 2>/dev/null || { tail -n 30 "$LOG"; echo "[black-box] Error: $part: the game stopped by itself" >&2; exit 1; }
     seconds=$((seconds + 1))
-    [ "$seconds" -lt 600 ] || { grep 'BOXTEST' "$LOG" | tail -n 20; kill -KILL "$game"; echo "[black-box] Error: $part: nothing came of it" >&2; exit 1; }
+    [ "$seconds" -lt 900 ] || { grep 'BOXTEST' "$LOG" | tail -n 20; kill -KILL "$game"; echo "[black-box] Error: $part: nothing came of it" >&2; exit 1; }
     sleep 0.2
   done
   kill -TERM "$game"
