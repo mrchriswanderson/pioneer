@@ -14,7 +14,7 @@ metadata:
 | **Change set** | cs95 |
 | **Work item** | B-387, [issue 402](https://github.com/mrchriswanderson/pioneer/issues/402). For r4 |
 | **Design** | [2026-12-31-radio-and-notices.md](../2026-12-31-radio-and-notices.md) |
-| **Status** | `LIVE-VERIFIED` in hidden games, 2027-01-01. Not tested by hand, and not with an old saved game from r3.2 |
+| **Status** | `LIVE-VERIFIED` in hidden games, 2027-01-01. Not tested by hand |
 | **Needs** | [cs94](cs94-message-list.md), [cs87](cs87-autopilot-says.md), [cs19](cs19-log-book.md) |
 | **Touches** | `data/libs/Game.lua`, `data/pigui/modules/comms.lua`, `data/pigui/modules/info-view/06-flightlog.lua`, `data/modules/StationTrafficControl/StationTrafficControl.lua`, `data/modules/StationRefuelling/StationRefuelling.lua`, `data/modules/PolicePatrol/PolicePatrol.lua`, `data/modules/Rondel/Rondel.lua`, `data/modules/NewsEventCommodity/NewsEventCommodity.lua`, `data/modules/SearchRescue/SearchRescue.lua` |
 | **Files of ours** | `data/pigui/modules/flight-ui/notices.lua`, `data/modules/LogBook/Messages.lua`, `data/pigui/modules/message-list.lua`, `data/pigui/modules/destination.lua`, `data/modules/AIBridge/Radio.lua`, `data/lang/module-logbook/en.json`, `CustomCodeBuildScripts/tests/radio-and-notices.sh` |
@@ -55,6 +55,8 @@ Chris, 2026-12-31: "Maybe we treat comms like comms." Then: "If we want notifica
 ## 6. Tests
 
 `radio-and-notices`, in a hidden game: both kinds at their places, the time, at most four, the Log Book, and the same after a load. `ai-radio` checks the marks and the lists for the AI. `message-list` checks the list of Comms.
+
+Checked once, without a test of its own: a game that was saved with r3.2 loads, its old messages are in the Log Book as the right kind, and none counts as not read.
 
 ## History
 
