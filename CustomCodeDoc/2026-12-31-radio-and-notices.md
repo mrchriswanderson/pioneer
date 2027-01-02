@@ -2,7 +2,7 @@
 name: 2026-12-31-radio-and-notices
 description: Design for r4 (B-387) -- Comms holds only what somebody says over the radio, notices of the ship float on the flight screen, and the Log Book keeps both. Read it before you add a message with Comms.Message, or change the Comms list or the Log Book.
 metadata:
-  status: draft -- the split and the Log Book are decided by Chris (2026-12-31); where each message goes, the look and the numbers are a proposal; built as cs95 (2027-01-01), not tested in a game yet
+  status: draft -- the split and the Log Book are decided by Chris (2026-12-31); where each message goes, the look and the numbers are a proposal; built as cs95 and tested in hidden games (2027-01-01)
   owner: Chris
   written: 2026-12-31
 ---
