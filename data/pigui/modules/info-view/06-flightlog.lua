@@ -22,7 +22,7 @@ local iconSize = ui.rescaleUI(Vector2(28, 28))
 
 local earliestFirst = true
 local exportHtml = true
-local includedSet = { System = true, Custom = true, Station = true, Mission = true, Event = true } -- FORK: cs19 Mission, Event
+local includedSet = { System = true, Custom = true, Station = true, Mission = true, Event = true, Comms = true, Notice = false } -- FORK: cs19 Mission, Event, cs95 Comms, Notice
 
 local function writeLogEntry( entry, formatter, write_header )
 	if write_header then
@@ -30,7 +30,7 @@ local function writeLogEntry( entry, formatter, write_header )
 	end
 
 	for _, pair in ipairs( entry:GetDataPairs( earliestFirst ) ) do
-		formatter:headerText( pair[1], pair[2] )
+		formatter:headerText( pair[1], pair[2], pair.wrap ) -- FORK: cs95 wrap
 	end
 end
 
@@ -166,6 +166,8 @@ local function displayFilterOptions()
 	c,includedSet.Custom = ui.checkbox(logbook.NOTES, includedSet.Custom) -- FORK: cs19
 	c,includedSet.Mission = ui.checkbox(logbook.MISSIONS, includedSet.Mission) -- FORK: cs19
 	c,includedSet.Event = ui.checkbox(logbook.EVENTS, includedSet.Event) -- FORK: cs19
+	c,includedSet.Comms = ui.checkbox(logbook.COMMS, includedSet.Comms) -- FORK: cs95 -- CustomCodeDoc/change-sets/cs95-radio-and-notices.md
+	c,includedSet.Notice = ui.checkbox(logbook.NOTICES, includedSet.Notice) -- FORK: cs95
 	c,includedSet.Station = ui.checkbox(l.LOG_STATION, includedSet.Station)
 	c,includedSet.System = ui.checkbox(l.LOG_SYSTEM, includedSet.System)
 	ui.separator()

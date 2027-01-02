@@ -51,7 +51,8 @@ local function iterCommsLog(expireTime)
 		local rep = 0
 
 		for i, v in utils.reverse(lines, start) do
-			if not line then
+			if MessageList.isNotice(v) then -- FORK: cs95, it floats instead (flight-ui/notices.lua)
+			elseif not line then
 				-- skip processing if the messages are too old
 				if expireTime and v.time < expireTime then
 					return nil

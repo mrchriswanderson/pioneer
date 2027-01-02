@@ -275,7 +275,7 @@ local onShipDocked = function (player)
 	local crimes, fine = PlayerState.GetCrimeOutstanding()
 	if fine > 0 then
 		Comms.ImportantMessage("[" .. string.upper(Game.system.faction.policeName) .. " - " ..
-			l_ui_core.AUTOMATED_MESSAGE .. "] " .. l_ui_core.OUTSTANDING_FINES .. ": " .. ui.Format.Money(fine))
+			l_ui_core.AUTOMATED_MESSAGE .. "] " .. l_ui_core.OUTSTANDING_FINES .. ": " .. ui.Format.Money(fine), Game.system.faction.policeName) -- FORK: cs95 the sender -- CustomCodeDoc/change-sets/cs95-radio-and-notices.md
 	end
 end
 

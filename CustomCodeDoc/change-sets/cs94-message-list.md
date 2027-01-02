@@ -13,7 +13,7 @@ metadata:
 | --- | --- |
 | **Change set** | cs94 |
 | **Work items** | B-383, [issue 396](https://github.com/mrchriswanderson/pioneer/issues/396), and B-268, [issue 197](https://github.com/mrchriswanderson/pioneer/issues/197). For r4 |
-| **Status** | `COMMITTED`. Not tested in a game yet |
+| **Status** | `LIVE-VERIFIED` in hidden games, 2027-01-01 |
 | **Needs** | [cs87](cs87-autopilot-says.md) |
 | **Touches** | `data/pigui/modules/comms.lua`, `data/pigui/libs/sidebar.lua` |
 | **Files of ours** | `data/pigui/modules/message-list.lua`, `data/modules/AIBridge/Radio.lua`, `CustomCodeBuildScripts/tests/message-list.sh` |

@@ -20,17 +20,25 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2027-01-01 -- Comms only for the radio, and notices of the ship beside it, for r4
+
+**Work item:** B-387, [issue 402](https://github.com/mrchriswanderson/pioneer/issues/402)
+**Status:** `LIVE-VERIFIED` in hidden games
+
+- [cs95](change-sets/cs95-radio-and-notices.md): what the ship reports floats beside Comms and fades. The Log Book keeps both. The AI copilot gets the notices marked as such.
+- The warning of the Rondel patrol now names its sender. Upstream gave the name to the wrong function.
+
 ## 2027-01-01 -- When and where a message came, and how many are not read, for r4
 
 **Work item:** B-383, [issue 396](https://github.com/mrchriswanderson/pioneer/issues/396), and B-268, [issue 197](https://github.com/mrchriswanderson/pioneer/issues/197)
-**Status:** `COMMITTED`
+**Status:** `LIVE-VERIFIED` in hidden games
 
 - [cs94](change-sets/cs94-message-list.md): the list of messages shows the date and the place above the messages, and the time before each. The button of the list shows how many messages are not read.
 
 ## 2027-01-01 -- The autopilot says what it does, for r4
 
 **Work item:** B-385, [issue 398](https://github.com/mrchriswanderson/pioneer/issues/398)
-**Status:** `COMMITTED`
+**Status:** `LIVE-VERIFIED` in hidden games
 
 - [cs87](change-sets/cs87-autopilot-says.md): before a station answers, the messages show the question: "VD-2135 autopilot: Kaliurip, asking for clearance to land." Two more lines say that the landing begins, and that the ship has arrived. The AI copilot hears them too.
 

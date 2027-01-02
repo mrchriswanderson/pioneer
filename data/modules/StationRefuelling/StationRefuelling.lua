@@ -31,16 +31,16 @@ local onPlayerDocked = function(player, station)
 
 	if PlayerState.GetMoney() < fee then
 		if station.isGroundStation == true then
-			Comms.Message(l.THIS_IS_STATION_YOU_DO_NOT_HAVE_ENOUGH_LANDING:interp({station = station.label,fee = Format.Money(fee)}))
+			Comms.Message(l.THIS_IS_STATION_YOU_DO_NOT_HAVE_ENOUGH_LANDING:interp({station = station.label,fee = Format.Money(fee)}), station.label) -- FORK: cs95 the sender -- CustomCodeDoc/change-sets/cs95-radio-and-notices.md
 		else
-			Comms.Message(l.THIS_IS_STATION_YOU_DO_NOT_HAVE_ENOUGH_DOCKING:interp({station = station.label,fee = Format.Money(fee)}))
+			Comms.Message(l.THIS_IS_STATION_YOU_DO_NOT_HAVE_ENOUGH_DOCKING:interp({station = station.label,fee = Format.Money(fee)}), station.label) -- FORK: cs95 the sender -- CustomCodeDoc/change-sets/cs95-radio-and-notices.md
 		end
 		PlayerState.SetMoney(0)
 	else
 		if station.isGroundStation == true then
-			Comms.Message(l.WELCOME_TO_STATION_FEE_DEDUCTED:interp({station = station.label,fee = Format.Money(fee)}))
+			Comms.Message(l.WELCOME_TO_STATION_FEE_DEDUCTED:interp({station = station.label,fee = Format.Money(fee)}), station.label) -- FORK: cs95 the sender -- CustomCodeDoc/change-sets/cs95-radio-and-notices.md
 		else
-			Comms.Message(l.WELCOME_ABOARD_STATION_FEE_DEDUCTED:interp({station = station.label,fee = Format.Money(fee)}))
+			Comms.Message(l.WELCOME_ABOARD_STATION_FEE_DEDUCTED:interp({station = station.label,fee = Format.Money(fee)}), station.label) -- FORK: cs95 the sender -- CustomCodeDoc/change-sets/cs95-radio-and-notices.md
 		end
 		PlayerState.AddMoney(-fee)
 	end

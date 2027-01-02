@@ -98,5 +98,25 @@
   "FINE": {
     "description": "The player got a fine",
     "message": "Fine of {cash}: {crime}"
+  },
+  "COMMS": {
+    "description": "Kind of log entry: what was said over the radio. Also a checkbox that shows or hides them",
+    "message": "Comms"
+  },
+  "NOTICES": {
+    "description": "Kind of log entry: what the ship itself has reported. Also a checkbox that shows or hides them",
+    "message": "Ship notices"
+  },
+  "PLACE": {
+    "description": "Label before the place where the ship was when a message came",
+    "message": "Place"
+  },
+  "FROM": {
+    "description": "Label before the name of who sent a message",
+    "message": "From"
+  },
+  "WORDS": {
+    "description": "Label before the words of a message",
+    "message": "Message"
   }
 }

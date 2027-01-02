@@ -12,7 +12,7 @@ metadata:
 **What this is.** Every change we carry in one of upstream's files. Check each upstream merge against it, because a merge
 can undo a change without any error.
 
-**The next number is cs95.** cs89 to cs92 are on branches of their own. cs86 is on a branch of its own. cs78 is on a branch of its own. cs13 was not used here. cs28, cs31, cs43, cs44, cs46, cs48 to cs50, cs60, cs65 to cs71, cs73 and cs75 are on branches of their own or kept for one. cs64 is a design only. Numbers are never used twice.
+**The next number is cs96.** cs89 to cs92 are on branches of their own. cs86 is on a branch of its own. cs78 is on a branch of its own. cs13 was not used here. cs28, cs31, cs43, cs44, cs46, cs48 to cs50, cs60, cs65 to cs71, cs73 and cs75 are on branches of their own or kept for one. cs64 is a design only. Numbers are never used twice.
 
 | # | Change set | Status | Document | Work item |
 | --- | --- | --- | --- | --- |
@@ -24,10 +24,11 @@ can undo a change without any error.
 | cs06 | The version on the screen | `COMMITTED` | [cs06-version-on-screen.md](cs06-version-on-screen.md) | B-074 |
 | cs07 | Missions with a story, and the agent that writes them | `LIVE-VERIFIED` | [cs07-story-missions.md](cs07-story-missions.md) | B-069 |
 | cs08 | Scanning ships, pilots with different skill, the chance of winning | `COMMITTED` | [cs08-scan-and-pilots.md](cs08-scan-and-pilots.md) | B-072, B-075, B-076 |
-| cs94 | When and where a message came, and how many are not read | `COMMITTED` | [cs94-message-list.md](cs94-message-list.md) | B-383, B-268 |
+| cs95 | Comms only for the radio, and notices of the ship beside it | `LIVE-VERIFIED` | [cs95-radio-and-notices.md](cs95-radio-and-notices.md) | B-387 |
+| cs94 | When and where a message came, and how many are not read | `LIVE-VERIFIED` | [cs94-message-list.md](cs94-message-list.md) | B-383, B-268 |
 | cs93 | The AI copilot's script in smaller files | `LIVE-VERIFIED` | [cs93-split-ai-bridge.md](cs93-split-ai-bridge.md) | B-333 |
 | cs86 | Shift with right or left goes through the views | `LIVE-VERIFIED` | [cs86-shift-views.md](cs86-shift-views.md) | B-378 |
-| cs87 | The autopilot says in the comms log what it does | `COMMITTED` | [cs87-autopilot-says.md](cs87-autopilot-says.md) | B-385 |
+| cs87 | The autopilot says in the comms log what it does | `LIVE-VERIFIED` | [cs87-autopilot-says.md](cs87-autopilot-says.md) | B-385 |
 | cs85 | Automatic runs: the game runs at once, and the AI may fly if the player allowed it | `LIVE-VERIFIED` | [cs85-automatic-runs.md](cs85-automatic-runs.md) | B-375 |
 | cs84 | Start the game with a saved game | `LIVE-VERIFIED` | [cs84-start-options.md](cs84-start-options.md) | B-372 |
 | cs79 | Slow moves without the autopilot | `LIVE-VERIFIED` | [cs79-slow-moves.md](cs79-slow-moves.md) | B-346 |

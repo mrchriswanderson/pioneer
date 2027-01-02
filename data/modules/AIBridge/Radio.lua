@@ -3,7 +3,7 @@
 
 -- FORK: cs03 -- CustomCodeDoc/change-sets/cs03-ai-bridge.md
 --
--- The messages at the left of the flight screen, for the AI copilot: stations, other ships, and what the ship itself reports (B-381).
+-- The messages of the flight screen, for the AI copilot: what stations and other ships say, and the notices of the ship itself (B-381).
 -- AIBridge.lua gives each one to the AI once, as one line of text with the game's time and the sender.
 
 local Destination = require 'pigui.modules.destination'
@@ -28,10 +28,16 @@ local function isText(line) return type(line) == 'table' and type(line.text) == 
 local function important(line) return type(line.priority) == 'number' and line.priority > 0 end
 local function same(a, b) return a.text == b.text and (a.sender or '') == (b.sender or '') end
 
+-- cs95: a notice of the ship is marked, so that the AI does not take it for somebody who talks
+local function mark(line)
+	local notice = MessageList.isNotice(line)
+	return important(line) and (notice and '(important ship notice) ' or '(important) ') or notice and '(ship notice) ' or ''
+end
+
 local function words(line)
 	local sender, text = tostring(line.sender or ''), line.text
 	if #text > LONGEST then text = text:sub(1, LONGEST):gsub('[\192-\255][\128-\191]*$', '') .. '...' end
-	return (important(line) and '(important) ' or '') .. (sender ~= '' and sender .. ': ' or '') .. text
+	return mark(line) .. (sender ~= '' and sender .. ': ' or '') .. text
 end
 
 -- With the date, the time and the place. Messages from before B-381 have no place
@@ -81,7 +87,7 @@ end
 
 -- An important one among them ends the AI's wait
 function M.wakes(list, seen)
-	for _, m in ipairs(list) do if m.id > seen and m.important then return 'an important radio message' end end
+	for _, m in ipairs(list) do if m.id > seen and m.important then return MessageList.isNotice(m.line) and 'an important notice of the ship' or 'an important radio message' end end
 end
 
 -- The last ones that the AI has had already
@@ -94,19 +100,20 @@ function M.heard(list, seen)
 	return out
 end
 
--- The list on the screen, newest first. The same words several times in a row are one entry
+-- The radio or the notices ('notices'), or both with the lines about targets ('radio_all'), newest first. The same words several times in
+-- a row are one entry
 function M.list(args, out)
 	local lines, entries = Game.GetCommsLines(), {}
 	for i = #lines, 1, -1 do
 		local line, newest = lines[i], entries[#entries]
-		if isText(line) and (args.show == 'radio_all' or not onlyTarget(line)) then
+		if isText(line) and (args.show == 'radio_all' or not onlyTarget(line) and MessageList.isNotice(line) == (args.show == 'notices')) then
 			if newest and same(newest.line, line) then newest.times = newest.times + 1
 			else entries[#entries + 1] = { line = line, times = 1 } end
 		end
 	end
 	local skip = args.skip or 0
 	for i = skip + 1, math.min(#entries, skip + (args.limit or LIST)) do out[#out + 1] = full(entries[i].line, entries[i].times) end
-	return { radio = out, older = math.max(0, #entries - skip - #out) }
+	return { [args.show == 'notices' and 'notices' or 'radio'] = out, older = math.max(0, #entries - skip - #out) }
 end
 
 return M
@@ -114,3 +121,4 @@ return M
 -- Change log (oldest first)
 -- 2026-12-31 - First version, for B-381 (Chris: "Do we have a way for AI to get message sent?").
 -- 2027-01-01 - cs94: The place and the clock come from message-list.lua.
+-- 2027-01-01 - cs95: The notices of the ship are marked, and have a list of their own.

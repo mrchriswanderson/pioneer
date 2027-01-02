@@ -13,7 +13,7 @@ metadata:
 | --- | --- |
 | **Change set** | cs87 |
 | **Work item** | B-385, [issue 398](https://github.com/mrchriswanderson/pioneer/issues/398). For r4 |
-| **Status** | `COMMITTED`, three lines. Not tested in a game yet |
+| **Status** | `LIVE-VERIFIED` in hidden games, 2027-01-01, three lines |
 | **Needs** | [cs57](cs57-destination.md) and [cs72](cs72-clear-target.md), whose lines and colors it continues |
 
 Chris, 2026-12-31: "We also need to have the autopilot display message like requested permission to land in the left area of the window." And later: "Make sure to add the Autopilot to display docking request in the Comms and let the AI Pilot know it has comms message."
@@ -37,7 +37,7 @@ One line for each step, once, in the color of the pilot: yellow for the autopilo
 | **It brakes** for the approach | "Autopilot brakes for Kaliurip" | Not built: the ship also brakes for small corrections, and the slowed time already says what the ship comes near to ([cs53](cs53-autopilot-arrival.md)) |
 | **It waits** after a refusal | "Autopilot waits near Kaliurip and asks again", once and not at each try | Comes with B-384 ([issue 397](https://github.com/mrchriswanderson/pioneer/issues/397)), which makes the ship wait |
 
-**Only what is said to a station is radio.** The other lines are notices of the ship itself, without a sender. With B-387 they float outside Comms ([design](../2026-12-31-radio-and-notices.md)).
+**Only what is said to a station is radio.** The other lines are notices of the ship itself, without a sender. Since [cs95](cs95-radio-and-notices.md) they float outside Comms ([design](../2026-12-31-radio-and-notices.md)).
 
 **What it does not say:**
 
@@ -55,7 +55,7 @@ One line for each step, once, in the color of the pilot: yellow for the autopilo
 
 ## 3. Tests
 
-**Written, not run yet:** `autopilot-says`. A hidden game has to land at a port and dock at a station in orbit, once with the autopilot and once with the AI copilot, and fly to a moon. It checks each line, its color, that the question comes before the answer, and that no line comes twice. It also checks that the question is still in the Comms list after the landing, that the AI's radio got the question and the answer in this order, and that it got no line about a target.
+`autopilot-says`: a hidden game lands at a port and docks at a station in orbit, once with the autopilot and once with the AI copilot, and flies to a moon. It checks each line, its color, that the question comes before the answer, and that no line comes twice. It also checks that the question is still in the Comms list after the landing, that the AI's radio got the question and the answer in this order, and that it got no line about a target.
 
 ## History
 

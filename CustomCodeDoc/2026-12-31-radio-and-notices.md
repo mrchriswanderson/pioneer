@@ -2,14 +2,14 @@
 name: 2026-12-31-radio-and-notices
 description: Design for r4 (B-387) -- Comms holds only what somebody says over the radio, notices of the ship float on the flight screen, and the Log Book keeps both. Read it before you add a message with Comms.Message, or change the Comms list or the Log Book.
 metadata:
-  status: draft -- the split and the Log Book are decided by Chris (2026-12-31); where each message goes, the look and the numbers are a proposal; nothing is built
+  status: draft -- the split and the Log Book are decided by Chris (2026-12-31); where each message goes, the look and the numbers are a proposal; built as cs95 and tested in hidden games (2027-01-01)
   owner: Chris
   written: 2026-12-31
 ---
 
 # Comms for the radio, and notices beside it
 
-**What this is.** The design for B-387 in the [backlog](backlog.md), [issue 402](https://github.com/mrchriswanderson/pioneer/issues/402). **What this is not:** code. The messages were read in the code at `227e76b0e`, nothing was run.
+**What this is.** The design for B-387 in the [backlog](backlog.md), [issue 402](https://github.com/mrchriswanderson/pioneer/issues/402). It is built as [cs95](change-sets/cs95-radio-and-notices.md). The messages were read in the code at `227e76b0e`.
 
 **What Chris asked** (2026-12-31): "Maybe we treat comms like comms." Then: "If we want notification message we can float those outside the comms." And: "Yes a Log Book will be helpful for floating message and even history of comms."
 
@@ -64,4 +64,5 @@ metadata:
 
 | When | What |
 | --- | --- |
+| 2027-01-01 | Built as [cs95](change-sets/cs95-radio-and-notices.md). Two things are different: the AI copilot gets all notices and not only the important ones, and the kind is read from the sender, without a mark. |
 | 2026-12-31 | First version (Chris). |

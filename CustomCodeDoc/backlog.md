@@ -340,7 +340,7 @@ and the sensors from r4.3 to r4.4. r4 itself, r5 and r6 stay as they are. An ent
 
 **Screen and messages**
 
-- [ ] **B-387** **Comms only for the radio, and notices of the ship beside it** (Chris, 2026-12-31: "If we want notification message we can float those outside the comms"). For r4. Decided: the split, and that the Log Book keeps the notices and a history of Comms. (Proposed) Which message goes where, the look, and the limits: [issue 402](https://github.com/mrchriswanderson/pioneer/issues/402), [design](2026-12-31-radio-and-notices.md)
+- [x] **B-387** **Comms only for the radio, and notices of the ship beside it** (Chris, 2026-12-31: "If we want notification message we can float those outside the comms"). For r4. Decided: the split, and that the Log Book keeps the notices and a history of Comms. (Proposed) Which message goes where, the look, and the limits: [issue 402](https://github.com/mrchriswanderson/pioneer/issues/402), [design](2026-12-31-radio-and-notices.md). Done as [cs95](change-sets/cs95-radio-and-notices.md), 2027-01-01
 - [x] **B-383** **Date, time and place in the list of messages** (Chris, 2026-12-31: "we need location and date and time"). The AI copilot gets them with B-381; the list on the screen does not show them yet. For r4: [issue 396](https://github.com/mrchriswanderson/pioneer/issues/396). Done as [cs94](change-sets/cs94-message-list.md), 2027-01-01
 - [x] **B-268** **The time of each message, and how many are unread** (Chris, 2026-12-30). One change with B-383: [issue 197](https://github.com/mrchriswanderson/pioneer/issues/197). Done as [cs94](change-sets/cs94-message-list.md), 2027-01-01
 - [x] **B-385** **The autopilot says what it does in the messages at the left** (Chris, 2026-12-31: "display message like requested permission to land"). For r4. Decided: the docking request stands in the Comms list like radio, "VD-2135 autopilot: Kaliurip, asking for clearance to land.", and the AI copilot is told of it. (Proposed) One line each, in the pilot's color, when it asks a station, brakes, begins to land or dock, waits after a refusal, and arrives. Nothing that the station says itself: [issue 398](https://github.com/mrchriswanderson/pioneer/issues/398), [design](change-sets/cs87-autopilot-says.md). Three lines are built as cs87, 2027-01-01. The one for braking is not, and the one for waiting comes with B-384
@@ -1086,6 +1086,7 @@ Refining on board (B-153) and metal for your own station (B-155) are in r6.1. **
 
 | When | What |
 | --- | --- |
+| 2027-01-01 | Done for r4: B-387, Comms only for the radio, notices beside it, and both in the Log Book. |
 | 2027-01-01 | Done for r4: B-383 and B-268, date, time and place of the messages, and how many are not read. |
 | 2027-01-01 | Done for r4: B-385, the autopilot says what it does. |
 | 2027-01-01 | New: B-432, a distress call when a station is too far away, proposed for r4.2. B-395 has a second case, and the same numbers as a wish for the player's sector map. |

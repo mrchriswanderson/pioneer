@@ -3,8 +3,8 @@
 # Project: Pioneer
 #    Repo: pioneer
 #    File: CustomCodeBuildScripts/tests/message-list.sh
-# Version: 1.0.0
-# Changed: 2027-01-01 04:27:00 PM PST
+# Version: 1.1.0
+# Changed: 2027-01-01 04:30:07 PM PST
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # Notes:
 #   FORK: cs94 -- CustomCodeDoc/change-sets/cs94-message-list.md
@@ -67,7 +67,7 @@ local phases = {
 	end,
 	closed = function()
 		local clock = MessageList.clock(line(ROB).time)
-		for _, text in ipairs { 'XY-1234: ' .. ROB, 'Port "A": ' .. BAY .. ' x 2', NOTE } do
+		for _, text in ipairs { 'XY-1234: ' .. ROB, 'Port "A": ' .. BAY .. ' x 2' } do
 			local i = at(words, text)
 			expect(i and words[i - 1] == clock, 'the short list does not show "%s %s"', clock, text)
 		end
@@ -76,18 +76,18 @@ local phases = {
 			for _, module in ipairs(gameView.leftSidebar.modules) do if module.title == 'Comms' then gameView.leftSidebar:MakeActive(module) end end
 			go('open')
 		else
-			line(NOTE).place = nil -- as in a game from before r3.2
+			for _, l in ipairs(Game.GetCommsLines()) do if l.text == BAY then l.place = nil end end -- as in a game from before r3.2
 			Game.SaveGame('list')
 			say('ready')
 			phase = nil
 		end
 	end,
 	open = function()
-		local robbed, note = line(ROB), line(NOTE)
+		local robbed = line(ROB)
 		local day = Format.DateOnly(robbed.time)
 		expect(robbed.place and robbed.place:find('^Sol, '), 'the message has no place')
 		local first, plain = at(words, day .. ', ' .. tostring(robbed.place)), at(words, day)
-		local i, j = at(words, 'XY-1234: ' .. ROB), at(words, NOTE)
+		local i, j = at(words, 'XY-1234: ' .. ROB), at(words, 'Port "A": ' .. BAY .. ' x 2')
 		expect(first and i and first < i, 'the date and the place do not stand above the newest message')
 		expect(plain and j and i < plain and plain < j, 'a message without a place does not stand below its date')
 		expect(MessageList.unread() == 0, 'the open list leaves %d unread', MessageList.unread())
@@ -139,4 +139,5 @@ echo "The list shows date, place and time, and the button how many messages are 
 # Change Log (oldest first; add new entries at the end)
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
 # 2027-01-01 - 1.0.0: First version, for cs94.
+# 2027-01-01 - 1.1.0: A notice of the ship is not in the list any more (cs95).
 #-------------------------------------------------------------------------------------/
