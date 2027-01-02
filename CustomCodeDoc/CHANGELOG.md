@@ -36,6 +36,14 @@ metadata:
 - The advanced target scanner shows guns, shield generators and missiles on the screen.
 - A missile that is clicked on the radar is the combat target now, and a dot is easier to hit.
 
+## 2027-01-01 -- r3.2.1 is published
+
+**Work item:** B-428, [issue 480](https://github.com/mrchriswanderson/pioneer/issues/480)
+**Status:** `LIVE-VERIFIED`, by scripts only
+
+- [r3.2.1](https://github.com/mrchriswanderson/pioneer/releases/tag/r3.2.1), from `e1be82d74` on the branch `release/r3.2.1`: the code of r3.2 with one repair, for time that stayed at 1x on autopilot. Nothing of r4 is in it.
+- Only what the repair touches was tested again: [test-results.md](test-results.md). The packed app was started from the download file in hidden windows.
+
 ## 2027-01-01 -- Comms only for the radio, and notices of the ship beside it, for r4
 
 **Work item:** B-387, [issue 402](https://github.com/mrchriswanderson/pioneer/issues/402)
