@@ -20,6 +20,13 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2027-01-01 -- A pirate destroyed in self-defense is no first shot, for r4
+
+**Work item:** B-422, [issue 474](https://github.com/mrchriswanderson/pioneer/issues/474)
+**Status:** `LIVE-VERIFIED`, by scripts only
+
+- [cs15](change-sets/cs15-standing.md): whoever destroyed a pirate that had attacked lost 25 points with its band, and 15 more for "You fired first on one of theirs". Now only the kill counts. r3, r3.1 and r3.2 have the error. Points that were taken before are not given back; they fade by one in 30 days.
+
 ## 2027-01-01 -- The AI copilot's script in smaller files, for r4
 
 **Work item:** B-333, [issue 299](https://github.com/mrchriswanderson/pioneer/issues/299)

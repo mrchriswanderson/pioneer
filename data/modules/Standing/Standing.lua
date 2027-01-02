@@ -282,7 +282,8 @@ Event.Register('onShipHit', function(ship, by)
 end)
 
 Event.Register('onShipDestroyed', function(ship, by)
-	S.hostile[ship], S.shot[ship], S.runs[ship] = nil, nil, nil
+	-- The hit of the last shot comes after this event. So 'hostile' and 'shot' stay until clean(), or every kill also counts as a first shot (B-422)
+	S.runs[ship] = nil
 	if not byPlayer(by) then return end
 	local band = M.of(ship)
 	if band then

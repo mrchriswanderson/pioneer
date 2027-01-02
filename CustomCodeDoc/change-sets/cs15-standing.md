@@ -29,7 +29,7 @@ From -100 to 100, saved with the game, with the last three reasons.
 | --- | --- | --- |
 | Pay what they ask | +2, up to 15 in all this way | |
 | Let one go that runs from a fight: no shot at it for two minutes | +5 | Once for each party |
-| Fire first on one of them | -15 | Once for each ship |
+| Fire first on one of them | -15 | Once for each ship. Not when it has begun to attack, also before its first shot |
 | Destroy one of them, also in self-defense | -25 | Their rivals +5, the faction of the place +2 |
 | Finish a mission | +3 to +8 with the faction of the place, by how much the game's reputation rose | |
 | Fail a mission | -3 with the faction of the place | |
@@ -103,8 +103,12 @@ In hidden test copies, 2026-12-28:
 **Helped by hand:** the shots, the destroyed ship, the running pirate, the time that passed, the arrival and the levels in Gliese 667 were made by test commands.
 **Not tested:** a real fight or mission that changes the number, a pirate that runs by itself, the police, a real AI captain.
 
+`CustomCodeBuildScripts/tests/first-shot.sh` destroys three ships of a band with real shots (B-422, [issue 474](https://github.com/mrchriswanderson/pioneer/issues/474)): one that had begun
+to attack, a peaceful one that is hit first and destroyed later, and a peaceful one that the very first hit destroys. With r3.2 the first counts a first shot too, and the second counts it twice. With the correction all three are right.
+
 ## History
 
 | When | What |
 | --- | --- |
+| 2027-01-01 | B-422: whoever destroys a pirate that attacked no longer loses 15 points for a "first shot" as well. |
 | 2026-12-28 | First version. |
