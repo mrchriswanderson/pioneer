@@ -14,7 +14,7 @@ metadata:
 | **Change set** | cs96 |
 | **Work item** | B-389, [issue 405](https://github.com/mrchriswanderson/pioneer/issues/405). B-237. B-399, [issue 149](https://github.com/mrchriswanderson/pioneer/issues/149). For r4 |
 | **Design** | [2026-12-31-radar-filter-and-target-panel.md](../2026-12-31-radar-filter-and-target-panel.md) sec. 4, [2026-12-29-sensor-parts.md](../2026-12-29-sensor-parts.md) sec. 5.5 |
-| **Status** | `COMMITTED`. Not tested in a game yet |
+| **Status** | `LIVE-VERIFIED` in hidden games, 2027-01-01. Not tested by hand |
 | **Needs** | [cs08](cs08-scan-and-pilots.md), [cs14](cs14-mask.md), [cs52](cs52-real-rocks.md), [cs57](cs57-destination.md), [cs62](cs62-show-in-system-map.md) |
 | **Touches** | `data/pigui/modules/system-view-ui.lua`, `data/pigui/modules/radar.lua`, `data/pigui/views/game.lua`. Removes `data/pigui/modules/flight-ui/target-scanner.lua` |
 | **Files of ours** | `data/pigui/modules/object-data.lua`, `data/pigui/modules/object-panel.lua`, `data/modules/AIBridge/Scan.lua`, `data/modules/AIBridge/Window.lua`, `data/modules/PirateTypes/PirateTypes.lua`, `CustomCodeBuildScripts/tests/data-panel.sh` |
@@ -57,7 +57,7 @@ Chris, 2026-12-31: "When click on a dot on the map should see the panel for that
 
 **The first games showed what was wrong,** and it is repaired: "It shot at you" could never appear, the map always said that its values are "for now", and the panel lay over the height and the position, and under the window of the AI copilot.
 
-**`gone-cloud` fails now and then:** in 2 of 25 runs with this change set the cloud was "not on the map, or behind something else", and in 0 of 8 without it. The cause is not found. The test puts the cloud at a random place, so a planet may lie in front of it.
+**`gone-cloud` fails now and then:** in 2 of 26 runs with this change set the cloud was "not on the map, or behind something else", and in 0 of 8 without it. The cause is not found. The test puts the cloud at a random place, so a planet may lie in front of it.
 
 ## History
 
