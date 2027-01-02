@@ -20,12 +20,20 @@ metadata:
 | `LIVE-VERIFIED` | Seen to work on a running instance. A green test suite does not earn this |
 | `RETIRED` | Removed on purpose |
 
+## 2027-01-01 -- The AI copilot's script in smaller files, for r4
+
+**Work item:** B-333, [issue 299](https://github.com/mrchriswanderson/pioneer/issues/299)
+**Status:** `LIVE-VERIFIED` in hidden games
+
+- [cs93](change-sets/cs93-split-ai-bridge.md): `AIBridge.lua` was close to Lua's limit of 200 local names, and is now 17 files. Nothing changes in the game. A check warns before a script is full again.
+
 ## 2027-01-01 -- A slow turn beside a wall does not touch it
 
 **Work item:** B-413, [issue 459](https://github.com/mrchriswanderson/pioneer/issues/459)
 **Status:** `LIVE-VERIFIED`, by scripts only
 
 - When the AI copilot turned the ship close beside a wall in a station, without the autopilot, the ship could touch it. Now it stops its turn before that. In hidden games: 8 of 128 turns ended by a touch before, none of 192 now.
+
 ## 2027-01-01 -- The Heterodon, a small ship made for mining, for r4
 
 **Work item:** B-336, [issue 305](https://github.com/mrchriswanderson/pioneer/issues/305)

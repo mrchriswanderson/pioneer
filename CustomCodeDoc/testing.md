@@ -71,7 +71,7 @@ Expected at the end: `Total: 0 FAIL, 46 PASS`, with one PASS for each script in 
 | `automatic-run` | After an automatic start the AI may fly only when the box for it is on in the settings. No option of the start switches it on, and a game loaded by hand needs the button again | 150 s |
 | `start-options` | The game starts with a saved game by name, or with the newest one, and only once. With a wrong name, a broken or empty file, or no saved game, the main menu stays and says why | 300 s |
 | `pioneer-repairs` | The five repairs from Pioneer (cs88): ships stop rolling, leave through the entrance of a station unhurt, keep their guns silent while they only turn, scoop the main tank full, and do not hang above a pad | 2400 s |
-| `lua-names` | Our game scripts use no name that nothing defines. The game would close at that line | 60 s |
+| `lua-names` | Our game scripts use no name that nothing defines. The game would close at that line. And none of them has more than 180 local names at once, because Lua allows 200 | 60 s |
 
 - **A test that hangs is stopped at its limit and fails.** So is everything it started.
 - **Your own game is safe.** Each test has an empty home folder, so it never sees your settings or saved games. It does not close a
