@@ -86,10 +86,10 @@ end
 -- Returns a few words, and 'hostile', 'friend' or nil
 function ObjectData.standing(ship)
 	-- these load after the screens
-	local State = require 'modules.AIBridge.State'
+	local attackers = require 'modules.AIBridge.State'.S.attackers
 	local toll = require 'modules.TollTakers.TollTakers'.demand()
 	if toll and toll.ship == ship or require 'modules.PirateTypes.PirateTypes'.demands(ship) then return 'It demands your cargo', 'hostile' end
-	if State.attackers and State.attackers[ship] then return 'It shot at you', 'hostile' end
+	if attackers and attackers[ship] then return 'It shot at you', 'hostile' end
 	if require 'modules.Alliances.Alliances'.helps(ship) then return 'Your ally', 'friend' end
 	local faction = Game.system and Game.system.faction
 	if faction and (ship.label == faction.policeName or ship.shipId == faction.policeShip) then return 'Police' end
@@ -200,7 +200,7 @@ end
 local function addCargo(data, body)
 	local kind = Rocks.kindOf(body)
 	data.kind = body:IsRock() and 'Rock' or 'Cargo container'
-	table.insert(data.lines, { body:IsRock() and 'Made of' or 'Holds', kind and kind:GetName() or UNKNOWN })
+	table.insert(data.lines, { body:IsRock() and 'Made of' or 'Holds', kind and kind:GetName():gsub('^%l', string.upper) or UNKNOWN })
 	if body:IsRock() then
 		table.insert(data.lines, { lui.MASS, tons(body:GetTons()) })
 		table.insert(data.lines, { 'Size', string.format('%.1f m', body:GetDiameter()) })
@@ -293,7 +293,7 @@ function ObjectData.short(object)
 		systemBody, body = object:GetSystemBody(), object
 	end
 	local parts = { systemBody and systemBody.name or Rocks.label(body) }
-	if systemBody then table.insert(parts, systemBody.astroDescription)
+	if systemBody then table.insert(parts, (systemBody.astroDescription:gsub('%.$', '')))
 	elseif body:IsShip() then table.insert(parts, read.shipType(body))
 	elseif body:IsHyperspaceCloud() then table.insert(parts, body:IsArrival() and 'arrival' or 'departure')
 	elseif body:IsCargoContainer() and not body:IsRock() then table.insert(parts, 'cargo container') end

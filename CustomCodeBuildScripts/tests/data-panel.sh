@@ -26,7 +26,7 @@ cat > "$USER_FOLDER/data/modules/DataPanelTest.lua" <<'LUA'
 local Commodities, Engine, Equipment = require 'Commodities', require 'Engine', require 'Equipment'
 local Event, Game, Space = require 'Event', require 'Game', require 'Space'
 local Masks = require 'modules.Masks.Masks'
-local State = require 'modules.AIBridge.State'
+local State = require 'modules.AIBridge.State'.S
 local ui = require 'pigui'
 local ObjectData = require 'pigui.modules.object-data'
 local ObjectPanel = require 'pigui.modules.object-panel'
@@ -40,6 +40,7 @@ local real = {}
 for _, name in ipairs({ 'window', 'text', 'textColored', 'textWrapped', 'getMousePos', 'isMouseClicked', 'isMouseReleased', 'isMouseDown', 'isWindowHovered', 'isMouseHoveringRect',
 	'isAnyItemActive', 'button', 'selectable', 'getProjectedBodiesGrouped', 'getTargetsNearby', 'isMouseDoubleClicked' }) do real[name] = ui[name] end
 local mouse = { at = Vector2(-100, -100) } -- over = the window that it is over, click and release = button, down
+local at = 1                                -- the step that comes next
 local press, choose                        -- a button, or a line of a list, that is clicked in the next frame
 ui.window = function(name, flags, draw)
 	return real.window(name, flags, function(...)
@@ -77,13 +78,17 @@ ui.isMouseHoveringRect = function(from, to) return mouse.at.x > from.x and mouse
 
 -- One object alone on the flight screen and on the radar, so that the click is on it
 local only
+local function gone()
+	if only and not only:exists() then say('FAIL the object of step %d is gone', at) only = nil end
+	return only == nil
+end
 ui.getProjectedBodiesGrouped = function(...)
 	local groups = real.getProjectedBodiesGrouped(...)
-	if not only then return groups end
+	if gone() then return groups end
 	return { { mainBody = only, bodies = { only }, multiple = false, hasNavTarget = only == Game.player:GetNavTarget(), screenCoordinates = Vector2(500, 300) } }
 end
 ui.getTargetsNearby = function(...)
-	if not only then return real.getTargetsNearby(...) end
+	if gone() then return real.getTargetsNearby(...) end
 	return { { body = only, distance = 1, rel_position = Vector3(0, 0, 0), aep = Vector2(0, 0) } }
 end
 
@@ -94,6 +99,9 @@ local function level(n) P:setprop('target_scanner_level_cap', n) P:setprop('hype
 
 local things = {}
 local function spawn()
+	local radar = Equipment.Get('sensor.radar'):Instance()
+	local equipped = P:GetComponent('EquipSet')
+	if #equipped:GetInstalledOfType('sensor.radar') == 0 then expect(equipped:Install(radar, equipped:GetFreeSlotForEquip(radar)), 'the radar does not fit') end
 	local ship = Space.SpawnShipNear('coronatrix', P, 20, 21)
 	ship:SetLabel('SEEN-1')
 	local set = ship:GetComponent('EquipSet')
@@ -111,8 +119,6 @@ local function spawn()
 	bare:SetLabel('BARE-1')
 	things.bare = bare
 	things.rock = Space.SpawnRock(Commodities.metal_ore, 3, P, 1200, 1900, 0)
-	things.cargo = Space.SpawnCargoNear(Commodities.hydrogen, P, 2, 3, 0)
-	things.missile = ship:SpawnMissile(Equipment.Get('missile.guided_s1').missile_stats, P)
 	things.planet, things.moon = named('Mars'), named('Deimos')
 	things.station = first(function(s) return not s:IsGroundStation() end, 'SpaceStation')
 	local star = Game.system:GetNearbySystems(20)[1]
@@ -146,7 +152,7 @@ local function check(name, c, text)
 	say('%s: %s', name, text)
 end
 
-local steps, at = {}, 1
+local steps = {}
 local function step(wait, act) table.insert(steps, { wait, act }) end
 
 local function build()
@@ -157,6 +163,9 @@ local function build()
 			step(1, function()
 				P:SetNavTarget(nil) P:SetCombatTarget(nil)
 				level(c[2])
+				-- a missile does not live long, so each click gets its own
+				if c[1] == 'missile' then things.missile = things.ship:SpawnMissile(Equipment.Get('missile.guided_s1').missile_stats, things.bare) end
+				if c[1] == 'cargo' then things.cargo = Space.SpawnCargoNear(Commodities.hydrogen, P, 2000, 3000) end -- metres
 				only = things[c[1]]
 				mouse.at = way == 'radar' and radar + Vector2(7, 0) or Vector2(503, 302)
 			end)
@@ -189,7 +198,7 @@ local function build()
 		level(1)
 		P:SetCombatTarget(things.bare)
 	end)
-	step(2, function() say('with a mask: %s', words.ObjectPanel or '') expect((words.ObjectPanel or ''):find('As reported', 1, true), 'no note about the mask') P:SetCombatTarget(nil) end)
+	step(2, function() say('with a mask: %s', words.ObjectPanel or '') expect((words.ObjectPanel or ''):find('Wears a mask', 1, true), 'no note about the mask') P:SetCombatTarget(nil) end)
 	step(2, function() expect((words.ObjectPanel or ''):find('Mars', 1, true), 'the other target does not come back') P:SetNavTarget(nil) end)
 	step(2, function() expect(not words.ObjectPanel, 'the panel stays without a target') end)
 
@@ -214,7 +223,7 @@ local function build()
 	step(60, function()
 		local text = ''
 		for name, t in pairs(words) do if name:find('SystemMapLeft') then text = text .. t end end
-		local lost = missing(text, { 'Mars', 'Distance', 'Radius', 'Surface Gravity', 'Population' })
+		local lost = missing(text, { 'Mars', 'Distance', 'Radius', 'Surface gravity', 'Population' })
 		expect(not lost, 'the map: "%s" is missing in %s', tostring(lost), text)
 		say('map, planet: %s', text)
 		-- several things on one spot: the whole system from far away
@@ -244,13 +253,13 @@ local function build()
 		expect(r[1].y > 0 and r[2].y < ui.screenHeight, 'the panel is higher than the screen')
 		mouse.over, mouse.at, mouse.click, mouse.down = 'ObjectPanel', r[1] + Vector2(5, 5), 0, 0
 	end)
-	step(1, function() mouse.click = nil mouse.at = Vector2(45, 205) end)
+	step(1, function() mouse.click = nil mouse.at = Vector2(45, 65) end)
 	step(3, function() mouse.at = Vector2(45, -500) end)
-	step(3, function() expect(rects.ObjectPanel[1].y == 0, 'the panel leaves the screen: %s', tostring(rects.ObjectPanel[1].y)) mouse.at = Vector2(45, 205) end)
+	step(3, function() expect(rects.ObjectPanel[1].y == 0, 'the panel leaves the screen: %s', tostring(rects.ObjectPanel[1].y)) mouse.at = Vector2(45, 65) end)
 	step(3, function() mouse.down = nil end)
 	step(3, function()
 		local pos = rects.ObjectPanel[1]
-		expect(math.abs(pos.x - 40) < 2 and math.abs(pos.y - 200) < 2, 'the panel is at %s, %s', pos.x, pos.y)
+		expect(math.abs(pos.x - 40) < 2 and math.abs(pos.y - 60) < 2, 'the panel is at %s, %s', pos.x, pos.y)
 		expect(Engine.SettingsGetInt('ObjectPanelCorner') == 1, 'the place is not in the settings')
 		say('ready')
 	end)
@@ -261,7 +270,7 @@ local function again()
 	step(5, function() P:SetNavTarget(named('Mars')) end)
 	step(5, function()
 		local pos = rects.ObjectPanel[1]
-		expect(math.abs(pos.x - 40) < 2 and math.abs(pos.y - 200) < 2, 'after the restart the panel is at %s, %s', pos.x, pos.y)
+		expect(math.abs(pos.x - 40) < 2 and math.abs(pos.y - 60) < 2, 'after the restart the panel is at %s, %s', pos.x, pos.y)
 		mouse.over, mouse.at, mouse.release = 'ObjectPanel', pos + Vector2(5, 5), 1
 	end)
 	step(1, function() mouse.release = nil choose = 'Back to the lower right' end)
@@ -272,7 +281,7 @@ local function again()
 	end)
 end
 
-local phase, frames = nil, 0
+local phase, frames, since = nil, 0, 0
 Event.Register('onGameStart', function() P = Game.player phase = 'start' end)
 ui.registerModule('game', { id = 'data-panel-test', draw = function()
 
@@ -292,7 +301,8 @@ ui.registerModule('game', { id = 'data-panel-test', draw = function()
 		end
 	elseif phase == 'run' and steps[at] then
 		frames = frames + 1
-		if frames >= steps[at][1] then frames = 0 at = at + 1 steps[at - 1][2]() end
+		-- a hidden game may draw much faster than 60 pictures a second. A click is one picture long
+		if frames >= steps[at][1] and (steps[at][1] == 1 or ui.getTime() - since >= steps[at][1] / 60) then frames, since = 0, ui.getTime() at = at + 1 steps[at - 1][2]() end
 	end
 	words = {}
 end })
@@ -302,6 +312,7 @@ cd "$ROOT"
 
 # Function fail - Show the end of the game's log and the reason, and stop the game
 fail() {
+  grep PANELTEST "$LOG" | tail -n 30 || true
   tail -n 30 "$LOG"
   echo "[data-panel] Error: $*" >&2
   kill -KILL "$game" 2>/dev/null || true

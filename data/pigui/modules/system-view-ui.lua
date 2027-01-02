@@ -509,7 +509,7 @@ local infoView = {
 			ui.textWrapped(data.kind)
 			ui.separator()
 			ui.spacing()
-			if data.body and systemView:GetOrbitPlannerTime() then ui.textColored(colors.fontDim, 'Distance, speed and orbit are for now') end -- the map shows another time
+			if data.body and math.abs((systemView:GetOrbitPlannerTime() or Game.time) - Game.time) > 60 then ui.textColored(colors.fontDim, 'Distance, speed and orbit are for now') end -- the map shows another time
 			ObjectPanel.draw(data, ui.getContentRegion().x - ui.getWindowPadding().x, true)
 			if data.body and data.body ~= player then
 				ui.spacing()
