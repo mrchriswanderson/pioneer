@@ -42,7 +42,7 @@ copilot that talks with the player and flies the ship.
 ## 1. How to read and update this list
 
 - `[x]` is done. `[ ]` is not done. A feature is done when it was **seen working in the running game**, not when its tests are green.
-- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-432**. B-337, B-342, B-348 and B-349 are taken by work or issues that have no entry here yet. B-327 to B-329 are left out, because work that is not merged yet may use them. B-293, B-294 and B-300 to B-303 are left out, because work that is not merged yet may use them. B-287 is taken by work that is not merged yet, and so are B-255, B-232, B-234, B-235, B-283, B-284 and B-295 to B-298.
+- **Each item keeps its number**, also when it moves to another release. New items take the next free number, now **B-433**. B-337, B-342, B-348 and B-349 are taken by work or issues that have no entry here yet. B-327 to B-329 are left out, because work that is not merged yet may use them. B-293, B-294 and B-300 to B-303 are left out, because work that is not merged yet may use them. B-287 is taken by work that is not merged yet, and so are B-255, B-232, B-234, B-235, B-283, B-284 and B-295 to B-298.
   B-181, B-215 and B-222 to B-224 are taken by work that is not merged yet. B-120 to B-129 are kept for work that is under way.
 - **When work moves, change this file in the same pull request.** When a release is published, add its link above.
 - An idea becomes work only when Chris says so. It then moves from sec. 5 to a release. The releases after r4 are a plan, not a promise.
@@ -461,6 +461,7 @@ The third part of r4 (Chris, 2026-12-31). **It was r4.1 until 2027-01-01,** when
 - [ ] **B-425** **The chance to win counts a beam laser at 45% of its power in every fight** ([issue 477](https://github.com/mrchriswanderson/pioneer/issues/477)). That is too little for a short fight and too much for a long one: the 2 MW rapid beam laser is too hot after about 7 seconds. The combat autopilot also aims ahead of the target with a beam, which hits at once. Read in the code, not measured. Proposed for r4.2
 - [ ] **B-429** **Nobody hears that news of a deed has arrived** ([issue 481](https://github.com/mrchriswanderson/pioneer/issues/481)): after 10 days the standing with a group changes in the other star systems without a message. Proposed for r4.2
 - [ ] **B-431** **Almost half of the combat jobs have no enemy, and pay in full** ([issue 488](https://github.com/mrchriswanderson/pioneer/issues/488)), as in the original Pioneer. Wish: at least one enemy, or less pay and a word by radio. Proposed for r4.2
+- [ ] **B-432** **A distress call when the nearest station is weeks away with the fuel on board** ([issue 489](https://github.com/mrchriswanderson/pioneer/issues/489)). Today it is refused while the main tank has 5% and the system has any station. Proposed for r4.2, near B-292 and B-395
 - [ ] **B-420** **A warning when several dangerous jobs lead to the same star,** because each brings its own pirates, for the player and the AI copilot (found 2027-01-01). **r4.2 (Chris, 2027-01-01):** [issue 470](https://github.com/mrchriswanderson/pioneer/issues/470)
 
 #### 4.2.3 Release r4.3: trading, parts and crew
@@ -1088,6 +1089,7 @@ Refining on board (B-153) and metal for your own station (B-155) are in r6.1. **
 | 2027-01-01 | Done for r4: B-387, Comms only for the radio, notices beside it, and both in the Log Book. |
 | 2027-01-01 | Done for r4: B-383 and B-268, date, time and place of the messages, and how many are not read. |
 | 2027-01-01 | Done for r4: B-385, the autopilot says what it does. |
+| 2027-01-01 | New: B-432, a distress call when a station is too far away, proposed for r4.2. B-395 has a second case, and the same numbers as a wish for the player's sector map. |
 | 2027-01-01 | New, from the jobs of an AI copilot: B-431, combat jobs without an enemy, proposed for r4.2. |
 | 2027-01-01 | Done for r4: B-333, the AI copilot's script in smaller files. New: B-430, a test that can fail on a busy Mac. |
 | 2027-01-01 | New, from the fights of an AI copilot: B-428, time that stays at 1x on autopilot, proposed for r4, and B-429, no message when news of a deed arrives, proposed for r4.2. |
